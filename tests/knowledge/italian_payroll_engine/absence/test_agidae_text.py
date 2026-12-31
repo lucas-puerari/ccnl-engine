@@ -105,6 +105,37 @@ def test_continuous_calendar_months() -> None:
     assert "2026-03-02..2026-03-03:beyond_comporto" in str(sick.inputs["segments"])
 
 
+def test_rolling_protection_over_separate_episodes() -> None:
+    """Art. 62 A p. 36: 364 older days in three years, none in this pay year.
+
+    July 1 is day 365 of protection: EUR 1821.30/26 = EUR 70.05.
+    July 2 is outside protection and pays zero even with annual pay left.
+    """
+    earlier = (
+        SicknessEpisode("one", date(2024, 1, 1), date(2024, 6, 30)),
+        SicknessEpisode("two", date(2025, 1, 1), date(2025, 7, 1)),
+    )
+    zero = PeriodState.zero()
+    result = commercio_run(
+        SicknessEpisode("new", date(2026, 7, 1), date(2026, 7, 4)),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+        month=7,
+        category=WorkerCategory.IMPIEGATO,
+        opening=replace(
+            zero,
+            accrual=replace(
+                zero.accrual,
+                sickness_episodes=earlier,
+                sickness_known_from=date(2023, 7, 1),
+            ),
+        ),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["carenza_pay"] == Decimal("70.05")
+    assert "sickness_beyond_comporto" in {issue.code for issue in result.issues}
+
+
 def test_certified_therapy_past_pay_cap() -> None:
     """July 1 alone is exempt: 1821.30/26 = 70.05; no regular day is paid."""
     first, last = date(2026, 1, 1), date(2026, 7, 5)

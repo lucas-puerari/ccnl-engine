@@ -1010,7 +1010,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The days of a stay stay out of the 12 days of the year (tested), but the ordinary treatment they have is 75% of the net pay on days 4 to 20 (art. 145) and the engine pays 100% of the gross pay: the rule needs a measure of the days at home apart from that of the stay; add it and test the amounts."
+      "remediation": "Use ordinary Art. 145 net bands on inpatient days only without consuming the apprentice’s 12 outpatient days; current inpatient target is full gross."
     },
     {
       "id": "sickness_apprentice_outpatient",
@@ -1030,6 +1030,22 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ced_apprentice_sickness_text.py::test_the_days_of_the_year_add_up"
       ],
       "remediation": "Recheck art. 17 of the accordo at the next renewal of the apprenticeship rules."
+    },
+    {
+      "id": "sickness_denied_indemnity",
+      "institute": "sickness",
+      "variant": "denied_indemnity",
+      "source": {
+        "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+        "section": "Art. 145, p. 96"
+      },
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ced-assoced.json#work_rules.sickness_rules.integration_follows_indemnity",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ced_sickness_text.py::test_denial_and_reduced_indemnity"
+      ],
+      "remediation": "Confirm that employer top-up excludes denied or reduced INPS shares; independent waiting pay remains due under the more favourable reading."
     },
     {
       "id": "sickness_holiday",

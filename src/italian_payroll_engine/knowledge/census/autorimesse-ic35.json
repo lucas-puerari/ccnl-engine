@@ -1012,11 +1012,11 @@
       "discriminant": "all_workers_after_six_months",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_second_six_months"
       ],
-      "remediation": "Verify the six-month transition on a single illness and the statutory offset; no cash recovery for refusal is modelled."
+      "remediation": "Recheck the common half-net tier after six months; the calendar-year guarantee for operai remains a separate variant."
     },
     {
       "id": "sickness_apprentice_first_year",
@@ -1074,11 +1074,12 @@
       "discriminant": "rolling_comporto",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_second_six_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_second_six_months",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_rolling_retention_across_separate_spells"
       ],
-      "remediation": "Exact calendar months are configured for one illness. Validate the convention for converting multiple separate spells within 36 months; unpaid four-month extension is separate."
+      "remediation": "Multiple spells use 365 days in 36 months; verify any amendment to the month-to-day conversion. Requested unpaid leave is separate."
     },
     {
       "id": "sickness_serious_illness_comporto_pause",
@@ -1091,7 +1092,7 @@
       "discriminant": "serious_illness_comporto_pause",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_qualifying_stay_pauses_pay_count"
       ],

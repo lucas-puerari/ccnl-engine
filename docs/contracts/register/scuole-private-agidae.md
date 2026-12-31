@@ -10,7 +10,7 @@
 | **Lavoratori** | 35.484 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 98 |
+| **Clausole con risposta** | 14 su 98 |
 
 [← Scheda del contratto](../scuole-private-agidae.md)
 

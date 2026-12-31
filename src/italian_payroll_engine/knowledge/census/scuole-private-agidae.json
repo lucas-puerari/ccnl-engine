@@ -1010,11 +1010,12 @@
       "discriminant": "comporto_365_days_three_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_continuous_calendar_months"
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_continuous_calendar_months",
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_rolling_protection_over_separate_episodes"
       ],
-      "remediation": "Verify the six-month continuous and rolling 365-day protection separately; the requested six-month unpaid extension has no automatic path."
+      "remediation": "Recheck both protection counters on amendment; the requested six-month unpaid extension is separate from the ordinary limits."
     },
     {
       "id": "sickness_full_net_180_calendar_year",
@@ -1032,7 +1033,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_net_sickness_target",
         "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_sickness_pay_cap_accumulates_separate_episodes"
       ],
-      "remediation": "Verify the stable-wage net target and calendar-year cap. Extend the existing gross-only reference wage option to a net target, and add INPS-specific relapse/year attribution."
+      "remediation": "Use the preceding month's net normal wage when it differs from current pay, and attribute linked or year-crossing illness as INPS directs."
     },
     {
       "id": "sickness_lifesaving_excluded_full_pay",
@@ -1045,7 +1046,7 @@
       "discriminant": "lifesaving_excluded_full_pay",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_certified_therapy_past_pay_cap"
       ],

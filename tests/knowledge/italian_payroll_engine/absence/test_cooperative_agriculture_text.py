@@ -3,16 +3,24 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine import Employment, PeriodResult
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
-from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    NoPensionFund,
+    Permanent,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
@@ -145,3 +153,104 @@ def test_art_63_permanent_agricultural_injury(
     assert decision.inputs["indemnity"] == Decimal(indemnity)
     assert decision.inputs["indemnity_advanced"] == "no"
     assert decision.inputs["integration"] == Decimal(top_up)
+
+
+@pytest.mark.parametrize(
+    ("temporary", "member", "waiting", "top_up"),
+    [
+        pytest.param(False, False, "240.00", "46.93", id="permanent-direct"),
+        pytest.param(True, False, "240.00", "30.00", id="temporary-direct"),
+        pytest.param(False, True, "0.00", "0.00", id="fund"),
+    ],
+)
+def test_art_63_agricultural_sickness(
+    temporary: bool, member: bool, waiting: str, top_up: str
+) -> None:
+    """Arts. 12(c), 63: EUR 80 target on a declared EUR 100 daily wage.
+
+    Three waiting days x EUR 80. Day 4 permanent: EUR 80 less EUR 33.07
+    statutory (50% of 1719.73/26). Temporary: EUR 80 less EUR 50 direct
+    statutory (50% of the declared conventional wage). Fund pays outside payroll.
+    """
+    result = commercio_run(
+        SicknessEpisode(
+            "s",
+            _FIRST,
+            date(2026, 3, 12),
+            prior_worked_days=120,
+            contractual_daily_wage_by_year={2026: Decimal(100)},
+        ),
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        month=3,
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"operaio_agricolo"}),
+        contract_type=FixedTerm(planned_months=12) if temporary else Permanent(),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        employer=replace(EMPLOYER, extra_legem_fund_member=member),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["carenza_pay"] == Decimal(waiting)
+    assert decision.inputs["employer_integration"] == Decimal(top_up)
+
+
+@pytest.mark.parametrize(
+    ("hire", "month", "day", "expected"),
+    [
+        pytest.param(date(2025, 1, 1), 4, 2, "99.22", id="three-months"),
+        pytest.param(date(2019, 1, 1), 6, 2, "105.02", id="five-months"),
+        pytest.param(date(2014, 1, 1), 7, 3, "182.19", id="six-months"),
+    ],
+)
+def test_art_50_clerical_bands(hire: date, month: int, day: int, expected: str) -> None:
+    """Art. 50 p. 99: /26 x 1.5 of 1719.73 or 1746.02 + 74.37.
+
+    The last case has two full days then half: (1746.02 + 148.74)/26 x 2.5.
+    """
+    result = commercio_run(
+        SicknessEpisode("s", date(2026, 1, 1), date(2026, month, day)),
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        month=month,
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(hire),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["employer_integration"] == Decimal(expected)
+
+
+@pytest.mark.parametrize("agricultural", [True, False], ids=["operative", "clerk"])
+def test_ordinary_retention_separate_spells(*, agricultural: bool) -> None:
+    """Arts. 50 and 62: previous spell leaves four protected days in November.
+
+    The clerk's 361 previous days lie in 18 months, over 183 in 12 months
+    (past the junior paid tiers). For the operative 176 days lie in 12 months;
+    pay three waiting days at EUR 80, but no employer pay on day 181.
+    """
+    previous_end = date(2026, 6, 1)
+    days = 176 if agricultural else 361
+    earlier = SicknessEpisode(
+        "p", previous_end - timedelta(days=days - 1), previous_end
+    )
+    zero = PeriodState.zero()
+    result = commercio_run(
+        SicknessEpisode(
+            "s",
+            date(2026, 11, 2),
+            date(2026, 11, 6),
+            contractual_daily_wage_by_year={2026: Decimal(100)},
+        ),
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        month=11,
+        category=WorkerCategory.OPERAIO if agricultural else WorkerCategory.IMPIEGATO,
+        roles=frozenset({"operaio_agricolo"}) if agricultural else frozenset(),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        employer=replace(EMPLOYER, extra_legem_fund_member=False),
+        opening=replace(
+            zero, accrual=replace(zero.accrual, sickness_episodes=(earlier,))
+        ),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert ":beyond_comporto:index=5:" in str(decision.inputs["segments"])
+    assert decision.inputs["carenza_pay"] == Decimal(240 if agricultural else 0)

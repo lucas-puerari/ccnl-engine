@@ -8,7 +8,7 @@
 | **Codice CNEL** | IC35 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 99 |
+| **Clausole con risposta** | 14 su 99 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -144,7 +144,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 29 | non ancora calcolata |
     | Malattia | Art. 30 | non ancora calcolata |
     | Malattia | Art. 32 | non ancora calcolata |
-    | Malattia (4 clausole) | Art. 60 | calcolata, lettura da confermare |
+    | Malattia (3 clausole) | Art. 60 | calcolata |
+    | Malattia | Art. 60 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

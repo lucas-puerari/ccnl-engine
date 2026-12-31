@@ -84,6 +84,37 @@ def test_sickness_reduced() -> None:
     assert decision.inputs["employer_integration"] == Decimal("105.73")
 
 
+@pytest.mark.parametrize(
+    ("hire", "month", "day", "expected"),
+    [
+        pytest.param(date(2025, 12, 1), 7, 1, "41.03", id="junior-half"),
+        pytest.param(date(2021, 12, 1), 5, 4, "160.56", id="middle-intermediate"),
+        pytest.param(date(2021, 12, 1), 8, 3, "83.06", id="middle-half"),
+        pytest.param(date(2018, 12, 1), 7, 1, "83.55", id="senior-full"),
+        pytest.param(date(2018, 12, 1), 8, 3, "83.55", id="senior-half"),
+    ],
+)
+def test_calendar_month_band_cutoffs(
+    hire: date, month: int, day: int, expected: str
+) -> None:
+    """Art. 37 p. 55: the clerk has no INPS offset, so gross-up cancels.
+
+    July junior: 2133.51 / 26 x 50%. May middle: (2082.50 + 25.82)
+    / 26 x 3 x 66%; August middle: (2133.51 + 25.82) / 26 x 2 x 50%.
+    Senior July: (2133.51 + 38.73) / 26 x 100%; August: two at 50%.
+    """
+    result = commercio_run(
+        SicknessEpisode("s", _START, date(2026, month, day), hospital_stays=()),
+        ccnl_id=_AGREEMENT,
+        level_code="C3",
+        month=month,
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(hire),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["employer_integration"] == Decimal(expected)
+
+
 def test_hospital_extension() -> None:
     """Art. 37 p. 55: one qualifying day extends pay to day 244.
 

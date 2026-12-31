@@ -10,7 +10,7 @@
 | **Lavoratori** | 3.105 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 1 su 1 |
+| **Clausole con risposta** | 4 su 6 |
 
 [← Scheda del contratto](../recapito-corrispondenza-fise.md)
 

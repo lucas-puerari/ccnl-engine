@@ -8,7 +8,7 @@
 | **Codice CNEL** | B122 |
 | **Ultimo rinnovo** | 22 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 105 |
+| **Clausole con risposta** | 9 su 105 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -162,8 +162,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Infortunio sul lavoro | Art. 38 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | p. 56 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Art. 37 | calcolata, lettura da confermare |
-    | Malattia | p. 55 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 37 | calcolata |
+    | Malattia | p. 55 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

@@ -10,6 +10,46 @@
   ],
   "institutes": [
     {
+      "id": "sickness",
+      "variant": "clerical_pay",
+      "clause": "Art. 46, Malattia c. 1",
+      "page": 45,
+      "quote": "Agli impiegati compete l'intera retribuzione globale mensile per i primi 6 mesi e il 50% di essa",
+      "requirement_ids": ["sickness_clerical_pay"]
+    },
+    {
+      "id": "sickness",
+      "variant": "operative_pay",
+      "clause": "Art. 46, Malattia c. 2",
+      "page": 45,
+      "quote": "dal 181° giorno e fino alla conservazione del posto, compete agli stessi il 50% della retribuzione",
+      "requirement_ids": ["sickness_operative_pay"]
+    },
+    {
+      "id": "sickness",
+      "variant": "ordinary_protection",
+      "clause": "Art. 46, Norme comuni c. 1",
+      "page": 46,
+      "quote": "12 mesi di assenza nell’arco di 36 mesi consecutivi",
+      "requirement_ids": ["sickness_ordinary_protection"]
+    },
+    {
+      "id": "sickness",
+      "variant": "severe_on_request",
+      "clause": "Art. 46, Norme comuni cc. 5-6",
+      "page": 46,
+      "quote": "conservazione del posto spettano loro fino al limite massimo di ventiquattro mesi.",
+      "requirement_ids": ["sickness_severe_on_request"]
+    },
+    {
+      "id": "sickness",
+      "variant": "requested_unpaid_leave",
+      "clause": "Art. 46, Norme comuni cc. 4 and 7",
+      "page": 46,
+      "quote": "massimo di 4 mesi oltre i limiti di conservazione del posto di cui al presente articolo",
+      "requirement_ids": ["sickness_requested_unpaid_leave"]
+    },
+    {
       "id": "termination_notice",
       "variant": "indefinite",
       "clause": "Art. 58",
@@ -21,5 +61,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "Termination notice only; the remainder of the agreement was not surveyed here."
+  "perimeter_reason": "Termination notice and Art. 46 sickness; the remaining institutes were not surveyed here."
 }
