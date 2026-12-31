@@ -1093,11 +1093,13 @@
         "section": "Art. 91.3"
       },
       "discriminant": "2019_fixed_base",
-      "rule": "No executable bundle field for Art. 91.3 (position_2019_fixed_base); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[22].monthly.periods[1]",
       "calculation": "src/italian_payroll_engine: position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 91.3 (position_2019_fixed_base) with '1.500,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_initial_position_and_guarantee[5_15-384.62-269.24-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Price the historical base appointment at EUR 115.38 (exclusive) or EUR 63.46 (non-exclusive) in March 2020."
     },
     {
       "id": "position_2019_guarantee_15_20",
@@ -1108,11 +1110,13 @@
         "section": "Art. 92.2"
       },
       "discriminant": "2019_guarantee_15_20",
-      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_15_20); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[32].monthly.periods[1]",
       "calculation": "src/italian_payroll_engine: position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 92.2 (position_2019_guarantee_15_20) with '6.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_initial_position_and_guarantee[15_20-461.54-346.16-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "In March 2020 top up the EUR 115.38 initial appointment by EUR 346.16 to the historic EUR 461.54 monthly floor."
     },
     {
       "id": "position_2019_guarantee_20_plus",
@@ -1123,11 +1127,13 @@
         "section": "Art. 92.2"
       },
       "discriminant": "2019_guarantee_20_plus",
-      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_20_plus); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[33].monthly.periods[1]",
       "calculation": "src/italian_payroll_engine: position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 92.2 (position_2019_guarantee_20_plus) with '7.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_initial_position_and_guarantee[OLTRE_20-538.46-423.08-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "In March 2020 top up the EUR 115.38 initial appointment by EUR 423.08 to the historic EUR 538.46 monthly floor."
     },
     {
       "id": "position_2019_guarantee_5_15",
@@ -1138,11 +1144,13 @@
         "section": "Art. 92.2"
       },
       "discriminant": "2019_guarantee_5_15",
-      "rule": "No executable bundle field for Art. 92.2 (position_2019_guarantee_5_15); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[31].monthly.periods[1]",
       "calculation": "src/italian_payroll_engine: position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 92.2 (position_2019_guarantee_5_15) with '5.000,00', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_initial_position_and_guarantee[5_15-384.62-269.24-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "In March 2020 top up the EUR 115.38 initial appointment by EUR 269.24 to the historic EUR 384.62 monthly floor."
     },
     {
       "id": "position_pay_department_head",
@@ -1558,11 +1566,13 @@
         "section": "Art. 90bis.2"
       },
       "discriminant": "2019_former_II",
-      "rule": "No executable bundle field for Art. 90bis.2 (specificity_2019_former_II); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[3].monthly.periods[0]",
       "calculation": "src/italian_payroll_engine: specificity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 90bis.2 (specificity_2019_former_II) with '11.273,82', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_2019_former_second_level_specificity"
+      ],
+      "remediation": "Price the historical former-II-level specificity separately at EUR 867.22 a month, not at the ordinary medical specificity rate."
     },
     {
       "id": "specificity_2019_medical",

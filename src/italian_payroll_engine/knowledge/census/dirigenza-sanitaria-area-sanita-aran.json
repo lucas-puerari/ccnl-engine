@@ -1556,11 +1556,16 @@
         "section": "Art. 13(1)"
       },
       "discriminant": "voluntary",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:union_dues",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[effective-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[not-yet-effective-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[no-delegation-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[no-second-charge-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Withhold the authorised EUR 15 only from regular pay in effective months, without a second December deduction."
     },
     {
       "id": "violence_leave_ninety_days",

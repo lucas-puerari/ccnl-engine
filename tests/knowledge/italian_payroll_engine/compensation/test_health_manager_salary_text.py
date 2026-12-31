@@ -125,6 +125,18 @@ def test_ordinary_medical_specificity_changes_in_january() -> None:
     assert rate.value_at(date(2025, 1, 1)) == Decimal("728.15")
 
 
+@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
+def test_2019_former_second_level_specificity() -> None:
+    """Art. 90bis(2): 11,273.82 / 13 = 867.22 in March 2020."""
+    level = load_ccnl(_MEDICAL).level_by_code("DIRIGENTE")
+    rate = next(
+        a.monthly
+        for a in level.fixed_allowances
+        if a.code == "SPECIFICITA_EX_SECONDO_LIVELLO"
+    )
+    assert rate.value_at(date(2020, 3, 1)) == Decimal("867.22")
+
+
 @pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
 def test_ordinary_salary_2020_and_2021(agreement: str) -> None:
     """Art. 85(3): 45,260.77 / 13 = 3,481.60, before retroactive increases.

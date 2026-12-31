@@ -232,3 +232,38 @@ def test_2020_exclusivity_rates(agreement: str, code: str, monthly: str) -> None
         a.monthly for a in level.fixed_allowances if a.code == f"ESCLUSIVITA_{code}"
     )
     assert rate.value_at(date(2020, 3, 1)) == Decimal(monthly)
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+@pytest.mark.parametrize(
+    ("band", "monthly", "top_up"),
+    [
+        ("5_15", "384.62", "269.24"),
+        ("15_20", "461.54", "346.16"),
+        ("OLTRE_20", "538.46", "423.08"),
+    ],
+)
+def test_2020_initial_position_and_guarantee(
+    agreement: str,
+    band: str,
+    monthly: str,
+    top_up: str,
+) -> None:
+    """Arts. 91-92: 1,500 / 13 = 115.38 fixed in March 2020.
+
+    Floors of 5,000, 6,000 and 7,000 divided by thirteen yield 384.62,
+    461.54 and 538.46. Subtract the rounded fixed amount from each.
+    """
+    level = load_ccnl(agreement).level_by_code("DIRIGENTE")
+    rates = {line.code: line.monthly for line in level.fixed_allowances}
+    month = date(2020, 3, 1)
+    fixed = rates["POSIZIONE_FISSA_PROFESSIONALE_INIZIALE"].value_at(month)
+    adjustment = rates[
+        f"GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_{band}_ANNI"
+    ].value_at(month)
+    assert fixed == Decimal("115.38")
+    assert rates["POSIZIONE_FISSA_PROFESSIONALE_INIZIALE_NON_ESCLUSIVO"].value_at(
+        month
+    ) == Decimal("63.46")
+    assert adjustment == Decimal(top_up)
+    assert fixed + adjustment == Decimal(monthly)
