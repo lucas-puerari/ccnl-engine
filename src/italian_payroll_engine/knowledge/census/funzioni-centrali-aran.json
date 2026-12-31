@@ -2528,7 +2528,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay full eligible base and accessory amounts until certified clinical recovery. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Art. 39(1)-(2), PDF p. 45, pays the full eligible base and accessories until certified clinical recovery, including waiting days. Select temporary-indemnity payer by the actual employer's insurance regime, not the agreement or worker level: DM 10 October 1985 arts. 1-2 excludes temporary indemnity for State management. The agreement also covers non-economic public bodies. At a EUR 100 target and a EUR 60 ordinary indemnity the employer pays EUR 40, but a State employer pays EUR 100 without offset. Model accessory eligibility and keep injury out of ordinary sickness history under c. 5."
     }
   ]
 }
