@@ -27,8 +27,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
 
 
-# The one clause of this file without a second reading: the bundled rule is refused.
-_READ_ONCE = "laterizi-industria-f021"
+# These two clauses remain gated until independently read.
+_LATERIZI = "laterizi-industria-f021"
+_CEMENTO = "cemento-calce-gesso-industria"
 _DAY = date(2026, 3, 9)
 _FRIDAY = date(2026, 3, 13)
 _CHAIN = MonthlyPayChain(base=Decimal(2000), seniority=Decimal(0), allowances=())
@@ -56,7 +57,8 @@ _CASES = (
         ("80.00", "400.00"),
     ),
     # Art. 72 b: same month-hours calculation, with an explicit 174/175 factor.
-    ("cemento-calce-gesso-industria", _OPERATOR, None, 40, ("90.39", "451.95")),
+    (_CEMENTO, _OPERATOR, None, 40, ("90.39", "451.95")),
+    (_CEMENTO, _CLERK, None, 40, ("91.43", "457.14")),
     ("orafi-argentieri-industria-federorafi", _CLERK, None, 40, _HOURS),
     ("occhiali-occhialeria-industria", _CLERK, None, 40, _HOURS),  # Art. 44
     ("occhiali-occhialeria-industria", _OPERATOR, None, 40, _MONTH),  # Art. 75 b
@@ -69,7 +71,9 @@ _CASES = (
 )
 
 
-def _simulate_review(ccnl: CCNL, rules: AbsenceRules) -> CCNL:
+def _simulate_review(
+    ccnl: CCNL, rules: AbsenceRules, *, read_once: bool = False
+) -> CCNL:
     """Exercise the post-review calculation without signing bundle data.
 
     Returns:
@@ -79,7 +83,7 @@ def _simulate_review(ccnl: CCNL, rules: AbsenceRules) -> CCNL:
     assert work is not None
     assert rules.unpaid_day
     for clause in rules.unpaid_day:
-        read_twice = ccnl.meta.ccnl_id != _READ_ONCE
+        read_twice = ccnl.meta.ccnl_id != _LATERIZI and not read_once
         expected = ProvenanceStatus.VERIFIED if read_twice else ProvenanceStatus.DERIVED
         assert clause.provenance.status is expected
         extraction = clause.provenance.extraction
@@ -144,13 +148,14 @@ def test_day_and_week(
         contract_month_hours=Decimal(176),
         listed_annual_pay=Decimal(26000),
     )
-    if slug == _READ_ONCE:
+    read_once = slug == _LATERIZI or (slug == _CEMENTO and category == _CLERK)
+    if read_once:
         with pytest.raises(MissingRuleError, match="absence rule is not verified"):
             resolve_absence(event, terms)
-    used = _simulate_review(ccnl, rules)
+    used = _simulate_review(ccnl, rules, read_once=read_once)
     quota = resolve_absence(event, replace(terms, ccnl=used))
     assert quota.amount == Decimal(expected[days == 5])
-    if slug != _READ_ONCE:
+    if not read_once:
         assert resolve_absence(event, terms).amount == quota.amount
     assert used.work_rules is not None
     assert used.work_rules.absence_rules is not None
@@ -197,9 +202,6 @@ def test_vetro_group_three_is_not_inferred(roles: frozenset[str] | None) -> None
     terms = HourlyTerms(ccnl=used, chain=_CHAIN, roles=roles)
     with pytest.raises(MissingRuleError, match="absence rule is not verified"):
         resolve_absence(AbsenceEvent(_DAY, Decimal(8), working_days=1), terms)
-
-
-_LATERIZI = "laterizi-industria-f021"
 
 
 class _ReviewedLaterizi(BundledKnowledgeRepository):

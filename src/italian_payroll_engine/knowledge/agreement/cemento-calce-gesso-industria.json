@@ -3917,7 +3917,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "source_hash": "cd87abcafa436611816fef627d2ecb4d515b4d66d2b360ad749e9eccc6f898d0",
+    "source_hash": "eaeb2f40c764a3dd4506c2c73cd726a959e392f005607564bedc5d729e8022df",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4896,7 +4896,35 @@
           "effective_from": "2025-05-08"
         },
         "transformation": "The listed monthly elements divided by 175, multiplied by 174 over the full contractual hours of the month, yield the hour withheld. An eight-hour day uses eight such quotas. The ratio 174/175 is explicit and by_month_hours alone would omit it. The general by_26 operational filler stays gated; no unrelated insured quota is changed. No whole-day method for non-operai established by this clause."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 175,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cemento-calce-gesso-2025",
+                "title": "CCNL Cemento, Calce e Gesso, industria, 8 maggio 2025 (stampa gennaio 2026)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "132",
+              "section": "Art. 42, printed p. 116",
+              "quote": "contingenza) per 175."
+            },
+            "transformation": "Outside the specific manual-worker rule in Art. 72, price scheduled unpaid hours under the common hourly quota for continuous workers. Derived only; do not activate declared reading. The manual override and other daily comparators are unchanged.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T10:12:01Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-05-08"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
