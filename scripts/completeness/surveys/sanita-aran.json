@@ -1570,10 +1570,10 @@
     {
       "id": "shift_allowance",
       "variant": "legacy_single_shift",
-      "clause": "Art. 23 c. 5",
-      "text": 0,
-      "page": 34,
-      "quote": "nella misura annua lorda di euro 309,84 per dodici mensilità.",
+      "clause": "Art. 38 c. 2",
+      "text": 1,
+      "page": 57,
+      "quote": "l’art. 86, comma 5 del CCNL 21.5.2018.",
       "requirement_ids": [
         "shift_allowance_legacy_single_shift"
       ]
@@ -1686,6 +1686,171 @@
       "quote": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
       "requirement_ids": [
         "termination_notice_research_probation"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "legacy_assignment_transition",
+      "text": 1,
+      "page": 142,
+      "clause": "Arts. 36 c. 2 and 99 cc. 6-8",
+      "quote": "è incrementata di Euro 930.",
+      "requirement_ids": [
+        "position_allowance_legacy_assignment_transition"
+      ]
+    },
+    {
+      "id": "salary_preservation",
+      "variant": "new_appointment",
+      "text": 1,
+      "page": 35,
+      "clause": "Art. 23 c. 1",
+      "quote": "e l’eventuale ulteriore differenza è mantenuta come assegno personale",
+      "requirement_ids": [
+        "salary_preservation_new_appointment"
+      ]
+    },
+    {
+      "id": "salary_preservation",
+      "variant": "same_area_profile_change",
+      "text": 1,
+      "page": 29,
+      "clause": "Art. 18 c. 3",
+      "quote": "il dipendente conserva la progressione economica in godimento",
+      "requirement_ids": [
+        "salary_preservation_same_area_profile_change"
+      ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "special_region",
+      "text": 1,
+      "page": 153,
+      "clause": "Art. 112 cc. 1-2",
+      "quote": "nella stessa misura e con le stesse modalità previste per il personale",
+      "requirement_ids": [
+        "bilingual_allowance_special_region"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "revoked_recruitment",
+      "text": 1,
+      "page": 58,
+      "clause": "Art. 39 c. 3",
+      "quote": "senza obbligo di preavviso, l’intervenuto annullamento o revoca della procedura",
+      "requirement_ids": [
+        "termination_notice_revoked_recruitment"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "pensioned_renewal_arrears",
+      "text": 1,
+      "page": 140,
+      "clause": "Art. 98 c. 2",
+      "quote": "al personale comunque cessato dal servizio, con diritto a pensione",
+      "requirement_ids": [
+        "thirteenth_month_pensioned_renewal_arrears"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "time_bank_premium_following_month",
+      "text": 1,
+      "page": 71,
+      "clause": "Art. 48 c. 3",
+      "quote": "vengono pagate il mese successivo alla prestazione lavorativa",
+      "requirement_ids": [
+        "overtime_time_bank_premium_following_month"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "fixed_term_prorated",
+      "text": 1,
+      "page": 88,
+      "clause": "Art. 62 c. 2",
+      "quote": "riproporzionata alla durata temporale, nell’anno solare di riferimento",
+      "requirement_ids": [
+        "study_leave_fixed_term_prorated"
+      ]
+    },
+    {
+      "id": "union_detachment",
+      "variant": "legacy_basis_2018",
+      "text": 1,
+      "page": 22,
+      "clause": "Art. 11 c. 3",
+      "quote": "prima del 2019 la percentuale di cui al comma 1, lett. b) è applicata al valore medio",
+      "requirement_ids": [
+        "union_detachment_legacy_basis_2018"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "offsite_transport",
+      "text": 1,
+      "page": 133,
+      "clause": "Art. 90 c. 2",
+      "quote": "compete il rimborso delle spese per i mezzi di trasporto",
+      "requirement_ids": [
+        "travel_reimbursement_offsite_transport"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "offsite_return_travel",
+      "text": 1,
+      "page": 133,
+      "clause": "Art. 90 c. 3",
+      "quote": "è da considerarsi a tutti gli effetti orario di lavoro.",
+      "requirement_ids": [
+        "working_time_offsite_return_travel"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "hourly_half_workday",
+      "text": 1,
+      "page": 77,
+      "clause": "Art. 53 c. 5",
+      "quote": "pari alla metà dell’orario medio giornaliero del mese",
+      "requirement_ids": [
+        "violence_leave_hourly_half_workday"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "four_day_other_absences",
+      "text": 0,
+      "page": 40,
+      "clause": "Art. 27 c. 4",
+      "quote": "di tutte le altre assenze giornaliere dal servizio",
+      "requirement_ids": [
+        "paid_leave_four_day_other_absences"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "unrecovered_lateness",
+      "text": 0,
+      "page": 42,
+      "clause": "Art. 27 c. 9",
+      "quote": "si opera la proporzionale decurtazione della retribuzione e del trattamento",
+      "requirement_ids": [
+        "unpaid_leave_unrecovered_lateness"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "mobility_carryover",
+      "text": 0,
+      "page": 53,
+      "clause": "Art. 35 c. 7",
+      "quote": "vengono conservate e sono fruite presso la nuova Azienda o",
+      "requirement_ids": [
+        "annual_leave_mobility_carryover"
       ]
     }
   ],
@@ -1852,5 +2017,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All three older signed texts are present and read. Some 2019-2021 and 2022-2024 articles still need reconciliation, and earlier referenced CCNL originals are not available."
+  "perimeter_reason": "All three older signed texts and the flagged residual articles of 2019-2021 were reread. The newest crosswalk is still partial and earlier referenced CCNL originals are not available."
 }

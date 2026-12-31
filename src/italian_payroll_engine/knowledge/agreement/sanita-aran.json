@@ -3917,50 +3917,6 @@
             },
             "transformation": "Pay the surviving monthly amount only if the employer certifies the old entitlement, including any relevant non-cumulation. Compartment medium/high assignments absorb the amount under 2019-2021 Art. 32 and 2022-2024 Art. 23."
           }
-        },
-        {
-          "code": "IND_LEGACY_SINGLE_SHIFT",
-          "description": "Legacy single shift",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2023-01-01",
-                "valid_until": null,
-                "value": "25.82"
-              }
-            ]
-          },
-          "role": "legacy_nursing_single_shift",
-          "excluded_roles": [
-            "incarico_medio",
-            "incarico_elevato"
-          ],
-          "uncommon_role": true,
-          "months_per_year": 12,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2022-2024-aran",
-                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
-                "published_on": "2025-10-27",
-                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
-              },
-              "page": "34",
-              "section": "Art. 23 c. 5",
-              "quote": "nella misura annua lorda di euro 309,84 per dodici mensilità."
-            },
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6.2-sol",
-              "extraction_timestamp": "2026-12-31T03:43:59Z",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
-            },
-            "transformation": "Pay the surviving monthly amount only if the employer certifies the old entitlement, including any relevant non-cumulation. Compartment medium/high assignments absorb the amount under 2019-2021 Art. 32 and 2022-2024 Art. 23."
-          }
         }
       ],
       "provenance": {
@@ -5878,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "0fc0f1899179857be8034e274f0b64f3708bc4ba24215db12e596c947bab6add",
+    "source_hash": "74e281723b68973f1a1eba46196d7dc2b5f95df5352f97b65026252e2f2ba9fd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

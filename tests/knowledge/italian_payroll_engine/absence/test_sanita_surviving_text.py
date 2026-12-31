@@ -8,13 +8,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.events import AbsenceEvent, LeaveBucket
+from italian_payroll_engine.inputs import (
+    IndividualElement,
+    LeaveBalance,
+    WorkerCategory,
+)
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
     gross_before_public_tfr,
 )
+from tests.knowledge.italian_payroll_engine.sanita_cases import run as sanita_run
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -24,8 +30,9 @@ pytestmark = pytest.mark.census("sanita-aran")
 
 
 def _run(
-    *events: ArrearsEvent,
+    *events: AbsenceEvent | ArrearsEvent,
     roles: frozenset[str] = frozenset(),
+    individual_elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     return commercio_run(
         *events,
@@ -33,19 +40,15 @@ def _run(
         level_code="PROFESSIONISTI",
         category=WorkerCategory.IMPIEGATO,
         roles=roles,
+        individual_elements=individual_elements,
     )
 
 
-@pytest.mark.parametrize(
-    ("role", "amount"),
-    [("legacy_coordination", "129.11"), ("legacy_nursing_single_shift", "25.82")],
-    ids=["coordination", "single-shift"],
-)
-def test_legacy_allowance_and_absorption(role: str, amount: str) -> None:
-    """Art. 23 c. 5 p. 34: EUR 1,678.48/13 or 309.84/12 before absorption."""
-    basic = _run(roles=frozenset({role}))
-    assert gross_before_public_tfr(basic) == Decimal("2174.27") + Decimal(amount)
-    medium = _run(roles=frozenset({role, "incarico_medio"}))
+def test_legacy_allowance_and_absorption() -> None:
+    """Art. 23 c. 5 p. 34: EUR 1,678.48/13 before absorption."""
+    basic = _run(roles=frozenset({"legacy_coordination"}))
+    assert gross_before_public_tfr(basic) == Decimal("2303.38")
+    medium = _run(roles=frozenset({"legacy_coordination", "incarico_medio"}))
     assert gross_before_public_tfr(medium) == Decimal("2405.04")
 
 
@@ -61,3 +64,31 @@ def test_criminal_clearance_posts_declared_arrears() -> None:
         for item in result.pay_items
         if item.kind == "contract_renewal_arrears"
     ] == [Decimal(500)]
+
+
+def test_unrecovered_lateness_deducts_accessories_too() -> None:
+    """Art. 27 c. 9 p. 42: two hours x (2,174.27 + 103.29)/156 = 29.20."""
+    late = AbsenceEvent(
+        date(2026, 3, 10), Decimal(2), no_pay_due=False, suspends_accrual=False
+    )
+    result = _run(late, roles=frozenset({"rischio_radiologico"}))
+    assert result.unpaid_absence_deduction == Decimal("29.20")
+
+
+def test_mobility_keeps_imported_leave_without_cashout() -> None:
+    """Art. 35 c. 7 p. 53: 120 imported twelfths remain ten days, not cash."""
+    imported = LeaveBalance(LeaveBucket.FERIE, 2025, Decimal(120), Decimal(0))
+    result = sanita_run(3, leave=(imported,))
+    assert imported in result.leave_balances
+    assert gross_before_public_tfr(result) == Decimal("2298.21")
+
+
+def test_same_area_profile_replaces_allowances_but_keeps_differential() -> None:
+    """Art. 18 c. 3 p. 29: replace EUR 123.94 by 51.97, keep EUR 92.31 DEP."""
+    differential = IndividualElement("dep", Decimal("92.31"))
+    before = _run(roles=frozenset({"infermiere"}), individual_elements=(differential,))
+    after = _run(
+        roles=frozenset({"fisioterapista"}), individual_elements=(differential,)
+    )
+    assert gross_before_public_tfr(before) == Decimal("2390.52")
+    assert gross_before_public_tfr(after) == Decimal("2318.55")
