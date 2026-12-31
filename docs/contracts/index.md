@@ -71,7 +71,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 26 su 131 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 12 su 246 | 📝&nbsp;Bozza |
-| [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | circa 60.000 | luglio&nbsp;2024 | 19 su 141 | 📝&nbsp;Bozza |
+| [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | circa 60.000 | luglio&nbsp;2024 | 20 su 141 | 📝&nbsp;Bozza |
 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | 57.281 | maggio&nbsp;2026 | 11 su 192 | 📝&nbsp;Bozza |
 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | 56.049 | febbraio&nbsp;2026 | 10 su 166 | 📝&nbsp;Bozza |
 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | 55.914 | maggio&nbsp;2025 | 6 su 105 | 📝&nbsp;Bozza |

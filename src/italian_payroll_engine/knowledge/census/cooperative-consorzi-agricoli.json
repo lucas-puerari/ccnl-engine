@@ -1392,7 +1392,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_otd_30_days_45_paid eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Add a certified 30-day continuous work qualifier to fixed_term_daily_share; hiring date alone cannot establish days worked."
     },
     {
       "id": "sickness_florovivaisti_otd_after_30_days_45_days",
@@ -1407,7 +1407,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_otd_after_30_days_45_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Add a certified continuous work streak to the existing day-31 and 45-day annual options for recognized sickness."
     },
     {
       "id": "sickness_florovivaisti_oti_25_percent_90_days",
@@ -1418,11 +1418,12 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_oti_25_percent_90_days",
-      "rule": "No Art. 62 florovivaisti_oti_25_percent_90_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "work_rules.sickness_rules_by_role.florovivaista: Art. 62, CCNL 2024-2027 PDF pp. 115-116, 25% of February daily table wage for recognized sickness exceeding three days, from day one up to 90 days per calendar year.",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_oti_25_percent_90_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_recognized_sickness_reaches_back_to_day_one[12-True-80]"
+      ]
     },
     {
       "id": "sickness_florovivaisti_oti_oncological_12_in_18",
@@ -2019,7 +2020,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 63 agricultural_otd_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Add a ministerial daily injury comparator distinct from February pay, and route the 80% shortfall to the cassa or the nonmember employer (arts. 63 and 12(c))."
     },
     {
       "id": "workplace_injury_agricultural_oti_extra_legem_80_percent",
@@ -2034,7 +2035,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 63 agricultural_oti_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Add recognition and explicit payer selection to the existing February wage bands for 80% after waiting and 100% from day 15; do not silently charge the employer when membership is unknown."
     },
     {
       "id": "workplace_injury_agricultural_oti_until_clinical_recovery",
@@ -2049,7 +2050,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 agricultural_oti_until_clinical_recovery eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Add job protection until documented clinical recovery for recognized agricultural and nursery injuries, separately from any pay cap."
     },
     {
       "id": "workplace_injury_florovivaisti_otd_30_days_45_paid",
@@ -2064,7 +2065,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_otd_30_days_45_paid eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Require 30 continuous days worked, not just elapsed employment, and recognized INAIL eligibility before using the existing day-31 and 45-day annual caps."
     },
     {
       "id": "workplace_injury_florovivaisti_otd_after_30_days_45_days",
@@ -2079,7 +2080,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_otd_after_30_days_45_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Require 30 continuous days worked and recognized INAIL eligibility before applying the existing day-31 and annual-cap options."
     },
     {
       "id": "workplace_injury_florovivaisti_oti_top_up_180_days",
@@ -2094,7 +2095,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_oti_top_up_180_days eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Require INAIL recognition for the February table-wage shortfall for up to 180 days; make the payer explicit instead of coupling it to the February comparator. Preserve statutory waiting pay."
     },
     {
       "id": "workplace_injury_impiegati_comporto_24_in_36",
@@ -2109,7 +2110,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add Art. 50 occupational-injury 24 months in 36 and clinical-recovery rules to the bundle and injury engine; collect an exact-CCNL test."
+      "remediation": "Add a rolling 24 months in 36 for recognized occupational injuries and occupational diseases, separate from a single-event ENPAIA span."
     },
     {
       "id": "workplace_injury_impiegati_enpaia_3_90_and_later",
@@ -2124,7 +2125,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 50 impiegati_enpaia_3_90_and_later eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Apply the existing alternate insurer bands (80% on days 4-90 and 100% from day 91) against a net insurer comparator shared by waiting pay and top-up; stop at the rolling protected limit."
     },
     {
       "id": "workplace_injury_impiegati_enpaia_daily_base_26_and_13th_14th",
@@ -2139,7 +2140,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 50 impiegati_enpaia_daily_base_26_and_13th_14th eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Allow a certified net event-month daily insurer basis: divisor 26, exclude overtime, include additional-month accruals and automatic increases."
     },
     {
       "id": "workplace_injury_impiegati_enpaia_employer_advance",
@@ -2154,7 +2155,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Encode Art. 50 impiegati_enpaia_employer_advance eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "remediation": "Extend advance posting with ENPAIA identification and a worker refund linked to the advance after ENPAIA pays directly."
     }
   ]
 }
