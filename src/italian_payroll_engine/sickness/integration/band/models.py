@@ -8,9 +8,11 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
 __all__ = [
+    "IndemnityAdditions",
     "SicknessDayBand",
     "SicknessSeniorityBand",
     "SicknessTermBand",
@@ -46,6 +48,25 @@ class SicknessDayBand(BaseModel):
         """
         return self.day_from <= index and (
             self.day_until is None or index < self.day_until
+        )
+
+
+class IndemnityAdditions(BaseModel):
+    """Fractions of ordinary gross pay added to the statutory indemnity."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    bands: tuple[SicknessDayBand, ...] = Field(min_length=1)
+    provenance: RuleProvenance
+
+    def rate_at(self, index: int) -> Decimal:
+        """Find the band of the given chain day.
+
+        Returns:
+            The additional fraction of a covered day, else zero.
+        """
+        return next(
+            (b.integration_rate for b in self.bands if b.holds(index)), Decimal(0)
         )
 
 

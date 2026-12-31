@@ -20,13 +20,22 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employer.option.models import (
+    SICKNESS_FUND,
+    SICKNESS_FUND_ABSENT,
+)
+from italian_payroll_engine.employer.option.rules import option_choice
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.band.models import (
+        IndemnityAdditions,
+    )
     from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
-__all__ = ["MEMBER_FACT", "fund_issues", "fund_rules"]
+__all__ = ["MEMBER_FACT", "fund_issues", "fund_rules", "no_fund_additions"]
 
 #: The employer fact that says whether a cassa extra legem pays.
 MEMBER_FACT = "extra_legem_fund_member"
@@ -64,6 +73,24 @@ def fund_rules(
         }
     )
     return paid_by_fund, member is None
+
+
+def no_fund_additions(
+    rules: SicknessRules | None, ctx: RunContext
+) -> IndemnityAdditions | None:
+    """Read the employer's regional fund selection.
+
+    Returns:
+        The additions if the regional fund is absent, else ``None``.
+    """
+    if rules is None or rules.no_fund_additions is None:
+        return None
+    choice = option_choice(
+        ctx.contract.ccnl.parameters.employer_options,
+        ctx.request.employer.options,
+        SICKNESS_FUND,
+    )
+    return rules.no_fund_additions if choice == SICKNESS_FUND_ABSENT else None
 
 
 def fund_issues(pay: EpisodePay, *, unstated: bool) -> tuple[CalculationIssue, ...]:

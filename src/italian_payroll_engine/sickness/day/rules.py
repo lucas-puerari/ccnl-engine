@@ -191,14 +191,21 @@ def _classify(
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     if ccnl.employer_unpaid:
         return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct)
-    kind = SickDayKind.INDEMNIFIED
+    indemnified = _Day(SickDayKind.INDEMNIFIED, rate, rate, direct, daily_share)
     if not_yet:
-        return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)
+        return replace(indemnified, ccnl_rate=_ZERO)
     follows = part_lost(rules.ccnl, hospital=hospital, holiday=day in rules.holidays)
     lost = band - rate if paid and follows else _ZERO
-    worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
-    own = rate_below_inps(ccnl, worker, rate + lost)
-    return _Day(kind, rate, worker - lost, direct, daily_share, lost, own)
+    additive = rules.additive_rate(index, rate)
+    if additive is None:
+        worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
+        own = rate_below_inps(ccnl, worker, rate + lost)
+        indemnified = replace(
+            indemnified, worker_rate=worker - lost, lost=lost, ccnl_rate=own
+        )
+    else:
+        indemnified = replace(indemnified, worker_rate=additive, daily_share=_ZERO)
+    return indemnified
 
 
 def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobState:

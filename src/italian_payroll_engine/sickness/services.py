@@ -36,7 +36,7 @@ from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_of
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.event.rules import on_event_base
-from italian_payroll_engine.sickness.fund.rules import fund_rules
+from italian_payroll_engine.sickness.fund.rules import fund_rules, no_fund_additions
 from italian_payroll_engine.sickness.holiday.category.rules import category_holidays
 from italian_payroll_engine.sickness.holiday.rules import covered_holidays
 from italian_payroll_engine.sickness.indemnity.services import (
@@ -194,6 +194,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     ccnl_rules, fund_unstated = fund_rules(
         ccnl_rules, ctx.request.employer.extra_legem_fund_member
     )
+    additions = no_fund_additions(ccnl_rules, ctx)
     rules = None
     cover_fact = None
     if ccnl_rules is not None:
@@ -209,9 +210,14 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             seasonal_direct=paid_by_inps(contract, ccnl_rules.seasonal_advanced),
             holidays=_holidays(ctx, ccnl_rules),
             pay_share=pay_share(ctx.regular_chain, ccnl_rules.owed),
+            indemnity_additions=additions,
         )
         cover_fact = _CATEGORY if cover is None and category is None else None
     provenance = None if ccnl_rules is None else ccnl_rules.provenance
+    rule_path = "work_rules.sickness_rules"
+    if additions is not None:
+        provenance = additions.provenance
+        rule_path += ".no_fund_additions"
     regime = None if ccnl_rules is None else ccnl_rules.inps_regime
     employed = _employed(ctx)
     quota = with_days_off(
@@ -236,7 +242,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         rules=rules,
         quota=with_equivalent_weeks(quota, ctx, employed),
         chain=ctx.regular_chain,
-        rule=f"{_name(ccnl)}:work_rules.sickness_rules",
+        rule=f"{_name(ccnl)}:{rule_path}",
         rule_version=(
             str(competence.year) if ccnl.ruleset is None else ccnl.ruleset.version
         ),

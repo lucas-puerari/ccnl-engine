@@ -128,7 +128,7 @@ def share_recognition_issues(
     rules = terms.rules
     if (
         rules is None
-        or rules.ccnl.employer_share is None
+        or (rules.ccnl.employer_share is None and rules.indemnity_additions is None)
         or episode.inps_recognized is not None
         or all(s.kind is not SickDayKind.INDEMNIFIED for s in pay.segments)
     ):

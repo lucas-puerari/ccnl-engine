@@ -587,6 +587,35 @@
           },
           "transformation": "Article 45 leaves normal national injury pay to statute. The employer states authorisation only where advance is exempt from contributions and INAIL guarantees reimbursement; Article 44 also requires an INAIL agreement for industrial bakeries. No unconditional national top-up. Article 47 local funds and direct payments in fund territories are not priced here."
         }
+      },
+      "regional_sickness_fund": {
+        "choices": [
+          "ordinary",
+          "unestablished"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-panificazione-assipan-2025-02-26",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "60",
+            "section": "Art. 47",
+            "quote": "ove non fossero costituite le Casse"
+          },
+          "transformation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T11:37:13Z",
+            "verification_status": "unverified"
+          }
+        }
       }
     }
   },
@@ -2306,7 +2335,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "6079bf273b69449c04142250c6ec6ec20c1c152b30951fe8862e6b39df9615a5",
+    "source_hash": "e11792c1ebca06ba34617c89aeade0f562d028a3e1a96ed3160d01fb92553616",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2829,6 +2858,41 @@
               "verification_status": "unverified"
             },
             "transformation": "recheck/source.txt: either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
+          }
+        }
+      },
+      "no_fund_additions": {
+        "bands": [
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0.25"
+          },
+          {
+            "day_from": 21,
+            "integration_rate": "0.30"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-panificazione-assipan-2025-02-26",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "60",
+            "section": "Art. 47",
+            "quote": "per ogni giornata di assenza indennizzata dall’Istituto competente"
+          },
+          "transformation": "Declared reading: add a share of the ordinary gross contractual daily wage, excluding extra-month accrual, to the actual INPS indemnity. Do not treat it as a target or gross up the insurer payment. Apply only to recognised indemnified dates after waiting days, when the employer confirms that no territorial fund exists. Local fixed amounts and the employer nonmember of an established fund are different paths, not this option.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T11:37:13Z",
+            "verification_status": "unverified"
           }
         }
       }
