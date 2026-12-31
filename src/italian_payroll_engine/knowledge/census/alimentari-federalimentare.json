@@ -4762,11 +4762,13 @@
         "section": "Art. 12"
       },
       "discriminant": "general_and_sales",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement authorized 0.85% dues with general and sales-representative distinct wage bases and revocation; add test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_food_dues"
+      ],
+      "remediation": "Apply 0.85% to base pay, contingency and seniority before absence deductions. Count the named 1991 monthly production premium only if already declared as IndividualElement code production_premium_1991, and omit it for sales roles sales_representative or travelling_salesperson. The sales-specific salary grid is not bundled. For declared EmployerProfile.subsector saccarifero use the sugar annex instead; otherwise use the general rule. Delegation validity and revocation are caller facts."
     },
     {
       "id": "union_dues_sugar_0_8pct_inps",
@@ -4777,11 +4779,13 @@
         "section": "Sugar special Art. 12"
       },
       "discriminant": "sugar_0_8pct_inps",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement union_dues/sugar_0_8pct_inps per Sugar special Art. 12, reconcile existing bundle and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_sugar_dues"
+      ],
+      "remediation": "Apply 0.85% to base pay, contingency and seniority before absence deductions. Count the named 1991 monthly production premium only if already declared as IndividualElement code production_premium_1991, and omit it for sales roles sales_representative or travelling_salesperson. The sales-specific salary grid is not bundled. For declared EmployerProfile.subsector saccarifero use the sugar annex instead; otherwise use the general rule. Delegation validity and revocation are caller facts."
     },
     {
       "id": "union_dues_sugar_signed_delegation",
@@ -4792,11 +4796,13 @@
         "section": "Sugar annex 1"
       },
       "discriminant": "sugar_signed_delegation",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement union_dues/sugar_signed_delegation per Sugar annex 1, reconcile existing bundle and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_sugar_dues"
+      ],
+      "remediation": "Apply 0.85% to base pay, contingency and seniority before absence deductions. Count the named 1991 monthly production premium only if already declared as IndividualElement code production_premium_1991, and omit it for sales roles sales_representative or travelling_salesperson. The sales-specific salary grid is not bundled. For declared EmployerProfile.subsector saccarifero use the sugar annex instead; otherwise use the general rule. Delegation validity and revocation are caller facts."
     },
     {
       "id": "union_leave_assembly_six_hours",

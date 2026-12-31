@@ -92,6 +92,15 @@ class UnionDues(BaseModel):
             and the individual elements included (Terme art. 69 V: "non potrà
             essere inferiore all'1% della retribuzione globale di fatto"), in
             place of the base salary; ``allowances`` is then empty.
+        paid_gross: Use earnings actually paid, less unpaid absences.
+        requires_pay: Do not withhold or carry dues when gross pay is zero.
+        level_bases: Dated tabular dues bases when the payroll table bundles
+            other components. Use the same paid fraction as the salary.
+        seniority: Include paid seniority increments in the table base.
+        floor: A stated amount may raise but not lower the calculated dues.
+        role_excluded_allowance: A named allowance omitted for excluded roles.
+        excluded_roles: Roles that omit ``role_excluded_allowance``.
+        inps_rates: Rates on the contribution base by declared subsector.
         provenance: Source of the clause, when no ``rate`` carries it.
     """
 
@@ -103,4 +112,12 @@ class UnionDues(BaseModel):
     allowances: tuple[str, ...] = ()
     reference_allowances: bool = False
     whole_pay: bool = False
+    paid_gross: bool = False
+    requires_pay: bool = False
+    level_bases: dict[str, TimeSeries] = {}
+    seniority: bool = False
+    floor: bool = False
+    role_excluded_allowance: str | None = None
+    excluded_roles: frozenset[str] = frozenset()
+    inps_rates: dict[str, TimeSeries] = {}
     provenance: RuleProvenance | None = None

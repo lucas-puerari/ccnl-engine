@@ -3518,11 +3518,13 @@
         "section": "Art. 5"
       },
       "discriminant": "Monthly deduction on signed delegation at 1% of all pay elements.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_union_dues_1pct_all",
-      "calculation": "2020_union_dues_1pct_all",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed 2020 Art. 5 p. 11 requires 1% of all pay elements on delegation. Add a union dues base sourced from eligible posted earnings, not the contractual monthly gross amount, so variable pay is included."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_wood_dues"
+      ],
+      "remediation": "Use posted gross earnings less unpaid absences, including variable pay and actual proration, on monthly runs. The November 2026 fee for eligible nonmembers and earlier company collection schedules are separate."
     },
     {
       "id": "union_dues_delegated_monthly_2016",

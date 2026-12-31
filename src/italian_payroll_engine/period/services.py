@@ -126,6 +126,7 @@ def calculate_period(
         owed_by_worker(events.totals.decisions),
         board_due(events.totals.decisions),
         fine_due(events.totals.decisions),
+        inps_base=amounts.inps_base(ctx.monthly_gross + events.totals.inps_base),
     )
     result = assemble_result(
         ctx, events, amounts, recoveries, posted, decisions, bundle_version

@@ -24,11 +24,14 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.models import (
     BaseSalaryEarning,
     FixedAllowanceEarning,
+    SeniorityEarning,
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _sum_ledger
 from italian_payroll_engine.personal_withholding.net.services import (
     NetDeduction,
     withhold_from_net,
@@ -136,7 +139,13 @@ def _in_force(ctx: RunContext) -> UnionDues | None:
     return dues if (day.year, day.month) >= (start.year, start.month) else None
 
 
-def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
+def union_dues_due(
+    ctx: RunContext,
+    items: Iterable[PayItem],
+    *,
+    paid_gross: Decimal = _ZERO,
+    inps_base: Decimal = _ZERO,
+) -> Decimal | None:
     """Return the union dues the run withholds.
 
     Returns:
@@ -150,17 +159,63 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
     dues, stated = _in_force(ctx), ctx.request.union_dues_amount
     if dues is None:
         return _ZERO
-    if stated is not None:
+    if dues.requires_pay and paid_gross <= 0:
+        return _ZERO
+    if stated is not None and not dues.floor:
         return money(stated)
+    calculated = _calculated(ctx, dues, tuple(items), paid_gross, inps_base)
+    if calculated is None or stated is None:
+        return calculated
+    return max(calculated, money(stated))
+
+
+def _calculated(
+    ctx: RunContext,
+    dues: UnionDues,
+    items: tuple[PayItem, ...],
+    paid_gross: Decimal,
+    inps_base: Decimal,
+) -> Decimal | None:
+    """Price the agreement's base, or leave a delegation-only amount unknown."""
+    day = ctx.contract.tctx.competence
+    if dues.inps_rates:
+        sector = ctx.request.employer.subsector or ""
+        if sector in dues.inps_rates:
+            return money(_table(dues.inps_rates[sector], day) * inps_base)
     if dues.rate is None:
         return None
-    day = ctx.contract.tctx.competence
-    rate = dues.rate.period_at(day)
-    if rate is None or rate.value is None:
+    rate = _table(dues.rate, day)
+    if not rate:
         return _ZERO
+    if dues.paid_gross:
+        return money(rate * max(_ZERO, paid_gross))
     if dues.whole_pay:
-        return money(Decimal(rate.value) * ctx.monthly_gross)
-    return money(Decimal(rate.value) * _table_base(ctx, dues, tuple(items), day))
+        return money(rate * ctx.monthly_gross)
+    return money(rate * _table_base(ctx, dues, items, day))
+
+
+def _paid_components(
+    ctx: RunContext, dues: UnionDues, items: tuple[PayItem, ...]
+) -> Decimal:
+    """Sum the eligible fixed components and any seniority increments."""
+    codes = frozenset(dues.allowances)
+    if dues.excluded_roles and dues.excluded_roles.intersection(
+        ctx.request.held_roles or ()
+    ):
+        codes -= {dues.role_excluded_allowance}
+    extras = sum(
+        (
+            i.amount
+            for i in items
+            if isinstance(i, FixedAllowanceEarning) and i.allowance_code in codes
+        ),
+        _ZERO,
+    )
+    if dues.seniority:
+        extras += sum(
+            (i.amount for i in items if isinstance(i, SeniorityEarning)), _ZERO
+        )
+    return extras
 
 
 def _table_base(
@@ -175,25 +230,25 @@ def _table_base(
     now = _table(salary, day)
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
     reference = dues.reference.on(day)
-    base = paid * _table(salary, reference) / now if now else _ZERO
+    table = (
+        dues.level_bases.get(ctx.contract.level.code, salary)
+        if dues.level_bases
+        else salary
+    )
+    base = paid * _table(table, reference) / now if now else _ZERO
     if dues.reference_allowances:
         return base + (
             paid * _reference_allowances(ctx, dues, reference) / now if now else _ZERO
         )
-    extra = sum(
-        (
-            i.amount
-            for i in items
-            if isinstance(i, FixedAllowanceEarning)
-            and i.allowance_code in dues.allowances
-        ),
-        _ZERO,
-    )
-    return base + extra
+    return base + _paid_components(ctx, dues, items)
 
 
 def post_union_dues(
-    ctx: RunContext, items: Iterable[PayItem], entries: tuple[LedgerEntry, ...]
+    ctx: RunContext,
+    items: Iterable[PayItem],
+    entries: tuple[LedgerEntry, ...],
+    *,
+    inps_base: Decimal = _ZERO,
 ) -> UnionDuesPostings:
     """Withhold the union dues of the run from the net pay ``entries`` leave.
 
@@ -202,7 +257,10 @@ def post_union_dues(
         cover and the decision of the dues; all empty when none is due, and
         the issue alone when the amount of the delegation is not stated.
     """
-    due = union_dues_due(ctx, items)
+    gross = _sum_ledger(entries, AccountKind.CASH_EARNINGS) - _sum_ledger(
+        entries, AccountKind.EMPLOYEE_DEDUCTIONS
+    )
+    due = union_dues_due(ctx, items, paid_gross=gross, inps_base=inps_base)
     if due is None:
         return (), (), (_AMOUNT_ISSUE,), ()
     if not due:
