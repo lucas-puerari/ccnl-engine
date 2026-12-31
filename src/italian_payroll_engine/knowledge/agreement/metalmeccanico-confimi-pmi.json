@@ -2752,7 +2752,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "4850e887563acc62285b408a19a069948a2b3bcce907897cb0b8ca631453b214",
+    "source_hash": "64cd6d831351eb6fdd7871b30b4e06b6e7b1e5ae81c45407c7aeb253c5e13537",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3668,7 +3668,36 @@
           "verification_status": "unverified",
           "effective_from": "2025-10-28"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-metalmeccanici-pmi-confimi-2016",
+                "title": "CCNL Metalmeccanici PMI Confimi Impresa Meccanica, testo 2016 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-2016-Metalmeccanici-PMI-Confimi.pdf",
+                "published_on": "2016-01-01",
+                "sha256": "842c80dd4c5eed9ed9600ffcafe90f57c8113e9e6ef8fc93f021e8f09e44c0a4"
+              },
+              "section": "Art. 34",
+              "page": "113",
+              "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "General hourly consolidated minimum, seniority, merit and other monthly compensation."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",

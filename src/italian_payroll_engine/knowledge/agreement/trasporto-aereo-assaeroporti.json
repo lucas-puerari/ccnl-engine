@@ -5307,7 +5307,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
-    "source_hash": "564a8b8c711a1c96312e8d195ee0b507ab1850d286fa0f2435c32db5e12503e4",
+    "source_hash": "2de36c23dc43a3707e378ca5ecf82c997d0be474fcfec9b5dee10bdbfb7382fa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5916,7 +5916,40 @@
           "verification_status": "unverified"
         },
         "note": "The G19(1) monthly comparator is divided by 26 or 173 respectively. This defines quotas; a general clause expressly authorizing an unpaid-day deduction was not found. Keep daily posting gated pending independent reading."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025",
+                "title": "CCNL Parte Specifica Gestori Aeroportuali 2025-2027",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "section": "Arts. G28(1) and G19(1)",
+              "page": "40",
+              "quote": "1. Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1) dell'art. G19 viene divisa per 26."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Actual salary including seniority, merit and excess above minimum, plus contingency; no Art. G19(2) additional allowances."
+          },
+          "base_excluded": [
+            "CONTRIBUTO_DPI",
+            "EDR",
+            "IND_MANEGGIO_DENARO"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",

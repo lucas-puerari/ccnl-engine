@@ -4875,7 +4875,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "a7cc8c5186fb421fe072e3b70fbc512ed8b19e196b69f372c75c9137eb6c5ed3",
+    "source_hash": "be7b36b19eda43b939480a69b9bb2c542e7fefb49fd5a1421d931d47d968370b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6374,6 +6374,35 @@
               "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
             },
             "note": "The caller gives the reason to the days within the CCNL limit: three days a year for each child of at most 4 years, that is until the day before the fifth birthday, each child apart (maintainer decision of 2026-12-07, general criterion 1: the reading that covers more days)."
+          }
+        }
+      ],
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "section": "Art. 38",
+              "page": "112",
+              "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "General hourly consolidated minimum, seniority, merit and other monthly compensation."
           }
         }
       ]

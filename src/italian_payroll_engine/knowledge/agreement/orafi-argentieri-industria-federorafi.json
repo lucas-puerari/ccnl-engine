@@ -2856,7 +2856,7 @@
     "effective_from": "2022-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
-    "source_hash": "01343b31a252c302eb47908857768f115c7f5fbc285d987c2563b8a685653708",
+    "source_hash": "14f6e6abc03df9ec882227bddd621109618fea079ae6b108d4747daf49ffd105",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3514,7 +3514,36 @@
           "effective_from": "2022-06-01"
         },
         "transformation": "The ordinary hourly divisor is 173; Part I pays worked or contractually due hours, so a candidate unpaid day is its scheduled hours times that hourly quota. No general unpaid-day posting clause was found; do not extend Part I to Parts II and III. Their hourly divisor is not itself a daily deduction. The Sunday holiday 1/26 is not a general unpaid-day divisor. Preserve the existing daily fallback while derived. Renewals of 2021 and 2026 do not replace these articles."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "orafi-2017",
+                "title": "CCNL 18 maggio 2017",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+                "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b",
+                "published_on": "2017-05-18"
+              },
+              "section": "Part II, Art. 5 and Part III, Art. 4",
+              "page": "86, 88",
+              "quote": "La retribuzione oraria viene determinata sulla base del divisore 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Use the general hourly quota for Parts II and III. Part I already uses 173 under Art. 3."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "24",

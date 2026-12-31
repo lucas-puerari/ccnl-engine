@@ -3278,7 +3278,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "ec894d5cc24ef579f8d2344e3b2472f5f8444cce68791601e27e8a1cf845cb94",
+    "source_hash": "a4cfe608bb3e84ee8e0b0b796b9fd0cb0ff85de222f27d1fec6873e08fc42fdc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3848,7 +3848,38 @@
           "effective_from": "2025-05-22"
         },
         "note": "Art. 68 limits the base to point 1.1 and point 1.2(d). A general unpaid-day posting clause was not located. Any use for a deduction must exclude other remuneration."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "orsa-2025",
+                "title": "CCNL Mobilità/Area AF del 22 maggio 2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "section": "Art. 68(6) (PDF page)",
+              "page": "117",
+              "quote": "La retribuzione giornaliera e oraria si ottiene dividendo rispettivamente per 26 e per 160 la retribuzione mensile determinata dagli elementi retributivi di cui al punto 1.1, ed alla lettera d) del punto 1.2 del presente articolo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Contractual minimum, seniority, pensionable personal allowances and professional salary only."
+          },
+          "base_excluded": [
+            "IND_FUN"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "30",

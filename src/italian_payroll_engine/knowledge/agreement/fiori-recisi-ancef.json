@@ -2062,7 +2062,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "6928d0bd9c448ebbed1ebcae4200bd890b7a18fd2df079efab4440c3f889ad16",
+    "source_hash": "2f44d7f25f8694884cf3ed9d77654c1595cf4f43a0c8e8f21ee9ece4cf79b8f4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2418,7 +2418,36 @@
           "verification_status": "unverified",
           "effective_from": "2023-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-167753-fiori-recisi",
+                "title": "CCNL Fiori recisi ANCEF 2023, testo depositato al CNEL (accordo 167753)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753",
+                "sha256": "92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463"
+              },
+              "section": "Art. 45",
+              "page": "26",
+              "quote": "La quota oraria si ottiene con il divisore 170; il valore giornaliero si ottiene con il divisore 26."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Use the daily quota of actual monthly pay, including continuing remuneration; no disciplinary fine."
+          },
+          "base_excluded": []
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",

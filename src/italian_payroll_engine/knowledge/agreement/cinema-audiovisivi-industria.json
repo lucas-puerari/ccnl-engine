@@ -2757,7 +2757,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "974590bba683f5b9982b202d12106570ef2b7e7bbf54718b599faf1f0a020aed",
+    "source_hash": "fdc2e8b09ceb167116a541cb41b0d7567bdbe1eb054e17d0dd1fdbd5b456befe",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -4629,7 +4629,36 @@
           "verification_status": "unverified",
           "effective_from": "2025-07-23"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "anica-ccnl-cineaudiovisivo-2025",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "published_on": "2025-07-23",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "section": "Common part, Arts. 24 and 25 (PDF page)",
+              "page": "22",
+              "quote": "La retribuzione oraria si ottiene dividendo per 173 la retribuzione mensile di cui all'art. 24 del presente CCNL."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "General hourly quota on monthly salary, seniority, superminimum and continuing compensation."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -5327,6 +5356,59 @@
             "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-injury-top-up"
           }
         }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
+              "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
+              "kind": "tabella_retributiva",
+              "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+            },
+            "section": "Divisore giornaliero 26 (industria)"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-09-18T12:00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-23"
+          }
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "divisor": 173,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anica-ccnl-cineaudiovisivo-2025",
+                  "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                  "published_on": "2025-07-23",
+                  "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+                },
+                "section": "Unified text, Art. 1(b) (PDF page)",
+                "page": "48",
+                "quote": "verrà detratta per ogni ora non lavorata una quota oraria pari ad 1/173° della retribuzione mensile di cui all'art. 24 della Parte Comune per ogni ora non lavorata."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+                "verification_status": "unverified"
+              },
+              "transformation": "Express hourly deduction on the same Art. 24 base."
+            }
+          }
+        ]
       }
     }
   }

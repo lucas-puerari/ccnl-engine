@@ -3688,7 +3688,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "source_hash": "4f21180306f86f2b31986f5c0fcf3ee2c7ff29442419ee278aa7cd93234b72db",
+    "source_hash": "ec6a350a93c639204d874dfa762d62354bb1ca35029c0ddfbffda951b91fc000",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4325,7 +4325,36 @@
           "effective_from": "2023-12-04",
           "verification_status": "unverified"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+                "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+                "published_on": "2023-12-04"
+              },
+              "section": "Art. 44, impiegati (PDF page)",
+              "page": "64",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173, fermo restando quanto stabilito all'art. 75 della Parte operai."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Use the normal hourly conversion except for the operai month-hours rule."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",

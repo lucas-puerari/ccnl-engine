@@ -20222,7 +20222,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "82693990e069213d4acee8605b38f2683511b5a124aa4735851b5e34edd315cc"
+    "source_hash": "3ec9f3042209c49268d6c1fdee568016883a870cfe9b0345aaa31a7d7120c3a6"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21808,6 +21808,47 @@
           },
           "divisor": "25",
           "reason": "unpaid_permit"
+        },
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b132-135749",
+                "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                "pages": [
+                  "63",
+                  "64",
+                  "69",
+                  "71",
+                  "72",
+                  "79",
+                  "80",
+                  "109",
+                  "110",
+                  "111",
+                  "159",
+                  "161"
+                ],
+                "jurisdiction": "it"
+              },
+              "section": "Art. 28 (PDF page)",
+              "page": "100",
+              "quote": "la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "For ordinary missed hours use the minimum (including organizational allowance where applicable), seniority, individual element, superminimum and contingency where applicable. Keep Art. 48 for unpaid permits only."
+          }
         }
       ]
     },
@@ -22961,6 +23002,35 @@
               }
             },
             "divisor": "173",
+            "excluded_roles": [
+              "qualifica_speciale"
+            ]
+          },
+          {
+            "method": "hours",
+            "divisor": 173,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-192160",
+                  "title": "CCNL Vetro, signed coordinated text 21 May 2024 (CNEL 192160)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+                },
+                "section": "Art. 29(b), group 3 (PDF page)",
+                "page": "96",
+                "quote": "Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale, saranno calcolate in base alla retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+                "verification_status": "unverified"
+              },
+              "transformation": "Group 3 ordinary hours not worked or paid are deducted at the Art. 28 hourly rate, on the monthly elements. Do not infer this group for an unknown role or the special classification. Keep Art. 48 for unpaid permits only."
+            },
             "excluded_roles": [
               "qualifica_speciale"
             ]

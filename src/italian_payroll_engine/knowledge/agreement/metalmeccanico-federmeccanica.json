@@ -4566,7 +4566,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
-    "source_hash": "f6d3df0b0b92e15c27084448bbdd85b106de0efaf19b98f0a48c5a768898942c",
+    "source_hash": "e20ee0884157622ff57bc1ce2cfa98c28746ad8d545c79de93572caaedc8b9ed",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -6245,6 +6245,34 @@
               "verified_at": "2026-12-23T15:52:24Z",
               "review_id": "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness"
             }
+          }
+        }
+      ],
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federmeccanica-2021-02-05",
+                "title": "CCNL Metalmeccanici Federmeccanica-Assistal 5 febbraio 2021 (testo FIOM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+                "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+              },
+              "section": "Section IV, Title IV, Art. 3",
+              "page": "169",
+              "quote": "La retribuzione oraria dei lavoratori ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi eventualmente fissati a mese."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "General hourly minimum, seniority, merit and other monthly compensation; not the Sunday holiday quota."
           }
         }
       ]
