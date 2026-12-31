@@ -34,7 +34,7 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_former_second_area_uses_the_preserved_mission_band(
     population: int, ordinary: str, preserved: str
 ) -> None:
-    """One full day pays the exact old annex 7 rate, not the unified rate."""
+    """Six full days pay six times the old annex 7 rate, not the unified one."""
     trip = TravelAllowanceEvent(
         date(2026, 3, 9),
         days=6,
@@ -52,7 +52,7 @@ def test_former_second_area_uses_the_preserved_mission_band(
         )
         assert [
             i.amount for i in result.pay_items if i.kind == "travel_allowance_item"
-        ] == [Decimal(expected)]
+        ] == [Decimal(expected) * 6]
 
 
 def test_former_second_area_uses_the_preserved_notice() -> None:
