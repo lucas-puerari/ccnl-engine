@@ -24,17 +24,29 @@ import re
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from italian_payroll_engine.agreement.facade import NoteKind
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.parental.handlers import (
+    PARENTAL_INCOME_LIMITATION,
+)
+from italian_payroll_engine.assurance.ruleset.services import (
+    PROVISIONAL_INPS_RULESET,
+    PROVISIONAL_RULESET,
+)
 from italian_payroll_engine.bundle.loaders import resources
+from italian_payroll_engine.catalog import supported_tax_years
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import HOLDING
 from italian_payroll_engine.limitation.scope.models import LimitationTrigger
 from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
+from italian_payroll_engine.sector.loaders import load_year_rules
 from scripts.provenance import rules as payable_rules
 from scripts.provenance.reference_case import check as reference_cases
 from scripts.provenance.reference_case.generated import is_generated
@@ -43,6 +55,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.limitation.models import ModelLimitation
 
 ROOT = Path(__file__).resolve().parents[3]
 TRUST_DIR = ROOT / "docs" / "trust"
@@ -131,33 +144,86 @@ def _reference_case_counts() -> dict[str, str]:
     }
 
 
-def _limitation_counts(ccnls: list[CCNL]) -> dict[str, str]:
-    """Render the simplification notes and the limitation registry counts.
+def _path_years(ccnls: list[CCNL], years: tuple[int, ...]) -> dict[str, set[int]]:
+    """Find when the bundle's year-specific engine paths can be taken.
+
+    Returns:
+        The tax or competence years with provisional rules or a missing minimum.
+    """
+    sectors = {ccnl.meta.tax_sector for ccnl in ccnls}
+    rules = [load_year_rules(year, sector, 1) for year in years for sector in sectors]
+    minima = load_insured_absence_rates().parental.minimum_pension_yearly
+    return {
+        PROVISIONAL_RULESET: {
+            r.year for r in rules if r.ruleset is not None and r.ruleset.provisional
+        },
+        PROVISIONAL_INPS_RULESET: {
+            r.year
+            for r in rules
+            if r.inps_ruleset is not None and r.inps_ruleset.provisional
+        },
+        PARENTAL_INCOME_LIMITATION: set(years) - minima.keys(),
+    }
+
+
+def _limitation_effect(
+    lim: ModelLimitation, year: int, first_year: int, path_years: set[int] | None
+) -> str:
+    """Classify a holding limit by when it can first block a payslip.
+
+    Returns:
+        The effect marker suffix.
+    """
+    scope = lim.applies_when
+    start = max(scope.effective_from or date.min, date(first_year, 1, 1))
+    end = scope.effective_until or date.max
+    if (
+        start >= end
+        or not lim.blocks
+        or scope.trigger is LimitationTrigger.OUTSIDE_INPUT
+    ):
+        return "none"
+    if path_years is not None:
+        eligible = {y for y in path_years if start.year <= y and date(y, 1, 1) < end}
+        if year in eligible:
+            return "current"
+        if any(y > year for y in eligible):
+            return "later"
+        return "past" if eligible else "none"
+    if start.year > year:
+        return "later"
+    return "past" if end <= date(year, 1, 1) else "current"
+
+
+def _limitation_counts(ccnls: list[CCNL], year: int) -> dict[str, str]:
+    """Render the holding limits and their potential effect on payslips.
 
     Returns:
         Snippets keyed by marker name.
     """
-    notes = [
-        note
-        for ccnl in ccnls
-        for note in ccnl.coverage.notes
-        if note.kind is NoteKind.SIMPLIFICATION
-    ]
-    impact = Counter(str(note.monetary_impact) for note in notes)
+    years = supported_tax_years()
+    paths = _path_years(ccnls, years)
     registry = [
         *load_engine_limitations(),
         *(lim for ccnl in ccnls for lim in ccnl.limitations),
     ]
-    triggers = Counter(lim.applies_when.trigger for lim in registry)
+    effects = Counter(
+        _limitation_effect(lim, year, min(years), paths.get(lim.id))
+        for lim in registry
+        if lim.status in HOLDING
+    )
     return {
-        "simplification-notes": str(len(notes)),
-        "simplification-yes": str(impact["yes"]),
-        "simplification-unknown": str(impact["unknown"]),
-        "simplification-no": str(impact["no"]),
-        "limitations-total": str(len(registry)),
-        "limitations-engine": str(len(load_engine_limitations())),
-        "limitations-outside-input": str(triggers[LimitationTrigger.OUTSIDE_INPUT]),
-        "limitations-owed": str(triggers[LimitationTrigger.OWED]),
+        "limitations-year": str(year),
+        "limitations-holding": str(effects.total()),
+        **{
+            f"limitations-{key}": str(effects[key])
+            for key in ("current", "later", "none")
+        },
+        "limitations-past": (
+            f" Limiti che valgono solo per anni precedenti: {effects['past']}."
+            if effects["past"]
+            else ""
+        ),
     }
 
 
@@ -172,7 +238,7 @@ def bundle_counts() -> dict[str, str]:
         **_readiness_counts(ccnls),
         **_provenance_counts(payable_rules.inventory()),
         **_reference_case_counts(),
-        **_limitation_counts(ccnls),
+        **_limitation_counts(ccnls, datetime.now(ZoneInfo("Europe/Rome")).year),
     }
 
 

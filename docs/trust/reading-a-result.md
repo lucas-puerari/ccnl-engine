@@ -101,9 +101,9 @@ Il bundle contiene <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> re
 
 ## Limiti del modello { #model-limitations }
 
-Leggi `result.assurance.limitations` e `result.blockers`, poi le note del [contratto](../contracts/index.md). Un limite aperto applicabile con impatto monetario blocca; i limiti generali del motore sono separati dalle note del CCNL.
+Restano <!-- trust:limitations-holding -->26<!-- /trust:limitations-holding --> limiti. Di questi, <!-- trust:limitations-current -->7<!-- /trust:limitations-current --> possono bloccare un cedolino calcolato con le regole del <!-- trust:limitations-year -->2026<!-- /trust:limitations-year -->, <!-- trust:limitations-later -->16<!-- /trust:limitations-later --> contano solo dagli anni successivi e <!-- trust:limitations-none -->3<!-- /trust:limitations-none --> non bloccano alcun calcolo.<!-- trust:limitations-past --><!-- /trust:limitations-past -->
 
-Il registro contiene <!-- trust:limitations-total -->203<!-- /trust:limitations-total --> limiti, di cui <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine --> generali. <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed --> riguardano importi dovuti in ogni esecuzione applicabile; <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input --> fatti che la richiesta non può esprimere. Il bundle registra <!-- trust:simplification-notes -->213<!-- /trust:simplification-notes --> semplificazioni: <!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> con impatto monetario, <!-- trust:simplification-unknown -->57<!-- /trust:simplification-unknown --> incerto, <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> senza impatto. Per un'esecuzione usa i suoi blocchi, non questi totali.
+Il risultato elenca i limiti che riguardano quel cedolino in `result.assurance.limitations` e i motivi di blocco in `result.blockers`. Per le clausole non ancora lette, consulta la [completezza dei contratti](completeness.md).
 
 ## Modalità simulazione e operativa { #simulation-and-operational-modes }
 
