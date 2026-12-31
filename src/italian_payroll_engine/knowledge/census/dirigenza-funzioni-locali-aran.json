@@ -2150,7 +2150,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Exclude occupational injury from ordinary sickness comporto."
+      "remediation": "Art. 22(5)-(6), PDF p. 32, forbids merging injury with sickness. Implement a separate injury protection clock to certified recovery, capped under Art. 20(1)-(2) at 18 months plus up to 18 more on a granted grave-case extension. Apply the 60-day advance communication in the 2019-2021 CCNL Art. 15(2). After the applicable cap there is no employer pay, up to EUR 129.50 per day before insurer offset on EUR 3,885.07 monthly pay at the declared thirtieth."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2165,7 +2165,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay full salary during certified injury until cure within statutory job-preservation periods; result pay if evaluable."
+      "remediation": "Art. 22(1)-(2), PDF p. 31, pays full Art. 20(10)(a) compensation, including waiting days and result pay only when evaluable. Select the payer by the actual insurance regime, including Ministry-used secretaries under c. 7 and local police under c. 8, not worker level. Model qualifying in-transit injuries and the PTA pay basis. At a EUR 100 target, employer pay is EUR 40 with EUR 60 ordinary INAIL versus EUR 100 if State management has no offset."
     }
   ]
 }

@@ -1561,7 +1561,7 @@
       "clause": "Art. 22 c. 5",
       "text": 1,
       "page": 32,
-      "quote": "Le assenze di cui al comma 1 del presente articolo non sono cumulabili ai fini del",
+      "quote": "Le assenze di cui al comma 1 del presente articolo non sono cumulabili ai fini del\ncalcolo del periodo di comporto con le assenze per malattia di cui all’art. 20.",
       "requirement_ids": [
         "workplace_injury_distinct_comporto"
       ]
@@ -1572,7 +1572,7 @@
       "clause": "Art. 22 cc. 1-2",
       "text": 1,
       "page": 31,
-      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a).",
+      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a). La\nretribuzione di risultato, ivi compresi i compensi previsti da specifiche disposizioni di\nlegge per incentivare l’attività di dirigenti, di dirigenti amministrativi, tecnici e\nprofessionali o dei segretari, compete nella misura in cui l’attività svolta risulti\ncomunque valutabile a tale fine;",
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
