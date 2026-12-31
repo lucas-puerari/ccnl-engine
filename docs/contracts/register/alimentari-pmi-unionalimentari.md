@@ -10,7 +10,7 @@
 | **Lavoratori** | 31.744 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 6 su 133 |
+| **Clausole con risposta** | 6 su 135 |
 
 [← Scheda del contratto](../alimentari-pmi-unionalimentari.md)
 

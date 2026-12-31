@@ -62,14 +62,20 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 0 | 18 | 2 livelli sotto |
     | 18 | fine | un livello sotto |
 
+??? note "Per i livelli 1, 2, 3: professional levels one to three"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Inquadramento e apprendistato: 1 clausola, 0 calcolate"
+??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Retribuzione degli apprendisti | Art. 10 | non ancora calcolata |
+    | Retribuzione degli apprendisti | Art. 10 | calcolata, lettura da confermare |
 
 ??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

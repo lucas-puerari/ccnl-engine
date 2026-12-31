@@ -8,7 +8,7 @@
 | **Codice CNEL** | E018 |
 | **Ultimo rinnovo** | 28 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 133 |
+| **Clausole con risposta** | 6 su 135 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -110,7 +110,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | art. 50 | calcolata, lettura da confermare |
     | Scatti di anzianità | art. 50, panificazione | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 10 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | art. 14, apprenticeship qualification | non ancora calcolata |
@@ -122,6 +122,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Categoria di inquadramento (2 clausole) | art. 21 | non ancora calcolata |
     | Categoria di inquadramento | art. 8, stagionali | non ancora calcolata |
     | Categoria di inquadramento | art. 9 | non ancora calcolata |
+    | Retribuzione degli apprendisti | Point 3, Art. 43 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Point 4, Art. 45 | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

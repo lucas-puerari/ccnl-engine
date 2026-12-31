@@ -69,7 +69,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 9 clausole, 5 calcolate"
+??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 27 | non ancora calcolata |
@@ -79,7 +79,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 38 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 18 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 29, text lines 2613-2644 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

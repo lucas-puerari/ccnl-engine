@@ -79,8 +79,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Scatti e premi di anzianità: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Scatti di anzianità | Art. 24 | calcolata, lettura da confermare |
     | Scatti di anzianità (6 clausole) | Parte II, Art. 24 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
-    | Scatti di anzianità (3 clausole) | Parte II, Art. 24 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Parte II, Art. 24 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

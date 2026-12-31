@@ -160,7 +160,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    Art. 10: professional levels 4 and 5 regular pay and apprentice sickness waiting days are modelled. The 70% hospital benefit for a stay longer than 15 days and the legacy durations for levels 1 through 3 are not modelled. State actual training progression and completion when prior service counts.
+    Art. 10 pay uses the declared 36-month cap and two 18-month stages at destinations 1 through 3. Levels 4 and 5 keep their ordinary tracks. The 70% benefit for a stay longer than 15 days remains unmodelled. State actual completion and eligible prior training.
 
 ### Di tutto il motore
 
