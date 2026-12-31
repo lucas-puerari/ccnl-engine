@@ -4413,7 +4413,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "b0bcc2c918ef49f7161ff622ad96c590f30ddad73f489ae1225107a88e168064",
+    "source_hash": "349d7f483ae772fdbf71414c0a5d523944a1e3410f307a318a85edb472093354",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5083,24 +5083,57 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-68-ceramica-2014",
+              "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+              "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+              "published_on": "2014-07-28"
+            },
+            "page": "124",
+            "section": "Chapter VII, Art. 66",
+            "quote": "retribuzione mensile per ciascuna delle ore non lavorate."
+          },
+          "transformation": "Deduct 1/173 of monthly actual pay per scheduled unpaid hour, normally eight hours for a full working day on a forty-hour five-day schedule. The 2020 commission for locally agreed hours unlike forty did not supply a replacement. The 2024 renewal did not replace this article.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:16:29.723413+00:00",
+            "effective_from": "2014-07-28",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ceramica-industria-confindustria",
-            "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
           },
-          "section": "Divisore giornaliero 26 (industria ceramica)"
+          "page": "124",
+          "section": "Chapter VII, Art. 66",
+          "quote": "retribuzione mensile per ciascuna delle ore non lavorate."
         },
+        "transformation": "Deduct 1/173 of monthly actual pay per scheduled unpaid hour, normally eight hours for a full working day on a forty-hour five-day schedule. The 2020 commission for locally agreed hours unlike forty did not supply a replacement. The 2024 renewal did not replace this article.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-22"
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:16:29.723413+00:00",
+          "effective_from": "2014-07-28",
+          "verification_status": "unverified"
         }
       }
     },
@@ -5117,29 +5150,55 @@
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ceramica-ccnl-2014",
-            "title": "CCNL Ceramica, 28 luglio 2014 (archivio CNEL)",
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
             "kind": "cnel",
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
-            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
           },
-          "page": "103",
-          "section": "Capitolo VII, Art. 36 - Ferie",
-          "quote": "I periodi di ferie saranno i seguenti: Lavoratori con anzianità di servizio - fino a 10 anni: 4 settimane; - oltre | 10 anni: 5 settimane."
+          "page": "22, 103",
+          "section": "Part V and Chapter VII Art. 36",
+          "quote": "il periodo previsto dal CCNL dovrà essere riproporzionato"
         },
-        "transformation": "Capitolo VII (ceramica sanitaria e stoviglieria, the industries governed by the chimica CCNL until 13 March 2008): 20 days, 25 beyond 10 years of service (from 120 months); the definitive extract of the 2016 renewal (p. 32) repeats the scale.",
+        "transformation": "Ordinary base is four or five weeks by seniority under Art. 36; prorate the vertical part-time days using the declared week. Horizontal part time keeps its duration. The clause covers ex-festivity but this option addresses annual leave only.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:16:29.723419+00:00",
           "effective_from": "2014-07-28",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-19-ai-ceramica-cap7-funds-leave"
+          "verification_status": "unverified"
+        }
+      },
+      "vertical_week_prorated": true,
+      "ferie_accrual": {
+        "month_credit": "whole_month",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-68-ceramica-2014",
+              "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+              "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+              "published_on": "2014-07-28"
+            },
+            "page": "103",
+            "section": "Chapter VII Art. 36, accrual",
+            "quote": "spetteranno tanti dodicesimi delle ferie stesse quanti sono i mesi compiuti di servizio prestato."
+          },
+          "transformation": "Accrue regular annual leave in twelfths of completed months. The separate more-than-fifteen-day rounding for termination indemnity needs a distinct settlement option.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:16:29.723419+00:00",
+            "effective_from": "2014-07-28",
+            "verification_status": "unverified"
+          }
         }
       }
     },
@@ -5217,7 +5276,8 @@
           "effective_from": "2014-07-28"
         },
         "note": "Unchanged by the renewals of 2016 (Uiltec FVG text, pp. 20-21) and 2020; the 2024 renewal amends letter b) only. Not modelled: the treatment up to the end of the notice of a worker who falls ill after being dismissed."
-      }
+      },
+      "daily_divisor_method": "by_26"
     },
     "parental_hourly": {
       "provenance": {
@@ -5934,6 +5994,112 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-ceramica-sanitaria-stoviglieria-confindustria-maternity-top-up"
           }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-68-ceramica-2014",
+              "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+              "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+              "published_on": "2014-07-28"
+            },
+            "page": "61-62",
+            "section": "Art. 38",
+            "quote": "alla retribuzione di fatto netta per i primi 3 mesi;"
+          },
+          "transformation": "Top up recognized INAIL to full actual net pay for 3, 4 or 6 calendar months after the paid accident day. Read durante l’interruzione in favour of full waiting pay, without reducing the statutory minimum. Do not advance until the individual delegation, exemption and guarantee of reimbursement within 60 days after claim closure can be declared. Job protection through certified recovery is separate. 2016, 2020 and 2024 did not replace Art. 38.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:16:29.723292+00:00",
+            "effective_from": "2014-07-28",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
+          },
+          "page": "54",
+          "section": "Art. 26",
+          "quote": "un utile di cottimo non inferiore al 4%"
+        },
+        "transformation": "For level F, without IPO, the eligible individual floor is 4% of the hourly minimum. Other levels require inclusion of IPO in the base and their minimum is not inferred. The three-month tariff settling does not itself specify another rate.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:16:29.723422+00:00",
+          "effective_from": "2014-07-28",
+          "verification_status": "unverified"
         }
       }
     }
