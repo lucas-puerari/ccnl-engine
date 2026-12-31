@@ -46,6 +46,7 @@ def _rules(*, net_basis: bool, rate_of_integration: bool = False) -> SickPayRule
                 full_pay_integration_rate=Decimal(1),
             ),
             holidays=frozenset(),
+            indemnity_additions=None,
         ),
     )
 
