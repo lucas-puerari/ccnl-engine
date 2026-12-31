@@ -47,6 +47,13 @@
         "url": "https://ilccnl.it/ccnl/dirigenti---funzioni-locali/dirigenti---enti-locali-dal-010195",
         "pages": [],
         "published_on": null
+      },
+      {
+        "document_id": "pta-2001-02-22-reduced-hours",
+        "title": "Supplementary CCNL of 22 February 2001, reduced-hours management in the health service",
+        "kind": "amministrazione",
+        "url": "https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf",
+        "sha256": "6d528a617478f98eb6b19256ef312365c9098d0fe812766a42df16245b368cdb"
       }
     ],
     "extraction": {
@@ -190,6 +197,50 @@
           "effective_from": "2007-05-14"
         },
         "note": "ARAN compilation of the CCNL 14 May 2007. Kept in force by the CCNL Area Funzioni Locali 2022-2024, art. 1 c. 11. Dirigenti only: the segretari comunali have art. 105 c. 2 CCNL 17 December 2020, with no fraction rule."
+      }
+    },
+    "individual_elements_whole_at_part_time": {
+      "pta_exclusivity": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "pta-2001-02-22-reduced-hours",
+            "title": "Supplementary CCNL of 22 February 2001, reduced-hours management in the health service",
+            "kind": "amministrazione",
+            "url": "https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf",
+            "sha256": "6d528a617478f98eb6b19256ef312365c9098d0fe812766a42df16245b368cdb"
+          },
+          "page": "6",
+          "section": "Art. 4 c. 6",
+          "quote": "L’indennità di esclusività è percepita per intero"
+        },
+        "transformation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T12:57:13.942606+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "pta_protected_position_addition": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "pta-2001-02-22-reduced-hours",
+            "title": "Supplementary CCNL of 22 February 2001, reduced-hours management in the health service",
+            "kind": "amministrazione",
+            "url": "https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf",
+            "sha256": "6d528a617478f98eb6b19256ef312365c9098d0fe812766a42df16245b368cdb"
+          },
+          "page": "6",
+          "section": "Art. 4 c. 6",
+          "quote": "non è soggetta alle riduzioni del comma 7."
+        },
+        "transformation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T12:57:13.942606+00:00",
+          "verification_status": "unverified"
+        }
       }
     }
   },
@@ -823,7 +874,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "cf2130f1d27490cfaa160b7f503c370e7a34abd0e33af7f44c948123bb311114",
+    "source_hash": "f5243abb1d2d7a127d0fc9e6420feae2726b108b8ca5e4f431e170282892f469",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

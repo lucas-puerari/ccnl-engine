@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.individual.inputs import IndividualElement
     from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
     from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = [
@@ -138,7 +139,10 @@ def with_individual_elements(
         )
         for e in elements
     }
-    levels = tuple(_with(level, elements, dict(amounts), day) for level in ccnl.levels)
+    whole = ccnl.parameters.individual_elements_whole_at_part_time
+    levels = tuple(
+        _with(level, elements, dict(amounts), day, whole) for level in ccnl.levels
+    )
     return ccnl.model_copy(update={"levels": levels})
 
 
@@ -158,7 +162,13 @@ def _with(
     elements: tuple[IndividualElement, ...],
     amounts: dict[str, Decimal],
     day: date,
+    whole_at_part_time: dict[str, RuleProvenance],
 ) -> Level:
+    """Apply individual pay and its classification to one level.
+
+    Returns:
+        The level with its adjusted and individual allowances.
+    """
     allowances = tuple(
         line
         for a in level.fixed_allowances
@@ -169,15 +179,30 @@ def _with(
         )
     )
     added = tuple(
-        _individual_line(e.code, amounts[e.code], e.extra_months, e.tfr_relevant)
+        _individual_line(
+            e.code,
+            amounts[e.code],
+            e.extra_months,
+            e.tfr_relevant,
+            whole_at_part_time.get(e.code),
+        )
         for e in elements
     )
     return level.model_copy(update={"fixed_allowances": (*allowances, *added)})
 
 
 def _individual_line(
-    code: str, monthly: Decimal, extra_months: bool, tfr_relevant: bool
+    code: str,
+    monthly: Decimal,
+    extra_months: bool,
+    tfr_relevant: bool,
+    whole_at_part_time: RuleProvenance | None = None,
 ) -> Allowance:
+    """Build the allowance, retaining the source of any proration exception.
+
+    Returns:
+        The individual allowance at the stated monthly amount.
+    """
     return Allowance(
         code=code,
         description=f"individual element {code}",
@@ -190,6 +215,8 @@ def _individual_line(
         tfr_relevant=tfr_relevant,
         apprenticeship_pct_relevant=False,
         individual=True,
+        part_time_proportionable=whole_at_part_time is None,
+        provenance=whole_at_part_time,
     )
 
 

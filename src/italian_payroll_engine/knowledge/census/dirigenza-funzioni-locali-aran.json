@@ -922,11 +922,13 @@
         "section": "Art. 96 c. 3"
       },
       "discriminant": "pta_pre_2020",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:part_time",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#/parameters/individual_elements_whole_at_part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Locate earlier signed reduced-hours agreement; preserve pay proration for grandfathered PTA reduced-commitment appointments."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
+      ],
+      "remediation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings."
     },
     {
       "id": "pension_fund_secretary",
@@ -2281,6 +2283,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_regional_bilingual_allowance.py::test_regional_allowance[pta]"
       ],
       "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month."
+    },
+    {
+      "id": "part_time_pta_pre_2020_exclusivity",
+      "institute": "part_time",
+      "variant": "pta_pre_2020_exclusivity",
+      "source": {
+        "document_id": "pta-2001-02-22-reduced-hours",
+        "section": "Art. 4 c. 6, p. 6"
+      },
+      "discriminant": "pta_pre_2020",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#/parameters/individual_elements_whole_at_part_time",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
+      ],
+      "remediation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings."
     }
   ]
 }
