@@ -462,7 +462,7 @@
       "clause": "Art. 29",
       "text": 2,
       "page": 44,
-      "quote": "Congedi straordinari e aspettativa",
+      "quote": "tà contratta, competono gli emolumenti di carattere fis-\nso e continuativo in misura intera.",
       "requirement_ids": [
         "sickness_service_injury_2022"
       ]
@@ -571,8 +571,8 @@
       "variant": "service_injury_2009",
       "clause": "Art. 16",
       "text": 3,
-      "page": 19,
-      "quote": "Congedi straordinari e aspettativa",
+      "page": 20,
+      "quote": "corresponsione delle indennità previste per la giornata\nlavorativa.",
       "requirement_ids": [
         "sickness_service_injury_2009"
       ]
@@ -726,7 +726,7 @@
       "clause": "Art. 17",
       "text": 3,
       "page": 20,
-      "quote": "esclusi dal computo dei giorni di congedo straordinario",
+      "quote": "o di aspettativa per infermità i relativi giorni di ricovero\nospedaliero o di day-hospital ed i giorni di assenza dovuti",
       "requirement_ids": [
         "sickness_life_saving_2009"
       ]

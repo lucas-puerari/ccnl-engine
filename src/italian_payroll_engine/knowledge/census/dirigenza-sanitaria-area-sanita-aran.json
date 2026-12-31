@@ -1544,11 +1544,11 @@
         "section": "Art. 40(1)"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:workplace_injury",
+      "rule": "Art. 40(1), PDF p. 69: work_rules.insured_absence.injury pays full fixed items in the waiting days and tops up ordinary INAIL after them, with a 36-month outside cap.",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "The fixed-pay cases are covered by test_area_sanita_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, Art. 59(2)(c) result pay and legacy service cause. A day without an extension after month 18 has up to EUR 154.21 at stake before the insurer offset on EUR 4,009.26 monthly pay, plus any eligible result pay."
     }
   ]
 }

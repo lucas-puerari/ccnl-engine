@@ -22,12 +22,16 @@ class NoticeStart(StrEnum):
         MONDAY: The first Monday after the act is received (Agenzie
             marittime art. 40: "per il personale con mansioni non
             impiegatizie dal lunedì").
+        NEXT_WORKING_WEEK: The first scheduled weekday of the next week;
+            waiting days before it are not notice days.
         FIRST_OR_SIXTEENTH_WITH_GAP: The day after the act is received; the
             months and days of the band run from the first 1st or 16th of a
             month after it, the days before it adding to the notice (ANIEM
             art. 71: "considerandosi come maggior termine di preavviso i
             giorni eventualmente intercorrenti tra la effettiva
             comunicazione e la metà o la fine del mese").
+        FIFTEENTH_OR_MONTH_END: The first 15th or last day of a month after
+            receipt. The days before that boundary are not notice days.
         FIFTEENTH_OR_MONTH_END_WITH_GAP: The day after the act is received;
             the band runs from that day if it is the 15th or the last of a
             month, else from the next of them, the days before it adding to
@@ -42,7 +46,9 @@ class NoticeStart(StrEnum):
     FIRST_OR_FIFTEENTH = "first_or_fifteenth"
     SAME_DAY = "same_day"
     MONDAY = "monday"
+    NEXT_WORKING_WEEK = "next_working_week"
     FIRST_OR_SIXTEENTH_WITH_GAP = "first_or_sixteenth_with_gap"
+    FIFTEENTH_OR_MONTH_END = "fifteenth_or_month_end"
     FIFTEENTH_OR_MONTH_END_WITH_GAP = "fifteenth_or_month_end_with_gap"
 
 

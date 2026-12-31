@@ -28,6 +28,9 @@ from italian_payroll_engine.termination.notice.protection.rules import (
     probation_period,
     probation_role_unknown,
 )
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
+    former_service_unknown,
+)
 from italian_payroll_engine.termination.notice.service.rules import service_band
 from italian_payroll_engine.termination.notice.training.rules import by_role
 from italian_payroll_engine.termination.notice.workdays import period_of
@@ -85,6 +88,13 @@ def _unstated(
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
         regime, service or role the bands depend on; ``None`` otherwise.
     """
+    if terms.regime_unknown:
+        return _issue(
+            "notice_regime_unknown",
+            "the CCNL sets the notice by the regime the employer applies "
+            "(EmployerProfile.subsector), which is not stated",
+            fact="subsector",
+        )
     if terms.rules is None:
         return _issue(
             "notice_rule_missing",
@@ -113,20 +123,20 @@ def _unstated(
             )
     questions = (
         (
-            terms.regime_unknown,
-            "notice_regime_unknown",
-            (
-                "the CCNL sets the notice by the regime the employer applies "
-                "(EmployerProfile.subsector), which is not stated"
-            ),
-            "subsector",
-        ),
-        (
             terms.seniority is None,
             "notice_seniority_unknown",
             (
                 "the notice band depends on the service of the worker, which "
                 "Employment.seniority does not state: the indemnity is not computed"
+            ),
+            "seniority",
+        ),
+        (
+            former_service_unknown(rules, terms),
+            "notice_former_service_unknown",
+            (
+                "the notice credits part of the former operaio service; state "
+                "SeniorityFact.operaio_months, or zero for none"
             ),
             "seniority",
         ),
@@ -274,6 +284,23 @@ def _band(
     return band, months
 
 
+def schedule_issue(band: NoticeBand, terms: NoticeTerms) -> EventEffect | None:
+    """Ask for actual daily hours before pricing a contractual weekly notice.
+
+    Returns:
+        The missing-fact issue when needed, otherwise ``None``.
+    """
+    pattern = terms.work_pattern
+    if band.scheduled_hours and (pattern is None or pattern.weekday_hours is None):
+        return _issue(
+            "notice_work_pattern_unknown",
+            "the notice requires the scheduled hours of each weekday "
+            "(Employment.work_pattern.weekday_hours), which are not stated",
+            fact="work_pattern",
+        )
+    return None
+
+
 def _employer_period(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
@@ -322,7 +349,13 @@ def _employer_period(
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(
-            band, day, starts, terms.week_days, terms.holidays, terms.absences
+            band,
+            day,
+            starts,
+            terms.week_days,
+            terms.holidays,
+            terms.absences,
+            work_pattern=terms.work_pattern,
         ),
         event.received_on,
         terms.deferral if cause is TerminationCause.DISMISSAL else (),

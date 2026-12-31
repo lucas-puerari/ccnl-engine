@@ -2410,7 +2410,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "d3a092680175c6b4e1680fddb520261d5f7dd03abb9e91a345547a5d62968050",
+    "source_hash": "0c194f68b657355f958dc32e8f27e80f5a1c1614b28ec7538ccca876b1d2a635",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3333,6 +3333,41 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "month_from": 18,
+            "rate": "1",
+            "open_point": "Review the granted grave-case injury extension before finalising employer pay after month 18."
+          },
+          {
+            "month_from": 36,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "published_on": "2024-01-23",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "69",
+            "section": "Art. 40 c. 1",
+            "quote": "al dirigente spetta la retribuzione di cui di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni)."
+          },
+          "transformation": "Art. 59 c. 2(b)-(c), PDF pp. 95-96, specifies 'indennità di specificità medico - veterinaria' within the individual monthly pay. Retain full pay from the first absence, including the waiting days, with any ordinary SSN employer's INAIL indemnity then set against the target. Art. 40 states '18 mesi prorogabili per ulteriori 18 in casi particolarmente gravi'. Use the outside cap, assuming the extension in the worker's favour pending eligibility; the engine does not adjudicate the extension or the result-based component. The signed 2022-2024 CCNL art. 5 cc. 3-4 (p. 9) expressly retains the provision and its pay in probation."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

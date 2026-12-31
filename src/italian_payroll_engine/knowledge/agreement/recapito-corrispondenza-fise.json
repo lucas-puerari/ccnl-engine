@@ -89,8 +89,8 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the recovered full table is from a 2010–2012 contract; the agreement cites a subsequent 2023 renewal and the applicable 2026 notice text was not verified. Also, the reproduced operaio and impiegato resignation clauses are not interchangeable.",
-        "capability": "termination_notice"
+        "capability": "termination_notice",
+        "text": "Regular notice is encoded. Unilateral early release by the dismissed worker and the credit of notice time as severance seniority are not modeled."
       }
     ]
   },
@@ -1796,7 +1796,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "2705b9a61e351cde1f3882b078150632c165a36637504c8467dd763daba5ba0b",
+    "source_hash": "3714248c13d173730ba4a25544e52c3e4bddb6afae9241c4bbdf79ca2964942e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2462,6 +2462,220 @@
             "review_id": "2026-12-23-ai-recapito-corrispondenza-fise-injury-top-up"
           }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "3S",
+            "3",
+            "4",
+            "5S",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "3S",
+            "3",
+            "4",
+            "5S",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "3S",
+            "3",
+            "4",
+            "5S",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "fifteenth_or_month_end",
+      "early_end_indemnity": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "recapito-fise-2010-2012",
+            "title": "Recapito 2010-2012",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          },
+          "page": "23-25, 55-56",
+          "section": "Arts. 13, 58",
+          "quote": "Per gli operai di qualsiasi livello, 1 mese di preavviso a prescindere dalla loro anzianità di servizio. […] Nei casi di dimissioni del lavoratore e di cessazione dell'azienda il periodo di preavviso è ridotto a 15 giorni. […] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. […] un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
+        },
+        "transformation": "Ordinary dismissal and resignation of permanent staff. Clerical bands by level and service; level-1 quadri follow the clerical term under the level-1 classification in Art. 13. Manual staff have one calendar month on ordinary dismissal or 15 calendar days on resignation or stated business closure. Pay only the missing term from the first midmonth or month-end boundary after receipt. The employer as recipient may end a resignation notice without payment; unilateral release by the dismissed worker is not modeled as an event. Art. 58 was not replaced in the local 2015 and 2023 renewal texts. Its TFR clause credits time as seniority; it does not expressly add the indemnity itself to the pay base."
       }
     }
   },
