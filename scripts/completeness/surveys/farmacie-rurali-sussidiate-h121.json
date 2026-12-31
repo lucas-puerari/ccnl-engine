@@ -6,16 +6,22 @@
       "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4",
       "version": "Testo ufficiale sottoscritto il 7 settembre 2021, allegato II (accordo 14 giugno 2012) incluso",
       "signed_on": "2021-09-07"
+    },
+    {
+      "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+      "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214",
+      "version": "CCNL 7 settembre 2021, riproduzione MNLF",
+      "signed_on": "2021-09-07"
     }
   ],
   "institutes": [
     {
       "id": "absence_deduction",
       "variant": "unjustified_absence",
-      "clause": "Art. 33",
-      "text": 0,
+      "clause": "Artt. 33 and 57",
+      "text": 1,
       "page": 18,
-      "quote": "per assenze non giustificate fino a 3 giorni, trattenuta della retribuzione giornaliera di fatto e multa non eccedente un importo pari al 10% della retribuzione normale;",
+      "quote": "trattenuta della retribuzione giornaliera di fatto",
       "requirement_ids": [
         "absence_deduction_unjustified_absence"
       ]
@@ -771,10 +777,10 @@
     {
       "id": "workplace_injury",
       "variant": "inail_100",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 20,
-      "quote": "Nel caso di infortunio sul lavoro il trattamento retributivo riconosciuto al dipendente sarà integrato al 100%.",
+      "clause": "Artt. 43-45",
+      "text": 1,
+      "page": 21,
+      "quote": "Il trattamento economico a carico dell’INAIL è anticipato dal datore di lavoro",
       "requirement_ids": [
         "workplace_injury_inail_100"
       ]
