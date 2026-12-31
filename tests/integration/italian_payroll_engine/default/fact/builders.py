@@ -449,7 +449,25 @@ def pension_cases[C](
     plain = _airport_presence(january, frozenset(), 20, None)
     airport = _airport_presence(january, frozenset({"airport_within_20km"}), 20, 20)
     operaio = _operaio(january, Decimal(160))
+    eligible = january(
+        replace(
+            CONCIA_D2,
+            ccnl_id="anas",
+            level_code="B1",
+            category=WorkerCategory.IMPIEGATO,
+            roles=frozenset({"risk_duty"}),
+        )
+    )
     return {
+        "PeriodFacts.allowance_eligible_days": (
+            case(
+                replace(
+                    eligible, facts=replace(eligible.facts, allowance_eligible_days=8)
+                ),
+                eligible,
+                "allowance_eligible_days",
+            ),
+        ),
         "PeriodFacts.presence_days": (
             case(
                 plain,
