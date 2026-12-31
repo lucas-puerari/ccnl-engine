@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "35f68a2907026f56a2f880324e6e84913691ae1a6076521ef75f003221d42f72",
+      "source_hash": "666908e128a6535b336227a328b097021b234b4c559649de270cd5fe98827b53",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "47dc2812eb20b5b40e0e7d55602291448da1dbee26ca7c77709a7b791f264ac9",
+      "source_hash": "2fb34ed107645fa896df2cbc78bea7b1ea307b89326e571e48985f74392b0be6",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
@@ -1598,7 +1598,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/occhiali-occhialeria-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "4f21180306f86f2b31986f5c0fcf3ee2c7ff29442419ee278aa7cd93234b72db",
+      "source_hash": "66298eda8eddeafdd7db5dc2a56c8c08640b4ae7465cce4c2d0abc2dadd4a831",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/occhiali-occhialeria-industria.json.gz"

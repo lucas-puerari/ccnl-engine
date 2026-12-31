@@ -3281,7 +3281,7 @@
     "effective_from": "2022-12-31",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
-    "source_hash": "47dc2812eb20b5b40e0e7d55602291448da1dbee26ca7c77709a7b791f264ac9",
+    "source_hash": "2fb34ed107645fa896df2cbc78bea7b1ea307b89326e571e48985f74392b0be6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4187,15 +4187,15 @@
             },
             "page": "53",
             "section": "Art. 84",
-            "quote": "100% della retribuzione per i primi 6 mesi di malattia;"
+            "quote": "100% della retribuzione per i primi 6 mesi di malattia;\n\n- 50% della retribuzione per i successivi 6 mesi di malattia."
           },
-          "transformation": "An intermedio receives full actual global net pay in the first six calendar months of a single illness and half the next six. For multiple episodes use 180 plus 180 days in 18 months. Declared role distinguishes the pay sequence, not statutory insurance; offset INPS only with legally covered category and recognized event. Exact five months of actual work before restart and the amended serious diagnoses scale remain open.",
+          "transformation": "An intermedio receives full actual global net pay in the first six calendar months of a single illness and half the next six. For multiple episodes use 180 plus 180 days in 18 months. Exact five months of actual work before restart and the amended serious diagnoses scale remain open. Reading for industry: use the contractual role intermedio and the INPS category impiegato (no ordinary INPS sickness indemnity). The industry contribution table distinguishes operai (2.22%) and impiegati (zero), but an INPS source expressly placing industrial intermedi in the latter column was not found. The CCNL does not grant statutory coverage; its offset applies only to amounts legally due.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
-            "extraction_timestamp": "2026-12-31T02:25:12.291087+00:00",
-            "effective_from": "2008-04-17",
-            "verification_status": "unverified"
+            "extraction_timestamp": "2026-12-31T08:23:55.926016+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2008-04-17"
           }
         },
         "net_basis": true,
