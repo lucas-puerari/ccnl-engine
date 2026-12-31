@@ -1131,11 +1131,13 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.accrual_rule_fixed_term",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/fixed_term_365ths per Art. 18 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_alimentari_fixed_term_ratei_text.py::test_settlement_of_ten_service_days[fixed-term]"
+      ],
+      "remediation": "Value an otherwise nonqualifying short fixed-term spell in calendar 365ths of the fourteenth, excluding its E.D.R."
     },
     {
       "id": "fourteenth_month_oil_firm_size_35_50_100",
@@ -4290,11 +4292,13 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.accrual_rule_fixed_term",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/fixed_term_365ths per Art. 18 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_alimentari_fixed_term_ratei_text.py::test_settlement_of_ten_service_days[fixed-term]"
+      ],
+      "remediation": "Accrue the thirteenth from the first fixed-term service day at one 365th of its annual payment per day."
     },
     {
       "id": "thirteenth_month_oil_global_actual_month",

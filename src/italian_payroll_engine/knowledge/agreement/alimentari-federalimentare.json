@@ -751,7 +751,34 @@
           "quote": "3A 145 1561,62"
         }
       }
-    ]
+    ],
+    "accrual_rule_fixed_term": {
+      "comparison": "service_days_365",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "43",
+          "section": "Art. 18 - Disciplina del rapporto a tempo determinato",
+          "quote": "Ferie, 13ª e 14ª mensilità saranno corrisposte e frazionate per 365esimi quanti sono i giorni\n     di durata del rapporto a termine."
+        },
+        "transformation": "Each calendar day of fixed-term service earns one 365th of the thirteenth and fourteenth salaries. The duration of the entire relationship includes days in a full calendar month.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:44:28+00:00",
+          "effective_from": "2023-12-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -4500,7 +4527,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "e976791cf3c52c68ef5914c01f6a2fbfc6354b8e873ad95c32e9e2701378358d",
+    "source_hash": "941c3ce4fca5cf31a6007b37cdc8d82fa2ffe90ad2fd8f1f8260d07eba94aa3b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
