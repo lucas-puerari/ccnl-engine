@@ -3,7 +3,7 @@
 from dataclasses import replace
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -14,7 +14,6 @@ from italian_payroll_engine.balance.obligation.models import (
 )
 from italian_payroll_engine.irpef.prior.rules import PriorTotals, prior_decision
 from italian_payroll_engine.ledger.models import AccountKind
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.reconciliation.transition.validators import (
     _entry_total,
     _expected_step,
@@ -40,6 +39,9 @@ from tests.unit.italian_payroll_engine.reconciliation.builders import (
     ResultBuilder,
     ledger_entry,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def test_missing_competence_run_reports_counter_violation() -> None:
