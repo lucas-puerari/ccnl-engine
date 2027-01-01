@@ -12,9 +12,11 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.multiweek.rules import (
+    MULTIWEEK_UNKNOWN,
     with_multiweek_premium,
 )
 
@@ -89,4 +91,5 @@ def test_without_the_earlier_hours_the_excess_is_left_unpaid_and_flagged() -> No
 
     assert (result, decision) == (paid, None)
     assert issue is not None
-    assert issue.fact == "multiweek_hours_before"
+    assert (issue.code, issue.fact) == (MULTIWEEK_UNKNOWN, "multiweek_hours_before")
+    assert (issue.status, issue.blocks) == (CalculationStatus.INCOMPLETE, True)

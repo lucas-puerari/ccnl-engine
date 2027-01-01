@@ -101,3 +101,18 @@ def test_the_fee_enters_the_inputs_of_the_decision_when_charged(
         "enrolment_fee_employer": Decimal(8),
         "enrolment_fee_employee": Decimal(2),
     }
+
+
+@pytest.mark.parametrize(
+    ("hired", "due"),
+    [(date(2025, 9, 1), True), (date(2025, 10, 1), False)],
+    ids=["sixth-month-passed", "one-month-short"],
+)
+def test_the_rates_start_in_the_month_the_service_is_passed(
+    terms: PensionFundTerms, hired: date, due: bool
+) -> None:
+    """Six months from September are passed in March; from October in April."""
+    found = with_fee(_run(hired), _ENROLMENT, terms)
+
+    assert found.employee_rate == (terms.employee_rate if due else Decimal(0))
+    assert found.employer_rate == (terms.employer_rate if due else Decimal(0))

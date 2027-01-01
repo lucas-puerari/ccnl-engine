@@ -109,3 +109,24 @@ def test_a_conversion_with_its_own_cadence_counts_from_the_last_kept(
     )
 
     assert converted_seniority(ctx) == Decimal("27.80") * count
+
+
+def test_the_kept_increments_take_their_months_off_the_maximum() -> None:
+    """Since 2011, asked in March 2016: two kept, 48 months taken.
+
+    Left of the ten: 10 - 48 / 12 = 6, under the (180 - 48) / 12 = 11 matured.
+    """
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=_request(since=date(2011, 3, 1), asked_on=date(2016, 3, 1)),
+            contract=SimpleNamespace(
+                ccnl=load_ccnl("elettrico-elettricita-futura"),
+                level=SimpleNamespace(code="Q"),
+                tctx=SimpleNamespace(competence=date(2026, 3, 1)),
+            ),
+            worker_category=None,
+        ),
+    )
+
+    assert converted_seniority(ctx) == Decimal("27.80") * 6

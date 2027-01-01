@@ -8,6 +8,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.balance.cash.account.models import (
+    TaxYtd,
+    WithholdingShortfall,
+)
 from italian_payroll_engine.period.step.input.services import amounts_input
 from italian_payroll_engine.period.step.services import run_events
 from italian_payroll_engine.surtax.loaders import load_surtax_rules
@@ -76,3 +80,42 @@ def test_the_conguaglio_defers_the_surtax_of_the_year(inp: _AmountsInput) -> Non
     }
     assert run.all_decisions == run.annual.decisions + run.decisions
     assert run.refund == Decimal(0)
+
+
+def test_the_conguaglio_counts_what_was_withheld_and_keeps_what_runs(
+    inp: _AmountsInput,
+) -> None:
+    """Acconto 20 and 15 of an earlier payer come off the saldi of the year.
+
+    The saldo of 2025 still posts its 10.00 and survives next to the new
+    obligations; 7.00 not withheld earlier are carried in.
+    """
+    rules = load_surtax_rules(2026)
+    old = SurtaxObligation.open(
+        SurtaxComponent.MUNICIPAL_BALANCE, 2025, "H501", Decimal(110)
+    )
+    opening = replace(
+        inp.opening,
+        tax=TaxYtd(surtax=Decimal(20), municipal_advance=Decimal(20)),
+        shortfall=WithholdingShortfall(surtax=Decimal(7)),
+    )
+    closing = replace(
+        inp,
+        conguaglio=True,
+        surtax_rules=rules,
+        surtax_obligations=(old,),
+        opening=opening,
+        prior=replace(inp.prior, regional_surtax=Decimal(15)),
+    )
+
+    run = run_surtax(closing, Decimal(30_000), Decimal(5000))
+
+    assert run.carried_in == Decimal(7)
+    assert run.due == Decimal(17)
+    assert [p.amount for p in run.parts] == [Decimal(10)]
+    owed = {(o.component, o.tax_year): o.plan.original_amount for o in run.obligations}
+    assert owed[SurtaxComponent.MUNICIPAL_BALANCE, 2025] == Decimal(110)
+    assert owed[SurtaxComponent.MUNICIPAL_BALANCE, 2026] == run.annual.municipal - 20
+    assert owed[SurtaxComponent.REGIONAL_BALANCE, 2026] == run.annual.regional - 15
+    assert run.conguaglio.obligations
+    assert set(run.conguaglio.decisions) <= set(run.decisions)

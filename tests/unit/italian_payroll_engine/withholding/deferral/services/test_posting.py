@@ -72,7 +72,7 @@ def test_a_deferral_not_yet_due_is_kept_and_the_new_one_follows() -> None:
     assert later.items == ()
 
 
-def test_a_carried_deferral_of_the_year_waits_unless_the_run_is_the_last() -> None:
+def test_a_carried_deferral_of_the_year_waits_on_a_run_that_is_not_the_last() -> None:
     """Withheld from 2027: a 2026 run with pay leaves it as it is."""
     waiting = _shortfall(2026)
     cash = TaxCashState(

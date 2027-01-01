@@ -95,6 +95,7 @@ def test_an_unstated_amount_abroad_is_asked_for() -> None:
         CalculationStatus.INCOMPLETE,
     )
     assert _FOREIGN in issue.message
+    assert (issue.capability, issue.blocks) == ("base_salary", True)
     assert foreign_salary_issue(_abroad(Decimal(120))) is None
     assert foreign_salary_issue(run_context("universita-aran", "CEL")) is None
 
@@ -116,6 +117,17 @@ def test_the_amount_leaves_cash_and_stays_in_pension_and_severance_bases() -> No
         Decimal(120),
     )
     assert decision.inputs == {"historic_monthly_amount": "120"}
+    clause = ctx.contract.ccnl.parameters.foreign_iis_deduction
+    assert clause is not None
+    assert (decision.capability, decision.status) == (
+        "base_salary",
+        CalculationStatus.FINAL,
+    )
+    assert (decision.rule, decision.rule_version, decision.source) == (
+        "parameters.foreign_iis_deduction",
+        "2026",
+        clause.location,
+    )
 
 
 def test_without_the_amount_nothing_changes() -> None:

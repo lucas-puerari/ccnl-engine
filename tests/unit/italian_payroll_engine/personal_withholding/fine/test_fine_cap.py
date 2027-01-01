@@ -255,3 +255,18 @@ def test_a_part_time_day_may_be_shorter(
     )
 
     assert [issue.code for issue in effect.issues] == codes
+
+
+def test_a_fine_above_the_ccnl_cap_is_cut_to_it() -> None:
+    """35.00 is within the 40.93 of the law and above half a day, 33.06."""
+    effect = _handled(_CCNL, _fine("35.00", absence=False))
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal("33.06")
+    work = _CCNL.work_rules
+    assert work is not None
+    (half,) = (c for c in work.fine_caps if not c.unjustified_absence)
+    assert decision.source == half.provenance.location
+    (issue,) = effect.issues
+    assert issue.code == _ABOVE
+    assert "50% of a day of pay, 33.06 (CCNL)" in issue.message
