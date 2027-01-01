@@ -10,6 +10,18 @@ from italian_payroll_engine.errors import MissingRequiredFactError, OutOfScopeEr
 from italian_payroll_engine.inputs import Apprentice
 
 
+def test_track_without_named_only_is_selected_by_default() -> None:
+    """A track without the optional named-only flag remains eligible."""
+    ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
+    track = ccnl.apprenticeship_track_named("gruppo_4_operai").model_copy(
+        update={"categories": ()}
+    )
+    track.__dict__.pop("named_only")  # Simulate a track without the field.
+    ccnl = ccnl.model_copy(update={"apprenticeship": (track,)})
+
+    assert select_track(ccnl, ccnl.level_by_code("2"), Apprentice(0)) is track
+
+
 def test_named_track_for_wrong_destination_reports_context() -> None:
     """A named track cannot be used for a destination it does not cover."""
     ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
