@@ -8,13 +8,13 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.insurer.services import (
     WithheldFerie,
@@ -22,9 +22,6 @@ from italian_payroll_engine.leave.insurer.services import (
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.unit.italian_payroll_engine.severance.builders import settlement_context
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.context.services import RunContext
 
 _LEFT = LeaveAccount((LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(66), Decimal(0)),))
 
@@ -39,27 +36,21 @@ def _withheld(
     events: tuple[LeaveTakenEvent, ...] = ()
     if taken is not None:
         events = (LeaveTakenEvent(date(2026, 8, 3), LeaveBucket.FERIE, Decimal(taken)),)
-    real = settlement_context(month=8, ccnl_id="autoscuole-unasca")
-    ctx = SimpleNamespace(
-        contract=SimpleNamespace(
-            ccnl=load_ccnl("autoscuole-unasca"), tctx=real.contract.tctx
-        ),
-        opening=SimpleNamespace(
-            accrual=SimpleNamespace(
-                leave=LeaveAccount(
-                    insurer_ferie=None if kept is None else Decimal(kept)
-                )
-            )
-        ),
-        request=SimpleNamespace(events=events),
-        closes_employment=closes,
-        resolver=real.resolver,
-        policy_context=real.policy_context,
-        run_id=real.run_id,
-        cp=real.cp,
-        fiscal_year=real.fiscal_year,
+    opening = PeriodState(
+        accrual=EmploymentAccrualState(
+            leave=LeaveAccount(insurer_ferie=None if kept is None else Decimal(kept))
+        )
     )
-    return withheld_ferie(cast("RunContext", ctx), Decimal(20), account)
+    ctx = settlement_context(
+        month=8,
+        ccnl_id="autoscuole-unasca",
+        period=EmploymentPeriod(
+            date(2020, 1, 1), date(2026, 8, 28) if closes else None
+        ),
+        opening_state=opening,
+        events=events,
+    )
+    return withheld_ferie(ctx, Decimal(20), account)
 
 
 @pytest.mark.parametrize(
@@ -83,14 +74,34 @@ def test_the_ferie_taken_hold_their_share_of_the_part(
     assert [d.reason_code for d in found.withheld.decisions] == [
         "insurer_ferie_withheld"
     ]
+    assert [d.rule for d in found.withheld.decisions] == [
+        "ccnl/autoscuole-unasca:work_rules.insured_absence.injury.extra_months_withheld"
+    ]
 
 
-def test_ferie_taken_with_none_left_hold_the_whole_part() -> None:
-    """Never more than all."""
-    found = _withheld("80", "2", account=replace(_LEFT, balances=()))
+@pytest.mark.parametrize(
+    ("balances", "opening_part", "due"),
+    [
+        ((), "80", "100"),
+        # Two days taken against one accrued: one day overdrawn.
+        (
+            (LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(12), Decimal(24)),),
+            "80",
+            "100",
+        ),
+        # A caller-built opening state can carry a fraction of a cent.
+        ((), "80.004", "100.004"),
+    ],
+    ids=["empty", "overdrawn", "no_rounding_of_the_last_part"],
+)
+def test_ferie_taken_with_none_left_hold_the_whole_part(
+    balances: tuple[LeaveBalance, ...], opening_part: str, due: str
+) -> None:
+    """Take all of the opening part and the 20 from this run, with no remainder."""
+    found = _withheld(opening_part, "2", account=replace(_LEFT, balances=balances))
 
     assert found.kept == Decimal(0)
-    assert [i.amount for i in found.withheld.items] == [Decimal(100)]
+    assert [i.amount for i in found.withheld.items] == [Decimal(due)]
 
 
 def test_without_ferie_taken_the_part_grows() -> None:
