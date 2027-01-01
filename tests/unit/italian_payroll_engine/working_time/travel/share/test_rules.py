@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from functools import partial
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -26,6 +28,9 @@ from italian_payroll_engine.working_time.travel.share.rules import (
     meal_day_amount,
     mission_quotas,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _DAY = date(2026, 3, 10)
 
@@ -86,6 +91,29 @@ def test_a_meal_day_read_before_it_starts_names_the_ccnl() -> None:
     assert raised.value.feature == "travel_allowance"
 
 
+def _meal_series(amount: int) -> TimeSeries:
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal(amount)),
+        )
+    )
+
+
+_MEAL_DAY = CcnlTravelAllowance(
+    meal_day=TravelMealDay(half_day=_meal_series(12), whole_day=_meal_series(24))
+)
+
+
+@pytest.mark.parametrize(("meals", "amount"), [(0, 12), (1, 24)])
+def test_a_meal_away_changes_half_day_pay_to_whole_day_pay(
+    meals: int, amount: int
+) -> None:
+    """Without an overnight stay, the first meal selects the whole-day amount."""
+    event = _event(overnight=False, meals=meals)
+
+    assert meal_day_amount(event, _MEAL_DAY, "ccnl") == Decimal(amount)
+
+
 _LEVELS = TravelDailyShare(
     rate=Decimal("0.50"),
     base="minimum",
@@ -111,3 +139,45 @@ def test_a_day_trip_of_a_level_needs_the_overnight_stay() -> None:
     """The table is for the missions without a night away."""
     with pytest.raises(MissingRuleError, match="overnight stay"):
         day_trip_amount(_event(hours_away=Decimal(13)), _LEVELS, "D")
+
+
+@pytest.mark.parametrize(
+    ("rule", "event", "field", "reason"),
+    [
+        pytest.param(
+            partial(meal_day_amount, rules=_MEAL_DAY, ruleset="ccnl"),
+            _event(meals=1),
+            "overnight",
+            "whether the day has an overnight stay away",
+            id="meal-day-overnight",
+        ),
+        pytest.param(
+            partial(meal_day_amount, rules=_MEAL_DAY, ruleset="ccnl"),
+            _event(overnight=False),
+            "meals",
+            "the meals taken away",
+            id="meal-day-meals",
+        ),
+        pytest.param(
+            partial(day_trip_amount, share=_LEVELS, level="D"),
+            _event(overnight=False),
+            "hours_away",
+            "the hours of the mission",
+            id="day-trip-hours",
+        ),
+    ],
+)
+def test_a_missing_day_allowance_fact_names_what_to_supply(
+    rule: Callable[[TravelAllowanceEvent], Decimal | None],
+    event: TravelAllowanceEvent,
+    field: str,
+    reason: str,
+) -> None:
+    """An incomplete day names the fact needed to choose the allowance."""
+    with pytest.raises(MissingRuleError) as raised:
+        rule(event)
+
+    assert raised.value.detail == (
+        f"the CCNL diaria depends on {reason}, and the event does not state it"
+    )
+    assert raised.value.remediation == f"Pass TravelAllowanceEvent.{field}."

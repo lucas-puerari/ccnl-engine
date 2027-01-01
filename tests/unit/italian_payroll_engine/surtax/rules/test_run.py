@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -12,14 +13,20 @@ from italian_payroll_engine.balance.cash.account.models import (
     TaxYtd,
     WithholdingShortfall,
 )
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.period.step.input.services import amounts_input
 from italian_payroll_engine.period.step.services import run_events
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.surtax.loaders import load_surtax_rules
+from italian_payroll_engine.surtax.models import SurtaxRules
 from italian_payroll_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
+    SurtaxPart,
 )
 from italian_payroll_engine.surtax.rules import run_surtax
+from italian_payroll_engine.surtax.table.models import RegionaleEntry
+from italian_payroll_engine.types import Bracket
 from tests.unit.italian_payroll_engine.builders import run_context
 
 if TYPE_CHECKING:
@@ -59,6 +66,36 @@ def test_an_obligation_keeps_running_after_its_installment(
     assert left.plan.installments_posted == 1
     assert run.all_decisions == run.decisions
     assert run.issues == ()
+
+
+def test_regular_run_with_tables_withholds_only_opening_debt(
+    inp: _AmountsInput,
+) -> None:
+    """The tables defer annual assessment, not the €10 installment or €7 arrears."""
+    component = SurtaxComponent.MUNICIPAL_BALANCE
+    obligation = SurtaxObligation.open(component, 2025, "H501", Decimal(110))
+    opening = replace(inp.opening, shortfall=WithholdingShortfall(surtax=Decimal(7)))
+    current = replace(
+        inp,
+        opening=opening,
+        surtax_obligations=(obligation,),
+        surtax_rules=load_surtax_rules(2026),
+    )
+
+    run = run_surtax(current, Decimal(30_000), Decimal(5000))
+
+    assert run.parts == (SurtaxPart(component, 2025, Decimal(10)),)
+    assert run.carried_in == Decimal(7)
+    assert run.refund == Decimal(0)
+    assert [(d.reason_code, d.amount) for d in run.annual.decisions] == [
+        ("determined_at_conguaglio", Decimal(0)),
+        ("determined_at_conguaglio", Decimal(0)),
+    ]
+    (remaining,) = run.obligations
+    assert remaining.plan.residual == Decimal(100)
+    assert [(d.reason_code, d.amount) for d in run.decisions] == [
+        ("installment_posted", Decimal(10)),
+    ]
 
 
 def test_the_conguaglio_defers_the_surtax_of_the_year(inp: _AmountsInput) -> None:
@@ -119,3 +156,36 @@ def test_the_conguaglio_counts_what_was_withheld_and_keeps_what_runs(
     assert owed[SurtaxComponent.REGIONAL_BALANCE, 2026] == run.annual.regional - 15
     assert run.conguaglio.obligations
     assert set(run.conguaglio.decisions) <= set(run.decisions)
+
+
+def test_final_run_withholds_the_current_year_surtax() -> None:
+    """The last run withholds 1% of €10,000 immediately instead of deferring it."""
+    ctx = run_context(
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 27)),
+        run=PayrollRun(RunKind.TERMINATION, month=3, year=2026),
+    )
+    inp = amounts_input(
+        ctx, run_events(ctx).totals, None, None, ivs_ceiling_applies=False
+    )
+    position = replace(inp.position, regione="IT-62")
+    tables = SurtaxRules(
+        year=2026,
+        regionale={
+            "Lazio": RegionaleEntry(
+                brackets=(Bracket(up_to=None, rate=Decimal("0.01")),)
+            )
+        },
+        comunale={},
+    )
+
+    run = run_surtax(
+        replace(inp, position=position, surtax_rules=tables),
+        Decimal(10_000),
+        Decimal(1000),
+    )
+
+    assert run.parts == (
+        SurtaxPart(SurtaxComponent.REGIONAL_BALANCE, 2026, Decimal(100)),
+    )
+    assert run.obligations == ()
+    assert run.conguaglio.regional_settled == Decimal(100)

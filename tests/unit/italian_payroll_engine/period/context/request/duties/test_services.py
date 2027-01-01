@@ -16,7 +16,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.proration.month.results import CountedHours
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
 from italian_payroll_engine.inputs import (
@@ -35,6 +41,7 @@ from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -85,6 +92,76 @@ def _clinic(
     return _context("sanita-privata-aiop-aris", level, weekly=weekly, roles=roles)
 
 
+def _with_ruleset_id(ctx: RunContext, ruleset_id: str | None) -> RunContext:
+    """Use a published identity distinct from the slug, or omit the identity.
+
+    Returns:
+        The run context with the selected identity.
+    """
+    ccnl = ctx.contract.ccnl
+    assert ccnl.ruleset is not None
+    if ccnl.ruleset.id == ruleset_id:
+        return ctx
+    identity = (
+        None
+        if ruleset_id is None
+        else ccnl.ruleset.model_copy(update={"id": ruleset_id})
+    )
+    return replace(
+        ctx,
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"ruleset": identity})
+        ),
+    )
+
+
+def _with_increments(ctx: RunContext, increments: SeniorityIncrements) -> RunContext:
+    """Use a test seniority schedule for a worker hired in January 2023.
+
+    Returns:
+        The run context with the hire date and schedule set.
+    """
+    hired = date(2023, 1, 1)
+    request = replace(
+        ctx.request,
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    ccnl = ctx.contract.ccnl
+    parameters = ccnl.parameters.model_copy(update={"seniority_increments": increments})
+    updated = type(ccnl).model_validate({**dict(ccnl), "parameters": parameters})
+    return replace(ctx, request=request, contract=replace(ctx.contract, ccnl=updated))
+
+
+def _with_impiegato_gap(ctx: RunContext) -> RunContext:
+    """Leave the impiegato increment of the worker's level unextracted.
+
+    Returns:
+        The run context with a gap only in the other category's schedule.
+    """
+    ccnl = ctx.contract.ccnl
+    level = ctx.contract.level
+    gap = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=level.base_salary.periods[0].valid_from,
+                valid_until=None,
+                gap_kind=SalaryGapKind.MISSING,
+            ),
+        ),
+    )
+    return _with_increments(
+        ctx,
+        SeniorityIncrements(
+            cadence_months=24,
+            maximum_count=1,
+            amount_by_level={},
+            amount_by_level_by_category={WorkerCategory.IMPIEGATO: {level.code: gap}},
+            provenance=ccnl.parameters.seniority_increments.provenance,
+        ),
+    )
+
+
 def _priced(ctx: RunContext, *at_levels: tuple[str, int]) -> RunProration:
     """Return the proration of ``ctx`` with 156 hours, some at other levels.
 
@@ -115,9 +192,22 @@ def test_each_higher_level_adds_its_difference() -> None:
     assert _premium(priced) == Decimal("50.95")
 
 
-def test_the_premium_is_a_line_of_its_own_sourced_by_the_clause() -> None:
-    """The element, its source and the rule that priced it."""
-    ctx = _clinic()
+@pytest.mark.parametrize(
+    ("ruleset_id", "rule_name"),
+    [
+        (
+            "ccnl/sanita-privata-aiop-aris",
+            "ccnl/sanita-privata-aiop-aris:monthly_duty_hours",
+        ),
+        (None, "ccnl/sanita-privata-aiop-aris:monthly_duty_hours"),
+        ("ccnl/clinic-agreement", "ccnl/clinic-agreement:monthly_duty_hours"),
+    ],
+)
+def test_the_premium_is_a_line_of_its_own_sourced_by_the_clause(
+    ruleset_id: str | None, rule_name: str
+) -> None:
+    """The element and its source use the published identity before the slug."""
+    ctx = _with_ruleset_id(_clinic(), ruleset_id)
     priced = _priced(ctx, ("D", 78))
     assert priced.duty_pay is not None
     line, amount = priced.duty_pay
@@ -128,16 +218,59 @@ def test_the_premium_is_a_line_of_its_own_sourced_by_the_clause() -> None:
     )
     assert line.provenance == clause
     assert line.monthly.value_at(date(2026, 3, 27)) == amount == Decimal("75.13")
-    assert priced.rules[-1] == (
-        "ccnl/sanita-privata-aiop-aris:monthly_duty_hours",
-        clause,
-    )
+    assert priced.rules[-1] == (rule_name, clause)
 
 
 def test_a_part_time_worker_is_paid_the_difference_at_full_time() -> None:
     """On half a week the difference of the monthly wages is still 150.26."""
     priced = _priced(_clinic(weekly=18), ("D", 78))
     assert _premium(priced) == Decimal("75.13")
+
+
+@pytest.mark.parametrize(
+    ("higher_counted_from", "expected"),
+    [
+        # One increment at each level: (150.26 + 20 - 10) / 2.
+        (None, Decimal("80.13")),
+        # Only the own level has matured an increment: (150.26 - 10) / 2.
+        (date(2025, 1, 1), Decimal("70.13")),
+    ],
+    ids=["both-levels", "own-level-only"],
+)
+def test_the_monthly_difference_includes_the_workers_seniority_at_each_level(
+    higher_counted_from: date | None, expected: Decimal
+) -> None:
+    """A test schedule gives impiegati a biennial increment of 10 at C and 20 at D."""
+    clinic = _clinic()
+    ccnl = clinic.contract.ccnl
+    amounts = {
+        code: TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=ccnl
+                    .level_by_code(code)
+                    .base_salary.periods[0]
+                    .valid_from,
+                    valid_until=None,
+                    value=Decimal(amount),
+                ),
+            )
+        )
+        for code, amount in (("C", 10), ("D", 20))
+    }
+    increments = SeniorityIncrements(
+        cadence_months=24,
+        maximum_count=1,
+        amount_by_level={},
+        amount_by_level_by_category={WorkerCategory.IMPIEGATO: amounts},
+        counted_from_by_level=(
+            {} if higher_counted_from is None else {"D": higher_counted_from}
+        ),
+        provenance=clinic.contract.ccnl.parameters.seniority_increments.provenance,
+    )
+    assert (
+        _premium(_priced(_with_increments(clinic, increments), ("D", 78))) == expected
+    )
 
 
 def test_a_higher_base_with_less_cash_adds_nothing() -> None:
@@ -158,8 +291,12 @@ def test_the_own_level_is_not_above_itself() -> None:
 
 def test_a_level_the_ccnl_lacks_is_unknown() -> None:
     """The error names the level and not a bare search failure."""
-    with pytest.raises(UnknownLevelError):
+    with pytest.raises(UnknownLevelError) as error:
         _priced(_clinic(), ("ZZ", 16))
+    assert (error.value.level_code, error.value.ccnl_id) == (
+        "ZZ",
+        "sanita-privata-aiop-aris",
+    )
 
 
 def test_a_monthly_paid_worker_of_an_hourly_ccnl_takes_no_level_hours() -> None:
@@ -228,9 +365,19 @@ def test_only_ordinary_hours_can_describe_work_at_a_higher_level(
     assert error.value.feature == "base_salary"
 
 
-def test_the_hours_of_a_higher_level_are_priced_apart_under_their_clause() -> None:
+@pytest.mark.parametrize(
+    ("ruleset_id", "rule_name"),
+    [
+        ("ccnl/edilizia-ance", "ccnl/edilizia-ance:hourly_pay.higher_duties"),
+        (None, "ccnl/edilizia-ance:hourly_pay.higher_duties"),
+        ("ccnl/ance-agreement", "ccnl/ance-agreement:hourly_pay.higher_duties"),
+    ],
+)
+def test_the_hours_of_a_higher_level_are_priced_apart_under_their_clause(
+    ruleset_id: str | None, rule_name: str
+) -> None:
     """Level 4 hours of a level 3 operaio, on the divisor of the run."""
-    basis_of = _stated(_operaio("3"), "4", 40)
+    basis_of = _stated(_with_ruleset_id(_operaio("3"), ruleset_id), "4", 40)
     assert basis_of.hourly is not None
     (level,) = basis_of.hourly.levels
     assert (level.level_code, level.hours, level.divisor) == (
@@ -238,7 +385,7 @@ def test_the_hours_of_a_higher_level_are_priced_apart_under_their_clause() -> No
         Decimal(40),
         Decimal(173),
     )
-    assert basis_of.rules[-1][0] == "ccnl/edilizia-ance:hourly_pay.higher_duties"
+    assert basis_of.rules[-1][0] == rule_name
 
 
 def test_the_hour_of_the_own_level_pays_no_more_than_itself() -> None:
@@ -274,7 +421,12 @@ def test_the_hours_of_a_level_are_of_its_divisor(
     assert services._divisor(level, ctx.request, ctx.contract, _REPO) == divisor
 
 
-def test_the_printed_hour_is_cut_from_the_full_time_base() -> None:
+@pytest.mark.parametrize(
+    "impiegato_gap", [False, True], ids=["bundled", "other-category-gap"]
+)
+def test_the_printed_hour_is_cut_from_the_full_time_base(
+    *, impiegato_gap: bool
+) -> None:
     """1,519.10 / 173 = 8.7809..., cut to 8.780 on a part time too."""
     ctx = _context(
         "portieri-fabbricati-confedilizia",
@@ -285,9 +437,28 @@ def test_the_printed_hour_is_cut_from_the_full_time_base() -> None:
     )
     assert ctx.proration.hourly is not None
     assert getattr(ctx.proration.hourly, "base_hour", None) == Decimal("8.780")
+    if impiegato_gap:
+        # The operaio's printed rate does not require the missing impiegato increment.
+        ctx = _with_impiegato_gap(ctx)
+        basis = ctx.proration.hourly
+        assert isinstance(basis, CountedHours)
+        priced = services.with_level_hours(
+            replace(ctx.proration, hourly=replace(basis, base_hour=None)),
+            ctx.request,
+            ctx.contract,
+            ctx.worker_category,
+            _REPO,
+        )
+        assert isinstance(priced.hourly, CountedHours)
+        assert priced.hourly.base_hour == Decimal("8.780")
 
 
-def test_an_operaio_takes_no_scatto_on_the_hours_of_a_higher_level() -> None:
+@pytest.mark.parametrize(
+    "impiegato_gap", [False, True], ids=["bundled", "other-category-gap"]
+)
+def test_an_operaio_takes_no_scatto_on_the_hours_of_a_higher_level(
+    *, impiegato_gap: bool
+) -> None:
     """The building cooperatives pay the scatti to impiegati alone."""
     ctx = _context(
         "edilizia-cooperative-ancpl",
@@ -301,10 +472,35 @@ def test_an_operaio_takes_no_scatto_on_the_hours_of_a_higher_level() -> None:
         employment_period=EmploymentPeriod(hired),
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
     )
-    priced = _stated(replace(ctx, request=request), "4", 40)
+    ctx = replace(ctx, request=request)
+    if impiegato_gap:
+        # The own-level comparison needs no missing impiegato increment.
+        ctx = _with_impiegato_gap(ctx)
+    priced = _stated(ctx, "4", 40)
     assert priced.hourly is not None
     (level,) = priced.hourly.levels
     assert level.chain.seniority == 0
+
+
+def test_the_higher_hourly_level_uses_its_own_seniority_start() -> None:
+    """A test schedule counts level 3 from 2025 but all service at level 4."""
+    ctx = _context(
+        "edilizia-cooperative-ancpl",
+        "3",
+        category=WorkerCategory.OPERAIO,
+        full_week=40,
+    )
+    increments = ctx.contract.ccnl.parameters.seniority_increments.model_copy(
+        update={
+            "counted_from_by_level": {"3": date(2025, 1, 1)},
+            "excluded_categories": (),
+        }
+    )
+    priced = _stated(_with_increments(ctx, increments), "4", 40)
+    assert priced.hourly is not None
+    (level,) = priced.hourly.levels
+    # Three years since hire make one biennial increment at level 4.
+    assert level.chain.seniority == Decimal("9.62")
 
 
 def test_the_hourly_elements_of_the_province_follow_the_hours_of_each_level() -> None:
@@ -331,6 +527,8 @@ def test_the_hourly_elements_of_the_province_follow_the_hours_of_each_level() ->
 
     expected = money(120 * hourly_rate(own)) + money(40 * hourly_rate(level.chain))
     assert next(v for a, v in paid.allowances if a.code == "its") == expected
+    # Allegato A: level 2's 1,307.31 / 173 is printed as 7.56 per hour.
+    assert paid.base - own.base == Decimal("7.56") * 40
 
 
 def test_the_premium_of_the_higher_hours_joins_the_pay_of_the_run() -> None:

@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.category.models import WorkerCategory
@@ -172,8 +173,18 @@ def test_a_year_without_the_wage_leaves_its_segment_unpaid() -> None:
     assert codes == ["sickness_reference_wage_unknown"]
 
 
-def test_the_wage_of_each_year_counts_its_own_days() -> None:
-    """Monday 28 December to Saturday 2 January, no holidays: 4 x 80 + 2 x 90."""
+@pytest.mark.parametrize(
+    ("new_year_wage", "use_calendar", "expected"),
+    [
+        (Decimal(90), False, Decimal(500)),  # 4 x 80 + 2 x 90
+        (Decimal(90), True, Decimal(410)),  # 4 x 80 + 1 x 90 (New Year's Day excluded)
+        (None, False, None),
+    ],
+)
+def test_the_wage_of_each_year_counts_its_own_days(
+    new_year_wage: Decimal | None, use_calendar: bool, expected: Decimal | None
+) -> None:
+    """Count payable days from Monday 28 December to Saturday 2 January."""
     segment = SickDaySegment(
         date(2026, 12, 28),
         date(2027, 1, 2),
@@ -182,9 +193,12 @@ def test_the_wage_of_each_year_counts_its_own_days() -> None:
         Decimal("0.5"),
         Decimal("0.8"),
     )
-    wages = {2026: Decimal(80), 2027: Decimal(90)}
-    assert reference_wage_days(segment, wages, _terms()) == Decimal(500)
-    assert reference_wage_days(segment, {2026: Decimal(80)}, _terms()) is None
+    wages = {2026: Decimal(80)}
+    if new_year_wage is not None:
+        wages[2027] = new_year_wage
+    holidays = load_national_holidays() if use_calendar else None
+    terms = replace(_terms(), holidays=holidays)
+    assert reference_wage_days(segment, wages, terms) == expected
 
 
 def test_an_impiegato_counts_every_day() -> None:

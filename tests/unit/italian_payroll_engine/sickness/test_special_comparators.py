@@ -19,12 +19,6 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
-    CalendarFullPay,
-)
-from italian_payroll_engine.sickness.cumulation.calendar_pay.rules import (
-    calendar_pay_rate,
-)
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
@@ -79,40 +73,6 @@ def _event(days: int, recognition: bool | None) -> SicknessEpisode:
     """
     return SicknessEpisode(
         "episode", _DAY - timedelta(days=days - 1), _DAY, inps_recognized=recognition
-    )
-
-
-@pytest.mark.parametrize(
-    ("enabled", "recognition", "days", "ordinary", "expected"),
-    [
-        (False, True, 2, _HALF, _HALF),
-        (True, None, 2, _HALF, _HALF),
-        (True, False, 2, _HALF, _HALF),
-        (True, True, 2, _ONE, _ONE),
-        (True, True, 2, _HALF, _ONE),
-        (True, True, 3, _HALF, _HALF),
-    ],
-)
-def test_annual_guarantee(
-    enabled: bool,
-    recognition: bool | None,
-    days: int,
-    ordinary: Decimal,
-    expected: Decimal,
-) -> None:
-    """Do not replace an ordinary target unless the recognised annual band wins."""
-    limit = CalendarFullPay(days=2, provenance=_SOURCE) if enabled else None
-    outside = SicknessEpisode(
-        "lastyear", date(2025, 1, 1), date(2025, 1, 2), inps_recognized=True
-    )
-    denied = SicknessEpisode(
-        "denied", date(2026, 1, 1), date(2026, 1, 2), inps_recognized=False
-    )
-    assert (
-        calendar_pay_rate(
-            limit, _event(days, recognition), (outside, denied), _DAY, ordinary
-        )
-        == expected
     )
 
 

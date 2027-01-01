@@ -42,8 +42,9 @@ def test_changed_payment_date_of_closed_run_is_rejected() -> None:
     moved = replace(
         planned, payment=replace(planned.payment, payment_date=date(2026, 1, 1))
     )
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError, match="a run is paid once") as caught:
         check_closed_payments((moved,), opening)
+    assert caught.value.feature == "accrual_state"
 
 
 def test_an_unchanged_closed_run_does_not_end_the_check() -> None:
@@ -87,5 +88,6 @@ def test_a_run_closed_in_an_earlier_tax_year_does_not_end_the_check() -> None:
         ),
     )
 
+    check_closed_payments((january,), opening)
     with pytest.raises(InvalidInputError):
         check_closed_payments((january, later), opening)

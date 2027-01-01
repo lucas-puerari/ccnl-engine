@@ -13,6 +13,7 @@ Tabella 2: 6,384.11 / 12) = 1413.25; base 80% = 1130.60, 1% = 11.306 ->
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -23,8 +24,16 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.enam.services import enam_stipendio
 from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    EmploymentSector,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
 )
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from tests.integration.italian_payroll_engine.period.builders import period_request
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -72,11 +81,24 @@ def _ctx(base: Decimal, full: Decimal, iis: Decimal) -> RunContext:
 
 
 def test_a_part_time_minimum_takes_out_the_iis_in_proportion() -> None:
-    """Half the minimum: half the IIS out, (1945.26 - 532.01) / 2."""
-    stipendio = enam_stipendio(
-        _ctx(Decimal("972.63"), Decimal("1945.26"), Decimal("532.01"))
+    """Half of January 2026's minimum less half of the IIS in force that month."""
+    # CCNL table A2 and IIS table 2: (1,945.26 - 532.01) * 18/36.
+    expected = (Decimal("1945.26") - Decimal("532.01")) / 2
+    hired = date(2025, 1, 1)
+    request = replace(
+        period_request(
+            ccnl="istruzione-ricerca-aran",
+            level="DOCENTE_INFANZIA_PRIMARIA",
+            weekly_hours=18,
+        ),
+        sector=EmploymentSector.PUBLIC,
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
     )
-    assert stipendio == Decimal("972.63") - Decimal("532.01") / 2
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert enam_stipendio(ctx) == expected
 
 
 def test_a_level_without_a_minimum_takes_out_nothing() -> None:

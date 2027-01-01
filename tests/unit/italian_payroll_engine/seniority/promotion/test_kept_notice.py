@@ -112,6 +112,8 @@ def test_the_notice_counts_the_cadence_change_of_2018() -> None:
 
     assert issue is not None
     assert "131.69 a month full time and not 130.16" in issue.message
+    assert issue.capability == "seniority"
+    assert issue.blocks is False
 
 
 def test_an_apprentice_has_no_notice() -> None:

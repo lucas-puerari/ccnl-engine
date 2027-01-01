@@ -19,6 +19,7 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
@@ -100,6 +101,8 @@ def test_the_rejection_says_where_the_rule_is_missing(
 
     error = raised.value
     assert (error.as_of, error.feature, error.ruleset) == (_DAY, "standby", ruleset)
+    assert isinstance(error.detail, str)
+    assert error.detail.strip()
     assert "bonus" in (error.remediation or "")
 
 
@@ -141,6 +144,22 @@ def test_the_record_cites_the_clause_and_the_posting_policy() -> None:
     assert intent.policy_decision_id == policy.policy_id
     assert rule.provenance.location is not None
     assert decision.source == rule.provenance.location
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.inputs == {
+        "rate": Decimal("0.30"),
+        "monthly_pay": Decimal(1200),
+        "base": Decimal("1200.00"),
+        "month_share": Decimal("0.5"),
+    }
+
+
+def test_the_allowance_increases_inps_and_irpef_bases_but_not_tfr() -> None:
+    """Half of 30% of 1,200 adds 180 to both bases; art. 16 excludes TFR."""
+    effect = _handle_availability(_HALF, _ctx(_TERMS))
+
+    assert effect.inps_delta == Decimal("180.00")
+    assert effect.irpef_delta == Decimal("180.00")
+    assert effect.tfr_delta == Decimal("0.00")
 
 
 def test_with_the_ratei_the_base_holds_the_extra_months() -> None:
