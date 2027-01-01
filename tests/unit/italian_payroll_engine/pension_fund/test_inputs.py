@@ -42,8 +42,9 @@ def test_invalid_enrolment(
     code: object, rate: object, tfr: object, message: str
 ) -> None:
     """A wrong type, an empty code, a rate outside [0, 1] or none at all."""
-    with pytest.raises(InvalidInputError, match=message):
+    with pytest.raises(InvalidInputError, match=message) as exc:
         PensionFundEnrolment(code, rate, tfr)  # type: ignore[arg-type]
+    assert exc.value.feature == "pension_fund"
 
 
 def test_employment_rejects_another_type() -> None:
@@ -59,17 +60,39 @@ def test_employment_rejects_another_type() -> None:
 
 def test_conversion_date_needs_the_conversion() -> None:
     """A request date without the option states nothing to convert."""
-    with pytest.raises(InvalidInputError, match="needs seniority_to_fund"):
+    with pytest.raises(InvalidInputError, match="needs seniority_to_fund") as exc:
         PensionFundEnrolment(
             "PREVIAMBIENTE",
             Decimal("0.013"),
             tfr_to_fund=True,
             seniority_converted_on=date(2024, 3, 1),
         )
+    assert exc.value.feature == "pension_fund"
 
 
 @pytest.mark.parametrize("share", [Decimal(0), Decimal("1.01"), Decimal("-0.5")])
 def test_tfr_share_is_a_positive_fraction(share: Decimal) -> None:
     """The share paid to the fund is in (0, 1]."""
-    with pytest.raises(InvalidInputError, match="tfr_share"):
+    with pytest.raises(InvalidInputError, match="tfr_share") as exc:
         PensionFundEnrolment("FONTE", Decimal(0), tfr_to_fund=True, tfr_share=share)
+    assert exc.value.feature == "pension_fund"
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("paper_enrolment", "yes"),
+        ("young_member", "yes"),
+        ("seniority_converted_on", "2024-01-01"),
+        ("enrolled_on", "2024-01-01"),
+        ("conventional_base", Decimal(-1)),
+        ("conventional_base", "100"),
+        ("extra_deduction", Decimal(-1)),
+    ],
+)
+def test_optional_fields_reject_invalid_values(field: str, value: object) -> None:
+    """Optional facts retain their type and nonnegative amount constraints."""
+    with pytest.raises(InvalidInputError) as exc:
+        PensionFundEnrolment("FONTE", Decimal("0.01"), True, **{field: value})  # type: ignore[arg-type]
+    assert exc.value.feature == "pension_fund"
+    assert exc.value.field == f"PensionFundEnrolment.{field}"
