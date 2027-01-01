@@ -8,16 +8,19 @@ that needs one belongs to ``tests/integration`` or ``tests/knowledge``.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from typing import TYPE_CHECKING, NoReturn
+from pathlib import Path
+from typing import TYPE_CHECKING, Final, NoReturn
 
 import pytest
 
 from italian_payroll_engine.period.services import calculate_period
 
 if TYPE_CHECKING:
-    from collections.abc import Generator, Iterator
+    from collections.abc import Generator
 
 __all__ = ["PayslipInUnitTestError"]
+
+_FOLDER: Final = Path(__file__).parent
 
 
 class PayslipInUnitTestError(BaseException):
@@ -48,14 +51,31 @@ def _no_payslip() -> Generator[None, None, None]:
 
 
 @pytest.hookimpl(wrapper=True)
-def pytest_make_collect_report() -> Iterator[None]:
-    """Refuse a payslip calculated while a test module is imported."""
+def pytest_make_collect_report(
+    collector: pytest.Collector,
+) -> Generator[None, object, object]:
+    """Refuse a payslip calculated while a unit test module is imported.
+
+    Returns:
+        What the other implementations return.
+    """
+    if not collector.path.is_relative_to(_FOLDER):
+        return (yield)
     with _no_payslip():
         return (yield)
 
 
 @pytest.hookimpl(wrapper=True)
-def pytest_runtest_protocol() -> Iterator[None]:
-    """Refuse a payslip in the fixtures and in the test."""
+def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object]:
+    """Refuse a payslip in the fixtures and in the test.
+
+    pytest calls this hook for the tests of every folder: the others run as
+    they are.
+
+    Returns:
+        What the other implementations return.
+    """
+    if not item.path.is_relative_to(_FOLDER):
+        return (yield)
     with _no_payslip():
         return (yield)
