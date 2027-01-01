@@ -20,8 +20,10 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
 )
 from italian_payroll_engine.types import present
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 D = Decimal
 

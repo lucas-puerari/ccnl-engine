@@ -20,8 +20,10 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.sickness.term.rules import DailyQuota
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 _D = Decimal
 _FIRST, _LAST = date(2026, 3, 2), date(2026, 3, 4)

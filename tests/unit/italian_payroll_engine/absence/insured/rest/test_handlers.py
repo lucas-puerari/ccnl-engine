@@ -12,8 +12,10 @@ from italian_payroll_engine.absence.insured.rest.handlers import _handle_nursing
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import LeaveHours, NursingRestEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 
 @pytest.mark.parametrize("missing", ["daily", "hourly"])

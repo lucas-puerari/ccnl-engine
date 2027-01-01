@@ -22,8 +22,10 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import WeatherStopDay, WeatherStopEvent
 from italian_payroll_engine.inputs import ContributableHours, EmploymentPeriod
 from italian_payroll_engine.types import present
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx

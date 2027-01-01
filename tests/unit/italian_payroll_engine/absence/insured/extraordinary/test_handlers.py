@@ -31,8 +31,10 @@ from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.events import ExtraordinaryLeaveEvent
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory, WorkPattern
 from italian_payroll_engine.types import present
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import EventEffect

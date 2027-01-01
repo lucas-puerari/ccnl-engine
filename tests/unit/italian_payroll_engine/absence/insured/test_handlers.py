@@ -12,8 +12,10 @@ from italian_payroll_engine.absence.insured.handlers import (
     _handle_work_injury,
 )
 from italian_payroll_engine.events import MaternityLeaveEvent, WorkInjuryEvent
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
