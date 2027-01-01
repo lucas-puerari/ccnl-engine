@@ -20,7 +20,10 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.hourly.validators import Unstated
 from italian_payroll_engine.working_time.inputs import NightShiftEvent
-from italian_payroll_engine.working_time.supplement.bands.rules import band_for
+from italian_payroll_engine.working_time.supplement.bands.rules import (
+    _in_force,
+    band_for,
+)
 from italian_payroll_engine.working_time.supplement.models import (
     SupplementBand,
     SupplementWork,
@@ -80,3 +83,17 @@ def test_the_missing_service_is_asked_of_the_event_of_the_work(
 
     assert isinstance(found, Unstated)
     assert found.field == f"{event}.service"
+
+
+@pytest.mark.parametrize(
+    ("day", "codes"), [(5, []), (6, ["ABI_TOURIST_SATURDAY"]), (7, [])]
+)
+def test_a_band_of_some_weekdays_is_in_force_on_those(
+    day: int, codes: list[str]
+) -> None:
+    """The Saturday allowance of bank consultants: 6 June 2026 is a Saturday."""
+    ccnl = load_ccnl("bancari-abi")
+    terms = HourlyTerms(ccnl=ccnl, roles=frozenset(), level_code="3A1")
+    found = _in_force(terms, SupplementWork.DAY_SHIFT, date(2026, 6, day), added=False)
+    saturday = [band.code for band, _ in found if band.code == "ABI_TOURIST_SATURDAY"]
+    assert saturday == codes
