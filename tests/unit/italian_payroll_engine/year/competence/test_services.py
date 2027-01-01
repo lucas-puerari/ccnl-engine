@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import inspect
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from unittest.mock import Mock, call, sentinel
 
 import pytest
@@ -25,7 +26,10 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.year.competence import services
-from italian_payroll_engine.year.payment.sequence.services import Engine
+from italian_payroll_engine.year.payment.sequence.services import (
+    Engine,
+    compute_payments,
+)
 from italian_payroll_engine.year.payment.services import prepare_year
 from tests.integration.italian_payroll_engine.year.coverage.test_services import _plan
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
@@ -36,6 +40,16 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.year.payment.services import PlannedPayment
+
+
+def _sent_to_compute(compute: Mock) -> dict[str, Any]:
+    """Name what the mock received after the signature of ``compute_payments``.
+
+    Returns:
+        The arguments of the last call, by parameter name.
+    """
+    signature = inspect.signature(compute_payments)
+    return signature.bind(*compute.call_args.args, **compute.call_args.kwargs).arguments
 
 
 def test_unidentified_opening_totals_report_opening_field() -> None:
@@ -258,9 +272,8 @@ def test_year_passes_requested_engine_configuration_to_payment_boundary(
         mode=EngineMode.OPERATIONAL,
     )
 
-    assert compute.call_args.args[3] == Engine(
-        repo, resolver, "bundle-7", EngineMode.OPERATIONAL
-    )
+    sent = _sent_to_compute(compute)
+    assert sent["engine"] == Engine(repo, resolver, "bundle-7", EngineMode.OPERATIONAL)
 
 
 @pytest.mark.parametrize(
@@ -386,10 +399,17 @@ def test_resuming_later_tax_year_keeps_its_pending_payments(
         ),
     )
     december = Mock(closing_state=opening)
-    monkeypatch.setattr(services, "compute_payments", Mock(return_value=(december,)))
+    compute = Mock(return_value=(december,))
+    monkeypatch.setattr(services, "compute_payments", compute)
 
     result = services.calculate_competence_year(
         replace(plan, opening_state=opening), repo=repo, resolver=bundled_policies()
     )
 
     assert result.period_results == (december,)
+    compute.assert_called_once()
+    sent = _sent_to_compute(compute)
+    assert [(str(p.payment.run_id), p.payment.tax_year) for p in sent["payments"]] == [
+        ("2026-12-regular", 2027)
+    ]
+    assert sent["opening"] == opening

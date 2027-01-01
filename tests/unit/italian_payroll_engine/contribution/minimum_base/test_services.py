@@ -180,7 +180,11 @@ def test_only_calendar_counted_hours_supply_a_full_month_span(
 def test_home_piecework_uses_the_minimum_for_days_of_presence(
     presence_days: int | None,
 ) -> None:
-    """Home work uses paid days, not the hours behind the EUR 50 tariff pay."""
+    """Home work uses paid days, not the hours behind the EUR 50 tariff pay.
+
+    The 58.13 a day is the general minimum of INPS circ. 6/2026, which its
+    par. 3.3 applies to home work.
+    """
     ctx = _context(
         replace(
             _MARCH,

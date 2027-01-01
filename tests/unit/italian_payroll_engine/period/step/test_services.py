@@ -621,15 +621,12 @@ def test_settlement_values_the_window_at_its_own_pay() -> None:
             ),
         )
     )
-    minimum = Decimal("2250.76")
-    average = (minimum * Decimal("0.18")).quantize(Decimal("0.01"), ROUND_HALF_UP)
     (item,) = [i for i in run_events(ctx).items if isinstance(i, ExtraMonthEarning)]
-    # The EUR 31 elemento perequativo enters the thirteenth but not the
-    # base of the 18% average; each element is prorated and rounded on its own.
-    assert item.amount == sum(
-        (part * 7 / 12).quantize(Decimal("0.01"), ROUND_HALF_UP)
-        for part in (minimum, Decimal(31), average)
-    )
+    # D3 minimo + IPO from 1 July 2026: 2,250.76 (agreement of 15 April 2025,
+    # p. 48). 3x7 average (art. 10): 2,250.76 x 18% = 405.14. Elemento
+    # perequativo of category D: 31, not in the base of the average.
+    # Each is 7/12, rounded on its own: 1,312.94 + 18.08 + 236.33 = 1,567.35.
+    assert item.amount == Decimal("1567.35")
 
 
 def test_event_stage_withholds_only_the_ferie_taken(autoscuole: RunContext) -> None:

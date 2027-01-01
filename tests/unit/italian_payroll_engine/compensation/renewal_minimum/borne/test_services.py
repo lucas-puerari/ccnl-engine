@@ -190,12 +190,8 @@ def _employer_top_up() -> AbsenceIntegrationItem:
 
 def test_hourly_deduction_reduces_the_worked_increment_not_the_top_up() -> None:
     """Deduct from the increment on 17.3 of 173 hours; add the top-up separately."""
-    month_pay = _D("1097.30") + _D("512.58") + _D("10.33")
-    worked_pay = (month_pay / 10).quantize(_D("0.01"))
     deduction = _deducted("insurer_ferie_x").model_copy(update={"amount": _D("16.20")})
     top_up = _employer_top_up()
-    kept = (_D(11) * (worked_pay - deduction.amount) / worked_pay).quantize(_D("0.01"))
-    added = (_D(110) * top_up.amount / month_pay).quantize(_D("0.01"))
     request = replace(
         _edilizia_request(), ordinary_hours_worked=ContributableHours(_D("17.3"))
     )
@@ -203,7 +199,11 @@ def test_hourly_deduction_reduces_the_worked_increment_not_the_top_up() -> None:
     assessment = ctx.renewal
 
     assert assessment is not None
-    assert borne_by_employer(ctx, assessment, (deduction, top_up)) == kept + added
+    # Month: 1,097.30 + 512.58 + 10.33 = 1,620.21; 17.3 hours are a tenth.
+    # Worked: 162.02 of pay, 110 x 17.3 / 173 = 11 of increment.
+    # Kept: 11 x (162.02 - 16.20) / 162.02 = 9.9001.
+    # Added by the top-up of 10: 110 x 10 / 1,620.21 = 0.6789. Sum: 10.58.
+    assert borne_by_employer(ctx, assessment, (deduction, top_up)) == _D("10.58")
 
 
 def test_a_monthly_paid_adjustment_top_up_does_not_create_an_assessment() -> None:

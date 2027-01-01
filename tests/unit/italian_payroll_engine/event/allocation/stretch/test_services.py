@@ -386,13 +386,16 @@ def test_month_room_reserves_the_highest_worked_day_quota(
 @pytest.mark.parametrize(
     ("event", "expected_cap"),
     [
+        # Cash left: 1,374.92 of pay - 1,200 already taken = 174.92.
         (SicknessEpisode("s", _day(16), _day(16)), Decimal("174.92")),
+        # Pay reserved for the worked day: 1,300 limit - 1,200 taken = 100.
         (
             ParentalLeaveEvent(
                 _day(16), _day(16), _day(1), ParentalLeaveTaken(0, 0, 0)
             ),
             Decimal(100),
         ),
+        # Hourly rest has no daily cap.
         (NursingRestEvent((LeaveHours(_day(16), Decimal(1)),), _day(1)), None),
     ],
 )
@@ -415,11 +418,33 @@ def test_partial_month_caps_daily_suspensions_but_not_hourly_rest(
     assert dated.insured.pay.room == expected_cap
 
 
-@pytest.mark.parametrize("closing_hours", [24, 40])
+@pytest.mark.parametrize(
+    ("closing_hours", "first_share", "second_share"),
+    [
+        # Closing pay at 24/40: 896.65 + 316.74 + 26.34 = 1,239.73.
+        # Month: 622.30 + 464.93 + 252.40 + 164.24 + 19.89 + 13.66 = 1,537.42.
+        # Cap: 1,537.42 - 1,239.73 / 26 = 1,489.74. Quotas by date are half of
+        # 1,858.00 and of 1,239.73: 929.00 and 619.87.
+        # Second: 1,489.74 x 619.87 / 1,548.87 = 596.21; first: the rest, 893.53.
+        (24, "893.53", "596.21"),
+        # Closing pay at 40/40: 1,494.41 + 527.90 + 43.90 = 2,066.21.
+        # Month: 622.30 + 774.88 + 252.40 + 273.73 + 19.89 + 22.76 = 1,965.96.
+        # Cap: 1,965.96 - 1,965.96 / 26 = 1,890.35. Equal undated quotas:
+        # second 1,890.35 / 2 = 945.18; the first takes the residual, 945.17.
+        (40, "945.17", "945.18"),
+    ],
+)
 def test_absence_cap_without_room_dates_quotas_only_when_hours_change(
-    closing_hours: int,
+    closing_hours: int, first_share: str, second_share: str
 ) -> None:
-    """Share the cap by dated quotas for an hours change, and run quotas otherwise."""
+    """Share the cap by dated quotas for an hours change, and run quotas otherwise.
+
+    Signed 28 March 2024 agreement, p. 65 and art. 205. Level IV until the
+    15th: 1,292.46 + 524.22 + 41.32 = 1,858.00. Level III from the 16th:
+    1,494.41 + 527.90 + 43.90, at the closing hours. Each component is
+    13/27 of the first and 14/27 of the second, rounded on its own: December
+    has 27 payable days and the 31st is the only one not held.
+    """
     ctx = _changed("3", month=12, end_hours=closing_hours)
     first, change, last = (date(2026, 12, day) for day in (1, 16, 31))
     events = (
@@ -431,35 +456,7 @@ def test_absence_cap_without_room_dates_quotas_only_when_hours_change(
             working_days=13,
         ),
     )
-    # Signed 28 March 2024 agreement, p. 65 and art. 205, level III.
-    ratio = Decimal(closing_hours) / 40
-    closing = tuple(
-        (value * ratio).quantize(_CENT, ROUND_HALF_UP)
-        for value in (Decimal("1494.41"), Decimal("527.90"), 2 * Decimal("21.95"))
-    )
-    # December has 27 payable days; the 31st is the only one not held.
-    pay = sum(
-        (
-            (a * 13 / 27).quantize(_CENT, ROUND_HALF_UP)
-            + (b * 14 / 27).quantize(_CENT, ROUND_HALF_UP)
-            for a, b in zip(_COMPONENTS, closing, strict=True)
-        ),
-        Decimal(0),
-    )
-    closing_pay = sum(closing, Decimal(0))
-    day = (pay if closing_hours == 40 else closing_pay) / 26
-    cap = (pay - day).quantize(_CENT, ROUND_HALF_UP)
-    if closing_hours != 40:
-        early, late = (
-            (total / 2).quantize(_CENT, ROUND_HALF_UP)
-            for total in (sum(_COMPONENTS, Decimal(0)), closing_pay)
-        )
-        later = (cap * late / (early + late)).quantize(_CENT, ROUND_HALF_UP)
-    else:
-        # Equal undated quotas: the first event takes any rounding residual.
-        later = (cap / 2).quantize(_CENT, ROUND_HALF_UP)
-    expected = {0: cap - later, 1: later}
     assert ctx.hourly.employed == (first, last)
     assert {
         i: hold.amount for i, hold in changed_absences(events, ctx, None).items()
-    } == (expected)
+    } == {0: Decimal(first_share), 1: Decimal(second_share)}
