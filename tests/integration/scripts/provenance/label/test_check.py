@@ -11,6 +11,8 @@ from italian_payroll_engine.bundle.validators import provenance_label_errors
 from scripts.provenance.label.check import (
     file_label_errors,
     label_errors,
+    local_reference_errors,
+    local_references,
     readiness_errors,
     record_reasons,
     weak_counts,
@@ -131,3 +133,41 @@ def test_bundle_has_no_label_beyond_its_evidence() -> None:
     """No record and no readiness of the bundle claims more than it records."""
     assert label_errors() == []
     assert readiness_errors(inventory()) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Local text: supplements/ccnl.txt.",
+        "see .private/research/work/job",
+        "file:ccnl-2021.txt",
+        "survey/pages/18.txt, PDF p. 18",
+        "missing clauses are in audit.md",
+    ],
+)
+def test_a_local_file_is_no_source(text: str) -> None:
+    """A text that names a file on the author's machine is found with its path."""
+    found = local_references({"a": [{"note": text}]})
+    assert [entry.split(":")[0] for entry in found] == ["a[0].note"]
+
+
+@pytest.mark.parametrize(
+    "node",
+    [
+        {"url": "https://example.org/files/ccnl.txt"},
+        {"document_id": "ccnl-2017.txt"},
+        {"fact": "employment.private_nurse_overtime"},
+        {"note": "Art. 20, PDF p. 25"},
+    ],
+)
+def test_public_citations_and_labels_pass(node: dict[str, str]) -> None:
+    """A public URL, a label and a field name are not local files."""
+    assert local_references(node) == []
+
+
+def test_local_reference_names_its_file(tmp_path: Path) -> None:
+    """The message names the data file, the field and the remedy."""
+    (tmp_path / "x.json").write_text('{"note": "Local text: a/b.txt."}', "utf-8")
+    assert local_reference_errors(tmp_path) == [
+        "x.json: note: Local text:; cite the public URL"
+    ]

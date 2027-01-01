@@ -790,7 +790,7 @@
           "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
           "quote": "Impiegati e quadri 6% 4% 1% 11%"
         },
-        "transformation": "Art. 39, PDF p. 41 of aia.txt identifies direct fund payment for enrolled workers. Require a declaration of ENPAIA coverage; do not infer enrollment from the CCNL. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
+        "transformation": "Art. 39, PDF p. 41, identifies direct fund payment for enrolled workers. Require a declaration of ENPAIA coverage; do not infer enrollment from the CCNL. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -2615,7 +2615,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "801d0d4f3f48f21a66237b4b5c74c277fdb759b1561f8f34faeb79ff64d121a5",
+    "source_hash": "3945854e0ad025fa5629ad95d9415424f5a7512234d647a3f7b9746e4718b5d6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

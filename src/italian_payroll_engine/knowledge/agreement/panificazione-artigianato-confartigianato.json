@@ -2176,7 +2176,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "6fa5c3e4d17c9fef7196dbb57d8682ae6e3e2019b7f0f7cf494f980d68d0873a",
+    "source_hash": "a24ddf2758045f031c535354273cd773ad994887f43b026016d58db4335917aa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2905,8 +2905,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading: deduct the scheduled hours missed at the general hourly quota. The separate explicit Art. 24 Ter in Part II does not govern this artisan agreement.",
-            "note": "Local text: clause--inps_sector_rates/sources/ocr/page-042.txt."
+            "transformation": "Our reading: deduct the scheduled hours missed at the general hourly quota. The separate explicit Art. 24 Ter in Part II does not govern this artisan agreement."
           }
         }
       ],

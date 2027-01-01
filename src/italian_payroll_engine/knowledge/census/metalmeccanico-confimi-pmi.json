@@ -2593,7 +2593,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_full_rate_cap",
         "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_bank_survives_discharge"
       ],
-      "remediation": "Independent reading: renewal-2021.txt, PDF p. 175 (printed p. 173); ordinary full-pay days are preserved. Confirm cap across multiple admissions."
+      "remediation": "Independent reading: renewal of 2021, PDF p. 175 (printed p. 173); ordinary full-pay days are preserved. Confirm cap across multiple admissions."
     },
     {
       "id": "sickness_oncology_exam_hours",

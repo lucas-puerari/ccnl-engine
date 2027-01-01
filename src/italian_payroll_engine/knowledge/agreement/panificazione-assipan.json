@@ -630,7 +630,7 @@
             "section": "Art. 47",
             "quote": "ove non fossero costituite le Casse"
           },
-          "transformation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, recheck/source.txt PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms.",
+          "transformation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
@@ -2357,7 +2357,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "f6f11680dfd064ec6375b3aaf6ef289d02fbe1e905b82655f01ab0092a4a18bc",
+    "source_hash": "849a425a71db9f3f0cc70c997f4396abb45d9f3560dc738cca011f1369b8851c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2991,7 +2991,7 @@
               "extraction_timestamp": "2026-12-31T10:45:13Z",
               "verification_status": "unverified"
             },
-            "transformation": "recheck/source.txt: either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
+            "transformation": "Either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
           }
         }
       },
@@ -3284,7 +3284,7 @@
                 "extraction_timestamp": "2026-12-31T10:45:13Z",
                 "verification_status": "unverified"
               },
-              "transformation": "recheck/source.txt: either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
+              "transformation": "Either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
             }
           },
           "chain_limits": {

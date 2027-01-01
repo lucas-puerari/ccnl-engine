@@ -116,7 +116,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 ??? note "Controllo 2026-11-07: gpt-6-sol"
     **Ambito:** Terzo elemento against art. 186 of the signed text and the later renewals.
 
-    - The file paid 3.07 from a secondary table; art. 186 c. 4 prints 3,10 and no later renewal amends it (research .private/research/work/r-distr-coop). Corrected on all levels.
+    - The file paid 3.07 from a secondary table; art. 186 c. 4 prints 3,10 and no later renewal amends it. Corrected on all levels.
 
 ??? note "Controllo 2026-11-08: claude-opus-5-5"
     **Ambito:** The monthly values of the levels against the primary tables (text layer).

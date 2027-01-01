@@ -5913,7 +5913,7 @@
     "effective_from": "2023-04-01",
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-    "source_hash": "03e74e6977d8872b63999d03f882ff98e11a0fc843f5032bb8daf4a90bc03bc6",
+    "source_hash": "3d6b257196b97cc00aea183c72a3eabb4b22d66621bfe47a10cff3a4413e62a4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11253,7 +11253,7 @@
         "date": "2026-11-08",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Art. 69 of the testo unico 12 dicembre 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).",
+        "scope": "Art. 69 of the testo unico 12 dicembre 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.",
         "outcome": "confirmed",
         "sources": [
           {

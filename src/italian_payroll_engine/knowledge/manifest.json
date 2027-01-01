@@ -13,7 +13,7 @@
       "valid_to": null,
       "ruleset_id": "law/insured-absence-rates",
       "ruleset_version": "1.0",
-      "source_hash": "e7499c4cea48aea71ea5a204fe744b6218bbb2a2d8e2936b30e2d8cdbdce06b0",
+      "source_hash": "e7092e7f6575657d86ce17d8356c9dbb4d73d51bc1a17216315cea98f71a8711",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "absence/insured/rates.json.gz",
@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "8feee7682971cd6bcbf7c15e11727ac39b4c585f70297611eea74dd4c55b6a16",
+      "source_hash": "d684698a2bd62000eb113b3d52b66501ddcefc9b753828cc91099bfc77ab60b4",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "70e0d390cd2ccd7178c0b1b731c491183cc701df8aed8b4733ce327c021a892b",
+      "source_hash": "86458bb5eae24b95cecf9f341a3fc59c98bd395e9eb5106d385e8b851f766576",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"
@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "0b4221c5239d9c216e7edc0ad3ffc4d65f6768044c878dc58af9d4bf8c149a62",
+      "source_hash": "f7ae8afea0186b39fe1891c43002eb0c6ed26760d744fe06c9aec1b3b861fea8",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "d14d58be872c59cec8f7f4a7fea29dc811c2043839d572e12527a5ee2d622f6c",
+      "source_hash": "a3e7ab0af4d4e5748593d9bc3b644997584f4dd6a7639357c0ef77b526b4fab0",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "ac7fe2efc87b0c0fcda7b9832c90746d0171c10ae4822b84873276ba7a893e3a",
+      "source_hash": "90cd4bddf51dde98a5a96d0b1e9f43c311c78aecae264fddc780b3377baf637d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "88d0c4d006d54f610e13d5a983c0b989a1b83ba00c20fe82f9e897258ac7ad2d",
+      "source_hash": "ea52bc6850282145e6a0a75c9ebdf5da2a3885c5cbca5e748702ad4b76a93728",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "c895ef85a46842af78d0f2bd7cb07687ba561423025d4ca958af43f6567d6973",
+      "source_hash": "a4369deb1c54731821311f1291c907956dac9f257c2d811a678171b95af28c7c",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "702f147bfee8179a91cb7f3fd99c727106f54bc0a155fb8f9c15228b529eb058",
+      "source_hash": "8dd393aa8de8012b5c61d066417ff6e8e532a4ef92437b9add4928a6bdbacd46",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "c5ce67e114a3e0ce4ce26ba1f6843534b6a9bbcc87792a0a6aeec3469cf1a732",
+      "source_hash": "ab0f7d9c8be4d0b3a0bbe83f1f2d814a60f5990d5e95ca663bafba47d15a8b6c",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "0802546ce55c6b87d7ff9d43bb186478ebb73c546371a1569924da2aa0c3c5fe",
+      "source_hash": "7375f8d5941074fe425888439f54c5541a66e2ca8bd28d6d2b2b50b38ee96b67",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "b4007c5d39dd28cf3dc2b80a70ff9862ae1d3240a3272223691bce74e57dbf07",
+      "source_hash": "6d4fcfe4b79421383491cdd324cb227068a4b963767062c7f787ad00160909ff",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "e2f5d04061979b9f612a8a663355e570ff8a60930baa9dbf97caf24cdb4b8950",
+      "source_hash": "37141d1f941bd17c8f1b5234685439589d59f7bfd964b70738aff977103b6d6b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "6218f7d0fbdb268198b3018330e4a558cb21466af2a605f47af626105d35da91",
+      "source_hash": "3624f4978049ef0a3aec79b6b8eeff7d9cc307686c7a1009a7c6315409279170",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"
@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "b92c9182146e261b807f825da36b66c0e510407ec4392594a793c356bee8ee3e",
+      "source_hash": "b83967d92f71681e5282d5f0724b8fbca062f136cfe2273b550e24f804f6fef2",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "5db0144dbdb97438ee85a8405fad32370a623ba71ae32d6bcd362431d3ad2f8d",
+      "source_hash": "c33caf6ac5509bac453025998245362fbf763a82e3d95c75cd41e6009366fb21",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "211b843c54ee21315cc444dcc1b5976e13126ac2778b47d15dfdc1b843a066bf",
+      "source_hash": "2833d9398327d96a5991c6347d7f06d2f11e4f0998fb3d338b3d48e66abe5e20",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "3bbd0965d1460565ca46e7847276f13496e109e9984620f339ddc0a5c00595a6",
+      "source_hash": "c83f8140674a1118925eb6f06a2c612e9b8c4cf3ba2b69ffb1d7580de990671f",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "cc03e5943edfa7f08a14673181ac319fceb052318ad32d4eaf91aef79c29cae8",
+      "source_hash": "137b1d96c1a07801e636f4363c0e5b4e2bb86ba74756b0c48feb10f65de27deb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "31d21aca6a7bf0d01feb86a17089b6add64a589aa2b55065f3581dc102e0c496",
+      "source_hash": "8fe2760e095efd739dbe8c5bdbaab44013b43e75a7a75f345b8f61651df2332a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "46bece5d73dcafe5f5825fd50af6202f396edcc21e702854aee9f82da2d782a8",
+      "source_hash": "70d0c9a3c24826116b3d08e7b68f8373c583f122c8593dab8e93f72c5aef166b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -847,7 +847,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/energia-petrolio-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "b485da99ddb95249de97c727972f062171e24a7ef4de1b3d3e9f6ae3c1f68840",
+      "source_hash": "f4409640ec230d1557ae7a2b9d67901630375d0ec483917fa78ff8a6bc1efaf8",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/energia-petrolio-confindustria.json.gz"
@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "95b54ed3c3a1f30f782a8e19c397a320e71cad3e001f8927a49f4d68be24d122",
+      "source_hash": "330ef0bda1931168b78474d81d277f34bfc3ebc52be6e7de61fb4b123d6ea955",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"
@@ -881,7 +881,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/esercizi-cinematografici-anec",
       "ruleset_version": "2026.2",
-      "source_hash": "5850778927684e8c755015e009311aa87d1b74f79d83765d48dca846725d3a27",
+      "source_hash": "22851f593b7a7abf68ad35788c62efb7dcc32880315dd5c367e152a0ec0dbbca",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/esercizi-cinematografici-anec.json.gz"
@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "b9b7827c400c14b1d0cefa27d8e05fde415ae90a65b9c683bdc4de711737aace",
+      "source_hash": "3cb7bd5ec03b17a6031d8f644bde9c5e1f8771aa8a6ad2573729c26309439ea5",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -969,7 +969,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/federcasa",
       "ruleset_version": "2026.2",
-      "source_hash": "905402306e7776e092ed8bd252aef1d91ba9a8013a19ff95d08be457c13e411d",
+      "source_hash": "16b393abb1c14a9e31ddc3d3e950ced54bbca3a1feb71c5b1e584712221e2573",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/federcasa.json.gz"
@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "b2a16c5ba97a6f54fa503e656cb7152ffb580409076dd40b2401a3026eb7cee2",
+      "source_hash": "f9c66f84897346aa04b95e1ce3602e882bc700382479c6d28b3391712c84ea04",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "17cecfbc3123d12bfa9d0254e9ca26931249c5b7134bb8bf56202866e180f537",
+      "source_hash": "9a4603a22fca836888c0b4328c783d79da26a5268c5b25da2b5437fb7ccf1107",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -1037,7 +1037,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funivie-anef",
       "ruleset_version": "2026.2",
-      "source_hash": "a13c495f7410ff0930dea14d31df682fc6ad011ea9938fc48bb888b9c13d0acb",
+      "source_hash": "d9e8d1aecfa741c19f61778be9a23ee6767cbd8bc87f3f726caa2c954c7ced41",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/funivie-anef.json.gz"
@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bd9242a519dcbac56947a93be5940126b90f212bc740d08b7f660a49f1912e23",
+      "source_hash": "12960ce7f1382a4b2f5c1ac4c712b3b38df950225764dbbd310e6fda4011fd09",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"
@@ -1122,7 +1122,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/grafica-editoria-aieg",
       "ruleset_version": "2026.2",
-      "source_hash": "9a52ad552438a4b72725ac928e933c3a9efbae930269b0e85df9ad62ebcb0625",
+      "source_hash": "4ddf3b4a34644ee1e8e84330bfebd644ce9fd613fc3066753e90fb1896d4e031",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/grafica-editoria-aieg.json.gz"
@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "fd372dea5386dd7f97f5811ec2f6ba00e74b14235ae533aaff1848656c05f128",
+      "source_hash": "880cd8dfefc91ea095f8db5e9799f95a8b4a155f5632abff09554e11db9b518e",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "d752611dfa67ed028d93b1657d852154ba82bd20d01c692ebd07aba9f1857715",
+      "source_hash": "bccf97602c5643ae766157c21d2bb2b861cda5fdbfa61e63a678d7a1efed4fcb",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -1173,7 +1173,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/impiegati-tecnici-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "c13bf7f95d3ba0d04ce06b6ccb666ef29dfe99ab6fe984370987e348b654b139",
+      "source_hash": "b6abb8636c3b576843eb4ed3c87f95ebfcfffae2c8d32f42ebc177352d7dc642",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/impiegati-tecnici-agricoli.json.gz"
@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "d13f56b1cba0be61111cfeb5155d70b2e0c151b899f85e2f1ad1b4284ed4ec23",
+      "source_hash": "3df0503efc06ce2368cc42daec080929013b1b911ff62db6b1fec1a61e0ec237",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"
@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "54ee55223a96ec11c907706943a22339f34ba94b6d3cccd90ff0bbba3c643f7c",
+      "source_hash": "a9e4cd464262af1a06bcda95fca35a4d478faa3830fbd79347d0077ae7182203",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "67767a132005b5f45d017eb1a0277057c6e97975cf16daa7459c8c1ad0d6e352",
+      "source_hash": "e478bc5ad1c0746c5b32a1b3f4490cc917df8339d5f310fdc6622b26735ae178",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "78677e663306a24f5f1bfc5c625129985c6676a404f8bfec8f6af4ffdd6c5f16",
+      "source_hash": "524d2334ef32e4760eda6444c3509a7c0dedde5d374b8f6c84037c6f0b6ffc61",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "98791e337bdc3d55025d844485d4240eb932bae3586756599a08ed8bb3f7d3e1",
+      "source_hash": "b28d2c630ba29e4a68b8ae4a0046482d22021f58c0c7f3ba12a3693bab5c254e",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"
@@ -1615,7 +1615,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ooss-unsic-confsal",
       "ruleset_version": "2026.2",
-      "source_hash": "7145ff67d12d72f5c5f040c642909c79cb64453e27d78f7dcfda75007985f5d1",
+      "source_hash": "745cca5b6ce96c20f7fabada10ad2a0cf3bbc2e6cee64b68778da188871a4ec0",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ooss-unsic-confsal.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "801d0d4f3f48f21a66237b4b5c74c277fdb759b1561f8f34faeb79ff64d121a5",
+      "source_hash": "3945854e0ad025fa5629ad95d9415424f5a7512234d647a3f7b9746e4718b5d6",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1700,7 +1700,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "6fa5c3e4d17c9fef7196dbb57d8682ae6e3e2019b7f0f7cf494f980d68d0873a",
+      "source_hash": "a24ddf2758045f031c535354273cd773ad994887f43b026016d58db4335917aa",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "f6f11680dfd064ec6375b3aaf6ef289d02fbe1e905b82655f01ab0092a4a18bc",
+      "source_hash": "849a425a71db9f3f0cc70c997f4396abb45d9f3560dc738cca011f1369b8851c",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "7b0a6682479b24a1a70e61d28491a068e79aea92da8e3ba9e7ea531ce384cb01",
+      "source_hash": "aa1decb547d9339162687eca7f88ca7bbdb8e1635fb8e9709e6b8c0b383d7670",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/recapito-corrispondenza-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "235e5a7634e6e320f08762b7b6fd613f3194d2c0f032f32af21fb134b31b26d3",
+      "source_hash": "50cfd1cd9a136233681624550ec552003733941902ecd0a989de392fbd6821d2",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/recapito-corrispondenza-fise.json.gz"
@@ -1887,7 +1887,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "12f5fe9ed300da1537f51f8870f31dce636d877960fc3657f12908add488a6d1",
+      "source_hash": "3781951bf15b7d18f6d2c73caee73999f697dadf30e0aa22c0cf58e5ac63f439",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/servizi-postali-appalto-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "dc43930bc5abc2e4376557aba070f880a20657900dc578d9205e4ebf3a782e6d",
+      "source_hash": "a1c2982ca7f8c418a68cb61c597a0c0ae276c2303841cfdeeea4d4b73117eb4f",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/servizi-postali-appalto-fise.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "5b652150e1db2087d3bfe434e546b39fffa99b9f2ce9207756a3c999527d4482",
+      "source_hash": "76b67992313b46c662d77bd407b0e2c3b9799d5a155f9f958ad847f2601e108f",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2023,7 +2023,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "855a9a2bc99ecc2d686b39f756bcdec1857e4b06a090e10a9a16d3b72ab859f8",
+      "source_hash": "2338696760db099766879e2c3f781de055a3d5e914cd1eae2cdb7ce5cdbcb007",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
@@ -2074,7 +2074,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/telecomunicazioni-asstel",
       "ruleset_version": "2026.2",
-      "source_hash": "3af113f4e253e17849439d9fe6772bf482c1ecf1892376ebaa73333b0a9d70fe",
+      "source_hash": "1a08d5aade04fab3c0779baac7a2b31f51dcb83b11c7dd37f46b146b2ba9c75d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/telecomunicazioni-asstel.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "03e74e6977d8872b63999d03f882ff98e11a0fc843f5032bb8daf4a90bc03bc6",
+      "source_hash": "3d6b257196b97cc00aea183c72a3eabb4b22d66621bfe47a10cff3a4413e62a4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "02088dc75c0a21c09a17551d6b085323eab3773f51a8f2ec664e213e31cde4e0",
+      "source_hash": "6cfdac1f0d9d63250e222b49f58f417c064f4893c923465c04148dfee2fab126",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "aa1c97cc72f9bcc30e3ebfc12d96f93e8748b06829bc4d3ce2b7fa6cb202e2a0",
+      "source_hash": "7a9e462ef2b3be1c7f3dbe1b430bc85658c305317ac47a227035dfa739bc79bb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -2346,7 +2346,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-gpg",
       "ruleset_version": "2026.2",
-      "source_hash": "8c09283fd9e5cb68405a178e0447bca1fd9434b1a1e1ea817d16411346f13163",
+      "source_hash": "e06f2f375597b4097cefa7b0a8cce6f44bd8eced96cf99357ee64c2f0a3f96ba",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-gpg.json.gz"
@@ -2718,7 +2718,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9d7b7b35c014f8179cfa2e9f386a3783a784941aafbc042c94578e180384f186",
+      "source_hash": "0bbed4c71751450589b65b8a8f74941637c8e5a4bb1706a5e6102e404f96fe46",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/autostrade-trafori.json.gz",
@@ -3118,7 +3118,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4b282bf9459ac660f423b9b3d7556146daa0848b753fc6f54c652ed3fce6e236",
+      "source_hash": "241466e4b9899b8d332b2c696648343316bc62bdb4cde21c8f2926a0bc936e9a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/cooperative-consorzi-agricoli.json.gz",
@@ -3298,7 +3298,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "72e32a93ac6124414c04955b51d2050e794826c2b5d3d9c8aba9a3157b75f37d",
+      "source_hash": "8931d15f245428b35bf069fea50fb10661e06ec1649a8589217642bf7e7dbe08",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/edilizia-ance-impiegati.json.gz",
@@ -4178,7 +4178,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e6e1545a69e518bcc50e29b3592b5c07a82ba9b5148d5c843f9ac6ca440b9795",
+      "source_hash": "ff020bdb3ea8613b8d35bc62a637a7385915cb678f59cc54e752fffa4feabbc1",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confimi-pmi.json.gz",
@@ -4418,7 +4418,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "437713bc8488a5a5916e781aff1ce7234aeb7bf83c7c3de19a0ec98b45bb3986",
+      "source_hash": "c51de570d3364af0626c409bc717d3f91368bfba1dbde9039a4ca9fe3f638219",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/panificazione-assipan.json.gz",
@@ -4598,7 +4598,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ec18cc9392251a729bdc6ea1bb750de7606390f7969a4c78d483fbca0f9316e3",
+      "source_hash": "62c31cdf56a79048866cfe7e0e2ef5d1af906f70f08fe589e77f2afc8680e827",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/recapito-corrispondenza-fise.json.gz",
@@ -4778,7 +4778,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6d545727b8694d5ff9c52def93a8e6cd35288fdbfbfa1933cac44b4a818bd63f",
+      "source_hash": "19176f02e90faa39d84ec45bf4fbb445ed21726896bef3a6d1d0c27f0e7f334d",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/sistemazioni-idraulico-forestali-operai.json.gz",
@@ -4898,7 +4898,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5f66aa371a22b8d95fcf0e152747eafc7e8fa0abb95bbca2a212336fa518c750",
+      "source_hash": "dde0bbc820dfcdcb30a4b3507326980bdcb1ff9571dd23f4caf28d0a0878cdf8",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/tessile-pmi-uniontessile.json.gz",
@@ -5630,7 +5630,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "80f19b2393103145700ab910492b2dee8199e7181a3c2f71b4c25fd47f5ef6d3",
+      "source_hash": "d2845ca706d918da847d39dc67a00e946ed3918a5cce91a2be1c0fa56d90c64c",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "limitation/engine.json.gz",
@@ -6067,7 +6067,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "tax/2027/tfr-settlement",
       "ruleset_version": "2027.1",
-      "source_hash": "8a48e9056254a0153e039c135a8e9516efe28f6c5577fb8378608794d9e0d85f",
+      "source_hash": "21b4bd7150a441536681f27c7715beba04a083ba4cf6a38fd78b0af04b679f26",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "severance/settlement/2027.json.gz",
@@ -6085,7 +6085,7 @@
       "valid_to": null,
       "ruleset_id": "inps/sick-pay-rates",
       "ruleset_version": "1.4",
-      "source_hash": "4cc2e14686d658d84caa699f558e458bf3702f58f758e7693cc2528e1a5203de",
+      "source_hash": "2791a1e9467722886cc01205db6ba1c8a27db27e8cc6752349711d8e28fb309a",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "sickness/indemnity/rates.json.gz",

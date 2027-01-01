@@ -2078,7 +2078,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Declared job protection through clinical recovery for an INAIL-recognised injury (Art. 62, supplements/full.txt, printed pp. 113–114). The existing payroll rule pays through the event end but does not store a separate protected employment end date."
+      "remediation": "Declared job protection through clinical recovery for an INAIL-recognised injury (Art. 62, printed pp. 113–114). The existing payroll rule pays through the event end but does not store a separate protected employment end date."
     },
     {
       "id": "workplace_injury_florovivaisti_otd_30_days_45_paid",
@@ -2144,7 +2144,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Declared only: Art. 50 (supplements/full.txt, printed p. 97): “nell’arco di 36 mesi.” This is rolling occupational job protection; the injury event model has no dated history of earlier occupational spells to compute the expiry. The isolated 24-month ENPAIA pay cap does not substitute for the rolling date."
+      "remediation": "Declared only: Art. 50 (printed p. 97): “nell’arco di 36 mesi.” This is rolling occupational job protection; the injury event model has no dated history of earlier occupational spells to compute the expiry. The isolated 24-month ENPAIA pay cap does not substitute for the rolling date."
     },
     {
       "id": "workplace_injury_impiegati_enpaia_3_90_and_later",

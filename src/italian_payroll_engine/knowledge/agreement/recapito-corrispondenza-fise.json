@@ -55,7 +55,7 @@
       },
       {
         "kind": "info",
-        "text": "Salary model: split — base_salary = paga tabellare + contingenza combined (rolled); EDR=10.33 as fixed_allowance. GOAL.md CCNL research confirms this structure from ilccnl.it cross-check."
+        "text": "Salary model: split — base_salary = paga tabellare + contingenza combined (rolled); EDR=10.33 as fixed_allowance. The structure is confirmed by ilccnl.it."
       },
       {
         "kind": "info",
@@ -67,7 +67,7 @@
       },
       {
         "kind": "info",
-        "text": "Additional months: 14 (tredicesima + quattordicesima) confirmed from GOAL.md research."
+        "text": "Additional months: 14 (tredicesima + quattordicesima)."
       },
       {
         "kind": "info",
@@ -2005,7 +2005,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "235e5a7634e6e320f08762b7b6fd613f3194d2c0f032f32af21fb134b31b26d3",
+    "source_hash": "50cfd1cd9a136233681624550ec552003733941902ecd0a989de392fbd6821d2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2495,7 +2495,7 @@
             "location": {
               "source_document": {
                 "document_id": "recapito-corrispondenza-fise-quota-ccnl-recapito-2011-02-08",
-                "title": "recapito-corrispondenza-fise: ccnl-recapito-2011-02-08.txt",
+                "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
                 "kind": "altro",
                 "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
                 "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
@@ -2513,8 +2513,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Art. 39 expressly deducts one hourly share of global monthly pay for each unworked hour for operai. Art. 38 divides monthly pay by 173 and multiplies that rate by normal daily hours.",
-            "note": "Local text: pay-tables-check/ccnl-recapito-2011-02-08.txt. Text SHA-256: 985c32233e852b618f06d2ebf0e53f303bd17854dd89ea5433cbf8e9e2a3e104."
+            "transformation": "Art. 39 expressly deducts one hourly share of global monthly pay for each unworked hour for operai. Art. 38 divides monthly pay by 173 and multiplies that rate by normal daily hours."
           },
           "base_excluded": []
         }

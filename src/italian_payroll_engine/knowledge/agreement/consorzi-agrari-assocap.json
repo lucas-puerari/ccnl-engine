@@ -2903,7 +2903,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "6218f7d0fbdb268198b3018330e4a558cb21466af2a605f47af626105d35da91",
+    "source_hash": "3624f4978049ef0a3aec79b6b8eeff7d9cc307686c7a1009a7c6315409279170",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3536,7 +3536,7 @@
             "location": {
               "source_document": {
                 "document_id": "consorzi-agrari-assocap-quota-ccnl-consorzi-agrari-2024-2027",
-                "title": "consorzi-agrari-assocap: ccnl-consorzi-agrari-2024-2027.txt",
+                "title": "CCNL Consorzi agrari 2024-2027, 12 dicembre 2023",
                 "kind": "altro",
                 "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
                 "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
@@ -3554,8 +3554,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading: deduct the hours missed at monthly pay divided by 169. Art. 23(13) uses the base, contingency and Art. 33(1)(c) items, not the function or cash allowances.",
-            "note": "Local text: parental-hourly/h/ccnl-consorzi-agrari-2024-2027.txt. Text SHA-256: 909440a4bb5a58fc7d51dfaeabb85dc180850ac68bc7160c7e06255fd6147547."
+            "transformation": "Our reading: deduct the hours missed at monthly pay divided by 169. Art. 23(13) uses the base, contingency and Art. 33(1)(c) items, not the function or cash allowances."
           },
           "base_excluded": [
             "INDENNITA_DI_FUNZIONE",

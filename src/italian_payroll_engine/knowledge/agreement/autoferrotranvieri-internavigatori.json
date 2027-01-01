@@ -11686,7 +11686,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "ac7fe2efc87b0c0fcda7b9832c90746d0171c10ae4822b84873276ba7a893e3a",
+    "source_hash": "90cd4bddf51dde98a5a96d0b1e9f43c311c78aecae264fddc780b3377baf637d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12539,7 +12539,7 @@
             "location": {
               "source_document": {
                 "document_id": "autoferrotranvieri-internavigatori-quota-testo_coordinato_23_ottobre_2018",
-                "title": "autoferrotranvieri-internavigatori: Testo_Coordinato_23_ottobre_2018.txt",
+                "title": "CCNL Autoferrotranvieri, testo coordinato del 23 ottobre 2018 (Fit CISL)",
                 "kind": "altro",
                 "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
                 "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
@@ -12557,8 +12557,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Divide normal monthly remuneration under Art. 67(1) by 30. The fixed items listed in R.D. 148/1931, Annex A, Art. 21, printed p. 209, are withheld for the duration of unjustified absence, independently of any penalty. CCNL 1976 Art. 62, in Art. 96 of the consolidation, also withholds the pay corresponding to that duration. The December 2024 renewal expressly excludes the new EDR and company integrative payment from normal pay; see parental-hourly/h/rinnovo-2024-p-2.txt, p. 2.",
-            "note": "Local text: p2-autoferro-supplementi/Testo_Coordinato_23_ottobre_2018.txt. Text SHA-256: a0c397b84032a7db9a525a09c8c1113a2456812a5ec78464d322ec0d644c00df."
+            "transformation": "Divide normal monthly remuneration under Art. 67(1) by 30. The fixed items listed in R.D. 148/1931, Annex A, Art. 21, printed p. 209, are withheld for the duration of unjustified absence, independently of any penalty. CCNL 1976 Art. 62, in Art. 96 of the consolidation, also withholds the pay corresponding to that duration. The December 2024 renewal expressly excludes the new EDR and company integrative payment from normal pay (renewal of December 2024, p. 2)."
           },
           "base_excluded": [
             "EDR_2024",

@@ -1716,7 +1716,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "bd9242a519dcbac56947a93be5940126b90f212bc740d08b7f660a49f1912e23",
+    "source_hash": "12960ce7f1382a4b2f5c1ac4c712b3b38df950225764dbbd310e6fda4011fd09",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3739,7 +3739,7 @@
                 "extraction_timestamp": "2026-12-31T09:24:16+00:00",
                 "effective_from": "2018-05-22"
               },
-              "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). Source text: cnel/c88270/a.txt, text hash. The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
+              "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
             }
           }
         ]
@@ -3769,7 +3769,7 @@
           "extraction_timestamp": "2026-12-31T09:24:16+00:00",
           "effective_from": "2018-05-22"
         },
-        "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). Source text: cnel/c88270/a.txt, text hash. The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
+        "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
       }
     },
     "criminal_suspension": {

@@ -100,7 +100,7 @@
       "calculation": "No confirmed calculation for this variant",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Not owed in 2026-2027: Only apprenticeships signed before April 2019 are grandfathered; normal maximum durations (at most five years across first/professional apprenticeship) have ended before 2026–27. No new active office apprenticeship can acquire that schedule. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/88.txt (Art. 92 CLAUSOLA DI SALVAGUARDIA): “resta fermo il trattamento economico per gli apprendisti così come definito dalle\ntabelle retributive condivise con il Ccnl 18 luglio 2018” Additional source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/88.txt: “La presente normativa contrattuale si applica per i rapporti di lavoro con contratto di apprendistato stipulati a\ndecorrere dalla data del 1° aprile 2019.”"
+      "remediation": "Not owed in 2026-2027: Only apprenticeships signed before April 2019 are grandfathered; normal maximum durations (at most five years across first/professional apprenticeship) have ended before 2026–27. No new active office apprenticeship can acquire that schedule. Source: coordinated text of 2025, p. 88 (Art. 92 CLAUSOLA DI SALVAGUARDIA): “resta fermo il trattamento economico per gli apprendisti così come definito dalle\ntabelle retributive condivise con il Ccnl 18 luglio 2018” Additional source: coordinated text of 2025, p. 88: “La presente normativa contrattuale si applica per i rapporti di lavoro con contratto di apprendistato stipulati a\ndecorrere dalla data del 1° aprile 2019.”"
     },
     {
       "id": "apprenticeship_primo_livello_diploma",
@@ -643,7 +643,7 @@
       "calculation": "No confirmed calculation for this variant",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Not owed in 2026-2027: Transitional 1978 provision in 2010 text omitted from the 2025 coordinated art.62; no current CCNL-level fifth-week provision. Separately vested individual rights need their own evidence. Source: ../s-survey4-edilizia-ance/pages/ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b/77.txt (Art. 62 FERIE NORMA TRANSITORIA): “Agli impiegati che entro il 31 dicembre 1978 abbiano maturato presso la stessa\nimpresa 14 anni di anzianità di servizio è riconosciuto il diritto ad una quinta set-\ntimana di ferie.\nAnche al fine di favorire il rientro alle proprie residenze dei lavoratori migranti,\nsalvo quanto previsto dalle parti”"
+      "remediation": "Not owed in 2026-2027: Transitional 1978 provision in 2010 text omitted from the 2025 coordinated art.62; no current CCNL-level fifth-week provision. Separately vested individual rights need their own evidence. Source: CCNL of 19 April 2010, p. 77 (Art. 62 FERIE NORMA TRANSITORIA): “Agli impiegati che entro il 31 dicembre 1978 abbiano maturato presso la stessa\nimpresa 14 anni di anzianità di servizio è riconosciuto il diritto ad una quinta set-\ntimana di ferie.\nAnche al fine di favorire il rientro alle proprie residenze dei lavoratori migranti,\nsalvo quanto previsto dalle parti”"
     },
     {
       "id": "office_leave_part_time",
@@ -1031,7 +1031,7 @@
       "calculation": "Verify engine application of parameters.contractual_fund_contribution to october_start_2025",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Replaced by the clause in force, row prevedi_contribution_deferral_new_hires_2025: Addendum changes hire-cohort threshold to October 1, 2025; it is a condition on the deferral, not a second payment. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/329.txt (Allegato 48 Addendum 15 luglio 2025): “la nuova disciplina\ndel contributo contrattuale prevista nel suddetto accordo troverà applicazione per i lavoratori\nassunti a partire dal 1° ottobre 2025.\nFermo restando quanto sopra, le Parti concordano, altresì, che quanto previsto al punto 3 del\ncitato accordo, rispettivamente per impiegati e operai il cui rapporto di lavoro abbia durata\ninferiore a tre mesi, si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi.”"
+      "remediation": "Replaced by the clause in force, row prevedi_contribution_deferral_new_hires_2025: Addendum changes hire-cohort threshold to October 1, 2025; it is a condition on the deferral, not a second payment. Source: coordinated text of 2025, p. 329 (Allegato 48 Addendum 15 luglio 2025): “la nuova disciplina\ndel contributo contrattuale prevista nel suddetto accordo troverà applicazione per i lavoratori\nassunti a partire dal 1° ottobre 2025.\nFermo restando quanto sopra, le Parti concordano, altresì, che quanto previsto al punto 3 del\ncitato accordo, rispettivamente per impiegati e operai il cui rapporto di lavoro abbia durata\ninferiore a tre mesi, si applica anche nel caso di durata del rapporto di lavoro pari a 3 mesi.”"
     },
     {
       "id": "prevedi_short_term_settlement_impiegati",
@@ -1391,7 +1391,7 @@
       "calculation": "Verify engine application of work_rules.time_supplements to impiegati_2010",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Replaced by the clause in force, row supplementary_hours_part_time: Identical 20% impiegati supplementary-pay clause survives in 2025 art.78; consolidate into current part-time supplementary row. Source: ../s-survey4-edilizia-ance/pages/22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08/69.txt (Art. 78 LAVORO A TEMPO PARZIALE): “Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli”"
+      "remediation": "Replaced by the clause in force, row supplementary_hours_part_time: Identical 20% impiegati supplementary-pay clause survives in 2025 art.78; consolidate into current part-time supplementary row. Source: coordinated text of 2025, p. 69 (Art. 78 LAVORO A TEMPO PARZIALE): “Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli”"
     },
     {
       "id": "supplementary_hours_part_time",

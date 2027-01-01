@@ -210,6 +210,9 @@ def check_rules(root: Path = payable_rules.KNOWLEDGE_DIR) -> bool:
         }),
         *(
             [
+                *provenance_labels.local_reference_errors(
+                    root, reference_cases.CASES_DIR
+                ),
                 *readiness_matrix.readiness_errors(),
                 *replays.record_errors(datetime.now(tz=UTC).date()),
                 *validation_packets.check_all(),
