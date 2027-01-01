@@ -30,12 +30,14 @@ _CLOSURE = DismissalGround.CLOSURE
 @pytest.mark.parametrize(
     ("ended", "term", "months"),
     [
-        (date(2026, 8, 15), date(2026, 9, 30), "1.5"),
-        (date(2026, 6, 30), date(2026, 9, 30), "3"),
-        (date(2026, 9, 15), date(2026, 9, 30), "0.5"),
-        (date(2026, 9, 30), date(2026, 9, 30), "0"),
-        (date(2026, 10, 2), date(2026, 9, 30), "0"),
-        (date(2026, 1, 31), date(2026, 3, 15), "1.5"),
+        (date(2026, 8, 15), date(2026, 9, 30), Decimal("1.5")),
+        (date(2026, 6, 30), date(2026, 9, 30), Decimal(3)),
+        (date(2026, 9, 15), date(2026, 9, 30), Decimal("0.5")),
+        (date(2026, 9, 30), date(2026, 9, 30), Decimal(0)),
+        (date(2026, 10, 2), date(2026, 9, 30), Decimal(0)),
+        (date(2026, 1, 31), date(2026, 3, 15), Decimal("1.5")),
+        (date(2026, 1, 31), date(2026, 2, 28), Decimal(1)),
+        (date(2026, 1, 31), date(2026, 2, 1), Decimal(1) / 30),
     ],
     ids=[
         "month-and-half",
@@ -43,14 +45,16 @@ _CLOSURE = DismissalGround.CLOSURE
         "half-month",
         "at-term",
         "past-term",
-        "february",
+        "february-and-half-march",
+        "whole-february",
+        "one-day-left",
     ],
 )
 def test_months_left_count_months_and_thirtieths(
-    ended: date, term: date, months: str
+    ended: date, term: date, months: Decimal
 ) -> None:
-    """Whole months from the day after the end, then a day a thirtieth."""
-    assert months_left(ended, term) == Decimal(months)
+    """All 28 days of February count as one month; a day alone is a thirtieth."""
+    assert months_left(ended, term) == months
 
 
 def _rule(closure: str | None) -> FixedTermEnd:
