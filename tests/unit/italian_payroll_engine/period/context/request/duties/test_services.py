@@ -198,6 +198,36 @@ def _stated(ctx: RunContext, level: str, hours: int) -> RunProration:
     )
 
 
+@pytest.mark.parametrize(
+    ("levels_in_contributable", "words"),
+    [
+        (True, "state them in ordinary_hours_worked, not in contributable_hours"),
+        (False, "contributable_hours cannot say at which level they were worked"),
+    ],
+)
+def test_only_ordinary_hours_can_describe_work_at_a_higher_level(
+    *, levels_in_contributable: bool, words: str
+) -> None:
+    """Contribution hours are not a second source of hours priced by the level."""
+    ctx = _operaio("3")
+    level_hours = ContributableHours(
+        Decimal(160), at_levels=(LevelHours("4", Decimal(40)),)
+    )
+    request = replace(
+        ctx.request,
+        ordinary_hours_worked=None if levels_in_contributable else level_hours,
+        contributable_hours=level_hours
+        if levels_in_contributable
+        else ContributableHours(Decimal(160)),
+    )
+    with pytest.raises(InvalidInputError, match=words) as error:
+        services.with_level_hours(
+            ctx.proration, request, ctx.contract, ctx.worker_category, _REPO
+        )
+    assert error.value.field == "PeriodFacts.ordinary_hours_worked.at_levels"
+    assert error.value.feature == "base_salary"
+
+
 def test_the_hours_of_a_higher_level_are_priced_apart_under_their_clause() -> None:
     """Level 4 hours of a level 3 operaio, on the divisor of the run."""
     basis_of = _stated(_operaio("3"), "4", 40)
