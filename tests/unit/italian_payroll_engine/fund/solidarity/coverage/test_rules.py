@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.fund.solidarity.coverage.rules import (
@@ -79,6 +80,21 @@ def test_permanent_worker_out_of_probation_owes_ten_euro() -> None:
 def test_a_permanent_worker_without_a_probation_end_owes_ten_euro() -> None:
     """No probation recorded means out of the probation: EUR 10.00."""
     assert permanent_amount(_ctx()) == Decimal("10.00")
+
+
+def test_a_permanent_worker_without_employment_dates_owes_ten_euro() -> None:
+    """Without an employment period there is no recorded probation to exclude."""
+    request = PeriodCalculationRequest(
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="Q",
+        employer=EmployerProfile(headcount=Headcount(20), solidarity_fund_covered=True),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        contract_type=Permanent(),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert permanent_amount(ctx) == Decimal("10.00")
 
 
 def test_probation_still_running_on_the_last_day_owes_nothing() -> None:
@@ -156,6 +172,8 @@ def test_rail_ordinary_contributions_require_confirmed_employer_coverage(
             "solidarity_fund_covered",
             True,
         )
+        assert issue.status is CalculationStatus.INCOMPLETE
+        assert issue.capability == "inps_employer"
         assert "its ordinary contribution is withheld" in issue.message
     else:
         assert issue is None
