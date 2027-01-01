@@ -5,23 +5,49 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import cast
 
 import pytest
 
+from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
-from italian_payroll_engine.contribution.exemption.inputs import MothersExemption
+from italian_payroll_engine.contribution.exemption.inputs import (
+    ContributionExemption,
+    ExemptionMeasure,
+    MothersExemption,
+)
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.duties.inputs import HigherDuties
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
-from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.employment.lodging.inputs import (
+    LodgingHeating,
+    ServiceLodging,
+)
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.family.inputs import FamilyComposition
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.personal_withholding.inputs import (
+    PersonalWithholding,
+    PersonalWithholdingKind,
+)
 from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.regime.models import EmploymentSector
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 from italian_payroll_engine.severance.provision.models import TfrFundBalance
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.withholding.assistance.inputs import Form730Settlement
+from italian_payroll_engine.withholding.schedule.models import (
+    WithholdingSchedule,
+    WithholdingSlot,
+)
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
@@ -104,6 +130,30 @@ def test_request_preserves_run_facts(field: str, value: object) -> None:
         ("holiday_company_offset", Decimal("12.50")),
         ("una_tantum_advance", Decimal("12.50")),
         ("elastic_clause_allowance", Decimal("12.50")),
+        ("rota", Rota.FIVE_ONE),
+        ("work_pattern", WorkPattern(months=frozenset({3}))),
+        ("higher_duties", (HigherDuties("C3", date(2026, 3, 1)),)),
+        ("sector", EmploymentSector.PRIVATE),
+        ("union_dues_from", date(2026, 1, 1)),
+        (
+            "contribution_exemption",
+            ContributionExemption(ExemptionMeasure.YOUNG, date(2026, 1, 1)),
+        ),
+        ("service_lodging", ServiceLodging(heating=LodgingHeating.CENTRAL)),
+        (
+            "personal_withholdings",
+            (
+                PersonalWithholding(
+                    "one",
+                    PersonalWithholdingKind.SALARY_ASSIGNMENT,
+                    date(2026, 1, 1),
+                    date(2026, 2, 1),
+                    Decimal(3000),
+                    Decimal(250),
+                ),
+            ),
+        ),
+        ("tax_returns", (Form730Settlement(date(2026, 1, 1), ()),)),
     ],
 )
 def test_request_preserves_employment_facts(field: str, value: object) -> None:
@@ -112,6 +162,87 @@ def test_request_preserves_employment_facts(field: str, value: object) -> None:
     request = replace(_MARCH, employment=employment).calculation_request()
 
     assert getattr(request, field) == value
+
+
+def test_request_preserves_prior_year() -> None:
+    """The worker's prior-year income is not replaced by an unknown fact."""
+    prior = PriorYearTaxFacts(employment_income=Decimal(30000))
+    assert replace(_MARCH, prior_year=prior).calculation_request().prior_year == prior
+
+
+def test_request_preserves_month_segments() -> None:
+    """Terms supplied by year planning remain in the request."""
+    segments = (
+        MonthSegment(date(2026, 3, 1), "4"),
+        MonthSegment(date(2026, 3, 16), "3"),
+    )
+    assert (
+        _MARCH.calculation_request(month_segments=segments).month_segments == segments
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error_field"),
+    [
+        *(
+            (field, None, f"PeriodInput.{field}")
+            for field in (
+                "run",
+                "employment",
+                "employer",
+                "facts",
+                "prior_year",
+                "opening_state",
+            )
+        ),
+        *(
+            (field, 42, f"PeriodInput.{field}")
+            for field in (
+                "run",
+                "employment",
+                "employer",
+                "facts",
+                "prior_year",
+                "current_year",
+                "opening_state",
+                "payment_date",
+                "planned_payments",
+            )
+        ),
+        ("planned_payments", (42,), "PeriodInput.planned_payments[0]"),
+    ],
+)
+def test_invalid_fields_identify_their_owner(
+    field: str, value: object, error_field: str
+) -> None:
+    """Invalid values identify the public input field and feature."""
+    with pytest.raises(InvalidInputError) as error:
+        replace(_MARCH, **{field: value})  # type: ignore[arg-type]
+    assert error.value.field == error_field
+    assert error.value.feature == "period_input"
+
+
+def test_request_preserves_schedule_and_uncovered_runs() -> None:
+    """Year planning facts reach the request unchanged."""
+    run_id = PayrollRunId(2026, 3, RunKind.REGULAR)
+    payment = PaymentId(run_id, date(2026, 3, 31))
+    schedule = WithholdingSchedule(2026, (WithholdingSlot(payment),))
+    request = _MARCH.calculation_request(
+        withholding_schedule=schedule, uncovered_runs=(run_id,)
+    )
+
+    assert request.withholding_schedule == schedule
+    assert request.uncovered_runs == (run_id,)
+
+
+def test_planned_payments_are_stored_as_a_tuple() -> None:
+    """A caller's list of planned payments is normalized."""
+    payment = PaymentId(PayrollRunId(2026, 4, RunKind.REGULAR), date(2026, 4, 30))
+    period_input = replace(
+        _MARCH, planned_payments=cast("tuple[PaymentId, ...]", [payment])
+    )
+
+    assert period_input.planned_payments == (payment,)
 
 
 def test_apprenticeship_uses_hire_day_for_months_elapsed() -> None:
