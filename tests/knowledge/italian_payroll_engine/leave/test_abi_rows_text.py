@@ -57,7 +57,7 @@ def test_ex_holiday_uses_december_pay_at_february_deadline() -> None:
     """Art. 61(3), p. 156: 2025's unused 7.4h day uses December pay.
 
     December 3A1 is 2715.28 plus two 24.77 increments: 2764.82;
-    2764.82 * 13/360 = EUR 99.84, not the higher February wage.
+    2764.82 * 13/360 = EUR 99.84.
     """
     left = (LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal("88.8"), Decimal(0)),)
     result = commercio_run(
