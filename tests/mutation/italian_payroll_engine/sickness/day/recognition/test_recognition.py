@@ -34,6 +34,10 @@ from italian_payroll_engine.sickness.indemnity.models import (
     SickPayBand,
     SickPayCoverage,
 )
+from italian_payroll_engine.sickness.integration.band.models import (
+    IndemnityAdditions,
+    SicknessDayBand,
+)
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
@@ -382,3 +386,16 @@ def test_a_denial_leaves_no_rate_below_the_indemnity() -> None:
     """INPS pays nothing: the employer part of a half pay below it is nothing."""
     day = _Day(SickDayKind.INDEMNIFIED, _TWO_THIRDS, _TWO_THIRDS, True, ccnl_rate=_HALF)
     assert unrecognised(day) == _Day(SickDayKind.INDEMNIFIED, _ZERO, _ZERO)
+
+
+def test_a_recognised_illness_takes_the_additions_to_the_indemnity() -> None:
+    """The additions are owed on a day INPS has recognised."""
+    additions = IndemnityAdditions(
+        bands=(SicknessDayBand(day_from=1, day_until=None, integration_rate=_SHARE),),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING, note="test"),
+    )
+    rules = replace(_rules(), indemnity_additions=additions)
+
+    found = recognised_share(rules, _episode(True))
+
+    assert found == replace(rules, additions_recognised=True)
