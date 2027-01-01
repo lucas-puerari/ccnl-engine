@@ -314,3 +314,18 @@ def test_the_hourly_elements_of_the_province_follow_the_hours_of_each_level() ->
 
     expected = money(120 * hourly_rate(own)) + money(40 * hourly_rate(level.chain))
     assert next(v for a, v in paid.allowances if a.code == "its") == expected
+
+
+def test_the_premium_of_the_higher_hours_joins_the_pay_of_the_run() -> None:
+    """39 h of 156 at D: (1,953.87 - 1,803.61) x 39 / 156 = 37.57."""
+    ctx = _clinic()
+    priced = _priced(ctx, ("D", 39))
+    hours = ContributableHours(Decimal(156), at_levels=(LevelHours("D", Decimal(39)),))
+    request = replace(ctx.request, ordinary_hours_worked=hours)
+    own, _ = base_chain(request, ctx.contract, ctx.worker_category, part_time=False)
+
+    paid = services.pay_stated_hours(own, request, priced, date(2026, 3, 1))
+
+    assert priced.duty_pay is not None
+    assert paid == replace(own, allowances=(*own.allowances, priced.duty_pay))
+    assert paid.allowances[-1][1] == Decimal("37.57")
