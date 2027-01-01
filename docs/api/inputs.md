@@ -58,6 +58,8 @@ Usa questo namespace per i dati oltre al percorso comune della radice: campi opz
 
 ::: italian_payroll_engine.inputs.SecondLevelRate
 
+::: italian_payroll_engine.inputs.SupplementWork
+
 ::: italian_payroll_engine.inputs.RateUnit
 
 ::: italian_payroll_engine.inputs.FundRate
@@ -118,9 +120,17 @@ Usa questo namespace per i dati oltre al percorso comune della radice: campi opz
 
 ::: italian_payroll_engine.inputs.CurrentYearTaxFacts
 
+::: italian_payroll_engine.inputs.PriorEmployerIncome
+
+::: italian_payroll_engine.inputs.Art15Expense
+
+::: italian_payroll_engine.inputs.Art15Kind
+
 ::: italian_payroll_engine.inputs.IncomeEstimateQuality
 
 ::: italian_payroll_engine.inputs.ForeignTaxPaid
+
+::: italian_payroll_engine.inputs.EarlierYearTax
 
 ::: italian_payroll_engine.inputs.Form730Settlement
 
@@ -192,9 +202,13 @@ Vedi [Stato paga: pignoramenti e cessioni del quinto](../engine/payroll-state-ne
 
 ::: italian_payroll_engine.inputs.ExtraMonthKind
 
+::: italian_payroll_engine.inputs.ExtraMonthSchedule
+
 ::: italian_payroll_engine.inputs.PaymentId
 
 ::: italian_payroll_engine.inputs.PayrollRunId
+
+::: italian_payroll_engine.inputs.RunKind
 
 ::: italian_payroll_engine.inputs.RecoveryObligation
 

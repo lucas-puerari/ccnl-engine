@@ -82,7 +82,10 @@ from italian_payroll_engine.employment.rota.inputs import Rota
 from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
 from italian_payroll_engine.employment.spell.models import EmploymentSpell
 from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
-from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
 from italian_payroll_engine.family.inputs import (
     Dependent,
     DependentRelationship,
@@ -108,6 +111,7 @@ from italian_payroll_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
     IncomeEstimateQuality,
 )
+from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 from italian_payroll_engine.leave.balance.models import LeaveBalance
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
@@ -125,6 +129,7 @@ from italian_payroll_engine.personal_withholding.inputs import (
 from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
 from italian_payroll_engine.regime.models import EmploymentSector
 from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.run.types import RunKind
 from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
@@ -140,6 +145,8 @@ from italian_payroll_engine.surtax.obligation.models import (
     SurtaxComponent,
     SurtaxObligation,
 )
+from italian_payroll_engine.tax_credit.art15.inputs import Art15Expense, Art15Kind
+from italian_payroll_engine.tax_credit.foreign.inputs import EarlierYearTax
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 from italian_payroll_engine.withholding.assistance.inputs import (
@@ -153,11 +160,14 @@ from italian_payroll_engine.working_time.supplement.employer.inputs import (
     RateUnit,
     SecondLevelRate,
 )
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 __all__ = [
     "AgriculturalZone",
     "Apprentice",
     "ApprenticeshipProgramme",
+    "Art15Expense",
+    "Art15Kind",
     "CalendarOverride",
     "CalendarOverrideReason",
     "CollectiveDismissal",
@@ -173,6 +183,7 @@ __all__ = [
     "DependentRelationship",
     "DismissalGround",
     "DualHours",
+    "EarlierYearTax",
     "EarnedIncrements",
     "EmployerActivity",
     "EmploymentChange",
@@ -182,6 +193,7 @@ __all__ = [
     "EngineMode",
     "ExemptionMeasure",
     "ExtraMonthKind",
+    "ExtraMonthSchedule",
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
@@ -215,12 +227,14 @@ __all__ = [
     "Permanent",
     "PersonalWithholding",
     "PersonalWithholdingKind",
+    "PriorEmployerIncome",
     "PriorYearTaxFacts",
     "PublicEndOfService",
     "RateUnit",
     "RecoveryObligation",
     "RecoveryPlan",
     "Rota",
+    "RunKind",
     "SchemaMigration",
     "SecondLevelAgreement",
     "SecondLevelElement",
@@ -235,6 +249,7 @@ __all__ = [
     "StateProducer",
     "StoredState",
     "SubstituteTaxRegime",
+    "SupplementWork",
     "SurtaxComponent",
     "SurtaxObligation",
     "TaxSector",
