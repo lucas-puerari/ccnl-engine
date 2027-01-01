@@ -20,6 +20,7 @@ def test_unknown_heating_is_rejected() -> None:
     with pytest.raises(InvalidInputError, match=r"ServiceLodging\.heating") as error:
         ServiceLodging(heating="district")  # type: ignore[arg-type]
     assert error.value.feature == "service_lodging"
+    assert error.value.field == "ServiceLodging.heating"
 
 
 @pytest.mark.parametrize("name", ["cadastral_income", "employer_expenses", "rent_paid"])
@@ -99,22 +100,36 @@ def test_lodging_value_needs_in_kind() -> None:
         })
 
 
-@pytest.mark.parametrize("months", [frozenset({0}), frozenset({13}), {1}, [1]])
-def test_heating_months_are_a_frozenset_of_months(months: object) -> None:
+@pytest.mark.parametrize(
+    ("months", "field"),
+    [
+        (frozenset({0}), "ServiceLodging.heating_months[0]"),
+        (frozenset({13}), "ServiceLodging.heating_months[13]"),
+        ({1}, "ServiceLodging.heating_months"),
+        ([1], "ServiceLodging.heating_months"),
+    ],
+)
+def test_heating_months_are_a_frozenset_of_months(months: object, field: str) -> None:
     """Months 1-12, as a frozenset."""
     with pytest.raises(
         InvalidInputError, match=r"ServiceLodging\.heating_months"
     ) as error:
         ServiceLodging(heating=LodgingHeating.SUBSTITUTE, heating_months=months)  # type: ignore[arg-type]
     assert error.value.feature == "service_lodging"
+    assert error.value.field == field
 
 
 def test_heating_months_are_kept() -> None:
-    """A valid set is kept."""
+    """A valid frozenset subclass is normalized to a plain frozenset."""
+
+    class HeatingMonths(frozenset[int]):
+        """A valid immutable collection of heating months."""
+
     lodging = ServiceLodging(
-        heating=LodgingHeating.SUBSTITUTE, heating_months=frozenset({1, 12})
+        heating=LodgingHeating.SUBSTITUTE, heating_months=HeatingMonths({1, 12})
     )
     assert lodging.heating_months == frozenset({1, 12})
+    assert type(lodging.heating_months) is frozenset
 
 
 @pytest.mark.parametrize(
@@ -132,6 +147,7 @@ def test_invalid_lodging_facts_are_rejected(name: str, value: object) -> None:
     with pytest.raises(InvalidInputError, match=rf"ServiceLodging\.{name}") as error:
         ServiceLodging(heating=LodgingHeating.CENTRAL, **{name: value})  # type: ignore[arg-type]
     assert error.value.feature == "service_lodging"
+    assert error.value.field == f"ServiceLodging.{name}"
 
 
 def test_one_non_resident_room_is_accepted() -> None:
