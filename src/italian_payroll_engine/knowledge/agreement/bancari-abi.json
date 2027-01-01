@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "d382cb68756f6b607a3257b3ac5bd37e9d81242c4ae2217865d270baad7d49e8",
+    "source_hash": "0cd8f74e6ab176a814d437158dd1ac15ef7f34d9e9085091b8334993ec8c0c59",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -22600,7 +22600,7 @@
             "section": "Art. 78 cc. 2-3, 9",
             "quote": "Nei con-\nfronti dei quadri direttivi il trattamento di diaria resta co-\nmunque escluso peri primi 5 giorni di missione nel mese."
           },
-          "transformation": "In a domestic calendar month, count the chronologically supplied non-short-range mission blocks: up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt.",
+          "transformation": "In a calendar month, count the chronologically supplied non-short-range mission blocks, in Italy and abroad: cc. 2 and 8 count the days of mission of the month without distinction. DECLARED READING; counting the two apart would pay less. In Italy: up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

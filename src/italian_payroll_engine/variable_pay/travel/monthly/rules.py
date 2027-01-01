@@ -12,19 +12,27 @@ if TYPE_CHECKING:
 _ZERO = Decimal(0)
 
 
-def _domestic(event: TravelAllowanceEvent) -> bool:
+def _mission(event: TravelAllowanceEvent) -> bool:
     """Identify mission days rather than separate payments.
 
     Returns:
-        Whether the event represents days of a domestic mission.
+        Whether the event represents days of a mission, in Italy or abroad.
     """
     return not (
-        event.abroad
-        or event.relocation
+        event.relocation
         or event.not_travelled
         or event.mileage_reimbursement is not None
         or event.documented_refund is not None
     )
+
+
+def _in_italy(event: TravelAllowanceEvent) -> bool:
+    """Identify the mission days whose receipts the rule refunds.
+
+    Returns:
+        Whether the event represents days of a mission in Italy.
+    """
+    return not event.abroad and _mission(event)
 
 
 def _short(event: TravelAllowanceEvent, cutoff: Decimal) -> bool:
@@ -43,6 +51,9 @@ def _month_days(
 ) -> tuple[int, int]:
     """Count the qualifying mission days of the calendar month of a block.
 
+    The days abroad count too: the ABI clause names the days of mission of
+    the month, and limits only the refund to the missions in Italy.
+
     Returns:
         The days before the block, and those of the whole month with it.
     """
@@ -56,7 +67,7 @@ def _month_days(
         when = other.event_date
         if (
             (when.year, when.month) != (day.year, day.month)
-            or not _domestic(other)
+            or not _mission(other)
             or _short(other, cutoff)
         ):
             continue
@@ -88,7 +99,7 @@ def monthly_receipts(
         or term is None
         or event.event_date < term.effective_from
         or event.daily_amount is not None
-        or not _domestic(event)
+        or not _in_italy(event)
     ):
         return 0, _ZERO
     cutoff = term.short_range_km
