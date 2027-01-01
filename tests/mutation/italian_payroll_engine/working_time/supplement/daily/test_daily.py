@@ -266,3 +266,4 @@ def test_a_refusal_is_dated_on_the_day_of_the_event(terms: HourlyTerms) -> None:
         day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
 
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "holiday_work")
+    assert "HolidayWorkEvent.supplement_amount" in (raised.value.remediation or "")

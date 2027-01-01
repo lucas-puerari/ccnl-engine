@@ -186,3 +186,17 @@ def test_a_rejection_of_the_turn_names_the_fact(
 
     assert raised.value.field == field
     assert raised.value.feature == "night_work"
+    remediation = raised.value.remediation or ""
+    assert "None" not in remediation
+
+
+def test_a_share_of_the_salary_without_it_asks_for_the_amount() -> None:
+    """A band with a divisor needs the base salary of the worker."""
+    event = NightShiftEvent(_DAY, shifts=1)
+
+    with pytest.raises(MissingRuleError, match="base salary") as raised:
+        shift_pay(
+            event, _turn_band(shift_divisor=22), Decimal(5), HourlyTerms(), _WHERE
+        )
+
+    assert "NightShiftEvent.supplement_amount" in (raised.value.remediation or "")

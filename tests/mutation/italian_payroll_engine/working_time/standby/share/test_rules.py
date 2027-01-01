@@ -69,7 +69,12 @@ def test_days_and_calls_have_no_pay_of_their_own(event: StandbyEvent) -> None:
 
     assert raised.value.feature == "standby"
     assert raised.value.as_of == _DAY
-    assert "SeparateWorkEvent" in str(raised.value.remediation)
+    assert str(raised.value).endswith(
+        ": the CCNL pays standby by the hour, and no fee for a call"
+    )
+    assert raised.value.remediation == (
+        "state hours, and the work of a call as a SeparateWorkEvent"
+    )
 
 
 def test_a_ccnl_with_amounts_has_no_hour_of_a_holiday() -> None:
@@ -104,3 +109,5 @@ def test_what_cannot_be_read_is_a_missing_standby_rule(
     assert (raised.value.feature, raised.value.as_of) == ("standby", _DAY)
     if ruleset == "sample":
         assert raised.value.ruleset == "sample"
+    else:
+        assert "Pass StandbyEvent.kind:" in (raised.value.remediation or "")
