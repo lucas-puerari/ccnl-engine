@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.calendar.inputs import (
+    CalendarOverride,
+    CalendarOverrideReason,
+)
 from italian_payroll_engine.calendar.services import (
     effective_calendar,
     standard_calendar,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
 
@@ -68,3 +73,44 @@ def test_a_year_before_the_data_names_the_ccnl_and_the_rule() -> None:
         effective_calendar(ccnl, 2020, None)
     assert raised.value.ruleset == ccnl.meta.ccnl_id
     assert raised.value.feature == "additional_months"
+
+
+def _fourteenth_paid_in(month: int) -> CalendarOverride:
+    """Move the Commercio quattordicesima of 2026 to ``month``.
+
+    Returns:
+        The override, with the twelve months of accrual ending in ``month``.
+    """
+    ccnl = load_ccnl("commercio-confcommercio")
+    standard = standard_calendar(ccnl, 2026, date(2026, 1, 1))
+    extra_months = tuple(
+        replace(e, payment_month=month, accrual_window_start_month=month % 12 + 1)
+        if e.kind is ExtraMonthKind.FOURTEENTH
+        else e
+        for e in standard.extra_months
+    )
+    return CalendarOverride(
+        calendar=replace(standard, extra_months=extra_months),
+        reason=CalendarOverrideReason.PAYMENT_MONTH,
+        note="company practice",
+    )
+
+
+def test_an_override_keeping_the_month_of_the_fourteenth_is_the_calendar() -> None:
+    """Commercio accrues it from July to June: a June run is accepted."""
+    override = _fourteenth_paid_in(6)
+    ccnl = load_ccnl("commercio-confcommercio")
+
+    assert effective_calendar(ccnl, 2026, override) == override.calendar
+
+
+def test_an_override_moving_the_fourteenth_out_of_its_month_is_refused() -> None:
+    """A July run would count August to July, not July to June."""
+    ccnl = load_ccnl("commercio-confcommercio")
+
+    with pytest.raises(InvalidInputError) as raised:
+        effective_calendar(ccnl, 2026, _fourteenth_paid_in(7))
+
+    assert raised.value.field == "calendar_override"
+    assert raised.value.feature == "extra_month"
+    assert "PayrollRun.fourteenth(2026, 6)" in str(raised.value)
