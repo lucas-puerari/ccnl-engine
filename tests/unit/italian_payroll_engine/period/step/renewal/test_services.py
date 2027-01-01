@@ -10,11 +10,21 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.events import BonusEvent, OvertimeEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    BonusEvent,
+    MaternityLeaveEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
 from italian_payroll_engine.inputs import (
+    ContributableHours,
+    EmployerActivity,
+    EmploymentPeriod,
     EmploymentSector,
     PriorYearTaxFacts,
     PublicEndOfService,
+    WorkerCategory,
 )
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.context.request.services import build_context
@@ -22,10 +32,11 @@ from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.period.step.input.services import variable_events
 from italian_payroll_engine.period.step.renewal.services import run_renewal
-from italian_payroll_engine.period.step.services import RunEvents
+from italian_payroll_engine.period.step.services import RunEvents, run_events
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.period.context.services import RunContext
 
 _CENT = Decimal("0.01")
@@ -33,6 +44,83 @@ _CENT = Decimal("0.01")
 
 def _context(request: PeriodCalculationRequest) -> RunContext:
     return build_context(request, bundled_repository(), bundled_policies())
+
+
+def _tourism(*events: WorkEvent, hourly: bool) -> RunContext:
+    return _context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(2026, 7),
+            payment_date=date(2026, 7, 28),
+            ccnl_id="turismo-federalberghi",
+            level_code="4",
+            employer=EmployerProfile(
+                headcount=Headcount(20), activity=EmployerActivity.OTHER
+            ),
+            sector=EmploymentSector.PRIVATE,
+            employment_period=EmploymentPeriod(date(2025, 1, 1)),
+            category=WorkerCategory.OPERAIO,
+            ordinary_hours_worked=ContributableHours(Decimal(0)) if hourly else None,
+            hourly_pay_elements=Decimal(0) if hourly else None,
+            roles=frozenset({"extra"}) if hourly else frozenset(),
+            prior_year=PriorYearTaxFacts(
+                employment_income=None if hourly else Decimal(30000)
+            ),
+            events=events,
+        )
+    )
+
+
+def test_a_night_supplement_is_reposted_when_ordinary_taxable_cannot_hold_inps() -> (
+    None
+):
+    """L. 199/2025 art. 1 cc. 10-11: the 15% base leaves room for employee INPS."""
+    absence = AbsenceEvent(
+        date(2026, 7, 1), Decimal(184), end_date=date(2026, 7, 31), no_pay_due=True
+    )
+    ctx = _tourism(
+        absence, NightShiftEvent(date(2026, 7, 15), Decimal(100)), hourly=False
+    )
+    original = run_events(ctx)
+    final = run_renewal(ctx, original)
+    gross = Decimal(100)
+    # Worker IVS, CIGS and FIS on EUR 100, rounded per component.
+    employee = sum(
+        (gross * Decimal(rate)).quantize(_CENT, ROUND_HALF_UP)
+        for rate in ("0.0919", "0.0030", "0.0026667")
+    )
+    eligible = gross - employee
+    assert original.totals.work_time_cap_used == gross
+    assert final.totals.work_time_cap_used == eligible
+    assert final.totals.irpef_base - original.totals.irpef_base == employee
+    assert [
+        entry.amount
+        for entry in final.entries
+        if entry.account is AccountKind.SUBSTITUTE_TAX
+    ] == [
+        (eligible * Decimal("0.15")).quantize(_CENT, ROUND_HALF_UP),
+    ]
+
+
+def test_a_maternity_top_up_alone_exposes_missing_prior_income() -> None:
+    """Even without paid hours, a top-up can carry the minimum renewal increment."""
+    ctx = _tourism(
+        MaternityLeaveEvent(date(2026, 6, 2), date(2026, 11, 2)), hourly=True
+    )
+    original = run_events(ctx)
+    assert ctx.renewal is None
+    final = run_renewal(ctx, original)
+    assert final.totals.renewal is not None
+    assert final.totals.renewal.reason_code == "prior_income_unknown"
+    assert [
+        (issue.fact, issue.blocks)
+        for issue in final.totals.issues
+        if issue.code == "rinnovo_eligibility_unknown"
+    ] == [
+        ("employment_income", True),
+    ]
+    assert not [
+        entry for entry in final.entries if entry.account is AccountKind.SUBSTITUTE_TAX
+    ]
 
 
 @pytest.mark.parametrize(
