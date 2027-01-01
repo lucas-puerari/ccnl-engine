@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from itertools import starmap
 
 import pytest
@@ -65,6 +66,17 @@ class TestWorkCalendar:
         assert raised.value.feature == "calendar"
         assert str(raised.value) == message
 
+    @pytest.mark.parametrize(
+        ("value", "field"),
+        [(None, "WorkCalendar.extra_months"), ((42,), "WorkCalendar.extra_months[0]")],
+    )
+    def test_invalid_extra_month_collection(self, value: object, field: str) -> None:
+        """Invalid collections and items identify the calendar field and feature."""
+        with pytest.raises(InvalidInputError) as raised:
+            WorkCalendar(year=_YEAR, extra_months=value)  # type: ignore[arg-type]
+        assert raised.value.field == field
+        assert raised.value.feature == "calendar"
+
     def test_explicit_extra_months(self) -> None:
         """Explicitly supplied extra months are stored."""
         sched = ExtraMonthSchedule(
@@ -75,6 +87,9 @@ class TestWorkCalendar:
         cal = WorkCalendar(year=_YEAR, extra_months=(sched,))
         assert len(cal.extra_months) == 1
         assert cal.extra_months[0] is sched
+        from_list = WorkCalendar(year=_YEAR, extra_months=[sched])  # type: ignore[arg-type]
+        assert from_list.extra_months == (sched,)
+        assert isinstance(from_list.extra_months, tuple)
 
     def test_from_additional_months_13(self) -> None:
         """from_additional_months(13) produces one extra schedule in December."""
@@ -91,6 +106,7 @@ class TestWorkCalendar:
         fourteenth = cal.extra_months[1]
         assert thirteenth.payment_month == 12
         assert fourteenth.payment_month == 6
+        assert fourteenth.name == "quattordicesima"
 
     def test_from_additional_months_12(self) -> None:
         """from_additional_months(12) produces no extra schedules."""
@@ -108,7 +124,34 @@ class TestWorkCalendar:
         with pytest.raises(AttributeError):
             cal.year = 2025  # type: ignore[misc]
 
-    def test_year_below_1970_raises(self) -> None:
-        """Year < 1970 raises ValueError."""
-        with pytest.raises(InvalidInputError, match="1970"):
-            WorkCalendar(year=1969)
+    @pytest.mark.parametrize("year", [1969, 10000])
+    def test_year_outside_supported_range_raises(self, year: int) -> None:
+        """The tax year must be between 1970 and 9999 inclusive."""
+        with pytest.raises(InvalidInputError) as raised:
+            WorkCalendar(year=year)
+        assert raised.value.field == "WorkCalendar.year"
+        assert raised.value.feature == "calendar"
+
+    @pytest.mark.parametrize(
+        "field", ["thirteenth_payment_month", "fourteenth_payment_month"]
+    )
+    @pytest.mark.parametrize("month", [0, 13])
+    def test_invalid_payment_month(self, field: str, month: int) -> None:
+        """Both payment months must be calendar months, even without extra pay."""
+        with pytest.raises(InvalidInputError) as raised:
+            WorkCalendar.from_additional_months(_YEAR, 12, **{field: month})
+        assert raised.value.field == field
+        assert raised.value.feature == "calendar"
+
+    def test_january_payment_month_is_valid(self) -> None:
+        """January is a valid payment month for either extra month."""
+        cal = WorkCalendar.from_additional_months(
+            _YEAR, 14, thirteenth_payment_month=1, fourteenth_payment_month=1
+        )
+        assert tuple(s.payment_month for s in cal.extra_months) == (1, 1)
+
+    def test_fractional_fourteenth_name_and_fraction(self) -> None:
+        """A half fourteenth retains its name and half-month entitlement."""
+        cal = WorkCalendar.from_additional_months(_YEAR, Decimal("13.5"))
+        assert cal.extra_months[1].name == "quattordicesima"
+        assert cal.extra_months[1].max_fraction == Decimal("0.5")
