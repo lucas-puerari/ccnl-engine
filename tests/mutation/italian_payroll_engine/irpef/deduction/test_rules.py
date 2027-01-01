@@ -84,10 +84,11 @@ def test_floor_is_not_applied_above_the_flat_band() -> None:
     [
         pytest.param(Decimal(0), 92, id="no-income"),
         pytest.param(_FLAT_BAND, 0, id="no-days"),
+        pytest.param(Decimal(30000), 0, id="no-days-in-increment-band"),
     ],
 )
 def test_no_floor_without_income_or_days(income: Decimal, days: int) -> None:
-    """Without employment income or days of work no deduction is due."""
+    """No work days mean zero, even in the band that adds an unscaled €65."""
     assert work_income_deduction(
         income, days, fixed_term=True, constants=WORK_DEDUCTION_2026
     ) == Decimal(0)

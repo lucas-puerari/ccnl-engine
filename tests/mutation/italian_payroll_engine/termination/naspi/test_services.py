@@ -23,6 +23,7 @@ from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.termination.naspi import rules as dismissal_rules
 from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
 from italian_payroll_engine.termination.naspi.rules import naspi_rules
 from italian_payroll_engine.termination.naspi.services import (
@@ -33,6 +34,7 @@ from italian_payroll_engine.termination.naspi.services import (
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.termination.naspi.models import NaspiDismissalRules
 
 _NAME = "law/2026/naspi-dismissal"
 
@@ -75,6 +77,25 @@ def test_the_rules_of_the_case_are_reported(
 
     assert list(found) == [f"{_NAME}:{key}" for key in keys]
     assert found == {f"{_NAME}:{key}": getattr(rules, key).provenance for key in keys}
+
+
+def test_rules_without_identity_use_the_year_of_the_end(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The rate and maximum keep their sources even without bundle identity."""
+    rules = load_naspi_dismissal_rules(2026)
+    assert rules is not None
+    anonymous = rules.model_copy(update={"ruleset": None})
+
+    def load(year: int) -> NaspiDismissalRules:
+        assert year == 2026
+        return anonymous
+
+    monkeypatch.setattr(dismissal_rules, "load_naspi_dismissal_rules", load)
+    assert _rules(None) == {
+        f"{_NAME}:rate": rules.rate.provenance,
+        f"{_NAME}:monthly_maximum": rules.monthly_maximum.provenance,
+    }
 
 
 def test_a_year_without_rules_reports_none() -> None:

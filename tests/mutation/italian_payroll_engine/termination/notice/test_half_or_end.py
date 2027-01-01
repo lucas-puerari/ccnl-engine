@@ -5,6 +5,8 @@ periodi [...] si considerano aumentati di un numero di giorni pari quelli
 mancanti al 15 o al 30 (o 28 o 31) del mese."
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -51,23 +53,24 @@ def test_the_anchor_is_the_15th_or_the_month_end(day: date, anchor: date) -> Non
 
 
 @pytest.mark.parametrize(
-    ("received", "months", "last", "added"),
+    ("received", "months", "days", "first", "last", "added"),
     [
-        (date(2026, 3, 9), 4, date(2026, 7, 14), 5),
-        (date(2026, 3, 14), 4, date(2026, 7, 14), 0),
-        (date(2026, 3, 19), 3, date(2026, 6, 30), 11),
-        (date(2026, 2, 19), 1, date(2026, 3, 27), 8),
+        (date(2026, 3, 9), 4, 0, date(2026, 3, 10), date(2026, 7, 14), 5),
+        (date(2026, 3, 14), 4, 0, date(2026, 3, 15), date(2026, 7, 14), 0),
+        (date(2026, 3, 19), 3, 0, date(2026, 3, 20), date(2026, 6, 30), 11),
+        (date(2026, 3, 19), 3, 5, date(2026, 3, 20), date(2026, 7, 5), 11),
+        (date(2026, 2, 19), 1, 0, date(2026, 2, 20), date(2026, 3, 27), 8),
     ],
 )
 def test_the_band_runs_from_the_anchor(
-    received: date, months: int, last: date, added: int
+    received: date, months: int, days: int, first: date, last: date, added: int
 ) -> None:
-    """From the 10th, 4 months and 5 days; from the 20th, 3 months and 11."""
-    band = NoticeBand(levels=("1",), causes=(_D,), months=months)
+    """Five band days extend June 30 to July 5, independently of the gap."""
+    band = NoticeBand(levels=("1",), causes=(_D,), months=months, days=days)
     period = notice_period(band, received, _START)
 
     assert (period.first_day, period.last_day, period.added_days) == (
-        received.replace(day=received.day + 1),
+        first,
         last,
         added,
     )

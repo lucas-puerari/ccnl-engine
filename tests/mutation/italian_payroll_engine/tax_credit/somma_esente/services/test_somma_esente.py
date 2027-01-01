@@ -448,11 +448,15 @@ def _resolve_on(
 # ---------------------------------------------------------------------------
 
 
-def test_the_decision_states_what_the_conguaglio_was_settled_on() -> None:
-    """600 paid and 100 due: 250 of the 500 are set against the deduction."""
+@pytest.mark.parametrize("identified", [True, False])
+def test_the_decision_states_what_the_conguaglio_was_settled_on(
+    *, identified: bool
+) -> None:
+    """600 paid and 100 due: 250 compensated, then 25 of the remainder recovered."""
+    rules = _RULES if identified else _RULES.model_copy(update={"ruleset": None})
     outcome = resolve_somma_esente(
         _tax(Decimal(100), Decimal(40)),
-        _RULES,
+        rules,
         _opening(recognized=Decimal(600)),
         _position(11),
         _YEAR,
@@ -466,8 +470,8 @@ def test_the_decision_states_what_the_conguaglio_was_settled_on() -> None:
     assert decision.reason_code == outcome.reason
     assert decision.rule == "l207-2024-art1-c4-c7"
     assert _RULES.ruleset is not None
-    assert decision.rule_version == _RULES.ruleset.version
-    assert decision.amount == outcome.amount
+    assert decision.rule_version == (_RULES.ruleset.version if identified else "2026")
+    assert decision.amount == outcome.amount == Decimal(-275)
     assert decision.inputs == {
         "annual_due": Decimal(100),
         "period_share": Decimal(40),
