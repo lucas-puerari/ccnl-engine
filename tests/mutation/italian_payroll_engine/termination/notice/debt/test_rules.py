@@ -162,3 +162,25 @@ def test_a_debt_counted_in_scheduled_hours_states_them() -> None:
     ]
 
     assert debt.inputs["unworked_hours"] == 76
+
+
+def test_a_debt_in_scheduled_hours_without_the_hours_is_not_priced() -> None:
+    """Footwear counts the hours of each weekday, which are not stated."""
+    result = commercio_run(
+        NoticeIndemnityEvent(date(2026, 3, 8), withheld_from_worker=True),
+        ccnl_id="calzaturiero-assocalzaturifici",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2025, 9, 1),
+            date(2026, 3, 9),
+            TerminationCause.RESIGNATION,
+            False,
+        ),
+        full_time_week_days=5,
+    )
+
+    assert "notice_work_pattern_unknown" in {i.code for i in result.issues}
+    assert "notice_withheld_from_worker" not in {
+        d.reason_code for d in result.decisions
+    }

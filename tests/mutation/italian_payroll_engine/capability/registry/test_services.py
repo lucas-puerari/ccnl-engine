@@ -4,6 +4,8 @@ from dataclasses import replace
 from datetime import date
 from unittest.mock import patch
 
+import pytest
+
 from italian_payroll_engine.capability.loaders import load_capability_catalog
 from italian_payroll_engine.capability.registry.models import (
     CapabilityApplicability,
@@ -17,6 +19,7 @@ from italian_payroll_engine.capability.registry.services import (
     capability_report,
     case_facts,
     registry_errors,
+    validate_registry,
 )
 from italian_payroll_engine.capability.results import CaseFacts
 from italian_payroll_engine.capability.trace.models import TraceState
@@ -25,6 +28,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
+from italian_payroll_engine.errors import DataIntegrityError
 from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.context.request.services import build_context
@@ -154,3 +158,23 @@ def test_report_records_run_year_and_only_sourced_evidence() -> None:
     )
     assert report.catalog_year == 2026
     assert report.evidence_required == {"irpef": entry.evidence}
+
+
+def test_every_contradiction_of_a_registry_is_raised_together() -> None:
+    """The year, then each missing entry."""
+    bundled = load_capability_catalog(2026)
+    gutted = replace(
+        bundled,
+        capabilities=tuple(
+            e for e in bundled.capabilities if e.feature not in {"irpef", "tfr"}
+        ),
+    )
+
+    with pytest.raises(DataIntegrityError) as caught:
+        validate_registry(gutted)
+
+    message = str(caught.value)
+    assert message.startswith("capability catalog 2026: ")
+    assert "irpef: handler registered without" in message
+    assert "; " in message
+    assert "tfr: " in message

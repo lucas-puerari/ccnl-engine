@@ -329,3 +329,18 @@ def test_the_premium_of_the_higher_hours_joins_the_pay_of_the_run() -> None:
     assert priced.duty_pay is not None
     assert paid == replace(own, allowances=(*own.allowances, priced.duty_pay))
     assert paid.allowances[-1][1] == Decimal("37.57")
+
+
+def test_an_hourly_ccnl_without_the_clause_takes_no_level_hours() -> None:
+    """Portieri pay B1 by the hour and price no hour at another level."""
+    ctx = _context(
+        "portieri-fabbricati-confedilizia",
+        "B1",
+        category=WorkerCategory.OPERAIO,
+        full_week=40,
+    )
+
+    with pytest.raises(InvalidInputError, match="no clause that pays hours") as error:
+        _stated(ctx, "B2", 40)
+
+    assert error.value.field == "PeriodFacts.ordinary_hours_worked.at_levels"

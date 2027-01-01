@@ -179,3 +179,8 @@ def test_the_facts_of_the_issue_and_of_the_decision() -> None:
         "2026",
         Decimal("6.99"),
     )
+
+
+def test_both_costs_stated_leave_nothing_to_ask() -> None:
+    """The share of EUR 11 over EUR 4 is computed, no fact missing."""
+    assert contribution_issue(_ctx("11", "4", 3)) is None
