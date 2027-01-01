@@ -22,6 +22,7 @@ from italian_payroll_engine.compensation.elastic_allowance.rules import (
 from italian_payroll_engine.errors import InvalidInputError
 
 _DAY = date(2026, 3, 1)
+_NO_ALLOWANCE = "turismo-federalberghi has no allowance in place of the clause premiums"
 
 
 def test_no_allowance_leaves_the_ccnl() -> None:
@@ -31,18 +32,23 @@ def test_no_allowance_leaves_the_ccnl() -> None:
 
 
 @pytest.mark.parametrize(
-    ("missing", "yearly"),
+    ("missing", "yearly", "message"),
     [
-        pytest.param("work", "120", id="no-work-rules"),
-        pytest.param("supplements", "120", id="no-time-supplements"),
-        pytest.param("allowance", "120", id="no-allowance-rule"),
-        pytest.param(None, "119.99", id="below-minimum"),
+        pytest.param("work", "120", _NO_ALLOWANCE, id="no-work-rules"),
+        pytest.param("supplements", "120", _NO_ALLOWANCE, id="no-time-supplements"),
+        pytest.param("allowance", "120", _NO_ALLOWANCE, id="no-allowance-rule"),
+        pytest.param(
+            None,
+            "119.99",
+            "the allowance is at least 120 EUR a year",
+            id="below-minimum",
+        ),
     ],
 )
 def test_an_allowance_requires_a_contract_rule_and_its_minimum(
-    missing: str | None, yearly: str
+    missing: str | None, yearly: str, message: str
 ) -> None:
-    """An absent rule or an amount below the rule's minimum rejects the field."""
+    """The error identifies the field and explains why the allowance is rejected."""
     ccnl = load_ccnl("turismo-federalberghi")
     work = ccnl.work_rules
     assert work is not None
@@ -65,6 +71,7 @@ def test_an_allowance_requires_a_contract_rule_and_its_minimum(
         "Employment.elastic_clause_allowance",
         "overtime",
     )
+    assert str(caught.value) == message
 
 
 @pytest.mark.parametrize("tfr", [False, True])
