@@ -46,7 +46,7 @@ class TestPayrollRun:
     def test_string_run_kind_is_normalized_to_enum(self) -> None:
         """Passing a plain string run_kind is normalized to a RunKind member."""
         run = PayrollRun(run_kind="thirteenth", month=12, year=2026)  # type: ignore[arg-type]
-        assert run.run_kind == RunKind.THIRTEENTH
+        assert run.run_kind is RunKind.THIRTEENTH
 
     def test_invalid_run_kind_raises(self) -> None:
         """An unrecognised run_kind string raises ValueError at construction."""
@@ -101,6 +101,7 @@ class TestPayrollRunId:
     @pytest.mark.parametrize(
         ("text", "match"),
         [
+            (None, "must be a run id such as"),
             ("2026_01", "must be a run id such as"),
             ("2026-13-regular", "month must be an int >= 1 and <= 12"),
             ("1969-01-regular", "year must be an int >= 1970"),
@@ -110,10 +111,16 @@ class TestPayrollRunId:
             ("2026-12-regular-2", "sequence must be 1"),
         ],
     )
-    def test_parse_rejects_a_malformed_id(self, text: str, match: str) -> None:
+    def test_parse_rejects_a_malformed_id(self, text: str | None, match: str) -> None:
         """Only the engine's run id text is accepted."""
         with pytest.raises(InvalidInputError, match=match):
-            PayrollRunId.parse(text)
+            PayrollRunId.parse(text)  # type: ignore[arg-type]
+
+    def test_string_kind_is_normalized_to_enum(self) -> None:
+        """A string kind is stored as a RunKind member."""
+        identifier = PayrollRunId(2026, 12, "thirteenth")  # type: ignore[arg-type]
+
+        assert identifier.kind is RunKind.THIRTEENTH
 
     def test_orders_regular_before_extra_months_and_termination(self) -> None:
         """Payment order inside a month."""
@@ -163,8 +170,9 @@ class TestAdjustmentSequence:
         self, kind: RunKind, sequence: int, match: str
     ) -> None:
         """Only an adjustment repeats in a month, and numbers start at 1."""
-        with pytest.raises(InvalidInputError, match=match):
+        with pytest.raises(InvalidInputError, match=match) as caught:
             PayrollRun(run_kind=kind, month=12, year=2026, sequence=sequence)
+        assert caught.value.feature == "payroll_run"
 
 
 @pytest.mark.parametrize("year", [1969, 9999, 10_000])
