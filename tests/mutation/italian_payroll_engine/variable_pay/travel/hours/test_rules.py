@@ -20,6 +20,7 @@ from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.hours.rules import (
+    TRAVEL_HOURS_UNSTATED,
     travel_hours_pay,
     travel_wage,
     unstated_hours,
@@ -204,3 +205,28 @@ def test_the_wage_of_the_hours_names_the_day_of_a_missing_fact() -> None:
         travel_wage(_event(), TravelTerms(rules, "x"), _NONE)
 
     assert error.value.as_of == _DAY
+
+
+def test_the_excluded_level_is_not_noticed_and_the_others_are() -> None:
+    """A1 is of the personale direttivo for sure; C3 is paid 85% of the hour."""
+    quiet = _terms("A1", WorkerCategory.IMPIEGATO)
+
+    assert unstated_hours(_event(), quiet, Decimal(40)) == []
+    (issue,) = unstated_hours(_event(), _terms(), Decimal(40))
+    assert issue.code == TRAVEL_HOURS_UNSTATED
+    assert "85%" in issue.message
+    assert issue.blocks is False
+
+
+def test_tiers_without_a_whole_span_pay_every_hour_at_the_share() -> None:
+    """1730 / 173 is 10 an hour; 2 hours at 85% are 17, no hours at work asked."""
+    chain = MonthlyPayChain(base=Decimal(1730), seniority=_NONE, allowances=())
+    terms = TravelTerms(
+        present(_CCNL.work_rules).travel_allowance,
+        "ccnl/metalmeccanico-federmeccanica",
+        hourly=HourlyTerms(ccnl=_CCNL, chain=chain, level_code="C3"),
+    )
+
+    paid = travel_hours_pay(_event(travel_hours=Decimal(2)), terms, _NONE)
+
+    assert paid == Decimal("17.00")

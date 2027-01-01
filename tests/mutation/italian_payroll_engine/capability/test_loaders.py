@@ -1,8 +1,13 @@
 """Diagnostics for malformed capability catalogs."""
 
+import json
+
 import pytest
 
-from italian_payroll_engine.capability.loaders import parse_capability_catalog
+from italian_payroll_engine.capability.loaders import (
+    load_capability_catalog,
+    parse_capability_catalog,
+)
 from italian_payroll_engine.errors import DataIntegrityError
 
 
@@ -90,3 +95,24 @@ def test_duplicate_features_diagnostic() -> None:
     with pytest.raises(DataIntegrityError) as error:
         parse_capability_catalog(2026, data)
     assert str(error.value) == "capability catalog 2026: duplicate features ['example']"
+
+
+def test_a_year_the_bundle_does_not_hold_is_not_found() -> None:
+    """The missing file is reported with its year and kept as the cause."""
+    with pytest.raises(DataIntegrityError) as error:
+        load_capability_catalog(1999)
+    assert str(error.value) == "Capability catalog for 1999 not found in bundle"
+    assert isinstance(error.value.__cause__, FileNotFoundError)
+
+
+def test_a_file_that_is_not_json_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The parse error is reported with its year and kept as the cause."""
+    monkeypatch.setattr(
+        "italian_payroll_engine.capability.loaders.read_resource", lambda _: "{"
+    )
+    with pytest.raises(DataIntegrityError) as error:
+        load_capability_catalog(1998)
+    assert str(error.value).startswith(
+        "Capability catalog for 1998 is not valid JSON: "
+    )
+    assert isinstance(error.value.__cause__, json.JSONDecodeError)
