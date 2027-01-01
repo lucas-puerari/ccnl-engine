@@ -96,3 +96,9 @@ def test_an_unknown_category_is_refused_with_the_accepted_ones() -> None:
         "unknown worker category 'apprendista'; expected one of "
         "'operaio', 'impiegato', 'quadro', 'dirigente'"
     )
+
+
+def test_a_category_is_read_from_its_value_or_left_unstated() -> None:
+    """The lowercase Italian name, or ``None``."""
+    assert parse_worker_category("impiegato") is WorkerCategory.IMPIEGATO
+    assert parse_worker_category(None) is None
