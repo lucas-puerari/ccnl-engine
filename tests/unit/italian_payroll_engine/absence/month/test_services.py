@@ -16,9 +16,15 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.absence.month.services import month_deductions
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.services import (
+    month_deductions,
+    nothing_left,
+    priced_absence,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import (
     WorkPattern,
@@ -29,7 +35,6 @@ from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from italian_payroll_engine.absence.month.models import MonthDeduction
     from italian_payroll_engine.compensation.allowance.models import Allowance
 
 _D = Decimal
@@ -65,6 +70,89 @@ def _off(
         suspends_accrual=False,
         no_pay_due=unpaid,
         hourly_rate=None if rate is None else _D(rate),
+    )
+
+
+@pytest.mark.parametrize("rest", [False, True])
+def test_a_whole_month_deduction_names_what_settled_it(*, rest: bool) -> None:
+    """A month without pay names whether other suspensions took its first part."""
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26),
+        deduction=MonthDeduction(
+            amount=_D(1600),
+            whole_month=True,
+            month_pay=_D(1680),
+            days_left=0,
+            rest=rest,
+        ),
+    )
+    settled, (decision,), _ = priced_absence(_off(1, 31, 27, unpaid=True), terms)
+    assert settled.hourly_rate == _D(1600) / (8 * 27)
+    assert (decision.status, decision.reason_code, decision.amount) == (
+        CalculationStatus.FINAL,
+        "rest_of_month_without_pay" if rest else "whole_month_without_pay",
+        _D(-1600),
+    )
+    assert decision.inputs == {"no_pay_due": "true", "month_pay": _D(1680)}
+
+
+@pytest.mark.parametrize("amount", ["0", "70"])
+def test_only_zero_remaining_room_suppresses_posting(amount: str) -> None:
+    """A decided zero deduction preserves the rule and remaining-day record."""
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26),
+        deduction=MonthDeduction(
+            amount=_D(amount),
+            whole_month=False,
+            month_pay=_D(1680),
+            days_left=1,
+        ),
+    )
+    decision = nothing_left(_off(6, 6, 1), terms)
+    if amount == "0":
+        assert decision is not None
+        assert (
+            decision.amount,
+            decision.inputs["days_left"],
+            decision.inputs["month_pay"],
+        ) == (
+            _D(0),
+            _D(1),
+            _D(1680),
+        )
+    else:
+        assert decision is None
+
+
+def test_priced_absence_honors_the_caller_rate_without_a_decision() -> None:
+    """The caller's rate is used directly, not the CCNL hourly rate."""
+    terms = _terms(DailyDivisorMethod.BY_26)
+    event = _off(6, 6, 1, rate="20")
+    assert nothing_left(event, terms) is None
+    settled, decisions, notices = priced_absence(event, terms)
+    assert (settled.hours, settled.hourly_rate) == (_D(8), _D(20))
+    assert not decisions
+    assert not notices
+
+
+def test_named_suspension_uses_its_signed_salary_rule() -> None:
+    """Istruzione preserves half the table salary and all seniority in suspension."""
+    chain = MonthlyPayChain(_D(1800), _D(100), ())
+    terms = HourlyTerms(
+        ccnl=load_ccnl("istruzione-ricerca-aran"),
+        pay_chain=chain,
+        employed=(date(2026, 3, 1), date(2026, 3, 31)),
+    )
+    event = AbsenceEvent(
+        date(2026, 3, 10), _D(6), reason="criminal_case_suspension", ria_monthly=_D(0)
+    )
+    assert nothing_left(event, terms) is None
+    settled, (decision,), _ = priced_absence(event, terms)
+    # The lost half of 1800 is 900 monthly, 30 for a day or 5/hour here.
+    assert settled.hourly_rate == _D(5)
+    assert (decision.reason_code, decision.amount) == (
+        "criminal_suspension_indemnity",
+        _D(-30),
     )
 
 
