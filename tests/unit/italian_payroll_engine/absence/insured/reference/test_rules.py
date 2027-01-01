@@ -172,6 +172,11 @@ def test_historical_net_pay_is_compared_to_all_current_pay(*, stated: bool) -> N
             IssueCause.CONDITION,
             False,
         )
+        assert issue.message == (
+            "Historical net pay could not be used. The injury target "
+            "uses current ordinary pay; state "
+            "WorkInjuryEvent.prior_average_net_monthly_pay when available."
+        )
 
 
 def test_the_wage_is_not_asked_for_without_a_top_up() -> None:
@@ -235,15 +240,25 @@ def test_the_conventional_daily_wage_leaves_the_top_up_rate_unchanged() -> None:
 
 
 @pytest.mark.parametrize(
-    ("member", "wages", "fact"),
+    ("member", "wages", "fact", "message"),
     [
-        (None, {_YEAR: D(40)}, "extra_legem_fund_member"),
-        (False, {_YEAR - 1: D(40)}, "contractual_wage_by_year"),
+        (
+            None,
+            {_YEAR: D(40)},
+            "extra_legem_fund_member",
+            "State whether the employer belongs to the extra legem fund.",
+        ),
+        (
+            False,
+            {_YEAR - 1: D(40)},
+            "contractual_wage_by_year",
+            "State the ministerial conventional daily wage for the province and year.",
+        ),
     ],
     ids=["membership-not-stated", "wage-not-stated-for-year"],
 )
 def test_a_missing_conventional_wage_fact_leaves_only_statutory_pay(
-    member: bool | None, wages: dict[int, Decimal], fact: str
+    member: bool | None, wages: dict[int, Decimal], fact: str, message: str
 ) -> None:
     """Neither ordinary pay nor another year's wage supplies a missing fact."""
     terms = replace(
@@ -262,6 +277,7 @@ def test_a_missing_conventional_wage_fact_leaves_only_statutory_pay(
         IssueCause.FACT,
         fact,
     )
+    assert issue.message == message
 
 
 @pytest.mark.parametrize(
@@ -288,4 +304,9 @@ def test_only_an_estimated_net_insurer_payment_needs_a_certified_basis(
         "workplace_injury",
         IssueCause.FACT,
         "insurer_net_daily_pay",
+    )
+    assert issue.message == (
+        "The injury advance uses estimated contribution-net current pay. "
+        "State the certified net daily insurer base for the month of the injury, "
+        "including extra-month twelfths."
     )
