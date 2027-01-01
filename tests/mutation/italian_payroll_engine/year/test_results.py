@@ -168,3 +168,22 @@ def test_late_payments_are_computed_after_their_own_tax_year_is_done() -> None:
         date(2027, 1, 20),
         date(2027, 1, 20),
     ]
+
+
+@pytest.mark.parametrize(
+    ("inail_stated", "payable", "cost_complete"),
+    [(True, True, True), (False, False, False)],
+)
+def test_an_unstated_inail_rate_leaves_the_cost_short_and_not_the_net(
+    inail_stated: bool, payable: bool, cost_complete: bool
+) -> None:
+    """The premium is the employer's: the net pay of the year stays reliable."""
+    employer = replace(year(commercio_l4()).employer, permit_carryover=True)
+    if not inail_stated:
+        employer = replace(employer, inail_rate=None)
+
+    result = _competence(limit=1, employer=employer)
+
+    assert result.is_payable is payable
+    assert result.is_net_pay_payable is True
+    assert result.is_employer_cost_complete is cost_complete
