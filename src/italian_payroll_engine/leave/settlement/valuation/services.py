@@ -14,6 +14,7 @@ from italian_payroll_engine.employment.full_time.rules import (
     hours_changes,
     part_time_ratio,
 )
+from italian_payroll_engine.leave.accrual.services import vertical_week_ratio
 from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.bank.services import (
     bank_premiums,
@@ -119,11 +120,22 @@ def _settlement_terms(
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chains = ctx.month_chains
     monthly = _monthly_pay(ctx, chains.closing)
+    vertical = terms.rules is not None and terms.rules.vertical_week_prorated
     kept = LeaveAccount() if account is None else account
     proportional = _proportional_chain(ctx)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
+        vertical_ferie_pay=(
+            _monthly_pay(
+                ctx,
+                chains.full_stretches[-1]
+                if chains.full_stretches
+                else chains.full_time,
+            )
+            if vertical and vertical_week_ratio(ctx.request) is not None
+            else None
+        ),
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=part_time_ratio(ctx.request),

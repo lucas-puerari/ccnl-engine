@@ -221,7 +221,7 @@ def _permit(
         The yearly hours of the employer size, times the share of a new
         hire and the part-time ratio of a bucket counted in hours, when the
         month is credited; the hours of a year at once on the patron day of
-        a bucket accrued then, a quarter on each abolished festivity.  A
+        a bucket accrued then, an equal share on each abolished festivity.  A
         bucket that counts the absences by day follows the month rule on the
         days of the employment, less the share of the days without pay; one
         that leaves the unpaid days unserved credits the paid ones alone.  A
@@ -304,9 +304,13 @@ def _abolished_credit(
         and permit.abolished_quadro_reduction_through is not None
         and facts.year <= permit.abolished_quadro_reduction_through
     ):
-        credited = festivity_twelfths(served - int(before == 0 and served > 0))
-        return credited, service.known, before + served
-    return festivity_twelfths(served), service.known, before
+        credited = served - int(before == 0 and served > 0)
+        return (
+            festivity_twelfths(credited, len(permit.abolished_days)),
+            service.known,
+            before + served,
+        )
+    return festivity_twelfths(served, len(permit.abolished_days)), service.known, before
 
 
 def _unknown_extra_hours(permit: PermitRules, facts: AccrualFacts) -> bool:

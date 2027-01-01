@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -103,4 +104,17 @@ def test_the_ferie_extra_is_not_added_to_the_days_of_permit() -> None:
     assert quota_of(LeaveBucket.FERIE, rules, terms) == (
         Decimal(26),
         Decimal(1730 + 2 * 26),
+    )
+
+
+@pytest.mark.parametrize(("residual", "expected"), [(True, 2630), (False, 1782)])
+def test_vertical_ferie_full_time_basis_only_prices_residual_days(
+    residual: bool, expected: int
+) -> None:
+    """A residual day uses the full-time rate plus its daily extra."""
+    rules = _rules()
+    terms = replace(_terms(rules), vertical_ferie_pay=Decimal(2578))
+    assert quota_of(LeaveBucket.FERIE, rules, terms, residual=residual) == (
+        Decimal(26),
+        Decimal(expected),
     )

@@ -162,7 +162,11 @@ def test_the_terms_keep_the_facts_of_the_run(
     monkeypatch.setattr(_MODULE + "run_pay_share", lambda _: _D(0))
     monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: _D("0.5"))
     divisor = SimpleNamespace(value=_D(173)) if stated else None
-    clause = SimpleNamespace(banked_overtime="banked clause") if stated else None
+    clause = (
+        SimpleNamespace(banked_overtime="banked clause", vertical_week_prorated=False)
+        if stated
+        else None
+    )
     period = SimpleNamespace(recover_excess_ferie=True, leave_cashout_eligible=False)
     ctx = SimpleNamespace(
         month_chains=MonthChains(

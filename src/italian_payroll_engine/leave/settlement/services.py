@@ -140,7 +140,7 @@ def _posting(
     Returns:
         The pay item, its entry on ``CASH_EARNINGS`` and the divisor.
     """
-    divisor, pay = quota_of(bucket, rules, terms)
+    divisor, pay = quota_of(bucket, rules, terms, residual=twelfths > _ZERO)
     premium = _ONE + terms.premiums.get(bucket, _ZERO)
     premium *= terms.hours_shares.get(bucket, _ONE)
     amount = money(twelfths * pay * premium / (_TWELVE * divisor))

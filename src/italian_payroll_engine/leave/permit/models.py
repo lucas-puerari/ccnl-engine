@@ -8,6 +8,10 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.leave.accrual.abolished.rules import (
+    DEFAULT_ABOLISHED_DAYS,
+    AbolishedDay,
+)
 from italian_payroll_engine.leave.permit.absorption.models import WeekAbsorption
 from italian_payroll_engine.leave.permit.ramp.models import (
     NewHireRamp,
@@ -124,9 +128,10 @@ class PermitRules(BaseModel):
             (Logistica art. 60 c. 7: "matureranno al momento della
             festività"), instead of a twelfth a month; the hours of any
             other employer accrue nothing.
-        abolished_festivities: Whether a quarter of the yearly hours accrues
-            on the day of each of the four festivities L. 54/1977 abolished
-            (Terme art. 32), instead of a twelfth a month.
+        abolished_festivities: Whether the yearly hours accrue in equal shares
+            on qualifying abolished holidays instead of monthly twelfths.
+        abolished_days: The agreement's abolished-holiday calendar; defaults
+            to the four dates used by Terme art. 32.
         abolished_scheduled_only: Credit an abolished holiday only when the
             worker's ordinary weekly schedule includes its weekday.
         abolished_reduction_weeks: Full-time weeks for which permanent area
@@ -185,6 +190,9 @@ class PermitRules(BaseModel):
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
     abolished_festivities: bool = False
+    abolished_days: tuple[AbolishedDay, ...] = Field(
+        default=DEFAULT_ABOLISHED_DAYS, min_length=1
+    )
     abolished_scheduled_only: bool = False
     abolished_quadro_reduction_through: int | None = Field(default=None, ge=1900)
     abolished_reduction_weeks: frozenset[Decimal] = frozenset()

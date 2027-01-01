@@ -24,7 +24,9 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_a_three_day_week_matures_twelve_not_twenty_ferie_days() -> None:
     """Art. 38 p. 93: 20 x 3/5 = 12 days/year, or one day in March.
 
-    One day pays 3/5 x (13 x 2,742.34 / 360) = EUR 59.42 at 3A1.
+    Art. 38 c. 12 p. 97 proportions pay only once. The day count already
+    includes 3/5, so one full day pays 13 x 2,742.34 / 360 = EUR 99.03
+    at 3A1, not EUR 59.42 (which applied 3/5 again).
     A horizontal 22.2-hour week retains 20 days and pays EUR 99.03
     times 20/12 times 3/5 = EUR 99.03 for March.
     """
@@ -50,5 +52,5 @@ def test_a_three_day_week_matures_twelve_not_twenty_ferie_days() -> None:
             weekday_hours=(*(Decimal("4.44"),) * 5, Decimal(0), Decimal(0))
         ),
     )
-    assert amounts(vertical, "leave_ferie") == [Decimal("59.42")]
+    assert amounts(vertical, "leave_ferie") == [Decimal("99.03")]
     assert amounts(horizontal, "leave_ferie") == [Decimal("99.03")]
