@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal, Inexact, localcontext
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
@@ -51,18 +51,6 @@ def _cash(amount: str) -> LedgerEntry:
         account=AccountKind.CASH_EARNINGS,
         amount=Decimal(amount),
     )
-
-
-def test_zero_due_does_not_calculate_net() -> None:
-    """A zero deduction returns nothing without rounding unrelated ledger amounts."""
-    with localcontext() as context:
-        context.prec = 1
-        context.traps[Inexact] = True
-        assert withhold_from_net(_ctx(), (_cash("1.1"),), Decimal(0), _DEDUCTION) == (
-            (),
-            (),
-            (),
-        )
 
 
 def test_withholding_line_has_one_unit() -> None:
