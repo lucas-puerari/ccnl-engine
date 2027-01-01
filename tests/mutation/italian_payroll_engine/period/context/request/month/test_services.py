@@ -173,6 +173,25 @@ def test_segment_duties_use_each_level_and_full_time_hours() -> None:
     ]
 
 
+def test_first_segment_duties_compare_with_its_own_level() -> None:
+    """Textile level 5 minimum 2037.96 less level 3 minimum 1853.17."""
+    hours = WeeklyHours(Decimal(40))
+    request = _duties_request(
+        HigherDuties("5", date(2026, 3, 1)),
+        ccnl_id="tessile-smi",
+        level_code="4",
+        month_segments=(
+            MonthSegment(date(2026, 3, 1), "3", hours),
+            MonthSegment(date(2026, 3, 18), "4", hours),
+        ),
+    )
+    contract = build_context(request, bundled_repository(), bundled_policies()).contract
+    result = services.with_segments(request, contract, request.category)
+    assert sum(
+        (value for _, value in result.stretches[0][1].allowances), Decimal()
+    ) == Decimal("184.79")
+
+
 def _postal_request() -> tuple[PeriodCalculationRequest, RunContract]:
     """Resolve postal level 4 for an operaio with six years of seniority.
 
