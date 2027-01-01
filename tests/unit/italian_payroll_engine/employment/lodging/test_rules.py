@@ -85,6 +85,10 @@ def test_unstated_lodging_returns_an_explicitly_non_blocking_notice() -> None:
 
     assert notice.blocks is False
     assert notice.capability == "fringe_benefit"
+    assert (
+        "its rendita or expenses are not stated, so the tax and INPS bases leave it out"
+        in notice.message
+    )
 
 
 @pytest.mark.parametrize(
