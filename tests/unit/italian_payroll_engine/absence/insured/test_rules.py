@@ -2,13 +2,50 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.rules import maternity_daily_base
+from italian_payroll_engine.absence.insured.rules import MonthPay, maternity_daily_base
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
+from italian_payroll_engine.sickness.term.rules import DailyQuota
+
+
+def test_cash_supplements_outside_tfr_are_a_share_of_the_absence_base() -> None:
+    """Only deductible cash outside TFR counts (e.g. the EDR in Termali)."""
+    value = Decimal(10)
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=date(2026, 1, 1), valid_until=None, value=value),
+        )
+    )
+    allowance = Allowance(
+        code="edr", description="EDR", monthly=series, tfr_relevant=False
+    )
+    in_tfr = allowance.model_copy(update={"code": "cash", "tfr_relevant": True})
+    outside_quota = allowance.model_copy(
+        update={"code": "outside_quota", "absence_relevant": False}
+    )
+    board = allowance.model_copy(update={"code": "board", "in_kind": True})
+    pay = MonthPay(
+        MonthlyPayChain(
+            Decimal(1880),
+            Decimal(100),
+            tuple((a, value) for a in (allowance, in_tfr, outside_quota, board)),
+        ),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        1,
+        Decimal(0),
+    )
+    # Base + seniority + two cash allowances = 2000, but only 10 was outside TFR.
+    assert pay.outside_tfr == Decimal(".005")
+
 
 _BASE = InpsSicknessBase(Decimal(1800), Decimal(0))
 _THIRTEEN = Decimal(13)
