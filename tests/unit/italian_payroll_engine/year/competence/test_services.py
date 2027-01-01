@@ -192,13 +192,14 @@ def test_late_payment_projects_only_employed_months_in_its_tax_year() -> None:
 @pytest.mark.parametrize(
     ("limit", "own_count", "late_count", "closed_own"),
     [
-        (None, 2, 2, False),
+        (None, 3, 2, False),
         (0, 0, 0, False),
         (1, 1, 0, False),
         (2, 2, 0, False),
-        (3, 2, 1, False),
-        (4, 2, 2, False),
-        (5, 2, 2, False),
+        (3, 3, 0, False),
+        (4, 3, 1, False),
+        (5, 3, 2, False),
+        (6, 3, 2, False),
         (1, 0, 1, True),
     ],
 )
@@ -211,7 +212,7 @@ def test_only_pending_payments_consume_the_limit_across_tax_years(
     closed_own: bool,
 ) -> None:
     """Schedule all pending runs before limiting; project only the later year."""
-    employment = commercio_l4(EmploymentPeriod(date(2026, 10, 1), date(2027, 3, 31)))
+    employment = commercio_l4(EmploymentPeriod(date(2026, 9, 1), date(2027, 3, 31)))
     plan = year(
         employment,
         payment_dates={
@@ -222,8 +223,8 @@ def test_only_pending_payments_consume_the_limit_across_tax_years(
     repo = bundled_repository()
     engine = Engine(repo, bundled_policies(), "bundle-7", EngineMode.OPERATIONAL)
     prepared = prepare_year(plan, repo)
-    oct_pay, nov_pay, dec_pay, thirteenth = prepared.payments
-    own, late = (oct_pay, nov_pay), (dec_pay, thirteenth)
+    sep_pay, oct_pay, nov_pay, dec_pay, thirteenth = prepared.payments
+    own, late = (sep_pay, oct_pay, nov_pay), (dec_pay, thirteenth)
 
     def own_state(*payments: PlannedPayment) -> PeriodState:
         return PeriodState(
@@ -235,15 +236,15 @@ def test_only_pending_payments_consume_the_limit_across_tax_years(
             ),
         )
 
-    oct_close = own_state(oct_pay)
     nov_close = own_state(*own)
     opening = nov_close if closed_own else own_state()
     next_opening = replace(nov_close, cash=TaxCashState(tax_year=2027))
-    october = Mock(name="october", closing_state=oct_close)
+    september = Mock(name="september", closing_state=own_state(sep_pay))
+    october = Mock(name="october", closing_state=own_state(sep_pay, oct_pay))
     november = Mock(name="november", closing_state=nov_close)
     december = Mock(name="december", closing_state=sentinel.december_close)
     extra = Mock(name="thirteenth", closing_state=sentinel.thirteenth_close)
-    own_results = (october, november)[:own_count]
+    own_results = (september, october, november)[:own_count]
     late_results = (december, extra)[:late_count]
     steps = Mock()
     steps.open_year.side_effect = [opening, next_opening]
