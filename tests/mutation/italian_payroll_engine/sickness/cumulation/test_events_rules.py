@@ -119,3 +119,29 @@ def test_non_event_hospital_rule_receives_the_stated_day_counter(
     delegate.assert_called_once_with(
         cumulation, [episode], _jan(1), _jan(10), serious=True, days=_days
     )
+
+
+def test_a_sickness_within_the_window_of_another_does_not_end_the_count() -> None:
+    """One suspension a year from the onset: June is protected, March next is not."""
+    episodes = [
+        SicknessEpisode(name, day, day, excluded_comporto_days=(day,))
+        for name, day in (
+            ("first", date(2025, 1, 10)),
+            ("second", date(2025, 6, 10)),
+            ("third", date(2026, 3, 10)),
+        )
+    ]
+    rule = HospitalComportoRule(
+        more_than_days=2, max_days=9, once_from_onset=True, therapy_from_onset_days=1
+    )
+
+    left_out = rules.hospital_left_out(
+        _cumulation(rule),
+        episodes,
+        date(2025, 1, 1),
+        date(2026, 3, 31),
+        serious=False,
+        days=_days,
+    )
+
+    assert left_out == 2
