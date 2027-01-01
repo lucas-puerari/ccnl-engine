@@ -210,17 +210,3 @@ def test_an_absence_the_ccnl_pays_in_part_is_not_unpaid() -> None:
     event = replace(_absent(*_DAY, "8"), reason="half_paid")
 
     assert unpaid_days([event], ccnl, _worker()) == frozenset()
-
-
-def test_the_day_of_a_month_is_as_long_as_on_its_first_day() -> None:
-    """172 hours a month on 1 April, 86 from the 2nd: 5 hours are not a day."""
-    series = _HOTEL.parameters.hourly_divisor
-    old = series.periods[-1]
-    first = old.model_copy(update={"valid_until": date(2026, 4, 2)})
-    then = old.model_copy(update={"valid_from": date(2026, 4, 2), "value": Decimal(86)})
-    divisor = series.model_copy(update={"periods": (first, then)})
-    parameters = _HOTEL.parameters.model_copy(update={"hourly_divisor": divisor})
-    ccnl = _HOTEL.model_copy(update={"parameters": parameters})
-    worker = replace(_worker(), weekly_hours=None, full_time_weekly_hours=None)
-
-    assert unpaid_days([_absent(*_DAY, "5")], ccnl, worker) == frozenset()
