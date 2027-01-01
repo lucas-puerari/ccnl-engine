@@ -51,6 +51,7 @@ class TestPeriodState:
             PeriodState(history_known=1)  # type: ignore[arg-type]
 
         assert info.value.field == "PeriodState.history_known"
+        assert info.value.feature == "period_state"
 
     def test_rejects_a_payment_of_a_run_not_closed(self) -> None:
         """A payment settles a run the accrual state has closed."""
@@ -72,7 +73,10 @@ class TestPeriodState:
         ("kwargs", "field"),
         [
             ({"accrual": ()}, "PeriodState.accrual"),
+            ({"accrual": None}, "PeriodState.accrual"),
             ({"cash": None}, "PeriodState.cash"),
+            ({"termination": None}, "PeriodState.termination"),
+            ({"termination": ()}, "PeriodState.termination"),
         ],
     )
     def test_rejects_a_field_of_the_wrong_type(
@@ -83,6 +87,7 @@ class TestPeriodState:
             PeriodState(**kwargs)  # type: ignore[arg-type]
 
         assert info.value.field == field
+        assert info.value.feature == "period_state"
 
     def test_uncomputed_runs_are_kept_once_in_run_order(self) -> None:
         """A list in any order, with repeats, becomes a tuple in run order."""
@@ -178,10 +183,11 @@ def test_invalid_uncomputed_runs_report_field_and_feature(
 
 def test_closed_uncomputed_run_reports_field_and_feature() -> None:
     """A single conflicting run is rejected with its structured context."""
-    accrual = EmploymentAccrualState(competence_runs=(_JANUARY,))
+    february = PayrollRunId.parse("2026-02-regular")
+    accrual = EmploymentAccrualState(competence_runs=(_JANUARY, february))
 
     with pytest.raises(InvalidInputError) as error:
-        PeriodState(accrual=accrual, uncomputed_runs=(_JANUARY,))
+        PeriodState(accrual=accrual, uncomputed_runs=(february, _JANUARY))
 
     assert error.value.field == "PeriodState.uncomputed_runs"
     assert error.value.feature == "period_state"
