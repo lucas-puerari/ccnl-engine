@@ -208,6 +208,24 @@ def _check_planned(
             )
 
 
+def worked_slots(
+    upcoming: tuple[WithholdingSlot, ...], pattern: WorkPattern | None
+) -> tuple[WithholdingSlot, ...]:
+    """Leave out the regular slots of the months ``pattern`` does not work.
+
+    Returns:
+        The slots that pay something: an extra month is paid in a month not
+        worked too, with the ratei of the months worked.
+    """
+    if pattern is None:
+        return upcoming
+    return tuple(
+        slot
+        for slot in upcoming
+        if slot.run.run_kind != "regular" or pattern.works_in(slot.run.month)
+    )
+
+
 def upcoming_recurring_gross(
     regular_chain: MonthlyPayChain,
     upcoming: tuple[WithholdingSlot, ...],
@@ -227,7 +245,7 @@ def upcoming_recurring_gross(
     the rateo the slot's run will pay for a tredicesima or quattordicesima.
     The rateo is counted on ``employment`` as the run will count it, so a
     worker hired during the year is not projected at full accrual, and a
-    month a vertical part time does not work is projected at zero; absences
+    month a vertical part time does not work is left out; absences
     still to come are unknown and settle at the conguaglio.
 
     Args:
@@ -251,7 +269,7 @@ def upcoming_recurring_gross(
     """
     total = _ZERO
     paid = {} if paid_days is None else paid_days
-    for slot in upcoming:
+    for slot in worked_slots(upcoming, pattern):
         fraction = _slot_fraction(slot, employment, rule, pattern, paid, extra_months)
         chain = _apply_extra_month_policy(
             regular_chain,
@@ -281,14 +299,12 @@ def _slot_fraction(
     """Return the share of a monthly pay the run of ``slot`` will pay.
 
     Returns:
-        ``slot.pay_fraction`` for a regular run, zero in a month ``pattern``
-        does not work; for an extra-month run the rateo accrued on
-        ``employment`` up to its payment month.
+        ``slot.pay_fraction`` for a regular run; for an extra-month run the
+        rateo accrued on ``employment`` up to its payment month.
     """
     kind = slot.run.run_kind.value
     if kind not in {k.value for k in ExtraMonthKind}:
-        idle = pattern is not None and not pattern.works_in(slot.run.month)
-        return _ZERO if idle else slot.pay_fraction
+        return slot.pay_fraction
     extra = next(
         (
             s

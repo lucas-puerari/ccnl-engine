@@ -293,12 +293,21 @@ def test_the_cash_duty_of_a_bank_is_paid_on_the_days_and_grade_stated() -> None:
     assert any(a.code.endswith("_DUTY") and v > 0 for a, v in ctx.chain.allowances)
 
 
-def test_the_months_a_vertical_part_time_skips_accrue_no_tredicesima() -> None:
-    """August not worked: the tredicesima to come is projected lower."""
+def test_the_months_a_vertical_part_time_skips_are_not_projected() -> None:
+    """August not worked: a month of 2158.26 and a twelfth of it, 179.85, less."""
     pattern = WorkPattern(months=frozenset(range(1, 13)) - {8})
     whole = _context("metalmeccanico-federmeccanica", "C3")
     part = _context("metalmeccanico-federmeccanica", "C3", work_pattern=pattern)
-    assert part.upcoming_gross < whole.upcoming_gross
+    assert whole.upcoming_gross - part.upcoming_gross == Decimal("2338.11")
+
+
+def test_the_percentages_of_a_month_not_worked_are_not_projected() -> None:
+    """Edilizia ANCE, by the hour: ten of the eleven other months."""
+    pattern = WorkPattern(months=frozenset(range(1, 13)) - {8})
+    facts = {"category": WorkerCategory.OPERAIO}
+    whole = _context("edilizia-ance", "2", **facts).upcoming_gross
+    part = _context("edilizia-ance", "2", **facts, work_pattern=pattern).upcoming_gross
+    assert part * 11 == whole * 10
 
 
 def test_a_custode_on_a_level_without_a_divisor_takes_that_of_the_ccnl() -> None:
