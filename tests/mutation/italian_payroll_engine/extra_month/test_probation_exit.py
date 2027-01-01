@@ -248,8 +248,16 @@ def test_ordinary_exit_zeroes_standalone_and_planned_accrual() -> None:
     counted = _standalone_accrual(request, ccnl, first, ExtraMonthKind.THIRTEENTH, run)
     assert counted.fraction == Decimal("0.25")
     standalone = run_accrual(request, ccnl, first)
-    planned = run_accrual(replace(request, extra_month_accrual=counted), ccnl, first)
+    estimated = replace(
+        counted, day_units=Decimal("0.25"), partial_months=1, undetermined=True
+    )
+    planned = run_accrual(replace(request, extra_month_accrual=estimated), ccnl, first)
     assert standalone is not None
     assert standalone == planned
-    assert standalone.fraction == 0
+    assert (standalone.fraction, standalone.day_units, standalone.partial_months) == (
+        Decimal(0),
+        Decimal(0),
+        0,
+    )
+    assert standalone.undetermined is False
     assert probation_exit_decisions(request, ccnl)[0].inputs["scope"] == "ordinary_run"

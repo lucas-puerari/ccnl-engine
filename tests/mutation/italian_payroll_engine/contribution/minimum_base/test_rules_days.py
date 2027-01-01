@@ -50,7 +50,7 @@ def test_absent_days_leave_the_month_of_26(days: int, base: str) -> None:
     minimum = resolve_minimum_base(_RULE, _D("1000.00"), position)
 
     assert minimum.base == _D(base)
-    assert minimum.days == 26 - days
+    assert (minimum.days, minimum.hours) == (26 - days, None)
     assert minimum.bound == _D("1511.38")
 
 

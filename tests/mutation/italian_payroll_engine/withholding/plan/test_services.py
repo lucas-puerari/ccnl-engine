@@ -6,6 +6,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
@@ -16,11 +17,18 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.calendar.schedule.models import PayrollRunCount
+from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
+from italian_payroll_engine.extra_month.schedule.models import (
+    ExtraMonthKind,
+    ExtraMonthSchedule,
+)
+from italian_payroll_engine.extra_month.schedule.rules import settlement_payment_date
 from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
@@ -32,11 +40,13 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.withholding.plan import services
 from italian_payroll_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     slot_share,
     upcoming_recurring_gross,
 )
+from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
 from tests.integration.italian_payroll_engine.withholding.builders import (
     calendar_schedule,
     paid_before,
@@ -197,7 +207,10 @@ class TestResolveWithholdingSchedule:
         with pytest.raises(InvalidInputError, match="cannot follow") as info:
             _resolve(request)
 
-        assert info.value.field == "PeriodInput.planned_payments"
+        assert (info.value.field, info.value.feature) == (
+            "PeriodInput.planned_payments",
+            "withholding_schedule",
+        )
 
     def test_rejects_a_planned_payment_already_paid(self) -> None:
         """A run already paid is not planned again."""
@@ -213,6 +226,49 @@ class TestResolveWithholdingSchedule:
 
         with pytest.raises(InvalidInputError, match="cannot follow"):
             _resolve(request)
+
+
+def test_projected_schedule_passes_employment_and_extra_month_keys(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The June fourteenth and December thirteenth use their own date rules."""
+    employment = EmploymentPeriod(date(2026, 1, 1), date(2026, 12, 31))
+    request = replace(
+        _request(PayrollRun.regular(2026, 1), date(2026, 1, 27)),
+        employment_period=employment,
+    )
+    calendar = Mock(wraps=standard_calendar)
+    dates = Mock(wraps=settlement_payment_date)
+    monkeypatch.setattr(services, "standard_calendar", calendar)
+    monkeypatch.setattr(services, "settlement_payment_date", dates)
+
+    resolved = _resolve(request)
+
+    assert resolved.run_count == PayrollRunCount(14)
+    assert calendar.call_args.args[1:] == (2026, date(2026, 1, 1), employment)
+    assert {(c.args[1], c.args[2]) for c in dates.call_args_list} == {
+        ("fourteenth", 6),
+        ("thirteenth", 12),
+    }
+
+
+@pytest.mark.parametrize("advance", [False, True])
+def test_projection_uses_only_the_matching_calendar_year_advance(advance: bool) -> None:
+    """At €1,200 monthly, five twelfths give €500; the advance projects eleven."""
+    kind = ExtraMonthKind.FOURTEENTH
+    slot = WithholdingSlot(paid_on_day(PayrollRun.fourteenth(2026, 6), 25))
+    regular = ExtraMonthSchedule(kind, "ordinary", 6, 7, Decimal("0.5"))
+    wrong_month = ExtraMonthSchedule(kind, "other advance", 5, 1)
+    matched = ExtraMonthSchedule(kind, "advance", 6, 1)
+    schedules = (regular, wrong_month, matched) if advance else (regular, wrong_month)
+    projected = upcoming_recurring_gross(
+        MonthlyPayChain(Decimal(1200), Decimal(0), ()),
+        (slot,),
+        EmploymentPeriod(date(2026, 1, 17)),
+        rule=MonthAccrualRule(min_days=16),
+        extra_months=schedules,
+    )
+    assert projected == Decimal(1100 if advance else 500)
 
 
 class TestUpcomingRecurringGross:
