@@ -102,6 +102,23 @@ def test_a_rateo_already_paid_asks_nothing() -> None:
         ),
     )
     assert [i.fact for i in commission_issues(ctx)] == ["twelve_month_average"]
+    assert tuple(_windows(ctx)) == (Window.FOURTEENTH, Window.OTHER)
+
+
+def test_the_extra_month_run_reads_its_window_without_a_settlement() -> None:
+    """The active tredicesima run itself needs the yearly average."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 12),
+        payment_date=date(2026, 12, 18),
+        run=text._DECEMBER,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        commission=CommissionFacts(),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert [issue.fact for issue in commission_issues(ctx)] == ["year_average"]
 
 
 def test_a_sickness_that_only_the_tfr_reads_asks_the_average() -> None:
@@ -140,6 +157,33 @@ def test_only_the_unpriced_institute_selects_its_commission_window(
 ) -> None:
     """Ferie, residual leave, notice and unpriced premiums use distinct windows."""
     assert _of_event(event) is window
+
+
+@pytest.mark.parametrize("average", [None, Decimal(0)], ids=["missing", "zero"])
+def test_overtime_only_blocks_when_its_average_is_unstated(
+    average: Decimal | None,
+) -> None:
+    """Unpriced overtime needs the half-year average; an explicit zero suffices."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        events=(OvertimeEvent(_NIGHT, Decimal(1)),),
+        commission=CommissionFacts(half_year_average=average),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    issues = commission_issues(ctx)
+
+    if average is None:
+        (issue,) = issues
+        assert issue.fact == "half_year_average"
+        assert issue.capability == "overtime"
+        assert issue.status is CalculationStatus.INCOMPLETE
+    else:
+        assert issues == ()
 
 
 def test_termination_also_checks_leave_for_an_ordinary_worker() -> None:
