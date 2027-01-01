@@ -10,13 +10,14 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from scripts.documentation.contract_page import clauses
+from scripts.documentation.contract_page.apprentice import apprentice_lines
 from scripts.documentation.contract_page.card import card_page
 from scripts.documentation.contract_page.clauses import TOPICS, clause_lines
 from scripts.documentation.contract_page.generate import DATA_DIR
+from scripts.documentation.contract_page.generate import ROOT as _ROOT
 from scripts.documentation.contract_page.italian import article, cell, day, euro, month
 from scripts.documentation.contract_page.labels import institute_labels
 from scripts.documentation.contract_page.pay import (
-    apprentice_lines,
     minimum_lines,
     seniority_lines,
 )
@@ -92,7 +93,41 @@ def test_amounts_and_dates_are_italian(printed: str, expected: str) -> None:
         ("fino to 8 March 2005", "fino all'8 marzo 2005"),
         ("Artt. 3 and 4, signed PDF p. 12", "Artt. 3 e 4, PDF p. 12"),
         ("Art. 60 bis days of unpaid leave after a move", "Art. 60 bis"),
-        ("Notice to the workers, p. 40", "Notice to the workers, p. 40"),
+        ("Notice to the workers, p. 40", "p. 40"),
+        ("Art. 92 apprentice weather Cassa benefit", "Art. 92"),
+        ("Art. 53, p. 131; EBM contribution sheet", "Art. 53, p. 131"),
+        ("2019 Art. 65 comma 2, exam e travel paid leave", "2019 Art. 65"),
+        ("Allegato I temporary agency training fund 3.868%", "Allegato I"),
+        ("p. 33, holiday during ferie", "p. 33"),
+        ("2018 hotel bilateral fund", "nel testo"),
+        (
+            "Apprenticeship Allegato art. 8, p. 226",
+            "Allegato apprendistato art. 8, p. 226",
+        ),
+        ("Art. 3 row b), p. 120", "Art. 3 riga b), p. 120"),
+        ("Art. 5; previously Art. 4", "Art. 5; prima Art. 4"),
+        ("Art. 88 alloggiamenti", "Art. 88 alloggiamenti"),
+        (
+            "Sez. IV Tit. III arts. 5 and 10, pp. 114 and 124",
+            "Sez. IV Tit. III artt. 5 e 10, pp. 114 e 124",
+        ),
+        (
+            "Sez. IV Tit. III arts. 5 and 10 overtime",
+            "Sez. IV Tit. III artt. 5 e 10",
+        ),
+        ("2018 arts. 69-70 overtime", "2018 artt. 69-70"),
+        ("Article 12 night shift, page 7", "Articolo 12, p. 7"),
+        ("Page 12", "p. 12"),
+        ("Art. 34 death of worker: notice under Civil Code Art. 2122", "Art. 34"),
+        ("All. 2 election Art. 6-11", "All. 2, Art. 6-11"),
+        ("Art. 4 c. 1 replacing Art. 10 of the 2005 CCNL", "Art. 4"),
+        ("Capitolo VII Seta L2 super", "Capitolo VII Seta L2 super"),
+        ("p. 33, common replacement of 2022 art. 99 (renewal p. 26)", "p. 33, p. 26"),
+        ("p. 26, abrogation of art. 90; pp. 27-36, no clause", "p. 26"),
+        ("Art.43 8% six-day Saturday premium", "Art.43"),
+        ("2023 Permessi handicap", "2023 Permessi handicap"),
+        ("All. 1 Tabelle retributive", "All. 1 Tabelle retributive"),
+        ("All. 4 profile 20", "All. 4"),
     ],
 )
 def test_articles_are_named_in_italian(section: str, expected: str) -> None:
@@ -114,13 +149,25 @@ def test_commercio_minimums_are_those_of_the_signed_table() -> None:
     assert '!!! warning "Bozza"' not in page
 
 
-def test_card_labels_both_closure_bases() -> None:
-    """The public page distinguishes a sourced closure from a model choice."""
-    slug = "commercio-confcommercio"
-    page = card_page(_data(slug), slug)
-    assert "`local_patron_holiday`: chiuso con una fonte" in page
-    assert "`notice_daily_quota`: chiuso con una nostra scelta" in page
-    assert f"register/{slug}.md#voci-chiuse" in page
+def test_closed_limits_are_in_the_register_and_not_on_the_card() -> None:
+    """Every closed limit a worker no longer reads stays in the register."""
+    for path in sorted(DATA_DIR.glob("*.json")):
+        notes = _data(path.stem).get("coverage", {}).get("notes", [])
+        closed = [
+            note["limitation"]["variant"]
+            for note in notes
+            if (note.get("limitation") or {}).get("status") == "resolved"
+        ]
+        if not closed:
+            continue
+        register = (_ROOT / "docs/contracts/register" / f"{path.stem}.md").read_text(
+            encoding="utf-8"
+        )
+        part = register.split("### Voci chiuse")[1].split("\n### ")[0]
+        for variant in closed:
+            assert f'"{path.stem}/{variant} · ' in part
+    page = card_page(_data("commercio-confcommercio"), "commercio-confcommercio")
+    assert "chiuso con" not in page
 
 
 def test_a_draft_says_so_before_the_amounts() -> None:
@@ -174,6 +221,10 @@ def test_seniority_raises_state_their_rule() -> None:
     assert lines[2] == "Uno scatto ogni 36 mesi, al massimo 10."
     assert lines[-2] == "| **4** | 20,66 € | 1° aprile 2024 |"
     assert seniority_lines({}) == []
+    data = _data("edilizia-ance")
+    assert not seniority_lines(data["parameters"])
+    page = card_page(data, "edilizia-ance")
+    assert "non dice se il contratto li prevede" in page
 
 
 def test_apprentice_phases_are_in_words() -> None:
@@ -192,7 +243,7 @@ def test_apprentice_phases_are_in_words() -> None:
             {"name": "senza_fasi", "destination_levels": ["2", "3"]},
         ])
     )
-    assert '??? note "Per il livello 4: standard"' in text
+    assert '??? note "Per il livello 4"' in text
     assert '??? note "Per i livelli 2, 3: senza fasi"' in text
     assert "| 0 | 12 | 72,5% del livello finale |" in text
     assert "| 12 | 24 | 2 livelli sotto |" in text
@@ -202,6 +253,52 @@ def test_apprentice_phases_are_in_words() -> None:
     assert "| 36 | fine | come il livello finale |" in text
     assert "Le fasi non sono nei dati." in text
     assert apprentice_lines([]) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "months", "title"),
+    [
+        ("professionalizzante_18m", 18, ": professionalizzante, 18 mesi"),
+        ("professionalizzante_24_mesi", 24, ": professionalizzante, 24 mesi"),
+        ("professionalizzante_36", 36, ": professionalizzante, 36 mesi"),
+        ("L3-terme-36m", 36, ": L3-terme, 36 mesi"),
+        ("apprendistato I4 32mesi", 32, ": apprendistato I4, 32 mesi"),
+        ("professionalizzante_2", 36, ": professionalizzante 2"),
+        ("professional_level_three", 36, ""),
+        ("standard", 36, ""),
+    ],
+)
+def test_apprentice_tracks_are_named_in_words(
+    name: str, months: int, title: str
+) -> None:
+    """Months read as months; a number that is not the length stays."""
+    track = {
+        "name": name,
+        "destination_levels": ["4"],
+        "periods": [{"months_from": 0, "months_until": months}],
+    }
+    assert f'    ??? note "Per il livello 4{title}"' in apprentice_lines([track])
+
+
+@pytest.mark.parametrize(("amount", "said"), [("51.65", True), (None, False)])
+def test_other_fixed_elements_are_mentioned_when_a_level_has_one(
+    amount: str | None, said: bool
+) -> None:
+    """The base pay sentence does not claim the two elements are all."""
+    level = _level("A", 1, *_TWO_DATES)
+    level["fixed_allowances"] = [
+        _fixed("EDR", ("2025-01-01", "10.33")),
+        _fixed("IND_FUN", ("2025-01-01", amount)),
+    ]
+    text = "\n".join(minimum_lines(_contract([level], "2026-06-01")))
+    assert ("anche altre voci fisse" in text) is said
+
+
+def test_the_clause_states_are_explained() -> None:
+    """Each word of the last column has its meaning above the tables."""
+    text = "\n".join(clause_lines("commercio-confcommercio", {}))
+    for state in [*clauses.STATES.values(), "lettura da completare"]:
+        assert f"- **{state}:** " in text
 
 
 def test_every_clause_of_the_census_is_counted_once() -> None:

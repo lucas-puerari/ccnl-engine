@@ -1,4 +1,4 @@
-"""The pay of a contract by level: minimums, seniority raises, apprentices.
+"""The pay of a contract by level: minimums and seniority raises.
 
 The tables name the date each amount starts from and never the date of the
 day, so a committed page stays right until the data change.
@@ -20,6 +20,12 @@ if TYPE_CHECKING:
 _FORM: Final = "https://github.com/lucas-puerari/italian-payroll-engine/issues/new"
 #: Fixed elements every worker of the level has, printed beside the minimum.
 _COMMON: Final = re.compile(r"^(contingenza|edr|contingenza_edr)$", re.IGNORECASE)
+
+#: Said when a level of the table has more fixed elements than the two.
+_OTHERS: Final = (
+    " Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra."
+    " Alcune possono dipendere dalla mansione."
+)
 
 type Periods = list[dict[str, Any]]
 
@@ -222,7 +228,11 @@ def _minimum_table(contract: _Contract, tables: dict[str, Periods]) -> list[str]
         f"|---|{'---:|' * (len(header) - 1)}---|",
         *rows,
         "",
-        *_table_notes(columns=len(starts), fixed=fixed),
+        *_table_notes(
+            columns=len(starts),
+            fixed=fixed,
+            others=_other_elements(levels, (current, starts[-1])),
+        ),
     ]
 
 
@@ -237,7 +247,28 @@ def _current(starts: list[str], checked: str | None) -> str | None:
     return max((start for start in starts if start <= checked), default=None)
 
 
-def _table_notes(*, columns: int, fixed: bool) -> list[str]:
+def _other_elements(
+    levels: list[dict[str, Any]], dates: tuple[str | None, ...]
+) -> bool:
+    """Return whether a level has fixed elements the table does not show.
+
+    Args:
+        levels: The levels of the table.
+        dates: ISO dates of the amounts a reader looks at; ``None`` is skipped.
+
+    Returns:
+        ``True`` when one has an amount on one of the dates.
+    """
+    return any(
+        not _COMMON.match(item["code"]) and _at(item["monthly"]["periods"], on)
+        for level in levels
+        for item in level.get("fixed_allowances") or ()
+        for on in dates
+        if on
+    )
+
+
+def _table_notes(*, columns: int, fixed: bool, others: bool) -> list[str]:
     """Return the sentences under a table of minimums.
 
     Returns:
@@ -254,7 +285,7 @@ def _table_notes(*, columns: int, fixed: bool) -> list[str]:
             (
                 "La paga base del mese è il minimo più contingenza ed EDR."
                 " Sono due quote fisse in più: la contingenza e l'elemento"
-                " distinto della retribuzione (EDR)."
+                " distinto della retribuzione (EDR)." + (_OTHERS if others else "")
             ),
             "",
         ]
@@ -391,63 +422,3 @@ def seniority_lines(parameters: dict[str, Any]) -> list[str]:
             f"| **{cell(code)}** | {euro(amount)} | {day(last.get('valid_from'))} |"
         )
     return [*lines, ""]
-
-
-def _apprentice_pay(period: dict[str, Any]) -> str:
-    """Return the pay of a phase in words.
-
-    Returns:
-        A share of the pay of the final level, or the level it is taken from.
-    """
-    if period.get("midpoint_to_destination"):
-        return "a metà tra il livello di partenza e quello finale"
-    if period.get("percentage") is not None:
-        share = (Decimal(str(period["percentage"])) * 100).normalize()
-        return f"{share:f}".replace(".", ",") + "% del livello finale"
-    below = period.get("levels_below")
-    if below is None:
-        return "non indicata"
-    if not below:
-        return "come il livello finale"
-    return "un livello sotto" if below == 1 else f"{below} livelli sotto"
-
-
-def _phase(period: dict[str, Any]) -> str:
-    end = period.get("months_until")
-    return (
-        f"| {period.get('months_from', '-')}"
-        f" | {'fine' if end is None else end} | {_apprentice_pay(period)} |"
-    )
-
-
-def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
-    """Return the phases of each apprenticeship track, closed.
-
-    Returns:
-        Markdown lines; none when the data hold no track.
-    """
-    if not tracks:
-        return []
-    lines = [
-        (
-            "La paga dell'apprendista cresce a fasi: una percentuale della paga"
-            " del livello finale, oppure la paga di uno o più livelli sotto."
-        ),
-        "",
-    ]
-    for track in tracks:
-        name = str(track.get("name") or track.get("type", "")).replace("_", " ")
-        levels = track.get("destination_levels", [])
-        final = "Per il livello" if len(levels) == 1 else "Per i livelli"
-        periods = track.get("periods", [])
-        phases = (
-            [
-                "| Dal mese | Al mese | Paga |",
-                "|---:|---:|---|",
-                *(_phase(period) for period in periods),
-            ]
-            if periods
-            else ["Le fasi non sono nei dati."]
-        )
-        lines.extend(collapsed(f"{final} {', '.join(levels) or '-'}: {name}", phases))
-    return collapsed("Apprendistato: la paga di chi impara il lavoro", lines)
