@@ -60,6 +60,15 @@ class PriorTotals:
     municipal_surtax: Decimal = _ZERO
     somma_esente: Decimal = _ZERO
 
+    @property
+    def surtax(self) -> Decimal:
+        """Regional and municipal surtax the earlier payers withheld.
+
+        Returns:
+            The regional surtax, the municipal acconto and the saldo.
+        """
+        return self.regional_surtax + self.municipal_advance + self.municipal_surtax
+
 
 def prior_totals(facts: CurrentYearTaxFacts | None) -> PriorTotals:
     """Return the sums of the earlier employments of ``facts``.
@@ -124,6 +133,7 @@ def prior_decision(prior: PriorTotals, year: int) -> CalculationDecision | None:
             "irpef_withheld": str(prior.irpef_withheld),
             "trattamento_paid": str(prior.trattamento_paid),
             "somma_esente_paid": str(prior.somma_esente),
+            "surtax_withheld": str(prior.surtax),
         },
         amount=prior.taxable,
     )
@@ -168,7 +178,7 @@ def taken_in(decisions: Iterable[CalculationDecision], key: str) -> Decimal:
 
     Returns:
         The sum of the ``key`` input of the run's ``additional_irpef_base``
-        decisions: ``irpef_withheld`` or ``trattamento_paid``.
+        decisions, such as ``irpef_withheld`` or ``surtax_withheld``.
     """
     return sum(
         (
@@ -192,6 +202,7 @@ def surtax_withheld(tax: TaxYtd, prior: PriorTotals) -> TaxYtd:
     """
     return replace(
         tax,
+        surtax=tax.surtax + prior.surtax,
         regional_settled=tax.regional_settled + prior.regional_surtax,
         municipal_advance=tax.municipal_advance + prior.municipal_advance,
         municipal_settled=tax.municipal_settled + prior.municipal_surtax,

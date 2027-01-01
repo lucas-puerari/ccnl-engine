@@ -309,6 +309,26 @@ def test_lodging_taken_mid_month_pays_the_housing_substitute_before() -> None:
     assert decision.inputs["in_kind"] == Decimal("11.02")
 
 
+def test_lodging_taken_on_the_day_of_the_hire_pays_no_substitute() -> None:
+    """Hired and lodged on 17 March: 45.00 x 15/31 = 21.77 of fringe, no cash."""
+    lodging = replace(_STATED, lodging_from=date(2026, 3, 17))
+    result = _run("A2", lodging, hired=date(2026, 3, 17))
+    assert _cash(result) == {}
+    assert _items(result, "fringe_benefit_item") == [Decimal("21.77")]
+
+
+def test_lodging_taken_after_a_hire_in_the_month_counts_the_days_employed() -> None:
+    """Hired on 10 March, lodged from the 17th: 7 of the 22 days without it.
+
+    The substitute is 123.31 x 7 / 22 = 39.24 for the month and 28.68 for the
+    19 working days of 26; the fringe is 45.00 x 15/31 = 21.77.
+    """
+    lodging = replace(_STATED, lodging_from=date(2026, 3, 17))
+    result = _run("A2", lodging, hired=date(2026, 3, 10))
+    assert list(_cash(result).values()) == [Decimal("28.68")]
+    assert _items(result, "fringe_benefit_item") == [Decimal("21.77")]
+
+
 def test_lodging_taken_after_the_month_pays_the_full_substitute() -> None:
     """From April: March pays 123.31, no value in kind, no fringe, no notice."""
     result = _run("A2", replace(_STATED, lodging_from=date(2026, 4, 1)))

@@ -60,9 +60,8 @@ def travel_hours_pay(
     if event.travel_hours is None and (daily > _ZERO or _quiet(rules, terms)):
         return _ZERO
     if event.travel_hours is None or terms.hourly is None:
-        msg = (
-            "the CCNL pays the hours of travel: state TravelAllowanceEvent.travel_hours"
-        )
+        fact = "daily_amount" if event.travel_hours is not None else "travel_hours"
+        msg = f"the CCNL pays the hours of travel: state TravelAllowanceEvent.{fact}"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     share = rules.travel_hours_share
     base = terms.hourly.base(

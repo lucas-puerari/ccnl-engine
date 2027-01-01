@@ -42,6 +42,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.ledger.models import AccountKind
 
 _HIRED = date(2026, 4, 1)
 _ENGINE = PayrollEngine.bundled()
@@ -119,6 +120,33 @@ def test_the_conguaglio_taxes_the_earlier_income_with_this_one() -> None:
     ) == Decimal("690.00")
     assert _component(taken, "work_deduction") > _component(kept, "work_deduction")
     assert taken.tax_computation.withholding_due < kept.tax_computation.withholding_due
+
+
+def test_the_conguaglio_counts_the_surtax_of_the_earlier_payer() -> None:
+    """30.00 of regional surtax stay withheld, 90.00 of municipal come back.
+
+    The income is under the exemption of Milan, so the acconto of 40.00 and
+    the saldo of 50.00 the earlier payer withheld are not due.
+    """
+    prior = replace(
+        _PRIOR,
+        regional_surtax_withheld=Decimal(30),
+        municipal_advance_withheld=Decimal(40),
+        municipal_surtax_withheld=Decimal(50),
+    )
+    result = _conguaglio((prior,))
+
+    assert result.closing_state.cash.tax == replace(
+        _conguaglio((_PRIOR,)).closing_state.cash.tax,
+        surtax=Decimal(30),
+        regional_settled=Decimal(30),
+    )
+    refunds = [
+        entry.amount
+        for entry in result.ledger_entries
+        if entry.account == AccountKind.SURTAX_REFUNDS
+    ]
+    assert sum(refunds) == Decimal("90.00")
 
 
 def test_the_certified_income_must_be_in_the_other_employment_income() -> None:

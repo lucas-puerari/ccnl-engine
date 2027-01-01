@@ -37,6 +37,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.employment.lodging.inputs import ServiceLodging
+    from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = ["ENERGY_SUBSTITUTE", "HEATING_REFUND", "lodged_share", "with_lodging"]
 
@@ -47,24 +48,32 @@ HEATING_REFUND = "RIMBORSO_RISCALDAMENTO_AUTONOMO"
 _ONE, _ZERO = Decimal(1), Decimal(0)
 
 
-def lodged_share(lodging: ServiceLodging, competence: date) -> Decimal:
-    """Return the share of the month the worker lives in the lodging.
+def lodged_share(
+    lodging: ServiceLodging, competence: date, employment: EmploymentPeriod | None
+) -> Decimal:
+    """Return the share of the days employed in the month lived in the lodging.
+
+    The month is prorated to the days employed elsewhere, so the days before
+    a hire or after an exit count neither way here.
 
     Returns:
-        1 without a later start, 0 for a non-resident
-        substitute or a start after the month, else the days from the
-        start over the days of the month.
+        1 without a later start, 0 for a non-resident substitute or a start
+        after the last day employed, else the days from the start over the
+        days employed in the month.
     """
     if lodging.non_resident_rooms is not None:
         return _ZERO
-    start = lodging.lodging_from
     days = calendar.monthrange(competence.year, competence.month)[1]
     first, last = competence.replace(day=1), competence.replace(day=days)
+    if employment is not None:
+        first = max(first, employment.started_on)
+        last = min(last, employment.ended_on or last)
+    start = lodging.lodging_from
     if start is None or start <= first:
         return _ONE
     if start > last:
         return _ZERO
-    return Decimal((last - start).days + 1) / Decimal(days)
+    return Decimal((last - start).days + 1) / Decimal((last - first).days + 1)
 
 
 def _stated(code: str, description: str, amount: Decimal, tfr: bool) -> Allowance:
@@ -105,14 +114,17 @@ def _heated_by_substitute(lodging: ServiceLodging, competence: date) -> bool:
 
 
 def _value(
-    allowance: Allowance, value: Decimal, lodging: ServiceLodging, competence: date
+    allowance: Allowance,
+    value: Decimal,
+    lodging: ServiceLodging,
+    share: Decimal,
+    competence: date,
 ) -> Decimal:
     """Return the value of a lodging element in the month, zero to drop it.
 
     Returns:
         The value of the element kept for the stated lodging.
     """
-    share = lodged_share(lodging, competence)
     kind = allowance.lodging
     if kind in {"housing", "energy"}:
         return value * share
@@ -127,9 +139,7 @@ def _value(
     return value * (lodging.non_resident_rooms or 0)  # room_substitute
 
 
-def _extras(
-    lodging: ServiceLodging, competence: date
-) -> list[tuple[Allowance, Decimal]]:
+def _extras(lodging: ServiceLodging, share: Decimal) -> list[tuple[Allowance, Decimal]]:
     """Return the stated amounts the month pays.
 
     Returns:
@@ -154,12 +164,15 @@ def _extras(
             refund,
             False,
         )
-        extras.append((item, money(refund * lodged_share(lodging, competence))))
+        extras.append((item, money(refund * share)))
     return extras
 
 
 def with_lodging(
-    chain: MonthlyPayChain, lodging: ServiceLodging | None, competence: date
+    chain: MonthlyPayChain,
+    lodging: ServiceLodging | None,
+    competence: date,
+    employment: EmploymentPeriod | None,
 ) -> MonthlyPayChain:
     """Keep the lodging elements of the month and add the stated amounts.
 
@@ -170,6 +183,9 @@ def with_lodging(
     """
     if not any(a.lodging for a, _ in chain.allowances):
         return chain
+    share = _ONE
+    if lodging is not None:
+        share = lodged_share(lodging, competence, employment)
     kept: list[tuple[Allowance, Decimal]] = []
     for allowance, value in chain.allowances:
         if allowance.lodging is None:
@@ -178,9 +194,9 @@ def with_lodging(
         if lodging is None:
             amount = value if allowance.in_kind else _ZERO
         else:
-            amount = money(_value(allowance, value, lodging, competence))
+            amount = money(_value(allowance, value, lodging, share, competence))
         if amount:
             kept.append((allowance, amount))
     if lodging is not None:
-        kept.extend(_extras(lodging, competence))
+        kept.extend(_extras(lodging, share))
     return replace(chain, allowances=tuple(kept))
