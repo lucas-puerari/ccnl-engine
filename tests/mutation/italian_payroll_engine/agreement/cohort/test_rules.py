@@ -9,7 +9,9 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.cohort.rules import (
+    _cohort_increments_better,
     _holds,
+    _increments,
     _own_track,
     _unpaid,
     cohort_issue,
@@ -27,6 +29,8 @@ from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.models import SeniorityIncrements
+from tests.unit.italian_payroll_engine.builders import TEST_PROV
 
 _PERIOD = PeriodId(2026, 3)
 _DAY = date(1999, 1, 1)
@@ -328,3 +332,145 @@ def test_apprenticeship_cohort_is_paid_for_covered_apprentice() -> None:
     cohort = ccnl.work_rules.hire_cohorts[0]
     request = replace(_request(), level_code="A2", contract_type=Apprentice(2))
     assert _unpaid(cohort, ccnl.work_rules, request) is False
+
+
+def _ladder(
+    *steps: tuple[str, str, str | None], priced: bool = False
+) -> SeniorityIncrements:
+    """Return increments of level 4 every 24 months, at most three.
+
+    Returns:
+        The amounts by period, each ``(value, valid_from, valid_until)``.
+    """
+    return SeniorityIncrements.model_validate({
+        "cadence_months": 24,
+        "maximum_count": 3,
+        "priced_at_maturation": priced,
+        "amount_by_level": {
+            "4": {
+                "periods": [
+                    {
+                        "value": value,
+                        "valid_from": since,
+                        "valid_until": until,
+                        "provenance": TEST_PROV,
+                    }
+                    for value, since, until in steps
+                ]
+            }
+        },
+        "provenance": TEST_PROV,
+    })
+
+
+def test_the_increments_of_a_level_after_some_months() -> None:
+    """Fifty months mature two increments of 10: 20."""
+    rules = _ladder(("10", "2020-01-01", None))
+
+    assert _increments(rules, "4", 50, date(2026, 3, 1)) == Decimal("20.00")
+
+
+def test_an_increment_priced_at_maturation_keeps_its_amount() -> None:
+    """Fifty months in March 2026: one matured in 2024 at 10, one in 2026 at 15."""
+    rules = _ladder(
+        ("10", "2020-01-01", "2025-01-01"), ("15", "2025-01-01", None), priced=True
+    )
+
+    assert _increments(rules, "4", 50, date(2026, 3, 1)) == Decimal("25.00")
+
+
+def _better(own: str, *general: tuple[str, str, str | None]) -> bool:
+    """Compare a cohort amount with the general ones in March 2026.
+
+    The worker has 48 months on 1 March: two increments on either ladder.
+
+    Returns:
+        Whether the cohort increments are taken.
+    """
+    ccnl = load_ccnl("commercio-confcommercio")
+    parameters = ccnl.parameters.model_copy(
+        update={"seniority_increments": _ladder(*general)}
+    )
+    request = replace(
+        _request(),
+        level_code="4",
+        seniority=SeniorityFact.since(
+            date(2022, 3, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+    )
+    return _cohort_increments_better(
+        _ladder((own, "2020-01-01", None)),
+        ccnl.model_copy(update={"parameters": parameters}),
+        request,
+        _PERIOD,
+    )
+
+
+@pytest.mark.parametrize(
+    ("own", "expected"),
+    [("12", True), ("10", True), ("8", False)],
+    ids=["higher", "equal", "lower"],
+)
+def test_the_cohort_increments_are_taken_when_they_pay_at_least_as_much(
+    own: str, expected: bool
+) -> None:
+    """Against 10 of the CCNL: 24 or 20 are kept, 16 is not."""
+    assert _better(own, ("10", "2020-01-01", None)) is expected
+
+
+def test_the_month_is_compared_at_its_first_day() -> None:
+    """The CCNL raise of 2 March does not count against the cohort in March."""
+    assert _better("12", ("10", "2020-01-01", "2026-03-02"), ("20", "2026-03-02", None))
+
+
+def test_without_the_months_of_service_the_cohort_increments_apply() -> None:
+    """Nothing to compare: the acquired treatment is kept."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    own = _ladder(("0", "2020-01-01", None))
+
+    assert _cohort_increments_better(own, ccnl, _request(), _PERIOD) is True
+
+
+@pytest.mark.parametrize(
+    ("roles", "with_role", "code"),
+    [
+        (None, True, "hire_cohort_leave_unknown"),
+        (frozenset(), True, None),
+        (None, False, None),
+    ],
+    ids=["role-unstated", "role-stated", "no-role-needed"],
+)
+def test_the_days_of_a_cohort_ask_for_the_roles_only_when_they_depend_on_them(
+    roles: frozenset[str] | None, with_role: bool, code: str | None
+) -> None:
+    """The betting cohort of Commercio keeps 30 days for who already had them."""
+    ctx = build_context(
+        replace(_request(), roles=roles), bundled_repository(), bundled_policies()
+    )
+    work = ctx.contract.ccnl.work_rules
+    assert work is not None
+    cohort = cohort_of(ctx.contract.ccnl, ctx.request)
+    assert cohort is not None
+    assert cohort.annual_leave_role == "ferie_trenta_giorni"
+    if not with_role:
+        plain = cohort.model_copy(update={"annual_leave_role": None})
+        ccnl = ctx.contract.ccnl.model_copy(
+            update={"work_rules": work.model_copy(update={"hire_cohorts": (plain,)})}
+        )
+        ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+
+    issue = cohort_issue(ctx)
+
+    assert (None if issue is None else issue.code) == code
+    if issue is not None:
+        assert issue.fact == "roles"
+        assert "30" in issue.message
+
+
+def test_the_maximum_of_the_level_caps_the_increments() -> None:
+    """Level 4 matures one increment only: 10, not 20."""
+    rules = _ladder(("10", "2020-01-01", None)).model_copy(
+        update={"maximum_count_by_level": {"4": 1}}
+    )
+
+    assert _increments(rules, "4", 50, date(2026, 3, 1)) == Decimal("10.00")
