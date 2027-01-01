@@ -16,6 +16,9 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import FixedTerm
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.models import FixedTermIndemnityItem
 from italian_payroll_engine.termination.notice.fixed_term.handlers import (
     handle_fixed_term_end,
 )
@@ -36,6 +39,7 @@ _R = TerminationCause.RESIGNATION
 
 
 def _handled(**facts: object) -> EventEffect:
+    withheld = cast("bool | None", facts.pop("withheld", None))
     term = facts.pop("term", _TERM)
     received = cast("date", facts.pop("received", _ENDED))
     paid_on = cast("date", facts.pop("paid_on", date(2026, 8, 27)))
@@ -50,7 +54,9 @@ def _handled(**facts: object) -> EventEffect:
     }
     terms = notice_terms_of(**(base | facts))
     return handle_fixed_term_end(
-        NoticeIndemnityEvent(received), terms, handler_context(terms, paid_on)
+        NoticeIndemnityEvent(received, withheld_from_worker=withheld),
+        terms,
+        handler_context(terms, paid_on),
     )
 
 
@@ -93,6 +99,7 @@ def test_the_act_must_agree_with_the_employment(
         _handled(paid_on=paid_on, received=received, **facts)
 
     assert refused.value.field == field
+    assert refused.value.feature == "termination_notice"
 
 
 @pytest.mark.parametrize(
@@ -145,3 +152,75 @@ def test_a_contract_ended_at_its_term_has_no_pay_left() -> None:
         "fixed_term_ended_at_term",
         Decimal(0),
     )
+
+
+def test_a_mutual_agreement_needs_no_just_cause() -> None:
+    """The worker debt clause does not apply to a mutual agreement."""
+    effect = _handled(ended_by=TerminationCause.MUTUAL_AGREEMENT, just_cause=None)
+
+    (decision,) = effect.decisions
+    assert (decision.reason_code, decision.amount) == (
+        "fixed_term_end_not_owed",
+        Decimal(0),
+    )
+    assert effect.issues == []
+
+
+@pytest.mark.parametrize(
+    ("disciplinary", "reason", "amount", "asks_for_fault"),
+    [
+        (True, "notice_withheld_from_worker", Decimal("3500.00"), False),
+        (False, "fixed_term_end_not_owed", Decimal(0), False),
+        (None, "fixed_term_end_not_owed", Decimal(0), True),
+    ],
+    ids=["disciplinary", "not_disciplinary", "fault_unstated"],
+)
+def test_a_worker_dismissed_for_just_cause_owes_pay_only_for_stated_fault(
+    disciplinary: bool | None, reason: str, amount: Decimal, asks_for_fault: bool
+) -> None:
+    """Turismo arts. 211 and 262: stated fault owes 2,000 x 14 / 12 x 1.5."""
+    effect = _handled(just_cause=True, disciplinary=disciplinary, withheld=True)
+
+    (decision,) = effect.decisions
+    assert (decision.reason_code, decision.amount) == (reason, amount)
+    expected_issues = (
+        [
+            (
+                "fixed_term_end_fault_unstated",
+                "disciplinary_dismissal",
+                CalculationStatus.PROVISIONAL,
+                False,
+            )
+        ]
+        if asks_for_fault
+        else []
+    )
+    assert [
+        (i.code, i.fact, i.status, i.blocks) for i in effect.issues
+    ] == expected_issues
+
+
+def test_an_unjustified_dismissal_posts_one_cash_indemnity() -> None:
+    """Pay 2,000 x 14 / 12 x 1.5 = 3,500 as one item on the final run."""
+    amount = Decimal("3500.00")
+    effect = _handled()
+
+    assert effect.items == [
+        FixedTermIndemnityItem(
+            item_id="notice-1",
+            competence_period=CompetencePeriod(year=2026, month=8),
+            payment_date=date(2026, 8, 27),
+            quantity=Decimal(1),
+            amount=amount,
+        )
+    ]
+    assert effect.intents == [
+        PostingIntent(
+            entry_id="fixed_term_end_notice-1",
+            source_item_id="notice-1",
+            pay_item_kind="fixed_term_indemnity_item",
+            account=AccountKind.CASH_EARNINGS,
+            amount=amount,
+            policy_decision_id="it/earning/fixed_term_indemnity",
+        )
+    ]
