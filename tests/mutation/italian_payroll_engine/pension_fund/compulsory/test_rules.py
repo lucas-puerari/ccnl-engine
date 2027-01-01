@@ -13,7 +13,13 @@ import pytest
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+    WorkerCategory,
+)
 from italian_payroll_engine.pension_fund.compulsory.rules import beside_compulsory
 
 if TYPE_CHECKING:
@@ -66,6 +72,47 @@ def test_the_firm_owes_none_to_who_the_other_fund_covers(until: date | None) -> 
 
     assert _rate(staff) == 0
     assert _rate(staff, "OTHER") == Decimal("0.01")
+
+
+def _with_fund(**rules: object) -> RunContext:
+    """Build a context with the requested coverage rules.
+
+    Returns:
+        A context with a compulsory fund in place of Priamo.
+    """
+    ctx = _context(TaxSector.TERZIARIO, WorkerCategory.IMPIEGATO)
+    ccnl = ctx.contract.ccnl
+    provenance = ccnl.parameters.health_funds[0].provenance
+    fund = ContractualFund.model_validate({
+        "code": "test_fund",
+        "description": "Compulsory fund",
+        "on_statement": True,
+        "in_place_of": "PRIAMO",
+        "provenance": provenance,
+        **rules,
+    })
+    parameters = ccnl.parameters.model_copy(update={"health_funds": (fund,)})
+    cast("SimpleNamespace", ctx.contract).ccnl = ccnl.model_copy(
+        update={"parameters": parameters}
+    )
+    return ctx
+
+
+def test_covered_level_loses_the_firm_share() -> None:
+    """A fund restricted to level 3 covers a worker at level 3."""
+    ctx = _with_fund(levels=frozenset({"3"}))
+
+    assert _rate(ctx) == Decimal(0)
+
+
+def test_fixed_term_coverage_uses_the_competence_year() -> None:
+    """January through March 2026 meets a three-month yearly minimum."""
+    ctx = _with_fund(minimum_fixed_term_months=3, fixed_term_months_in_year=True)
+    request = cast("SimpleNamespace", ctx.request)
+    request.contract_type = FixedTerm()
+    request.employment_period = EmploymentPeriod(date(2025, 12, 1), date(2026, 3, 31))
+
+    assert _rate(ctx) == Decimal(0)
 
 
 def test_the_others_keep_the_share() -> None:

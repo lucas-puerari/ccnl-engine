@@ -140,6 +140,41 @@ def test_a_run_left_out_settles_the_conguaglio_gap_only_when_settling() -> None:
     assert gap in issue.message
 
 
+def test_nonregular_run_does_not_close_a_regular_month() -> None:
+    """A January thirteenth does not close the January regular run."""
+    thirteenth = PayrollRunId(2026, 1, RunKind.THIRTEENTH)
+    state = PeriodState(accrual=EmploymentAccrualState(competence_runs=(thirteenth,)))
+
+    assert opening_gap(state, _FEBRUARY, date(2026, 1, 1)) == (
+        "the regular runs of 2026 in months [1] are not closed in it"
+    )
+
+
+def test_issue_does_not_settle_by_default() -> None:
+    """A later uncovered run is not a gap when no settlement was requested."""
+    state = _closed(*range(1, 11))
+
+    assert opening_state_issue(state, _NOVEMBER, date(2026, 1, 1), (_DECEMBER,)) is None
+
+
+def test_unknown_start_is_named_in_the_gap() -> None:
+    """An unstated start and an empty January state leave earlier history unknown."""
+    assert opening_gap(_ZERO, _JANUARY, None) == (
+        "the start of the employment is not stated, before 2026, and it "
+        "carries nothing of an earlier tax year"
+    )
+
+
+def test_unknown_history_is_named_in_the_gap() -> None:
+    """A state descending from an incomplete run retains its missing history."""
+    state = PeriodState(history_known=False)
+
+    assert opening_gap(state, _JANUARY, date(2026, 1, 1)) == (
+        "it descends from a run whose closing state misses the history "
+        "(a run opened without it, or a conguaglio without the residence)"
+    )
+
+
 def test_a_state_carrying_a_tax_year_holds_an_earlier_start() -> None:
     """A state bound to tax year 2026 carries the history of 2020 to 2025.
 
