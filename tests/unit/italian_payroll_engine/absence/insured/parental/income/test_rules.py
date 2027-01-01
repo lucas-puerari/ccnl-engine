@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -13,10 +12,11 @@ from italian_payroll_engine.absence.insured.parental.income.rules import (
     further_days_check,
     income_check,
 )
-from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
-from tests.unit.italian_payroll_engine.absence.insured.parental import (
-    test_rules as cases,
+from italian_payroll_engine.absence.insured.parental.inputs import (
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
 )
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
@@ -71,14 +71,24 @@ def test_missing_income_takes_precedence_over_the_prolongation_notice(
     """A 0% decision is known; zero income is also a supplied fact."""
     days = (_FIRST, _LAST) if include_last else (_FIRST,)
     rates = {_FIRST: Decimal(".30"), _LAST: last_rate}
-    event = replace(
-        cases._leave(_FIRST, _LAST), individual_income=income, prolonged=prolonged
+    event = ParentalLeaveEvent(
+        _FIRST,
+        _LAST,
+        date(2024, 1, 1),
+        ParentalLeaveTaken(own_days=89, enhanced_days=90, shared_days=90),
+        individual_income=income,
+        prolonged=prolonged,
     )
     issue, missing_table = income_check(rates, iter(days), income, "parental_leave")
     assert missing_table is unpublished
     assert (None if issue is None else _key(issue)) == (
         _INCOME if notice == _INCOME else None
     )
+    if issue is not None:
+        assert issue.message.startswith(
+            "the parental leave runs past the indemnified months: "
+            "state the parent's individual_income of the year"
+        )
     issues, missing_table = further_days_check(
         event, rates, iter(days), "parental_leave"
     )
