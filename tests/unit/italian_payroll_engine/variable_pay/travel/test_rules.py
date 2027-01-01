@@ -127,6 +127,25 @@ def test_a_ccnl_that_puts_the_travel_hours_in_the_tfr() -> None:
 
 
 @pytest.mark.parametrize(
+    "ccnl_id",
+    [pytest.param(None, id="no-ccnl"), "studi-professionali-confprofessioni"],
+)
+def test_an_unstated_tfr_base_reports_the_trip_date_and_how_to_supply_it(
+    ccnl_id: str | None,
+) -> None:
+    """Without a TFR choice on the event or in the CCNL, ask for one."""
+    terms = None if ccnl_id is None else TravelTerms(_rules(ccnl_id), ccnl_id)
+    event = _event(days=1, daily_amount=_RATE)
+
+    with pytest.raises(MissingRuleError) as caught:
+        tfr_part(event, terms, _RATE, Decimal("3.52"))
+
+    assert caught.value.as_of == event.event_date
+    assert caught.value.feature == "travel_allowance"
+    assert caught.value.remediation is not None
+
+
+@pytest.mark.parametrize(
     ("share", "overnight", "expected"),
     [
         ("0", None, "0"),
