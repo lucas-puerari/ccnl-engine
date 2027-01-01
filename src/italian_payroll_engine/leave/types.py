@@ -28,7 +28,8 @@ class LeaveBucket(StrEnum):
             hours, when the CCNL gives them an account and a deadline of
             their own (Autoscuole art. 16 cc. 8 and 14).
         WORKING_TIME_REDUCTION: Banked reductions of working time, not
-            overtime: rested, and paid at the end of the employment where the CCNL pays them.
+            overtime: rested, and paid at the end of the employment only
+            where the CCNL says so.
     """
 
     FERIE = "ferie"
