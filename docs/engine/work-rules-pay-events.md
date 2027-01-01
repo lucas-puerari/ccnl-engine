@@ -94,7 +94,7 @@ Vedi [come liquidare il TFR](pay-components-tfr-settlement.md#settlement-at-the-
 
 ### Acconto TFR { #tfradvanceevent }
 
-Passa l’importo oppure omettilo per liquidare la quota del mese. Vedi [Acconto TFR](work-rules-taxed-events.md#tfr-advance-during-the-employment).
+Passa l’importo. Puoi ometterlo solo per il TFR mensile di uno stagionale a tempo determinato, se il CCNL lo prevede. Vedi [Acconto TFR](work-rules-taxed-events.md#tfr-advance-during-the-employment).
 
 ### Vitto e alloggio { #boardlodgingevent }
 
