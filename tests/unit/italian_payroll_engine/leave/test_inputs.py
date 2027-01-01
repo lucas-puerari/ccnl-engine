@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.inputs import LeaveTakenEvent, ferie_days_taken
 from italian_payroll_engine.leave.types import LeaveBucket
 
 
@@ -39,3 +39,11 @@ def test_invalid_event_is_rejected(kwargs: dict[str, object], field: str) -> Non
     with pytest.raises(InvalidInputError) as caught:
         LeaveTakenEvent(**values)  # type: ignore[arg-type]
     assert caught.value.field == field
+    assert caught.value.feature == "leave"
+
+
+def test_ferie_days_taken_empty_is_decimal_zero() -> None:
+    """The empty sum retains the quantity's decimal type."""
+    result = ferie_days_taken(())
+    assert result == Decimal(0)
+    assert isinstance(result, Decimal)
