@@ -40,3 +40,8 @@ def test_anything_else_is_refused(stated: object, field: str) -> None:
         frozen_tasks(stated)
 
     assert (caught.value.field, caught.value.feature) == (field, "employment_facts")
+    if isinstance(stated, list):
+        assert str(caught.value) == (
+            "Employment.assigned_tasks must be a mapping of task codes to units; "
+            "got ['lifts']"
+        )
