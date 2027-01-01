@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -16,7 +16,7 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent, ArrearsEvent, BonusEvent
 from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
@@ -71,6 +71,53 @@ def test_a_category_the_level_does_not_admit_is_refused() -> None:
     """Level 7 of the multiservizi is of impiegati alone."""
     with pytest.raises(InvalidInputError, match="category"):
         _context("multiservizi-anip", "7", category=WorkerCategory.OPERAIO)
+
+
+@pytest.mark.parametrize("month", [5, 6, 7])
+def test_equalisation_is_appended_only_in_the_june_pay(month: int) -> None:
+    """Federmeccanica art. 13: EUR 485 times the previous year's ten months."""
+    stated = BonusEvent(date(2026, month, 5), Decimal(40))
+    ctx = _context(
+        "metalmeccanico-federmeccanica",
+        "C3",
+        month,
+        employer=EmployerProfile(headcount=Headcount(20), second_level_premium=False),
+        employment_period=EmploymentPeriod(date(2025, 3, 10)),
+        events=(stated,),
+    )
+    assert ctx.request.events[0] == stated
+    extra = ctx.request.events[1:]
+    if month == 6:
+        (bonus,) = extra
+        assert isinstance(bonus, BonusEvent)
+        assert bonus.amount == (Decimal(485) * 10 / 12).quantize(
+            Decimal("0.01"), ROUND_HALF_UP
+        )
+        assert (bonus.event_date.year, bonus.event_date.month) == (2026, 6)
+    else:
+        assert extra == ()
+
+
+def test_context_appends_the_july_una_tantum_in_two_tax_year_shares() -> None:
+    """Autostrade renewal, pp. 49-50: level C gets EUR 700 over 12 months."""
+    stated = BonusEvent(date(2026, 7, 9), Decimal(40))
+    ctx = _context(
+        "autostrade-trafori",
+        "C",
+        7,
+        employer=EmployerProfile(headcount=Headcount(50), subsector="sezione_1"),
+        employment_period=EmploymentPeriod(date(2025, 7, 1)),
+        una_tantum_reduced_months=Decimal(0),
+        events=(stated,),
+    )
+    original, previous, current = ctx.request.events
+    assert original == stated
+    assert isinstance(previous, ArrearsEvent)
+    assert isinstance(current, ArrearsEvent)
+    assert previous.amount == current.amount == Decimal(700) * 6 / 12
+    assert previous.reference_period == PeriodId(2025, 12)
+    assert current.reference_period == PeriodId(2026, 6)
+    assert previous.in_tfr_base is current.in_tfr_base is False
 
 
 def _absence(reason: str) -> AbsenceEvent:
