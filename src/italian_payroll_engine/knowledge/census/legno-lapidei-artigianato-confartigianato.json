@@ -296,7 +296,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_qualified_completion_changes_pay_not_elapsed_semester",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_office_group_one_final_year"
       ],
       "remediation": "2018 Art. 56(8) PDF p. 7: in addition to group 3 at month 30, group 1 wood office level B at month 24 pays 80% of EUR 1,900.65, or EUR 1,520.52."
@@ -1401,7 +1401,7 @@
       "calculation": "unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_wood_stone_overtime_recovery_text.py::test_wood_overtime_recovery_eight_unpaid_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_wood_stone_unpaid_text.py::test_half_hour_and_eight_separately_reported_hours"
       ],
       "remediation": "Art. 29 p. 32: one third of overtime including supplementary hours is recovered in unpaid eight-hour rest blocks, counted by semester and taken in the next. Employer states the absence: eight unpaid hours at wood D, EUR 1,639.71 / 174, deduct EUR 75.39. The engine does not infer scheduling from overtime."
     },
@@ -3256,8 +3256,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[legno-D]",
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[lapidei-5]"
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[legno-D]",
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[lapidei-5]"
       ],
       "remediation": "Art. 60 limits training leave to 11 months over working life and requires five sector years plus two with the firm; the full-month test checks neither."
     },
@@ -3274,8 +3274,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[legno-D]",
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[lapidei-5]"
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[legno-D]",
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[lapidei-5]"
       ],
       "remediation": "Art. 62 limits family rehabilitation leave to three months once per affected relative, with public-service attestations; the test uses one month."
     },
@@ -3292,8 +3292,8 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[legno-D]",
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[lapidei-5]"
       ],
       "remediation": "2014 art. 62 pp. 63-64 preserves a permanent worker's job during documented rehabilitation up to three years and says the leave has no direct, indirect or deferred employer cost. The caller states certification and dates; a full month suspends EUR 1,654.01 wood D or EUR 1,731.46 stone 5 and 1.6667 ferie days, while ordinary service accrues them. Documents and job retention are caller facts."
     },
@@ -3310,7 +3310,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
+        "tests/knowledge/italian_payroll_engine/leave/test_wood_stone_unpaid_leave_text.py::test_full_month_unpaid_leave_excludes_pay_ferie_and_tfr[lapidei-5]"
       ],
       "remediation": "2014 arts. 67 and 69 bis p. 65 require a written request for documented grave personal or family need and grant unpaid leave without TFR cost. The caller states the approved leave: stone 5 March 2026 earns zero ferie and TFR on absent wages; without it ordinary service earns 1.6667 ferie days. The engine cannot validate documents."
     },

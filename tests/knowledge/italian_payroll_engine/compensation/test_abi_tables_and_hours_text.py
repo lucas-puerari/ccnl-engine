@@ -147,13 +147,6 @@ def test_the_new_table_starts_in_march_not_february() -> None:
     assert _run("3A1", PayrollRun.regular(2026, 3)).period_gross == Decimal("2742.34")
 
 
-def test_a_half_time_worker_receives_half_the_table() -> None:
-    """Art. 38 c. 12, p. 97: 18.5 / 37 times 2,742.34 = 1,371.17."""
-    assert _run(
-        "3A1", PayrollRun.regular(2026, 3), weekly_hours=WeeklyHours(Decimal("18.5"))
-    ).period_gross == Decimal("1371.17")
-
-
 def test_the_thirteenth_of_a_new_hire_counts_the_partial_month() -> None:
     """Art. 51 c. 2, p. 129: hire 31 August, five twelfths of 2,742.34."""
     assert _run(

@@ -1592,7 +1592,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
       ],
       "remediation": "Art. 22 cc. 30-31 p. 50 grant the minimum piecework percentage in addition to base pay to workers paced by pieceworkers and extend the same provisions to work at a predetermined rhythm. Caller records their paced hours as PieceworkEvent with no independent piece earnings; apprentices cannot be paid by piecework. DECLARED READING: c. 2 adds EUR 0.52 to this minimum, giving EUR 28.95 for 40 hours at I; the percentage-only alternative gives EUR 28.83, a EUR 0.12 difference. The transitory clause re-proportions the minimum at the 2021 and 2022 pay steps without cost or gain, using the level-specific final share and the existing EUR 6.50 negative deduction."
     },

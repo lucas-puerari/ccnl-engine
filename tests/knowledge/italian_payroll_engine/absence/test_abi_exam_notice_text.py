@@ -40,6 +40,7 @@ def test_part_time_study_hours_keep_the_part_time_month() -> None:
 
     An approved five-hour study day during a half-time worker's shift
     retains EUR 1,371.17 rather than losing EUR 66.91.
+    Art. 38 c. 12, p. 97: 18.5 / 37 times 2,742.34 is that month.
     """
     hours = WeeklyHours(Decimal("18.5"))
     month = PayrollRun.regular(2026, 3)

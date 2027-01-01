@@ -44,22 +44,11 @@ def _worker() -> dict[str, Any]:
 
 
 def test_half_of_sequence_table_during_criminal_case() -> None:
-    """Indemnity of 1,439.08 x .80 x .025 = 28.78; paid gross is 1,410.30."""
-    result = commercio_run(
-        AbsenceEvent(
-            date(2026, 3, 1),
-            Decimal(160),
-            end_date=date(2026, 3, 31),
-            reason="criminal_case_suspension",
-            ria_monthly=Decimal(0),
-        ),
-        **_worker(),
-    )
-    assert result.paid_gross == Decimal("1410.30")
+    """Art. 27 cc. 1 and 7: custody and criminal case keep the same indemnity.
 
-
-def test_custody_still_receives_half_table_indemnity() -> None:
-    """Detention keeps the 1,439.08 indemnity; less 28.78 gives 1,410.30."""
+    The input states both as a criminal-case suspension. The 1,439.08
+    indemnity less 1,439.08 x .80 x .025 = 28.78 pays 1,410.30.
+    """
     result = commercio_run(
         AbsenceEvent(
             date(2026, 3, 1),

@@ -2866,8 +2866,8 @@
       "calculation": "transfer_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[alone]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[family]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[alone]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[family]"
       ],
       "remediation": "Art. 49 p. 69: caller must verify termination within five years and return within six months; other destinations are capped but untested."
     },

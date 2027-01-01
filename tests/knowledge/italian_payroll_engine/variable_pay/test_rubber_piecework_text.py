@@ -45,29 +45,13 @@ def test_the_monthly_minimum_with_the_fixed_addition() -> None:
 
 
 def test_a_short_month_scales_the_addition() -> None:
-    """The re-proportioned monthly profit scales by 40/173 to 28.95."""
-    result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
+    """The re-proportioned monthly profit scales by 40/173 to 28.95.
 
-    assert paid(result, "_piecework_minimum") == Decimal("28.95")
-
-
-@pytest.mark.parametrize(("average", "least"), [("1.00", "36.00"), ("0.50", "28.95")])
-def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
-    """Art. 22 c. 17: 40 x 90% x 1.00 = 36; never below 28.95."""
-    event = PieceworkEvent(
-        _DAY, Decimal(40), Decimal(0), "settling", average_profit=Decimal(average)
-    )
-
-    assert paid(run(event), "_piecework_minimum") == Decimal(least)
-
-
-def test_worker_paced_by_pieceworkers_receives_the_minimum() -> None:
-    """Art. 22 c. 30 p. 50: paced workers earn the minimum too.
-
-    'vincolati ... al ritmo di altri lavoratori retribuiti a cottimo ...
-    in aggiunta alla paga base, la percentuale minima di cottimo'.
+    Art. 22 c. 30 p. 50: a worker paid by time but paced by pieceworkers
+    earns the minimum too ('vincolati ... al ritmo di altri lavoratori
+    retribuiti a cottimo ... in aggiunta alla paga base, la percentuale
+    minima di cottimo'); the input states those hours the same way.
     """
-    # The worker is paid by time, has no own tariff, and declares 40 paced hours.
     result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
     assert paid(result, "_piecework_minimum") == Decimal("28.95")
     # Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50, via Art. 17 p. 44.
@@ -78,6 +62,16 @@ def test_worker_paced_by_pieceworkers_receives_the_minimum() -> None:
     )
     minimum = (Decimal("1614.73") + Decimal("6.50")) * share * 40 / 173
     assert round(minimum, 2) == Decimal("28.95")
+
+
+@pytest.mark.parametrize(("average", "least"), [("1.00", "36.00"), ("0.50", "28.95")])
+def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
+    """Art. 22 c. 17: 40 x 90% x 1.00 = 36; never below 28.95."""
+    event = PieceworkEvent(
+        _DAY, Decimal(40), Decimal(0), "settling", average_profit=Decimal(average)
+    )
+
+    assert paid(run(event), "_piecework_minimum") == Decimal(least)
 
 
 def test_middle_level_keeps_the_reproportioned_share_in_2026() -> None:

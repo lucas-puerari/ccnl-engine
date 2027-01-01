@@ -43,13 +43,6 @@ def test_wood_operai_semesters() -> None:
     )
 
 
-def test_wood_impiegati_semesters() -> None:
-    """Art. 56, p. 6: group 3's last semester stays at 95%."""
-    assert _base(
-        "E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO
-    ) == Decimal("1475.18")
-
-
 def test_wood_office_group_one_final_year() -> None:
     """2018 Art. 56(8), p. 7: wood office group 1 ends at 80% of B."""
     assert _base(
@@ -72,7 +65,10 @@ def test_wood_manual_group_three_all_five_bands() -> None:
 
 
 def test_qualified_completion_changes_pay_not_elapsed_semester() -> None:
-    """2018 art. 56(5)-(8), pp. 5-7: earlier completion ends reduced pay."""
+    """2018 art. 56(5)-(8), pp. 5-7: earlier completion ends reduced pay.
+
+    Art. 56 p. 6: the last semester of the wood office group 3 stays at 95%.
+    """
     # Relevant qualification: six months off the group-3 36-month term.
     assert _base(
         "E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO
