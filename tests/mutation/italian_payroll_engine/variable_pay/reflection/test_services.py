@@ -79,7 +79,7 @@ def test_the_extra_month_holds_the_deferred_averages() -> None:
         supplementary_average=Decimal(100),
         thirteenth_presence_average=Decimal(40),
     )
-    paid = run_month_pay(_CHAIN, _ASSIV, request, RunKind.THIRTEENTH, Decimal(1))
+    paid = run_month_pay(_CHAIN, _ASSIV, request, RunKind.THIRTEENTH, Decimal(1), _END)
 
     assert _added(paid) == {
         "supplementary_average": (Decimal(100), True),

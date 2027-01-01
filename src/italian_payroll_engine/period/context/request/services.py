@@ -260,7 +260,9 @@ def build_context(
         )
     chain = proration.apply(
         _apply_extra_month_policy(
-            run_month_pay(chain, contract.ccnl, request, kind, run_fraction(accrual)),
+            run_month_pay(
+                chain, contract.ccnl, request, kind, run_fraction(accrual), competence
+            ),
             kind,
             run_fraction(accrual),
         )

@@ -14,11 +14,13 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine import PeriodFacts
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.events import LeaveTakenEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 from italian_payroll_engine.variable_pay.commission.rules import (
@@ -27,6 +29,7 @@ from italian_payroll_engine.variable_pay.commission.rules import (
     extra_month_commission,
     leave_commission,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -37,6 +40,8 @@ _ASSIV = load_ccnl("vigilanza-privata-assiv")
 _COHORT = frozenset({"acri_1999"})
 _PRODUCER = frozenset({"produttore_esattore"})
 _PAYDAY = date(2026, 3, 27)
+_MARCH = date(2026, 3, 1)
+_APRIL = date(2026, 4, 1)
 
 
 def _request(
@@ -106,7 +111,7 @@ def test_a_ccnl_without_the_clause_on_levels_holds_no_average() -> None:
 
 
 def _table(ccnl: CCNL) -> Decimal:
-    return ccnl.level_by_code("4").base_salary.value_at(_PAYDAY)
+    return ccnl.level_by_code("4").base_salary.value_at(_MARCH)
 
 
 @pytest.mark.parametrize("over", [Decimal(-1), Decimal(1)], ids=["under", "over"])
@@ -115,7 +120,38 @@ def test_the_floor_is_the_greater_of_the_table_and_the_average(over: Decimal) ->
     average = _table(_ASSIV) + over
     request = _request("4", _PRODUCER, CommissionFacts(year_average=average))
 
-    assert annual_floor(_ASSIV, request) == max(average, _table(_ASSIV))
+    assert annual_floor(_ASSIV, request, _MARCH) == max(average, _table(_ASSIV))
+
+
+def test_the_floor_is_read_in_the_competence_month() -> None:
+    """The table rises by 50 on 1 April 2026: March keeps the old one."""
+    request = _request("4", _PRODUCER, CommissionFacts(year_average=Decimal(1000)))
+    march = annual_floor(_ASSIV, request, _MARCH)
+
+    assert march == _table(_ASSIV)
+    assert annual_floor(_ASSIV, request, _APRIL) == march + 50
+
+
+@pytest.mark.parametrize("paid_on", [_PAYDAY, date(2026, 4, 10)])
+def test_the_ferie_of_march_do_not_follow_the_payment_date(paid_on: date) -> None:
+    """The producer is paid the table, so a day of ferie adds nothing to it."""
+    ferie = LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.FERIE, Decimal(1))
+
+    assert _march_gross(paid_on, ferie) == _march_gross(_PAYDAY)
+
+
+def _march_gross(paid_on: date, *events: LeaveTakenEvent) -> Decimal:
+    return commercio_run(
+        *events,
+        month=3,
+        payment_date=paid_on,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        roles=_PRODUCER,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        facts=PeriodFacts(commission=CommissionFacts(year_average=Decimal(1000))),
+    ).period_gross
 
 
 @pytest.mark.parametrize("facts", [None, CommissionFacts()], ids=["none", "empty"])
@@ -123,7 +159,7 @@ def test_no_floor_without_the_average_of_the_year(
     facts: CommissionFacts | None,
 ) -> None:
     """The clause needs the average stated."""
-    assert annual_floor(_ASSIV, _request("4", _PRODUCER, facts)) is None
+    assert annual_floor(_ASSIV, _request("4", _PRODUCER, facts), _MARCH) is None
 
 
 def _series() -> TimeSeries:
@@ -143,7 +179,7 @@ def test_the_floor_replaces_the_whole_chain_of_an_extra_month() -> None:
         ),
     )
     request = _request("4", _PRODUCER, CommissionFacts(year_average=Decimal(2000)))
-    replaced = extra_month_chain(chain, _ASSIV, request, "thirteenth")
+    replaced = extra_month_chain(chain, _ASSIV, request, "thirteenth", _MARCH)
 
     assert (replaced.base, replaced.seniority, replaced.allowances) == (
         Decimal(2000),
