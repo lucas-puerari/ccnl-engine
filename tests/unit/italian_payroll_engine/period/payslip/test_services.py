@@ -84,6 +84,36 @@ def test_unpaid_absences_default_to_invalid_input() -> None:
     assert error.value.feature == "absence"
 
 
+@pytest.mark.parametrize("deductions", [99, 100, 101])
+def test_mixed_sickness_deductions_over_pay_have_the_sickness_reason(
+    deductions: int,
+) -> None:
+    """Mixed quotas require manual settlement only above the pay itself."""
+    entry = LedgerEntry(
+        entry_id="deduction",
+        competence_period=CompetencePeriod(year=2026, month=5),
+        payment_date=date(2026, 5, 27),
+        pay_item_id="unpaid_absence",
+        pay_item_kind="absence_deduction",
+        account=AccountKind.EMPLOYEE_DEDUCTIONS,
+        amount=Decimal(deductions),
+    )
+    if deductions <= 100:
+        check_absences_within_pay((entry,), Decimal(100), with_sickness=True)
+    else:
+        with pytest.raises(
+            OutOfScopeError,
+            match=r"sick days and unpaid absences deduct 101, "
+            r"more than the pay of the run \(100\)",
+        ) as error:
+            check_absences_within_pay((entry,), Decimal(100), with_sickness=True)
+        assert error.value.feature == "absence"
+        assert error.value.reason == "sickness_with_unpaid_absence"
+        assert (
+            error.value.remediation == "compute the deductions of this month manually"
+        )
+
+
 def test_run_facts_preserve_inputs_and_applicable_ceiling() -> None:
     """Reconciliation receives each supplied fact and the applicable massimale."""
     employment = EmploymentPeriod(date(2026, 1, 1))
