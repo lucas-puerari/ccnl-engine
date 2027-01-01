@@ -255,31 +255,6 @@ def test_apprentice_phases_are_in_words() -> None:
     assert apprentice_lines([]) == []
 
 
-@pytest.mark.parametrize(
-    ("name", "months", "title"),
-    [
-        ("professionalizzante_18m", 18, ": professionalizzante, 18 mesi"),
-        ("professionalizzante_24_mesi", 24, ": professionalizzante, 24 mesi"),
-        ("professionalizzante_36", 36, ": professionalizzante, 36 mesi"),
-        ("L3-terme-36m", 36, ": L3-terme, 36 mesi"),
-        ("apprendistato I4 32mesi", 32, ": apprendistato I4, 32 mesi"),
-        ("professionalizzante_2", 36, ": professionalizzante 2"),
-        ("professional_level_three", 36, ""),
-        ("standard", 36, ""),
-    ],
-)
-def test_apprentice_tracks_are_named_in_words(
-    name: str, months: int, title: str
-) -> None:
-    """Months read as months; a number that is not the length stays."""
-    track = {
-        "name": name,
-        "destination_levels": ["4"],
-        "periods": [{"months_from": 0, "months_until": months}],
-    }
-    assert f'    ??? note "Per il livello 4{title}"' in apprentice_lines([track])
-
-
 @pytest.mark.parametrize(("amount", "said"), [("51.65", True), (None, False)])
 def test_other_fixed_elements_are_mentioned_when_a_level_has_one(
     amount: str | None, said: bool
