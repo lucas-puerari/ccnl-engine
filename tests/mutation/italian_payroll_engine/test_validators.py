@@ -8,6 +8,17 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.validators import require_decimal
 
 
+def test_negative_decimal_at_magnitude_limit_is_rejected() -> None:
+    """The exclusive magnitude limit also applies to negative values."""
+    with pytest.raises(InvalidInputError):
+        require_decimal(Decimal("-1E+9"), "Input.amount", feature="payroll")
+
+
+def test_decimal_just_below_magnitude_limit_is_accepted() -> None:
+    """Values smaller in magnitude than one billion pass the safety bound."""
+    require_decimal(Decimal(999999999), "Input.amount", feature="payroll")
+
+
 def test_oversized_decimal_error_identifies_field() -> None:
     """The magnitude rejection retains the input field path."""
     with pytest.raises(InvalidInputError) as raised:
