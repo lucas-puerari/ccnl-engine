@@ -46,7 +46,7 @@ def band_base(
         overtime=band.on_overtime_hour,
     )
     if band.base_of_premium:
-        whole = terms.base(event.event_date, field, feature, None)
+        whole = terms.base(event.event_date, field, feature)
         base = replace(base, hour_only=whole.monthly - base.monthly)
     in_shift = isinstance(event, ShiftWorkEvent) or getattr(
         event, "in_periodic_shift", None
