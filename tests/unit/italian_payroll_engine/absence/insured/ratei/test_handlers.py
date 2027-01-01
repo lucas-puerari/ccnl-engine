@@ -6,6 +6,7 @@ An injury of 1 July 2026: the day itself and three waiting days, then INAIL at
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
@@ -13,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.absence.insured.injury.integration.rules import worker_rules
 from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
@@ -21,6 +23,10 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.types import present
+from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
+from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
@@ -85,3 +91,56 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     )
     assert (effect.items, effect.issues) == ([], [])
     assert (effect.insurer_ratei, effect.insurer_ferie) == (Decimal(ratei), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("last", "advanced", "ferie", "days"),
+    [
+        (8, True, None, 0),
+        (9, True, None, 0),
+        (10, True, None, 1),
+        (11, True, Decimal(8), 2),
+        (11, False, Decimal(8), 0),
+    ],
+)
+def test_logistica_advances_the_parts_only_after_inail_exceeds_the_ccnl(
+    last: int, ferie: Decimal | None, days: int, *, advanced: bool
+) -> None:
+    """Art. 63 B cc. 8-10: keep the complete advance only from 10 April onward."""
+    span = (date(2026, 4, 8), date(2026, 4, last))
+    event = WorkInjuryEvent(date(2026, 1, 9), span[1], Decimal(12), ferie)
+    req = replace(
+        _req(4, slug="logistica-trasporto-confetra", level="3"),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    ctx = event_context(req)
+    terms = present(ctx.insured)
+    rule = worker_rules(present(present(terms.rules).injury), terms, event.injury_on, 0)
+    pay = InsuredPay(Decimal(0), Decimal(0), Decimal(0), last - 7)
+    effect = EventEffect()
+    with_injury_ratei(effect, event, span, terms, rule, pay, ctx, advanced=advanced)
+    # INAIL pays 75% when the CCNL has fallen to half pay.
+    ratei_pay = Decimal(12) * Decimal(".75") * days
+    ferie_pay = (ferie or Decimal(0)) * Decimal(".75") * days
+    expected = {
+        key: value
+        for key, value in (
+            ("evt0_inail_ratei", ratei_pay),
+            ("evt0_inail_ferie", ferie_pay),
+        )
+        if value
+    }
+    assert {i.item_id: i.amount for i in effect.items} == expected
+    assert {p.source_item_id: p.amount for p in effect.intents} == expected
+    assert effect.irpef_delta == ratei_pay + ferie_pay
+    assert (effect.insurer_ratei, effect.insurer_ferie) == (Decimal(0), Decimal(0))
+    if days and ferie is None:
+        (issue,) = effect.issues
+        assert (issue.code, issue.fact, issue.blocks) == (
+            "missing_fact",
+            "inail_ferie_pay",
+            False,
+        )
+        assert "on the days it is above the treatment" in issue.message
+    else:
+        assert not effect.issues
