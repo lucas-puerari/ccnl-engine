@@ -14,6 +14,14 @@ from italian_payroll_engine.compensation.renewal_minimum.borne.rules import (
     borne_increment,
     top_up,
     topped_up_increment,
+    with_taxed,
+)
+from italian_payroll_engine.compensation.renewal_minimum.rules import (
+    RenewalMinimumAssessment,
+)
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
 )
 from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
@@ -25,6 +33,8 @@ from italian_payroll_engine.pay_item.facade import (
     SicknessItem,
     WorkInjuryItem,
 )
+
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _D = Decimal
 _LINE: dict[str, Any] = {
@@ -106,3 +116,27 @@ def test_the_top_up_of_who_is_paid_by_the_hour_comes_on_top() -> None:
     less = (*items, _absence("100"))
     assert topped_up_increment(_D(90), less, _D(900), *month) == _D(100)
     assert topped_up_increment(_D(0), less, _D(0), *month) == _D(20)
+
+
+def test_tax_is_recomputed_without_changing_the_whole_increment() -> None:
+    """The employer bears 70 of 100; tax is 70 x 5% = 3.50, not 5.00."""
+    decision = CalculationDecision(
+        capability="rinnovo_substitute_tax",
+        status=CalculationStatus.FINAL,
+        reason_code="renewal_increment_in_minimum_taxed",
+        rule="rinnovo",
+        rule_version="2026",
+        inputs={"increment": _D(100), "eligible_amount": _D(100)},
+        amount=_D(5),
+    )
+    whole = RenewalMinimumAssessment(
+        decision=decision, issues=(), taxed_increment=_D(100)
+    )
+
+    reduced = with_taxed(whole, _D(70), load_variable_pay_rules(2026).rinnovo)
+
+    assert reduced.taxed_increment == _D(70)
+    assert reduced.decision.inputs == {"increment": _D(100), "eligible_amount": _D(70)}
+    assert reduced.decision.amount == _D("3.50")
+    assert whole.decision.amount == _D(5)
+    assert whole.decision.inputs["eligible_amount"] == _D(100)
