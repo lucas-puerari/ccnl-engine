@@ -70,20 +70,34 @@ def _assert_provisional(issue: CalculationIssue, code: str, fact: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("rule_state", "recognition", "wages", "code", "fact"),
+    ("rule_state", "recognition", "wages", "code", "fact", "message"),
     [
-        ("no_rules", None, {}, None, None),
-        ("no_daily_share", None, {}, None, None),
-        ("daily_share", None, {}, "sickness_recognition_unknown", "inps_recognized"),
+        ("no_rules", None, {}, None, None, None),
+        ("no_daily_share", None, {}, None, None, None),
+        (
+            "daily_share",
+            None,
+            {},
+            "sickness_recognition_unknown",
+            "inps_recognized",
+            (
+                "Employer daily supplement requires INPS recognition; "
+                "no supplement is paid without this fact"
+            ),
+        ),
         (
             "daily_share",
             True,
             {2026: Decimal(80)},
             "sickness_reference_wage_unknown",
             "contractual_daily_wage_by_year",
+            (
+                "Employer daily supplement requires the contractual daily wage "
+                "on the reference date; no supplement is paid without it"
+            ),
         ),
-        ("daily_share", True, {2026: Decimal(80), 2027: Decimal(84)}, None, None),
-        ("daily_share", False, {}, None, None),
+        ("daily_share", True, {2026: Decimal(80), 2027: Decimal(84)}, None, None, None),
+        ("daily_share", False, {}, None, None, None),
     ],
 )
 def test_daily_share_needs_recognition_and_both_reference_years(
@@ -93,6 +107,7 @@ def test_daily_share_needs_recognition_and_both_reference_years(
     wages: dict[int, Decimal],
     code: str | None,
     fact: str | None,
+    message: str | None,
 ) -> None:
     """December and January need separate wages if INPS recognizes the illness."""
     if rule_state == "no_rules":
@@ -110,6 +125,7 @@ def test_daily_share_needs_recognition_and_both_reference_years(
     else:
         (issue,) = issues
         _assert_provisional(issue, code, present(fact))
+        assert issue.message == message
 
 
 @pytest.mark.parametrize("state", ["with_clause", "no_clause", "no_rules"])
@@ -152,6 +168,10 @@ def test_contractual_wage_notice_is_specific_to_missing_paid_years(
     (issue,) = rules.reference_issues(first_year, _PAY, terms)
     _assert_provisional(
         issue, "sickness_reference_wage_unknown", "contractual_daily_wage_by_year"
+    )
+    assert issue.message == (
+        "The CCNL sickness treatment is a share of the contractual "
+        "daily wage of each year; no integration is paid without it"
     )
     both = replace(
         first_year,
@@ -224,6 +244,10 @@ def test_additions_need_a_recognition_fact(supplement: str) -> None:
         )
     (issue,) = rules.share_recognition_issues(_EPISODE, _PAY, terms)
     _assert_provisional(issue, "sickness_recognition_unknown", "inps_recognized")
+    assert issue.message == (
+        "The employer share is due only when INPS recognizes the "
+        "indemnity; no share is paid without this fact"
+    )
     assert (
         rules.share_recognition_issues(
             replace(_EPISODE, inps_recognized=False), _PAY, terms

@@ -69,6 +69,12 @@ def test_site_day_count_caps_only_the_eligible_allowance(
             IssueCause.FACT,
             False,
         )
+        assert issue.message == (
+            "the indennità sostitutiva di mensa of a site worker is exempt up "
+            "to the daily cap of TUIR art. 51 c. 2 lett. c) on the days at "
+            "the site, which are not stated: it is taxed in full; state "
+            "PeriodFacts.site_presence_days"
+        )
     else:
         assert issue is None
 

@@ -34,7 +34,6 @@ def processing_order(
     Returns:
         ``(index in events, event)`` pairs in the order they are processed.
     """
-    order = list(enumerate(events))
     ranks = [
         0
         if count_visits and isinstance(event, MedicalVisitEvent)
@@ -48,11 +47,10 @@ def processing_order(
                 0 if isinstance(e, AbsenceEvent) else e.event_date.toordinal(),
                 k,
             )
-            for k, e in order
+            for k, e in enumerate(events)
             if (rank := ranks[k]) is not None
         )
     )
-    places = [k for k, rank in enumerate(ranks) if rank is not None]
-    for place, (_, _, k) in zip(places, ranked, strict=True):
-        order[place] = (k, events[k])
-    return order
+    moved = (k for _, _, k in ranked)
+    places = [k if rank is None else next(moved) for k, rank in enumerate(ranks)]
+    return [(k, events[k]) for k in places]

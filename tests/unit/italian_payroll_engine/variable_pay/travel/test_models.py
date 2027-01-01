@@ -130,10 +130,22 @@ def test_anav_category_override_does_not_replace_the_road_table() -> None:
 
 
 @pytest.mark.parametrize(
-    ("slug", "subsector", "method", "words"),
+    ("slug", "subsector", "method", "words", "detail"),
     [
-        (_BUS, "anav", "resolved", "by category: state the category"),
-        (_STAFF, None, "entitled", "some roles only: state them"),
+        (
+            _BUS,
+            "anav",
+            "resolved",
+            "by category: state the category",
+            "the CCNL pays the trasferta by category: state the category",
+        ),
+        (
+            _STAFF,
+            None,
+            "entitled",
+            "some roles only: state them",
+            "the CCNL pays the trasferta to some roles only: state them",
+        ),
     ],
 )
 def test_gated_travel_tariff_refuses_the_missing_fact(
@@ -141,6 +153,7 @@ def test_gated_travel_tariff_refuses_the_missing_fact(
     subsector: str | None,
     method: str,
     words: str,
+    detail: str,
 ) -> None:
     """ANAV needs the worker category; Logistica needs the affiancato role."""
     rule = _clause(slug)
@@ -152,6 +165,7 @@ def test_gated_travel_tariff_refuses_the_missing_fact(
     )
     with pytest.raises(MissingRuleError, match=words) as caught:
         check()
+    assert caught.value.detail == detail
     assert caught.value.feature == "travel_allowance"
     assert caught.value.as_of == _DAY
 
@@ -248,6 +262,9 @@ def test_missing_hourly_base_reports_date_and_feature() -> None:
     )
     with pytest.raises(MissingRuleError) as caught:
         TravelTerms(None, _SHOP).share_base(share, _DAY)
+    assert caught.value.detail == (
+        "the CCNL pays the trasferta on the hour, which the run cannot derive"
+    )
     assert caught.value.as_of == _DAY
     assert caught.value.feature == "travel_allowance"
 
@@ -262,18 +279,44 @@ def test_legacy_section_selects_its_own_tariff(legacy: bool) -> None:
     )
 
 
+def test_a_separate_legacy_tariff_requires_the_employers_section() -> None:
+    """The engine cannot choose a default when the legacy section has its own tariff."""
+    rules = _clause(_SHOP).model_copy(update={"legacy_section": _clause(_BUS)})
+    with pytest.raises(MissingRuleError) as caught:
+        TravelTerms(rules, _SHOP).resolved(_DAY)
+    assert caught.value.detail == (
+        "the CCNL pays the trasferta of its legacy section apart: "
+        "state EmployerProfile.legacy_section_applicable"
+    )
+    assert caught.value.feature == "travel_allowance"
+    assert caught.value.as_of == _DAY
+
+
 def test_absent_rules_resolve_to_none_even_with_subsector() -> None:
     """A subsector cannot select a tariff without an allowance."""
     assert TravelTerms(None, _SHOP, subsector="other").resolved(_DAY) is None
 
 
-@pytest.mark.parametrize("gate", ["categories", "subsectors"])
-def test_missing_eligibility_fact_names_the_feature(gate: str) -> None:
+@pytest.mark.parametrize(
+    ("gate", "detail"),
+    [
+        ("categories", "the CCNL pays the trasferta to some categories only: state it"),
+        (
+            "subsectors",
+            (
+                "the CCNL pays the trasferta to the employers of some "
+                "sub-sectors only: state EmployerProfile.subsector"
+            ),
+        ),
+    ],
+)
+def test_missing_eligibility_fact_names_the_feature(gate: str, detail: str) -> None:
     """A missing category or sector reports the travel feature and date."""
     values = (WorkerCategory.OPERAIO,) if gate == "categories" else ("travel",)
     rules = _clause(_SHOP).model_copy(update={gate: values, "agreed_diaria": None})
     with pytest.raises(MissingRuleError) as caught:
         TravelTerms(rules, _SHOP).entitled(rules, _DAY)
+    assert caught.value.detail == detail
     assert caught.value.feature == "travel_allowance"
     assert caught.value.as_of == _DAY
 

@@ -133,13 +133,10 @@ def check_ytd_continuity(
             _sum_account(result, AccountKind.SURTAX)
             - _sum_account(result, AccountKind.SURTAX_REFUNDS)
             - sum(
-                (
-                    e.amount
-                    for e in result.ledger_entries
-                    if e.account == AccountKind.SURTAX
-                    and e.remittance_code in FORM730_SURTAX_CODES
-                ),
-                _ZERO,
+                e.amount
+                for e in result.ledger_entries
+                if e.account == AccountKind.SURTAX
+                and e.remittance_code in FORM730_SURTAX_CODES
             )
             + taken_in(result.decisions, "surtax_withheld"),
             closing.tax.surtax,

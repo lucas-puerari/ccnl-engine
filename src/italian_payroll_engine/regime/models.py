@@ -210,8 +210,9 @@ class PreferentialTaxRegime(BaseModel):
         """
         signed_from = self.agreements_signed_from
         signed_until = self.agreements_signed_until
-        if signed_from is None or signed_until is None:
+        if signed_from is None:
             return True
+        assert signed_until is not None  # The signing bounds are validated as a pair.
         return signed_from <= signed_on <= signed_until
 
     def in_force(self, tax_year: int) -> bool:

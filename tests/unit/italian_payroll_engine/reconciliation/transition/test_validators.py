@@ -2,6 +2,10 @@
 
 from dataclasses import replace
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
 
 from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
@@ -14,6 +18,7 @@ from italian_payroll_engine.reconciliation.transition.validators import (
     _entry_total,
     _expected_step,
     check_carried_recovery_advance,
+    check_credit_recovery_bounds,
     check_run_counters,
     check_ytd_continuity,
 )
@@ -34,6 +39,9 @@ from tests.unit.italian_payroll_engine.reconciliation.builders import (
     ResultBuilder,
     ledger_entry,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def test_missing_competence_run_reports_counter_violation() -> None:
@@ -292,3 +300,37 @@ def test_ytd_net_credits_add_prior_payments_and_subtract_run_recoveries() -> Non
             actual=Decimal(23),
         ),
     }
+
+
+@pytest.mark.parametrize(
+    ("recovered", "broken"),
+    [("-0.01", True), ("0", False), ("100", False), ("100.01", True)],
+)
+@pytest.mark.parametrize("name", ["trattamento", "somma_esente"])
+def test_a_credit_recovered_outside_what_was_paid_is_reported(
+    name: str, recovered: str, *, broken: bool
+) -> None:
+    """A credit of 100 euro can be taken back from nothing to all of it.
+
+    The accounts refuse such amounts themselves; the check is there for a
+    state that did not pass through them, so it is given one here.
+    """
+    sound = SimpleNamespace(recognized=Decimal(50), recovered=Decimal(50))
+    accounts = {"trattamento": sound, "somma_esente": sound}
+    accounts[name] = SimpleNamespace(
+        recognized=Decimal(100), recovered=Decimal(recovered)
+    )
+    state = SimpleNamespace(
+        closing_state=SimpleNamespace(cash=SimpleNamespace(**accounts))
+    )
+    expected = ReconciliationViolation(
+        invariant_id=InvariantCode.CREDIT_RECOVERY_BOUNDS,
+        message=(
+            f"{name} recovered outside [0, recognized]: "
+            f"recovered={recovered}, recognized=100"
+        ),
+        expected=Decimal(100),
+        actual=Decimal(recovered),
+    )
+    found = check_credit_recovery_bounds(cast("PeriodResult", state))
+    assert found == ([expected] if broken else [])

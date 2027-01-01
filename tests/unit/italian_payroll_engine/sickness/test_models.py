@@ -291,19 +291,27 @@ class TestHistory:
                 "SicknessEpisode.relapse_of",
                 "sickness",
             )
+            assert str(raised.value) == (
+                f"episode 'b' continues '{episode.relapse_of}', "
+                "which no earlier run recorded"
+            )
 
     def test_check_rejects_a_moved_start_or_an_overlap(self) -> None:
         """The same id from another day, or another episode on its days."""
         history = SicknessHistory((_A,))
         moved = SicknessEpisode("a", date(2026, 2, 3), date(2026, 2, 11))
         overlap = SicknessEpisode("b", date(2026, 2, 10), date(2026, 2, 20))
-        for episode in (moved, overlap):
+        for episode, message in (
+            (moved, "episode 'a' was recorded from 2026-02-02, not 2026-02-03"),
+            (overlap, "episode 'b' overlaps recorded episode 'a'"),
+        ):
             with pytest.raises(InvalidInputError) as raised:
                 history.check(episode)
             assert (raised.value.field, raised.value.feature) == (
                 "SicknessEpisode.started_on",
                 "sickness",
             )
+            assert str(raised.value) == message
         history.check(SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 20)))
 
     def test_check_rejects_days_already_paid(self) -> None:
@@ -315,6 +323,9 @@ class TestHistory:
         assert (raised.value.field, raised.value.feature) == (
             "SicknessEpisode.ended_on",
             "sickness",
+        )
+        assert str(raised.value) == (
+            "episode 'a' was already paid through 2026-02-11, on or after 2026-02-11"
         )
         history.check(longer, date(2026, 2, 12))
 
