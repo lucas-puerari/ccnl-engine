@@ -18,6 +18,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodResult,
 )
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
@@ -106,6 +107,34 @@ def test_july_refunds_and_withholds_on_the_codes_of_the_730() -> None:
         d for d in months[7].decisions if d.capability == "fiscal_adjustment"
     )
     assert decision.amount == Decimal("-220.00")
+
+
+def test_refund_is_available_for_another_tax_return_debt() -> None:
+    """The refund increases the pay available for withholding the debt."""
+    plain = _year()
+    months = _year(_statement(irpef_balance="-300.00", regional_surtax="99999.00"))
+
+    regional = sum(
+        (amount for _, code, amount in _form730(months[7]) if code == "3803"),
+        Decimal(0),
+    )
+    assert regional == plain[7].period_net + Decimal("300.00")
+    (decision,) = (
+        d for d in months[7].decisions if d.capability == "fiscal_adjustment"
+    )
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.inputs["refunded"] == "300.00"
+    assert not any(i.code == "form730_debt_unrecovered" for i in months[7].issues)
+
+
+def test_multiple_debts_share_the_available_pay() -> None:
+    """A second debt cannot reuse pay already withheld for the first."""
+    plain = _year()
+    months = _year(_statement(irpef_balance="100.00", regional_surtax="99999.00"))
+
+    withheld = sum((amount for _, _, amount in _form730(months[7])), Decimal(0))
+    assert withheld == plain[7].period_net
+    assert months[7].period_net == Decimal(0)
 
 
 def test_installments_and_the_second_acconto_in_november() -> None:
