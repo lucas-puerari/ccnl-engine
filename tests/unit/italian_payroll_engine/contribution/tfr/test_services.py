@@ -13,7 +13,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.occupational_fund.models import (
     OccupationalFund,
 )
-from italian_payroll_engine.contribution.tfr.services import tfr_accrual
+from italian_payroll_engine.contribution.tfr.services import TfrAccrual, tfr_accrual
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import PublicEndOfService
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
@@ -83,3 +83,25 @@ def test_the_tfr_at_inps_keeps_the_regime_and_the_quota() -> None:
     assert accrual.public is PublicEndOfService.TFR_INPS
     assert accrual.quota == Decimal("138.20")
     assert accrual.notional
+
+
+@pytest.mark.parametrize(
+    ("public", "destination"),
+    [(PublicEndOfService.TFS, "tfs"), (None, "tfr_company_account")],
+)
+def test_the_destination_is_the_regime_or_the_account(
+    public: PublicEndOfService | None, destination: str
+) -> None:
+    """A worker under the TFS accrues no TFR; else the account says where."""
+    accrual = TfrAccrual(quota=Decimal(100), public=public)
+
+    expected = destination if public else accrual.account.value
+    assert accrual.destination == expected
+
+
+def test_the_tfr_at_inps_is_notional_there() -> None:
+    """Nothing is accrued by the employer."""
+    accrual = TfrAccrual(quota=Decimal(100), public=PublicEndOfService.TFR_INPS)
+
+    assert accrual.destination == "inps_notional"
+    assert accrual.amount == Decimal(0)
