@@ -59,6 +59,18 @@ def _tiered(**fields: object) -> dict[str, object]:
             "not allowed in tiered mode: first_cadence_months \\[",
         ),
         (
+            _tiered(first_cadence_months_by_level={"1": 24}),
+            r"not allowed in tiered mode: first_cadence_months_by_level \[",
+        ),
+        (
+            _tiered(first_cadence_months_by_category={"operaio": 24}),
+            r"not allowed in tiered mode: first_cadence_months_by_category \[",
+        ),
+        (
+            _tiered(maximum_count_by_category={"operaio": 1}),
+            r"not allowed in tiered mode: maximum_count_by_category \[",
+        ),
+        (
             _tiered(maximum_count_by_level={"1": 1}),
             "not allowed in tiered mode: maximum_count_by_level \\[",
         ),
@@ -66,7 +78,7 @@ def _tiered(**fields: object) -> dict[str, object]:
             _tiered(amount_by_level_by_role={"r": {"1": _SERIES}}),
             "not allowed in tiered mode: amount_by_level_by_role \\[",
         ),
-        (_flat(amount_by_level={}), "neither amount_by_level"),
+        (_flat(maximum_count=1, amount_by_level={}), "neither amount_by_level"),
         (_flat(first_cadence_months=12), r"first_cadence_months \(12\) must be >= "),
         (
             _flat(first_cadence_months_by_level={"1": 12}),
