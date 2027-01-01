@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import SalaryGapKind
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
 from italian_payroll_engine.errors import InvalidInputError
@@ -23,6 +24,7 @@ from italian_payroll_engine.working_time.supplement.employer.inputs import (
     check_second_level_rates,
 )
 from italian_payroll_engine.working_time.supplement.employer.rules import (
+    _series,
     with_second_level_rates,
 )
 from italian_payroll_engine.working_time.supplement.models import SupplementWork
@@ -121,3 +123,29 @@ def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
     assert location is not None
     assert location.section == "territorial agreement"
     assert "employer" in (band.provenance.transformation or "")
+
+
+def test_a_rate_with_an_end_is_not_applicable_after_it() -> None:
+    """3.00 to 30 June 2026 included; from 1 July the series has no value."""
+    rate = _rate(valid_until=date(2026, 6, 30))
+
+    first, second = _series(rate).periods
+
+    assert (first.valid_from, first.valid_until, first.value) == (
+        date(2026, 1, 1),
+        date(2026, 7, 1),
+        Decimal(3),
+    )
+    assert (second.valid_from, second.valid_until, second.value) == (
+        date(2026, 7, 1),
+        None,
+        None,
+    )
+    assert second.gap_kind is SalaryGapKind.NOT_APPLICABLE
+
+
+def test_an_open_rate_has_one_period() -> None:
+    """Nothing ends it."""
+    (period,) = _series(_rate()).periods
+
+    assert (period.valid_until, period.value) == (None, Decimal(3))

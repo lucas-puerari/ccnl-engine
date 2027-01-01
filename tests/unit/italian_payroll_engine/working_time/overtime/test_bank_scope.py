@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
@@ -19,11 +20,13 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
 from italian_payroll_engine.inputs import (
     FixedTerm,
 )
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
+from tests.unit.italian_payroll_engine.builders import run_context
 
 _FIPE = "pubblici-esercizi-fipe-angem"
 
@@ -68,3 +71,29 @@ def test_a_ccnl_without_time_supplements_has_no_bank(missing: str) -> None:
 
     assert (bands.bands, bands.bank_share, bands.bank_source) == ((), None, None)
     assert bands.ccnl_id == _FIPE
+
+
+@pytest.mark.parametrize(
+    ("term", "share"),
+    [(_SEASONAL, Decimal(0)), (_term(NaspiExclusion.REPLACEMENT), None)],
+    ids=["seasonal-worker", "replacement"],
+)
+def test_the_bank_is_kept_to_the_seasonal_workers(
+    term: FixedTerm, share: Decimal | None
+) -> None:
+    """Art. 127: both the seasonal term and the seasonal business."""
+    employer = EmployerProfile(
+        headcount=Headcount(20), options={"seasonal_business": "seasonal"}
+    )
+    context = run_context(
+        _FIPE,
+        "4",
+        employer=employer,
+        contract_type=term,
+        employment_period=EmploymentPeriod(date(2026, 3, 1)),
+    )
+
+    bands = CCNLOvertimeBands.of_run(context)
+
+    assert bands.bank_share == share
+    assert (bands.bank_source is None) is (share is None)

@@ -11,6 +11,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
@@ -120,3 +121,23 @@ def test_a_share_of_the_salary_without_it_asks_for_the_amount() -> None:
         )
 
     assert "NightShiftEvent.supplement_amount" in (raised.value.remediation or "")
+
+
+@pytest.mark.parametrize(
+    ("hours", "turns", "pay"),
+    [("3.5", "0.5", "2.50"), ("4", "1", "5.00"), ("8", "1", "5.00")],
+)
+def test_half_a_turn_is_paid_below_the_hours_of_a_half_day(
+    hours: str, turns: str, pay: str
+) -> None:
+    """From 4 hours on, one turn of 5% of 2,600 / 26; under them half of it."""
+    band = _turn_band(half_day_hours="4", shift_divisor="26")
+    event = NightShiftEvent(_DAY, hours=Decimal(hours))
+
+    chain = MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=())
+    terms = HourlyTerms(chain=chain)
+
+    assert shift_pay(event, band, Decimal("0.05"), terms, _WHERE) == (
+        Decimal(pay),
+        Decimal(turns),
+    )

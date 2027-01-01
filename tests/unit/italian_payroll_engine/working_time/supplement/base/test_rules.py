@@ -7,9 +7,11 @@ Commercio 168, ANAS 156 with thirteen monthly payments.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -25,6 +27,7 @@ from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.supplement.base.rules import band_base
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.models import Allowance
     from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _DAY = date(2026, 3, 16)
@@ -132,3 +135,35 @@ def test_a_band_with_its_own_shift_divisor_divides_the_month_by_it() -> None:
         Decimal(156),
         Decimal(10),
     )
+
+
+def test_the_maggiorazione_alone_has_its_own_base() -> None:
+    """Pulizia artigianato art. 20: the hours on the global pay, not the rate.
+
+    The minimo 1,730 over 173 is 10 an hour for the maggiorazione; the 173 of
+    superminimo stay on the hours alone.
+    """
+    ccnl = "pulizia-artigianato-confartigianato"
+    extra = cast(
+        "Allowance",
+        SimpleNamespace(
+            code="extra",
+            in_kind=False,
+            territorial=False,
+            company=False,
+            individual=False,
+        ),
+    )
+    chain = MonthlyPayChain(
+        base=Decimal(1730),
+        seniority=Decimal(0),
+        allowances=((extra, Decimal(173)),),
+    )
+    terms = replace(_terms(ccnl, 1730), chain=chain)
+    event = HolidayWorkEvent(_DAY, hours=Decimal(8))
+
+    base = band_base(event, "field", "holiday_work", _band(ccnl, "FESTIVO"), terms)
+
+    assert base is not None
+    assert (base.monthly, base.rate) == (Decimal(1730), Decimal(10))
+    assert base.hour_only == Decimal(173)
