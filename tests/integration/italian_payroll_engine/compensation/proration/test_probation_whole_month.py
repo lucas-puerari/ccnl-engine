@@ -19,11 +19,10 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     [
         # The month is paid to its end: the whole salary.
         ((3, 1), (3, 10), TerminationCause.DISMISSAL, "2742.34"),
-        # Hired on the 2nd: the 22 weekdays of 2-31 March, 7.4 hours each,
-        # over the hourly divisor of 204.92.
-        ((3, 2), (3, 10), TerminationCause.DISMISSAL, "2178.67"),
+        # Hired on the 2nd: 29 thirtieths, to the end of the month.
+        ((3, 2), (3, 10), TerminationCause.DISMISSAL, "2650.93"),
         # The worker who resigns is paid to the day of the exit.
-        ((3, 1), (3, 10), TerminationCause.RESIGNATION, "693.21"),
+        ((3, 1), (3, 10), TerminationCause.RESIGNATION, "914.11"),
     ],
 )
 def test_the_pay_of_the_month_of_the_exit(
