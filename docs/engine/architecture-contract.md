@@ -29,20 +29,21 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 src/italian_payroll_engine/
 ├── __init__.py  api.py  inputs.py  events.py  results.py
 ├── errors.py  types.py  validators.py  version.py
-├── catalog/  collection/
+├── catalog/  collection/  codec/  interchange/  repository/
 ├── agreement/        the CCNL document: identity, metadata, validity, coverage
 ├── compensation/     levels, allowances, pay elements, proration, renewal minimum
 ├── pay_item/         pay item variants, treatment, rounding, policy
 ├── employment/  employer/  apprenticeship/  seniority/
-├── working_time/  absence/  sickness/  extra_month/  termination/
+├── working_time/  absence/  leave/  sickness/  extra_month/  termination/
 ├── contribution/     INPS: rates, bases, ceiling, NASpI, domestic, apprentices
 ├── fund/  pension_fund/  severance/  end_of_service/
 ├── irpef/  tax_credit/  surtax/  regime/  variable_pay/  family/
-├── withholding/  ledger/  event/  balance/
+├── withholding/  personal_withholding/  ledger/  event/  balance/
 ├── decision/  assurance/  reconciliation/  limitation/  capability/
 ├── run/  period/  year/  default/  calendar/  amount/
 ├── knowledge/        the JSON datasets and their manifest, data only
 ├── bundle/  sector/  readers of the bundle; the rules of a tax sector and year
+├── territorial/      provincial tables of a CCNL, selected by the work province
 ├── provenance/  comparison/
 ```
 
@@ -78,6 +79,9 @@ I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](ht
 | `bundle`, `sector` | Lettura del bundle: manifest, risorse, controlli hash e label; regole per settore fiscale e anno |
 | `provenance`, `comparison` | Provenienza di fonti e insiemi di regole; differenze tra regole CCNL |
 | `collection` | Convalida delle raccolte pubbliche |
+| `personal_withholding` | Trattenute personali dell'esecuzione: cessione del quinto, pignoramenti, anticipi, danni, quote sindacali |
+| `territorial` | Tabelle provinciali dei CCNL, scelte dalla provincia di lavoro |
+| `repository` | Porta di lettura delle regole: puoi passare al motore un tuo archivio |
 | `codec`, `interchange` | Albero JSON con tag dei valori del motore; rappresentazioni JSON di input e risultati pubblici |
 
 ## Ruoli tecnici { #technical-roles }

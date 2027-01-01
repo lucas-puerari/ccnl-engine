@@ -57,7 +57,7 @@ Il datore di lavoro versa le imposte trattenute e compensa i crediti pagati con 
 | `CREDIT_RECOVERIES` | trattamento integrativo recuperato e ulteriore detrazione di anni precedenti | nessuno |
 | `CREDIT_RECOVERY_SHORTFALL` | recupero non coperto dal cedolino, restituito e riportato | nessuno |
 
-Fonti: allegato 1 al provvedimento AdE del 31 gennaio 2025 (1001, 1002, 1012, 1053, 1701, 1704, 3802, 3847, 3848; gli ultimi due istituiti dalla risoluzione 368/E/2007); risoluzioni 35/E/2020 (1701), 6/E/2021 (1066), 9/E/2025 (1704, «importi a credito compensati» per il pagato e «importi a debito versati» per quanto «già erogata e poi recuperata»), 3/E/2026 (1075), 2/E/2026 (1076). I codici sono in `italian_payroll_engine.ledger.remittance.models`; ogni `LedgerEntry.remittance_code` contiene il proprio codice.
+Fonti: allegato 1 al provvedimento AdE del 31 gennaio 2025 (1001, 1002, 1012, 1053, 1701, 1704, 3802, 3847, 3848; gli ultimi due istituiti dalla risoluzione 368/E/2007); risoluzioni 35/E/2020 (1701), 6/E/2021 (1066), 9/E/2025 (1704, «importi a credito compensati» per il pagato e «importi a debito versati» per quanto «già erogata e poi recuperata»), 3/E/2026 (1075), 2/E/2026 (1076), 51/E/2023, 26/E/2024 e 8/E/2025 (1702: per il 2026 la compensazione in F24 resta, art. 1 c. 21 L. 199/2025, e non risulta una nuova denominazione). I codici sono in `italian_payroll_engine.ledger.remittance.models`; ogni `LedgerEntry.remittance_code` contiene il proprio codice.
 
 Se un codice non è verificato, il motore non lo inventa:
 
