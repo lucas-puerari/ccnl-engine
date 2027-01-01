@@ -28,6 +28,7 @@ _SICK = SickLeaveEvent(_FIRST, Decimal(80))
         ("end_date", {"end_date": "2026-03-31"}),
         ("end_date", {"end_date": date(2026, 3, 30)}),
         ("ria_monthly", {"ria_monthly": Decimal("-0.01")}),
+        ("ria_monthly", {"ria_monthly": Decimal("NaN")}),
         (
             "contract_month_hours",
             {"contract_month_hours": Decimal(160), "end_date": _NEXT},
