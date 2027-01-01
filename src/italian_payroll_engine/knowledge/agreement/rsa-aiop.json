@@ -5282,7 +5282,7 @@
     "effective_from": "2012-04-01",
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
-    "source_hash": "12f5fe9ed300da1537f51f8870f31dce636d877960fc3657f12908add488a6d1",
+    "source_hash": "3781951bf15b7d18f6d2c73caee73999f697dadf30e0aa22c0cf58e5ac63f439",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5844,7 +5844,7 @@
         "location": {
           "source_document": {
             "document_id": "rsa-aiop-quota-2026",
-            "title": "rsa-aiop: 2026.txt",
+            "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
             "kind": "altro",
             "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
             "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
@@ -5862,8 +5862,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "The article expressly applies the daily divisor of 26 and the hourly divisor of 165 to unpaid absence, using the pay of the relevant position. Art. 54 excludes the collective superminimum from daily and hourly pay.",
-        "note": "Local text: renewal-2026/2026.txt. Text SHA-256: 95030c1ddeccfc3806544025c8d123ad50e7d9a5cbe273675d0d5f19818ccbb3."
+        "transformation": "The article expressly applies the daily divisor of 26 and the hourly divisor of 165 to unpaid absence, using the pay of the relevant position. Art. 54 excludes the collective superminimum from daily and hourly pay."
       }
     },
     "leave_rules": {

@@ -3470,7 +3470,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "31d21aca6a7bf0d01feb86a17089b6add64a589aa2b55065f3581dc102e0c496",
+    "source_hash": "8fe2760e095efd739dbe8c5bdbaab44013b43e75a7a75f345b8f61651df2332a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5336,7 +5336,7 @@
         "date": "2026-11-08",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Art. 92 in the ANCE text of 4 April 2019 (pp. 4-8), applied to contracts from 1 April 2019. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).",
+        "scope": "Art. 92 in the ANCE text of 4 April 2019 (pp. 4-8), applied to contracts from 1 April 2019. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.",
         "outcome": "flagged",
         "sources": [
           {

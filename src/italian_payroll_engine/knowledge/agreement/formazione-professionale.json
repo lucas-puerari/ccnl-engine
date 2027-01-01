@@ -1240,7 +1240,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
-    "source_hash": "b2a16c5ba97a6f54fa503e656cb7152ffb580409076dd40b2401a3026eb7cee2",
+    "source_hash": "f9c66f84897346aa04b95e1ce3602e882bc700382479c6d28b3391712c84ea04",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -2108,7 +2108,7 @@
         "date": "2026-11-08",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Allegato 13 of the CCNL 2024-2027 signed 1 March 2024 (CNEL 236584), pp. 177-181. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).",
+        "scope": "Allegato 13 of the CCNL 2024-2027 signed 1 March 2024 (CNEL 236584), pp. 177-181. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.",
         "outcome": "flagged",
         "sources": [
           {

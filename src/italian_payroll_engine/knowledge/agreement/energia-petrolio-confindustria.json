@@ -6603,7 +6603,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "source_hash": "b485da99ddb95249de97c727972f062171e24a7ef4de1b3d3e9f6ae3c1f68840",
+    "source_hash": "f4409640ec230d1557ae7a2b9d67901630375d0ec483917fa78ff8a6bc1efaf8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7625,7 +7625,7 @@
             "location": {
               "source_document": {
                 "document_id": "energia-petrolio-confindustria-quota-cnel-definitivo",
-                "title": "energia-petrolio-confindustria: cnel-definitivo.txt",
+                "title": "CCNL Energia e Petrolio, testo definitivo 2025-2027 (CNEL accordo 239758)",
                 "kind": "altro",
                 "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
                 "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
@@ -7643,8 +7643,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "The independent fixed-days rule uses 21. The existing 26 comparator is not sourced to Art. 33 and is not the proposed full-day deduction. The IPCA EDR is paid regardless of absence except when no pay is due for the entire month (Art. 34, p. 95).",
-            "note": "Local text: notice/cnel-definitivo.txt. Text SHA-256: c03746ca2f87d2f376530be56d99e6f08600fccd50f404e954eaf0be911d7ea2."
+            "transformation": "The independent fixed-days rule uses 21. The existing 26 comparator is not sourced to Art. 33 and is not the proposed full-day deduction. The IPCA EDR is paid regardless of absence except when no pay is due for the entire month (Art. 34, p. 95)."
           },
           "base_excluded": [
             "EDR_IPCA"

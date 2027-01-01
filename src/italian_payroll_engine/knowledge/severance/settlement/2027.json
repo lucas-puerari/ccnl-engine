@@ -15,7 +15,7 @@
         "quote": "L'imposta si applica separatamente sui seguenti redditi: a) trattamento di fine rapporto di cui all' articolo 2120 del codice civile"
       },
       "transformation": "Separate the TFR from ordinary IRPEF.",
-      "note": "Local Normattiva extract: .private/research/topics/tuir-2027/articles.json, by article key. Unpaginated.",
+      "note": "Unpaginated.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -41,7 +41,7 @@
         "quote": "per il numero degli anni e frazione di anno preso a base di commisurazione, e moltiplicando il risultato per dodici"
       },
       "transformation": "Use the months of service over twelve and multiply by twelve. Exclude revaluations already taxed. The tax office, not the employer, reassesses using the prior five years.",
-      "note": "Local Normattiva extract: .private/research/topics/tuir-2027/articles.json, by article key. Unpaginated.",
+      "note": "Unpaginated.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -95,7 +95,7 @@
         "quote": "è diminuita di un importo pari a euro 61,97 per ciascun anno; per i periodi inferiori a un anno, tale importo è rapportato a mese"
       },
       "transformation": "EUR 61.97 per year, prorated by service months and part-time hours, for a fixed term of up to two years.",
-      "note": "Local Normattiva extract: .private/research/topics/tuir-2027/articles.json, by article key. Unpaginated.",
+      "note": "Unpaginated.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -214,7 +214,7 @@
         "quote": "si applicano, se più favorevoli, le aliquote e gli scaglioni di reddito vigenti al 31 dicembre 2006."
       },
       "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43%, including the 4% solidarity contribution. The contemporary tax circular supplies the rate and confirms its use in TFR.",
-      "note": "Safeguard source: .private/research/topics/tuir-2027/articles.json, art. 21. Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1 (SHA-256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff).",
+      "note": "Safeguard source: art. 21, as cited. Scale source: D.P.R. 917/1986 art. 13 in force on 31 December 2006, unpaginated, art. 13 c. 1 (SHA-256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff).",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -278,6 +278,6 @@
     "source": "D.Lgs. 117/2026 artt. 19 and 21; art. 2120 c.c.; D.M. 20 March 2008",
     "source_type": "official_primary",
     "provisional": true,
-    "source_hash": "8a48e9056254a0153e039c135a8e9516efe28f6c5577fb8378608794d9e0d85f"
+    "source_hash": "21b4bd7150a441536681f27c7715beba04a083ba4cf6a38fd78b0af04b679f26"
   }
 }

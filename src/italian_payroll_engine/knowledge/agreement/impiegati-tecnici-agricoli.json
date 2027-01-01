@@ -291,7 +291,7 @@
         "date": "2026-11-08",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Allegato F (accordo 19 giugno 2018) of the CCNL 18 June 2024, pp. 85-88. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).",
+        "scope": "Allegato F (accordo 19 giugno 2018) of the CCNL 18 June 2024, pp. 85-88. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.",
         "outcome": "flagged",
         "sources": [
           {
@@ -3181,7 +3181,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "source_hash": "c13bf7f95d3ba0d04ce06b6ccb666ef29dfe99ab6fe984370987e348b654b139",
+    "source_hash": "b6abb8636c3b576843eb4ed3c87f95ebfcfffae2c8d32f42ebc177352d7dc642",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

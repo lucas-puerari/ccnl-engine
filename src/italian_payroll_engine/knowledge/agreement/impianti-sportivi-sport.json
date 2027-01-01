@@ -2168,7 +2168,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "published_at": "2026-09-11",
-    "source_hash": "d752611dfa67ed028d93b1657d852154ba82bd20d01c692ebd07aba9f1857715",
+    "source_hash": "bccf97602c5643ae766157c21d2bb2b861cda5fdbfa61e63a678d7a1efed4fcb",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2673,7 +2673,7 @@
         "location": {
           "source_document": {
             "document_id": "impianti-sportivi-sport-quota-full",
-            "title": "impianti-sportivi-sport: full.txt",
+            "title": "CCNL per i lavoratori dello sport, 12 gennaio 2024 (Confederazione italiana dello sport-Confcommercio, SLC-CGIL, FISASCAT-CISL, UILCOM-UIL), copia CUSI",
             "kind": "altro",
             "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
             "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
@@ -2691,8 +2691,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "Use monthly pay divided by 26. The declaration expressly makes the divisor the same for withholdings and for paying working days.",
-        "note": "Local text: clause--pre_2015_fourteenth_missing/sources/full.txt. Text SHA-256: 39d5034a28d65e952a512c1e3b6b3a7881855c1e08c8c7cee30fee6fa68aa7de."
+        "transformation": "Use monthly pay divided by 26. The declaration expressly makes the divisor the same for withholdings and for paying working days."
       }
     },
     "leave_rules": {

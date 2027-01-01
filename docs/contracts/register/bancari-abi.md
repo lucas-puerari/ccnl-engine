@@ -499,7 +499,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 ??? note "Controllo 2026-12-27: gpt-6-sol"
     **Ambito:** Signed coordinated pages 81-120 audited at 2026-12-27T17:09:29+01:00; five stale citations replaced and open clauses flagged.
 
-    - Apprentice half-seniority, 25-hour floor and one-month ending indemnity remain uncomputed. On-call pay is EUR 30.68 per day with EUR 13.95 floor; precautionary suspension keeps full wages. Other missing clauses are listed in audit.md.
+    - Apprentice half-seniority, 25-hour floor and one-month ending indemnity remain uncomputed. On-call pay is EUR 30.68 per day with EUR 13.95 floor; precautionary suspension keeps full wages.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
     **Ambito:** Compared the signed probation resignation clause with the one-month termination accrual at 2026-12-27T17:14:40+01:00.
@@ -527,7 +527,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - One 3A1 unpaid day deducts EUR 99.03; the signed maximum is ten days and the caller remains responsible for not entering a longer sanction.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
-    **Ambito:** Audited signed coordinated pages 161-200 at 2026-12-27T17:22:51+01:00; remaining missing clauses are in audit.md.
+    **Ambito:** Audited signed coordinated pages 161-200 at 2026-12-27T17:22:51+01:00.
 
     - Five open census rows now point to their signed clauses. None was claimed implemented; sickness, maternity, paternity and employer long-term-care funding still need payroll tests.
 
@@ -542,7 +542,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - Recall preserves employment and band service, but suspends ordinary work; no statutory INPS indemnity payer or amount is sourced by the signed CCNL. The two-month conscription payment is suspended from 2005, not a recall payment. New row remains absent.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
-    **Ambito:** Audited signed coordinated PDF pp. 201-240 at 2026-12-27T17:29:34+01:00; remaining clauses are marked MISSING in audit.md.
+    **Ambito:** Audited signed coordinated PDF pp. 201-240 at 2026-12-27T17:29:34+01:00.
 
     - 13 training hours are paid during scheduled work and 13 outside work are unpaid from 2024; no automatic deduction of monthly pay for hours outside the schedule. Just-cause employee termination also owes four or six monthly salaries plus notice. All three rows remain open.
 
@@ -562,9 +562,9 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - One-month band applies across three areas; an employer early-release payroll run produced no notice indemnity, so the census row remains absent. Just-cause resignation remains separate.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
-    **Ambito:** Audited signed coordinated PDF pp. 241-280 clause by clause at 2026-12-27T17:41:25+01:00; MISSING clauses retained in audit.md.
+    **Ambito:** Audited signed coordinated PDF pp. 241-280 clause by clause at 2026-12-27T17:41:25+01:00.
 
-    - Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent. Other uncovered pay clauses are listed by page in audit.md.
+    - Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent.
 
 ??? note "Controllo 2026-12-27: gpt-6-sol"
     **Ambito:** Compared signed art. 88 cc. 1-2, PDF p. 217, at 2026-12-27T17:44:58+01:00.

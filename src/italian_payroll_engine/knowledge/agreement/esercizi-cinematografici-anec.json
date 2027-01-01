@@ -3251,7 +3251,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
-    "source_hash": "5850778927684e8c755015e009311aa87d1b74f79d83765d48dca846725d3a27",
+    "source_hash": "22851f593b7a7abf68ad35788c62efb7dcc32880315dd5c367e152a0ec0dbbca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3990,7 +3990,7 @@
         "location": {
           "source_document": {
             "document_id": "esercizi-cinematografici-anec-quota-ccnl-2023-2026",
-            "title": "esercizi-cinematografici-anec: ccnl-2023-2026.txt",
+            "title": "CCNL Esercizi Cinematografici 2023-2026",
             "kind": "altro",
             "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
             "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
@@ -4008,8 +4008,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General daily amount, monthly pay divided by 26. The alternative 208 divisor concerns hours at short-activity employers.",
-        "note": "Local text: clause--sickness_net_basis-2/ccnl-2023-2026.txt. Text SHA-256: 136cf98a9b962dae8ddb77dd9333f2415644c1811f959a5d939c29f49f5603a8."
+        "transformation": "General daily amount, monthly pay divided by 26. The alternative 208 divisor concerns hours at short-activity employers."
       }
     },
     "leave_rules": {

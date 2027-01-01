@@ -13906,7 +13906,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "aa1c97cc72f9bcc30e3ebfc12d96f93e8748b06829bc4d3ce2b7fa6cb202e2a0",
+    "source_hash": "7a9e462ef2b3be1c7f3dbe1b430bc85658c305317ac47a227035dfa739bc79bb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20241,7 +20241,7 @@
           }
         ],
         "findings": [
-          "Art. 64 p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro\". The EUR 0.34 monthly substitution remains absent; this audit does not claim computation. Other open rows are named per page in audit.md."
+          "Art. 64 p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro\". The EUR 0.34 monthly substitution remains absent; this audit does not claim computation."
         ]
       },
       {

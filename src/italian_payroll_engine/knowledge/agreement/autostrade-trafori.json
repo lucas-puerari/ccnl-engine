@@ -5686,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "c895ef85a46842af78d0f2bd7cb07687ba561423025d4ca958af43f6567d6973",
+    "source_hash": "a4369deb1c54731821311f1291c907956dac9f257c2d811a678171b95af28c7c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6199,7 +6199,7 @@
             "location": {
               "source_document": {
                 "document_id": "autostrade-trafori-quota-ccnl-2023",
-                "title": "autostrade-trafori: ccnl-2023.txt",
+                "title": "CCNL di filiera Autostrade 18 luglio 2023",
                 "kind": "altro",
                 "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
                 "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
@@ -6217,8 +6217,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "For non-ACAP shift staff, divide ordinary monthly pay by 26 for the whole day. The hourly divisor in Art. 35(1) is 170, not the daily divisor.",
-            "note": "Local text: supplements-2/ccnl-2023.txt. Text SHA-256: c2fc62fb6daa795ad88a5cd54a8efafe393c2a4756ec6a9ff95337a955a240e5."
+            "transformation": "For non-ACAP shift staff, divide ordinary monthly pay by 26 for the whole day. The hourly divisor in Art. 35(1) is 170, not the daily divisor."
           },
           "required_role": "shift_worker"
         },
@@ -6230,7 +6229,7 @@
             "location": {
               "source_document": {
                 "document_id": "autostrade-trafori-quota-ccnl-2023",
-                "title": "autostrade-trafori: ccnl-2023.txt",
+                "title": "CCNL di filiera Autostrade 18 luglio 2023",
                 "kind": "altro",
                 "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
                 "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
@@ -6248,8 +6247,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "For ordinary non-ACAP staff use scheduled hours times monthly pay divided by 167. Shift staff have a fixed daily divisor of 26, with a separate hourly divisor of 170. The ACAP protocol applies only to its associated employers.",
-            "note": "Local text: supplements-2/ccnl-2023.txt. Text SHA-256: c2fc62fb6daa795ad88a5cd54a8efafe393c2a4756ec6a9ff95337a955a240e5."
+            "transformation": "For ordinary non-ACAP staff use scheduled hours times monthly pay divided by 167. Shift staff have a fixed daily divisor of 26, with a separate hourly divisor of 170. The ACAP protocol applies only to its associated employers."
           },
           "excluded_roles": [
             "shift_worker"
@@ -6355,7 +6353,7 @@
                     "extraction_timestamp": "2026-12-31T10:34:25Z",
                     "verification_status": "unverified"
                   },
-                  "transformation": "u3/ocr2026/p19.txt: count complete contract months from the start to the agreed expiry inclusive, then round up only for a remainder exceeding fifteen days. Seven full days and seven days at the existing reduced rate per month on the ordinary sickness counter; retain existing job protection and use the full rate throughout the bank for qualifying serious illness, the worker-favourable reading of the overlap with c. 9. Use stated planned months if dated duration is not available; if neither is given retain the ordinary bands provisionally."
+                  "transformation": "Renewal of 2026, p. 19: count complete contract months from the start to the agreed expiry inclusive, then round up only for a remainder exceeding fifteen days. Seven full days and seven days at the existing reduced rate per month on the ordinary sickness counter; retain existing job protection and use the full rate throughout the bank for qualifying serious illness, the worker-favourable reading of the overlap with c. 9. Use stated planned months if dated duration is not available; if neither is given retain the ordinary bands provisionally."
                 }
               },
               "bands": [
@@ -6395,7 +6393,7 @@
                 "verification_status": "unverified",
                 "effective_from": "2026-06-26"
               },
-              "transformation": "Read in u3/ocr2026/p17.txt through p20.txt. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Fixed-term pay is configured separately under Art. 21 c. 15. Programmed part-time days and requested 122 or 182 unpaid days are not represented."
+              "transformation": "Read in the renewal of 2026, pp. 17-20. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Fixed-term pay is configured separately under Art. 21 c. 15. Programmed part-time days and requested 122 or 182 unpaid days are not represented."
             },
             "hospital_daily_allowance": {
               "amount": "2.58",
@@ -6852,7 +6850,7 @@
                   "location": {
                     "source_document": {
                       "document_id": "autostrade-trafori-quota-ccnl-2023",
-                      "title": "autostrade-trafori: ccnl-2023.txt",
+                      "title": "CCNL di filiera Autostrade 18 luglio 2023",
                       "kind": "altro",
                       "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
                       "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
@@ -6870,8 +6868,7 @@
                     "verified_at": "2026-12-31T08:40:20+01:00",
                     "review_id": "2026-12-31-ai-opus-unpaid-day"
                   },
-                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers.",
-                  "note": "Local text: supplements-2/ccnl-2023.txt. Text SHA-256: c2fc62fb6daa795ad88a5cd54a8efafe393c2a4756ec6a9ff95337a955a240e5."
+                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers."
                 }
               }
             ]
@@ -6906,7 +6903,7 @@
                   "location": {
                     "source_document": {
                       "document_id": "autostrade-trafori-quota-ccnl-2023",
-                      "title": "autostrade-trafori: ccnl-2023.txt",
+                      "title": "CCNL di filiera Autostrade 18 luglio 2023",
                       "kind": "altro",
                       "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
                       "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
@@ -6924,8 +6921,7 @@
                     "verified_at": "2026-12-31T08:40:20+01:00",
                     "review_id": "2026-12-31-ai-opus-unpaid-day"
                   },
-                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers.",
-                  "note": "Local text: supplements-2/ccnl-2023.txt. Text SHA-256: c2fc62fb6daa795ad88a5cd54a8efafe393c2a4756ec6a9ff95337a955a240e5."
+                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers."
                 }
               }
             ]
@@ -6960,7 +6956,7 @@
                   "location": {
                     "source_document": {
                       "document_id": "autostrade-trafori-quota-ccnl-2023",
-                      "title": "autostrade-trafori: ccnl-2023.txt",
+                      "title": "CCNL di filiera Autostrade 18 luglio 2023",
                       "kind": "altro",
                       "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
                       "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
@@ -6978,8 +6974,7 @@
                     "verified_at": "2026-12-31T08:40:20+01:00",
                     "review_id": "2026-12-31-ai-opus-unpaid-day"
                   },
-                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers.",
-                  "note": "Local text: supplements-2/ccnl-2023.txt. Text SHA-256: c2fc62fb6daa795ad88a5cd54a8efafe393c2a4756ec6a9ff95337a955a240e5."
+                  "transformation": "FISE-ACAP employers only: monthly pay divided by 22 for the day, 170 for the hour. The ordinary Art. 35 provisions do not set these rates for other employers."
                 }
               }
             ]
