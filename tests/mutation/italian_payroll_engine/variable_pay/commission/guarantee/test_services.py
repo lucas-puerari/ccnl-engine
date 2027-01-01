@@ -105,8 +105,11 @@ def test_a_ccnl_without_work_rules_is_unchanged() -> None:
 
 
 def test_a_missing_fixed_part_is_reported_as_a_base_salary_error() -> None:
-    """The structured error identifies the calculation that needs the fixed part."""
-    with pytest.raises(MissingRequiredFactError) as error:
+    """Unstated, a month with commissions stops: no silent table.
+
+    The structured error identifies the calculation that needs the fixed part.
+    """
+    with pytest.raises(MissingRequiredFactError, match="fixed_part") as error:
         _paid(None, "30")
 
     assert error.value.feature == "base_salary"

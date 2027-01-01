@@ -96,29 +96,33 @@ def test_a_stored_state_chains_its_migrations_up_to_the_current_schema() -> None
 
 
 @pytest.mark.parametrize(
-    ("migrations", "match"),
+    ("migrations", "message"),
     [
         pytest.param(
             (
                 SchemaMigration(_CURRENT - 3, _CURRENT - 2, "0.9.0"),
                 SchemaMigration(_CURRENT - 1, _CURRENT, "1.0.0"),
             ),
-            "does not follow",
+            f"migration from schema {_CURRENT - 1} does not follow "
+            f"the one to schema {_CURRENT - 2}",
             id="gap",
         ),
         pytest.param(
             (SchemaMigration(_CURRENT - 2, _CURRENT - 1, "1.0.0"),),
-            "not at the current",
+            f"the last migration ends at schema {_CURRENT - 1}, "
+            f"not at the current {_CURRENT}",
             id="short",
         ),
     ],
 )
 def test_a_broken_chain_of_migrations_is_rejected(
-    migrations: tuple[SchemaMigration, ...], match: str
+    migrations: tuple[SchemaMigration, ...], message: str
 ) -> None:
     """A gap or a chain short of the current schema is not a stored state."""
-    with pytest.raises(ValueError, match=match):
+    with pytest.raises(ValueError, match=r".+") as refused:
         StoredState(PeriodState.zero(), _ENGINE, migrations)
+
+    assert str(refused.value) == message
 
 
 @pytest.mark.parametrize(
@@ -142,5 +146,7 @@ def test_a_stored_state_of_wrong_types_is_rejected(
     args: tuple[Any, ...], match: str
 ) -> None:
     """Each field is of its type."""
-    with pytest.raises(InvalidInputError, match=match):
+    with pytest.raises(InvalidInputError, match=match) as refused:
         StoredState(*args)
+
+    assert refused.value.feature == "period_state"

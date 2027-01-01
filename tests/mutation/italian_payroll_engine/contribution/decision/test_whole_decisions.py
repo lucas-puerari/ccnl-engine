@@ -11,6 +11,7 @@ from italian_payroll_engine.balance.competence.models import EmploymentAccrualSt
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.contribution.base.models import InpsBaseYtd
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.minimum_base.notice.services import ISSUE_CODE
 from italian_payroll_engine.decision.models import CalculationStatus, DecisionOrigin
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
@@ -287,3 +288,5 @@ def test_missing_presence_days_blocks_both_agricultural_contributions() -> None:
         ),
         amounts=(None, None),
     )
+    (issue,) = (i for i in result.issues if i.code == ISSUE_CODE)
+    assert issue.fact == "presence_days"

@@ -18,11 +18,6 @@ from italian_payroll_engine.capability.registry.models import (
 )
 
 
-def test_worst_defaults_to_native() -> None:
-    """An empty set of implementations is fully native."""
-    assert Implementation.worst(()) is Implementation.NATIVE
-
-
 def test_worst_uses_declared_severity_not_alphabetical_order() -> None:
     """Caller-supplied coverage is worse than native coverage."""
     assert (

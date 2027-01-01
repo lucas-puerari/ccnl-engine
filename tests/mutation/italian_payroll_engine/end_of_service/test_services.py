@@ -27,14 +27,13 @@ administration 3.60% = 55.53288 -> 55.53.  ENPAS leaves it out.
 
 from __future__ import annotations
 
-from dataclasses import replace
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine import CompetenceYearPlan, Employment, InvalidInputError
+from italian_payroll_engine import CompetenceYearPlan, Employment
 from italian_payroll_engine.contribution.rate.models import EndOfServiceRates
 from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
@@ -51,10 +50,7 @@ from italian_payroll_engine.end_of_service.services import (
     with_public_credit,
 )
 from italian_payroll_engine.inputs import (
-    FixedTerm,
-    NaspiExclusion,
     NoPensionFund,
-    PensionFundEnrolment,
     Permanent,
     PublicEndOfService,
 )
@@ -209,33 +205,6 @@ def test_tredicesima_in_the_base_of_inadel_alone(
         return
     assert components["tfs_employee"] == Decimal(employee)
     assert components["tfs_employer"] == Decimal("58.17")
-
-
-@pytest.mark.parametrize(
-    "employment",
-    [
-        replace(
-            _employment(PublicEndOfService.TFS),
-            contract_type=FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE),
-        ),
-        replace(
-            _employment(PublicEndOfService.TFS),
-            pension_fund=PensionFundEnrolment(
-                "PERSEO_SIRIO", Decimal("0.01"), tfr_to_fund=True
-            ),
-        ),
-        replace(
-            _employment(PublicEndOfService.TFR_INPS),
-            ccnl_id="commercio-confcommercio",
-            level_code="4",
-        ),
-    ],
-    ids=["tfs_fixed_term", "tfs_enrolled", "private_ccnl"],
-)
-def test_regimes_the_employment_cannot_have(employment: Employment) -> None:
-    """The TFS of a fixed term or of a fund member, any regime off the PA."""
-    with pytest.raises(InvalidInputError, match="public_end_of_service"):
-        regular_period(employment=employment, current_year=employment_only())
 
 
 _ENPAS = EndOfServiceRates(

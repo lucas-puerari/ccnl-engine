@@ -103,17 +103,3 @@ def test_scenarios_are_shown_when_some_are_affected_or_tests_ran(
         "Readiness:",
         "  ai_verified",
     ]
-
-
-def test_scenarios_are_left_out_when_none_is_affected_and_no_test_ran() -> None:
-    """A diff without scenario impact has no scenario block."""
-    assert format_diff(_diff()).split("\n") == [
-        "Changed:",
-        "  (no changes detected)",
-        "",
-        "Affected rules:",
-        "  0",
-        "",
-        "Readiness:",
-        "  ai_verified",
-    ]

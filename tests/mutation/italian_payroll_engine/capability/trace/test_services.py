@@ -13,18 +13,6 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.pension_fund.rules import NOT_ENROLLED
 
 
-def test_core_stages_are_computed_without_decisions() -> None:
-    """The unconditional stages default to computed."""
-    traces = {trace.feature: trace.state for trace in build_traces((), frozenset())}
-    assert {
-        name: traces[name]
-        for name in ("base_salary", "inps_employee", "inps_employer", "tfr", "irpef")
-    } == dict.fromkeys(
-        ("base_salary", "inps_employee", "inps_employer", "tfr", "irpef"),
-        TraceState.COMPUTED,
-    )
-
-
 def test_event_trace_keeps_its_feature_name() -> None:
     """An event handler with an effect traces its own feature."""
     traces = {

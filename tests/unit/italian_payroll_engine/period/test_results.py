@@ -121,18 +121,7 @@ class TestPeriodCalculationRequest:
         assert req.opening_state is state
 
     def test_default_opening_state_is_zero(self) -> None:
-        """opening_state defaults to PeriodState.zero() when omitted."""
-        req = PeriodCalculationRequest(
-            employer=EmployerProfile(headcount=Headcount(50)),
-            period_id=_PERIOD,
-            payment_date=_DATE,
-            ccnl_id=_CCNL,
-            level_code=_LEVEL,
-        )
-        assert req.opening_state == PeriodState.zero()
-
-    def test_default_employer(self) -> None:
-        """The employer defaults to 50 employees when omitted."""
+        """The employer is stored; opening_state defaults to PeriodState.zero()."""
         req = PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),
             period_id=_PERIOD,
@@ -141,6 +130,7 @@ class TestPeriodCalculationRequest:
             level_code=_LEVEL,
         )
         assert req.employer == EmployerProfile(headcount=Headcount(50))
+        assert req.opening_state == PeriodState.zero()
 
     def test_frozen(self) -> None:
         """PeriodCalculationRequest is immutable: assignment raises AttributeError."""

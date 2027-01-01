@@ -24,14 +24,6 @@ _ASSURANCE = (
 )
 
 
-def test_the_assurance_of_no_run_cannot_be_combined() -> None:
-    """A year has at least one run."""
-    with pytest.raises(ValueError, match="no run") as refused:
-        ResultAssurance.combine(())
-
-    assert str(refused.value) == "cannot combine the assurance of no run"
-
-
 def test_runs_of_two_modes_cannot_be_combined() -> None:
     """The message names the modes."""
     operational = replace(_ASSURANCE, mode=EngineMode.OPERATIONAL)

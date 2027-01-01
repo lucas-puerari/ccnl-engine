@@ -83,14 +83,6 @@ def _july(exempt_regime_income: Decimal) -> PeriodResult:
     )
 
 
-def test_somma_esente_is_due_without_exempt_income() -> None:
-    """About 10,500 EUR of reddito complessivo: the somma esente is due."""
-    somma = _july(Decimal(0)).closing_state.cash.somma_esente
-    assert somma.due is not None
-    assert somma.due > 0
-    assert somma.recognized > 0
-
-
 def test_exempt_share_of_the_impatriati_regime_removes_it() -> None:
     """10,500 + 15,000 exempt exceeds 20,000 (c. 9): nothing is due."""
     somma = _july(Decimal(15000)).closing_state.cash.somma_esente

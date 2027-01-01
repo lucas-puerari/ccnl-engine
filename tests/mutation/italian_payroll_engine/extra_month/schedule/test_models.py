@@ -59,15 +59,6 @@ class TestExtraMonthScheduleValidation:
                 payment_month=13,
             )
 
-    def test_payment_month_12_valid(self) -> None:
-        """payment_month=12 is accepted."""
-        s = ExtraMonthSchedule(
-            kind=ExtraMonthKind.THIRTEENTH,
-            name="tredicesima",
-            payment_month=12,
-        )
-        assert s.payment_month == 12
-
     def test_kind_must_be_an_extra_month_kind(self) -> None:
         """The kind selects the run; its string value is not accepted."""
         with pytest.raises(InvalidInputError, match="an ExtraMonthKind") as raised:

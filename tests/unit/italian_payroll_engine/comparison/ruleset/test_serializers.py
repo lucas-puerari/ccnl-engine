@@ -56,23 +56,18 @@ def _diff(
 class TestFormatDiffNoChanges:
     """format_diff with no changes."""
 
-    def test_empty_diff_shows_no_changes(self) -> None:
-        """An empty diff reports (no changes detected)."""
-        output = format_diff(_diff())
-        assert "Changed:" in output
-        assert "(no changes detected)" in output
-
-    def test_empty_diff_shows_affected_rules_zero(self) -> None:
-        """Affected rules is 0 for an empty diff."""
-        output = format_diff(_diff())
-        assert "Affected rules:" in output
-        assert "  0" in output
-
-    def test_empty_diff_omits_scenarios_when_not_run(self) -> None:
-        """Affected scenarios and regression tests are omitted when not run."""
-        output = format_diff(_diff())
-        assert "Affected scenarios:" not in output
-        assert "Regression tests:" not in output
+    def test_empty_diff_has_no_scenario_block(self) -> None:
+        """No change, no affected rule and no scenario block when none ran."""
+        assert format_diff(_diff()).split("\n") == [
+            "Changed:",
+            "  (no changes detected)",
+            "",
+            "Affected rules:",
+            "  0",
+            "",
+            "Readiness:",
+            "  ai_verified",
+        ]
 
     @pytest.mark.parametrize("readiness", list(RulesetReadiness))
     def test_readiness_shown(self, readiness: RulesetReadiness) -> None:

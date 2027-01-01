@@ -36,8 +36,13 @@ class TestExtraMonthEntitlement:
     @pytest.mark.parametrize("value", [True, 13.5, "13"], ids=repr)
     def test_of_rejects_a_value_that_is_not_a_number(self, value: object) -> None:
         """A bool, a float or a string is not a CCNL months parameter."""
-        with pytest.raises(InvalidInputError, match="an int or a Decimal"):
+        with pytest.raises(InvalidInputError) as raised:
             ExtraMonthEntitlement.of(value)  # type: ignore[arg-type]
+        assert raised.value.field == "additional_months"
+        assert raised.value.feature == "calendar"
+        assert str(raised.value) == (
+            f"additional_months must be an int or a Decimal; got {value!r}"
+        )
 
     @pytest.mark.parametrize("value", ["11.99", "NaN", "-Infinity"])
     def test_below_twelve_or_not_finite_rejected(self, value: str) -> None:
@@ -71,8 +76,14 @@ class TestCalendarEntitlement:
 
     def test_partial_tredicesima_rejected(self) -> None:
         """A value between 12 and 13 is rejected, not silently dropped."""
-        with pytest.raises(InvalidInputError, match="partial tredicesima"):
+        with pytest.raises(InvalidInputError) as raised:
             WorkCalendar.from_additional_months(_YEAR, Decimal("12.5"))
+        assert raised.value.field == "additional_months"
+        assert raised.value.feature == "calendar"
+        assert str(raised.value) == (
+            "additional_months=12.5 grants a partial tredicesima, "
+            "which is not supported; use 12, 13 or a value up to 14"
+        )
 
 
 class TestPayrollRunCount:

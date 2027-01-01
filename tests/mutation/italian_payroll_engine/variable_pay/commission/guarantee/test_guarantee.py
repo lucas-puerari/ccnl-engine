@@ -11,7 +11,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.variable_pay.commission.guarantee.services import (
     COMMISSION_GUARANTEE,
     GUARANTEE_OF_ABSENCE,
@@ -88,12 +88,6 @@ def test_an_extra_month_pays_the_fixed_part_without_top_up() -> None:
 def test_no_fixed_part_and_no_commission_leaves_the_table() -> None:
     """A fixed-only worker is paid the table of the level."""
     assert _paid(None, "0") == (Decimal("1187.00"), None)
-
-
-def test_a_commission_needs_the_fixed_part() -> None:
-    """Unstated, a month with commissions stops: no silent table."""
-    with pytest.raises(MissingRequiredFactError, match="fixed_part"):
-        _paid(None, "30")
 
 
 def test_a_ccnl_without_the_rule_rejects_a_fixed_part() -> None:

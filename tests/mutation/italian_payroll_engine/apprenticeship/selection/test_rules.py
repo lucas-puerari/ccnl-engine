@@ -131,7 +131,7 @@ def test_ambiguous_tracks_report_choices() -> None:
 def test_missing_category_reports_apprenticeship_feature() -> None:
     """A category-dependent choice identifies the affected feature."""
     ccnl = load_ccnl("edilizia-artigianato-cna")
-    with pytest.raises(MissingRequiredFactError) as caught:
+    with pytest.raises(MissingRequiredFactError, match="worker category") as caught:
         select_track(ccnl, ccnl.level_by_code("3"), Apprentice(0))
     assert caught.value.feature == "apprenticeship"
     assert (

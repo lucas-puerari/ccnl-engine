@@ -76,8 +76,10 @@ def test_the_envelope_reads_back_unread_with_the_schema_written() -> None:
 @pytest.mark.parametrize("key", ["schema_version", "state"])
 def test_an_envelope_naming_the_state_keys_is_a_defect(key: str) -> None:
     """The envelope cannot overwrite the schema or the state."""
-    with pytest.raises(TypeError, match=key):
+    with pytest.raises(TypeError) as refused:
         period_state_to_json(PeriodState.zero(), envelope={key: 1})
+
+    assert str(refused.value) == f"the envelope of a state cannot name ['{key}']"
 
 
 def test_a_type_is_tagged_by_its_registered_name() -> None:

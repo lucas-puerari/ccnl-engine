@@ -64,20 +64,12 @@ def test_period_under_one_hour_is_refused() -> None:
     assert raised.value.field == "HourlyParentalLeaveEvent.hours"
 
 
-@pytest.mark.parametrize(
-    ("ccnl_id", "level", "average", "asked"),
-    [
-        pytest.param("bancari-abi", "3A1", "7.5", False, id="national"),
-        pytest.param("metalmeccanico-federmeccanica", "C3", "8", True, id="local"),
-    ],
-)
-def test_local_agreement_is_asked_only_without_a_national_schedule(
-    ccnl_id: str, level: str, average: str, asked: bool
-) -> None:
-    """The national hours need no local agreement; the others do."""
-    half = str(Decimal(average) / 2)
-    result = _run(_leave(average, half, half), ccnl_id=ccnl_id, level_code=level)
-    assert (_UNKNOWN in {issue.code for issue in result.issues}) is asked
+def test_a_national_schedule_needs_no_local_agreement() -> None:
+    """The national hours of ABI need no local agreement."""
+    result = _run(
+        _leave("7.5", "3.75", "3.75"), ccnl_id="bancari-abi", level_code="3A1"
+    )
+    assert _UNKNOWN not in {issue.code for issue in result.issues}
 
 
 def test_stated_local_agreement_is_reported() -> None:

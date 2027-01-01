@@ -28,6 +28,8 @@ def _derived(**extra: object) -> dict[str, Any]:
     "location",
     [
         None,
+        "art. 3",
+        [],
         {"section": "Art. 1"},
         {"source_document": "d", "section": "Art. 1"},
         {"source_document": {"url": "unavailable"}, "section": "Art. 1"},
@@ -36,7 +38,7 @@ def _derived(**extra: object) -> dict[str, Any]:
 )
 def test_location_without_url_or_clause_is_no_citation(location: object) -> None:
     """A citation needs an http(s) document url and a section or page."""
-    assert not has_citation(location)
+    assert has_citation(location) is False
 
 
 def test_page_alone_locates_the_clause() -> None:
