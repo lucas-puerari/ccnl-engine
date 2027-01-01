@@ -12,14 +12,26 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
+from italian_payroll_engine import PayrollRun, PeriodFacts
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.rota.inputs import Rota
 from italian_payroll_engine.events import (
     AbsenceEvent,
+    ExtraordinaryLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     SicknessEpisode,
     WorkInjuryEvent,
 )
 from italian_payroll_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     FixedTerm,
     SeniorityFact,
@@ -31,10 +43,11 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.leave import services as leave_services
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
 from italian_payroll_engine.leave.accrual.services import accrual_facts
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    import pytest
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _D = Decimal
 _HIRED = date(2020, 1, 1)
@@ -389,3 +402,281 @@ def test_a_pattern_of_the_week_decides_the_worked_weeks(
     )
 
     assert facts.worked_weeks == 1
+
+
+def test_a_full_time_permanent_worker_has_no_apprentice_facts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The three facts of an apprenticeship say no for any other contract."""
+    facts = _facts(monkeypatch)
+
+    assert facts.apprentice_half is None
+    assert facts.apprenticeship_over is False
+    assert facts.first_level is False
+
+
+@pytest.mark.parametrize(
+    ("elapsed", "half"), [(6, False), (30, True)], ids=["first", "second"]
+)
+def test_the_half_of_a_professionalising_apprenticeship(
+    monkeypatch: pytest.MonkeyPatch, elapsed: int, *, half: bool
+) -> None:
+    """Month 6 or 30 of the 36 of Commercio track livelli_2_5, level 4."""
+    contract = Apprentice(months_elapsed=elapsed, track="livelli_2_5")
+
+    facts = _facts(monkeypatch, contract_type=contract)
+
+    assert facts.apprentice_half is half
+    assert facts.apprenticeship_over is False
+    assert facts.first_level is False
+
+
+def test_an_apprenticeship_past_its_term_is_over(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """40 months of a programme of 36: the run goes on as permanent."""
+    facts = _facts(
+        monkeypatch,
+        contract_type=Apprentice(
+            months_elapsed=40, track="livelli_2_5", suspension_days=()
+        ),
+    )
+
+    assert facts.apprenticeship_over is True
+
+
+def test_the_rota_of_a_guard_is_one_of_the_roles(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """5+1 is a rota only guards work."""
+    assert _facts(monkeypatch, rota=Rota.FIVE_ONE).roles == frozenset({"rota_5_1"})
+
+
+def test_the_part_time_ratio_without_hours_kept_by_period(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Unimatica keeps no hours by period: 20 of 40 hours are one half."""
+    facts = _facts(
+        monkeypatch,
+        ccnl_id="informatica-pmi-unimatica",
+        level_code="5",
+        category=WorkerCategory.IMPIEGATO,
+        weekly_hours=WeeklyHours(_D(20)),
+        full_time_weekly_hours=WeeklyHours(_D(40)),
+    )
+
+    assert facts.part_time_ratio == _D("0.5")
+
+
+def test_a_whole_unpaid_day_that_suspends_nothing_is_not_scheduled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A day without pay on 19 March that leaves the employment running."""
+    leave = AbsenceEvent(
+        date(2026, 3, 19), _D(8), no_pay_due=True, suspends_accrual=False
+    )
+
+    facts = _facts(monkeypatch, leave)
+
+    assert facts.scheduled_festivities == 0
+
+
+def test_a_suspended_friday_outside_a_week_of_four_days_is_not_scheduled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """19 March 2027 is a Friday the pattern works, on extraordinary leave.
+
+    The full-time week of four days counts Monday to Thursday, so the Friday
+    is not among the working days of the month.
+    """
+    pattern = WorkPattern(
+        weekday_hours=(_D(8), _D(8), _D(8), _D(0), _D(8), _D(0), _D(0))
+    )
+    leave = ExtraordinaryLeaveEvent(date(2027, 3, 19), date(2027, 3, 19))
+
+    facts = _facts(
+        monkeypatch,
+        leave,
+        run=PayrollRun.regular(2027, 3),
+        payment_date=date(2027, 3, 26),
+        full_time_week_days=4,
+        work_pattern=pattern,
+    )
+
+    assert facts.scheduled_festivities == 0
+
+
+def test_a_first_level_apprentice_is_flagged(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Federmeccanica, second school year of the qualification track."""
+    contract = Apprentice(
+        months_elapsed=6,
+        programme=ApprenticeshipProgramme.FIRST_LEVEL,
+        track="qualifica",
+        school_year=2,
+        suspension_days=(),
+        hours=DualHours(_D(40), _D(20), _D(100)),
+    )
+
+    facts = _facts(
+        monkeypatch,
+        contract_type=contract,
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+    )
+
+    assert facts.first_level is True
+
+
+_ILL = SicknessEpisode("ill", date(2024, 6, 1), date(2026, 3, 20))
+_UNIMATICA = {"ccnl_id": "informatica-pmi-unimatica", "level_code": "5"}
+_DOMESTIC = {
+    "ccnl_id": "lavoro-domestico-convivente",
+    "level_code": "BS",
+    "weekly_hours": WeeklyHours(_D(40)),
+}
+
+
+def _hours(paid: int) -> PeriodFacts:
+    """Return the facts of a month of ``paid`` hours, which INPS needs.
+
+    Returns:
+        The facts of the month.
+    """
+    return PeriodFacts(contributable_hours=ContributableHours(_D(paid)))
+
+
+def test_an_unstated_category_leaves_the_ferie_past_the_comporto_unknown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Unimatica stops part of the ferie of an operaio alone, sick for 21 months."""
+    facts = _facts(monkeypatch, _ILL, **_UNIMATICA)
+
+    assert _month(facts.ferie_service).known is False
+
+
+def test_the_ferie_past_the_comporto_count_the_days_of_the_employment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Sick to 20 March, the last day of the employment: none matures them."""
+    facts = _facts(
+        monkeypatch,
+        _ILL,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(_HIRED, date(2026, 3, 20)),
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        **_UNIMATICA,
+    )
+
+    assert _month(facts.service).served == 20
+    assert _month(facts.ferie_service).served == 0
+
+
+def _stops_permits(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Load Unimatica with a clause that also stops permits and counts fifths."""
+    ccnl = load_ccnl("informatica-pmi-unimatica")
+    work = ccnl.work_rules
+    assert work is not None
+    sickness = work.sickness_rules
+    assert sickness is not None
+    cumulation = sickness.cumulation
+    assert cumulation is not None
+    assert cumulation.leave_past_comporto is not None
+    clause = cumulation.leave_past_comporto.model_copy(
+        update={"permits": True, "ferie_in_fifths": True}
+    )
+    cumulation = cumulation.model_copy(update={"leave_past_comporto": clause})
+    sickness = sickness.model_copy(update={"cumulation": cumulation})
+    work = work.model_copy(update={"sickness_rules": sickness})
+    changed = ccnl.model_copy(update={"work_rules": work})
+
+    def load(_repository: object, _ccnl_id: str) -> CCNL:
+        return changed
+
+    monkeypatch.setattr(BundledKnowledgeRepository, "load_ccnl", load)
+
+
+def test_the_permits_past_the_comporto_count_the_days_of_the_employment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Where the clause stops the permits too, with every absence known."""
+    _stops_permits(monkeypatch)
+
+    facts = _facts(
+        monkeypatch,
+        _ILL,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(_HIRED, date(2026, 3, 20)),
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        **_UNIMATICA,
+    )
+
+    permits = _month(facts.permit_service)
+    assert (permits.served, permits.known) == (0, True)
+
+
+def test_ferie_counted_in_fifths_have_a_week_of_five_days(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A week of six days, and a day of ferie that is a fifth of the week."""
+    _stops_permits(monkeypatch)
+
+    facts = _facts(monkeypatch, full_time_week_days=6, **_UNIMATICA)
+
+    assert facts.week_days == 5
+
+
+def test_a_parental_leave_the_ccnl_leaves_unpaid_is_not_served(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Lavoro domestico: 2 to 8 March off the 31 days of March."""
+    leave = ParentalLeaveEvent(
+        date(2026, 3, 2),
+        date(2026, 3, 8),
+        date(2024, 5, 1),
+        ParentalLeaveTaken(0, 0, 0),
+    )
+
+    facts = _facts(monkeypatch, leave, facts=_hours(133), **_DOMESTIC)
+
+    assert facts.service.served == 24
+
+
+def test_the_seniority_selects_how_long_an_injury_keeps_the_days_paid(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Lavoro domestico: 10 days under 6 months of service.
+
+    Hired on 1 January 2026, an injury of 2 to 20 March is paid days up to 11
+    March; the 9 days from 12 March are not.
+    """
+    injury = WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20))
+
+    facts = _facts(
+        monkeypatch,
+        injury,
+        facts=_hours(60),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        **_DOMESTIC,
+    )
+
+    assert _month(facts.paid).served == 22
+
+
+def test_a_seventh_whole_month_of_sickness_takes_a_twelfth_of_ferie(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Bancari: sick from January to September 2026, the run of September."""
+    sick = SicknessEpisode("ill", date(2026, 1, 1), date(2026, 9, 30))
+
+    facts = _facts(
+        monkeypatch,
+        sick,
+        month=9,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        category=WorkerCategory.IMPIEGATO,
+    )
+
+    assert facts.sick_twelfths == -1
