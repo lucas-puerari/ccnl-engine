@@ -92,10 +92,32 @@ def _repeats_level(word: str, levels: set[str]) -> bool:
     return any(word == first + second for first in levels for second in levels)
 
 
+def _length_of(word: str, levels: set[str]) -> str:
+    """Return the months a word states.
+
+    A number of at least twelve that names no level is a length too.
+
+    Returns:
+        The number, or empty for any other word.
+    """
+    if stated := re.fullmatch(r"(\d+)mesi", word):
+        return stated[1]
+    if word.isdigit() and int(word) >= 12 and word not in levels:
+        return word
+    return ""
+
+
+def _adds(word: str, levels: set[str]) -> bool:
+    """Tell whether a word says something the title and the table do not.
+
+    Returns:
+        False for a number, a level or a word every track has.
+    """
+    return not (word.isdigit() or word in _NOISE or _repeats_level(word, levels))
+
+
 def _word_by_word(text: str, levels: set[str]) -> tuple[str, str]:
     """Split the words of an id into what it adds and the length it states.
-
-    A number of at least twelve that names no level or group is the length.
 
     Returns:
         The words kept, and the length as ``36 mesi`` or empty.
@@ -104,16 +126,13 @@ def _word_by_word(text: str, levels: set[str]) -> tuple[str, str]:
     months = ""
     for word in text.split():
         head = kept[-1] if kept and kept[-1] in _HEADS else ""
-        if length := re.fullmatch(r"(\d+)mesi", word):
-            months = months or length[1]
-        elif head and (word.isdigit() or len(word) == 1):
+        if head and (word.isdigit() or len(word) == 1):
             kept.append(word.upper())
         elif head == "gruppo" and _names_level_of_group(word, levels):
             kept.pop()
-        elif word.isdigit():
-            if int(word) >= 12 and word not in levels:
-                months = months or word
-        elif word not in _NOISE and not _repeats_level(word, levels):
+        elif length := _length_of(word, levels):
+            months = months or length
+        elif _adds(word, levels):
             kept.append(_WORDS.get(word, word).replace("_", " "))
     return " ".join(kept), f"{months} mesi" if months else ""
 
