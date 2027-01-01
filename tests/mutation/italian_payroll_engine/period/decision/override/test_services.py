@@ -46,6 +46,7 @@ from italian_payroll_engine.event.facade import (
     SickLeaveEvent,
     TerminationTFREvent,
     TfrAdvanceEvent,
+    TravelAllowanceEvent,
     WelfareEvent,
 )
 from italian_payroll_engine.event.types import WORK_EVENT_TYPES
@@ -93,6 +94,8 @@ from italian_payroll_engine.period.decision.override.services import (
     CALLER_SUPPLIED_CAPABILITIES,
     CALLER_SUPPLIED_RATE,
     NOT_IN_BUNDLE,
+    _amount,
+    _value,
     bundle_value,
     caller_supplied_decisions,
 )
@@ -473,6 +476,23 @@ def test_a_local_board_price_is_a_caller_value() -> None:
 
     assert caller_supplied_fields(decisions) == {"board_price": ("meal_price",)}
     assert decisions[0].amount == Decimal("4.00")
+
+
+def test_travel_amount_multiplies_daily_amount_by_days() -> None:
+    """Three days at 12.50 per day give 37.50."""
+    event = TravelAllowanceEvent(_DAY, 3, True, "none", Decimal("12.50"))
+    assert _only((event,)).amount == Decimal("37.50")
+
+
+def test_travel_amount_without_daily_amount_is_zero() -> None:
+    """The caller-value amount has no daily contribution when unstated."""
+    event = TravelAllowanceEvent(_DAY, 3, True, "none")
+    assert _amount(event) == Decimal("0.00")
+
+
+def test_non_decimal_value_is_converted_to_text() -> None:
+    """Non-decimal values are represented as text in decision inputs."""
+    assert _value(42) == "42"
 
 
 def test_a_local_live_in_value_is_a_caller_value() -> None:
