@@ -157,6 +157,13 @@ def test_individual_decisions_record_both_amounts_and_rule_identity() -> None:
     ctx = build_context(
         period.calculation_request(), bundled_repository(), bundled_policies()
     )
+    no_elements = replace(
+        period, employment=replace(period.employment, individual_elements=())
+    )
+    empty = build_context(
+        no_elements.calculation_request(), bundled_repository(), bundled_policies()
+    )
+    assert individual_element_decisions(empty) == ()
     ruleset = ctx.contract.ccnl.ruleset
     assert ruleset is not None
 
