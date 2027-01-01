@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "src/italian_payroll_engine/**"
+      - "tests/mutation/**"
       - "pyproject.toml"
 
 concurrency:
@@ -31,6 +32,36 @@ env:
   COVERAGE_CORE: sysmon
 
 jobs:
+  # mutmut gives no mutant to a line its tests never run, and its score says
+  # nothing of it: this job names the line and fails.
+  mutation-lines:
+    name: Mutation tests run every line
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"  # the recorded mutation scores were measured on 3.12
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Run the mutation tests with coverage
+        run: >-
+          uv run pytest tests/mutation -q -n auto --cov=italian_payroll_engine
+          --cov-fail-under=0 --cov-report=json:coverage.json
+
+      - name: Name the lines they never run
+        run: uv run python scripts/quality/mutation/lines.py coverage.json
+
   # The whole campaign takes longer than the six hours a job may run: the
   # mutants are dealt in turn among twenty shards, then one job puts their
   # results together, refuses a mutant that did not run exactly once, and
