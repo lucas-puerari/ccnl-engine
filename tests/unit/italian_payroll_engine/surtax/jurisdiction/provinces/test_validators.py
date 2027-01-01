@@ -42,6 +42,7 @@ def test_alghero_in_lombardy_is_rejected() -> None:
         check_domicile(_COMUNALE, 2026, "IT-25", _ALGHERO)
 
     assert error.value.field == "PeriodFacts.regione"
+    assert error.value.remediation == "use regione='IT-88'"
     assert "domicilio fiscale" in str(error.value)
     assert "A192 (Alghero, SS) lies in region IT-88" in str(error.value)
     assert "2026" in str(error.value)
