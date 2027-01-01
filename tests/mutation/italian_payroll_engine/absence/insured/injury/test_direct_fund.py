@@ -168,14 +168,16 @@ def test_invalid_fund_facts() -> None:
         WorkInjuryEvent(_ON, _DAY, direct_fund_days_by_year={2026: -1})
 
 
-def _ordinary() -> WorkInjuryEvent:
-    return WorkInjuryEvent(_ON, _DAY, direct_fund_payment="ordinary")
+def _ordinary(start: date = _ON, end: date = _DAY) -> WorkInjuryEvent:
+    return WorkInjuryEvent(start, end, direct_fund_payment="ordinary")
 
 
 def test_each_insured_day_of_the_month_is_offset(fund: DirectFundOffset) -> None:
     """Two days of EUR 100 with INAIL 60: EUR 10 each."""
-    shares = {_DAY: Decimal(60), date(2026, 3, 20): Decimal(60)}
-    assert direct_fund_offset(fund, _ordinary(), _PAY, _DAY, shares) == 20
+    next_day = date(2026, 3, 20)
+    shares = {_DAY: Decimal(60), next_day: Decimal(60)}
+    event = _ordinary(end=next_day)
+    assert direct_fund_offset(fund, event, _PAY, _DAY, shares) == 20
 
 
 def test_an_hourly_quota_values_the_hours_of_a_day(fund: DirectFundOffset) -> None:
@@ -212,15 +214,17 @@ def test_the_sixtieth_day_of_a_first_year_is_offset(fund: DirectFundOffset) -> N
     first = date(2026, 1, 1)
     sixtieth = date(2026, 3, 1)
     shares = {sixtieth: Decimal(60)}
-    assert direct_fund_offset(fund, _ordinary(), _PAY, first, shares) == 10
+    event = _ordinary(first, sixtieth)
+    assert direct_fund_offset(fund, event, _PAY, first, shares) == 10
 
 
 def test_a_month_ending_on_the_first_day_of_the_fund_asks(
     fund: DirectFundOffset,
 ) -> None:
     """The fund pays from its first day included."""
-    unstated = WorkInjuryEvent(_ON, _DAY)
-    (issue,) = direct_fund_issues(fund, unstated, fund.effective_from, 1)
+    first = fund.effective_from
+    unstated = WorkInjuryEvent(first, first)
+    (issue,) = direct_fund_issues(fund, unstated, first, 1)
     assert issue.code == "injury_direct_fund_unstated"
     assert issue.capability == "workplace_injury"
     assert issue.blocks is False
