@@ -270,3 +270,36 @@ def test_missing_part_time_denominator_does_not_double_the_award() -> None:
     ctx = _context(ccnl_id="scuole-materne-fism", month=(2026, 12), given=("100",))
     cast("SimpleNamespace", ctx).request.full_time_weekly_hours = None
     assert welfare_issue(ctx) is None
+
+
+@pytest.mark.parametrize(
+    ("period", "value"),
+    [
+        (None, "200.00"),
+        (EmploymentPeriod(date(2020, 1, 1)), "200.00"),
+        (EmploymentPeriod(date(2026, 7, 1)), "100.00"),
+        (EmploymentPeriod(date(2026, 7, 17)), "100.00"),
+        (EmploymentPeriod(date(2026, 7, 18)), "83.33"),
+        (EmploymentPeriod(date(2020, 1, 1), date(2026, 9, 15)), "150.00"),
+        (EmploymentPeriod(date(2020, 1, 1), date(2026, 9, 14)), "133.33"),
+    ],
+    ids=[
+        "hire-unknown",
+        "whole-year",
+        "six-months",
+        "fifteen-days-of-july",
+        "fourteen-days-of-july",
+        "left-on-15-september",
+        "left-on-14-september",
+    ],
+)
+def test_a_credit_in_proportion_to_the_months_of_service(
+    period: EmploymentPeriod | None, value: str
+) -> None:
+    """Tessile SMI: a twelfth of 200 euro for each month of 15 days or more."""
+    month = 12 if period is None or period.ended_on is None else period.ended_on.month
+
+    issue = welfare_issue(_context(period, ccnl_id="tessile-smi", month=(2026, month)))
+
+    assert issue is not None
+    assert f"make {value} euro" in issue.message
