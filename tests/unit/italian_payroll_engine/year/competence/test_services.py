@@ -10,6 +10,7 @@ from unittest.mock import Mock, call, sentinel
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.assurance.policies import EngineMode
 from italian_payroll_engine.balance.cash.account.models import TaxYtd
 from italian_payroll_engine.balance.cash.models import TaxCashState
@@ -64,10 +65,12 @@ def test_reversed_payment_order_reports_payment_dates_field() -> None:
 def test_future_opening_rejects_unclosed_earlier_payments() -> None:
     """A later opening cannot omit payments in the earlier tax year."""
     plan = year(commercio_l4(), opening_state=fresh_tax_year(2027))
-    with pytest.raises(InvalidInputError, match="not closed"):
+    with pytest.raises(InvalidInputError, match="not closed") as error:
         services.calculate_competence_year(
             plan, repo=bundled_repository(), resolver=bundled_policies()
         )
+    assert error.value.field == "CompetenceYearPlan.opening_state"
+    assert error.value.feature == "tax_year"
 
 
 def test_result_preserves_opening_when_no_runs_computed() -> None:
@@ -89,10 +92,12 @@ def test_result_records_requested_year_and_calendar() -> None:
         year(commercio_l4()),
         repo=bundled_repository(),
         resolver=bundled_policies(),
+        bundle_version="bundle-7",
         limit=0,
     )
     assert result.year == 2026
     assert result.calendar.year == 2026
+    assert result.bundle_version == "bundle-7"
 
 
 def test_result_preserves_calendar_override() -> None:
@@ -187,6 +192,60 @@ def test_late_payment_projects_only_employed_months_in_its_tax_year() -> None:
         ("2027-02-regular", date(2027, 2, 26), Decimal(1)),
         ("2027-03-regular", date(2027, 3, 26), Decimal(1)),
     ]
+
+
+def test_late_payment_projects_entitlement_from_first_day_of_competence() -> None:
+    """Keep the half fourteenth due under the rule in force on 1 December."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 12, 1), date(2027, 6, 30)))
+    plan = year(employment, payment_dates={"2026-12-regular": date(2027, 1, 13)})
+    prepared = prepare_year(plan, bundled_repository())
+    pending = tuple(p for p in prepared.payments if p.payment.tax_year == 2027)
+    months = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1),
+                valid_until=date(2026, 12, 2),
+                value=Decimal("13.5"),
+            ),
+            ValidityPeriod(
+                valid_from=date(2026, 12, 2), valid_until=None, value=Decimal(13)
+            ),
+        )
+    )
+    parameters = prepared.ccnl.parameters.model_copy(
+        update={"additional_months": months}
+    )
+    ccnl = prepared.ccnl.model_copy(update={"parameters": parameters})
+
+    slots = services._projection(replace(prepared, ccnl=ccnl), pending)
+
+    assert [
+        (str(slot.payment.run_id), slot.pay_fraction)
+        for slot in slots
+        if slot.run.run_kind.value != "regular"
+    ] == [("2027-06-fourteenth", Decimal("0.5"))]
+
+
+def test_year_passes_requested_engine_configuration_to_payment_boundary(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Keep knowledge, policies, version and mode for the payment calculation."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31)))
+    repo, resolver = bundled_repository(), bundled_policies()
+    compute = Mock(return_value=(Mock(closing_state=fresh_tax_year(2026)),))
+    monkeypatch.setattr(services, "compute_payments", compute)
+
+    services.calculate_competence_year(
+        year(employment),
+        repo=repo,
+        resolver=resolver,
+        bundle_version="bundle-7",
+        mode=EngineMode.OPERATIONAL,
+    )
+
+    assert compute.call_args.args[3] == Engine(
+        repo, resolver, "bundle-7", EngineMode.OPERATIONAL
+    )
 
 
 @pytest.mark.parametrize(
@@ -291,3 +350,31 @@ def test_only_pending_payments_consume_the_limit_across_tax_years(
         ]
     assert steps.mock_calls == expected
     assert result == (*own_results, *late_results)
+
+
+def test_resuming_later_tax_year_keeps_its_pending_payments(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Skip the previous tax year, not the late December run still to pay."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 11, 1), date(2026, 12, 31)))
+    plan = year(employment, payment_dates={"2026-12-regular": date(2027, 1, 13)})
+    repo = bundled_repository()
+    prepared = prepare_year(plan, repo)
+    opening = replace(
+        fresh_tax_year(2027),
+        accrual=EmploymentAccrualState(
+            competence_runs=tuple(
+                p.payment.run_id
+                for p in prepared.payments
+                if p.payment.tax_year == 2026
+            ),
+        ),
+    )
+    december = Mock(closing_state=opening)
+    monkeypatch.setattr(services, "compute_payments", Mock(return_value=(december,)))
+
+    result = services.calculate_competence_year(
+        replace(plan, opening_state=opening), repo=repo, resolver=bundled_policies()
+    )
+
+    assert result.period_results == (december,)
