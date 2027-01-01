@@ -178,7 +178,7 @@ def test_readiness_is_the_ruleset_used(
 
 
 def test_sources_link_only_public_addresses(demo_app: types.ModuleType) -> None:
-    """A source without an HTTP address has no link."""
+    """Every source of a payslip links a public address."""
     for ccnl, level in (
         ("sistemazioni-idraulico-forestali-operai", None),
         ("sistemazioni-idraulico-forestali-impiegati", None),
@@ -189,10 +189,8 @@ def test_sources_link_only_public_addresses(demo_app: types.ModuleType) -> None:
         )["sources"]
         assert sources
         assert all(
-            s["url"] is None or s["url"].startswith(("http://", "https://"))
-            for s in sources
+            (s["url"] or "").startswith(("http://", "https://")) for s in sources
         )
-        assert any(s["url"] is None for s in sources)
 
 
 @pytest.mark.parametrize(
