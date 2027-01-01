@@ -4808,6 +4808,21 @@
       "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
     },
     {
+      "id": "working_time_data_centre_shift_break",
+      "institute": "working_time",
+      "variant": "data_centre_shift_break",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 110 c. 4, signed PDF p. 260"
+      },
+      "discriminant": "data_centre_shift_break",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 110 c. 4, signed PDF p. 260: “una pausa di 30 minuti nella giornata”. Roster the break for data-processing shift workers without interrupting service. The clause neither calls it unpaid nor grants additional pay. Leave ordinary contracted pay unchanged; do not turn it into an unpaid AbsenceEvent or subtract it again from already classified OvertimeEvent.hours."
+    },
+    {
       "id": "working_time_disconnection",
       "institute": "working_time",
       "variant": "disconnection",

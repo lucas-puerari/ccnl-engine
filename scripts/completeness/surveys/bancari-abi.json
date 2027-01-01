@@ -2934,6 +2934,17 @@
       ]
     },
     {
+      "id": "working_time",
+      "variant": "data_centre_shift_break",
+      "clause": "Art. 110 c. 4",
+      "text": 5,
+      "page": 260,
+      "quote": "una pausa di 30 minuti nella giornata",
+      "requirement_ids": [
+        "working_time_data_centre_shift_break"
+      ]
+    },
+    {
       "id": "training",
       "variant": "initial_induction",
       "clause": "Art. 79 cc. 1-2",
