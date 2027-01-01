@@ -362,6 +362,12 @@ def test_a_patron_counts_only_on_a_distinct_calendar_workday(
     assert _holiday_count(ctx) == expected
 
 
+def test_a_leap_day_patron_is_not_moved_in_a_common_year() -> None:
+    """February 2026 has no national holiday and no February 29 patron day."""
+    ctx = _confapi(2, frozenset({"former_legal_operaio"}), patron="02-29")
+    assert _holiday_count(ctx) == 0
+
+
 @pytest.mark.parametrize(
     ("offset", "amount"),
     [
