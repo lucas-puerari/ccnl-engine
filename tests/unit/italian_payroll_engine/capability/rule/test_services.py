@@ -109,6 +109,21 @@ def test_contractual_funds_key_is_present() -> None:
     assert "contractual_funds" in contract_rules(_context())
 
 
+def test_municipal_surtax_reports_the_belfiore_entry_not_the_region() -> None:
+    """The municipal tax of Modena reads F257 and its own municipal source."""
+    ctx = _context(regione="IT-45", comune_belfiore="F257")
+    rules = ctx.repo.load_surtax_rules(2026)
+    assert rules is not None
+    assert rules.municipal_ruleset is not None
+    modena = rules.comunale["F257"]
+    assert _surtax_rules(ctx, regional=False) == (
+        (
+            f"{rules.municipal_ruleset.id}:rates[F257]",
+            modena.provenance or rules.municipal_provenance,
+        ),
+    )
+
+
 def test_no_period_in_force_returns_no_rule() -> None:
     """An absent period is not a one-element period sequence."""
     assert _in_force(None) == ()
