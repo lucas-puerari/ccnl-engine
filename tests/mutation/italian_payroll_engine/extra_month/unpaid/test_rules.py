@@ -9,6 +9,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import Employment
+from italian_payroll_engine.absence.paid.models import AbsenceReason, PaidShare
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.extra_month.days.rules import twenty_sixths
@@ -181,3 +182,31 @@ def test_a_stated_suspension_is_not_asked_again() -> None:
     for stated in (True, False):
         event = replace(_absent(*_WEEK, "39"), suspends_accrual=stated)
         assert unplaced_days([event], _HOTEL, _worker()) == frozenset()
+
+
+def test_the_days_of_two_absences_not_said_which_are_all_asked() -> None:
+    """A day of hours in April and one in May: both stay unknown."""
+    april = _absent(date(2026, 4, 13), date(2026, 4, 17), "8")
+    may = _absent(date(2026, 5, 11), date(2026, 5, 15), "8")
+
+    found = unplaced_days([april, may], _HOTEL, _worker())
+
+    assert found == _days(*_WEEK) | _days(date(2026, 5, 11), date(2026, 5, 15))
+
+
+def test_an_absence_the_ccnl_pays_in_part_is_not_unpaid() -> None:
+    """A reason with a paid share keeps a right to the pay."""
+    work = _HOTEL.work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    provenance = work.absence_rules.provenance
+    assert provenance is not None
+    share = PaidShare(valid_from=date(2026, 1, 1), share=Decimal("0.5"))
+    reason = AbsenceReason(reason="half_paid", shares=(share,), provenance=provenance)
+    rules = work.absence_rules.model_copy(update={"reasons": (reason,)})
+    ccnl = _HOTEL.model_copy(
+        update={"work_rules": work.model_copy(update={"absence_rules": rules})}
+    )
+    event = replace(_absent(*_DAY, "8"), reason="half_paid")
+
+    assert unpaid_days([event], ccnl, _worker()) == frozenset()

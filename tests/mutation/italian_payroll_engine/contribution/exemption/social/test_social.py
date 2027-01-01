@@ -23,15 +23,24 @@ from italian_payroll_engine.contribution.exemption.social.services import (
     SOCIAL_EMPLOYEE,
     SOCIAL_EMPLOYER,
     ZERO_RELIEF,
+    SocialRelief,
+    social_decisions,
+    social_relief,
     with_social_relief,
 )
-from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.contribution.results import (
+    ContributionBreakdown,
+    ContributionComponent,
+)
 from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.mutation.italian_payroll_engine.contribution.exemption.builders import (
+    exemption_context,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
@@ -176,3 +185,80 @@ def test_a_detainee_is_not_also_disadvantaged() -> None:
     """C. 3 zeroes all 'con l'eccezione delle persone di cui al comma 3-bis'."""
     with pytest.raises(InvalidInputError, match=r"excludes the persons of c\. 3-bis"):
         _detainee(disadvantaged=True)
+
+
+@pytest.mark.parametrize(
+    ("facts", "domestic", "field"),
+    [
+        (
+            {"type_b_disadvantaged": True, "type_b_detainee": True},
+            False,
+            "type_b_detainee",
+        ),
+        ({"type_b_disadvantaged": True}, True, "type_b_disadvantaged"),
+        ({"type_b_detainee": True}, True, "type_b_detainee"),
+        (
+            {
+                "type_b_disadvantaged": True,
+                "mothers_exemption": MothersExemption(date(2015, 4, 2)),
+            },
+            False,
+            "type_b_disadvantaged",
+        ),
+    ],
+    ids=["both-facts", "domestic", "domestic-detainee", "another-exemption"],
+)
+def test_a_rejection_names_the_field_and_the_feature(
+    facts: dict[str, object], domestic: bool, field: str
+) -> None:
+    """Each rejection names the stated fact and the exemption feature."""
+    ctx = exemption_context(**facts)  # type: ignore[arg-type]
+    if domestic:
+        ctx.contract.year_rules.inps = None  # type: ignore[misc]
+    with pytest.raises(InvalidInputError, match=field) as caught:
+        social_relief(ctx)
+    assert caught.value.feature == "contribution_exemption"
+
+
+def _component(name: str, base: int, amount: int) -> ContributionComponent:
+    return ContributionComponent(name, Decimal(base), Decimal("0.1"), Decimal(amount))
+
+
+def test_the_excluded_rate_is_taken_on_the_full_base() -> None:
+    """600.00 less 0.30% of the 2,000 non-IVS base = 594.00; 95% is 564.30."""
+    breakdown = ContributionBreakdown(
+        Decimal(100),
+        Decimal(600),
+        (
+            _component("ivs_employer", 1000, 400),
+            _component("non_ivs_employer", 2000, 200),
+        ),
+    )
+    relief = SocialRelief(Decimal("0.95"), Decimal("0.0030"), "dm-148-2014-art8")
+
+    employee, employer = with_social_relief(relief, breakdown).components[-2:]
+
+    assert (employee.base, employee.rate, employee.amount) == (
+        Decimal(100),
+        Decimal("-0.95"),
+        Decimal(-95),
+    )
+    assert (employer.base, employer.amount) == (Decimal(594), Decimal("-564.30"))
+
+
+def test_without_a_full_base_nothing_is_left_out() -> None:
+    """No non-IVS component: the excluded rate has no base, 100.00 all cut."""
+    breakdown = ContributionBreakdown(Decimal(0), Decimal(100), ())
+    relief = SocialRelief(Decimal(1), Decimal("0.5"), "rule")
+    assert with_social_relief(relief, breakdown).employer == 0
+
+
+def test_an_uncut_breakdown_is_traced_as_zero() -> None:
+    """Without the two components the decision reports nothing cut."""
+    ctx = exemption_context(type_b_disadvantaged=True)
+    breakdown = ContributionBreakdown(Decimal(0), Decimal(0), ())
+
+    (decision,) = social_decisions(ctx, breakdown)
+
+    assert decision.inputs == {"employee": "0", "employer": "0"}
+    assert decision.amount == 0

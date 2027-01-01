@@ -33,6 +33,7 @@ from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.period.results import PeriodResult
+    from italian_payroll_engine.sector.models import YearRules
 
 
 def _run(
@@ -362,3 +363,59 @@ def test_artisan_under_the_cigo_pays_no_fsba() -> None:
         c.name for c in other.contribution_breakdown.components
     }
     assert "solidarity_fund_employer" not in names
+
+
+def _without_category_rates(sector: TaxSector, headcount: int) -> YearRules:
+    """Load the sector rules with no rate per category.
+
+    Returns:
+        The 2026 rules, every category on the general employer rate.
+    """
+    rules = load_year_rules(2026, sector, headcount)
+    assert rules.inps is not None
+    inps = rules.inps.model_copy(update={"employer_rate_by_category": {}})
+    return rules.model_copy(update={"inps": inps})
+
+
+def test_an_artisan_builder_above_fifteen_adds_the_cigo_and_the_cigs() -> None:
+    """No CIGO in the artigianato tables: 4.70% operai, 1.70% office, 0.60% CIGS."""
+    rules = _without_category_rates(TaxSector.ARTIGIANATO, 20)
+
+    result = with_activity_cigo(
+        rules, TaxSector.ARTIGIANATO, EmployerActivity.CONSTRUCTION, 20
+    )
+
+    assert rules.inps is not None
+    assert result.inps is not None
+    assert rules.apprentice is not None
+    assert result.apprentice is not None
+    before, after = rules.inps, result.inps
+    operaio = Decimal("0.047") + Decimal("0.006")
+    assert after.employer_rate == before.employer_rate + operaio
+    assert after.employer_rate_by_category[WorkerCategory.IMPIEGATO] == (
+        before.employer_rate + Decimal("0.017") + Decimal("0.006")
+    )
+    assert after.wage_integration_employer_rate == (
+        before.wage_integration_employer_rate + operaio
+    )
+    for name in (
+        "employer_rate_months_0_11",
+        "employer_rate_months_12_23",
+        "employer_rate_after",
+    ):
+        assert getattr(result.apprentice, name) == (
+            getattr(rules.apprentice, name) + Decimal("0.047")
+        )
+
+
+def test_fifty_employees_still_take_the_lower_industrial_rate() -> None:
+    """1.70% through 50: the builder adds 4.70% less the 1.70% in the table."""
+    rules = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
+
+    result = with_activity_cigo(
+        rules, TaxSector.INDUSTRIA, EmployerActivity.CONSTRUCTION, 50
+    )
+
+    assert rules.inps is not None
+    assert result.inps is not None
+    assert result.inps.employer_rate == rules.inps.employer_rate + Decimal("0.030")
