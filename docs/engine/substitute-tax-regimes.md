@@ -39,7 +39,7 @@ Risultato:
 
 ## Quale regola usare { #the-regime-model }
 
-Usa l’anno fiscale del pagamento, non il mese a cui si riferisce la paga. Nel 2026 questi regimi possono interessare il cedolino:
+Usa l’anno fiscale del pagamento, non il mese a cui si riferisce la paga. Gli incrementi da rinnovo e le maggiorazioni di orario valgono solo per i pagamenti del 2026. Il premio di risultato all'1% vale per i premi pagati nel 2026 e nel 2027. Questi regimi possono interessare il cedolino:
 
 | Voce | Dove leggere la regola |
 |---|---|

@@ -88,7 +88,7 @@ Il motore non applica le detrazioni per figlio (Bolzano, Campania, Piemonte, Pug
 
 Le tabelle 2026 usano gli elenchi MEF 2026, 2025 e 2024, recuperati dopo la chiusura dell’elenco 2026.
 
-Le aliquote dei 7.011 comuni che le hanno pubblicate o confermate per il 2026, sono `final`. Gli 882 comuni con `0*` nell'elenco chiuso non hanno mai istituito l'addizionale: hanno una riga ad aliquota zero. Per Bova, Campana e Palizzi la delibera 2026 è inapplicabile perché adottata dopo la scadenza. Restano le aliquote 2025 (art. 1 c. 169 L. 296/2006), con `rates_year: 2025` e stato `final`. Castegnero Nanto (`M439`), nato da fusione, applica aliquote diverse ai residenti dei due ex comuni: il codice non basta, quindi non ha una riga, risulta sconosciuto e impedisce il pagamento.
+Le aliquote dei 7.011 comuni che le hanno pubblicate o confermate per il 2026 sono `final`. Gli 882 comuni con `0*` nell'elenco chiuso non hanno mai istituito l'addizionale: hanno una riga ad aliquota zero. Per Bova, Campana e Palizzi la delibera 2026 è inapplicabile perché adottata dopo la scadenza. Restano le aliquote 2025 (art. 1 c. 169 L. 296/2006), con `rates_year: 2025` e stato `final`. Castegnero Nanto (`M439`), nato da fusione, applica aliquote diverse ai residenti dei due ex comuni: il codice non basta, quindi non ha una riga, risulta sconosciuto e impedisce il pagamento.
 
 Finché l'elenco dell'anno resta aperto, fino al 20 dicembre, un comune senza delibera corrente conserva provvisoriamente le aliquote precedenti con riga `assumed`. La decisione è `provisional`, con `municipal_surtax_prior_year_rates`, finché non aggiorni la tabella.
 

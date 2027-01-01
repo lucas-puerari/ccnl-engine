@@ -46,8 +46,11 @@ Il datore di lavoro versa le imposte trattenute e compensa i crediti pagati con 
 | `SURTAX` | acconto comunale (`surtax_municipal_advance_{year}_{run}`) | 3847 |
 | `SURTAX` | addizionale non coperta in un'esecuzione precedente (`surtax_{run}`) | nessuno |
 | `SURTAX_REFUNDS` | acconto comunale rimborsato al conguaglio | nessuno |
-| `SUBSTITUTE_TAX` | PdR, rinnovo, notte, festivi e turni | 1053, 1075, 1076 |
+| `SUBSTITUTE_TAX` | PdR, rinnovo, straordinario degli infermieri, notte, festivi e turni | 1053, 1075, 1069, 1076 |
 | `SEPARATE_TAX` | arretrati, TFR | 1002, 1012 |
+| `ORDINARY_TAX` | saldo e acconti IRPEF del 730-4, con interessi | 4730, 4731, 1630 |
+| `SURTAX` | addizionali del 730-4, con interessi | 3803, 3845, 3846, 3790, 3795 |
+| `CREDITS` | rimborsi del 730-4 | 1631, 3796, 3797 (colonna a credito) |
 | `CREDITS` | trattamento integrativo e somma esente pagati | 1701, 1704 (colonna a credito) |
 | `CREDIT_RECOVERIES` | somma esente recuperata | 1704 (colonna a debito) |
 | `CREDIT_RECOVERIES` | trattamento integrativo recuperato e ulteriore detrazione di anni precedenti | nessuno |
@@ -64,7 +67,7 @@ Se un codice non è verificato, il motore non lo inventa:
 
 Se il netto non copre le addizionali, il motore trattiene prima il residuo precedente (riga senza codice `surtax_{run}`), poi regionale, saldo comunale e acconto comunale. Riporta il resto all'esecuzione seguente. Il residuo di un recupero credito non distingue il credito: un recupero somma esente con 1704 può quindi tornare in parte sulla riga senza codice dello stesso cedolino.
 
-`PeriodResult.remittance_summary()` restituisce un `RemittanceLine` per conto e codice dell'esecuzione (conto, codice, colonna F24, importo). `YearResult.remittance_summary()` restituisce i totali annui. L'F24 segue il mese del pagamento: usa i riepiloghi delle singole esecuzioni per compilarlo.
+`PeriodResult.remittance_summary()` restituisce un `RemittanceLine` per conto e codice dell'esecuzione (conto, codice, colonna F24, importo). `CompetenceYearResult.remittance_summary()` e `TaxYearResult.remittance_summary()` restituiscono i totali annui. L'F24 segue il mese del pagamento: usa i riepiloghi delle singole esecuzioni per compilarlo.
 
 La formula del netto usa il verso di ogni conto:
 
