@@ -8,8 +8,6 @@ out, and the month of a termination takes every window out.
 
 from __future__ import annotations
 
-# The builders pass keyword changes through to typed constructors.
-# ruff: noqa: ANN401
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -374,7 +372,10 @@ _NONE = frozenset[date]()
 
 
 def _request(
-    ccnl: CCNL = _COMMERCIO, level: str = "4", month: int = 3, **changes: Any
+    ccnl: CCNL = _COMMERCIO,
+    level: str = "4",
+    month: int = 3,
+    **changes: Any,  # noqa: ANN401
 ) -> PeriodCalculationRequest:
     values: dict[str, Any] = {
         "employer": EmployerProfile(headcount=Headcount(50)),
@@ -392,8 +393,8 @@ def _context(
     request: PeriodCalculationRequest,
     ccnl: CCNL = _COMMERCIO,
     category: WorkerCategory | None = None,
-    **extra: Any,
-) -> Any:
+    **extra: Any,  # noqa: ANN401
+) -> Any:  # noqa: ANN401
     """Return the attributes of a run context the window rules read.
 
     Returns:
@@ -437,7 +438,7 @@ def _first(
     end: date = date(2026, 3, 31),
     employment: EmploymentPeriod = _EMPLOYED,
     non_accruing: frozenset[date] = _NONE,
-    **changes: Any,
+    **changes: Any,  # noqa: ANN401
 ) -> Decimal | None:
     request = _request(
         employment_period=employment,
@@ -488,7 +489,7 @@ def test_a_split_month_counts_only_the_employed_days() -> None:
     assert balance._month_ratio(_context(request)) == Decimal("0.75")
 
 
-def _window(matured: Decimal = Decimal(2), **changes: Any) -> ExtraMonthWindow:
+def _window(matured: Decimal = Decimal(2), **changes: Any) -> ExtraMonthWindow:  # noqa: ANN401
     values: dict[str, Any] = {
         "kind": _13,
         "payment_year": 2026,
@@ -522,7 +523,7 @@ def _leave_factor(
     leave: tuple[date, date],
     non_accruing: frozenset[date] = _NONE,
     ccnl: CCNL = _ANASTE,
-    **changes: Any,
+    **changes: Any,  # noqa: ANN401
 ) -> Decimal:
     request = _request(ccnl, "4", 5, events=(MaternityLeaveEvent(*leave),), **changes)
     return balance._leave_factor(
@@ -590,7 +591,7 @@ def _month(
     ccnl: CCNL = _COMMERCIO,
     level: str = "4",
     category: WorkerCategory | None = None,
-    **changes: Any,
+    **changes: Any,  # noqa: ANN401
 ) -> ExtraMonthWindow:
     request = _request(ccnl, level, **changes)
     windows = {} if previous is None else {(_13, 2026): previous}
