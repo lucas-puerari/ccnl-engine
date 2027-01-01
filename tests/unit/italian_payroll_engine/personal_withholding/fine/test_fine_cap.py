@@ -48,7 +48,9 @@ def _fine(amount: str, absence: bool | None = None) -> DisciplinaryFineEvent:
     return DisciplinaryFineEvent(_DAY, Decimal(amount), absence)
 
 
-def _handled(ccnl: CCNL, fine: DisciplinaryFineEvent) -> EventEffect:
+def _handled(
+    ccnl: CCNL, fine: DisciplinaryFineEvent, *, part_time: bool = False
+) -> EventEffect:
     """Handle ``fine`` for an OV1 of ``ccnl`` paid 1,719.11 a month.
 
     Returns:
@@ -64,7 +66,7 @@ def _handled(ccnl: CCNL, fine: DisciplinaryFineEvent) -> EventEffect:
                 SimpleNamespace(monthly=_BASE.monthly, rate=_BASE.monthly / 168),
             )
 
-    terms = _Terms(ccnl=ccnl, level_code="OV1")
+    terms = _Terms(ccnl=ccnl, level_code="OV1", part_time=part_time)
     ctx = cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
     return _handle_disciplinary_fine(fine, ctx)
 
@@ -183,3 +185,73 @@ def test_the_reason_is_a_boolean() -> None:
         DisciplinaryFineEvent(_DAY, Decimal(5), cast("bool", "yes"))
     assert raised.value.field == "DisciplinaryFineEvent.unjustified_absence"
     assert raised.value.feature == _FEATURE
+
+
+def test_a_lower_ccnl_cap_holds_and_the_absence_is_asked_about() -> None:
+    """Half a day, 33.06, under the 40.93; above 6.61 the reason matters."""
+    effect = _handled(_CCNL, _fine("20.00"))
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal("20.00")
+    assert decision.inputs["ccnl_cap"] == Decimal("33.06")
+    assert decision.inputs["ccnl_cap_share"] == Decimal("0.5")
+    assert decision.source is not None
+    (issue,) = effect.issues
+    assert (issue.code, issue.fact) == (
+        "disciplinary_fine_reason_unstated",
+        "unjustified_absence",
+    )
+    assert "6.61, and the event does not say whether the fine of 20.00" in (
+        issue.message
+    )
+
+
+def test_a_fine_within_the_cap_of_an_absence_is_not_asked_about() -> None:
+    """At 6.61 either reason allows it."""
+    assert _handled(_CCNL, _fine("6.61")).issues == []
+
+
+def test_an_absence_of_unstated_days_asks_for_them() -> None:
+    """A twentieth of the day for one day of absence is 3.31: 5.00 passes it."""
+    work = _CCNL.work_rules
+    assert work is not None
+    clause = AbsenceFineCap(
+        bands=(AbsenceFineBand(days_to=5, share=Decimal("0.05")),),
+        provenance=work.fine_caps[0].provenance,
+    )
+    changed = work.model_copy(update={"absence_fine_cap": clause})
+
+    effect = _handled(
+        _CCNL.model_copy(update={"work_rules": changed}), _fine("5.00", absence=True)
+    )
+
+    (issue,) = effect.issues
+    assert (issue.code, issue.fact) == (
+        "disciplinary_fine_reason_unstated",
+        "absence_days",
+    )
+    assert "3.31, and the event does not say its days" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("hours", "codes"),
+    [(None, ["disciplinary_fine_part_time_day"]), (Decimal(2), [])],
+    ids=["share-of-a-day", "hours"],
+)
+def test_a_part_time_day_may_be_shorter(
+    hours: Decimal | None, codes: list[str]
+) -> None:
+    """Only a share of a day is measured on the full-time day of pay."""
+    work = _CCNL.work_rules
+    assert work is not None
+    update = {"hours": hours, "daily_share": None if hours else Decimal("0.5")}
+    caps = tuple(cap.model_copy(update=update) for cap in work.fine_caps)
+    changed = work.model_copy(update={"fine_caps": caps})
+
+    effect = _handled(
+        _CCNL.model_copy(update={"work_rules": changed}),
+        _fine("5.00", absence=False),
+        part_time=True,
+    )
+
+    assert [issue.code for issue in effect.issues] == codes
