@@ -71,3 +71,10 @@ def test_category_selects_a_track_without_valuation() -> None:
     ccnl = ccnl.model_copy(update={"apprenticeship": (manual, clerical)})
 
     assert valuation_issue(_context(ccnl, 12)) is None
+
+
+def test_unknown_valuation_in_a_month_it_leaves_alone_is_silent() -> None:
+    """Month 6 of A2 is in the first period whether found fit or not."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+
+    assert valuation_issue(_context(ccnl, 6)) is None

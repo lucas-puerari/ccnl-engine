@@ -475,3 +475,11 @@ def test_the_maximum_of_the_level_caps_the_increments() -> None:
     )
 
     assert _increments(rules, "4", 50, date(2026, 3, 1)) == Decimal("10.00")
+
+
+def test_a_ccnl_without_work_rules_has_no_cohort() -> None:
+    """The cohorts are work rules."""
+    ccnl = load_ccnl("commercio-confcommercio")
+
+    assert cohort_of(ccnl, _request()) is not None
+    assert cohort_of(ccnl.model_copy(update={"work_rules": None}), _request()) is None

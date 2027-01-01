@@ -21,6 +21,7 @@ from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Perm
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.context.services import RunContext
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
@@ -238,3 +239,18 @@ def test_regional_surtax_uses_region_table() -> None:
             entry.provenance or surtax.regional_provenance,
         ),
     )
+
+
+class _NoSurtax(BundledKnowledgeRepository):
+    def load_surtax_rules(self, year: int) -> None:  # type: ignore[override]
+        return None
+
+
+@pytest.mark.parametrize("regional", [True, False])
+def test_a_repository_without_surtax_tables_reports_no_surtax_rule(
+    regional: bool,
+) -> None:
+    """``load_surtax_rules`` may return ``None``: there is no table to name."""
+    ctx = replace(_context(regione="IT-45"), repo=_NoSurtax())
+
+    assert _surtax_rules(ctx, regional=regional) == ()

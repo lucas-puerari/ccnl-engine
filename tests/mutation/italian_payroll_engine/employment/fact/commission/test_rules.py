@@ -17,8 +17,12 @@ from italian_payroll_engine.employment.fact.commission.rules import (
     commission_issues,
 )
 from italian_payroll_engine.events import NightShiftEvent, OvertimeEvent
-from italian_payroll_engine.inputs import CommissionFacts
+from italian_payroll_engine.inputs import CommissionFacts, EmploymentPeriod
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_commission_averages_text as text,
 )
@@ -163,3 +167,22 @@ def test_a_rateo_already_paid_asks_nothing() -> None:
         ),
     )
     assert [i.fact for i in commission_issues(ctx)] == ["twelve_month_average"]
+
+
+def test_a_sickness_that_only_the_tfr_reads_asks_the_average() -> None:
+    """A viaggiatore of Alimentaristi cooperative gets it in the 13th only."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="alimentaristi-cooperative-e016",
+        level_code="2",
+        roles=frozenset({"viaggiatore_piazzista"}),
+        events=(SicknessEpisode("s1", _NIGHT, _NIGHT),),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    (issue,) = commission_issues(ctx)
+
+    assert (issue.capability, issue.fact) == ("tfr", "twelve_month_average")

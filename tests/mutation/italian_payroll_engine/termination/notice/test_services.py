@@ -254,3 +254,27 @@ def test_the_share_in_the_tfr_leaves_out_the_elements_outside_it() -> None:
     )
 
     assert terms.in_tfr(Decimal(500)) == Decimal("450.00")
+
+
+@pytest.mark.parametrize(
+    ("hired", "level"), [(date(2025, 12, 31), "6"), (date(2026, 1, 1), "4")]
+)
+def test_the_first_level_is_read_up_to_the_hire_date_of_the_clause(
+    hired: date, level: str
+) -> None:
+    """Gomma plastica keeps it for apprentices hired by 31 December 2025."""
+    ctx = _noticed(
+        _context(),
+        apprentice_resignation_initial_level=True,
+        apprentice_initial_level_until=date(2025, 12, 31),
+    )
+    contract = Apprentice(
+        months_elapsed=10, initial_level="6", training_ends_on=date(2028, 12, 31)
+    )
+    period = EmploymentPeriod(hired, date(2026, 11, 30), ended_by=_R, just_cause=False)
+
+    terms = notice_terms(
+        _requested(ctx, employment_period=period, contract_type=contract)
+    )
+
+    assert terms.level == level

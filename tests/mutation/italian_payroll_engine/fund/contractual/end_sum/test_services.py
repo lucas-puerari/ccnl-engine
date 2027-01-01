@@ -14,6 +14,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine import (
     EmployerProfile,
     Employment,
@@ -222,3 +224,20 @@ def test_the_end_sum_joins_the_inps_and_irpef_bases_only() -> None:
     assert total.tfr_base == Decimal(1000)
     assert total.decisions == (old_decision, new_decision)
     assert total.issues == (old_issue, new_issue)
+
+
+@pytest.mark.parametrize(("hours", "paid"), [("8", None), ("9", Decimal(1))])
+def test_a_sum_that_rounds_to_no_euro_is_not_paid(
+    hours: str, paid: Decimal | None
+) -> None:
+    """0.060876 x 8 = 0.49, rounded to nothing; x 9 = 0.55, paid as 1."""
+    result = _run(
+        PayrollRun.regular(2026, 10),
+        _HIRED,
+        date(2026, 10, 2),
+        slug=_OPERAI,
+        level="2",
+        hours=hours,
+    )
+
+    assert _sum(result) == paid
