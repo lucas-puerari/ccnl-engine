@@ -66,6 +66,9 @@ def test_wrong_carried_installment_reports_expected_and_actual() -> None:
     assert violation.invariant_id == InvariantCode.CARRIED_RECOVERY_ADVANCE
     assert violation.expected == Decimal(12)
     assert violation.actual == Decimal(7)
+    assert violation.message == (
+        "carried recovery of 2025 did not post its installment 12"
+    )
 
 
 def test_unadvanced_carried_recovery_reports_violation() -> None:
