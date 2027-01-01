@@ -38,6 +38,13 @@ def _terms() -> SicknessTerms:
             ["sickness_continuous_work_unknown"],
             "continuous_work_days_before",
         ),
+        # Recognition alone does not establish a qualifying work streak.
+        (
+            None,
+            True,
+            ["sickness_continuous_work_unknown"],
+            "continuous_work_days_before",
+        ),
         # Refused by INPS: no supplement whatever the days.
         (None, False, [], None),
         # Stated and short: no supplement, nothing to ask.

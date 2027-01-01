@@ -200,19 +200,28 @@ def test_indemnity_without_an_employer_share_needs_no_recognition_fact(
     assert rules.share_recognition_issues(_EPISODE, _PAY, terms) == ()
 
 
-def test_additions_need_a_recognition_fact() -> None:
-    """An indemnified day with an additions rule needs a stated yes or no."""
-    clause = present(
-        present(load_ccnl("panificazione-assipan").work_rules).sickness_rules
-    )
-    terms = SicknessTerms(
-        rules=SickPayRules(
-            load_sick_pay_rates(),
-            True,
-            clause,
-            indemnity_additions=present(clause.no_fund_additions),
+@pytest.mark.parametrize("supplement", ["fund_additions", "employer_share"])
+def test_additions_need_a_recognition_fact(supplement: str) -> None:
+    """An indemnified day with an additions rule needs a stated yes or no.
+
+    Pubblici esercizi art. 250(3) also requires recognition for the 28% share.
+    """
+    if supplement == "employer_share":
+        work = present(load_ccnl("pubblici-esercizi-fipe-angem").work_rules)
+        clause = present(work.subsector_rules["stabilimenti_balneari"].sickness_rules)
+        terms = SicknessTerms(rules=SickPayRules(load_sick_pay_rates(), True, clause))
+    else:
+        clause = present(
+            present(load_ccnl("panificazione-assipan").work_rules).sickness_rules
         )
-    )
+        terms = SicknessTerms(
+            rules=SickPayRules(
+                load_sick_pay_rates(),
+                True,
+                clause,
+                indemnity_additions=present(clause.no_fund_additions),
+            )
+        )
     (issue,) = rules.share_recognition_issues(_EPISODE, _PAY, terms)
     _assert_provisional(issue, "sickness_recognition_unknown", "inps_recognized")
     assert (
