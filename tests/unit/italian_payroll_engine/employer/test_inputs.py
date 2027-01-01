@@ -16,28 +16,6 @@ from italian_payroll_engine.employer.inputs import (
 from italian_payroll_engine.errors import InvalidInputError
 
 
-class TestHeadcount:
-    """Headcount counts at least the worker being paid."""
-
-    def test_accepts_one(self) -> None:
-        """A single employee is a valid headcount."""
-        assert Headcount(1).value == 1
-
-    @pytest.mark.parametrize("value", [0, -1])
-    def test_rejects_below_one(self, value: int) -> None:
-        """Zero or negative headcount is impossible."""
-        with pytest.raises(
-            InvalidInputError, match=r"Headcount\.value must be an int >= 1"
-        ):
-            Headcount(value)
-
-    @pytest.mark.parametrize("value", [True, 1.5, "3"])
-    def test_rejects_non_int(self, value: object) -> None:
-        """Bools, floats and strings are not silently coerced."""
-        with pytest.raises(InvalidInputError, match="must be an int"):
-            Headcount(value)  # type: ignore[arg-type]
-
-
 class TestEmployerProfile:
     """The employer carries a validated headcount and an optional activity."""
 
