@@ -4,6 +4,7 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import patch
 
 import pytest
 
@@ -63,6 +64,21 @@ def test_derived_cap_reports_hours_and_divisor(monkeypatch: pytest.MonkeyPatch) 
     }
     (issue,) = limit.issues
     assert issue.message.endswith("this is not an overtime or premium hourly base")
+
+
+def test_hourly_base_request_identifies_fine_field_and_capability() -> None:
+    """The hourly-base request identifies the caller for any derivation error."""
+    terms = HourlyTerms()
+    ctx = cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
+    with patch.object(
+        HourlyTerms, "base", return_value=SimpleNamespace(rate=Decimal(10))
+    ) as base:
+        limit = handlers._limit(DisciplinaryFineEvent(_DAY, Decimal(100)), ctx)
+
+    assert limit.amount == Decimal(40)  # Four hours at 10 per hour.
+    base.assert_called_once_with(
+        _DAY, "DisciplinaryFineEvent.amount", "disciplinary_fine"
+    )
 
 
 def test_missing_monthly_pay_explains_unchecked_cap() -> None:
