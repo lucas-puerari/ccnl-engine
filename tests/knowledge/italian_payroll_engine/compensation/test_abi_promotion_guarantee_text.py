@@ -44,7 +44,8 @@ def test_qd3_minimum_annual_increase_and_next_minimum_absorption() -> None:
     """Art. 94(3): (4356.02 - 3926.69 - 300) * 13 = 1681.29.
 
     Shortfall 3000 - 1681.29 = 1318.71; /13 = 101.43923, paid 101.44.
-    March 2026 QD3 minimum rises 40.86, so the element falls to 60.58.
+    Art. 94(3-4), p. 227: the March increase absorbs only 40.86 - 38.79
+    (QD2) = 2.07, not 40.86. The element becomes 99.37, not 60.58.
     No other allowance applies to this worker.
     """
     before = _pay("QD2", 2, elements=(IndividualElement("old", Decimal(300)),))
@@ -57,8 +58,8 @@ def test_qd3_minimum_annual_increase_and_next_minimum_absorption() -> None:
     assert after == Decimal("4457.46")
     assert after - before == Decimal("230.77")
     assert (after - before) * 13 == Decimal("3000.01")
-    assert renewed == Decimal("4457.46")
-    assert renewed - Decimal("4396.88") == Decimal("60.58")
+    assert renewed == Decimal("4496.25")
+    assert renewed - Decimal("4396.88") == Decimal("99.37")
 
 
 def test_qd3_step_absorbs_only_the_difference_from_the_qd2_step() -> None:
@@ -76,6 +77,19 @@ def test_qd3_step_absorbs_only_the_difference_from_the_qd2_step() -> None:
     assert before == Decimal("4276.23")
     assert after == Decimal("4507.00")
     assert after - before == Decimal("230.77")
+
+
+def test_new_qd3_step_absorbs_only_the_bare_step_differential() -> None:
+    """Art. 94(3), p. 227: a step absorbs 95.31 - 41.55 = 53.76.
+
+    From February to March the EUR 101.44 guarantee falls to 45.61 after
+    both the 2.07 minimum absorption and the new 53.76 step absorption.
+    Pay is 4396.88 + 109.61 (full step including restructuring) + 45.61.
+    """
+    guarantee = IndividualElement(
+        "ex_intesa_2007", Decimal("101.44"), absorbable=True, as_of=date(2026, 2, 1)
+    )
+    assert _pay("QD3", 3, months=48, elements=(guarantee,)) == Decimal("4552.10")
 
 
 def test_no_element_when_the_table_already_exceeds_three_thousand() -> None:

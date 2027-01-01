@@ -29,6 +29,9 @@ from italian_payroll_engine.compensation.hardship.models import HardshipAllowanc
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.individual.step.models import (
+    RelativeAbsorption,
+)
 from italian_payroll_engine.compensation.intermittent.models import IntermittentPay
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 from italian_payroll_engine.compensation.meal.models import MealContribution
@@ -199,6 +202,7 @@ class CCNLParameters(BaseModel):
         default_factory=dict
     )
     absorb_seniority_steps: bool = False
+    relative_individual_absorption: RelativeAbsorption | None = None
     provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()

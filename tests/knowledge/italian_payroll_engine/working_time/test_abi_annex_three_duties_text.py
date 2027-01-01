@@ -104,6 +104,16 @@ def test_annex_three_day_allowances_exclude_quadri(level: str, service: str) -> 
         )
 
 
+def test_unqualified_day_shift_cannot_pay_a_quadro() -> None:
+    """Annex 3 p. 298: 1 x EUR 4.30 for an area employee, EUR 0 for quadri."""
+    with pytest.raises(InvalidInputError, match="pays day_shift work by the service"):
+        commercio_run(
+            ShiftWorkEvent(date(2026, 3, 14), shifts=1, kind=ShiftKind.DAY),
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+        )
+
+
 def test_mall_branch_after_1915_uses_the_late_exit_band() -> None:
     """Art. 111(9), p. 263: employer certifies Art. 109(3), not a day shift.
 

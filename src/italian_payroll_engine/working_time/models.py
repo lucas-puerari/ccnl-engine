@@ -132,6 +132,7 @@ class OvertimeBand(BaseModel):
     subsectors: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     role: str | None = None
+    certified_role_only: bool = False
     premium_base: HourlyBaseMethod | None = None
     hour_base: HourlyBaseMethod | None = None
     base_excluded: tuple[str, ...] | None = None

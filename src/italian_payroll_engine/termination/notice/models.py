@@ -209,6 +209,7 @@ class NoticeRules(BaseModel):
     fixed_term_contract_notice: ContractNoticeRatio | None = None
     protected_resignation_is_reading: bool = False
     protected_resignation_month_end: bool = False
+    incapacity_resignation_without_notice: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
     apprentices_excluded: bool = False

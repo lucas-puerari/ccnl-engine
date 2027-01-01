@@ -55,3 +55,31 @@ def test_no_qualifying_days_pay_no_allowance() -> None:
         facts=PeriodFacts(presence_days=0),
     )
     assert amounts(result, "allowance_BLIND_FIVE") == []
+
+
+def test_continuous_switchboard_allowance_is_in_the_declared_tfr_base() -> None:
+    """Arts. 76 and 90(2,4), pp. 190, 219: EUR 7 x 10 = EUR 70 in TFR.
+
+    The declared reading excludes only exceptional payments, not daily duty.
+    An exhaustive reading of the professional-area list would add zero.
+    """
+    bases = []
+    for days in (0, 10):
+        result = commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+            roles=frozenset({"blind_switchboard_five"}),
+            facts=PeriodFacts(presence_days=days),
+        )
+        bases.append(
+            Decimal(
+                str(
+                    next(
+                        d.inputs["base"]
+                        for d in result.decisions
+                        if d.capability == "tfr"
+                    )
+                )
+            )
+        )
+    assert bases[1] - bases[0] == Decimal(70)
