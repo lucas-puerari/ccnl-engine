@@ -8,9 +8,20 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
+from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
+from italian_payroll_engine.contribution.exemption.inputs import MothersExemption
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.family.inputs import FamilyComposition
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.period.inputs import PeriodFacts, PeriodInput
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
+from italian_payroll_engine.severance.provision.models import TfrFundBalance
+from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
@@ -27,6 +38,12 @@ def _with_rest_day(day: date) -> PeriodInput:
 @pytest.mark.parametrize(
     ("field", "value"),
     [
+        ("family_composition", FamilyComposition()),
+        ("contributable_hours", ContributableHours(Decimal(12))),
+        ("ordinary_hours_worked", ContributableHours(Decimal(10))),
+        ("paid_holiday_days", PaidHolidayDays(2)),
+        ("commission", CommissionFacts(twelve_month_average=Decimal(500))),
+        ("home_work", HomeWorkFacts(Decimal(950), measured_hours=Decimal(80))),
         ("hourly_pay_elements", Decimal("12.50")),
         ("agreed_diaria_average", Decimal("12.50")),
         ("agreed_diaria_days", Decimal(2)),
@@ -66,6 +83,15 @@ def test_request_preserves_run_facts(field: str, value: object) -> None:
 @pytest.mark.parametrize(
     ("field", "value"),
     [
+        ("contribution_history", ContributionHistory(date(2001, 9, 1))),
+        ("full_time_weekly_hours", WeeklyHours(Decimal(40))),
+        ("weekly_rest_day", Weekday.SATURDAY),
+        ("tfr_fund", TfrFundBalance(2025, Decimal(8000))),
+        ("union_dues_amount", Decimal(12)),
+        ("mothers_exemption", MothersExemption(date(2015, 4, 2))),
+        ("type_b_disadvantaged", True),
+        ("type_b_detainee", True),
+        ("impatriati", ImpatriatiRegime(date(2024, 3, 1), minor_child=True)),
         ("qualifying_shifts", True),
         ("legacy_pay_element", True),
         ("weekly_shifts", 2),
