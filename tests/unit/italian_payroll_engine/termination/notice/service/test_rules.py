@@ -8,9 +8,9 @@ intero la frazione di mese pari a superiore ai 15 giorni."
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
@@ -24,20 +24,28 @@ from italian_payroll_engine.employment.period.inputs import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.models import NoticeRules
 from italian_payroll_engine.termination.notice.service.rules import (
     conventional_months,
     counted_service,
     per_year,
     service_band,
 )
-from tests.unit.italian_payroll_engine.termination.notice.test_worker import _terms
+from italian_payroll_engine.termination.notice.service.steps.rules import (
+    AnnualNoticeSteps,
+)
+from italian_payroll_engine.termination.notice.services import NoticeTerms
 
-if TYPE_CHECKING:
-    from italian_payroll_engine.termination.notice.models import NoticeRules
+_ACT = date(2026, 1, 1)
+_SOURCE = SenioritySource.EMPLOYER_RECORDS
+_SERVICE = SeniorityFact(12, _ACT, _SOURCE)
+_DISMISSAL = TerminationCause.DISMISSAL
+_RESIGNATION = TerminationCause.RESIGNATION
 
 _BAND = NoticeBand(
     levels=("1",),
-    causes=(TerminationCause.DISMISSAL,),
+    causes=(_DISMISSAL,),
+    months=1,
     days_per_year=20,
     minimum_days=60,
     maximum_days=240,
@@ -87,6 +95,9 @@ def test_a_band_without_limits_is_the_days_of_the_service() -> None:
 
 
 @pytest.mark.parametrize(
+    ("recorded_months", "as_of"), [(0, date(2023, 1, 20)), (36, date(2026, 1, 20))]
+)
+@pytest.mark.parametrize(
     ("day", "counted"),
     [
         (date(2026, 3, 20), (38, False)),  # a month completes
@@ -95,12 +106,10 @@ def test_a_band_without_limits_is_the_days_of_the_service() -> None:
     ],
 )
 def test_a_part_month_of_fifteen_days_is_a_whole_month(
-    day: date, counted: tuple[int, bool]
+    day: date, counted: tuple[int, bool], recorded_months: int, as_of: date
 ) -> None:
-    """From 20 January 2023: 15 days past a month count it, 14 are dropped."""
-    fact = SeniorityFact(
-        months=0, as_of=date(2023, 1, 20), source=SenioritySource.EMPLOYER_RECORDS
-    )
+    """From hire or a later record, the 38th month ends on 20 March 2026."""
+    fact = SeniorityFact(recorded_months, as_of, _SOURCE)
 
     assert counted_service(_rules(), fact, day) == counted
 
@@ -130,53 +139,154 @@ def _of_level(**changes: object) -> NoticeBand:
     return NoticeBand.model_validate(facts | changes)
 
 
-@pytest.mark.parametrize(
-    ("changes", "facts"),
-    [
-        (
-            {"grounds": (DismissalGround.CLOSURE,)},
-            {"ground": DismissalGround.CLOSURE},
-        ),
-        ({"weekly_hours_from": 25}, {"weekly_hours": Decimal(30)}),
-    ],
-    ids=["ground", "weekly_hours"],
-)
-def test_the_band_of_the_ground_and_of_the_hours_is_chosen(
-    changes: dict[str, object], facts: dict[str, object]
-) -> None:
-    """Two months for the stated fact, before the band of one month."""
-    rules = _rules("poste-italiane-k700").model_copy(
-        update={"bands": (_of_level(months=2, **changes), _of_level())}
-    )
-    terms = _terms(rules=rules, weekly_hours=facts.get("weekly_hours"))
-    ground = facts.get("ground")
-    assert ground is None or isinstance(ground, DismissalGround)
+def _with_bands(*bands: NoticeBand, **changes: object) -> NoticeRules:
+    return NoticeRules.model_validate({
+        "bands": bands,
+        "provenance": _rules("poste-italiane-k700").provenance,
+        **changes,
+    })
 
-    band, _ = service_band(terms, TerminationCause.DISMISSAL, date(2026, 1, 1), ground)
+
+def _terms(rules: NoticeRules) -> NoticeTerms:
+    return NoticeTerms(
+        rules=rules,
+        level="D",
+        seniority=_SERVICE,
+        ended_on=date(2026, 1, 31),
+        ended_by=_DISMISSAL,
+        just_cause=False,
+        permanent=True,
+        monthly=Decimal(2000),
+        yearly_payments=Decimal(14),
+        rule="notice",
+        rule_version="1",
+    )
+
+
+@pytest.mark.parametrize(
+    ("changes", "weekly_hours", "ground"),
+    [
+        ({"grounds": (DismissalGround.CLOSURE,)}, None, DismissalGround.CLOSURE),
+        ({"weekly_hours_from": 25}, Decimal(30), None),
+        ({"hired_from": date(2025, 1, 1)}, None, None),
+        ({"acts_from": _ACT}, None, None),
+    ],
+    ids=["ground", "weekly_hours", "hire_cohort", "receipt_date"],
+)
+def test_the_band_matching_the_stated_fact_is_chosen(
+    changes: dict[str, object],
+    weekly_hours: Decimal | None,
+    ground: DismissalGround | None,
+) -> None:
+    """Two months for the matching band, before the fallback of one month."""
+    rules = _with_bands(_of_level(months=2, **changes), _of_level())
+    terms = replace(_terms(rules), hired_on=date(2025, 1, 1), weekly_hours=weekly_hours)
+
+    band, _ = service_band(terms, _DISMISSAL, _ACT, ground)
 
     assert band is not None
     assert band.months == 2
 
 
-def test_a_share_of_the_former_service_is_credited() -> None:
-    """60 months, 24 of them as operaio at half: 36 + 12 = 48."""
-    rules = _rules("poste-italiane-k700").model_copy(
-        update={
-            "bands": (_of_level(),),
-            "prior_operaio_shares": {"impiegato": Decimal("0.5")},
-        }
+@pytest.mark.parametrize(("day", "notice_months"), [(_ACT, 1), (date(2026, 1, 2), 2)])
+def test_a_share_of_the_former_service_is_credited(
+    day: date, notice_months: int
+) -> None:
+    """60 months less half of 24 is 48; one extra day crosses the ceiling."""
+    rules = _with_bands(
+        _of_level(up_to_months=48),
+        _of_level(months=2),
+        prior_operaio_shares={"impiegato": Decimal("0.5")},
     )
-    seniority = SeniorityFact(
-        months=60,
-        as_of=date(2026, 1, 1),
-        source=SenioritySource.EMPLOYER_RECORDS,
-        operaio_months=24,
+    seniority = SeniorityFact(60, _ACT, _SOURCE, operaio_months=24)
+    terms = replace(
+        _terms(rules), seniority=seniority, category=WorkerCategory.IMPIEGATO
     )
-    terms = _terms(rules=rules, seniority=seniority, category=WorkerCategory.IMPIEGATO)
 
-    _, months = service_band(terms, TerminationCause.DISMISSAL, date(2026, 1, 1))
+    band, months = service_band(terms, _DISMISSAL, day)
 
-    assert months == 48
+    assert band is not None
+    assert (months, band.months) == (48, notice_months)
+
+
+@pytest.mark.parametrize(
+    ("share", "former_months"),
+    [(None, 4), (Decimal("0.5"), None)],
+    ids=["no_rule", "no_former_service_stated"],
+)
+def test_the_legacy_share_needs_both_a_rule_and_former_service(
+    share: Decimal | None, former_months: int | None
+) -> None:
+    """Neither missing input reduces the 12 recognised months."""
+    rules = _with_bands(_of_level(), prior_operaio_share=share)
+    terms = replace(
+        _terms(rules),
+        seniority=replace(_SERVICE, operaio_months=former_months),
+        category=WorkerCategory.IMPIEGATO,
+    )
+
+    _, months = service_band(terms, _DISMISSAL, _ACT)
+
+    assert months == 12
+
+
+def test_the_service_from_hire_rule_counts_only_the_current_employment() -> None:
+    """With 12 recognised months, only the six since the July hire count."""
+    rules = _with_bands(_of_level(), service_from_hire=True)
+    terms = replace(_terms(rules), hired_on=date(2025, 7, 1))
+
+    _, months = service_band(terms, _DISMISSAL, _ACT)
+
+    assert months == 6
+
+
+def test_conventional_months_are_added_before_selecting_the_band() -> None:
+    """Only three of the five stated months count: 12 + 3 exceeds 14."""
+    rules = _with_bands(
+        _of_level(up_to_months=14),
+        _of_level(months=2),
+        conventional_seniority_max_months=3,
+    )
+
+    band, months = service_band(_terms(rules), _DISMISSAL, _ACT, conventional=5)
+
+    assert band is not None
+    assert (months, band.months) == (15, 2)
+
+
+@pytest.mark.parametrize(("cause", "days"), [(_DISMISSAL, 2), (_RESIGNATION, 1)])
+def test_per_year_notice_rounds_fractional_days_in_the_workers_favour(
+    cause: TerminationCause, days: int
+) -> None:
+    """One month at 20 days per year yields 20/12 days before rounding."""
+    rules = _with_bands(_of_level(causes=(cause,), months=0, days_per_year=20))
+    terms = replace(
+        _terms(rules), seniority=SeniorityFact(1, _ACT, _SOURCE), ended_by=cause
+    )
+
+    band, _ = service_band(terms, cause, _ACT)
+
+    assert band is not None
+    assert (band.months, band.days) == (0, days)
+
+
+@pytest.mark.parametrize(("cause", "days"), [(_DISMISSAL, 23), (_RESIGNATION, 22)])
+def test_the_fraction_of_a_stepped_notice_rounds_in_the_workers_favour(
+    cause: TerminationCause, days: int
+) -> None:
+    """The six excess months earn 15 days; half of (30 + 15) is 22.5 days."""
+    steps = AnnualNoticeSteps(
+        after_months=6, days_per_year=15, rounding_months=6, cap_months=2
+    )
+    rules = _with_bands(
+        _of_level(causes=(cause,), annual_steps=steps, notice_divisor=2)
+    )
+    terms = replace(_terms(rules), ended_by=cause)
+
+    band, _ = service_band(terms, cause, _ACT)
+
+    assert band is not None
+    assert (band.months, band.days) == (0, days)
 
 
 def test_conventional_seniority_under_a_ccnl_without_it_names_the_input() -> None:
