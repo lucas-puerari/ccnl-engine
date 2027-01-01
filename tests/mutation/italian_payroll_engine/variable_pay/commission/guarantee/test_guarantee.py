@@ -14,6 +14,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
 from italian_payroll_engine.variable_pay.commission.guarantee.services import (
     COMMISSION_GUARANTEE,
+    GUARANTEE_OF_ABSENCE,
     with_commission_guarantee,
 )
 from italian_payroll_engine.variable_pay.commission.models import CommissionGuarantee
@@ -108,3 +109,80 @@ def test_a_ccnl_without_the_rule_ignores_commissions() -> None:
         ccnl, "D1", _MARCH, None, Decimal(30), Decimal(1), regular=True
     )
     assert same is ccnl
+
+
+@pytest.mark.parametrize(
+    ("suspensions", "within", "apart"),
+    [
+        pytest.param(None, "49.35", None, id="the-paid-absences"),
+        pytest.param("30", "29.35", "20.00", id="more-in-the-tfr"),
+    ],
+)
+def test_the_part_of_the_minimum_the_tfr_base_holds(
+    suspensions: str | None, within: str, apart: str | None
+) -> None:
+    """59.35 short, 10 of it paid with the absences; the TFR base holds them all."""
+    paid = with_commission_guarantee(
+        _COMMERCIO,
+        "OV1",
+        _MARCH,
+        Decimal(1187),
+        Decimal(0),
+        Decimal(1),
+        regular=True,
+        paid_absences=Decimal(10),
+        suspensions=None if suspensions is None else Decimal(suspensions),
+    ).level_by_code("OV1")
+    added = {
+        a.code: (a.monthly.value_at(_MARCH), a.tfr_relevant)
+        for a in paid.fixed_allowances
+        if a.code in {COMMISSION_GUARANTEE, GUARANTEE_OF_ABSENCE}
+    }
+
+    expected = {COMMISSION_GUARANTEE: (Decimal(within), True)}
+    if apart is not None:
+        expected[GUARANTEE_OF_ABSENCE] = (Decimal(apart), False)
+    assert added == expected
+
+
+def test_the_top_up_follows_neither_part_time_nor_apprenticeship() -> None:
+    """It is already measured on the hours of the worker."""
+    paid = with_commission_guarantee(
+        _COMMERCIO,
+        "OV1",
+        _MARCH,
+        Decimal(1187),
+        Decimal(0),
+        Decimal(1),
+        regular=True,
+    ).level_by_code("OV1")
+    (top_up,) = [a for a in paid.fixed_allowances if a.code == COMMISSION_GUARANTEE]
+
+    assert top_up.part_time_proportionable is False
+    assert top_up.apprenticeship_pct_relevant is False
+
+
+def test_a_rejected_fixed_part_names_the_field() -> None:
+    """The error points at the fact stated."""
+    with pytest.raises(InvalidInputError) as error:
+        _paid(Decimal(1000), "0", ccnl_id="metalmeccanico-federmeccanica", level="D1")
+
+    assert (error.value.field, error.value.feature) == (
+        "CommissionFacts.fixed_part",
+        "base_salary",
+    )
+
+
+def test_the_annual_floor_keeps_the_table_the_fixed_part_replaces() -> None:
+    """A producer's floor is measured on the table, not on the fixed part."""
+    assiv = load_ccnl("vigilanza-privata-assiv")
+    table = assiv.level_by_code("4").base_salary.value_at(_MARCH)
+    paid = with_commission_guarantee(
+        assiv, "4", _MARCH, Decimal(1000), Decimal(0), Decimal(1), regular=False
+    )
+    work = paid.work_rules
+
+    assert work is not None
+    assert work.commission_guarantee is not None
+    assert work.commission_guarantee.annual_floor_minimum == table
+    assert paid.level_by_code("4").base_salary.value_at(_MARCH) == Decimal(1000)

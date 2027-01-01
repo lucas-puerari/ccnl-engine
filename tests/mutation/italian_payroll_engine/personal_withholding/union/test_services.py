@@ -11,6 +11,7 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 from italian_payroll_engine.pay_item.models import (
     BaseSalaryEarning,
     FixedAllowanceEarning,
@@ -22,6 +23,7 @@ from italian_payroll_engine.personal_withholding.union.models import (
     UnionDuesReference,
 )
 from italian_payroll_engine.personal_withholding.union.services import (
+    _paid_components,
     post_union_dues,
     union_dues_due,
 )
@@ -135,6 +137,14 @@ def _dues(
         payments=payments,  # type: ignore[arg-type]
         allowances=allowances,
     )
+
+
+def test_no_paid_components_are_a_decimal_zero() -> None:
+    """The sum of no eligible components is a Decimal amount."""
+    result = _paid_components(_ctx(_dues()), _dues(), ())
+
+    assert isinstance(result, Decimal)
+    assert result == Decimal(0)
 
 
 def test_the_month_base_salary_bears_the_rate() -> None:
@@ -267,9 +277,70 @@ def test_dues_beyond_the_net_are_reported() -> None:
     assert [i.code for i in issues] == ["union_dues_residual"]
     assert "16.00" in issues[0].message
     (decision,) = decisions
+    assert decision.status is CalculationStatus.FINAL
     assert decision.amount == Decimal("16.00")
     assert decision.rule == "test:work_rules.union_dues"
     assert decision.rule_version == "2026"
+
+
+def test_level_base_overrides_the_salary_table() -> None:
+    """The level's 1200 base, not its 1600 salary, bears 1%."""
+    dues = _dues().model_copy(
+        update={"level_bases": {"test": _series(("2020-01-01", "1200"))}}
+    )
+    assert union_dues_due(_ctx(dues), (_base("1600"),)) == Decimal("12.00")
+
+
+def test_missing_level_base_falls_back_to_salary() -> None:
+    """A different level's base does not replace the salary of this level."""
+    dues = _dues().model_copy(
+        update={"level_bases": {"other": _series(("2020-01-01", "1200"))}}
+    )
+    assert union_dues_due(_ctx(dues), (_base("1600"),)) == Decimal("16.00")
+
+
+def test_reference_allowances_include_only_named_codes() -> None:
+    """The named 100 allowance joins salary; the other 300 does not."""
+    dues = _dues(allowances=("A",)).model_copy(update={"reference_allowances": True})
+    allowances = (
+        SimpleNamespace(code="A", monthly=_series(("2020-01-01", "100"))),
+        SimpleNamespace(code="B", monthly=_series(("2020-01-01", "300"))),
+    )
+    assert union_dues_due(
+        _ctx(dues, fixed_allowances=allowances), (_base("1600"),)
+    ) == Decimal("17.00")
+
+
+def test_positive_pay_below_one_euro_allows_dues() -> None:
+    """A positive gross satisfies requires_pay even below one euro."""
+    dues = _dues().model_copy(update={"requires_pay": True})
+    assert union_dues_due(
+        _ctx(dues, amount=Decimal(8)), (), paid_gross=Decimal("0.50")
+    ) == Decimal("8.00")
+
+
+def _entry(account: AccountKind, amount: str) -> LedgerEntry:
+    return LedgerEntry(
+        entry_id=str(account),
+        competence_period=_CP,
+        payment_date=_JULY,
+        pay_item_id="p",
+        pay_item_kind="test",
+        account=account,
+        amount=Decimal(amount),
+    )
+
+
+def test_post_uses_cash_less_employee_deductions_as_paid_gross() -> None:
+    """One percent of 100 cash less 40 deductions is 0.60, even with no net."""
+    dues = _dues().model_copy(update={"paid_gross": True})
+    entries = (
+        _entry(AccountKind.CASH_EARNINGS, "100"),
+        _entry(AccountKind.EMPLOYEE_DEDUCTIONS, "40"),
+        _entry(AccountKind.ORDINARY_TAX, "60"),
+    )
+    _, _, _, decisions = post_union_dues(_ctx(dues), (), entries)
+    assert decisions[0].amount == Decimal("0.60")
 
 
 def test_the_named_allowances_join_the_base_as_paid() -> None:

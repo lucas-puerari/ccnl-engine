@@ -50,6 +50,7 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     """
     chains = _level_chains(ctx)
     ccnl, request = ctx.contract.ccnl, ctx.request
+    competence = ctx.contract.tctx.competence
     paid = [
         extra_month_commission(ccnl, request, s.kind.value) for s in ctx.settlements
     ]
@@ -74,7 +75,7 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
         for chain, s in zip(whole, ctx.settlements, strict=True)
     )
     floored = tuple(
-        extra_month_chain(chain, ccnl, request, settlement.kind.value)
+        extra_month_chain(chain, ccnl, request, settlement.kind.value, competence)
         for chain, settlement in zip(held, ctx.settlements, strict=True)
     )
     if not any(paid) and floored == whole:

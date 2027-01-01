@@ -8,7 +8,10 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.payment_day.models import AccrualYear
+from italian_payroll_engine.compensation.payment_day.models import (
+    AccrualYear,
+    PaymentDay,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import (
@@ -96,3 +99,28 @@ def test_the_last_month_of_the_twelve(first: int, last: int) -> None:
     assert clause is not None
     year = AccrualYear(first_month=first, provenance=clause.provenance)
     assert year.last_month == last
+
+
+def _advance_in_june_paid_on_first_july() -> CCNL:
+    """Return Funivie, whose advance is in June, with a clause day of 1 July.
+
+    Returns:
+        The contract with a day for its quattordicesima.
+    """
+    ccnl = load_ccnl("funivie-anef")
+    clause = ccnl.parameters.fourteenth_accrual
+    assert clause is not None
+    day = PaymentDay(month=7, day=1, provenance=clause.provenance)
+    parameters = ccnl.parameters.model_copy(update={"fourteenth_payment_day": day})
+    return ccnl.model_copy(update={"parameters": parameters})
+
+
+@pytest.mark.parametrize(
+    ("month", "expected"), [(6, date(2026, 7, 1)), (12, date(2026, 12, 10))]
+)
+def test_the_clause_day_of_an_advance_holds_for_its_month_alone(
+    month: int, expected: date
+) -> None:
+    """A late hire is paid in December, on the day of its payslips."""
+    ccnl = _advance_in_june_paid_on_first_july()
+    assert extra_payment_date(ccnl, "fourteenth", 2026, month, 10) == expected

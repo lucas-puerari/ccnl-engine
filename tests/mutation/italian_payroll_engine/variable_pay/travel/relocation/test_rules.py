@@ -10,7 +10,9 @@ a transfer allowance out of the income, up to 1,549.37 a year in Italy and
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from functools import partial
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -19,7 +21,10 @@ from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.relocation.rules import (
+    RelocationAssessment,
     _months_paid,
+    family_daily,
+    relocated,
     relocation_assessment,
 )
 from italian_payroll_engine.working_time.travel.relocation.models import (
@@ -32,6 +37,9 @@ from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers imp
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _COMMERCIO = ("commercio-confcommercio", "4")
 
@@ -182,3 +190,130 @@ def test_the_superminimo_in_the_months_of_a_transfer(
     event = _trip(relocation=True)
 
     assert _months_paid(event, clause, terms).daily_amount == Decimal(amount)
+
+
+def _rules_2026() -> TravelAllowanceRules:
+    return load_variable_pay_rules(2026).travel_allowance
+
+
+@pytest.mark.parametrize("abroad", [False, True])
+def test_the_decision_records_the_facts_of_the_transfer(*, abroad: bool) -> None:
+    """Three days of 60: 180, half exempt, 90 taxable, the total untouched."""
+    rules = _rules_2026()
+    event = _trip(
+        relocation=True,
+        days=3,
+        abroad=abroad,
+        dependants=0,
+        daily_amount=Decimal(60),
+    )
+    decision = relocation_assessment(event, rules, 2026, Decimal(60), None).decision()
+
+    assert rules.relocation is not None
+    assert decision.rule_version == "2026"
+    assert decision.amount == Decimal("90.00")
+    assert decision.inputs == {
+        "days": "3",
+        "daily_amount": Decimal(60),
+        "dependants": "0",
+        "dependent_children": "0",
+        "abroad": "true" if abroad else "false",
+        "exempt_share": Decimal("0.5"),
+        "exempt_left": Decimal("4648.11" if abroad else "1549.37"),
+        "exempt_amount": Decimal("90.00"),
+    }
+
+
+def test_a_rule_without_a_source_cites_none() -> None:
+    """The decision does not invent where the exempt share comes from."""
+    relocation = _rules_2026().relocation
+    assert relocation is not None
+    rules = relocation.model_copy(update={"provenance": None})
+    assessment = RelocationAssessment(_trip(relocation=True), rules, 2026, Decimal(60))
+
+    assert assessment.decision().source is None
+
+
+def test_a_tax_year_without_the_exemption_names_the_day() -> None:
+    """The stop is on the day of the transfer."""
+    rules = _rules_2026().model_copy(update={"relocation": None})
+    event = _trip(relocation=True)
+
+    with pytest.raises(MissingRuleError) as error:
+        relocation_assessment(event, rules, 2026, Decimal(60), None)
+
+    assert error.value.as_of == event.event_date
+
+
+def test_the_stop_for_the_family_names_the_capability() -> None:
+    """The dependants move and no CCNL terms are there."""
+    event = _trip(relocation=True, dependants=1)
+
+    with pytest.raises(MissingRuleError) as error:
+        family_daily(event, None, Decimal(60))
+
+    assert error.value.feature == "travel_allowance"
+
+
+@pytest.mark.parametrize(
+    ("changes", "hourly"),
+    [
+        pytest.param({"relocation": True}, True, id="transfer"),
+        pytest.param({}, False, id="trasferta"),
+        pytest.param({"relocation": True, "dependants": 1}, False, id="family"),
+    ],
+)
+def test_a_missing_fact_of_the_employer_names_the_day_of_the_event(
+    changes: dict[str, object], *, hourly: bool
+) -> None:
+    """A CCNL with a legacy section needs to know whether the employer is one."""
+    rules = cast("CcnlTravelAllowance", SimpleNamespace(legacy_section=object()))
+    terms = TravelTerms(
+        rules,
+        "x",
+        hourly=cast("HourlyTerms", SimpleNamespace(level_code="1")) if hourly else None,
+    )
+    event = _trip(**changes)
+    ask = (
+        partial(family_daily, event, terms, Decimal(60))
+        if "dependants" in changes
+        else partial(relocated, event, terms)
+    )
+
+    with pytest.raises(MissingRuleError) as error:
+        ask()
+
+    assert error.value.as_of == event.event_date
+
+
+def _months_of_half_and_one() -> TravelTerms:
+    clause = RelocationMonths(
+        family=Decimal(1), alone=Decimal("0.5"), lodged_share=Decimal("0.5")
+    )
+    rules = SimpleNamespace(relocation_share=None, relocation_months=clause)
+    stub = SimpleNamespace(
+        resolved=lambda _day: rules,
+        hourly=SimpleNamespace(level_code="1"),
+        monthly=lambda _base, _excluded: Decimal(1000),
+    )
+    return cast("TravelTerms", stub)
+
+
+def test_the_months_of_a_lodged_worker_are_reduced() -> None:
+    """Half a month of 1,000 alone, halved again by the lodging: 250."""
+    event = _trip(relocation=True, meals_lodging="one")
+    moved = relocated(event, _months_of_half_and_one())
+
+    assert moved.daily_amount == Decimal("250.00")
+
+
+def test_the_months_of_a_family_leave_no_family_to_add() -> None:
+    """A whole month with dependants, once."""
+    event = _trip(relocation=True, dependants=1, dependent_children=2)
+    moved = relocated(event, _months_of_half_and_one())
+
+    assert (moved.daily_amount, moved.dependants, moved.dependent_children) == (
+        Decimal("1000.00"),
+        0,
+        0,
+    )

@@ -319,3 +319,55 @@ def test_what_the_ccnl_takes_off_the_minimo(
     assert floor.hourly_minimum == Decimal(base) / 173
     assert piecework_in_premiums(terms, _DAY) == Decimal(base) * Decimal("0.05")
     assert rules.base_of(Decimal(10), None) == Decimal(10)
+
+
+def test_a_refused_event_names_the_capability_and_its_day() -> None:
+    """Without a piecework clause the error says which feature and which day."""
+    with pytest.raises(MissingRuleError) as error:
+        piecework_rules(_EVENT, HourlyTerms())
+
+    assert (error.value.feature, error.value.as_of) == ("piecework", _DAY)
+
+
+def test_an_apprentice_who_may_not_is_refused_on_the_event() -> None:
+    """The refusal names the event and the capability."""
+    with pytest.raises(InvalidInputError) as error:
+        piecework_rules(_EVENT, _terms(apprentice=True))
+
+    assert (error.value.field, error.value.feature) == ("PieceworkEvent", "piecework")
+
+
+def test_a_profit_stated_as_an_element_is_refused_as_an_event() -> None:
+    """Edilizia counts the profit in the percentages of the hours."""
+    with pytest.raises(InvalidInputError, match="IndividualElement") as error:
+        piecework_rules(_EVENT, _terms("edilizia-ance"))
+
+    assert (error.value.field, error.value.feature) == ("PieceworkEvent", "piecework")
+
+
+def test_a_missing_share_or_chain_names_the_capability_and_day() -> None:
+    """Both stops of the floor are about piecework on the day of the event."""
+    rules = _rules(minimum=_series("0.08"))
+    for event, terms in ((_EVENT, HourlyTerms()), (_SETTLING, _terms())):
+        with pytest.raises(MissingRuleError) as error:
+            piecework_floor(event, rules, terms)
+        assert (error.value.feature, error.value.as_of) == ("piecework", _DAY)
+
+
+def test_a_table_not_yet_in_force_names_the_capability() -> None:
+    """A share from October says nothing of September, floor and premium alike."""
+    rules = _rules(
+        minimum=_series("0.08", date(2026, 10, 1)), premium_role="cottimista"
+    )
+    with pytest.raises(MissingRuleError) as floor:
+        piecework_floor(_EVENT, rules, _terms())
+    work = load_ccnl("metalmeccanico-federmeccanica").work_rules
+    assert work is not None
+    ccnl = load_ccnl("metalmeccanico-federmeccanica").model_copy(
+        update={"work_rules": work.model_copy(update={"piecework": rules})}
+    )
+    with pytest.raises(MissingRuleError) as premium:
+        piecework_in_premiums(replace(_role_terms(), ccnl=ccnl), _DAY)
+
+    assert floor.value.feature == "piecework"
+    assert premium.value.feature == "piecework"

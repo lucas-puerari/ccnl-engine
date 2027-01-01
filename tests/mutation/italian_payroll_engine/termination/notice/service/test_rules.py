@@ -17,15 +17,24 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.service.rules import (
+    conventional_months,
     counted_service,
     per_year,
+    service_band,
 )
 from tests.mutation.italian_payroll_engine.termination.notice.test_handlers import (
     _march,
+)
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import (
+    _terms,
 )
 
 if TYPE_CHECKING:
@@ -141,3 +150,81 @@ def test_the_minimum_of_fourteen_months_of_service(
     )
 
     assert decisions[0] == ("notice_indemnity_due", Decimal(amount))
+
+
+def _of_level(**changes: object) -> NoticeBand:
+    facts: dict[str, object] = {
+        "levels": ("D",),
+        "causes": (TerminationCause.DISMISSAL,),
+        "months": 1,
+    }
+    return NoticeBand.model_validate(facts | changes)
+
+
+@pytest.mark.parametrize(
+    ("changes", "facts"),
+    [
+        (
+            {"grounds": (DismissalGround.CLOSURE,)},
+            {"ground": DismissalGround.CLOSURE},
+        ),
+        ({"weekly_hours_from": 25}, {"weekly_hours": Decimal(30)}),
+    ],
+    ids=["ground", "weekly_hours"],
+)
+def test_the_band_of_the_ground_and_of_the_hours_is_chosen(
+    changes: dict[str, object], facts: dict[str, object]
+) -> None:
+    """Two months for the stated fact, before the band of one month."""
+    rules = _rules("poste-italiane-k700").model_copy(
+        update={"bands": (_of_level(months=2, **changes), _of_level())}
+    )
+    terms = _terms(rules=rules, weekly_hours=facts.get("weekly_hours"))
+    ground = facts.get("ground")
+    assert ground is None or isinstance(ground, DismissalGround)
+
+    band, _ = service_band(terms, TerminationCause.DISMISSAL, date(2026, 1, 1), ground)
+
+    assert band is not None
+    assert band.months == 2
+
+
+def test_a_share_of_the_former_service_is_credited() -> None:
+    """60 months, 24 of them as operaio at half: 36 + 12 = 48."""
+    rules = _rules("poste-italiane-k700").model_copy(
+        update={
+            "bands": (_of_level(),),
+            "prior_operaio_shares": {"impiegato": Decimal("0.5")},
+        }
+    )
+    seniority = SeniorityFact(
+        months=60,
+        as_of=date(2026, 1, 1),
+        source=SenioritySource.EMPLOYER_RECORDS,
+        operaio_months=24,
+    )
+    terms = _terms(rules=rules, seniority=seniority, category=WorkerCategory.IMPIEGATO)
+
+    _, months = service_band(terms, TerminationCause.DISMISSAL, date(2026, 1, 1))
+
+    assert months == 48
+
+
+def test_conventional_seniority_under_a_ccnl_without_it_names_the_input() -> None:
+    """The refusal points at the stated months of the notice."""
+    rules = _rules("poste-italiane-k700")
+
+    with pytest.raises(InvalidInputError) as refused:
+        conventional_months(rules, 12)
+
+    assert (refused.value.field, refused.value.feature) == (
+        "NoticeIndemnityEvent.conventional_seniority_months",
+        "termination_notice",
+    )
+
+
+def test_whole_months_of_a_per_year_notice_replace_the_base_days() -> None:
+    """20 days a year for 36 months are 60 days: two months and no days."""
+    band = per_year(_BAND.model_copy(update={"days": 7}), 36, round_up=True)
+
+    assert (band.months, band.days) == (2, 0)

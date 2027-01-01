@@ -5,17 +5,22 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.compensation.models import AccrualComparison
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
 from italian_payroll_engine.extra_month.weight.rules import WindowWeight, window_weight
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _SCHEDULE = ExtraMonthSchedule(
     kind=ExtraMonthKind.THIRTEENTH,
@@ -175,3 +180,50 @@ def test_a_prior_of_the_first_day_of_the_window_counts() -> None:
     weight = window_weight(_cumulating, ((date.min, _FULL),), prior)
 
     assert weight.weighted == Decimal("2.1")
+
+
+def test_a_prior_day_before_the_last_of_a_month_counts_that_last_day() -> None:
+    """To 30 March weighs 2: 31 March and the nine months after at half."""
+    prior = (date(2026, 3, 30), Decimal(2))
+    ratios = ((date.min, _FULL), (date(2026, 3, 1), _HALF))
+
+    weight = window_weight(_year, ratios, prior)
+
+    assert weight.weighted == Decimal(2) + 10 * _HALF
+
+
+def _employed_to(
+    end: date, rule: MonthAccrualRule | None = None
+) -> Callable[[frozenset[date]], ExtraMonthAccrual]:
+    def accrual_of(outside: frozenset[date]) -> ExtraMonthAccrual:
+        employment = EmploymentPeriod(date(2026, 1, 1), end)
+        if rule is None:
+            return ExtraMonthAccrual.of(
+                _SCHEDULE, 2026, employment, non_accruing_days=outside
+            )
+        return ExtraMonthAccrual.of(
+            _SCHEDULE, 2026, employment, non_accruing_days=outside, rule=rule
+        )
+
+    return accrual_of
+
+
+def test_hours_that_change_after_the_end_do_not_weigh() -> None:
+    """Ended 20 March, half time from the 21st: three ratei at full time."""
+    ratios = ((date.min, _FULL), (date(2026, 3, 21), _HALF))
+
+    weight = window_weight(_employed_to(date(2026, 3, 20)), ratios)
+
+    assert weight == WindowWeight(Decimal(3), Decimal(3))
+
+
+def test_the_single_day_of_the_last_month_weighs_at_its_hours() -> None:
+    """Days accrue 12/365: 90 at full time, 1 April at half."""
+    rule = MonthAccrualRule(
+        min_days=None, comparison=AccrualComparison.SERVICE_DAYS_365
+    )
+    ratios = ((date.min, _FULL), (date(2026, 4, 1), _HALF))
+
+    weight = window_weight(_employed_to(date(2026, 4, 1), rule), ratios)
+
+    assert round(weight.weighted, 10) == round(Decimal("90.5") * 12 / 365, 10)

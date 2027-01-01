@@ -126,6 +126,7 @@ def commercio_run(
     its own the service counts from the hire of its ``employment_period``.
     An ``opening`` in it is the closing state of the run before.
     ``facts`` states the other facts of the month beside the events.
+    A ``payment_date`` in ``worker`` replaces the 27th of ``month``.
 
     Returns:
         The result of the run, the regular one of ``month`` by default.
@@ -143,6 +144,7 @@ def commercio_run(
         roles=frozenset(),
     )
     opening = worker.pop("opening", None)
+    paid_on = worker.pop("payment_date", None)
     period = worker.get("employment_period")
     if isinstance(period, EmploymentPeriod):
         worker.setdefault(
@@ -152,7 +154,9 @@ def commercio_run(
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=run or PayrollRun.regular(2026, month),
-            payment_date=date(2026, month, 27),
+            payment_date=paid_on
+            if isinstance(paid_on, date)
+            else date(2026, month, 27),
             employment=replace(base, **worker),  # type: ignore[arg-type]
             employer=employer or EmployerProfile(headcount=Headcount(20)),
             facts=replace(facts or PeriodFacts(), events=events),

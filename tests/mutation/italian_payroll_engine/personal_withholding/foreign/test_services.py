@@ -16,7 +16,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 
-def _ctx(*, rule: bool, abroad: bool, kind: RunKind) -> RunContext:
+def _ctx(
+    *,
+    rule: bool,
+    abroad: bool,
+    kind: RunKind,
+    monthly: Decimal | None = Decimal("120.00"),
+) -> RunContext:
     """Set only the overseas salary facts read by the rule.
 
     Returns:
@@ -33,7 +39,7 @@ def _ctx(*, rule: bool, abroad: bool, kind: RunKind) -> RunContext:
                 )
             ),
             request=SimpleNamespace(
-                foreign_service=abroad, foreign_iis_monthly=Decimal("120.00")
+                foreign_service=abroad, foreign_iis_monthly=monthly
             ),
             run_kind=kind,
         ),
@@ -46,6 +52,12 @@ def test_deduction_requires_overseas_service_and_rule() -> None:
     assert not _applies(_ctx(rule=False, abroad=True, kind=RunKind.REGULAR))
     assert not _applies(_ctx(rule=True, abroad=False, kind=RunKind.REGULAR))
     assert not _applies(_ctx(rule=True, abroad=True, kind=RunKind.THIRTEENTH))
+
+
+def test_missing_amount_defaults_to_zero() -> None:
+    """An applicable clause without a declared amount has no reduction yet."""
+    ctx = _ctx(rule=True, abroad=True, kind=RunKind.REGULAR, monthly=None)
+    assert foreign_salary_due(ctx) == Decimal(0)
 
 
 def test_declared_amount_is_not_reversed() -> None:
