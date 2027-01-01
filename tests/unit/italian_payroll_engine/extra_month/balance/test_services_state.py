@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -9,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.balance.services import run_windows
@@ -86,3 +88,28 @@ def test_the_month_the_employment_ends_leaves_no_window(
 
     assert windows is not None
     assert sorted(w.kind.value for w in windows) == sorted(kinds)
+
+
+def test_a_regular_run_does_not_carry_a_previously_paid_window() -> None:
+    """After the July fourteenth, August tracks only December and next July."""
+    state = PeriodState.zero()
+    state = replace(
+        state,
+        accrual=replace(
+            state.accrual,
+            extra_month_windows=(_14TH,),
+            competence_runs=(PayrollRunId(2026, 7, RunKind.FOURTEENTH),),
+        ),
+    )
+    context = settlement_context(
+        month=8,
+        ccnl_id="commercio-confcommercio",
+        employment_period=None,
+        opening_state=state,
+    )
+    windows = run_windows(context)
+    assert windows is not None
+    assert [(w.kind, w.payment_year) for w in windows] == [
+        (ExtraMonthKind.THIRTEENTH, 2026),
+        (ExtraMonthKind.FOURTEENTH, 2027),
+    ]
