@@ -34,6 +34,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -365,7 +366,10 @@ def test_a_holiday_not_yet_in_force_is_no_day() -> None:
 
 def test_the_ferie_skip_the_sundays_and_the_holidays() -> None:
     """Three days from Saturday 30 May: 30 May, 1 June, 3 June."""
-    found = ferie_dates([_ferie(date(2026, 5, 30), "3"), "x"], load_national_holidays())
+    other_leave = LeaveTakenEvent(date(2026, 5, 29), LeaveBucket.ROL, Decimal(1))
+    found = ferie_dates(
+        [other_leave, _ferie(date(2026, 5, 30), "3"), "x"], load_national_holidays()
+    )
     assert found == {date(2026, 5, 30), date(2026, 6, 1), date(2026, 6, 3)}
 
 
@@ -396,3 +400,51 @@ def test_the_notice_names_the_days_not_taken_as_rest() -> None:
     both = _ctx(6, holidays_as_permit=("06-29", "corpus_domini"))
     assert former_day_issue(both, _NAMED, "sunday") is None
     assert former_day_issue(_ctx(7), _NAMED, "sunday") is None
+
+
+def test_former_days_on_request_require_work_on_that_date() -> None:
+    """Work on 4 June makes Corpus Domini payable; 29 June remains unclaimed."""
+    clause = _clause(former_days=_FORMER, former_days_on_request=True)
+    worked = HolidayWorkEvent(_CORPUS[1], hours=_EIGHT)
+    ctx = _ctx(6, worked, clause=clause)
+    assert _further(ctx) == [_CORPUS]
+    assert former_day_issue(ctx, clause, "sunday") is None
+
+
+@pytest.mark.parametrize("consume", [True, False])
+def test_holidays_at_both_month_edges_and_in_sickness(*, consume: bool) -> None:
+    """Three days from 1 June reach 4 June only when holidays extend leave."""
+    dates = (1, 2, 4, 15, 30)
+    calendar = load_national_holidays().model_copy(
+        update={
+            "holidays": tuple(
+                NationalHoliday(
+                    day=f"06-{day:02d}", name="Holiday", provenance=_NAMED.provenance
+                )
+                for day in dates
+            )
+        }
+    )
+    clause = _clause(
+        holidays=tuple(f"06-{day:02d}" for day in dates),
+        paid_in_ferie=True,
+        paid_in_sickness=True,
+        ferie_holidays_consume_days=consume,
+    )
+    ctx = _ctx(
+        6,
+        _sick(date(2026, 6, 15), date(2026, 6, 15)),
+        _ferie(date(2026, 6, 1), "3"),
+        _ferie(date(2026, 6, 30), "1"),
+        clause=clause,
+        calendar=calendar,
+    )
+    paid = (1, 2, 15, 30) if consume else (1, 2, 4, 15, 30)
+    assert sorted(_further(ctx)) == [
+        (f"06-{day:02d}", date(2026, 6, day)) for day in paid
+    ]
+
+
+def test_a_former_day_on_the_first_of_next_month_is_not_paid() -> None:
+    """A 1 July former holiday does not belong to June's payroll."""
+    assert _further(_ctx(6, clause=_clause(former_days=("07-01",)))) == []

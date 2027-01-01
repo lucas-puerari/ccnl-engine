@@ -12,6 +12,7 @@ from italian_payroll_engine.working_time.inputs import (
     HolidayWorkKind,
     NightShiftEvent,
     OvertimeEvent,
+    OvertimeKind,
     ShiftKind,
     ShiftWorkEvent,
 )
@@ -31,7 +32,13 @@ from italian_payroll_engine.working_time.inputs import (
             "overtime",
         ),
         (OvertimeEvent, {"banked": 1}, "banked", "overtime"),
+        (OvertimeEvent, {"kind": "bad"}, "kind", "overtime"),
         (NightShiftEvent, {"before_22": 1}, "before_22", "night_shift"),
+        (NightShiftEvent, {"regular": 1}, "regular", "night_shift"),
+        (NightShiftEvent, {"third_shift_week": 1}, "third_shift_week", "night_shift"),
+        (HolidayWorkEvent, {"regular": 1}, "regular", "holiday_work"),
+        (HolidayWorkEvent, {"third_shift_week": 1}, "third_shift_week", "holiday_work"),
+        (ShiftWorkEvent, {"regular": 1}, "regular", "shift_work"),
         (HolidayWorkEvent, {"kind": "bad"}, "kind", "holiday_work"),
         (
             HolidayWorkEvent,
@@ -57,12 +64,13 @@ def test_invalid_event_fields(
 @pytest.mark.parametrize(
     ("event", "kind", "expected"),
     [
+        (OvertimeEvent, "night", OvertimeKind.NIGHT),
         (HolidayWorkEvent, "sunday", HolidayWorkKind.SUNDAY),
         (ShiftWorkEvent, "day", ShiftKind.DAY),
     ],
 )
 def test_kind_strings_are_normalized(
-    event: type[Any], kind: str, expected: HolidayWorkKind | ShiftKind
+    event: type[Any], kind: str, expected: HolidayWorkKind | OvertimeKind | ShiftKind
 ) -> None:
     """Accepted string kinds are stored as enum members."""
     result = event(event_date=date(2025, 1, 1), hours=Decimal(1), kind=kind)

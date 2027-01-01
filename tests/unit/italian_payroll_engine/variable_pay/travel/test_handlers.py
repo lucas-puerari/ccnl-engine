@@ -247,6 +247,17 @@ def test_the_decision_records_every_fact_of_the_block() -> None:
         }
 
 
+def test_unreimbursed_receipt_day_is_still_counted_in_the_decision() -> None:
+    """One receipt day pays €0; two daily rates yield 2 x (€60 - €46.48) taxable."""
+    assessment = TravelAllowanceAssessment(
+        _trip(), _RULES, 2026, receipts=(1, Decimal(0))
+    )
+    decision = assessment.decision()
+    assert decision.inputs["receipt_days"] == "1"
+    assert decision.inputs["daily_refund"] == Decimal(0)
+    assert decision.amount == Decimal("27.04")
+
+
 def test_caps_without_a_ruleset_are_versioned_by_the_tax_year() -> None:
     """Caps given without a ruleset cite the feature and the tax year."""
     rules = _RULES.model_copy(update={"ruleset": None, "provenance": None})

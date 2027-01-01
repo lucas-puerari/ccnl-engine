@@ -61,3 +61,9 @@ def test_cigo_activity_is_only_defaulted_when_the_agreement_says_which(
     assert issue.blocks is blocks
     assert words in issue.message
     assert "state EmployerProfile.activity" in issue.message
+    if blocks:
+        assert issue.message == (
+            "the employer may owe an activity-dependent CIGO contribution; "
+            "the sector rate shown does not include that difference: "
+            "state EmployerProfile.activity"
+        )

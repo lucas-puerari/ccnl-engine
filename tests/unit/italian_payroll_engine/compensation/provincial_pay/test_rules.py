@@ -165,3 +165,38 @@ def test_restatement_after_the_june_raise(since: date, stale: bool) -> None:
         in issue.message
     )
     assert "its amount is the excess over another minimo" in issue.message
+
+
+def _element(code: str, since: date) -> SecondLevelElement:
+    return SecondLevelElement(
+        code,
+        Decimal(100),
+        SecondLevelAgreement.TERRITORIAL,
+        since,
+        levels=("Area2",),
+    )
+
+
+def test_an_element_of_the_level_in_force_answers() -> None:
+    """Stated for Area2 from the June raise: nothing is asked in July."""
+    assert provincial_wage_issue(_run(7, elements=(_element("cpl", _JUNE),))) is None
+
+
+def test_the_outdated_request_names_every_element() -> None:
+    """Both were stated before the raise of 1 June."""
+    elements = (_element("cpl", _JANUARY), _element("edr", _JANUARY))
+
+    issue = provincial_wage_issue(_run(7, elements=elements))
+
+    assert issue is not None
+    assert "moved on 2026-06-01 and cpl, edr is in force" in issue.message
+
+
+def test_the_unstated_request_says_where_the_pay_comes_from() -> None:
+    """The CCNL sets the floor, the contratto provinciale the pay."""
+    issue = provincial_wage_issue(_run())
+
+    assert issue is not None
+    assert issue.message.startswith(
+        "the CCNL leaves the pay to the contratto provinciale and sets only its floor: "
+    )

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import locale
 import zipfile
 from typing import TYPE_CHECKING
 
@@ -36,6 +37,24 @@ def test_compressed_resource_is_preferred(tmp_path: Path) -> None:
         bundle.writestr("sample.json.gz", gzip.compress('"città"'.encode()))
     with zipfile.ZipFile(archive) as bundle:
         assert loaders.read_bundled(zipfile.Path(bundle), "sample.json") == '"città"'
+
+
+def test_plain_resource_is_utf8_in_the_c_locale(tmp_path: Path) -> None:
+    """An unpacked UTF-8 resource does not depend on the machine's locale."""
+    (tmp_path / "sample.json").write_bytes('"città"'.encode())
+    previous = locale.setlocale(locale.LC_CTYPE)
+    try:
+        locale.setlocale(locale.LC_CTYPE, "C")
+        assert loaders.read_bundled(tmp_path, "sample.json") == '"città"'
+    finally:
+        locale.setlocale(locale.LC_CTYPE, previous)
+
+
+def test_manifest_refuses_an_unlisted_resource() -> None:
+    """A resource not registered with the bundle is identified by its full path."""
+    with pytest.raises(FileNotFoundError) as caught:
+        loaders.read_resource(_PATH)
+    assert str(caught.value) == f"the knowledge manifest lists no resource {_PATH!r}"
 
 
 def test_verification_cache_is_keyed_by_path_and_hash(
