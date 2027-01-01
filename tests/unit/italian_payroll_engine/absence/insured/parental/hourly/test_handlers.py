@@ -41,7 +41,7 @@ from italian_payroll_engine.events import (
     LeaveHours,
     ParentalLeaveTaken,
 )
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
@@ -214,6 +214,21 @@ def test_university_deducts_the_daily_quota_for_the_share_of_day() -> None:
         ctx,
     )
     assert deduction == (D("2132.25") / 30 / 2).quantize(D(".01"))
+
+
+def test_university_scales_the_equivalent_day_for_part_time() -> None:
+    """Art. 102: a half-time employee has a three-hour equivalent day, not six."""
+    req = replace(
+        _req(
+            3,
+            slug="universita-aran",
+            level="COLLABORATORE",
+            category=WorkerCategory.IMPIEGATO,
+        ),
+        weekly_hours=WeeklyHours(D(18)),
+        full_time_weekly_hours=WeeklyHours(D(36)),
+    )
+    assert _day_hours(_leave(2), present(event_context(req).insured)) == D(3)
 
 
 def test_standard_only_supplement_excludes_single_parent() -> None:
