@@ -5,19 +5,29 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from functools import partial
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
-from italian_payroll_engine.severance.provision.models import checked_quotas
+from italian_payroll_engine.severance.provision.models import (
+    checked_quotas,
+    quotas_with,
+)
 from tests.unit.italian_payroll_engine.refusals import assert_refused
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def test_valid_balance_keeps_its_values() -> None:
     """A balance in cents at 31 December of a year is accepted."""
     balance = TfrFundBalance(2025, Decimal("12345.67"))
     assert (balance.year, balance.amount) == (2025, Decimal("12345.67"))
+    boundary = TfrFundBalance(1900, Decimal(50), Decimal(50), Decimal(20), Decimal(20))
+    assert boundary.revaluations == Decimal(50)
+    assert boundary.advances_taxable == Decimal(20)
 
 
 @pytest.mark.parametrize(
@@ -35,6 +45,7 @@ def test_invalid_balance_is_rejected(year: object, amount: object, field: str) -
     with pytest.raises(InvalidInputError) as raised:
         TfrFundBalance(year, amount)  # type: ignore[arg-type]
     assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
 
 
 def test_a_balance_states_its_revaluations_and_advances() -> None:
@@ -58,10 +69,12 @@ def test_invalid_revaluations_or_advances_are_rejected(
     with pytest.raises(InvalidInputError) as raised:
         TfrFundBalance(2025, Decimal("100.00"), revaluations, advances)
     assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
 
 
 def test_quotas_of_a_year_add_up_signed() -> None:
     """An adjustment run that lowers the TFR base posts a negative quota."""
+    assert TfrQuotaYtd(1970, Decimal("-0.01")).amount == Decimal("-0.01")
     quotas = TfrQuotaYtd(2026).plus(Decimal("163.03")).plus(Decimal("-3.03"))
     assert quotas == TfrQuotaYtd(2026, Decimal("160.00"))
 
@@ -70,6 +83,7 @@ def test_quotas_of_a_year_add_up_signed() -> None:
     ("year", "amount", "field"),
     [
         (1969, Decimal(0), "TfrQuotaYtd.year"),
+        (10000, Decimal(0), "TfrQuotaYtd.year"),
         (2026, Decimal("1.001"), "TfrQuotaYtd.amount"),
         (2026, 1, "TfrQuotaYtd.amount"),
     ],
@@ -79,6 +93,7 @@ def test_invalid_quotas_are_rejected(year: object, amount: object, field: str) -
     with pytest.raises(InvalidInputError) as raised:
         TfrQuotaYtd(year, amount)  # type: ignore[arg-type]
     assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
 
 
 def test_the_advances_of_a_year_add_up_apart_from_its_quotas() -> None:
@@ -109,6 +124,7 @@ def test_invalid_advances_of_a_year_are_rejected(advances: object) -> None:
         TfrQuotaYtd(2026, Decimal(0), advances)  # type: ignore[arg-type]
     assert raised.value.field is not None
     assert raised.value.field.startswith("TfrQuotaYtd.advances")
+    assert raised.value.feature == "employment_facts"
 
 
 @pytest.mark.parametrize(
@@ -127,6 +143,7 @@ def test_an_invalid_advance_paid_is_rejected(
     with pytest.raises(InvalidInputError) as raised:
         TfrAdvancePaid(day, amount)  # type: ignore[arg-type]
     assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
 
 
 @pytest.mark.parametrize("name", ["taxable", "tax"])
@@ -152,3 +169,91 @@ def test_quotas_out_of_year_order_list_their_years() -> None:
         "State.tfr_quotas",
         "employment_facts",
     )
+
+
+@pytest.mark.parametrize(
+    ("value", "field"),
+    [
+        (None, "State.tfr_quotas"),
+        ((1,), "State.tfr_quotas[0]"),
+    ],
+)
+def test_checked_quotas_rejects_invalid_collection(value: object, field: str) -> None:
+    """The collection and each item carry their field and feature."""
+    with pytest.raises(InvalidInputError) as raised:
+        checked_quotas(value, "State.tfr_quotas", None)
+    assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
+
+
+@pytest.mark.parametrize("year", [1969, 10000, "2020"])
+def test_checked_quotas_rejects_invalid_known_from(year: object) -> None:
+    """The first fully known year is an integer from 1970 through 9999."""
+    with pytest.raises(InvalidInputError) as raised:
+        checked_quotas((), "State.tfr_quotas", year)
+    assert raised.value.field == "State.tfr_quotas_known_from"
+    assert raised.value.feature == "employment_facts"
+
+
+@pytest.mark.parametrize("year", [1970, 9999])
+def test_checked_quotas_accepts_boundary_known_from(year: int) -> None:
+    """Both endpoints are included."""
+    assert checked_quotas((), "State.tfr_quotas", year) == ()
+
+
+def test_quotas_with_retains_new_advances() -> None:
+    """A run adds its advances as well as its quota to the existing year."""
+    advance = TfrAdvancePaid(date(2026, 2, 1), Decimal(5))
+    assert quotas_with(
+        (TfrQuotaYtd(2026, Decimal(10)),), 2026, Decimal(2), (advance,)
+    ) == (TfrQuotaYtd(2026, Decimal(12), (advance,)),)
+
+
+@pytest.mark.parametrize(
+    ("construct", "field", "expected", "value"),
+    [
+        (
+            lambda: TfrFundBalance(2025, Decimal("1.001")),
+            "TfrFundBalance.amount",
+            "an amount with at most two decimals",
+            "Decimal('1.001')",
+        ),
+        (
+            lambda: TfrFundBalance(2025, Decimal(1), revaluations=Decimal(2)),
+            "TfrFundBalance.revaluations",
+            "an amount within the fund (1)",
+            "Decimal('2')",
+        ),
+        (
+            lambda: TfrFundBalance(
+                2025, Decimal(1), advances=Decimal(1), advances_taxable=Decimal(2)
+            ),
+            "TfrFundBalance.advances_taxable",
+            "an amount within the advances (1)",
+            "Decimal('2')",
+        ),
+        (
+            lambda: TfrAdvancePaid(date(2025, 1, 1), Decimal(1), taxable=Decimal(2)),
+            "TfrAdvancePaid.taxable",
+            "an amount within the advance (1)",
+            "Decimal('2')",
+        ),
+        (
+            lambda: TfrQuotaYtd(
+                2025, advances=(TfrAdvancePaid(date(2024, 1, 1), Decimal(1)),)
+            ),
+            "TfrQuotaYtd.advances",
+            "advances paid in 2025",
+            "TfrAdvancePaid(",
+        ),
+    ],
+)
+def test_refusals_describe_the_invalid_value(
+    construct: Callable[[], object], field: str, expected: str, value: str
+) -> None:
+    """Refusals identify the constraint, offending value, field and feature."""
+    with pytest.raises(InvalidInputError) as raised:
+        construct()
+    assert raised.value.field == field
+    assert raised.value.feature == "employment_facts"
+    assert f"must be {expected}; got {value}" in str(raised.value)
