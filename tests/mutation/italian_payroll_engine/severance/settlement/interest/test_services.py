@@ -10,11 +10,13 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import TerminationTFREvent
 from italian_payroll_engine.inputs import TfrAdvancePaid, TfrQuotaYtd
 from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from tests.knowledge.italian_payroll_engine.termination.test_commercio_end_of_employment_text import (  # noqa: E501
     interest,
     settled,
@@ -25,10 +27,23 @@ from tests.mutation.italian_payroll_engine.severance.settlement.test_services_wi
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.agreement.models import CCNL
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 
 _LATE = date(2026, 6, 14)
+
+
+class _NoCcnlRuleset(BundledKnowledgeRepository):
+    """The bundled data with the ruleset of the CCNLs left unstated."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the bundled CCNL without its ruleset identity.
+
+        Returns:
+            The CCNL, with no ruleset.
+        """
+        return super().load_ccnl(ccnl_id).model_copy(update={"ruleset": None})
 
 
 def _reasons(result: PeriodResult) -> list[str]:
@@ -147,3 +162,52 @@ def test_the_rate_is_a_fraction(rate: str) -> None:
     with pytest.raises(InvalidInputError) as e:
         TerminationTFREvent(date(2026, 3, 31), official_rate=Decimal(rate))
     assert e.value.field == "TerminationTFREvent.official_rate"
+
+
+def test_the_interest_is_one_payment_posted_to_the_tfr_settlement() -> None:
+    """One payment of 14.79, and its entries carry the TFR settlement policy."""
+    result = settled(_LATE, "0.02")
+    (item,) = (i for i in result.pay_items if i.item_id.startswith("tfr_interest"))
+    assert item.quantity == Decimal(1)
+    entries = [e for e in result.ledger_entries if e.source_item_id == item.item_id]
+    assert entries
+    assert {e.policy_decision_id for e in entries} == {"it/tfr/settlement"}
+
+
+def test_the_interest_is_taxed_at_the_average_rate_of_the_tfr() -> None:
+    """20,270.13 x 4% x 30 / 365 = 66.64; the TFR of 5,084.81 on 19,709.87 is 25.80%.
+
+    The event states no separate rate, so the run taxes the interest at the
+    rate it computed for the TFR: 66.64 x 25.80% = 17.19.
+    """
+    result = _run(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        events=(TerminationTFREvent(date(2026, 1, 31), official_rate=Decimal("0.02")),),
+        payment_date=date(2026, 4, 16),
+    )
+    (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
+    assert decision.amount == Decimal("66.64")
+    assert decision.inputs["separate_tax"] == Decimal("17.19")
+
+
+def test_the_decision_names_the_ruleset_of_the_ccnl() -> None:
+    """The rule version of the late interest is the ruleset of the CCNL."""
+    ruleset = load_ccnl("commercio-confcommercio").ruleset
+    assert ruleset is not None
+    result = settled(_LATE, "0.02")
+    (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
+    assert decision.rule_version == ruleset.version
+
+
+def test_the_decision_names_the_tax_year_without_a_ccnl_ruleset() -> None:
+    """Without a ruleset for the CCNL, the rule version is the fiscal year: 2026."""
+    result = _run(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        events=(TerminationTFREvent(date(2026, 1, 31), official_rate=Decimal("0.02")),),
+        payment_date=date(2026, 4, 16),
+        repo=_NoCcnlRuleset(),
+    )
+    (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
+    assert decision.rule_version == "2026"
