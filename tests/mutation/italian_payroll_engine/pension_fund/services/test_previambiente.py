@@ -203,3 +203,37 @@ def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
         current_year=employment_only(),
     )
     assert _entry(result, "pension_fund_employer") == Decimal("116.64")
+
+
+@pytest.mark.parametrize(
+    ("converted", "employer", "seniority"), [(True, "65.27", 0), (False, "15.00", 1)]
+)
+def test_a_member_by_the_tfr_alone_keeps_the_converted_increment(
+    converted: bool, employer: str, seniority: int
+) -> None:
+    """Lett. A bis c. 5: the increment out of the pay goes whole to the fund.
+
+    Hired in March 2022, one increment of three years: 50.27 with the 15.00
+    owed to who pays no contribution; without the choice it stays in the pay.
+    """
+    since = date(2022, 3, 1)
+    employment = Employment(
+        ccnl_id=_SLUG,
+        level_code="Q",
+        seniority=SeniorityFact.since(since, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(since),
+        pension_fund=PensionFundEnrolment(
+            "PREVIAMBIENTE",
+            Decimal(0),
+            tfr_to_fund=True,
+            seniority_to_fund=converted,
+        ),
+        contract_type=Permanent(),
+    )
+    result = regular_period(
+        employment=employment, month=3, current_year=employment_only()
+    )
+    assert _entry(result, "pension_fund_employer") == Decimal(employer)
+    assert _entry(result, "pension_fund_employee") == 0
+    paid = [i for i in result.pay_items if "seniority" in i.item_id]
+    assert len(paid) == seniority

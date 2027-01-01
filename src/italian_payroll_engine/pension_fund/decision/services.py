@@ -78,7 +78,8 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     converted the seniority increments adds their amount, whole, to the
     fixed amount of an enrolled worker; one who confers the TFR alone owes
     no contribution of either side and no fixed amount (``tfr_only``), save
-    the increments a fund converts by rule (``hired_from``).
+    the increments converted: they left the pay and the employer owes them to
+    the fund whatever the worker contributes (Previambiente art. 65 A bis).
 
     Args:
         ctx: Context of the run.
@@ -112,17 +113,14 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
     terms = beside_compulsory(ctx, with_fee(ctx, enrolment, terms))
-    converted = converted_seniority(ctx)
+    fixed = converted_seniority(ctx)
     if not enrolment.tfr_only:
-        fixed = terms.enrolled_monthly + converted
+        fixed += terms.enrolled_monthly
         return replace(terms, enrolled_monthly=fixed_share(ctx, terms.fund, fixed))
-    rule = terms.fund.seniority_conversion
-    by_rule = rule is not None and rule.hired_from is not None
-    fixed = fixed_share(ctx, terms.fund, converted) if by_rule else _ZERO
     return replace(
         terms,
         employer_rate=_ZERO,
-        enrolled_monthly=fixed,
+        enrolled_monthly=fixed_share(ctx, terms.fund, fixed),
         young_member_unknown=False,
         pre_1996_unknown=False,
         erc_unknown=False,
