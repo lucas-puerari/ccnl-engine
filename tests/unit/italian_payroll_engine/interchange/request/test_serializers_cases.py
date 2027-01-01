@@ -1,6 +1,7 @@
 """Request deserialization reports rejected values and envelopes."""
 
 import json
+from dataclasses import fields
 from datetime import date
 from decimal import Decimal
 
@@ -56,3 +57,32 @@ def test_wrong_kind_error_names_the_subject_and_the_expected_kind() -> None:
         )
     assert caught.value.feature == "request_json"
     assert str(caught.value) == "cannot read the request: not a PeriodInput"
+
+
+def test_invalid_json_reports_the_request_feature() -> None:
+    """An unreadable envelope identifies the request JSON feature."""
+    with pytest.raises(InvalidInputError) as caught:
+        read_request("not JSON", PeriodInput)
+    assert caught.value.feature == "request_json"
+
+
+def test_invalid_tree_reports_the_request_feature() -> None:
+    """A malformed tagged tree identifies the request JSON feature."""
+    text = '{"schema_version": 2, "request": {"$type": "PeriodInput", "fields": []}}'
+    _, errors = read_request(text, PeriodInput)
+    assert len(errors) == 1
+    assert errors[0].feature == "request_json"
+
+
+def test_unregistered_request_subclass_cannot_be_serialized() -> None:
+    """A request type outside the closed registry cannot be read back."""
+
+    class CustomPeriodInput(PeriodInput):
+        """A valid period input with an unregistered concrete type."""
+
+    request = _period_input(Permanent(), ())
+    custom = CustomPeriodInput(**{
+        f.name: getattr(request, f.name) for f in fields(request) if f.init
+    })
+    with pytest.raises(TypeError, match="not a registered type"):
+        request_to_json(custom)
