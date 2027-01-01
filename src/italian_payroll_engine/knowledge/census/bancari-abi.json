@@ -2318,6 +2318,21 @@
       "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto': documented costs after exit, not wages; no per diem."
     },
     {
+      "id": "relocation_allowance_employee_requested_move_expenses",
+      "institute": "relocation_allowance",
+      "variant": "employee_requested_move_expenses",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 c. 13 and 119 c. 14, signed PDF pp. 237, 283"
+      },
+      "discriminant": "employee_requested_move_expenses",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 c. 13 and 119 c. 14, signed PDF pp. 237, 283: “rimborso totale o parziale delle spese effettivamente sostenute”. For a worker-requested move the normal transfer package does not apply; on proven need the employer settles the documented costs in full or in part. This is a receipt settlement, not a diaria or lump sum, and sets no calculated wage amount."
+    },
+    {
       "id": "relocation_allowance_employer_supplied_housing",
       "institute": "relocation_allowance",
       "variant": "employer_supplied_housing",
