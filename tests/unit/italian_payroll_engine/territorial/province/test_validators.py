@@ -43,7 +43,10 @@ def test_a_province_code_or_none_is_accepted(code: str | None) -> None:
 def test_rejected_codes_report_the_field_and_owning_feature(
     code: str | int, field: str, feature: str, message: str
 ) -> None:
-    """Both malformed strings and wrong types keep the caller's error context."""
+    """Both malformed strings and wrong types keep the caller's error context.
+
+    A region code, a lower-case sigla or a bare sigla is not a province.
+    """
     validate = (
         partial(PeriodFacts, work_province=cast("str", code))
         if field == "PeriodFacts.work_province"
@@ -53,3 +56,9 @@ def test_rejected_codes_report_the_field_and_owning_feature(
         validate()
     assert info.value.field == field
     assert info.value.feature == feature
+
+
+def test_a_non_string_code_raises() -> None:
+    """The code is a string."""
+    with pytest.raises(InvalidInputError, match="work_province"):
+        check_province_code(12)  # type: ignore[arg-type]

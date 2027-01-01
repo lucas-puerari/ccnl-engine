@@ -184,7 +184,10 @@ def test_a_year_without_the_wage_leaves_its_segment_unpaid() -> None:
 def test_the_wage_of_each_year_counts_its_own_days(
     new_year_wage: Decimal | None, use_calendar: bool, expected: Decimal | None
 ) -> None:
-    """Count payable days from Monday 28 December to Saturday 2 January."""
+    """Count payable days from Monday 28 December to Saturday 2 January.
+
+    Without a holiday calendar 4 x 80 + 2 x 90 = 500.
+    """
     segment = SickDaySegment(
         date(2026, 12, 28),
         date(2027, 1, 2),

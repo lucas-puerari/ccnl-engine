@@ -63,7 +63,11 @@ def test_held_tfr_adds_the_company_accrual_and_the_treasury_fund() -> None:
     ],
 )
 def test_an_indemnity_settles_only_the_notice(kind: str, amount: str) -> None:
-    """An indemnity posting marks the notice paid, not the TFR settled."""
+    """An indemnity posting marks the notice paid, not the TFR settled.
+
+    So does the indemnity of a fixed-term contract ended early, or of a
+    resignation.
+    """
     entries = (_entry(AccountKind.CASH_EARNINGS, amount, pay_item_kind=kind),)
 
     state = settled(TerminationState(), _RUN, entries)

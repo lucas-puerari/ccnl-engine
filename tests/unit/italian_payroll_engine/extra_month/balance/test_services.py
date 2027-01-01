@@ -309,7 +309,7 @@ def test_a_month_the_maternity_leave_alone_accrues_is_paid_at_the_share(
     suspended: frozenset[date],
     employment: EmploymentPeriod | None,
 ) -> None:
-    """ANASTE pays 20%, including when May 1 is needed to reach 15 days."""
+    """ANASTE art. 45 c. 23: 20%, also when May 1 is needed to reach 15 days."""
     assert _leave_factor(leave, suspended, employment_period=employment) == Decimal(
         "0.2"
     )

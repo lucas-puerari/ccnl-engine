@@ -157,7 +157,10 @@ def test_what_goes_with_the_tariffs(
 def test_what_is_refused_says_what_to_state(
     facts: dict[str, object], field: str, words: str
 ) -> None:
-    """The field, and what stands for it."""
+    """The field, and what stands for it.
+
+    Art. 54 point 5 a) names the operai.
+    """
     request = _request(**facts)
     with pytest.raises(InvalidInputError, match=words) as raised:
         check_home_worker(request, request.category)
