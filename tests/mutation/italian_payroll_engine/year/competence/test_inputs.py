@@ -24,12 +24,6 @@ def test_non_date_rejection_identifies_field_and_feature() -> None:
         _a_date(123, "payment_dates[1]")
     assert error.value.field == "payment_dates[1]"
     assert error.value.feature == "competence_year_plan"
-
-
-def test_non_date_rejection_describes_expected_and_received_values() -> None:
-    """The date validator explains the required type and the rejected value."""
-    with pytest.raises(InvalidInputError) as error:
-        _a_date(123, "payment_dates[1]")
     assert str(error.value) == (
         "payment_dates[1] must be a date (not a datetime); got 123"
     )

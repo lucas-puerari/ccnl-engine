@@ -162,6 +162,7 @@ def test_an_added_band_per_hour_pays_the_hours() -> None:
     pay = added_supplement(event, _terms(frozenset(), per_hour=True))
     assert pay is not None
     assert pay.amount == Decimal("95.60")
+    assert (pay.rate, pay.hours) == (Decimal("11.95"), Decimal(8))
 
 
 def _by_service() -> HourlyTerms:
@@ -200,16 +201,6 @@ def test_the_pay_by_the_turn_records_the_rate_and_the_turns() -> None:
 
     assert pay is not None
     assert (pay.rate, pay.hours) == (Decimal("11.95"), Decimal(2))
-
-
-def test_the_pay_by_the_hour_records_the_rate_and_the_hours() -> None:
-    """The decision shows 8 hours at 11,95."""
-    event = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT)
-
-    pay = added_supplement(event, _terms(frozenset(), per_hour=True))
-
-    assert pay is not None
-    assert (pay.rate, pay.hours) == (Decimal("11.95"), Decimal(8))
 
 
 @pytest.mark.parametrize(

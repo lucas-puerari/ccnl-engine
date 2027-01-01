@@ -30,7 +30,7 @@ from italian_payroll_engine.sickness.indemnity.models import (
     SickPayCoverage,
 )
 from italian_payroll_engine.sickness.issue.daily_share.rules import reference_issues
-from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
 from italian_payroll_engine.sickness.pay.reference.rules import (
     reference_wage_days,
@@ -104,7 +104,10 @@ def test_the_bundle_rule_of_the_operai() -> None:
 
 
 def test_a_permanent_operaio_takes_80_percent_less_the_advanced_share() -> None:
-    """192.00 on the waiting days, 128.00 - 100.00 = 28.00 after them."""
+    """192.00 on the waiting days, 128.00 - 100.00 = 28.00 after them.
+
+    A first episode: the history of the terms is empty.
+    """
     pay = _pay(_episode(5), _terms())
     assert (pay.inps, pay.carenza, pay.integration) == (
         Decimal("100.00"),
@@ -239,9 +242,3 @@ def test_the_integration_is_never_negative() -> None:
     assert with_reference_wage(
         paid, segment, _episode(1), _terms(), excluded=False
     ) == (Decimal(100), Decimal(0), Decimal(3))
-
-
-def test_history_does_not_change_a_first_episode() -> None:
-    """A first episode with an empty history: the same 28.00."""
-    terms = replace(_terms(), history=SicknessHistory())
-    assert _pay(_episode(5), terms).integration == Decimal("28.00")

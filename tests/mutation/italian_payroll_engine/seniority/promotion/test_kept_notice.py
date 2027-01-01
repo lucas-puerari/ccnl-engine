@@ -125,12 +125,21 @@ def _down(level: str) -> tuple[EmploymentChange, ...]:
 
 
 def test_the_notice_names_both_amounts() -> None:
-    """Two increments of level 3 paid at level 4, all the year."""
+    """Two increments of level 3 paid at level 4, all the year.
+
+    The notice is about seniority and cites the CCNL rule of the increments.
+    """
     noticed = _noticed(_year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4")))
 
     assert set(noticed) == set(range(1, 13))
     assert "left level 3 on 2026-01-20" in noticed[2]
     assert "43.90 a month full time and not 41.32" in noticed[2]
+    rules = load_ccnl(_COMMERCIO).parameters.seniority_increments
+    year = _year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4"))
+    issue = _notices(year)[2]
+    assert issue.capability == "seniority"
+    assert rules.provenance is not None
+    assert issue.source == rules.provenance.location
 
 
 def test_no_notice_once_the_first_day_of_the_duties_is_stated() -> None:
@@ -189,18 +198,6 @@ def test_the_notice_is_for_who_keeps_the_amounts(
     year = _year(ccnl, high, _since(date(2021, 9, 1)), _down(low), category=category)
 
     assert len(_noticed(year)) == months
-
-
-def test_the_notice_cites_its_capability_and_the_rule_source() -> None:
-    """The notice is about seniority and cites the CCNL rule of the increments."""
-    rules = load_ccnl(_COMMERCIO).parameters.seniority_increments
-    year = _year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4"))
-
-    issue = _notices(year)[2]
-
-    assert issue.capability == "seniority"
-    assert rules.provenance is not None
-    assert issue.source == rules.provenance.location
 
 
 _ANAV = "noleggio-autobus-conducente-anav"

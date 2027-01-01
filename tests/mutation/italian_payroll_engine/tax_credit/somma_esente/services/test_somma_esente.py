@@ -169,6 +169,8 @@ class TestBeforeTheConguaglio:
         (entry,) = outcome.entries
         assert (entry.account, entry.amount) == (AccountKind.CREDITS, Decimal(100))
         assert entry.remittance_code == "1704"
+        # The income of the year is stated: the reddito complessivo is known.
+        assert outcome.issues == ()
 
     def test_caps_the_share_at_what_is_still_due(self) -> None:
         """1,150 paid of 1,200 due: the run pays the 50 left, not 100."""
@@ -200,12 +202,6 @@ class TestBeforeTheConguaglio:
         assert outcome.due == _ZERO
         assert outcome.reason == "not_due"
         assert outcome.decisions[0].capability == "somma_esente"
-        assert outcome.issues == ()
-
-    def test_stated_income_beyond_the_employment_raises_no_issue(self) -> None:
-        """With the income of the year stated, the reddito complessivo is known."""
-        outcome = _resolve(Decimal(1200), _opening(), closed=0)
-
         assert outcome.issues == ()
 
     def test_unknown_income_beyond_the_employment_is_a_missing_fact(self) -> None:

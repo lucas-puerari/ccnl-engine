@@ -139,6 +139,8 @@ def test_a_tax_year_without_the_transfer_exemption_is_missing() -> None:
     assert error.value.detail == (
         "the tax year states no exempt part of a transfer allowance"
     )
+    assert error.value.feature == "travel_allowance"
+    assert error.value.as_of == event.event_date
 
 
 def test_a_caller_amount_alone_is_half_exempt() -> None:
@@ -277,39 +279,8 @@ def test_a_rule_without_a_source_cites_none() -> None:
     assert assessment.decision().source is None
 
 
-def test_a_tax_year_without_the_exemption_names_the_day() -> None:
-    """The stop is on the day of the transfer."""
-    rules = _rules_2026().model_copy(update={"relocation": None})
-    event = _trip(relocation=True)
-
-    with pytest.raises(MissingRuleError) as error:
-        relocation_assessment(event, rules, 2026, Decimal(60), None)
-
-    assert error.value.as_of == event.event_date
-
-
-def test_a_tax_year_without_the_exemption_names_the_capability() -> None:
-    """A missing transfer exemption is a travel allowance error."""
-    rules = _rules_2026().model_copy(update={"relocation": None})
-
-    with pytest.raises(MissingRuleError) as error:
-        relocation_assessment(_trip(relocation=True), rules, 2026, Decimal(60), None)
-
-    assert error.value.feature == "travel_allowance"
-
-
-def test_a_missing_family_diaria_names_the_day_of_the_transfer() -> None:
-    """The missing family rule is reported on the date it was needed."""
-    event = _trip(relocation=True, dependants=1)
-
-    with pytest.raises(MissingRuleError) as error:
-        family_daily(event, None, Decimal(60))
-
-    assert error.value.as_of == event.event_date
-
-
-def test_a_missing_family_diaria_names_the_missing_ccnl_rule() -> None:
-    """The error explains that the CCNL has no diaria for the family."""
+def test_a_missing_family_diaria_stops_with_its_context() -> None:
+    """No diaria for the family: the day, the capability and what to pass."""
     event = _trip(relocation=True, dependants=1)
 
     with pytest.raises(MissingRuleError) as error:
@@ -318,15 +289,8 @@ def test_a_missing_family_diaria_names_the_missing_ccnl_rule() -> None:
     assert error.value.detail == (
         "the CCNL of the run states no diaria of a transfer for the family"
     )
-
-
-def test_a_missing_family_diaria_explains_how_to_supply_the_amount() -> None:
-    """The caller can supply a combined daily amount without listing dependants."""
-    event = _trip(relocation=True, dependants=1)
-
-    with pytest.raises(MissingRuleError) as error:
-        family_daily(event, None, Decimal(60))
-
+    assert error.value.as_of == event.event_date
+    assert error.value.feature == "travel_allowance"
     assert error.value.remediation == (
         "Pass the family's diaria as daily_amount, no dependants."
     )
@@ -343,16 +307,6 @@ def test_a_transfer_only_ccnl_asks_for_the_trip_amount() -> None:
     assert error.value.detail == (
         "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
     )
-
-
-def test_the_stop_for_the_family_names_the_capability() -> None:
-    """The dependants move and no CCNL terms are there."""
-    event = _trip(relocation=True, dependants=1)
-
-    with pytest.raises(MissingRuleError) as error:
-        family_daily(event, None, Decimal(60))
-
-    assert error.value.feature == "travel_allowance"
 
 
 @pytest.mark.parametrize(

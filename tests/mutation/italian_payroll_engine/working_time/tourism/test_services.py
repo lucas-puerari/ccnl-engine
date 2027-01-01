@@ -88,7 +88,7 @@ def test_the_supplement_is_a_credit_out_of_income() -> None:
 
 
 def test_above_the_cap_nothing_is_paid() -> None:
-    """2025 income 45,000: a decision, no credit."""
+    """2025 income 45,000: a decision, no credit, the base not computed."""
     facts = PriorYearTaxFacts(Decimal(45_000), special_supplement_requested=True)
     result = _run(replace(_REQUEST, prior_year=facts))
 
@@ -96,6 +96,11 @@ def test_above_the_cap_nothing_is_paid() -> None:
         d.reason_code for d in result.decisions if d.capability == "special_supplement"
     } == {"income_above_cap"}
     assert not [e for e in result.ledger_entries if e.account is AccountKind.CREDITS]
+    assert {
+        d.inputs["base"]
+        for d in result.decisions
+        if d.capability == "special_supplement"
+    } == {Decimal(0)}
 
 
 def test_an_unknown_activity_or_income_is_a_missing_fact() -> None:
@@ -127,18 +132,6 @@ def test_the_credit_line_shows_its_base_and_its_law() -> None:
     assert set(night.inputs) == {"base", "rate"}
     assert money(Decimal(str(night.inputs["base"]))) == Decimal("72.41")
     assert night.inputs["rate"] == Decimal("0.15")
-
-
-def test_a_decision_not_to_pay_has_no_base() -> None:
-    """Above the cap the base is not computed."""
-    facts = PriorYearTaxFacts(Decimal(45_000), special_supplement_requested=True)
-    result = _run(replace(_REQUEST, prior_year=facts))
-
-    assert {
-        d.inputs["base"]
-        for d in result.decisions
-        if d.capability == "special_supplement"
-    } == {Decimal(0)}
 
 
 def test_a_missing_fact_and_a_missing_base_differ_in_cause() -> None:

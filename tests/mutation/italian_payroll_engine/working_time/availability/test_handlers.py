@@ -101,8 +101,9 @@ def test_without_the_ratei_the_base_is_the_monthly_pay() -> None:
 def test_the_ratei_need_the_monthly_payments_of_the_ccnl() -> None:
     """With the ratei and no number of payments, the run stops."""
     rule = _RULE.model_copy(update={"with_extra_months": True})
-    with pytest.raises(MissingRuleError, match="number of monthly payments"):
+    with pytest.raises(MissingRuleError, match="number of monthly payments") as raised:
         _base(_HALF, replace(_TERMS, rule=rule))
+    assert (raised.value.as_of, raised.value.feature) == (_DAY, "standby")
 
 
 @pytest.mark.parametrize("share", ["0", "1.01"])
@@ -144,16 +145,6 @@ def test_the_rejection_says_where_the_rule_is_missing(
     error = raised.value
     assert (error.as_of, error.feature, error.ruleset) == (_DAY, "standby", ruleset)
     assert "bonus" in (error.remediation or "")
-
-
-def test_the_missing_ratei_are_reported_on_the_day_of_the_event() -> None:
-    """The gap is the one of 10 March."""
-    rule = _RULE.model_copy(update={"with_extra_months": True})
-
-    with pytest.raises(MissingRuleError) as raised:
-        _base(_HALF, replace(_TERMS, rule=rule))
-
-    assert (raised.value.as_of, raised.value.feature) == (_DAY, "standby")
 
 
 def test_months_read_before_they_start_name_the_ccnl() -> None:

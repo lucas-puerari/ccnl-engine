@@ -123,31 +123,6 @@ def test_the_inputs_show_the_quota() -> None:
     }
 
 
-def test_a_part_time_day_is_not_derived() -> None:
-    """The full-time quota is not the day of a part-time worker."""
-    with pytest.raises(MissingRuleError, match="part-time worker"):
-        day_pay(_EVENT, _band(), Decimal("0.10"), _terms(part_time=True), _WHERE)
-
-
-def test_an_unverified_absence_rule_is_not_read() -> None:
-    """No provenance on the absence rule: status none."""
-    terms = _terms(_with_absence(provenance=None))
-
-    with pytest.raises(MissingRuleError, match="status none"):
-        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
-
-
-@pytest.mark.parametrize(
-    "method", [DailyDivisorMethod.BY_HOURLY, DailyDivisorMethod.BY_MONTH_HOURS]
-)
-def test_a_method_without_days_is_not_derived(method: DailyDivisorMethod) -> None:
-    """Only the 22, 25, 26 and 30 days of a monthly pay give a daily quota."""
-    terms = _terms(_with_absence(daily_divisor_method=method))
-
-    with pytest.raises(MissingRuleError, match=f"by {method.value}, which the band"):
-        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
-
-
 def test_the_quota_property() -> None:
     """The monthly elements over the divisor, unrounded."""
     base = HourlyBase(
@@ -250,19 +225,31 @@ def test_a_premium_of_the_day_leaves_out_the_elements_of_the_hour_alone() -> Non
 
 
 @pytest.mark.parametrize(
-    "terms",
+    ("terms", "message"),
     [
-        pytest.param(_terms(part_time=True), id="part-time"),
-        pytest.param(_terms(_with_absence(provenance=None)), id="unverified"),
+        pytest.param(_terms(part_time=True), "part-time worker", id="part-time"),
+        pytest.param(
+            _terms(_with_absence(provenance=None)), "status none", id="unverified"
+        ),
         pytest.param(
             _terms(_with_absence(daily_divisor_method=DailyDivisorMethod.BY_HOURLY)),
+            f"by {DailyDivisorMethod.BY_HOURLY.value}, which the band",
             id="hourly-method",
+        ),
+        pytest.param(
+            _terms(
+                _with_absence(daily_divisor_method=DailyDivisorMethod.BY_MONTH_HOURS)
+            ),
+            f"by {DailyDivisorMethod.BY_MONTH_HOURS.value}, which the band",
+            id="month-hours-method",
         ),
     ],
 )
-def test_a_refusal_is_dated_on_the_day_of_the_event(terms: HourlyTerms) -> None:
-    """Every missing rule of the quota names the day and the feature."""
-    with pytest.raises(MissingRuleError) as raised:
+def test_a_quota_not_derived_says_why_on_the_day(
+    terms: HourlyTerms, message: str
+) -> None:
+    """Full-time quota, verified rule, 22, 25, 26 or 30 days of a monthly pay."""
+    with pytest.raises(MissingRuleError, match=message) as raised:
         day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
 
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "holiday_work")

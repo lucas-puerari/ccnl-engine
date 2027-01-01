@@ -96,7 +96,10 @@ def _decision(
 def test_the_band_of_each_night_holiday_work(
     kind: HolidayWorkKind, roles: frozenset[str] | None, band: str, rate: str
 ) -> None:
-    """Each kind takes its row and column; 8 hours on the hourly base."""
+    """Each kind takes its row and column; 8 hours on the hourly base.
+
+    Only the shift kinds have a band reserved to a role, so the others need none.
+    """
     decision = _decision(kind, roles)
 
     assert isinstance(decision, CalculationDecision)
@@ -117,10 +120,3 @@ def test_a_shift_night_holiday_without_roles_names_the_roles() -> None:
     """The 24-hour plant column needs Employment.roles; no band is guessed."""
     with pytest.raises(InvalidInputError, match=r"Employment\.roles"):
         _decision(HolidayWorkKind.NIGHT_HOLIDAY_SHIFT, None)
-
-
-def test_a_non_shift_night_holiday_does_not_need_the_roles() -> None:
-    """Only the shift kinds have a band reserved to a role."""
-    decision = _decision(HolidayWorkKind.NIGHT_HOLIDAY, None)
-
-    assert isinstance(decision, CalculationDecision)

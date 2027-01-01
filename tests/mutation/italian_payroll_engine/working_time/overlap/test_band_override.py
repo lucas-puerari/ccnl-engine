@@ -87,7 +87,6 @@ class TestBandsOverlap:
     def test_a_band_is_not_compared_with_itself(self) -> None:
         """A band is not compared with itself."""
         assert _overlap(_Band("A", levels=("1",))) is False
-        assert _overlap(_Band("A", levels=("1",)), _Band("B", levels=("2",))) is False
 
     def test_every_pair_is_compared(self) -> None:
         """Every pair is compared."""

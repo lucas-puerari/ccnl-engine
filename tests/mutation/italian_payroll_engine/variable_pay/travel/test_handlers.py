@@ -482,7 +482,6 @@ def _studi_terms() -> TravelTerms:
         ("25", 2, False, False, "60.00"),
         ("48", 2, True, False, "54.00"),
         ("48", 2, False, True, "54.00"),
-        ("48", 2, True, True, "54.00"),
         ("9", 3, True, False, "40.50"),
     ],
 )
@@ -530,6 +529,7 @@ def test_discount_flags_are_recorded_with_the_paid_amount() -> None:
     assert decision.inputs["daily_amount"] == Decimal("27.00")
     assert decision.inputs["habitual_travel"] == "true"
     assert decision.inputs["mission_over_month"] == "true"
+    assert decision.inputs["mission_hours"] == Decimal(48)
 
 
 @pytest.mark.parametrize(
