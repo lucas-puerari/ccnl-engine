@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -25,6 +26,34 @@ def test_fractional_hour_precision_error_identifies_field_and_feature() -> None:
         "WeeklyHours.value must have at most two decimal places; got 1.001"
     )
     assert caught.value.field == "WeeklyHours.value"
+    assert caught.value.feature == "employment_facts"
+
+
+def test_day_at_24_hours_is_valid() -> None:
+    """The maximum daily duration is inclusive."""
+    assert _day_hours(Decimal(24), "day") == Decimal(24)
+
+
+def test_reversed_idle_days_range_is_empty() -> None:
+    """A reversed interval contains no days, even in an idle month."""
+    pattern = WorkPattern(months=frozenset({1}))
+    assert pattern.idle_days(date(2024, 2, 2), date(2024, 2, 1)) == frozenset()
+
+
+@pytest.mark.parametrize(
+    ("make_value", "field"),
+    [
+        (lambda: WeeklyHours(Decimal(-1)), "WeeklyHours.value"),
+        (lambda: _weekday_hours(123), "WorkPattern.weekday_hours"),
+        (lambda: WorkPattern(months=frozenset({13})), "WorkPattern.months[13]"),
+        (lambda: WorkPattern(months=123), "WorkPattern.months"),  # type: ignore[arg-type]
+    ],
+)
+def test_invalid_values_identify_feature(make_value: object, field: str) -> None:
+    """Validation errors retain the employment facts feature."""
+    with pytest.raises(InvalidInputError) as caught:
+        make_value()  # type: ignore[operator]
+    assert caught.value.field == field
     assert caught.value.feature == "employment_facts"
 
 
