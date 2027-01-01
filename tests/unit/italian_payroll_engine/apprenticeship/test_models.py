@@ -193,28 +193,47 @@ def _period(start: int, until: int | None) -> dict[str, object]:
 
 
 @pytest.mark.parametrize(
-    ("levels", "periods", "message"),
+    ("levels", "periods", "message", "extra"),
     [
         (
             ("3",),
             [_period(6, 6)],
             "months_until (6) must be strictly greater than months_from (6)",
+            {},
         ),
         (
             ("3",),
             [_period(6, 12), _period(12, None)],
             "first apprenticeship period must start at months_from=0, got 6",
+            {},
         ),
-        ((), [_period(0, None)], "destination_levels must not be empty"),
+        ((), [_period(0, None)], "destination_levels must not be empty", {}),
         (
             ("3", "3"),
             [_period(0, None)],
             "destination_levels must be unique, got: ['3', '3']",
+            {},
+        ),
+        (("3",), [], "apprenticeship periods: sequence must not be empty", {}),
+        (
+            ("3",),
+            [_period(0, None)],
+            "a suspension extension requires training_months",
+            {"suspension_extension_over_days": 10},
+        ),
+        (
+            ("3",),
+            [_period(0, None)],
+            "suspension_extension_total_days needs suspension_extension_over_days",
+            {"suspension_extension_total_days": 60},
         ),
     ],
 )
 def test_a_track_that_does_not_hang_together_is_refused(
-    levels: tuple[str, ...], periods: list[dict[str, object]], message: str
+    levels: tuple[str, ...],
+    periods: list[dict[str, object]],
+    message: str,
+    extra: dict[str, object],
 ) -> None:
     """The one error says what the track must hold."""
     with pytest.raises(ValidationError) as refused:
@@ -222,6 +241,7 @@ def test_a_track_that_does_not_hang_together_is_refused(
             "name": "track",
             "destination_levels": levels,
             "periods": periods,
+            **extra,
         })
 
     assert [e["msg"] for e in refused.value.errors()] == [f"Value error, {message}"]
