@@ -7,7 +7,7 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 ## Principi { #principles }
 
 - Dai alla directory il nome del concetto o sottodominio, al file quello del ruolo tecnico. Non usare `<role>_<subject>.py` né `<subject>_<role>.py`: per due file con lo stesso ruolo scendi di un livello, per esempio `contribution/pension_fund/decision/services.py`. La profondità segue il dominio, senza limite.
-- Scegli i nomi dalla sezione "Directory names" del [glossario](../domain/glossary.md). Subito sotto la radice metti solo concetti. Usa lo stesso termine e significato nel codice, nei dati, negli script e nei test.
+- Riusa un nome della sezione "Nomi delle directory" del [glossario](../domain/glossary.md#directory-names) quando indica la stessa cosa. Subito sotto la radice metti solo concetti. Usa lo stesso termine e significato nel codice, nei dati, negli script e nei test.
 - Non iniziare nomi di file con `_`, salvo `src/italian_payroll_engine/__init__.py` e i marcatori di pacchetto. Ogni directory sorgente ha un `__init__.py` con sola docstring: griffe, usato da mkdocstrings, non carica directory namespace dentro un pacchetto normale. I test non hanno marcatori: pytest li importa dal percorso.
 - In una directory foglia crea solo i ruoli necessari, senza file vuoti per simmetria.
 - Spostare un modulo non cambia identità persistenti: id degli insiemi di regole (`tax/2026/...`, `inps/2026/...`), valori `ccnl_id` e tag del codec di stato.

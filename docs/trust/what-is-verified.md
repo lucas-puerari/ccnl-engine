@@ -31,7 +31,7 @@ Le prove coprono condizioni precise. Controlla se coincidono con il tuo caso. Le
 
 | Che cosa osservi | Che cosa fare |
 | --- | --- |
-| Errore o NaN | Segnala su GitHub un caso riproducibile, senza dati personali. |
+| Errore o NaN (un valore che non è un numero) | Segnala su GitHub un caso riproducibile, senza dati personali. |
 | Importi diversi dal cedolino | Controlla le fonti in `result.rulesets` e le condizioni del confronto. |
 | Voci mancanti o differenze piccole | Leggi blocchi, decisioni e perimetro del caso. Non presumere che sia un arrotondamento. |
 
@@ -71,7 +71,7 @@ Il bundle contiene <!-- trust:reference-cases -->80<!-- /trust:reference-cases -
 
 Ogni pagina contrattuale elenca `coverage.notes`, traccia delle scelte di modellazione. Le note `simplification` indicano errori noti, dove il modello si discosta volutamente dal testo. Leggile prima di usare un risultato in un contesto delicato.
 
-Esempio del CCNL Legno Arredamento Federlegno:
+Un esempio di scelta dichiarata, dal [registro del CCNL Legno Arredamento Federlegno](../contracts/register/legno-arredamento-federlegno.md):
 
-!!! warning "Semplificazione nota"
-    Nel terzo periodo di apprendistato la paga è intermedia fra il livello attuale e quello finale. Il testo CCNL citato nelle fonti non è più accessibile: non è verificato se la paga intermedia comprenda contingenza ed EDR o solo il minimo tabellare. Il motore fa la media dell'intera paga mensile e registra il limite aperto `legno-arredamento-federlegno/apprenticeship_midpoint_components`: l'esecuzione non è pagabile.
+!!! warning "Lettura dichiarata"
+    Nel terzo periodo di apprendistato la paga è intermedia fra la categoria attuale e quella finale (accordo firmato del 13 dicembre 2016, p. 35). La clausola non elenca le voci da considerare. Il motore fa la media dell'intera paga tabellare (minimo, contingenza ed EDR): è una nostra interpretazione.

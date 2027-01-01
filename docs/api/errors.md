@@ -15,7 +15,7 @@ Intercetta `PayrollEngineError` o una sua sottoclasse quando gestisci un ingress
 
 Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori condivisi controllano tipo e intervallo degli scalari: gli importi `Decimal` devono essere finiti e avere valore assoluto inferiore a `1E+9`; un campo `int` non accetta `bool`; una data non accetta `datetime`; un enum accetta un membro o il suo valore stringa. Le raccolte sono controllate elemento per elemento e memorizzate come tuple o insiemi immutabili.
 
-Un fatto mancante che riduce il risultato produce un `CalculationIssue`. Il suo `fact` indica il campo pubblico da compilare: `seniority`, `contribution_history`, `sector`, `activity`, `agreement_signed_on` o `employment_income`.
+Un fatto mancante che riduce il risultato produce un `CalculationIssue`. Il suo `fact` indica il campo pubblico da compilare, per esempio `seniority`, `contribution_history`, `sector`, `activity`, `agreement_signed_on` o `employment_income`.
 
 ::: italian_payroll_engine.PayrollEngineError
 

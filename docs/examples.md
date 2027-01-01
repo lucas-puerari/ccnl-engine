@@ -78,7 +78,7 @@ Nella progressione percentuale la retribuzione è una percentuale del livello di
 
 ### Detrazioni per familiari { #family-deductions }
 
-Una `FamilyComposition` con familiari a carico aumenta le detrazioni dell'art. 12 TUIR e il netto. Le detrazioni dipendono dal reddito complessivo annuo. Indica con `CurrentYearTaxFacts` anche il reddito esterno a questo rapporto, compreso zero, altrimenti il risultato non è liquidabile. Leggi [le detrazioni per familiari](engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
+Una `FamilyComposition` con familiari a carico aumenta le detrazioni dell'art. 12 TUIR e il netto. Le detrazioni dipendono dal reddito complessivo annuo. Indica con `CurrentYearTaxFacts` anche il reddito esterno a questo rapporto, compreso zero, altrimenti il risultato non è pagabile. Leggi [le detrazioni per familiari](engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
 
 ```python
 --8<-- "docs/examples/family/example.py"
@@ -120,7 +120,7 @@ Imposta in `payment_dates` la data di pagamento di una mensilità aggiuntiva. Pe
 
 ### Addizionali regionali e comunali { #regional-and-municipal-surcharges-addizionali }
 
-Passa `regione` (codice regionale ISO 3166-2:IT, per esempio `IT-45`) e `comune_belfiore` (codice Belfiore, per esempio `F257`) per includere le addizionali. Il conguaglio determina l'addizionale di un anno. Il motore la trattiene a rate nell'anno seguente: importa l'obbligo del conguaglio precedente con `OpeningBalances.surtax_obligations`. Controlla `result.assurance.calculation` e `result.decisions`. Una tabella sconosciuta, oppure `regione` o `comune_belfiore` impostati a `None` (decisione `residence_unknown`), rende il calcolo `incomplete` e il risultato non liquidabile.
+Passa `regione` (codice regionale ISO 3166-2:IT, per esempio `IT-45`) e `comune_belfiore` (codice Belfiore, per esempio `F257`) per includere le addizionali. Il conguaglio determina l'addizionale di un anno. Il motore la trattiene a rate nell'anno seguente: importa l'obbligo del conguaglio precedente con `OpeningBalances.surtax_obligations`. Controlla `result.assurance.calculation` e `result.decisions`. Una tabella sconosciuta, oppure `regione` o `comune_belfiore` impostati a `None` (decisione `residence_unknown`), rende il calcolo `incomplete` e il risultato non pagabile.
 
 ```python
 --8<-- "docs/examples/surtax/example.py"

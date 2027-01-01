@@ -11,7 +11,7 @@ Ogni CCNL ha due segnali indipendenti:
 | `verification.readiness` | `draft`, `ai_verified`, `human_verified`: chi ha controllato i valori | Esposto come `RulesetAssurance.readiness`; applicato in modalità `operational` |
 | `provenance.status` per ogni regola pagabile | `verified`, `derived`, `assumed`, `missing`: forza della fonte | Una regola letta `assumed` o `missing` rende il risultato non pagabile; `missing` anche `incomplete` |
 
-Vedi [i tre livelli](what-is-verified.md#the-three-levels), [provenienza](what-is-verified.md) e [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria).
+Vedi [i tre livelli](what-is-verified.md#the-three-levels), [provenienza](provenance.md) e [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria).
 
 ## Tempi indicativi di aggiornamento { #update-targets-non-binding }
 
@@ -77,7 +77,7 @@ Scaglioni IRPEF, trattamento integrativo, ulteriore detrazione, sterilizzazione 
 
 ## Calendario dei dati annuali { #calendar-of-yearly-data }
 
-Il bundle contiene gli anni restituiti da `italian_payroll_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite aperto `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
+Il bundle contiene gli anni restituiti da `italian_payroll_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS, in attesa di pubblicazione; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
 
 | Quando | Cosa fai |
 |---|---|
