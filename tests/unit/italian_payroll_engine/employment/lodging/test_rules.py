@@ -31,7 +31,7 @@ def test_lodging_fringe_is_dated_on_the_first_of_the_month() -> None:
 
 
 def test_missing_lodging_valuation_does_not_add_a_fringe_event() -> None:
-    """The house in kind is not a guessed fringe benefit without its rendita and expenses."""
+    """A service lodging without its rendita and expenses adds no fringe event."""
     ctx = _context(test_lodging_rules._CCNL, "A2")
     request = replace(
         ctx.request, service_lodging=ServiceLodging(heating=LodgingHeating.CENTRAL)

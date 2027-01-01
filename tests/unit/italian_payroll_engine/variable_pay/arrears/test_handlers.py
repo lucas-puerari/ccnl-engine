@@ -93,7 +93,8 @@ def test_a_reference_after_the_tax_year_is_refused(reference: PeriodId) -> None:
     )
     assert (
         str(error.value)
-        == f"ArrearsEvent arrears refers to 2027-{reference.month:02}, after the tax year 2026 of the run"
+        == f"ArrearsEvent arrears refers to 2027-{reference.month:02}, "
+        "after the tax year 2026 of the run"
     )
 
 

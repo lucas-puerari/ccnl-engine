@@ -461,7 +461,7 @@ def test_an_assignment_without_an_eligible_worker_or_level_is_refused(
     own: str,
     higher: str,
     facts: dict[str, object],
-    error: type[InvalidInputError] | type[UnknownLevelError],
+    error: type[InvalidInputError | UnknownLevelError],
     field: str,
     words: str,
 ) -> None:
@@ -478,8 +478,10 @@ def test_an_assignment_without_an_eligible_worker_or_level_is_refused(
     found = caught.value
     if isinstance(found, UnknownLevelError):
         assert (found.level_code, found.ccnl_id) == (field, words)
-        assert field in str(found) and words in str(found)
+        assert field in str(found)
+        assert words in str(found)
     else:
+        assert isinstance(found, InvalidInputError)
         assert found.field == field
         assert str(found) == f"{field}: {words}"
 

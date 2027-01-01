@@ -30,6 +30,10 @@ from italian_payroll_engine.run.types import PeriodId
 _ID = "comunicazione-artigianato-confartigianato"
 _CCNL = load_ccnl(_ID)
 _RULE = _CCNL.fixed_term_entry_pay
+_TOO_LONG = (
+    f"the entry pay of a fixed term is for 24 months at most in {_ID}, "
+    "extensions included"
+)
 
 _PART_TIME = WeeklyHours(Decimal(20))
 
@@ -228,24 +232,9 @@ def test_a_term_of_at_most_24_months_is_placed(months: int, ends: date | None) -
 @pytest.mark.parametrize(
     ("agreement", "months", "ends", "message"),
     [
-        (
-            _ID,
-            25,
-            None,
-            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
-        ),
-        (
-            _ID,
-            25,
-            date(2027, 1, 1),
-            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
-        ),
-        (
-            _ID,
-            12,
-            date(2028, 1, 15),
-            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
-        ),
+        (_ID, 25, None, _TOO_LONG),
+        (_ID, 25, date(2027, 1, 1), _TOO_LONG),
+        (_ID, 12, date(2028, 1, 15), _TOO_LONG),
         (
             "commercio-confcommercio",
             4,

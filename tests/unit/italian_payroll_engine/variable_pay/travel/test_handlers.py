@@ -92,7 +92,7 @@ def test_exempt_part(changes: dict[str, object], exempt: str, reason: str) -> No
 
 
 def test_idle_days_keep_their_own_decision_reason() -> None:
-    """Two untravelled days at 25 have no exemption and are not an ordinary local trip."""
+    """Two idle days at 25 are taxable in full, with their own reason."""
     event = _trip(
         days=2, outside_municipality=False, not_travelled=True, daily_amount=Decimal(25)
     )
@@ -110,7 +110,7 @@ def test_idle_days_keep_their_own_decision_reason() -> None:
 def test_fiavet_prices_the_daily_share_at_its_two_limits(
     hours: str, amount: int
 ) -> None:
-    """Art. 184: of 2,600 / 26, zero through 6h, 10% below 24h and 15% for a full day."""
+    """Art. 184: zero through 6h, 10% of 2,600 / 26 below 24h, then 15%."""
     rules = present(load_ccnl("agenzie-viaggio-fiavet").work_rules).travel_allowance
     terms = TravelTerms(rules, "ccnl/agenzie-viaggio-fiavet", monthly_pay=Decimal(2600))
     trip = _trip(daily_amount=None, hours_away=Decimal(hours))

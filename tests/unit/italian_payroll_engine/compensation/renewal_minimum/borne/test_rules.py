@@ -33,7 +33,6 @@ from italian_payroll_engine.pay_item.facade import (
     SicknessItem,
     WorkInjuryItem,
 )
-
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _D = Decimal

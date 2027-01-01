@@ -35,6 +35,6 @@ def test_live_in_reduced_hours_above_the_ceiling_are_refused(hours: Decimal) -> 
         "employment_facts",
     )
     assert (
-        str(error.value)
-        == f"CCNL {_CCNL} pays its minimum up to 30 weekly hours; the employment states 31"
+        str(error.value) == f"CCNL {_CCNL} pays its minimum up to 30 weekly hours; "
+        "the employment states 31"
     )

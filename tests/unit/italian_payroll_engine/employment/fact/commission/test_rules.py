@@ -138,12 +138,12 @@ def test_a_sickness_that_only_the_tfr_reads_asks_the_average() -> None:
 def test_only_the_unpriced_institute_selects_its_commission_window(
     event: object, window: Window | None
 ) -> None:
-    """Ferie, residual leave, notice and unpriced hourly premiums use distinct windows."""
+    """Ferie, residual leave, notice and unpriced premiums use distinct windows."""
     assert _of_event(event) is window
 
 
 def test_termination_also_checks_leave_for_an_ordinary_worker() -> None:
-    """Run-end residual leave is considered but a non-commissioned worker owes no fact."""
+    """Termination reads leave but requires no fact of a non-commissioned worker."""
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(20)),
         period_id=PeriodId(2026, 3),

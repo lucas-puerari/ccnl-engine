@@ -100,7 +100,7 @@ def test_each_institute_reads_its_window(
 def test_only_the_producers_floor_institutes_read_the_annual_average(
     window: Window, field: str | None
 ) -> None:
-    """ASSIV art. 34: annual commissions cover the extra months and ferie, not every institute."""
+    """ASSIV art. 34: annual commissions cover the extra months and ferie only."""
     slug = "vigilanza-privata-assiv"
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(20)),

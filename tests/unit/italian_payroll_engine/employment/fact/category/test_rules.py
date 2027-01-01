@@ -85,7 +85,7 @@ def test_the_other_facts_keep_their_issues_and_order() -> None:
 def test_category_only_blocks_when_the_sixth_level_waits_differ(
     hire: date, *, blocked: bool
 ) -> None:
-    """Art. 17: impiegati move after 12 months and operai after 24, from hire if not stated."""
+    """Art. 17: from hire, impiegati move after 12 months and operai after 24."""
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(20)),
         period_id=PeriodId(2026, 3),
@@ -106,8 +106,8 @@ def test_category_only_blocks_when_the_sixth_level_waits_differ(
             True,
         )
         assert (
-            "from level 6 to level 5 after 12 months for impiegato, 24 months for operaio"
-            in issue.message
+            "from level 6 to level 5 after 12 months for impiegato, "
+            "24 months for operaio" in issue.message
         )
     else:
         assert issue is None

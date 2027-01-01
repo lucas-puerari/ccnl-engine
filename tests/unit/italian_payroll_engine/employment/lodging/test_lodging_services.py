@@ -66,7 +66,7 @@ def test_a_lodging_taken_on_the_last_day_is_one_day_of_the_month() -> None:
 def test_the_days_after_the_exit_are_not_days_in_the_lodging(
     start: int, days: int
 ) -> None:
-    """Employed from 10 to 20 March: lodging after the 20th accounts for none of 11 days."""
+    """Employed 10-20 March: lodging after the 20th covers none of the 11 days."""
     lodging = ServiceLodging(
         heating=LodgingHeating.CENTRAL, lodging_from=date(2026, 3, start)
     )
