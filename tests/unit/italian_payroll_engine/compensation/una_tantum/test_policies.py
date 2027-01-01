@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any, cast
 
 import pytest
 from pydantic import ValidationError
@@ -19,6 +19,7 @@ from italian_payroll_engine.compensation.una_tantum.models import (
 from italian_payroll_engine.compensation.una_tantum.policies import (
     due_installments,
     exit_cause_missing,
+    installment_level,
     level_amount,
     worker_share,
 )
@@ -26,6 +27,8 @@ from italian_payroll_engine.compensation.una_tantum.rules import (
     reductions_missing,
     una_tantum_events,
 )
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -35,11 +38,9 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WeeklyHours,
 )
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _FIAIP = load_ccnl("agenti-immobiliari-fiaip")
 _CLAUSE = _FIAIP.parameters.una_tantum[0]
@@ -96,6 +97,16 @@ def _request(
                 accrual=SimpleNamespace(competence_runs=closed)
             ),
         ),
+    )
+
+
+def _march_request(**facts: Any) -> PeriodCalculationRequest:  # noqa: ANN401
+    data = {"ccnl_id": _FIAIP.meta.ccnl_id, "level_code": "IV", **facts}
+    return PeriodCalculationRequest(
+        period_id=PeriodId(2025, 3),
+        payment_date=date(2025, 3, 27),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        **data,
     )
 
 
@@ -157,6 +168,44 @@ def test_the_last_month_pays_what_is_left(
 ) -> None:
     """``paid_on_exit``: the installments of the month and those after it."""
     assert _months(_una(paid_on_exit=True), month=month, ended=ended) == due
+
+
+@pytest.mark.parametrize(
+    ("at_exit", "roles", "include_monthless"),
+    [
+        (False, None, False),
+        (False, frozenset({"eligible"}), True),
+        (True, frozenset({"other"}), False),
+        (True, frozenset({"eligible"}), True),
+    ],
+)
+def test_only_a_monthless_installment_can_be_requested_by_role(
+    *, at_exit: bool, roles: frozenset[str] | None, include_monthless: bool
+) -> None:
+    """The role selects the undated payment but cannot bring forward June."""
+    march = UnaTantumInstallment(paid_in=_MARCH, amounts={"IV": Decimal(12)})
+    june = UnaTantumInstallment(
+        paid_in=_JUNE, required_role="eligible", amounts={"IV": Decimal(15)}
+    )
+    monthless = UnaTantumInstallment(
+        required_role="eligible", amounts={"IV": Decimal(20)}
+    )
+    una = _una(
+        installments=(march, june, monthless),
+        paid_on_exit=at_exit,
+        exit_causes=(_DISMISSAL,) if at_exit else (),
+    )
+    request = _march_request(
+        roles=roles,
+        employment_period=EmploymentPeriod(
+            date(2024, 1, 1),
+            date(2025, 3, 20) if at_exit else None,
+            ended_by=_RESIGNATION if at_exit else None,
+        ),
+    )
+
+    expected = (march, monthless) if include_monthless else (march,)
+    assert due_installments(request, una, RunKind.REGULAR) == expected
 
 
 def test_without_the_clause_an_exit_brings_nothing_forward() -> None:
@@ -239,6 +288,25 @@ def test_an_apprentice_has_one_rule() -> None:
 
 
 @pytest.mark.parametrize(
+    ("category", "level"),
+    [(WorkerCategory.IMPIEGATO, "7"), (WorkerCategory.OPERAIO, "6")],
+)
+def test_the_installment_uses_the_apprentice_ladder_of_the_worker_category(
+    category: WorkerCategory, level: str
+) -> None:
+    """Two rungs below 4 gives 7 for clerks who skip 5, and 6 for operai."""
+    ccnl = load_ccnl("cooperative-consorzi-agricoli")
+    request = _march_request(
+        ccnl_id=ccnl.meta.ccnl_id,
+        level_code="4",
+        category=category,
+        contract_type=Apprentice(months_elapsed=0),
+    )
+
+    assert installment_level(request, ccnl, _una(apprentice_pay_level=True)) == level
+
+
+@pytest.mark.parametrize(
     "tables",
     [
         {},
@@ -318,6 +386,10 @@ def test_the_cause_is_asked_when_it_decides() -> None:
     assert not exit_cause_missing(unstated, una, RunKind.REGULAR)
     extra = _request(month=4, ended=left)
     assert not exit_cause_missing(extra, una, RunKind.THIRTEENTH)
+    termination = _march_request(
+        employment_period=EmploymentPeriod(date(2024, 1, 1), date(2025, 3, 20))
+    )
+    assert exit_cause_missing(termination, una, RunKind.TERMINATION)
 
 
 def test_the_ends_need_a_payment_on_exit() -> None:
