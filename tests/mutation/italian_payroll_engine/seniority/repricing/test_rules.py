@@ -116,11 +116,10 @@ def test_a_stated_count_counts_against_the_category_maximum() -> None:
 
 
 def test_the_tiers_count_the_stated_increments_by_their_count() -> None:
-    """Four stated at 100.00; five at most, so one more of tier 1: 10.00.
+    """Four stated at 100.00 after 120 months; the fifth matures at 168: 115.00.
 
-    Tier 1 is 10.00 for 3 increments of 24 months, tier 2 15.00 for 2 of 48.
-    The count of 200 months would price the increments by months (60.00 each),
-    not by count.
+    Tier 1 is 10.00 for 3 increments of 24 months (72 months), tier 2 15.00
+    for 2 of 48 (120 and 168 months): the fifth is of tier 2, 15.00.
     """
     tiers = [
         {
@@ -138,8 +137,8 @@ def test_the_tiers_count_the_stated_increments_by_their_count() -> None:
     ]
     rules = _rules(amount_by_level={}, tiers=tiers)
 
-    assert _earned(rules, "L1", EarnedIncrements(4, Decimal("100.00")), 24, 200) == (
-        Decimal("110.00")
+    assert _earned(rules, "L1", EarnedIncrements(4, Decimal("100.00")), 120, 168) == (
+        Decimal("115.00")
     )
 
 
