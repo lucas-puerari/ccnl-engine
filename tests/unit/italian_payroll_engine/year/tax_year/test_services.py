@@ -26,6 +26,7 @@ from italian_payroll_engine.year.tax_year.services import calculate_tax_year
 from tests.integration.italian_payroll_engine.year.builders import (
     NextYearRepository,
 )
+from tests.knowledge.italian_payroll_engine.balance.builders import unpaid_months_before
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
@@ -98,3 +99,19 @@ def test_months_paid_out_of_competence_order_are_refused() -> None:
         _calculate(TaxYearPlan(2026, (plan,)))
 
     assert raised.value.field == "TaxYearPlan.competence_years"
+
+
+def test_resumed_tax_year_preserves_closed_payments_without_computing_them() -> None:
+    """The tax year's payment list includes both closed runs, but it assesses none."""
+    opening = unpaid_months_before(3, day=28)
+    plan = TaxYearPlan(2026, (_short(),), opening_state=opening)
+    result = _calculate(plan, EngineMode.OPERATIONAL)
+    assert tuple(str(payment.run_id) for payment in result.payments) == (
+        "2026-01-regular",
+        "2026-02-regular",
+    )
+    assert result.coverage.closed == result.payments
+    assert result.period_results == ()
+    assert result.closing_state == opening
+    assert result.bundle_version == "bundle-7"
+    assert result.mode is EngineMode.OPERATIONAL

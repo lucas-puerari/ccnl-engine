@@ -6,16 +6,20 @@ fails names the error.  Every date below is outside July unless stated.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.context.models import EffectiveDateContext
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation import services
+from italian_payroll_engine.event.handlers import FringeThreshold
 from italian_payroll_engine.events import (
     AbsenceEvent,
     ParentalLeaveEvent,
@@ -23,8 +27,16 @@ from italian_payroll_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.step.input.terms.services import event_hourly_terms
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
+from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import WorkEvent
@@ -143,6 +155,61 @@ def test_an_absence_over_240_hours_in_a_period_is_rejected(hours: Decimal) -> No
     event = AbsenceEvent(date(2026, 7, 10), hours)
     with pytest.raises(InvalidInputError, match=r"<= 240 per period"):
         services._check_event_date(event, _JULY, 0)
+
+
+def test_unpaid_absence_only_deducts_what_parental_leave_leaves_in_the_month() -> None:
+    """A 27-day July paid by 26ths cannot deduct a 27th quota from cash."""
+    leave = _parental(_FIRST, date(2026, 7, 15))
+    absence = AbsenceEvent(
+        date(2026, 7, 16),
+        Decimal(14 * 8),
+        end_date=_LAST,
+        working_days=14,
+        no_pay_due=True,
+    )
+    events = (absence, leave)
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(2026, 7),
+        payment_date=_LAST,
+        events=events,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        employer=EmployerProfile(headcount=Headcount(20), provincial_pay_element=False),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    handler = replace(
+        event_context(
+            ctx.cp,
+            _LAST,
+            ctx.resolver,
+            ctx.policy_context,
+            FringeThreshold(
+                Decimal(1000), False, Decimal(2000), 2026, "fringe", "2026"
+            ),
+        ),
+        hourly=event_hourly_terms(ctx),
+        insured=insured_terms(ctx),
+        sickness=sickness_terms(ctx),
+    )
+    totals, _, entries = services._process_events(
+        events, handler, ctx.run_id, ctx.contract.date_ctx
+    )
+    # Signed 28 March 2024 agreement, p. 65 and art. 215. The parental
+    # leave consumes 13 of 26 quotas, each component rounded separately.
+    chain = (Decimal("1257.46"), Decimal("524.22"), Decimal("2.07"))
+    parental = sum(
+        (component / 2).quantize(Decimal("0.01"), ROUND_HALF_UP) for component in chain
+    )
+    remainder = sum(chain) - parental
+    assert [
+        entry.amount
+        for entry in entries
+        if entry.account is AccountKind.EMPLOYEE_DEDUCTIONS
+    ] == [parental, remainder]
+    (decision,) = [row for row in totals.decisions if row.capability == "absence"]
+    # The decision reports the signed gross effect, unlike the deduction ledger.
+    assert decision.amount == -remainder
+    assert decision.reason_code == "rest_of_month_without_pay"
 
 
 def test_an_absence_of_240_hours_in_a_period_is_accepted() -> None:

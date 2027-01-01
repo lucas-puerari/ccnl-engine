@@ -99,3 +99,24 @@ def test_missing_caller_fields_produces_empty_tuple() -> None:
         origin=DecisionOrigin.CALLER_SUPPLIED,
     )
     assert caller_supplied_fields((decision,)) == {"overtime": ()}
+
+
+def test_a_supplied_rate_does_not_make_an_unexecuted_feature_computed() -> None:
+    """The caller's overtime decision records a rate, not execution of the handler."""
+    decision = CalculationDecision(
+        "overtime",
+        CalculationStatus.FINAL,
+        "caller_supplied_rate",
+        "request:events[0].OvertimeEvent",
+        "request",
+        inputs={"fields": "hourly_rate"},
+        origin=DecisionOrigin.CALLER_SUPPLIED,
+    )
+    for executed, expected in (
+        (frozenset(), TraceState.SKIPPED),
+        (frozenset({"overtime"}), TraceState.COMPUTED),
+    ):
+        (trace,) = [
+            t for t in build_traces((decision,), executed) if t.feature == "overtime"
+        ]
+        assert trace.state is expected

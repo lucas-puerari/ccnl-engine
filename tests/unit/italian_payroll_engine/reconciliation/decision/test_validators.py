@@ -3,7 +3,10 @@
 from dataclasses import replace
 from decimal import Decimal
 
-from italian_payroll_engine.balance.cash.account.models import FringeYtd
+from italian_payroll_engine.balance.cash.account.models import (
+    FringeYtd,
+    RegimeCapAccount,
+)
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
@@ -14,6 +17,7 @@ from italian_payroll_engine.reconciliation.decision.validators import (
     _check_pdr_cap,
     _eligibility_violations,
     check_substitute_tax_eligibility,
+    check_substitute_tax_plafond,
 )
 from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
@@ -148,4 +152,95 @@ def test_posted_substitute_tax_differs_from_decision() -> None:
             Decimal(2),
             Decimal(4),
         )
+    ]
+
+
+def test_cap_available_must_account_for_the_previous_eligible_decision() -> None:
+    """After 60 of an annual cap of 100 only 40 remains, not the original 100."""
+    first = _decision(
+        "night_substitute_tax",
+        {
+            "annual_cap": Decimal(100),
+            "cap_available": Decimal(100),
+            "eligible_amount": Decimal(60),
+        },
+    )
+    next_decision = replace(
+        first,
+        inputs={
+            "annual_cap": Decimal(100),
+            "cap_available": Decimal(100),
+            "eligible_amount": Decimal(20),
+        },
+    )
+    assert _check_cap_chain([first, next_decision], Decimal(0)) == [
+        ReconciliationViolation(
+            InvariantCode.SUBSTITUTE_TAX_PLAFOND,
+            "night_substitute_tax cap_available disagrees with the cap",
+            Decimal(40),
+            Decimal(100),
+        ),
+    ]
+
+
+def test_work_time_cap_does_not_advance_without_a_decision() -> None:
+    """With no eligible supplement, opening use of EUR 60 must still be EUR 60."""
+    opening = replace(
+        OPENING,
+        cash=replace(OPENING.cash, work_time_regime=RegimeCapAccount(Decimal(60))),
+    )
+    result = ResultBuilder().build()
+    closing = replace(
+        result.closing_state,
+        cash=replace(
+            result.closing_state.cash, work_time_regime=RegimeCapAccount(Decimal(61))
+        ),
+    )
+    assert check_substitute_tax_plafond(
+        replace(result, closing_state=closing), opening, RunFacts()
+    ) == [
+        ReconciliationViolation(
+            InvariantCode.SUBSTITUTE_TAX_PLAFOND,
+            "work_time_regime.used not advanced by the eligible amounts",
+            Decimal(60),
+            Decimal(61),
+        ),
+    ]
+
+
+def test_a_balanced_cap_advance_still_cannot_exceed_the_annual_cap() -> None:
+    """An advance to 101 is invalid even though opening 100 plus this run's 1 is 101."""
+    decision = _decision(
+        "night_substitute_tax",
+        {
+            "annual_cap": Decimal(100),
+            "cap_available": Decimal(0),
+            "eligible_amount": Decimal(1),
+        },
+    )
+    opening = replace(
+        OPENING,
+        cash=replace(OPENING.cash, work_time_regime=RegimeCapAccount(Decimal(100))),
+    )
+    result = ResultBuilder().build()
+    closing = replace(
+        result.closing_state,
+        cash=replace(
+            result.closing_state.cash, work_time_regime=RegimeCapAccount(Decimal(101))
+        ),
+    )
+    result = replace(result, closing_state=closing, decisions=(decision,))
+    assert check_substitute_tax_plafond(result, opening, RunFacts()) == [
+        ReconciliationViolation(
+            InvariantCode.SUBSTITUTE_TAX_PLAFOND,
+            "work_time_regime.used 101 exceeds the annual cap 100",
+            Decimal(100),
+            Decimal(101),
+        ),
+        ReconciliationViolation(
+            InvariantCode.SUBSTITUTE_TAX_PLAFOND,
+            "night_substitute_tax eligible amount exceeds the cap left",
+            Decimal(0),
+            Decimal(1),
+        ),
     ]

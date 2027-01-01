@@ -18,6 +18,7 @@ from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.spell.models import EmploymentSpell
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import ContributableHours, WeeklyHours
 from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 from italian_payroll_engine.irpef.results import TaxComputation, TaxLineItem
@@ -35,6 +36,7 @@ from italian_payroll_engine.tax_credit.account.models import SommaEsenteAccount
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.ledger.test_services_cases import _amounts
+from tests.unit.italian_payroll_engine.reconciliation.builders import ledger_entry
 
 
 def _tax(annual: Decimal | None) -> TaxComputation:
@@ -86,6 +88,49 @@ def test_post_run_records_delegated_union_dues_decision() -> None:
     assert tuple(
         e.amount for e in result.personal.entries if "union_dues" in e.entry_id
     ) == (Decimal(10),)
+
+
+def test_household_posting_has_no_tax_credits_or_recoveries() -> None:
+    """DPR 600/1973 art. 23: households pay no credits or recoveries."""
+    request = replace(
+        _req(3, slug="lavoro-domestico-convivente", level="A", category=None),
+        weekly_hours=WeeklyHours(Decimal(40)),
+        contributable_hours=ContributableHours(Decimal(100)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    outcome = run_credits(ctx, _tax(None), None)
+    assert outcome.somma.amount == 0
+    assert outcome.somma.plan is None
+    assert outcome.somma.entries == outcome.carried.entries == ()
+    assert outcome.carried.remaining == ()
+
+
+def test_withholding_cap_rebuilds_the_tax_posting_on_the_cash_left() -> None:
+    """EUR 2,158.26 less EUR 2,100 unpaid leave and EUR 5.50 INPS leaves 52.76."""
+    ctx = build_context(_req(3), bundled_repository(), bundled_policies())
+    gross, absence, inps = Decimal("2158.26"), Decimal(2100), Decimal("5.50")
+    requested_tax = Decimal(100)
+    amounts = replace(
+        _amounts(),
+        monthly_gross=gross,
+        inps_employee=inps,
+        period_taxable=gross - absence - inps,
+        period_irpef=requested_tax,
+    )
+    deduction = ledger_entry(
+        "absence", AccountKind.EMPLOYEE_DEDUCTIONS, absence
+    ).model_copy(
+        update={"competence_period": ctx.cp, "payment_date": ctx.payment.payment_date}
+    )
+    posted = post_run(ctx, amounts, (deduction,))
+    available = gross - absence - inps
+    assert posted.amounts.period_irpef == available
+    assert posted.capped.shortfall.irpef == requested_tax - available
+    assert [
+        entry.amount
+        for entry in posted.entries
+        if entry.account is AccountKind.ORDINARY_TAX
+    ] == [available]
 
 
 def test_zero_recovery_has_no_postings() -> None:

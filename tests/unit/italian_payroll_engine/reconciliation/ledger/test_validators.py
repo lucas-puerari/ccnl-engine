@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
+import pytest
+
+from italian_payroll_engine.contribution.results import (
+    ContributionBreakdown,
+    ContributionComponent,
+)
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.reconciliation.ledger import validators
 from italian_payroll_engine.reconciliation.types import (
@@ -60,6 +67,33 @@ def test_an_employer_cost_the_ledger_does_not_reach_reports_both_totals() -> Non
             Decimal(2999),
         )
     ]
+
+
+@pytest.mark.parametrize("occupational", [False, True])
+def test_occupational_tfr_excludes_the_ordinary_quota_but_not_pension_cost(
+    *, occupational: bool
+) -> None:
+    """The ENPAIA occupational charge replaces the quota, not the pension share."""
+    lines = (
+        ledger_entry("base", AccountKind.CASH_EARNINGS, Decimal(1000)),
+        ledger_entry("employer", AccountKind.EMPLOYER_CONTRIBUTIONS, Decimal(200)),
+        ledger_entry("quota", AccountKind.TFR_ACCRUAL, Decimal(70)),
+        ledger_entry("pension", AccountKind.PENSION_FUND_EMPLOYER, Decimal(15)),
+    )
+    cost = Decimal(1000 + 200 + 15 + (0 if occupational else 70))
+    component = ContributionComponent(
+        "occupational_tfr_employer",
+        Decimal(1000),
+        Decimal("0.06") if occupational else Decimal(0),
+        Decimal(60) if occupational else Decimal(0),
+    )
+    result = replace(
+        ResultBuilder(period_employer_cost=cost, ledger_entries=lines).build(),
+        contribution_breakdown=ContributionBreakdown(
+            Decimal(0), Decimal(200), (component,)
+        ),
+    )
+    assert validators.check_employer_cost_identity(result) == []
 
 
 def test_irpef_to_date_must_advance_by_the_tax_posted() -> None:

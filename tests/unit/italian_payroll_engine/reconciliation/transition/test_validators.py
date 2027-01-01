@@ -10,6 +10,7 @@ from italian_payroll_engine.balance.obligation.models import (
 )
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.reconciliation.transition.validators import (
+    _expected_step,
     check_carried_recovery_advance,
     check_run_counters,
 )
@@ -86,3 +87,15 @@ def test_unadvanced_carried_recovery_reports_violation() -> None:
     (violation,) = check_carried_recovery_advance(result, opening)
     assert violation.invariant_id == InvariantCode.CARRIED_RECOVERY_ADVANCE
     assert violation.message == "carried recoveries not advanced by one installment"
+
+
+def test_a_full_carried_recovery_clears_the_plan_on_termination() -> None:
+    """The residual is 120 less three 12-euro installments; nothing is carried."""
+    plan = RecoveryPlan("somma_esente", Decimal(120), Decimal(12), 10, 3)
+    obligation = RecoveryObligation(2025, plan)
+    residual = Decimal(120 - 3 * 12)
+    assert _expected_step(obligation, residual) == (residual, None)
+    assert _expected_step(obligation, Decimal(12)) == (
+        Decimal(12),
+        replace(obligation, plan=replace(plan, installments_posted=4)),
+    )
