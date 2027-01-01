@@ -17,6 +17,7 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
 )
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.inputs import (
@@ -32,6 +33,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.personal_withholding.damage.services import (
+    _measured,
     post_with_damages,
 )
 
@@ -91,6 +93,30 @@ def _taken(result: PeriodResult) -> dict[object, Decimal | None]:
         for d in result.decisions
         if "withholding_id" in d.inputs
     }
+
+
+def test_measured_damage_uses_the_clause_charge() -> None:
+    """The clause charges three quarters of a 2,000 EUR loss."""
+    rules = load_ccnl("logistica-trasporto-confetra").work_rules
+    assert rules is not None
+    assert rules.damage_charge is not None
+
+    measured, _ = _measured(rules.damage_charge, _one("a", 2000))
+
+    assert measured is not None
+    assert measured.total_due == Decimal(2000) * Decimal("0.75")
+
+
+def test_measured_damage_is_due_in_full_at_the_end() -> None:
+    """A measured damage takes its remaining balance from the last pay."""
+    rules = load_ccnl("logistica-trasporto-confetra").work_rules
+    assert rules is not None
+    assert rules.damage_charge is not None
+
+    measured, _ = _measured(rules.damage_charge, _one("a", 2000))
+
+    assert measured is not None
+    assert measured.whole_at_end is True
 
 
 def test_the_oldest_takes_the_room_first() -> None:
