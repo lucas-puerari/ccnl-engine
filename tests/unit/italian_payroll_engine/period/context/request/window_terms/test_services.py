@@ -40,7 +40,9 @@ if TYPE_CHECKING:
 _REPO = bundled_repository()
 
 
-def _leaver(ccnl_id: str, level: str, **facts: object) -> RunContext:
+def _leaver(
+    ccnl_id: str, level: str, *, hired: date = date(2024, 1, 1), **facts: object
+) -> RunContext:
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(50)),
         period_id=PeriodId(year=2026, month=7),
@@ -48,7 +50,7 @@ def _leaver(ccnl_id: str, level: str, **facts: object) -> RunContext:
         ccnl_id=ccnl_id,
         level_code=level,
         opening_state=PeriodState.zero(),
-        employment_period=EmploymentPeriod(date(2024, 1, 1), date(2026, 7, 31)),
+        employment_period=EmploymentPeriod(hired, date(2026, 7, 31)),
         **facts,  # type: ignore[arg-type]
     )
     return build_context(request, _REPO, bundled_policies())
@@ -108,6 +110,15 @@ def _window(first: date, last: date) -> ExtraMonthAccrual:
     )
 
 
+_DEFERRED_THIRTEENTH = (
+    ExtraMonthAccrual(
+        kind=ExtraMonthKind.THIRTEENTH,
+        window=AccrualWindow(date(2025, 1, 1), date(2025, 1, 1), date(2025, 12, 31)),
+        months=12,
+    ),
+)
+
+
 def _base(level: str) -> Decimal:
     ccnl = _REPO.load_ccnl("commercio-confcommercio")
     return ccnl.level_by_code(level).base_salary.value_at(date(2026, 7, 1))
@@ -142,23 +153,143 @@ def test_a_window_closed_before_the_promotion_is_paid_at_the_old_level(
     assert [c.base for c in window_chains(ctx)] == [_base(code) for code in levels]
 
 
-def test_without_a_promotion_or_an_average_every_window_takes_the_ratei_chain() -> None:
-    """No chain of its own for any settlement."""
-    assert window_chains(_leaver("commercio-confcommercio", "3")) == ()
+@pytest.mark.parametrize(
+    "seniority",
+    [None, SeniorityFact(30, date(2026, 7, 1), SenioritySource.EMPLOYER_RECORDS)],
+    ids=["no-seniority", "seniority-without-promotion"],
+)
+def test_without_a_promotion_or_an_average_every_window_takes_the_ratei_chain(
+    seniority: SeniorityFact | None,
+) -> None:
+    """Stating seniority without a promotion does not give any window its own pay."""
+    ctx = _leaver("commercio-confcommercio", "3", seniority=seniority)
+
+    assert window_chains(ctx) == ()
 
 
-def test_a_shift_worker_takes_the_average_premium_in_the_thirteenth() -> None:
-    """Chimici, 3x7 cycle: 18% of the minimum of 2,250.76 is 405.14.
-
-    The elemento perequativo is out of the base of the premium.
-    """
+def test_the_old_level_keeps_the_workers_category_for_seniority() -> None:
+    """Postal services art. 35: a level 3 operaio has one step of EUR 49.70."""
     ctx = _leaver(
-        "chimica-farmaceutica-federchimica", "D3", roles=frozenset({"turno_3x7"})
+        "servizi-postali-appalto-fise",
+        "2",
+        category=WorkerCategory.OPERAIO,
+        hired=date(2021, 7, 1),
+        seniority=SeniorityFact(
+            months=60,
+            source=SenioritySource.EMPLOYER_RECORDS,
+            as_of=date(2026, 7, 1),
+            promotion=SeniorityPromotion(date(2026, 7, 1), "3"),
+        ),
+        extra_month_settlements=_DEFERRED_THIRTEENTH,
     )
     (chain,) = window_chains(ctx)
-    assert [v for a, v in chain.allowances if a.code == "shift_average"] == [
-        Decimal("405.14")
-    ]
+
+    assert chain.seniority == Decimal("49.70")
+
+
+def test_the_closed_window_uses_the_old_levels_seniority_start_date() -> None:
+    """Portieri art. 129: A6 counts from December 2003, not the 2000 hire.
+
+    Just over 22 eligible years yield seven three-year steps at EUR 10 each.
+    """
+    hired = date(2000, 1, 1)
+    ctx = _leaver(
+        "portieri-fabbricati-confedilizia",
+        "A3",
+        hired=hired,
+        seniority=SeniorityFact(
+            months=0,
+            source=SenioritySource.EMPLOYER_RECORDS,
+            as_of=hired,
+            promotion=SeniorityPromotion(date(2026, 7, 1), "A6"),
+        ),
+        extra_month_settlements=_DEFERRED_THIRTEENTH,
+    )
+    (chain,) = window_chains(ctx)
+
+    assert chain.seniority == 7 * Decimal(10)
+
+
+def test_a_closed_window_keeps_the_earlier_promotion_for_seniority() -> None:
+    """ABI art. 94: QD3 starts its clock in January 2021, not at the hire.
+
+    On the old grade there is one step, after 48 months; the second needs 84.
+    """
+    hired = date(2017, 1, 1)
+    ctx = _leaver(
+        "bancari-abi",
+        "QD4",
+        hired=hired,
+        seniority=SeniorityFact(
+            months=0,
+            source=SenioritySource.EMPLOYER_RECORDS,
+            as_of=hired,
+            promotion=SeniorityPromotion(
+                date(2026, 7, 1),
+                "QD3",
+                earlier=SeniorityPromotion(date(2021, 1, 1), "QD2"),
+            ),
+        ),
+        extra_month_settlements=_DEFERRED_THIRTEENTH,
+    )
+    (chain,) = window_chains(ctx)
+
+    assert chain.seniority == Decimal("109.61")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "stated_average", "code", "expected"),
+    [
+        (
+            "chimica-farmaceutica-federchimica",
+            "D3",
+            None,
+            "shift_average",
+            Decimal("405.14"),
+        ),
+        (
+            "informatica-pmi-unimatica",
+            "5",
+            Decimal(100),
+            "shift_premium_average",
+            Decimal(100),
+        ),
+    ],
+    ids=["premium-from-shift-cycle", "stated-average"],
+)
+def test_a_shift_worker_takes_the_average_premium_in_the_thirteenth(
+    ccnl: str, level: str, stated_average: Decimal | None, code: str, expected: Decimal
+) -> None:
+    """Chimici 3x7: 18% of 2,250.76 is 405.14; Unimatica uses the stated average."""
+    ctx = _leaver(
+        ccnl,
+        level,
+        roles=frozenset({"turno_3x7"}) if stated_average is None else None,
+        shift_premium_average=stated_average,
+    )
+    (chain,) = window_chains(ctx)
+
+    assert [v for a, v in chain.allowances if a.code == code] == [expected]
+
+
+def test_each_extra_month_takes_commissions_from_its_own_window() -> None:
+    """Commercio arts. 224-225: current year for the 13th; 12 months for the 14th."""
+    ctx = _leaver(
+        "commercio-confcommercio",
+        "3",
+        commission=CommissionFacts(
+            year_average=Decimal(80), twelve_month_average=Decimal(120)
+        ),
+    )
+    commissions = {
+        s.kind: [v for a, v in chain.allowances if a.code == "commission_average"]
+        for s, chain in zip(ctx.settlements, window_chains(ctx), strict=True)
+    }
+
+    assert commissions == {
+        ExtraMonthKind.THIRTEENTH: [Decimal(80)],
+        ExtraMonthKind.FOURTEENTH: [Decimal(120)],
+    }
 
 
 def test_a_producer_without_a_stated_fixed_part_takes_the_floor_too() -> None:

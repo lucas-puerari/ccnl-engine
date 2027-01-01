@@ -120,9 +120,12 @@ def test_earlier_is_an_earlier_year_tax() -> None:
 def test_earlier_year_lower_bound(year: int, valid: bool) -> None:
     """The first accepted earlier tax year is 1974."""
     if valid:
-        assert EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0)).year == year
+        assert (
+            EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0), Decimal(0)).year
+            == year
+        )
     else:
         with pytest.raises(InvalidInputError) as exc:
-            EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0))
+            EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0), Decimal(0))
         assert exc.value.field == "EarlierYearTax.year"
         assert exc.value.feature == "foreign_tax_credit"

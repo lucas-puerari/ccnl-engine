@@ -20,7 +20,11 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
 from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
-from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.policies import (
+    PolicyContext,
+    PolicyResolver,
+    _Rule,
+)
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.regime.models import EmployerActivity, EmploymentSector
 from italian_payroll_engine.regime.requirement.rules import RegimeFacts
@@ -34,7 +38,10 @@ from italian_payroll_engine.working_time.supplement.overtime.handlers import (
     _handle_overtime,
     shift_amount,
 )
-from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.working_time.tfr.models import (
+    SupplementTfr,
+    SupplementTfrRule,
+)
 
 _O = OvertimeKind
 _CODE = "CHIM_TURNO_NOTTURNO_CIFRA"
@@ -84,7 +91,11 @@ _REGIME = bundled_repository().load_variable_pay_rules(2026).notte_festivi_turni
 
 
 def _overtime_terms(
-    *, starts: date = date(2019, 1, 1), night_taxed: bool = False
+    *,
+    starts: date = date(2019, 1, 1),
+    night_taxed: bool = False,
+    band_tfr: SupplementTfr | None = SupplementTfr.INCLUDED,
+    first_band_covers_overtime: bool = True,
 ) -> HourlyTerms:
     """Chimica with the amount of the night overtime inside the TFR base.
 
@@ -104,14 +115,18 @@ def _overtime_terms(
     )
     cifra = cifra.model_copy(
         update={
-            "tfr": SupplementTfr.INCLUDED,
+            "tfr": band_tfr,
             "rate": TimeSeries(periods=(period,)),
         }
     )
     other_role = cifra.model_copy(
         update={
             "code": "OTHER_ROLE",
-            "overtime": hours.model_copy(update={"roles": ("guardian",)}),
+            "overtime": (
+                hours.model_copy(update={"roles": ("guardian",)})
+                if first_band_covers_overtime
+                else None
+            ),
         }
     )
     night = tuple(
@@ -122,8 +137,17 @@ def _overtime_terms(
     changed = supplements.model_copy(
         update={"supplement_bands": (other_role, cifra, *night)}
     )
+    fallback = SupplementTfrRule(
+        overtime=SupplementTfr.EXCLUDED,
+        premiums=SupplementTfr.IF_REGULAR,
+        provenance=cifra.provenance,
+    )
     ccnl = _CCNL.model_copy(
-        update={"work_rules": rules.model_copy(update={"time_supplements": changed})}
+        update={
+            "work_rules": rules.model_copy(
+                update={"time_supplements": changed, "supplement_tfr": fallback}
+            )
+        }
     )
     return HourlyTerms(ccnl=ccnl, level_code="D1", roles=_CYCLE)
 
@@ -163,24 +187,60 @@ _PRICED = OvertimeEvent(
 )
 
 
-def test_a_rate_not_yet_in_force_pays_no_amount() -> None:
-    """The overtime of September 2026 has no amount that starts in 2027."""
-    terms = _overtime_terms(starts=date(2027, 1, 1))
+@pytest.mark.parametrize(
+    ("event", "terms"),
+    [
+        pytest.param(
+            _PRICED, _overtime_terms(starts=date(2027, 1, 1)), id="future-rate"
+        ),
+        pytest.param(
+            replace(_PRICED, multiplier=Decimal("1.5")),
+            _overtime_terms(),
+            id="stated-multiplier",
+        ),
+        pytest.param(_PRICED, HourlyTerms(), id="no-supplements"),
+    ],
+)
+def test_shift_amount_requires_an_active_band_and_derived_overtime_rate(
+    event: OvertimeEvent, terms: HourlyTerms
+) -> None:
+    """Without an applicable clause, or on caller-priced overtime, add nothing."""
+    assert shift_amount(event, terms) is None
 
-    assert shift_amount(_PRICED, terms) is None
 
+@pytest.mark.parametrize(
+    "first_band_covers_overtime",
+    [pytest.param(True, id="other-role"), pytest.param(False, id="no-overtime-clause")],
+)
+def test_an_inapplicable_band_does_not_end_the_search(
+    first_band_covers_overtime: bool,
+) -> None:
+    """Skip the inapplicable first band and pay 8 x 1.6875 under the next."""
+    terms = _overtime_terms(first_band_covers_overtime=first_band_covers_overtime)
 
-def test_a_band_of_another_role_does_not_end_the_search() -> None:
-    """The first band is a guardian's: the turnista takes the next, 8 x 1.6875."""
-    found = shift_amount(_PRICED, _overtime_terms())
+    found = shift_amount(_PRICED, terms)
 
     assert found is not None
-    assert (found.band.code, found.amount) == (_CODE, Decimal("13.50"))
+    assert (found.band.code, found.rate, found.hours, found.amount) == (
+        _CODE,
+        Decimal("1.6875"),
+        Decimal(8),
+        Decimal("13.50"),
+    )
 
 
-def test_the_amount_joins_the_bases_of_the_overtime() -> None:
-    """13.50 more for INPS and IRPEF, and in the TFR base when the band says so."""
-    effect = _handle_overtime(_PRICED, _ctx(_overtime_terms()))
+@pytest.mark.parametrize(
+    "band_tfr",
+    [
+        pytest.param(SupplementTfr.INCLUDED, id="band"),
+        pytest.param(None, id="agreement"),
+    ],
+)
+def test_the_amount_joins_the_bases_of_the_overtime(
+    band_tfr: SupplementTfr | None,
+) -> None:
+    """Add 13.50 to INPS and IRPEF and count it as a regular shift for TFR."""
+    effect = _handle_overtime(_PRICED, _ctx(_overtime_terms(band_tfr=band_tfr)))
 
     overtime, amount = (item.amount for item in effect.items)
     assert amount == Decimal("13.50")
@@ -188,6 +248,57 @@ def test_the_amount_joins_the_bases_of_the_overtime() -> None:
     assert effect.irpef_delta == overtime + amount
     assert effect.tfr_delta == Decimal("13.50")
     assert effect.work_tfr.included == Decimal("13.50")
+
+
+def test_the_shift_has_its_own_cash_posting() -> None:
+    """Keep the overtime posting and post 8 x 1.6875 on a distinct shift line."""
+    effect = _handle_overtime(_PRICED, _ctx(_overtime_terms()))
+
+    overtime, shift = effect.intents
+    assert overtime.source_item_id == "night"
+    assert (shift.source_item_id, shift.amount) == ("night_shift", Decimal("13.50"))
+    assert [item.item_id for item in effect.items] == ["night", "night_shift"]
+
+
+def test_the_shift_decision_sits_between_the_overtime_and_its_tax_decision() -> None:
+    """Keep the decisions for pricing both lines and separately taxing the shift."""
+    ctx = replace(_ctx(_overtime_terms(), regime=True), worker_facts=_ELIGIBLE)
+
+    effect = _handle_overtime(_PRICED, ctx)
+
+    overtime, shift, tax = effect.decisions
+    assert overtime.capability == "overtime"
+    assert (shift.capability, shift.inputs["band_code"], shift.amount) == (
+        "shift_work",
+        _CODE,
+        Decimal("13.50"),
+    )
+    assert tax.capability == "notte_festivi_turni_substitute_tax"
+
+
+def test_the_shift_adds_its_amount_to_the_policy_substitute_base() -> None:
+    """A substitute policy on shift earnings adds 8 x 1.6875 to its tax base."""
+    ctx = _ctx(_overtime_terms())
+    shift = _Rule(
+        policy_id="shift-policy",
+        policy_version="1",
+        kinds=("night_holiday_shift_earning",),
+        effective_from=date(2026, 1, 1),
+        effective_until=None,
+        tax="substitute",
+        contribution="included",
+        tfr="special",
+        cost="employee_cash",
+        legal_basis="Synthetic earnings policy",
+    )
+    overtime = replace(
+        shift, policy_id="overtime-policy", kinds=("overtime_earning",), tax="ordinary"
+    )
+    resolver = PolicyResolver([shift, overtime])
+
+    effect = _handle_overtime(_PRICED, replace(ctx, resolver=resolver))
+
+    assert effect.substitute_delta == Decimal("13.50")
 
 
 def test_the_amount_draws_on_the_cap_of_the_work_time_regime() -> None:
