@@ -7,6 +7,14 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
+from italian_payroll_engine.fund.health.enrolment.models import EnrolmentFee
 from italian_payroll_engine.fund.health.fixed_term.models import FixedTermOptIn
 from italian_payroll_engine.fund.health.models import FundAmount
 from italian_payroll_engine.fund.health.services import (
@@ -16,7 +24,12 @@ from italian_payroll_engine.fund.health.services import (
     _post,
     _regular_run_closed,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, PeriodState
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    PeriodState,
+    WeeklyHours,
+)
 from italian_payroll_engine.run.models import PayrollRun
 
 from .test_complete_postings import BASE, _context, _series
@@ -84,6 +97,81 @@ def test_paid_shares_use_only_new_pay_in_rate_only_mode() -> None:
     part = _paid(ctx, fund, fixed=False)
     assert [i.amount for i in part.items] == [Decimal(2), Decimal("0.20"), Decimal(1)]
     assert part.irpef_base == Decimal(-1)
+
+
+@pytest.mark.parametrize(
+    ("hours", "employer", "employee"),
+    [(20, 6, 1), (21, 10, 2)],
+    ids=["at-reduced-limit", "above-reduced-limit"],
+)
+def test_reduced_shares_apply_up_to_the_weekly_hours_limit(
+    hours: int, employer: int, employee: int
+) -> None:
+    """The clause takes €6 and €1 up to 20 hours, otherwise €10 and €2."""
+    fund = BASE.model_copy(
+        update={
+            "reduced_employer": FundAmount(monthly=_series("6")),
+            "reduced_employee": FundAmount(monthly=_series("1")),
+            "reduced_up_to_weekly_hours": Decimal(20),
+        }
+    )
+    ctx = _context((fund,), weekly_hours=WeeklyHours(Decimal(hours)))
+    assert _paid_shares(ctx, fund, fixed=True) == (Decimal(employer), Decimal(employee))
+
+
+def test_enrolment_fee_adds_to_the_employer_share() -> None:
+    """The June hire's €5 one-off fee makes the employer owe €10 + €5."""
+    fund = BASE.model_copy(
+        update={"enrolment_fee": EnrolmentFee(employer=_series("5"))}
+    )
+    ctx = _context((fund,), employment_period=EmploymentPeriod(date(2026, 6, 1)))
+    assert _paid_shares(ctx, fund, fixed=True) == (Decimal(15), Decimal(2))
+
+
+def test_nondeductible_worker_share_only_moves_the_cassa_edile_inps_base() -> None:
+    """With no solidarity, retain both shares; INPS moves by 15% of €12 less €2."""
+    fund = BASE.model_copy(
+        update={
+            "inps_base_share": Decimal("0.15"),
+            "employee_deductible": False,
+            "solidarity_rate": Decimal(0),
+        }
+    )
+    part = _paid(_context((fund,)), fund, fixed=True)
+    assert [i.amount for i in part.items] == [Decimal(10), Decimal(2)]
+    assert (part.inps_base, part.irpef_base) == (Decimal("-0.20"), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("alternative", "due"),
+    [(False, "21.20"), (True, "16.96")],
+    ids=["share-includes-ratei", "element-excludes-ratei"],
+)
+def test_rate_of_minimum_reads_settled_ratei_only_for_shares(
+    alternative: bool, due: str
+) -> None:
+    """One percent of €1,695.69, with another 3/12 of the base for shares."""
+    fund = BASE.model_copy(
+        update={
+            "employer": FundAmount(rate=_series("0.01")),
+            "alternative": FundAmount(rate=_series("0.01")),
+            "extra_months": True,
+        }
+    )
+    start, end = date(2026, 4, 1), date(2026, 6, 30)
+    settlement = ExtraMonthAccrual(
+        kind=ExtraMonthKind.THIRTEENTH,
+        window=AccrualWindow(date(2026, 1, 1), start, date(2026, 12, 31)),
+        months=3,
+        ended_on=end,
+    )
+    ctx = _context(
+        (fund,),
+        employment_period=EmploymentPeriod(start, ended_on=end),
+        settlements=(settlement,),
+    )
+    amount = fund.alternative if alternative else fund.employer
+    assert _monthly(ctx, fund, amount) == Decimal(due)
 
 
 def test_fixed_term_catch_up_does_not_repeat() -> None:
