@@ -6,6 +6,7 @@ from decimal import Decimal
 from italian_payroll_engine.comparison.totals.models import (
     TotalDifference,
     TotalsComparison,
+    _accounts,
     read_total,
 )
 from italian_payroll_engine.ledger.models import AccountKind
@@ -72,3 +73,27 @@ def test_read_base_salary_excludes_the_bonus() -> None:
     )
     assert read_total(result, "base_salary") == 1800
     assert read_total(result, "gross") == 1800 + 200
+
+
+def test_account_totals_add_the_plus_accounts_and_take_off_the_minus_ones() -> None:
+    """EUR 100 and 30 count, EUR 7 is taken off and EUR 9 elsewhere stays out."""
+    entries = (
+        ledger_entry("tax", AccountKind.ORDINARY_TAX, Decimal(100)),
+        ledger_entry("surtax", AccountKind.SURTAX, Decimal(30)),
+        ledger_entry("refund", AccountKind.TAX_REFUNDS, Decimal(7)),
+        ledger_entry("credit", AccountKind.CREDITS, Decimal(9)),
+    )
+    read = _accounts(
+        AccountKind.ORDINARY_TAX, AccountKind.SURTAX, minus=(AccountKind.TAX_REFUNDS,)
+    )
+    assert read(ResultBuilder(ledger_entries=entries).build()) == 100 + 30 - 7
+
+
+def test_a_total_without_entries_or_base_salary_items_is_a_decimal_zero() -> None:
+    """An amount stays a Decimal also when nothing adds up to it."""
+    result = ResultBuilder().build()
+    account_total = _accounts(AccountKind.SURTAX)(result)
+    base_salary = read_total(replace(result, pay_items=()), "base_salary")
+    assert isinstance(account_total, Decimal)
+    assert isinstance(base_salary, Decimal)
+    assert account_total == base_salary == 0
