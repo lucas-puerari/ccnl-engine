@@ -21,7 +21,6 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -93,7 +92,6 @@ def site_meal_issue(ctx: RunContext) -> CalculationIssue | None:
             "PeriodFacts.site_presence_days"
         ),
         status=CalculationStatus.PROVISIONAL,
-        cause=IssueCause.FACT,
         fact="site_presence_days",
         blocks=False,
     )
