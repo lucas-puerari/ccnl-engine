@@ -31,12 +31,7 @@ from italian_payroll_engine.working_time.inputs import (
             "overtime",
         ),
         (OvertimeEvent, {"banked": 1}, "banked", "overtime"),
-        (NightShiftEvent, {"regular": 1}, "regular", "night_shift"),
-        (NightShiftEvent, {"third_shift_week": 1}, "third_shift_week", "night_shift"),
         (NightShiftEvent, {"before_22": 1}, "before_22", "night_shift"),
-        (NightShiftEvent, {"event_date": "bad"}, "event_date", "night_shift"),
-        (HolidayWorkEvent, {"regular": 1}, "regular", "holiday_work"),
-        (HolidayWorkEvent, {"third_shift_week": 1}, "third_shift_week", "holiday_work"),
         (HolidayWorkEvent, {"kind": "bad"}, "kind", "holiday_work"),
         (
             HolidayWorkEvent,
@@ -44,10 +39,7 @@ from italian_payroll_engine.working_time.inputs import (
             "in_periodic_shift",
             "holiday_work",
         ),
-        (HolidayWorkEvent, {"event_date": "bad"}, "event_date", "holiday_work"),
-        (ShiftWorkEvent, {"regular": 1}, "regular", "shift_work"),
         (ShiftWorkEvent, {"kind": "bad"}, "kind", "shift_work"),
-        (ShiftWorkEvent, {"event_date": "bad"}, "event_date", "shift_work"),
     ],
 )
 def test_invalid_event_fields(

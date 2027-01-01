@@ -17,7 +17,7 @@ import pytest
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.event.facade import AbsenceEvent, WorkEvent
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.month.validators import (
     QUOTA_MISMATCH,
@@ -165,14 +165,25 @@ def test_a_run_paid_by_the_hour_has_no_quota_mismatch() -> None:
     ]
 
 
-def test_nothing_to_check_without_sick_days_or_quota() -> None:
-    """No sick day, no posted month or no quota: no issue."""
-    terms = _terms(_MARCH, _BY_26)
-    assert month_issues((_EPISODE,), terms, frozenset(), Decimal(0)) == ()
-    sick = _days(*_MARCH)
-    assert month_issues((_EPISODE,), SicknessTerms(), sick, Decimal(26)) == ()
-    no_quota = SicknessTerms(employed=_MARCH)
-    assert month_issues((_EPISODE,), no_quota, sick, Decimal(26)) == ()
+@pytest.mark.parametrize(
+    ("terms", "has_sick_days"),
+    [
+        (_terms(_MARCH, _BY_26), False),
+        (SicknessTerms(), True),
+        (SicknessTerms(employed=_MARCH), True),
+    ],
+    ids=["no_sick_days", "no_posted_month", "no_quota"],
+)
+def test_month_issues_require_sick_days_a_posted_month_and_a_quota(
+    terms: SicknessTerms, has_sick_days: bool
+) -> None:
+    """A separately rated absence alone does not mix sickness and absence quotas."""
+    absence = AbsenceEvent(date(2026, 3, 10), Decimal(8), Decimal("12.75"))
+    events: tuple[WorkEvent, ...] = (_EPISODE, absence) if has_sick_days else (absence,)
+    sick = _days(date(2026, 3, 2), date(2026, 3, 6)) if has_sick_days else frozenset()
+    deducted = Decimal(5 if has_sick_days else 0)
+
+    assert month_issues(events, terms, sick, deducted) == ()
 
 
 def test_an_unpaid_absence_beside_sick_days_is_an_issue() -> None:
@@ -296,11 +307,20 @@ def test_partial_month_posts_units_in_the_quota_convention(
 
 
 def test_a_worked_saturday_is_not_covered_by_sick_days() -> None:
-    """By 26, a Saturday remains worked even after the whole 26 units are taken."""
-    sick = _days(*_MARCH) - {date(2026, 3, 7)}
-    (issue,) = month_issues((_EPISODE,), _terms(_MARCH, _BY_26), sick, Decimal(26))
+    """Of 27 Mon-Sat days, 26 sick quota days leave Saturday 5 unpaid."""
+    december = (date(2026, 12, 1), date(2026, 12, 31))
+    before = SicknessEpisode("before", december[0], date(2026, 12, 4))
+    after = SicknessEpisode("after", date(2026, 12, 6), december[1])
+    sick = _days(*december) - {date(2026, 12, 5)}
+
+    (issue,) = month_issues(
+        (before, after), _terms(december, _BY_26), sick, Decimal(26)
+    )
     assert (issue.code, issue.capability, issue.status) == (
         QUOTA_MISMATCH,
         "sickness",
         CalculationStatus.PROVISIONAL,
+    )
+    assert (
+        "): a day is worked, yet the sick days deduct the whole pay;" in issue.message
     )

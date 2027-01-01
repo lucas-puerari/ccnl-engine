@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -25,6 +25,7 @@ from italian_payroll_engine.events import (
     ArrearsEvent,
     OvertimeEvent,
     OvertimeKind,
+    PollingDutyEvent,
     WorkEvent,
 )
 from italian_payroll_engine.inputs import (
@@ -97,13 +98,23 @@ def test_the_settlement_is_dated_on_the_end() -> None:
         (_overtime(date(2026, 1, 16)), True),
         (AbsenceEvent(date(2026, 1, 8), Decimal(8)), False),
         (AbsenceEvent(date(2026, 1, 20), Decimal(8)), True),
+        (PollingDutyEvent((date(2026, 1, 11),)), False),
+        (PollingDutyEvent((date(2026, 1, 18),)), True),
     ],
 )
-def test_work_day_events_fall_in_the_employment(event: WorkEvent, fits: bool) -> None:
-    """M03: no overtime nor absence before the hire of 16 January."""
+def test_dated_work_and_polling_duty_fall_in_the_employment(
+    event: WorkEvent, fits: bool
+) -> None:
+    """M03: no overtime, absence or polling duty before the hire of 16 January."""
+    errors = event_errors((event,), EmploymentPeriod(_HIRED))
+
     if fits:
+        assert errors == ()
         _input(event)
     else:
+        (error,) = errors
+        assert f"{type(event).__name__} of {event.event_date}" in error
+        assert "outside the employment" in error
         with pytest.raises(InvalidInputError, match="outside the employment"):
             _input(event)
 
@@ -148,6 +159,24 @@ def test_a_later_part_counts_the_earlier_ones() -> None:
     (error,) = event_errors((_paternity(9, 10), _paternity(11, 12)), None)
     assert "holds 2 day(s), and days_taken_before states 0" in error
     assert event_errors((_paternity(11, 12, before=2), _paternity(9, 10)), None) == ()
+
+
+@pytest.mark.parametrize(("gap", "same_leave"), [(214, True), (215, False)])
+def test_paternity_parts_chain_through_the_last_day_of_the_span(
+    gap: int, same_leave: bool
+) -> None:
+    """Only a gap greater than the 214-day span starts a new leave."""
+    first_day = date(2026, 4, 2)
+    first = PaternityLeaveEvent((first_day,))
+    later = PaternityLeaveEvent((first_day + timedelta(days=gap),))
+
+    errors = paternity_errors((first, later))
+
+    if same_leave:
+        (error,) = errors
+        assert "holds 1 day(s), and days_taken_before states 0" in error
+    else:
+        assert errors == ()
 
 
 def test_the_refusal_reaches_the_request() -> None:
@@ -256,7 +285,11 @@ def test_a_run_pays_a_paternity_event_once() -> None:
     event = _paternity(9, 10)
     copy = _paternity(9, 10)
     for events in ((event, event), (event, copy)):
-        assert any("stated twice in one run" in e for e in event_errors(events, None))
+        (error,) = event_errors(events, None)
+        assert error == (
+            "PaternityLeaveEvent of 2026-02-09 is stated twice in one run: "
+            "a day of leave is paid once"
+        )
         with pytest.raises(InvalidInputError, match="stated twice in one run"):
             _input(*events, month=2)
         with pytest.raises(InvalidInputError, match="stated twice in one run"):
@@ -317,11 +350,12 @@ def test_a_settlement_away_from_the_end_gives_the_end() -> None:
     )
 
 
-def test_work_before_the_hire_is_named_by_its_event() -> None:
-    """The kind of event, its day and the span of the employment."""
+def test_work_before_the_hire_is_reported_even_after_an_arrears_event() -> None:
+    """Arrears do not stop the check of later events for work before the hire."""
+    arrears = ArrearsEvent(_DAY, Decimal(100))
     event = OvertimeEvent(_DAY, Decimal(2))
 
-    assert event_errors((event,), EmploymentPeriod(date(2026, 4, 1))) == (
+    assert event_errors((arrears, event), EmploymentPeriod(date(2026, 4, 1))) == (
         (
             "OvertimeEvent of 2026-03-31 is outside the employment (2026-04-01 "
             "to None): no work is owed on that day"
