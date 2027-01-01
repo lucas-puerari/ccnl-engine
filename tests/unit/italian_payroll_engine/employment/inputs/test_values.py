@@ -444,6 +444,12 @@ class TestEmploymentValidation:
                 id="blank-level",
             ),
             pytest.param(
+                {"level_code": 4},
+                "Employment.level_code",
+                "employment_facts",
+                id="non-string-level",
+            ),
+            pytest.param(
                 {"roles": frozenset({""})},
                 "Employment.roles['']",
                 "employment_facts",
