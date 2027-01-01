@@ -9,15 +9,19 @@ thirteenth pays 8 hours over the divisor 173 of that thirteenth.
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.bundle.loaders import read_resource
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.loaders import _parse_policy_rules
+from italian_payroll_engine.pay_item.policies import PolicyResolver
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
@@ -27,6 +31,7 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 _SLUG = "metalmeccanico-federmeccanica"
 
@@ -39,6 +44,8 @@ def _run(
     period: EmploymentPeriod | None = None,
     month: int = 12,
     elements: tuple[IndividualElement, ...] = (),
+    seniority: SeniorityFact | None = None,
+    policies: PolicyResolver | None = None,
 ) -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
@@ -52,10 +59,11 @@ def _run(
             qualifying_shifts=shifts,
             employment_period=period,
             individual_elements=elements,
+            seniority=seniority,
             run=PayrollRun.thirteenth(2026, 12) if thirteenth else None,
         ),
         repo=bundled_repository(),
-        resolver=bundled_policies(),
+        resolver=policies or bundled_policies(),
     )
     assert isinstance(result, PeriodResult)
     return result
@@ -172,3 +180,88 @@ def test_the_hours_of_the_ratei_on_an_element_out_of_the_tfr() -> None:
     assert before is not None
     assert paid - before == Decimal("4.00")
     assert abs(_base(outside) - _base(without)) <= Decimal("0.01")
+
+
+def test_the_money_of_the_hours_is_ordinary_pay() -> None:
+    """2211.43 + 102.26 = 2313.69: base of the contributions and of the tax.
+
+    The base is in whole euro, 2314.  The tax is the first bracket, 23%, of
+    2313.69 less the 219.60 of the worker's contributions: 481.64.
+    """
+    result = _run("steel", True)
+    (entry,) = (
+        e for e in result.ledger_entries if e.entry_id.startswith("permit_monetised_")
+    )
+    (ivs,) = (
+        c for c in result.contribution_breakdown.components if c.name == "ivs_employee"
+    )
+
+    assert entry.policy_decision_id == "it/earning/ordinary"
+    assert ivs.base == Decimal(2314)
+    assert result.tax_computation.ordinary_tax == Decimal("481.64")
+
+
+def _outside_every_base() -> PolicyResolver:
+    """Take the fixed allowances out of every base of the bundled policies.
+
+    Returns:
+        The bundled policies, the fixed allowances exempt and excluded.
+    """
+    rules = json.loads(read_resource("pay_item/italy.json"))
+    ordinary = rules[0]
+    ordinary["kinds"].remove("fixed_allowance_earning")
+    rules.append(
+        ordinary
+        | {
+            "policy_id": "it/earning/test_exempt",
+            "kinds": ["fixed_allowance_earning"],
+            "tax": "exempt",
+            "contribution": "excluded",
+            "tfr": "excluded",
+        }
+    )
+    return PolicyResolver(_parse_policy_rules(rules))
+
+
+def test_the_policy_of_the_caller_decides_the_bases_of_the_hours() -> None:
+    """Exempt and excluded: the 102.26 are paid and enter no base.
+
+    Only the 2211.43 of the thirteenth remain: a base of 2211 euro, 209.82
+    of contributions, 23% of 2001.61 in tax, and in the TFR 2211.43 / 13.5
+    less 0.50% of 2211.
+    """
+    result = _run("steel", True, policies=_outside_every_base())
+    plain = _run("general", True, policies=_outside_every_base())
+    (ivs,) = (
+        c for c in result.contribution_breakdown.components if c.name == "ivs_employee"
+    )
+    (tfr,) = (i.amount for i in result.pay_items if i.item_id.startswith("tfr_"))
+
+    assert _paid(result) == Decimal("102.26")
+    assert ivs.base == Decimal(2211)
+    assert result.tax_computation.ordinary_tax == Decimal("460.37")
+    assert tfr == Decimal("152.75")
+    assert result.period_net - plain.period_net == Decimal("102.26")
+
+
+def test_the_seniority_of_the_thirteenth_is_in_the_value_of_the_hours() -> None:
+    """The hours are 8 / 173 of the whole thirteenth, seniority included."""
+    since = SeniorityFact.since(date(2015, 1, 1), SenioritySource.EMPLOYER_RECORDS)
+    result = _run("steel", True, seniority=since)
+    parts = [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.startswith(("base_salary_", "seniority_"))
+    ]
+    whole = sum(parts, Decimal(0))
+
+    assert len(parts) == 2
+    assert _paid(result) == (8 * whole / 173).quantize(Decimal("0.01"), ROUND_HALF_UP)
+
+
+def test_the_ratei_of_one_month_carry_their_share_of_the_hours() -> None:
+    """Hired and left in January: 2158.26 / 12 = 179.86, and 8 / 173 of it."""
+    period = EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31))
+    result = _run("steel", True, thirteenth=False, period=period, month=1)
+
+    assert _paid(result) == Decimal("8.32")
