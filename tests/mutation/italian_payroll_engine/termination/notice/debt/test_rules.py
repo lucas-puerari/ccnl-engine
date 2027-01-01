@@ -26,7 +26,15 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.events import NoticeIndemnityEvent, SicknessEpisode
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    WorkerCategory,
+    WorkPattern,
+)
 from tests.knowledge.italian_payroll_engine.confapi_cases import run
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+)
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     terminate,
@@ -130,3 +138,27 @@ def test_no_absence_no_other_reading() -> None:
 
     assert "notice_owed_by_worker" in codes
     assert "notice_resignation_suspension_reading" not in codes
+
+
+def test_a_debt_counted_in_scheduled_hours_states_them() -> None:
+    """Footwear: two weeks of 40 hours, less the four of Monday 9 March."""
+    hours = tuple(map(Decimal, (4, 10, 8, 10, 8, 0, 0)))
+    result = commercio_run(
+        NoticeIndemnityEvent(date(2026, 3, 8), withheld_from_worker=True),
+        ccnl_id="calzaturiero-assocalzaturifici",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2025, 9, 1),
+            date(2026, 3, 9),
+            TerminationCause.RESIGNATION,
+            False,
+        ),
+        full_time_week_days=5,
+        work_pattern=WorkPattern(weekday_hours=hours),
+    )
+    (debt,) = [
+        d for d in result.decisions if d.reason_code == "notice_withheld_from_worker"
+    ]
+
+    assert debt.inputs["unworked_hours"] == 76
