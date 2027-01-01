@@ -183,6 +183,31 @@ def test_cap_available_must_account_for_the_previous_eligible_decision() -> None
     ]
 
 
+def test_work_time_cap_does_not_advance_without_a_decision() -> None:
+    """With no eligible supplement, opening use of EUR 60 must still be EUR 60."""
+    opening = replace(
+        OPENING,
+        cash=replace(OPENING.cash, work_time_regime=RegimeCapAccount(Decimal(60))),
+    )
+    result = ResultBuilder().build()
+    closing = replace(
+        result.closing_state,
+        cash=replace(
+            result.closing_state.cash, work_time_regime=RegimeCapAccount(Decimal(61))
+        ),
+    )
+    assert check_substitute_tax_plafond(
+        replace(result, closing_state=closing), opening, RunFacts()
+    ) == [
+        ReconciliationViolation(
+            InvariantCode.SUBSTITUTE_TAX_PLAFOND,
+            "work_time_regime.used not advanced by the eligible amounts",
+            Decimal(60),
+            Decimal(61),
+        ),
+    ]
+
+
 def test_a_balanced_cap_advance_still_cannot_exceed_the_annual_cap() -> None:
     """An advance to 101 is invalid even though opening 100 plus this run's 1 is 101."""
     decision = _decision(
