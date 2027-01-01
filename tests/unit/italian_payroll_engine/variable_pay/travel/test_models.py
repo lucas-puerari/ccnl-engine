@@ -9,8 +9,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.inputs import WorkerCategory
@@ -83,6 +85,32 @@ def test_ance_uses_the_hourly_divisor_for_an_operaio_travel_share() -> None:
     assert resolved.daily_share is not None
     assert resolved.daily_share.base == "hourly"
     assert terms.share_base(resolved.daily_share, _DAY) == _D(10)
+
+
+def test_hourly_share_uses_premium_base_without_individual_element() -> None:
+    """Commercio excludes the individual element from the premium base."""
+    element = Allowance(
+        code="superminimo",
+        description="individual element",
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=date.min, valid_until=None, value=_D(168)),
+            )
+        ),
+        individual=True,
+    )
+    chain = MonthlyPayChain(_D(1500), _D(50), ((element, _D(168)),))
+    terms = TravelTerms(
+        None, _SHOP, hourly=HourlyTerms(ccnl=load_ccnl(_SHOP), chain=chain)
+    )
+    share = TravelDailyShare(
+        rate=_D("0.1"),
+        base="hourly",
+        divisor=_D(1),
+        day_trip_hour_divisor=_D(1),
+        day_trip_hour_rate=_D(1),
+    )
+    assert terms.share_base(share, _DAY) == _D(1550) / _D(168)
 
 
 def test_anav_category_override_does_not_replace_the_road_table() -> None:
