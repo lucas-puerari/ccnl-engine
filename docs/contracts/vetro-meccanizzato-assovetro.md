@@ -307,19 +307,19 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli E2, E3, D, D2, D3, C, C2, B, B2, A, A2, TR_3, TR_4, TR_5, TR_5A, TR_6, TR_6A, TR_7, TR_8, TR_8A, SO_3, SO_4, SO_5, SO_6, SO_7, SO_8, SO_8A, SO_9, SO_9A, LD_H, LD_G, LD_F, LD_E, LD_D, LD_C, LD_B, LD_A: professional two positions available"
+    ??? note "Per i livelli E2, E3, D, D2, D3, C, C2, B, B2, A, A2, TR_3, TR_4, TR_5, TR_5A, TR_6, TR_6A, TR_7, TR_8, TR_8A, SO_3, SO_4, SO_5, SO_6, SO_7, SO_8, SO_8A, SO_9, SO_9A, LD_H, LD_G, LD_F, LD_E, LD_D, LD_C, LD_B, LD_A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 1 | 2 livelli sotto |
         | 1 | fine | un livello sotto |
 
-    ??? note "Per i livelli E, TR_2, SO_2, LD_I: professional one position available"
+    ??? note "Per i livelli E, TR_2, SO_2, LD_I"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 1 | un livello sotto |
         | 1 | fine | un livello sotto |
 
-    ??? note "Per i livelli F, TR_1, SO_1, LD_L: professional bottom position"
+    ??? note "Per i livelli F, TR_1, SO_1, LD_L"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 1 | come il livello finale |

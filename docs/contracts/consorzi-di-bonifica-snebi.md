@@ -309,42 +309,42 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello D116: professional specialized worker"
+    ??? note "Per il livello D116: operai specializzati"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello A134: area a concept"
+    ??? note "Per il livello A134: area A di concetto"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello A135: area a technical"
+    ??? note "Per il livello A135: area A tecnici"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello B128_clerk: area b executive b128"
+    ??? note "Per il livello B128_clerk: area B direttivi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello B132_clerk: area b executive b132"
+    ??? note "Per il livello B132_clerk: area B direttivi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello C118: area c specialist c118"
+    ??? note "Per il livello C118: area C specialisti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello C127: area c specialist c127"
+    ??? note "Per il livello C127: area C specialisti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |

@@ -112,7 +112,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per i livelli 1, 2, 3: professional levels one to three"
+    ??? note "Per i livelli 1, 2, 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |

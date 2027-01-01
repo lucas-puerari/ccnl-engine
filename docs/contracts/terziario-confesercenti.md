@@ -354,19 +354,19 @@ Il contratto indica come scadenza il 31 marzo 2027.
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello VI: sesto-livello"
+    ??? note "Per il livello VI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli II, III: tabella b, 48 mesi"
+    ??? note "Per i livelli II, III: tabella B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello IV: tabella b, 42 mesi"
+    ??? note "Per il livello IV: tabella B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
@@ -377,13 +377,13 @@ Il contratto indica come scadenza il 31 marzo 2027.
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello OV1: operatori vendita 1"
+    ??? note "Per il livello OV1: operatori vendita"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | un livello sotto |
         | 18 | fine | come il livello finale |
 
-    ??? note "Per il livello OV2: operatori vendita 2"
+    ??? note "Per il livello OV2: operatori vendita"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
@@ -399,7 +399,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello II: consulenza, 24 mesi"
+    ??? note "Per il livello II: consulenza"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |

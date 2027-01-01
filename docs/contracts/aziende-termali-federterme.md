@@ -214,25 +214,25 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 5: L5-terme, 18 mesi"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | un livello sotto |
         | 9 | fine | a metà tra il livello di partenza e quello finale |
 
-    ??? note "Per il livello 4: L4-terme, 24 mesi"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello 4S: L4S-terme, 24 mesi"
+    ??? note "Per il livello 4S"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
         | 12 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello 3: L3-terme, 36 mesi"
+    ??? note "Per il livello 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 3 livelli sotto |

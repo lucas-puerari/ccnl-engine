@@ -194,7 +194,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Retribuzione a cottimo | Art. 8 operai | non ancora calcolata |
     | Retribuzione a cottimo | Artt. 6-8 operai | non ancora calcolata |
     | Retribuzione a cottimo | Protocollo 1 parr. 1-5 | non ancora calcolata |
-    | Retribuzione a cottimo | nel testo | non ancora calcolata |
+    | Retribuzione a cottimo | Protocollo n. 1 punto 6, PDF p. 257 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 10 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -369,90 +369,90 @@ Il contratto indica come scadenza il 31 marzo 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 2: professional textile level two"
+    ??? note "Per il livello 2: tessile"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2bis: professional textile level two bis"
+    ??? note "Per il livello 2bis: tessile"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional textile progression"
+    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: tessile"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | 24 | 100% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: professional pelli cuoio level two"
+    ??? note "Per il livello 2: pelli cuoio"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4, 4s, 5, 6: professional pelli cuoio progression"
+    ??? note "Per i livelli 3, 4, 4s, 5, 6: pelli cuoio"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | 24 | 100% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: professional occhiali level two"
+    ??? note "Per il livello 2: occhiali"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4, 4s, 5, 6: professional occhiali progression"
+    ??? note "Per i livelli 3, 4, 4s, 5, 6: occhiali"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | 24 | 100% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: professional penne level two"
+    ??? note "Per il livello 2: penne"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional penne progression"
+    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: penne"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | 24 | 100% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: professional giocattoli level two"
+    ??? note "Per il livello 2: giocattoli"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional giocattoli progression"
+    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: giocattoli"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | 24 | 100% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: professional calzature level two"
+    ??? note "Per il livello 2: calzature"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2bis: professional calzature level two bis"
+    ??? note "Per il livello 2bis: calzature"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional calzature progression"
+    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: calzature"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 100% del livello finale |

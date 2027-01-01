@@ -416,7 +416,7 @@
       "variant": "y2010_2012",
       "source": {
         "document_id": "ance-2010",
-        "section": "Prevedi protocol: 0.10% arduous-work contribution split 0.05% Prevedi and 0.05% arduous-work fund from 1 October 2010 through 30 September 2012"
+        "section": "Protocollo sul Prevedi, PDF p. 300"
       },
       "discriminant": "Historical 2010–2012 temporary half-allocation to Prevedi; confirm historic scope and base",
       "rule": "",
@@ -436,7 +436,7 @@
       "variant": "from_2012",
       "source": {
         "document_id": "ance-2010",
-        "section": "Prevedi protocol: arduous-work Cassa fund contribution restored to 0.10% from 1 October 2012"
+        "section": "Protocollo sul Prevedi, PDF p. 300"
       },
       "discriminant": "From October 2012 heavy/arduous work fund 0.10%; verify 2025 edition and bundle",
       "rule": "",
@@ -1088,7 +1088,7 @@
       "variant": "y2012",
       "source": {
         "document_id": "ance-2010",
-        "section": "National agreement 19 July 2012: conventional Cassa contribution base minimi, contingenza, EDR, ITS and lowest CCNL national level schedule"
+        "section": "Accordo nazionale 19 luglio 2012, PDF p. 320"
       },
       "discriminant": "2012 Cassa assessment-base formula; annex table and following pages must be reviewed",
       "rule": "ccnl/edilizia-ance:cassa_conventional_base",
@@ -4072,7 +4072,7 @@
       "variant": "y2010_voluntary",
       "source": {
         "document_id": "ance-2010",
-        "section": "Prevedi protocol §1(a): express voluntary adhesion authorizes worker contribution from Cassa accrued bonuses"
+        "section": "Protocollo sul Prevedi, punto 1 a), PDF p. 299"
       },
       "discriminant": "2010 worker voluntary pension contribution withdrawn from Cassa accrual; check current operation",
       "rule": "",
@@ -4176,7 +4176,7 @@
       "variant": "y2001",
       "source": {
         "document_id": "ance-2010",
-        "section": "National agreement 3 October 2001 §§1–2 Prevedi initial fees"
+        "section": "Accordo nazionale 3 ottobre 2001, punti 1 e 2, PDF p. 264"
       },
       "discriminant": "Historical one-time 2001 fees paid by Cassa common fund (€2.07 per 18 April 2001 employee, €4.13 per enrolling worker); check expiry/current relevance",
       "rule": "",

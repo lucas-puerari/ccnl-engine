@@ -194,47 +194,47 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 2: destinazione 2"
+    ??? note "Per il livello 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 2par115: destinazione 2par115"
+    ??? note "Per il livello 2par115"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: destinazione 3"
+    ??? note "Per il livello 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 3 livelli sotto |
         | 15 | 30 | 2 livelli sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: destinazione 4"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 4 livelli sotto |
         | 15 | 30 | 2 livelli sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: destinazione 5"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 3 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello 6: destinazione 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello 7: destinazione 7"
+    ??? note "Per il livello 7"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |

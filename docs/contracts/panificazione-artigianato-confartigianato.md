@@ -110,7 +110,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 90% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello A2: gruppo a2 panificatori"
+    ??? note "Per il livello A2: panificatori"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -120,7 +120,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 42 | 54 | 95% del livello finale |
         | 54 | fine | 100% del livello finale |
 
-    ??? note "Per il livello A3: gruppo a3 panificatori"
+    ??? note "Per il livello A3: panificatori"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -131,7 +131,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello B1: gruppo b1 addetti"
+    ??? note "Per il livello B1: addetti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -139,7 +139,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 84% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello B2: gruppo b2 addetti"
+    ??? note "Per il livello B2: addetti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -147,7 +147,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 88% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello B3S: gruppo b3s addetti"
+    ??? note "Per il livello B3S: addetti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -157,7 +157,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 42 | 54 | 95% del livello finale |
         | 54 | fine | 100% del livello finale |
 
-    ??? note "Per il livello B3: gruppo b4 addetti"
+    ??? note "Per il livello B3: addetti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |

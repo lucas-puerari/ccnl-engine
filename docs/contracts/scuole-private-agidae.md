@@ -220,13 +220,13 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello L1: area prima ata l1"
+    ??? note "Per il livello L1: area prima ATA"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 90% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli L2, L3, L4: area prima ata 36"
+    ??? note "Per i livelli L2, L3, L4: area prima ATA"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 90% del livello finale |

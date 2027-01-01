@@ -548,20 +548,20 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli D2, D1: 30m-80-90"
+    ??? note "Per i livelli D2, D1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 80% del livello finale |
         | 15 | fine | 90% del livello finale |
 
-    ??? note "Per il livello C2: 30m-75-85-90"
+    ??? note "Per il livello C2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli C1, B2, B1, A2, A1, Q: 36m-85-90-95"
+    ??? note "Per i livelli C1, B2, B1, A2, A1, Q"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |

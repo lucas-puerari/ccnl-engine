@@ -254,28 +254,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli A2, C2: professionalizzante, 18 mesi"
+    ??? note "Per i livelli A2, C2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | 85% del livello finale |
         | 9 | 18 | 90% del livello finale |
         | 18 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli B, C1, C3: professionalizzante, 24 mesi"
+    ??? note "Per i livelli B, C1, C3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D1, D2, D3, E1, E2: professionalizzante, 36 mesi"
+    ??? note "Per i livelli D1, D2, D3, E1, E2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |
         | 18 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello D2: professionalizzante educatore titolato, 24 mesi"
+    ??? note "Per il livello D2: educatore titolato"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |

@@ -257,7 +257,7 @@ Il contratto indica come scadenza il 31 dicembre 2029.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli Area1, Area2, Area3: apprendistato professionalizzante"
+    ??? note "Per i livelli Area1, Area2, Area3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |

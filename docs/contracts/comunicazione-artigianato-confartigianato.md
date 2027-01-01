@@ -246,7 +246,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 90% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni"
+    ??? note "Per il livello 5bis: artigiane gruppo 2 figure da 3 anni"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
@@ -261,7 +261,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni"
+    ??? note "Per il livello 5: artigiane gruppo 3 figure da 2 anni"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 60% del livello finale |
@@ -276,14 +276,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 12 | 24 | 70% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: pmi"
+    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
         | 12 | 24 | 80% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per il livello 5: pmi figure 2 anni"
+    ??? note "Per il livello 5: PMI figure da 2 anni"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 60% del livello finale |
@@ -291,7 +291,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 12 | 18 | 85% del livello finale |
         | 18 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1 previgente 2018"
+    ??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1 (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
@@ -300,7 +300,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 90% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 4, 5bis: artigiane gruppo 2 previgente 2018"
+    ??? note "Per i livelli 4, 5bis: artigiane gruppo 2 (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
@@ -309,14 +309,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 90% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni previgente 2018"
+    ??? note "Per il livello 5bis: artigiane gruppo 2 figure da 3 anni (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
         | 12 | 24 | 80% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per il livello 5: artigiane gruppo 3 previgente 2018"
+    ??? note "Per il livello 5: artigiane gruppo 3 (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |
@@ -324,7 +324,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni previgente 2018"
+    ??? note "Per il livello 5: artigiane gruppo 3 figure da 2 anni (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 60% del livello finale |
@@ -332,7 +332,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 12 | 18 | 85% del livello finale |
         | 18 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi previgente 2018"
+    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi (regole del CCNL 2018)"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |

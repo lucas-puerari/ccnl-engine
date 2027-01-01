@@ -195,49 +195,49 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 4B: apprendistato professionalizzante (livello 4B)"
+    ??? note "Per il livello 4B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 2 livelli sotto |
         | 10 | 22 | un livello sotto |
         | 22 | fine | come il livello finale |
 
-    ??? note "Per il livello 4A: apprendistato professionalizzante (livello 4A)"
+    ??? note "Per il livello 4A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 3 livelli sotto |
         | 10 | 22 | 2 livelli sotto |
         | 22 | fine | come il livello finale |
 
-    ??? note "Per il livello 3B: apprendistato professionalizzante (livello 3B)"
+    ??? note "Per il livello 3B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 3 livelli sotto |
         | 10 | 22 | un livello sotto |
         | 22 | fine | come il livello finale |
 
-    ??? note "Per il livello 3A: apprendistato professionalizzante (livello 3A)"
+    ??? note "Per il livello 3A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 4 livelli sotto |
         | 10 | 22 | 2 livelli sotto |
         | 22 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: apprendistato professionalizzante (livello 2)"
+    ??? note "Per il livello 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 3 livelli sotto |
         | 10 | 22 | un livello sotto |
         | 22 | fine | come il livello finale |
 
-    ??? note "Per il livello 1: apprendistato professionalizzante (livello 1)"
+    ??? note "Per il livello 1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 2 livelli sotto |
         | 10 | 20 | un livello sotto |
         | 20 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: apprendistato professionalizzante (livello 5)"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | un livello sotto |

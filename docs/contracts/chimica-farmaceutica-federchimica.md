@@ -341,31 +341,31 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante"
+    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
         | 0 | fine | come il livello finale |
 
-    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante fibre"
+    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: fibre"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
         | 0 | fine | come il livello finale |
 
-    ??? note "Per i livelli E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A1: professionalizzante abrasivi"
+    ??? note "Per i livelli E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A1: abrasivi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
         | 0 | fine | come il livello finale |
 
-    ??? note "Per i livelli G, F, E, D, C, B, A, Q2, Q1: professionalizzante lubrificanti"
+    ??? note "Per i livelli G, F, E, D, C, B, A, Q2, Q1: lubrificanti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello H: professionalizzante lubrificanti h"
+    ??? note "Per il livello H: lubrificanti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |

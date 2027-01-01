@@ -309,19 +309,19 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello L3: area c l3"
+    ??? note "Per il livello L3: area C"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello L4: area b l4"
+    ??? note "Per il livello L4: area B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello L5: area b l5"
+    ??? note "Per il livello L5: area B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |

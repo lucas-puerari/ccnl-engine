@@ -269,100 +269,100 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello D3: professional standard d3"
+    ??? note "Per il livello D3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello D3: professional certificate d3"
+    ??? note "Per il livello D3: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello D2: professional standard d2"
+    ??? note "Per il livello D2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello D2: professional certificate d2"
+    ??? note "Per il livello D2: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello D1: professional standard d1"
+    ??? note "Per il livello D1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 3 livelli sotto |
         | 24 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello D1: professional certificate d1"
+    ??? note "Per il livello D1: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello C2: professional standard c2"
+    ??? note "Per il livello C2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello C2: professional certificate c2"
+    ??? note "Per il livello C2: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello C1: professional standard c1"
+    ??? note "Per il livello C1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello C1: professional certificate c1"
+    ??? note "Per il livello C1: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello B3: professional standard b3"
+    ??? note "Per il livello B3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello B3: professional certificate b3"
+    ??? note "Per il livello B3: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello B2: professional standard b2"
+    ??? note "Per il livello B2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello B2: professional certificate b2"
+    ??? note "Per il livello B2: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello B1: professional standard b1"
+    ??? note "Per il livello B1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 3 livelli sotto |
         | 24 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello B1: professional certificate b1"
+    ??? note "Per il livello B1: con attestato di qualifica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello B2: professional technical administrative degree b2"
+    ??? note "Per il livello B2: con laurea"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello B1: professional technical administrative degree b1"
+    ??? note "Per il livello B1: con laurea"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |

@@ -261,7 +261,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 0 | 12 | 90% del livello finale |
         | 12 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 4S, 3, 3S: professional levels four super to three super"
+    ??? note "Per i livelli 4S, 3, 3S"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 1 | 2 livelli sotto |

@@ -1198,7 +1198,7 @@
       "variant": "ipca",
       "source": {
         "document_id": "unionmeccanica-renewal-2021-05-26",
-        "section": "Verbali of 2024-2026"
+        "section": "Trasferta e Reperibilità, PDF p. 3"
       },
       "discriminant": "ipca",
       "rule": "work_rules.standby_rules.bands",
@@ -2671,7 +2671,7 @@
       "variant": "ipca",
       "source": {
         "document_id": "unionmeccanica-renewal-2021-05-26",
-        "section": "Verbali of 2024-2026"
+        "section": "Trasferta e Reperibilità, PDF p. 3"
       },
       "discriminant": "ipca",
       "rule": "work_rules.travel_allowance.quotas",

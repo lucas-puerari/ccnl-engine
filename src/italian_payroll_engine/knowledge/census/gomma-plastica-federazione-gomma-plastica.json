@@ -662,7 +662,7 @@
       "variant": "extra_three_months",
       "source": {
         "document_id": "filctem-rinnovo-2025",
-        "section": "Initiatives for victims of gender violence"
+        "section": "Art. 34 c. 10, PDF pp. 9-10"
       },
       "discriminant": "extra_three_months",
       "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",

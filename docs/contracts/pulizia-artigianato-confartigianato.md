@@ -216,7 +216,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 5: 1-gruppo-4anni-L5"
+    ??? note "Per il livello 5: gruppo 1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -224,21 +224,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3S, 3: 2-gruppo-3anni-L3S-L3"
+    ??? note "Per i livelli 3S, 3: gruppo 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 80% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 4, 5: 3-gruppo-18mesi-L4-L5"
+    ??? note "Per i livelli 4, 5: gruppo 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 65% del livello finale |
         | 6 | 12 | 80% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 4, 3, 2: 4-gruppo-impiegati-30mesi-L4-L2"
+    ??? note "Per i livelli 4, 3, 2: gruppo 4 impiegati"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |

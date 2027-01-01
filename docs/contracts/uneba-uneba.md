@@ -251,28 +251,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 4S, 4: oss"
+    ??? note "Per i livelli 4S, 4: OSS"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | 85% del livello finale |
         | 9 | 18 | 90% del livello finale |
         | 18 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 3S, 2: standard, 36 mesi"
+    ??? note "Per i livelli 3, 3S, 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |
         | 18 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 4, 4S: standard, 24 mesi"
+    ??? note "Per i livelli 4, 4S"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 6, 5, 5S: standard, 18 mesi"
+    ??? note "Per i livelli 6, 5, 5S"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | 85% del livello finale |
