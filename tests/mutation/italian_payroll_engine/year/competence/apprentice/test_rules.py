@@ -1,0 +1,43 @@
+"""Apprenticeship month counts in a competence-year run."""
+
+from __future__ import annotations
+
+from datetime import date
+
+import pytest
+
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.year.competence.apprentice.rules import plan_apprentice
+from tests.unit.italian_payroll_engine.builders import year_plan
+
+
+@pytest.mark.parametrize(
+    ("hired", "contract", "month", "expected"),
+    [
+        # A mid-month hire completes its first month after February starts.
+        (date(2026, 1, 16), Apprentice(0), 2, 0),
+        # With no hire, the opening balance is dated the first of January.
+        (None, Apprentice(0), 2, 1),
+        # A previous-year hire does not date this year's opening balance.
+        (date(2025, 1, 1), Apprentice(4), 2, 5),
+        # A first-day hire sets the anniversary even for a mid-month balance.
+        (date(2025, 1, 1), Apprentice(3, months_as_of=date(2026, 1, 16)), 2, 4),
+    ],
+    ids=["mid-month-hire", "unknown-hire", "previous-year-hire", "dated-balance"],
+)
+def test_plan_counts_completed_months(
+    hired: date | None, contract: Apprentice, month: int, expected: int
+) -> None:
+    """The opening date and hire anniversary determine the completed months."""
+    plan = year_plan(
+        2026,
+        "cooperative-sociali",
+        "C2",
+        contract_type=contract,
+        employment_period=None if hired is None else EmploymentPeriod(hired),
+    )
+    result = plan_apprentice(plan.employment, 2026, PayrollRun.regular(2026, month))
+    assert isinstance(result.contract_type, Apprentice)
+    assert result.contract_type.months_elapsed == expected
+    assert result.contract_type.months_as_of is None
