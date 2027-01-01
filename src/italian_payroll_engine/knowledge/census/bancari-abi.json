@@ -2537,9 +2537,10 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-5.77]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_four_desk_hours_cover_the_part_timers_whole_four_hour_day"
       ],
-      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
+      "remediation": "Signed art. 38 c. 13 p. 97 and annex 5 pp. 300-301 do not specify the reference day. Use the more favourable own scheduled day; four hours out of four pay EUR 4.22 in profile a busy, versus EUR 2.28 if divided by a 7.4-hour full-time day. Keep the 2/5 floor and the separate duty role. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
     },
     {
       "id": "role_allowance_company_key_role",

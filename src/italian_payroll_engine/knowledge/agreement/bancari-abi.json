@@ -211,7 +211,7 @@
       },
       {
         "kind": "info",
-        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours."
+        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours. Neither art. 38 c. 13 p. 97 nor annex 5 pp. 300-301 specifies the denominator for daily duty. Retain the more favourable reading: divide by the worker's own scheduled hours, so four hours at the desk on a four-hour day give 126.62 / 30 x 4/4 = EUR 4.22. The alternative divides by the full-time day; at 37 hours over five days, 126.62 / 30 x 4/7.4 = EUR 2.28. No annex increase applies at four desk hours."
       },
       {
         "kind": "simplification",
@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "675e661955700541b9dbc34fa278a5e2362bc7acf211f6d3ee6499c61fd08cfa",
+    "source_hash": "c4a26857502a4e6342ac674d3b341e9ec94d31282510a250f3711de4a3d00271",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

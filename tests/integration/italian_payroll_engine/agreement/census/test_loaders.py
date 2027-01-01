@@ -40,6 +40,19 @@ def test_a_census_loads(monkeypatch: pytest.MonkeyPatch) -> None:
     assert census.requirements == ()
 
 
+def test_abi_cash_risk_census_declares_the_alternative_denominator() -> None:
+    """Signed ABI CCNL art. 38 c. 13 p. 97, Annex 5 pp. 300-301.
+
+    EUR 126.62 / 30 x 4/4 = EUR 4.22; a 37/5-hour denominator gives EUR 2.28.
+    The census should disclose the alternative because neither clause names it.
+    """
+    census = loaders.load_census("bancari-abi")
+    assert census is not None
+    row = next(r for r in census.requirements if r.id == "risk_allowance_part_time")
+    assert "full-time day" in row.remediation
+    assert "EUR 2.28" in row.remediation
+
+
 @pytest.mark.parametrize(
     ("text", "match"),
     [
