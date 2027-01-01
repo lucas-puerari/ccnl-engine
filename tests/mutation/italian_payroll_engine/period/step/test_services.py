@@ -122,17 +122,18 @@ def test_bonus_above_ivs_ceiling_requires_contribution_history() -> None:
 def test_expired_ex_holidays_use_december_pay() -> None:
     """One day at December 2025 pay: 2715.28 * 13 / 360.
 
-    Hired in January 2023, the worker has the first three-year increment
-    from 2026, which the February pay holds and the December one does not.
+    Hired in January 2022, the worker has the first increment, due after
+    four years, from 2026: the February pay holds it, December's does not.
     """
     left = (LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal("88.8"), Decimal(0)),)
     result = commercio_run(
         ccnl_id="bancari-abi",
         level_code="3A1",
         month=2,
-        employment_period=EmploymentPeriod(date(2023, 1, 1)),
+        employment_period=EmploymentPeriod(date(2022, 1, 1)),
         opening=fresh_tax_year(2026, leave_balances=left),
     )
+    assert amounts(result, "seniority_") == [Decimal("49.54")]
     assert amounts(result, "leave_") == [Decimal("98.05")]
 
 
