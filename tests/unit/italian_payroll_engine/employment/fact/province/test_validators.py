@@ -23,14 +23,22 @@ from italian_payroll_engine.employment.fact.province.validators import (
 )
 from italian_payroll_engine.inputs import ContributableHours, WorkerCategory
 from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.ports import KnowledgeRepository
+    from italian_payroll_engine.territorial.models import TerritorialTable
 
 _ANCE = "edilizia-ance"
+_ANCE_OFFICE = "edilizia-ance-impiegati"
 _BAKERY = "panificazione-artigianato-confartigianato"
 _COMMERCIO = "commercio-confcommercio"
 
@@ -41,6 +49,7 @@ def _context(
     province: str | None = None,
     *,
     employer: EmployerProfile | None = None,
+    repo: KnowledgeRepository | None = None,
 ) -> RunContext:
     """Use March terms for the stated province, without processing the run.
 
@@ -51,7 +60,7 @@ def _context(
         ccnl_id=slug,
         level_code=level,
         category=WorkerCategory.IMPIEGATO
-        if slug == _COMMERCIO
+        if slug in {_COMMERCIO, _ANCE_OFFICE}
         else WorkerCategory.OPERAIO,
         period_id=PeriodId(2026, 3),
         payment_date=date(2026, 3, 27),
@@ -61,7 +70,39 @@ def _context(
         else None,
         employer=employer or EmployerProfile(headcount=Headcount(20)),
     )
-    return build_context(request, bundled_repository(), bundled_policies())
+    return build_context(request, repo or bundled_repository(), bundled_policies())
+
+
+class _AmendedAgreementRepository(BundledKnowledgeRepository):
+    """Use a valid variant of one agreement with the bundled tables."""
+
+    def __init__(self, ccnl: CCNL) -> None:
+        super().__init__()
+        self._ccnl = ccnl
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Load the agreement, using the amendment for its slug.
+
+        Returns:
+            The amended or bundled agreement for the requested slug.
+        """
+        if ccnl_id == self._ccnl.meta.ccnl_id:
+            return self._ccnl
+        return super().load_ccnl(ccnl_id)
+
+    def load_territorial_tables(self, family: str) -> tuple[TerritorialTable, ...]:
+        """Look up tables by a family slug, not an absent family.
+
+        Returns:
+            The bundled tables for the family.
+
+        Raises:
+            ValueError: If the lookup is attempted without a family slug.
+        """
+        if not family:
+            msg = "A territorial table lookup requires a family slug"
+            raise ValueError(msg)
+        return super().load_territorial_tables(family)
 
 
 @pytest.mark.parametrize(
@@ -113,6 +154,8 @@ def test_listed_provinces_only_require_a_notice_when_the_location_is_unknown() -
     assert issue is not None
     assert issue.code == "work_province_unknown"
     assert issue.fact == "work_province"
+    assert issue.capability == "territorial_supplement"
+    assert issue.blocks is False
     assert not issue.blocks
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "panificazione-artigianato tables (err_veneto, ert_veneto)" in issue.message
@@ -127,7 +170,9 @@ def test_rome_its_is_a_notice_until_the_employer_supplies_it() -> None:
     issue = caller_stated_issue(_context(_ANCE, "2", "IT-RM"))
     assert issue is not None
     assert issue.code == "territorial_value_caller_stated"
+    assert issue.capability == "territorial_supplement"
     assert issue.cause is IssueCause.RULE
+    assert issue.blocks is False
     assert not issue.blocks
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "no signed document of IT-RM read gives the amount of its" in issue.message
@@ -156,11 +201,64 @@ def test_evr_paid_in_full_on_an_unstated_condition_gets_a_notice(
     assert issue is not None
     assert issue.code == "territorial_condition_unstated"
     assert issue.fact == "territorial_shares"
+    assert issue.capability == "territorial_supplement"
+    assert issue.blocks is False
     assert not issue.blocks
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "evr of IT-MI are paid in full" in issue.message
     assert "company indicators" in issue.message
     assert "EmployerProfile.territorial_shares" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("slug", "province", "shares"),
+    [
+        pytest.param(
+            _ANCE_OFFICE,
+            "IT-CS",
+            {"evr": Decimal(1)},
+            id="cosenza-meal-only-for-operai",
+        ),
+        pytest.param(
+            _ANCE,
+            "IT-VI",
+            {"mensa": Decimal(1)},
+            id="vicenza-evr-not-in-force-in-march",
+        ),
+    ],
+)
+def test_unpaid_provincial_allowances_need_no_condition_notice(
+    slug: str, province: str, shares: dict[str, Decimal]
+) -> None:
+    """An unstated share matters only for a covered worker and a current value."""
+    employer = EmployerProfile(headcount=Headcount(20), territorial_shares=shares)
+    assert condition_issue(_context(slug, "2", province, employer=employer)) is None
+
+
+def test_fund_rate_does_not_get_an_allowance_condition_notice() -> None:
+    """Even a named condition on a fund cannot create an allowance share notice."""
+    ccnl = bundled_repository().load_ccnl(_ANCE)
+    condition = ccnl.parameters.territorial_conditions[0].model_copy(
+        update={"code": "cassa_edile_contributi"}
+    )
+    parameters = ccnl.parameters.model_copy(
+        update={"territorial_conditions": (condition,)}
+    )
+    repo = _AmendedAgreementRepository(
+        ccnl.model_copy(update={"parameters": parameters})
+    )
+    assert condition_issue(_context(_ANCE, "2", "IT-MI", repo=repo)) is None
+
+
+@pytest.mark.parametrize("validator", [caller_stated_issue, condition_issue])
+def test_provincial_notices_require_a_territorial_family(
+    validator: Callable[[RunContext], CalculationIssue | None],
+) -> None:
+    """A work province alone cannot select tables for an agreement without a family."""
+    ccnl = bundled_repository().load_ccnl(_ANCE)
+    meta = ccnl.meta.model_copy(update={"territorial_family": None})
+    repo = _AmendedAgreementRepository(ccnl.model_copy(update={"meta": meta}))
+    assert validator(_context(_ANCE, "2", "IT-MI", repo=repo)) is None
 
 
 def test_no_province_returns_the_blocker_and_no_provincial_notices() -> None:
