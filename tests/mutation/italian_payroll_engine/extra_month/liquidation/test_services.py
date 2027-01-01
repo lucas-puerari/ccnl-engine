@@ -1,22 +1,41 @@
 """Termination ratei on a stand-alone final payslip."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
+from italian_payroll_engine.extra_month.liquidation import services
 from italian_payroll_engine.extra_month.liquidation.services import (
     run_settlements,
     settlement_issues,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.qualification.services import (
+    run_non_accruing_days,
+    termination_settlements,
+    unknown_accrual_days,
+    worker_accrual_rule,
+)
+from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WeeklyHours
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    import pytest
 
 _CCNL = load_ccnl("commercio-confcommercio")
 
@@ -63,3 +82,83 @@ def test_only_an_earlier_regular_run_of_this_year_marks_absences_unknown() -> No
             replace(request, opening_state=state), _CCNL, settlements
         )
         assert tuple(issue.code for issue in issues) == expected
+
+
+def test_termination_repricing_keeps_only_the_thirteenth_reduction(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Six June ratei less a previously lost half gives 5.5 vs. six."""
+    reduced = load_ccnl("istruzione-ricerca-aran").parameters.thirteenth_reduced_pay
+    assert reduced is not None
+    ccnl = _CCNL.model_copy(
+        update={
+            "parameters": _CCNL.parameters.model_copy(
+                update={"thirteenth_reduced_pay": reduced}
+            )
+        }
+    )
+    request = replace(
+        _request(),
+        contract_type=Apprentice(12),
+        category=WorkerCategory.IMPIEGATO,
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        thirteenth_reduced_ratei=Decimal("0.5"),
+    )
+    rule = Mock(wraps=worker_accrual_rule)
+    balance = Mock(wraps=with_weighted_balance)
+    unknown = Mock(wraps=unknown_accrual_days)
+    reduced_pay = Mock(wraps=with_reduced_pay)
+    kind_day = date(2026, 3, 10)
+    monkeypatch.setattr(services, "worker_accrual_rule", rule)
+    monkeypatch.setattr(services, "with_weighted_balance", balance)
+    monkeypatch.setattr(services, "unknown_accrual_days", unknown)
+    monkeypatch.setattr(services, "with_reduced_pay", reduced_pay)
+    monkeypatch.setattr(
+        services,
+        "with_recorded",
+        lambda *_: {ExtraMonthKind.THIRTEENTH: frozenset({kind_day})},
+    )
+
+    accruals = run_settlements(request, ccnl)
+
+    assert {a.kind.value: a.accrued * a.scale for a in accruals} == {
+        "thirteenth": Decimal("5.5"),
+        "fourteenth": Decimal(6),
+    }
+    rule.assert_called_once_with(ccnl, "4", WorkerCategory.IMPIEGATO, apprentice=True)
+    unknown.assert_called_once_with(request.events, ccnl, request)
+    assert reduced_pay.call_count == 1
+    assert reduced_pay.call_args.args[2:] == (frozenset({kind_day}), Decimal("0.5"))
+    assert balance.call_count == 2
+    for called in balance.call_args_list:
+        assert called.args[1:] == ((), request.opening_state, Decimal("0.5"))
+
+
+def test_issue_reconstruction_uses_the_same_calendar_and_worker_facts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Only January and June are worked by the apprentice in this window."""
+    pattern = WorkPattern(months=frozenset({1, 6}))
+    request = replace(
+        _request(),
+        work_pattern=pattern,
+        contract_type=Apprentice(12),
+        category=WorkerCategory.IMPIEGATO,
+    )
+    accruals = run_settlements(request, _CCNL)
+    calendar = Mock(wraps=effective_calendar)
+    rule = Mock(wraps=worker_accrual_rule)
+    settle = Mock(wraps=termination_settlements)
+    non_accruing = Mock(wraps=run_non_accruing_days)
+    monkeypatch.setattr(services, "effective_calendar", calendar)
+    monkeypatch.setattr(services, "worker_accrual_rule", rule)
+    monkeypatch.setattr(services, "termination_settlements", settle)
+    monkeypatch.setattr(services, "run_non_accruing_days", non_accruing)
+
+    assert settlement_issues(request, _CCNL, accruals) == ()
+    calendar.assert_called_once_with(_CCNL, 2026, None, request.employment_period)
+    rule.assert_called_once_with(_CCNL, "4", WorkerCategory.IMPIEGATO, apprentice=True)
+    non_accruing.assert_called_once_with(request, _CCNL)
+    assert settle.call_args.kwargs["pattern"] == pattern
+    assert settle.call_args.args[3] == accruals[0].rule

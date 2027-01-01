@@ -111,13 +111,18 @@ def test_nothing_is_loaded_without_a_question(
     assert hourly_terms(ctx).by_category == ()
 
 
-def test_a_column_of_a_sub_sector_counts() -> None:
-    """The time supplements of a sub-sector alone name the categories."""
+@pytest.mark.parametrize("omit", ["overtime_bands", "supplement_bands"])
+def test_a_column_of_a_sub_sector_counts(omit: str) -> None:
+    """Either kind of band can name a category without the other kind."""
     ccnl = load_ccnl(TERME)
     work = ccnl.work_rules
     assert work is not None
+    table = work.time_supplements
+    assert table is not None
     plain = work.model_copy(update={"time_supplements": None})
-    rules = SubsectorRules.model_construct(time_supplements=work.time_supplements)
+    rules = SubsectorRules.model_construct(
+        time_supplements=table.model_copy(update={omit: ()})
+    )
     named = plain.model_copy(update={"subsector_rules": {"alfa": rules}})
 
     assert _premiums_by_category(ccnl)

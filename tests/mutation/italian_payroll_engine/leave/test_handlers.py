@@ -7,12 +7,16 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
 from italian_payroll_engine.leave.handlers import LeaveTerms, _handle_leave_taken
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -60,6 +64,29 @@ def test_the_decision_cites_the_ccnl_leave_rules() -> None:
         "quantity": Decimal(10),
         "unit": "days",
     }
+
+
+@pytest.mark.parametrize("hours", ["1.99", "2"])
+def test_permit_minimum_is_inclusive(hours: str) -> None:
+    """The two-hour minimum accepts equality, not one hundredth below it."""
+    permit = PermitRules(
+        bucket=LeaveBucket.ROL,
+        annual_hours=(PermitHours(hours=Decimal(40)),),
+        minimum_taken_hours=Decimal(2),
+    )
+    terms = LeaveTerms(
+        LeaveRules(default_annual_days=Decimal(20), permits=(permit,)), "ccnl/x", "1"
+    )
+    event = LeaveTakenEvent(_EVENT.event_date, LeaveBucket.ROL, Decimal(hours))
+    if hours == "1.99":
+        with pytest.raises(InvalidInputError) as caught:
+            _handle_leave_taken(event, _ctx(terms))
+        assert caught.value.field == "LeaveTakenEvent.quantity"
+        assert caught.value.feature == "leave"
+    else:
+        (decision,) = _handle_leave_taken(event, _ctx(terms)).decisions
+        assert decision.status is CalculationStatus.FINAL
+        assert decision.amount == 0
 
 
 def test_leave_without_rules_is_incomplete() -> None:

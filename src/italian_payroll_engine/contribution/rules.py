@@ -29,8 +29,10 @@ from italian_payroll_engine.contribution.results import (
     ContributionComponent,
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.contribution.rate.models import InpsRates
     from italian_payroll_engine.contribution.rate.rules import ContributionRates
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.employment.inputs import (
@@ -189,7 +191,7 @@ def whole_rate_addition(
 
 
 def _additional(
-    rules: YearRules,
+    inps: InpsRates,
     period_inps_base: Decimal,
     ytd_inps_base: Decimal,
     ceiling: Decimal | None,
@@ -200,7 +202,7 @@ def _additional(
     Returns:
         The component of :func:`additional_ivs`, ``None`` without a rule.
     """
-    rule = None if rules.inps is None else rules.inps.employee_additional
+    rule = inps.employee_additional
     if rule is None:
         return None
     return additional_ivs(
@@ -251,16 +253,15 @@ def resolve_contributions(
         with employee/employer totals and per-component trace.
     """
     rates = resolve_rates(rules, contract_type, category)
-    ceiling = (
-        rules.inps.ceiling if (rules.inps is not None and ivs_ceiling_applies) else None
-    )
+    inps = present(rules.inps)
+    ceiling = inps.ceiling if ivs_ceiling_applies else None
 
     # IVS-eligible base for this period: capped at remaining ceiling headroom.
     if ceiling is not None:
         ivs_base = max(_ZERO, min(period_inps_base, ceiling - ytd_inps_base))
     else:
         ivs_base = period_inps_base
-    fpls = None if rules.inps is None else rules.inps.fpls
+    fpls = inps.fpls
     if fpls is not None:
         ivs_base = fpls_ivs_base(
             period_inps_base, ivs_base, ceiling_applies=ivs_ceiling_applies, rules=fpls
@@ -293,7 +294,7 @@ def resolve_contributions(
     employer_total += sum((c.amount for c in extra[1:]), _ZERO)
     components = [*employee_items, *employer_items, *extra]
 
-    add_comp = _additional(rules, period_inps_base, ytd_inps_base, ceiling, additional)
+    add_comp = _additional(inps, period_inps_base, ytd_inps_base, ceiling, additional)
     if add_comp is not None:
         employee_total += add_comp.amount
         components.append(add_comp)

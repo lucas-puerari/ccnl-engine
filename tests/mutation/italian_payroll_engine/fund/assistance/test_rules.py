@@ -46,5 +46,6 @@ def test_shares_on_the_contributable_hours() -> None:
 
 def test_missing_hours_are_refused() -> None:
     """The contribution cannot be charged without the paid hours."""
-    with pytest.raises(MissingRequiredFactError, match="contributable_hours"):
+    with pytest.raises(MissingRequiredFactError, match="contributable_hours") as error:
         run_assistance(_TERMS, None)
+    assert error.value.feature == "assistance_contribution"

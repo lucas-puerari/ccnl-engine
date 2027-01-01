@@ -1,10 +1,21 @@
 """Tests for contribution rate resolution."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.contribution.rate.rules import resolve_rates
+from italian_payroll_engine.contribution.rate.rules import (
+    inps_employer_rate,
+    resolve_rates,
+    with_employer_facts,
+)
+from italian_payroll_engine.contribution.zone.models import (
+    AgriculturalZone,
+    ZoneReduction,
+)
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
 from italian_payroll_engine.employment.inputs import (
@@ -74,6 +85,7 @@ class TestResolveRates:
                 "fixed_term_exempt_categories": frozenset({WorkerCategory.OPERAIO}),
             }
         )
+        assert inps_employer_rate(inps, WorkerCategory.OPERAIO) == _D("0.25453")
         contract = FixedTerm(naspi_exclusion=NaspiExclusion.NONE)
         assert resolve_rates(
             agricoltura, contract, WorkerCategory.OPERAIO
@@ -97,6 +109,30 @@ class TestResolveRates:
             ).employer_rate
             for m in (0, 12, 24)
         ] == [_D("0.0311"), _D("0.0461"), _D("0.1161")]
+
+
+def test_mountain_zone_reduces_the_employer_rates() -> None:
+    """30.3% becomes 0.3% plus one quarter of 30%; IVS goes from 24% to 6%."""
+    rules = inps_year_rules()
+    assert rules.inps is not None
+    inps = rules.inps.model_copy(
+        update={
+            "employer_rate": _D("0.303"),
+            "employer_ivs_rate": _D("0.24"),
+            "zone_reduction": ZoneReduction(
+                disadvantaged=_D("0.68"), mountain=_D("0.75"), excluded_rate=_D("0.003")
+            ),
+        }
+    )
+    adjusted = with_employer_facts(
+        rules.model_copy(update={"inps": inps}),
+        EmployerProfile(
+            headcount=Headcount(10), agricultural_zone=AgriculturalZone.MOUNTAIN
+        ),
+    )
+    assert adjusted.inps is not None
+    assert adjusted.inps.employer_rate == _D("0.078")
+    assert adjusted.inps.employer_ivs_rate == _D("0.06")
 
 
 class TestResolveRatesGuard:

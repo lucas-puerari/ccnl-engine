@@ -18,8 +18,8 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.rules import notice_period
 from italian_payroll_engine.termination.notice.types import NoticeStart
-from italian_payroll_engine.termination.notice.workdays.rules import period_of
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
@@ -157,9 +157,7 @@ def probation_period(
     if clause is None or not in_probation(event, terms):
         return None
     band = NoticeBand(levels=(terms.level,), causes=(cause,), days=clause.days)
-    return period_of(
-        band, event.received_on, NoticeStart.DAY_AFTER, None, terms.holidays, ()
-    )
+    return notice_period(band, event.received_on, NoticeStart.DAY_AFTER)
 
 
 def protected_reading(terms: NoticeTerms, amount: Decimal) -> list[CalculationIssue]:

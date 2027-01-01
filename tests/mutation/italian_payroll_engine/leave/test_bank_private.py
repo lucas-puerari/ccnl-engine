@@ -11,7 +11,6 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.entry.rules import _entry_pay_problem
 from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.health.yearly.rules import _enrolment_share
 from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
@@ -22,7 +21,6 @@ from italian_payroll_engine.leave.accrual.rules import (
 from italian_payroll_engine.leave.handlers import (
     LeaveTerms,
     _bucket_modelled,
-    _check_minimum_taken,
 )
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.models import LeaveRules
@@ -133,8 +131,8 @@ def test_permit_validators_directly() -> None:
         invalid._check_absence_measure()
 
 
-def test_leave_bucket_and_minimum_directly() -> None:
-    """An event-only bucket is modelled; a short permit request is rejected."""
+def test_leave_bucket_is_modelled_for_event_grants_and_permits() -> None:
+    """The bucket needs a balance or an event grant."""
     event = LeaveTakenEvent(date(2026, 1, 1), LeaveBucket.ROL, Decimal(1))
     assert _bucket_modelled(event, None) is False
     assert (
@@ -150,8 +148,3 @@ def test_leave_bucket_and_minimum_directly() -> None:
     )
     rules = LeaveRules(default_annual_days=Decimal(20), permits=(permit,))
     assert _bucket_modelled(event, LeaveTerms(rules, "x", "1")) is True
-    assert _check_minimum_taken(event, None) is True
-    with pytest.raises(InvalidInputError, match="rol needs 2 hours") as caught:
-        _check_minimum_taken(event, rules)
-    assert caught.value.field == "LeaveTakenEvent.quantity"
-    assert caught.value.feature == "leave"

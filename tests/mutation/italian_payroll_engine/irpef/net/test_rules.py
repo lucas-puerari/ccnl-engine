@@ -118,6 +118,34 @@ def test_the_ulteriore_removes_only_the_tax_left_after_art12_and_art13() -> None
     assert result.ulteriore_effect == residual
 
 
+def test_other_income_enters_both_deductions_but_not_gross_tax() -> None:
+    """€18,000 here plus €10,000 elsewhere gives the deduction band at €28,000.
+
+    €4,140 tax on this job less €1,910 + €65 work deduction and €1,000
+    ulteriore leaves €1,165.
+    """
+    rules = make_year_rules(
+        ulteriore_detrazione={
+            "threshold_low": "20000",
+            "threshold_mid": "32000",
+            "threshold_high": "40000",
+            "max_amount": "1000",
+        }
+    )
+    result = net_irpef(
+        Decimal(18000),
+        rules,
+        family_deductions=Decimal(0),
+        eligible_work_days=365,
+        fixed_term=False,
+        other_income=Decimal(10000),
+    )
+    assert result.gross == Decimal(4140)
+    assert result.work_deduction == Decimal(1975)
+    assert result.ulteriore_effect == Decimal(1000)
+    assert result.net == Decimal(1165)
+
+
 def test_the_capacity_test_adds_the_substitute_income_to_both_sides() -> None:
     """14,000 ordinary and 2,000 at 5%: gross tax and deduction of 16,000.
 

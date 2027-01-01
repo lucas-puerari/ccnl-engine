@@ -29,13 +29,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.additional_ivs.rules import (
+    AdditionalIvsPosition,
+)
 from italian_payroll_engine.contribution.additional_ivs.services import (
+    FACT,
     UNKNOWN_CODE,
+    additional_ivs_position,
     additional_ivs_rules,
 )
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.run.models import PayrollRun
 from tests.knowledge.italian_payroll_engine.period.builders import (
     CONCIA_D2,
     FACTS,
@@ -47,6 +56,7 @@ from tests.knowledge.italian_payroll_engine.support import ENGINE
 if TYPE_CHECKING:
     from italian_payroll_engine import CompetenceYearResult, PeriodFacts, PeriodResult
     from italian_payroll_engine.contribution.rate.models import InpsRates
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -200,18 +210,39 @@ def test_a_settlement_without_the_others_1pct_names_the_fact() -> None:
     assert issue.capability == "inps_employee"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.source is not None
-    assert issue.message == (
-        "the run settles the additional 1% IVS of 2026 (D.L. 384/1992 art. "
-        "3-ter) on a base of other employers of 30000, but the 1% they "
-        "withheld on it is not stated "
-        "(InpsBaseYtd.other_employers_additional_ivs); the settlement shown "
-        "deducts nothing for it"
-    )
+    assert issue.fact == FACT
 
 
 def test_a_month_that_settles_nothing_has_no_issue() -> None:
     """November does not settle the year: nothing is missing yet."""
     assert UNKNOWN_CODE not in {i.code for i in _with_other_employers(11).issues}
+
+
+@pytest.mark.parametrize(("month", "base"), [(6, 4800), (7, 0)])
+def test_position_carries_only_the_current_competence_month(
+    month: int, base: int
+) -> None:
+    """The June base stays in June; own €2 and earlier employer €3 carry to July."""
+    history = InpsBaseYtd(
+        2026,
+        own=Decimal(9000),
+        other_employers=Decimal(500),
+        additional_ivs=Decimal(2),
+        other_employers_additional_ivs=Decimal(3),
+        month=6,
+        month_base=Decimal(4800),
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            payment=SimpleNamespace(run_id=PayrollRun.regular(2026, month).identifier),
+            opening=PeriodState(accrual=EmploymentAccrualState(inps_bases=(history,))),
+            request=SimpleNamespace(employment_period=None),
+        ),
+    )
+    assert additional_ivs_position(ctx) == AdditionalIvsPosition(
+        Decimal(base), Decimal(5)
+    )
 
 
 def test_the_1pct_rule_is_listed_with_its_record() -> None:

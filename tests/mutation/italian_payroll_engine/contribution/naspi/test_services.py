@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
-from italian_payroll_engine.contribution.naspi.services import ISSUE_CODE
+from italian_payroll_engine.contribution.naspi.services import (
+    ISSUE_CODE,
+    run_naspi_surcharge,
+)
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
@@ -17,9 +21,11 @@ from italian_payroll_engine.period.services import (
 from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
+from tests.unit.italian_payroll_engine.builders import make_domestic_year_rules
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.results import PeriodResult
 
 
@@ -78,6 +84,31 @@ def test_unknown_exclusion_leaves_the_employer_amount_undetermined() -> None:
 
     assert decision.amount is None
     assert decision.status is CalculationStatus.INCOMPLETE
-    assert issue.fact == "naspi_exclusion"
+    assert (issue.fact, issue.capability) == ("naspi_exclusion", "inps_employer")
+    assert (
+        decision.inputs["naspi_surcharge_rate"],
+        decision.inputs["naspi_renewals"],
+    ) == (Decimal("0.014"), Decimal(0))
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.source is not None
+
+
+def test_domestic_run_excludes_the_renewal_increase() -> None:
+    """Two renewals leave the domestic surcharge at 1.4%, not 2.4%."""
+    rules = make_domestic_year_rules()
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                contract_type=FixedTerm(renewals=2, naspi_exclusion=NaspiExclusion.NONE)
+            ),
+            contract=SimpleNamespace(year_rules=rules),
+            worker_category=None,
+        ),
+    )
+    surcharge = run_naspi_surcharge(ctx)
+    assert (surcharge.rate, surcharge.renewals, surcharge.missing_fact) == (
+        Decimal("0.014"),
+        0,
+        None,
+    )

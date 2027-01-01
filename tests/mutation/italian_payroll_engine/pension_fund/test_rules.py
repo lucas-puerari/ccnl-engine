@@ -17,7 +17,10 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import (
+    PENSION_FEATURE,
+    PensionFundEnrolment,
+)
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
 from italian_payroll_engine.pension_fund.rules import (
     PensionFundTerms,
@@ -175,6 +178,7 @@ class TestContractual:
         """6.80 alone: no rates, deducted in full within the cap."""
         pension = contractual_only(Decimal("6.80"), _RULES, Decimal(0))
         assert pension.terms is None
+        assert pension.base == Decimal(0)
         assert (pension.employer, pension.employee) == (Decimal("6.80"), Decimal(0))
         assert (pension.solidarity, pension.deductible) == (
             Decimal("0.68"),
@@ -184,8 +188,9 @@ class TestContractual:
 
     def test_alone_needs_the_rules_of_the_year(self) -> None:
         """A tax year without complementary pension rules is rejected."""
-        with pytest.raises(InvalidInputError, match="no complementary pension"):
+        with pytest.raises(InvalidInputError) as caught:
             contractual_only(Decimal("6.80"), None, Decimal(0))
+        assert caught.value.feature == PENSION_FEATURE
 
 
 class TestYoungMember:

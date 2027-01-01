@@ -7,11 +7,16 @@ from decimal import Decimal
 
 from italian_payroll_engine.irpef.computation.services import compute_tax
 from italian_payroll_engine.irpef.models import SterilizzazioneDetrazioniRules
+from italian_payroll_engine.tax_credit.account.models import UlterioreDetrazioneAccount
 from italian_payroll_engine.tax_credit.models import (
     SommaEsenteBand,
     SommaEsenteRules,
     TrattamentoIntegrativoRules,
     UlterioreDetrazioneRules,
+)
+from italian_payroll_engine.tax_credit.recovery.models import (
+    InstallmentRun,
+    RecoveryPlan,
 )
 from italian_payroll_engine.withholding.rules import PayPeriod
 from tests.unit.italian_payroll_engine.builders import make_year_rules
@@ -222,6 +227,73 @@ def test_the_withholding_due_is_the_net_irpef_less_what_was_withheld() -> None:
 
     assert result.irpef_net > Decimal(500)
     assert result.computation.withholding_due == result.irpef_net - Decimal(500)
+
+
+def test_fixed_term_deduction_uses_the_configured_floor() -> None:
+    """With a synthetic €2,000 fixed-term floor, €2,300 gross leaves €300 tax."""
+    rules = make_year_rules()
+    work = rules.work_deduction
+    floor = work.minimum.model_copy(update={"fixed_term": Decimal(2000)})
+    rules = rules.model_copy(
+        update={"work_deduction": work.model_copy(update={"minimum": floor})}
+    )
+    result = compute_tax(
+        Decimal(10000),
+        rules,
+        facts=replace(ANNUAL_TAX_FACTS, fixed_term=True),
+        withholding=tax_withholding(1),
+        credit_state=OPENING_TAX_CREDITS,
+        run=ORDINARY_TAX_RUN,
+    )
+    assert result.irpef_net == Decimal(300)
+
+
+def test_tax_computation_advances_both_credit_recovery_plans() -> None:
+    """The adjustment takes €20 of the €180 deduction balance and €10 of the bonus."""
+    rules = make_year_rules().model_copy(
+        update={
+            "ulteriore_detrazione": UlterioreDetrazioneRules(
+                threshold_low=Decimal(20000),
+                threshold_mid=Decimal(32000),
+                threshold_high=Decimal(40000),
+                max_amount=Decimal(720),
+            ),
+            "trattamento_integrativo": TrattamentoIntegrativoRules(
+                threshold_mid=Decimal(15000),
+                threshold_upper=Decimal(28000),
+                max_amount=Decimal(1200),
+            ),
+        }
+    )
+    result = compute_tax(
+        Decimal(45000),
+        rules,
+        facts=ANNUAL_TAX_FACTS,
+        withholding=tax_withholding(1),
+        credit_state=replace(
+            OPENING_TAX_CREDITS,
+            opening_tratt_ytd=Decimal(70),
+            ulteriore_account=UlterioreDetrazioneAccount(recognized=Decimal(200)),
+            ulteriore_plan=RecoveryPlan(
+                "ulteriore_detrazione_lavoro", Decimal(200), Decimal(20), 10, 1
+            ),
+            recovery_plan=RecoveryPlan(
+                "trattamento_integrativo", Decimal(80), Decimal(10), 8, 1
+            ),
+        ),
+        run=InstallmentRun(adjustment=True),
+    )
+    annual = next(
+        d for d in result.decisions if d.capability == "ulteriore_detrazione_lavoro"
+    )
+    assert annual.inputs["taxable_income"] == Decimal(45000)
+    assert result.ulteriore is not None
+    assert result.ulteriore.deferred == Decimal(160)
+    assert result.ulteriore.installment is not None
+    assert result.ulteriore.installment.amount == Decimal(20)
+    assert result.computation.trattamento_integrativo == Decimal(-10)
+    assert result.recovery_plan is not None
+    assert result.recovery_plan.residual == Decimal(60)
 
 
 class TestStatedOtherIncome:

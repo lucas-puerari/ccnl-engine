@@ -39,8 +39,10 @@ def test_another_day_keeps_its_date() -> None:
         (None, date(2003, 5, 10), date(2019, 9, 1), 78, 78),
         (_RULE, None, date(2019, 9, 1), 78, 78),
         (_RULE, date(2003, 5, 10), None, 78, 78),
-        (_RULE, date(1970, 5, 10), date(1986, 5, 31), 78, 78),
+        (_RULE, date(1970, 5, 10), date(1986, 5, 31), 477, 477),
+        (_RULE, date(1970, 5, 10), date(1986, 6, 1), 477, 453),
         (_RULE, date(2000, 1, 1), date(2019, 9, 1), 78, 78),
+        (_RULE, date(2007, 3, 1), date(2025, 3, 1), 18, 18),
         (_RULE, date(2003, 5, 10), date(2019, 9, 1), 78, 57),
         (_RULE, date(2008, 5, 10), date(2024, 9, 1), 18, 0),
         (_RULE, date(2008, 3, 1), date(2024, 9, 1), 18, 0),
@@ -53,7 +55,11 @@ def test_the_months_count_from_the_birthday_of_the_age(
     months: int,
     expected: int,
 ) -> None:
-    """The rule, the birth and a hire covered by it; then the fewer months."""
+    """The June 1 cutoff counts 453 months since May 10, 1988.
+
+    A hire on the birthday itself keeps recognised seniority, even when it
+    exceeds the 12 months with this employer.
+    """
     assert months_from_age(months, rule, birth, hired, _MARCH) == expected
 
 

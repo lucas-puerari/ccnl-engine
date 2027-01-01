@@ -2,8 +2,8 @@
 
 The ordinary rate of the sector, read for the contract and category of the
 run, plus the public end-of-service, credit, life insurance and ENAM rates
-and the solidarity fund share: each adds to the rate.  The domestic flat
-contributions are read for the contract of the run.
+and the solidarity and occupational fund shares: each adds to the rate.
+The domestic flat contributions are read for the contract of the run.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _with(rate: str) -> Any:  # noqa: ANN401
 
 
 def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
-    """0.0919 + 0.001 + 0.002 + 0.004 + 0.008 + 0.016 + 0.032 = 0.1549.
+    """The previous 0.1549 plus 0.064 occupational share projects 0.2189.
 
     The credit reads the IVS base, 7, plus the uplift of the special fund, 7 + 3,
     and the 30 of pay a leave took off.
@@ -64,6 +64,7 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(services, "with_life_insurance", _with("0.004"))
     monkeypatch.setattr(services, "with_enam", _with("0.008"))
     monkeypatch.setattr(services, "with_solidarity_fund", _with("0.016"))
+    monkeypatch.setattr(services, "with_occupational_fund", _with("0.064"))
     monkeypatch.setattr(services, "with_sick_pay_supplement", lambda _i, b, _base: b)
     monkeypatch.setattr(services, "resolve_rates", rates)
     inp = SimpleNamespace(
@@ -76,7 +77,7 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
         occupational_fund=None,
     )
     _, employee = services.run_contributions(cast("_AmountsInput", inp))
-    assert employee == Decimal("0.1549")
+    assert employee == Decimal("0.2189")
     assert credit_bases == [Decimal(47)]
     assert seen == [(_CONTRACT, _CATEGORY)]
 

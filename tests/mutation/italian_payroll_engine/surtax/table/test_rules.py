@@ -40,6 +40,7 @@ from italian_payroll_engine import (
     PayrollEngine,
     PeriodFacts,
 )
+from italian_payroll_engine.decision.models import IssueCause
 from italian_payroll_engine.inputs import (
     DependentRelationship,
     EmploymentPeriod,
@@ -49,6 +50,7 @@ from italian_payroll_engine.inputs import (
     Permanent,
 )
 from italian_payroll_engine.results import CalculationStatus
+from italian_payroll_engine.surtax.table.rules import SurtaxTable
 from tests.integration.italian_payroll_engine.family.builders import (
     declared_dependent,
 )
@@ -180,3 +182,64 @@ def test_veneto_with_a_child_is_provisional() -> None:
         i.code for i in result.issues
     }
     assert result.assurance.calculation is CalculationStatus.PROVISIONAL
+
+
+@pytest.mark.parametrize(
+    ("name", "reason", "amount", "status", "code"),
+    [
+        (
+            "Municipality",
+            "prior_year_rates_applied",
+            Decimal(80),
+            CalculationStatus.PROVISIONAL,
+            "municipal_surtax_prior_year_rates",
+        ),
+        (
+            None,
+            "table_unknown",
+            None,
+            CalculationStatus.INCOMPLETE,
+            "municipal_surtax_table_unknown",
+        ),
+    ],
+)
+def test_table_issues_keep_the_jurisdiction_capability(
+    name: str | None,
+    reason: str,
+    amount: Decimal | None,
+    status: CalculationStatus,
+    code: str,
+) -> None:
+    """The municipality's provisional or missing amount carries its own blocker."""
+    table = SurtaxTable(
+        "addizionale_comunale",
+        "municipal_surtax_table_unknown",
+        "L840",
+        name,
+        None,
+        2026,
+        Decimal(10_000),
+    )
+    decision = table.decide(
+        reason, amount, CalculationStatus.PROVISIONAL, rates_year="2024"
+    )
+    assert (decision.inputs["tax_year"], decision.amount, decision.status) == (
+        "2026",
+        amount,
+        status,
+    )
+    extra = table.provisional_issue(
+        "specific_exemption_unknown", "Exemption is not modeled."
+    )
+    assert (extra.capability, extra.status) == (
+        "addizionale_comunale",
+        CalculationStatus.PROVISIONAL,
+    )
+    issue, *rest = table.issues_of(decision, extra)
+    assert (issue.code, issue.capability, issue.status, issue.cause) == (
+        code,
+        "addizionale_comunale",
+        status,
+        IssueCause.RULE,
+    )
+    assert rest == ([] if amount is None else [extra])

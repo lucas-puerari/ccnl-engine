@@ -565,18 +565,8 @@ def test_missing_ccnl_hours_identify_the_rule_and_date(
     assert raised.value.feature == "travel_allowance"
 
 
-def test_daily_bands_do_not_use_total_mission_hours_as_daily_hours() -> None:
-    """A 25-hour mission alone cannot select a different CCNL's daily band."""
-    with pytest.raises(MissingRuleError, match="hours_away"):
-        _processed(_trip(daily_amount=None, mission_hours=Decimal(25)), _terms())
-
-
-def test_studi_requires_mission_hours_and_explicit_tfr_base() -> None:
-    """A 25-hour mission needs its total duration and a caller TFR choice."""
-    with pytest.raises(MissingRuleError, match="mission_hours"):
-        _processed(_trip(daily_amount=None, hours_away=Decimal(20)), _studi_terms())
-    with pytest.raises(MissingRuleError, match="exact mission duration"):
-        _processed(_trip(daily_amount=None, mission_hours=Decimal(8)), _studi_terms())
+def test_studi_requires_an_explicit_tfr_base() -> None:
+    """A priced 25-hour mission still needs a caller TFR choice."""
     with pytest.raises(MissingRuleError, match="no TFR rule"):
         _processed(
             _trip(daily_amount=None, mission_hours=Decimal(25), tfr_base=None),

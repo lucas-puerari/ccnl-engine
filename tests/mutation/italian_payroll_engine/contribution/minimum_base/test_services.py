@@ -20,7 +20,10 @@ from italian_payroll_engine.contribution.minimum_base.notice.services import (
     EXTRA_MONTH_CODE,
     ISSUE_CODE,
 )
-from italian_payroll_engine.contribution.minimum_base.services import _scheduled_days
+from italian_payroll_engine.contribution.minimum_base.services import (
+    _position,
+    _scheduled_days,
+)
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
@@ -35,12 +38,15 @@ from italian_payroll_engine.employment.fixed_term.inputs import (
 )
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
+from italian_payroll_engine.period.step.services import run_events
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
 
@@ -79,7 +85,7 @@ def _minimum(result: PeriodResult) -> tuple[object, object]:
     [
         (None, None),
         (WorkPattern(months=frozenset({3})), None),
-        (WorkPattern(weekday_hours=tuple(map(Decimal, (0, 0, 0, 0, 8, 8, 0)))), 2),
+        (WorkPattern(weekday_hours=tuple(map(Decimal, (0, 0, 0, 0, 1, 8, 0)))), 2),
     ],
 )
 def test_scheduled_days(pattern: WorkPattern | None, expected: int | None) -> None:
@@ -112,6 +118,42 @@ def test_public_partial_month_reads_the_weekend_schedule(
         work_pattern=pattern,
     )
     assert _minimum(result) == (Decimal(base), reason)
+
+
+@pytest.mark.parametrize(
+    ("partial", "use_schedule", "scheduled", "absent"),
+    [(True, True, 20, 5), (True, False, None, 6), (False, True, None, 6)],
+)
+def test_only_partial_months_using_the_pattern_count_exact_absences(
+    *, partial: bool, use_schedule: bool, scheduled: int | None, absent: int
+) -> None:
+    """From March 4 there are 20 weekdays; one unpaid week is 5, not 6."""
+    ctx = build_context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            employer=EmployerProfile(headcount=Headcount(10)),
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2026, 3, 4)) if partial else None,
+            work_pattern=WorkPattern(
+                weekday_hours=tuple(map(Decimal, (8, 8, 8, 8, 8, 0, 0)))
+            ),
+            events=(
+                AbsenceEvent(
+                    date(2026, 3, 9),
+                    Decimal(40),
+                    end_date=date(2026, 3, 13),
+                    working_days=5,
+                ),
+            ),
+        ),
+        bundled_repository(),
+        bundled_policies(),
+    )
+    position = _position(ctx, run_events(ctx).totals, use_schedule=use_schedule)
+    assert (position.scheduled_days, position.absent.days) == (scheduled, absent)
 
 
 def test_operaio_agricolo_is_raised_to_51_70() -> None:
