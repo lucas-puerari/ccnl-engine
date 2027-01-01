@@ -82,11 +82,11 @@ class TravelTerms:
         """
         if base == "minimum":
             added = (v for code, v in self.pay_parts if code in included)
-            return self.monthly_minimum + sum(added, _ZERO)
+            return self.monthly_minimum + sum(added)
         if base == "normal":
             return self.monthly_normal
         left_out = (v for code, v in self.pay_parts if code in excluded)
-        return self.monthly_pay - sum(left_out, _ZERO)
+        return self.monthly_pay - sum(left_out)
 
     def share_base(self, share: TravelDailyShare, day: date) -> Decimal:
         """Return the pay ``share`` is taken of on ``day``.
