@@ -11,6 +11,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
     OvertimeEvent,
+    ShiftKind,
     ShiftWorkEvent,
 )
 from italian_payroll_engine.period.decision.override.bundle.services import (
@@ -18,22 +19,30 @@ from italian_payroll_engine.period.decision.override.bundle.services import (
     _supplement_inputs,
     bundle_value,
 )
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.working_time.models import (
     OvertimeBand,
     TimeSupplementKind,
     TimeSupplements,
     WorkKind,
 )
+from italian_payroll_engine.working_time.supplement.models import (
+    SupplementBand,
+    SupplementWork,
+)
 
 _DAY = date(2026, 3, 10)
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 
 
-def _shift_bundle() -> CCNL:
-    """Build a bundle with a shift allowance and a percentage band.
+def _shift_bundle(*, shift_premiums: bool = False) -> CCNL:
+    """Build a bundle with a shift allowance and a percentage overtime band.
 
     Returns:
-        The CCNL with the two bands.
+        The CCNL with those bands and, if requested, both shift premiums.
     """
     rate = TimeSeries.model_validate({
         "periods": [
@@ -57,7 +66,28 @@ def _shift_bundle() -> CCNL:
     )
     rules = _CCNL.work_rules
     assert rules is not None
-    supplements = TimeSupplements(overtime_bands=(allowance, percentage))
+    shift_bands = tuple(
+        SupplementBand(
+            code=code,
+            description=f"{code} shift premium",
+            work=work,
+            hours_paid_apart=False,
+            provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+            rate=TimeSeries.model_validate({
+                "periods": [
+                    {"valid_from": "2026-01-01", "valid_until": None, "value": premium}
+                ]
+            }),
+        )
+        for code, work, premium in (
+            ("DAY", SupplementWork.DAY_SHIFT, "0.10"),
+            ("NIGHT", SupplementWork.NIGHT_SHIFT, "0.20"),
+        )
+        if shift_premiums
+    )
+    supplements = TimeSupplements(
+        overtime_bands=(allowance, percentage), supplement_bands=shift_bands
+    )
     return _CCNL.model_copy(
         update={
             "work_rules": rules.model_copy(update={"time_supplements": supplements})
@@ -65,11 +95,34 @@ def _shift_bundle() -> CCNL:
     )
 
 
-def test_shift_compares_only_per_shift_allowance_at_event_date() -> None:
-    """The current EUR 7 allowance is comparable, not the percentage band."""
-    expected = {"bundle_band[SHIFT]": Decimal(7)}
-    event = ShiftWorkEvent(_DAY, Decimal(1))
-    assert _supplement_inputs(_shift_bundle(), event) == expected
+@pytest.mark.parametrize(
+    ("shift_premiums", "kind", "expected_premiums"),
+    [
+        (False, None, {}),
+        (
+            True,
+            None,
+            {
+                "bundle_band[DAY]": Decimal("0.10"),
+                "bundle_band[NIGHT]": Decimal("0.20"),
+            },
+        ),
+        (True, ShiftKind.NIGHT, {"bundle_band[NIGHT]": Decimal("0.20")}),
+    ],
+)
+def test_shift_compares_only_per_shift_allowance_at_event_date(
+    *,
+    shift_premiums: bool,
+    kind: ShiftKind | None,
+    expected_premiums: dict[str, Decimal],
+) -> None:
+    """Compare the current EUR 7 allowance and applicable shift premiums, not OT."""
+    expected = {"bundle_band[SHIFT]": Decimal(7), **expected_premiums}
+    event = ShiftWorkEvent(_DAY, Decimal(1), kind=kind)
+    assert (
+        _supplement_inputs(_shift_bundle(shift_premiums=shift_premiums), event)
+        == expected
+    )
 
 
 @pytest.mark.parametrize(
@@ -104,15 +157,25 @@ def test_shift_without_work_rules_has_no_band() -> None:
     assert _supplement_inputs(bare, ShiftWorkEvent(_DAY, Decimal(1))) == expected
 
 
-def test_overtime_comparison_contains_supplement_and_divisor() -> None:
-    """A multiplier of 1.25 denotes a 0.25 supplement over the base."""
+@pytest.mark.parametrize(
+    ("has_work_rules", "band"),
+    [
+        (True, {"bundle_band[OT_DIURNO]": Decimal("0.25")}),
+        (False, {"bundle_band": "not_in_bundle"}),
+    ],
+)
+def test_overtime_comparison_contains_supplement_and_divisor(
+    *, has_work_rules: bool, band: dict[str, Decimal | str]
+) -> None:
+    """A multiplier of 1.25 gives 0.25 even without a bundle rate to compare."""
     expected = {
-        "bundle_band[OT_DIURNO]": Decimal("0.25"),
+        **band,
         "caller_supplement": Decimal("0.25"),
         "bundle_hourly_divisor": Decimal(173),
     }
     event = OvertimeEvent(_DAY, Decimal(1), Decimal(10), Decimal("1.25"))
-    actual = _comparable(_CCNL, event)
+    ccnl = _CCNL if has_work_rules else _CCNL.model_copy(update={"work_rules": None})
+    actual = _comparable(ccnl, event)
     assert expected.items() <= actual.items()
 
 
