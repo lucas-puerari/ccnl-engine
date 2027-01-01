@@ -6,9 +6,11 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
+from italian_payroll_engine.compensation.meal.contribution import services
 from italian_payroll_engine.compensation.meal.contribution.services import (
     contribution_decision,
     contribution_due,
@@ -134,3 +136,46 @@ def test_the_decision_excludes_other_entries_and_uses_the_capped_amount() -> Non
         "meal_contribution_uncovered",
     )
     assert decision.inputs == {"voucher_cost": "11", "standard_cost": "4", "days": "3"}
+
+
+def test_the_facts_of_the_issue_and_of_the_decision() -> None:
+    """A third of 11 - 4 is 2.33 a voucher, 6.99 for three, all withheld."""
+    missing = contribution_issue(_ctx(None, "4", 3))
+    assert missing is not None
+    assert (missing.code, missing.capability) == (
+        "meal_contribution_fact_unknown",
+        "personal_withholdings",
+    )
+    ctx = _ctx("11", "4", 3)
+    parameters = cast("SimpleNamespace", ctx.contract.ccnl.parameters)
+    location = SimpleNamespace(section="art. 1")
+    cash = _make_entry(
+        "base",
+        "base",
+        "base_salary_earning",
+        ctx.cp,
+        _DAY,
+        AccountKind.CASH_EARNINGS,
+        Decimal(100),
+    )
+    _, (entry,), _ = withhold_meal_contribution(ctx, (cash,), contribution_due(ctx))
+    parameters.meal_employee_contribution.provenance.location = location
+    with pytest.MonkeyPatch.context() as patch:
+        decision_type = Mock()
+        patch.setattr(services, "CalculationDecision", decision_type)
+        contribution_decision(ctx, (cash, entry))
+    facts = decision_type.call_args.kwargs
+    assert facts["source"] is location
+    assert (
+        facts["capability"],
+        facts["status"],
+        facts["rule"],
+        facts["rule_version"],
+        facts["amount"],
+    ) == (
+        "personal_withholdings",
+        CalculationStatus.FINAL,
+        "parameters.meal_employee_contribution",
+        "2026",
+        Decimal("6.99"),
+    )

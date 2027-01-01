@@ -71,6 +71,7 @@ def test_the_ccnl_of_a_home_worker_pays_twelve_months() -> None:
     assert found.parameters.additional_months.periods[0].provenance == clause
     seniority = found.parameters.seniority_increments
     assert (seniority.maximum_count, seniority.provenance) == (0, clause)
+    assert seniority.cadence_months == 12
     assert not seniority.amount_by_level
     assert with_home_work(_CCNL, None) is _CCNL
 
