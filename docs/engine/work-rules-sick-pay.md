@@ -50,7 +50,7 @@ Il numero del giorno nell'episodio prosegue dopo una ricaduta:
 | 1-3, carenza | nulla | `carenza_integration_rate` CCNL, soltanto dopo `carenza_min_days` se previsti |
 | 4-20 | 50% | quota della fascia CCNL o indennità INPS se maggiore; nessuna integrazione se la fascia è inferiore |
 | 21-180 | 66,66% | stessa regola |
-| oltre comporto | fascia INPS entro 180 giorni annui | sola quota INPS, con trattenuta e senza integrazione CCNL; problema `provisional`: il comporto chiude trattamento CCNL e tutela del posto, non l'indennità INPS (art. 2110 c.c.) |
+| oltre comporto, il periodo in cui il posto è conservato | fascia INPS entro 180 giorni annui | sola quota INPS, con trattenuta e senza integrazione CCNL; problema `provisional`: il comporto chiude trattamento CCNL e tutela del posto, non l'indennità INPS (art. 2110 c.c.) |
 
 La carenza non pagata non genera trattenuta in un giorno senza lavoro dovuto. Con part time verticale settimanale (`Employment.work_pattern`) scala solo i giorni pattuiti alla quota CCNL: in FIPE, lavoro lunedì a mercoledì e malattia giovedì a domenica, nessuna trattenuta. Giorni indennizzati, quote su 30 (domestici: giorni di calendario) e lavoratori senza orario dichiarato mantengono tutti i giorni della settimana. Se la malattia inizia in un giorno libero, applica l'intera aliquota INPS (circ. 182/1997 par. 1); la circ. 41/2006 par. 6-2 riduce quella iniziata in una pausa, senza chiarire la settimana: è una lettura dichiarata.
 

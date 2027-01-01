@@ -12,17 +12,19 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **7** | 2.234,71 € | 2.334,71 € | +100,00 € | 544,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=7&shown=2234.71+from+2026-03-01%3B+2334.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 2.011,23 € | 2.101,23 € | +90,00 € | 539,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=6&shown=2011.23+from+2026-03-01%3B+2101.23+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.676,02 € | 1.751,02 € | +75,00 € | 533,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=5&shown=1676.02+from+2026-03-01%3B+1751.02+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.564,31 € | 1.634,31 € | +70,00 € | 531,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=4&shown=1564.31+from+2026-03-01%3B+1634.31+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.452,56 € | 1.517,56 € | +65,00 € | 529,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=3&shown=1452.56+from+2026-03-01%3B+1517.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Aumento dal 1° marzo 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° marzo 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **7** | 2.234,71 € | 2.334,71 € | +100,00 € | 544,15 € | 2.778,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=7&shown=2234.71+from+2026-03-01%3B+2334.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.011,23 € | 2.101,23 € | +90,00 € | 539,96 € | 2.551,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=6&shown=2011.23+from+2026-03-01%3B+2101.23+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.676,02 € | 1.751,02 € | +75,00 € | 533,68 € | 2.209,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=5&shown=1676.02+from+2026-03-01%3B+1751.02+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.564,31 € | 1.634,31 € | +70,00 € | 531,58 € | 2.095,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=4&shown=1564.31+from+2026-03-01%3B+1634.31+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.452,56 € | 1.517,56 € | +65,00 € | 529,49 € | 1.982,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=3&shown=1452.56+from+2026-03-01%3B+1517.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | 1.834,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | 1.640,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+impiegati+e+quadri&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -71,7 +84,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 77 CLASSIFICAZIONE DEI LAVORATORI [↗](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf) | calcolata |
     | Premio per titolo di studio | Art. 77 LAUREATI E DIPLOMATI | calcolata |
     | Premio per titolo di studio (2 clausole) | Art. 77 LAUREATI E DIPLOMATI [↗](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf) | calcolata |
-    | Retribuzione degli impiegati | Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE | calcolata |
+    | Retribuzione degli impiegati | Artt. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE | calcolata |
     | Retribuzione nel periodo di prova | Art. 42 PERIODO DI PROVA | calcolata |
 
 ??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
@@ -211,7 +224,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6, 7: standard"
+    ??? note "Per i livelli 2, 3, 4, 5, 6, 7"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 72% del livello finale |

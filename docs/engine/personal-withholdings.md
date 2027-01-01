@@ -23,7 +23,7 @@ salary_assignment 250
 
 ## Limiti e ordine delle trattenute
 
-In `Employment.personal_withholdings` passa ogni ordine o contratto notificato al datore di lavoro come `PersonalWithholding`: id, tipo, data di notifica (`notified_on`), primo pagamento interessato (`starts_on`), debito al creditore (`total_due`) e, per cessione del quinto, delegazione di pagamento o assegno di mantenimento, rata mensile (`installment`). Chi chiama passa i fatti, non la trattenuta: il motore la calcola dal netto della singola esecuzione.
+In `Employment.personal_withholdings` passa ogni ordine o contratto notificato al datore di lavoro come `PersonalWithholding`: id, tipo, data di notifica (`notified_on`), primo pagamento interessato (`starts_on`), debito al creditore (`total_due`) e, per cessione del quinto (prestito rimborsato con una trattenuta fino a un quinto), delegazione di pagamento o assegno di mantenimento, rata mensile (`installment`). Chi chiama passa i fatti, non la trattenuta: il motore la calcola dal netto della singola esecuzione.
 
 | Tipo | Limite sul netto dell'esecuzione | Fonte |
 |---|---|---|

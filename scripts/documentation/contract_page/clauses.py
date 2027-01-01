@@ -46,6 +46,25 @@ STATES: Final[dict[RuleState, str]] = {
     RuleState.ABSENT: "non ancora calcolata",
 }
 
+#: What each state of :data:`STATES` says to a reader.
+_MEANINGS: Final = (
+    ("calcolata", "il motore applica la regola."),
+    (
+        "calcolata: il contratto non prevede importi",
+        "la regola dice che non spetta nulla in più.",
+    ),
+    (
+        "non cambia la busta paga",
+        "il contratto non la applica a quel caso, o non porta un importo da calcolare.",
+    ),
+    (
+        "calcolata, lettura da confermare",
+        "il motore la calcola, ma la nostra lettura del testo non è confermata.",
+    ),
+    ("non ancora calcolata", "la regola vale, ma il motore non la calcola."),
+    ("lettura da completare", "il testo di quella clausola è ancora da leggere."),
+)
+
 #: The clauses the engine computes, with a confirmed reading or not.
 _COMPUTED: Final = frozenset({
     RuleState.IMPLEMENTED,
@@ -143,7 +162,18 @@ def clause_lines(ccnl_id: str, documents: dict[str, str]) -> list[str]:
                     " l'articolo da cui vengono. Una clausola calcolata entra nel"
                     " conto quando serve: la malattia, per esempio, conta se la"
                     " indichi."
-                )
+                ),
+                "",
+                "Nella colonna «Nel calcolo»:",
+                "",
+                *(f"- **{state}:** {meaning}" for state, meaning in _MEANINGS),
+                "",
+                (
+                    "Una clausola ha una risposta quando è calcolata con una"
+                    " lettura confermata, o quando non cambia la busta paga."
+                    " Quelle che non cambiano la busta paga non sono contate tra"
+                    " le «calcolate»."
+                ),
             ],
             "info",
         )

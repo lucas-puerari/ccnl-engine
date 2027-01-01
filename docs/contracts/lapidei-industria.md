@@ -15,16 +15,18 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **AS** | 2.444,78 € | 2.562,43 € | +117,65 € | 541,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=AS&shown=2444.78+from+2026-07-01%3B+2562.43+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **A** | 2.249,10 € | 2.357,34 € | +108,24 € | 538,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=A&shown=2249.10+from+2026-07-01%3B+2357.34+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **B** | 1.833,52 € | 1.921,76 € | +88,24 € | 531,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=B&shown=1833.52+from+2026-07-01%3B+1921.76+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **CS** | 1.760,43 € | 1.845,14 € | +84,71 € | 530,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=CS&shown=1760.43+from+2026-07-01%3B+1845.14+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **C** | 1.662,64 € | 1.742,64 € | +80,00 € | 528,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=C&shown=1662.64+from+2026-07-01%3B+1742.64+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **D** | 1.567,60 € | 1.642,89 € | +75,29 € | 527,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=D&shown=1567.60+from+2026-07-01%3B+1642.89+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **E** | 1.445,11 € | 1.514,52 € | +69,41 € | 525,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=E&shown=1445.11+from+2026-07-01%3B+1514.52+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **F** | 1.231,41 € | 1.290,23 € | +58,82 € | 522,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=F&shown=1231.41+from+2026-07-01%3B+1290.23+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Aumento dal 1° luglio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° luglio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **AS** | 2.444,78 € | 2.562,43 € | +117,65 € | 541,68 € | 2.986,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=AS&shown=2444.78+from+2026-07-01%3B+2562.43+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 2.249,10 € | 2.357,34 € | +108,24 € | 538,51 € | 2.787,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=A&shown=2249.10+from+2026-07-01%3B+2357.34+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.833,52 € | 1.921,76 € | +88,24 € | 531,81 € | 2.365,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=B&shown=1833.52+from+2026-07-01%3B+1921.76+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **CS** | 1.760,43 € | 1.845,14 € | +84,71 € | 530,46 € | 2.290,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=CS&shown=1760.43+from+2026-07-01%3B+1845.14+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.662,64 € | 1.742,64 € | +80,00 € | 528,70 € | 2.191,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=C&shown=1662.64+from+2026-07-01%3B+1742.64+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.567,60 € | 1.642,89 € | +75,29 € | 527,09 € | 2.094,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=D&shown=1567.60+from+2026-07-01%3B+1642.89+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.445,11 € | 1.514,52 € | +69,41 € | 525,14 € | 1.970,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=E&shown=1445.11+from+2026-07-01%3B+1514.52+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.231,41 € | 1.290,23 € | +58,82 € | 522,71 € | 1.754,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=F&shown=1231.41+from+2026-07-01%3B+1290.23+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
@@ -70,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -128,14 +141,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione per interruzione del lavoro | Art. 82 | non ancora calcolata |
     | Straordinario (2 clausole) | Art. 17 | calcolata |
     | Straordinario | Art. 17 | non ancora calcolata |
-    | Straordinario | Art. 17 rows 3 e 7, PDF pp. 25-26 | calcolata |
+    | Straordinario | Art. 17 righe 3 e 7, PDF pp. 25-26 | calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività (2 clausole) | Art. 17 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 18 | calcolata |
-    | Lavoro domenicale | Art. 17 row 7, PDF p. 26 | calcolata |
+    | Lavoro domenicale | Art. 17 riga 7, PDF p. 26 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 33 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -250,11 +263,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `sickness_pay_cap_across_episodes`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/lapidei-industria.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.

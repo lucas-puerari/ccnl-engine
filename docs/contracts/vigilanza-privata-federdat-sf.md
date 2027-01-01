@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.003,05 € | 2.032,24 € | +29,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=A&shown=2003.05+from+2026-07-01%3B+2032.24+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **B** | 1.822,65 € | 1.849,18 € | +26,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=B&shown=1822.65+from+2026-07-01%3B+1849.18+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D** | 1.281,43 € | 1.300,00 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=D&shown=1281.43+from+2026-07-01%3B+1300.00+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **E** | 1.188,57 € | 1.207,14 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=E&shown=1188.57+from+2026-07-01%3B+1207.14+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **F** | 865,68 € | 865,68 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=F&shown=865.68+from+2026-07-01%3B+865.68+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -60,6 +62,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 19 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -192,13 +205,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848), p. 76; [CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 4 maggio 2023 (archivio CNEL HV51, accordo 167336)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167336), p. 76.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `level_f_transition_2026`: chiuso con una nostra scelta
-    - `ordinary_hours_premiums`: chiuso con una nostra scelta
-    - `federdat_sf_fund_substitutes_fourteen`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/vigilanza-privata-federdat-sf.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/vigilanza-privata-federdat-sf.md): fonti, controlli e limiti.

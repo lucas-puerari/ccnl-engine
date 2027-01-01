@@ -12,21 +12,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **D1** | 1.021,69 € | 1.066,69 € | +45,00 € | 524,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=D1&shown=1021.69+from+2026-03-01%3B+1066.69+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **8Q** | 2.837,99 € | 2.962,99 € | +125,00 € | 554,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=8Q&shown=2837.99+from+2026-03-01%3B+2962.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **8** | 2.837,99 € | 2.962,99 € | +125,00 € | 554,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=8&shown=2837.99+from+2026-03-01%3B+2962.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **7Q** | 2.379,90 € | 2.484,90 € | +105,00 € | 547,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=7Q&shown=2379.90+from+2026-03-01%3B+2484.90+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **7** | 2.379,90 € | 2.484,90 € | +105,00 € | 547,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=7&shown=2379.90+from+2026-03-01%3B+2484.90+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **6** | 2.043,34 € | 2.133,34 € | +90,00 € | 541,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=6&shown=2043.34+from+2026-03-01%3B+2133.34+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **5** | 1.735,66 € | 1.812,16 € | +76,50 € | 535,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=5&shown=1735.66+from+2026-03-01%3B+1812.16+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **4** | 1.553,74 € | 1.621,99 € | +68,25 € | 532,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=4&shown=1553.74+from+2026-03-01%3B+1621.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **3** | 1.445,31 € | 1.508,81 € | +63,50 € | 529,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=3&shown=1445.31+from+2026-03-01%3B+1508.81+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **2** | 1.297,72 € | 1.354,72 € | +57,00 € | 526,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=2&shown=1297.72+from+2026-03-01%3B+1354.72+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
-| **1** | 1.135,21 € | 1.185,21 € | +50,00 € | 524,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=1&shown=1135.21+from+2026-03-01%3B+1185.21+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Aumento dal 1° marzo 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° marzo 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **D1** | 1.021,69 € | 1.066,69 € | +45,00 € | 524,06 € | 1.545,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=D1&shown=1021.69+from+2026-03-01%3B+1066.69+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **8Q** | 2.837,99 € | 2.962,99 € | +125,00 € | 554,79 € | 3.392,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=8Q&shown=2837.99+from+2026-03-01%3B+2962.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **8** | 2.837,99 € | 2.962,99 € | +125,00 € | 554,79 € | 3.392,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=8&shown=2837.99+from+2026-03-01%3B+2962.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **7Q** | 2.379,90 € | 2.484,90 € | +105,00 € | 547,81 € | 2.927,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=7Q&shown=2379.90+from+2026-03-01%3B+2484.90+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **7** | 2.379,90 € | 2.484,90 € | +105,00 € | 547,81 € | 2.927,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=7&shown=2379.90+from+2026-03-01%3B+2484.90+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **6** | 2.043,34 € | 2.133,34 € | +90,00 € | 541,31 € | 2.584,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=6&shown=2043.34+from+2026-03-01%3B+2133.34+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **5** | 1.735,66 € | 1.812,16 € | +76,50 € | 535,54 € | 2.271,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=5&shown=1735.66+from+2026-03-01%3B+1812.16+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **4** | 1.553,74 € | 1.621,99 € | +68,25 € | 532,03 € | 2.085,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=4&shown=1553.74+from+2026-03-01%3B+1621.99+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **3** | 1.445,31 € | 1.508,81 € | +63,50 € | 529,87 € | 1.975,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=3&shown=1445.31+from+2026-03-01%3B+1508.81+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **2** | 1.297,72 € | 1.354,72 € | +57,00 € | 526,96 € | 1.824,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=2&shown=1297.72+from+2026-03-01%3B+1354.72+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
+| **1** | 1.135,21 € | 1.185,21 € | +50,00 € | 524,06 € | 1.659,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=1&shown=1135.21+from+2026-03-01%3B+1185.21+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -71,6 +73,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 15 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -228,7 +241,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6, 7: standard"
+    ??? note "Per i livelli 2, 3, 4, 5, 6, 7"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 72% del livello finale |

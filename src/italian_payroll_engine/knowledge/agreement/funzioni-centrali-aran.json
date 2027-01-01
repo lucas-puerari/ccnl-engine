@@ -2,7 +2,7 @@
   "schema_version": "0.6",
   "meta": {
     "ccnl_id": "funzioni-centrali-aran",
-    "name": "CCNL Comparto Funzioni Centrali — Triennio 2022-2024",
+    "name": "CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN",
     "cnel_code": "S005",
     "sector": "Pubblica Amministrazione — Comparto Funzioni Centrali",
     "family": {
@@ -6788,7 +6788,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "19d4bf050a143b02225080d83b92d09265e21dd8c68d2137810c76384056d1c7",
+    "source_hash": "6c666993acd75f23a9c4c17140017bb493255398613b2ab152abfcc82abf7a28",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

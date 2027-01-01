@@ -79,6 +79,14 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "CompetenceYearPlan.calendar_override": absence_is_fact(
         "the standard calendar of the CCNL applies"
     ),
+    "ExtraMonthSchedule.accrual_window_start_month": absence_is_fact(
+        "January to December, the window of a December payment: an override "
+        "with another payment month is refused without its own start"
+    ),
+    "ExtraMonthSchedule.max_fraction": absence_is_fact(
+        "a full extra month: an override that only moves the payment is refused "
+        "when the CCNL grants less"
+    ),
     "CompetenceYearPlan.payment_day": absence_is_fact(
         "each run is paid within its own month, so in the tax year of the month"
     ),
@@ -155,6 +163,9 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.union_dues_from": absence_is_fact("no union delegation signed"),
     "Employment.union_dues_amount": _UNION_DUES,
     "Employment.tax_returns": absence_is_fact("no 730-4 statement received"),
+    "Form730Settlement.installments": absence_is_fact(
+        "the worker asked for no installments: the balances are settled at once"
+    ),
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(
         "irpef",

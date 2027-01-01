@@ -12,16 +12,18 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° febbraio 2022 | Dal 1° novembre 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **Q** | 1.577,20 € | 1.784,61 € | +207,41 € | 463,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=Q&shown=1577.20+from+2022-02-01%3B+1784.61+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
-| **5** | 1.227,87 € | 1.389,65 € | +161,78 € | 456,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=5&shown=1227.87+from+2022-02-01%3B+1389.65+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
-| **4** | 1.057,07 € | 1.197,07 € | +140,00 € | 452,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=4&shown=1057.07+from+2022-02-01%3B+1197.07+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
-| **3** | 987,04 € | 1.116,67 € | +129,63 € | 450,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=3&shown=987.04+from+2022-02-01%3B+1116.67+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
-| **2** | 938,41 € | 1.061,82 € | +123,41 € | 450,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=2&shown=938.41+from+2022-02-01%3B+1061.82+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
-| **1** | 788,61 € | 892,31 € | +103,70 € | 447,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=1&shown=788.61+from+2022-02-01%3B+892.31+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| Livello | Dal 1° febbraio 2022 | Dal 1° novembre 2026 | Aumento dal 1° novembre 2026 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q** | 1.577,20 € | 1.784,61 € | +207,41 € | 463,14 € | 2.247,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=Q&shown=1577.20+from+2022-02-01%3B+1784.61+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| **5** | 1.227,87 € | 1.389,65 € | +161,78 € | 456,17 € | 1.845,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=5&shown=1227.87+from+2022-02-01%3B+1389.65+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| **4** | 1.057,07 € | 1.197,07 € | +140,00 € | 452,74 € | 1.649,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=4&shown=1057.07+from+2022-02-01%3B+1197.07+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| **3** | 987,04 € | 1.116,67 € | +129,63 € | 450,16 € | 1.566,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=3&shown=987.04+from+2022-02-01%3B+1116.67+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| **2** | 938,41 € | 1.061,82 € | +123,41 € | 450,16 € | 1.511,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=2&shown=938.41+from+2022-02-01%3B+1061.82+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
+| **1** | 788,61 € | 892,31 € | +103,70 € | 447,89 € | 1.340,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=1&shown=788.61+from+2022-02-01%3B+892.31+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -60,6 +62,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -109,10 +122,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario (2 clausole) | Art. 16 | calcolata |
     | Straordinario | Art. 16 c. 6 | calcolata |
     | Straordinario | Art. 16 c. 9 | calcolata |
+    | Straordinario | Art. 42 | calcolata |
     | Straordinario | Art. 42 c. 17 | calcolata |
     | Straordinario | Art. 42 c. 23 | calcolata |
     | Straordinario | Art. 42 c. 25 | calcolata |
-    | Straordinario | Art. 42, opening sentence e c. 17 | calcolata |
 
 ??? note "Domeniche e festività: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -188,32 +201,32 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 1: L1-autoscuole-24m"
+    ??? note "Per il livello 1: L1-autoscuole, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: L2-autoscuole-36m"
+    ??? note "Per il livello 2: L2-autoscuole, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: L3-autoscuole-48m"
+    ??? note "Per il livello 3: L3-autoscuole, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |
         | 16 | 32 | un livello sotto |
         | 32 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: L4-autoscuole-48m"
+    ??? note "Per il livello 4: L4-autoscuole, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |
         | 16 | 32 | un livello sotto |
         | 32 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: L5-autoscuole-48m"
+    ??? note "Per il livello 5: L5-autoscuole, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |

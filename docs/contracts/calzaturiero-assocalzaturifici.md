@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° agosto 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° agosto 2025 | Dal 1° agosto 2026 | Aumento dal 1° agosto 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **8** | 2.447,63 € | 2.509,13 € | +61,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=8&shown=2447.63+from+2025-08-01%3B+2509.13+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 2.295,70 € | 2.355,70 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=7&shown=2295.70+from+2025-08-01%3B+2355.70+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
@@ -28,9 +28,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.751,40 € | 1.796,40 € | +45,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=2&shown=1751.40+from+2025-08-01%3B+1796.40+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.530,00 € | 1.557,00 € | +27,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=1&shown=1530.00+from+2025-08-01%3B+1557.00+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -52,6 +54,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 15 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -115,7 +128,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Recupero delle ore perse | Art. 38 | non ancora calcolata |
     | Straordinario | Art. 34 | calcolata |
     | Straordinario | Art. 34 | calcolata, lettura da confermare |
-    | Straordinario | Arts. 34, 41 e 42, PDF pp. 87-88 e 94 | calcolata |
+    | Straordinario | Artt. 34, 41 e 42, PDF pp. 87-88 e 94 | calcolata |
     | Telelavoro | Art. 36 § 6 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
@@ -160,7 +173,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 85 | calcolata, lettura da confermare |
     | Malattia | Art. 97 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Protocollo n. 16 | non ancora calcolata |
-    | Malattia | Protocollo n. 16 Note applicative | non ancora calcolata |
+    | Malattia | nel testo | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 8 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -269,11 +282,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [calzaturiero-assocalzaturifici: tabelle retributive (ccnl-2024-falc.pdf)](https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf), p. 144.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `seniority_secondary_source`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/calzaturiero-assocalzaturifici.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/calzaturiero-assocalzaturifici.md): fonti, controlli e limiti.

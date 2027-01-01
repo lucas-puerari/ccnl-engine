@@ -15,19 +15,19 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2021 | Contingenza ed EDR | Errore? |
-|---|---:|---:|---|
-| **Q1** | 1.602,21 € | 546,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q1&shown=1602.21+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **Q2** | 1.439,22 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q2&shown=1439.22+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **Q3** | 1.372,02 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q3&shown=1372.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.372,02 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=1&shown=1372.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.167,28 € | 531,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=2&shown=1167.28+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.084,97 € | 529,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=3&shown=1084.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 976,33 € | 525,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=4&shown=976.33+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 863,01 € | 522,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=5&shown=863.01+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 775,49 € | 519,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=6&shown=775.49+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° novembre 2021 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2021 | Errore? |
+|---|---:|---:|---:|---|
+| **Q1** | 1.602,21 € | 546,40 € | 2.148,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q1&shown=1602.21+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q2** | 1.439,22 € | 540,78 € | 1.980,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q2&shown=1439.22+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q3** | 1.372,02 € | 540,78 € | 1.912,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=Q3&shown=1372.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.372,02 € | 540,78 € | 1.912,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=1&shown=1372.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.167,28 € | 531,96 € | 1.699,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=2&shown=1167.28+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.084,97 € | 529,33 € | 1.614,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=3&shown=1084.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 976,33 € | 525,73 € | 1.502,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=4&shown=976.33+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 863,01 € | 522,40 € | 1.385,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=5&shown=863.01+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 775,49 € | 519,44 € | 1.294,93 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=6&shown=775.49+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -67,6 +67,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 15 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° marzo 2025 | Dal 1° agosto 2026 | Aumento dal 1° agosto 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **250** | 2.514,23 € | 2.657,09 € | +142,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=250&shown=2514.23+from+2025-03-01%3B+2657.09+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **230** | 2.339,54 € | 2.470,97 € | +131,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=230&shown=2339.54+from+2025-03-01%3B+2470.97+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
@@ -50,6 +50,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **116** | 1.412,06 € | 1.478,35 € | +66,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=116&shown=1412.06+from+2025-03-01%3B+1478.35+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **110** | 1.367,15 € | 1.430,01 € | +62,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=110&shown=1367.15+from+2025-03-01%3B+1430.01+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **100** | 1.288,97 € | 1.346,11 € | +57,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=100&shown=1288.97+from+2025-03-01%3B+1346.11+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -119,6 +121,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 47 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |

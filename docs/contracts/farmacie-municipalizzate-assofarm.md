@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Dal 1° luglio 2029 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Dal 1° luglio 2029 | Aumento dal 1° luglio 2029 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **1Q** | 2.596,11 € | 2.642,51 € | 2.677,31 € | 2.712,11 € | +34,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=1Q&shown=2596.11+from+2026-10-01%3B+2642.51+from+2027-07-01%3B+2677.31+from+2028-07-01%3B+2712.11+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **1S** | 2.506,86 € | 2.551,66 € | 2.585,26 € | 2.618,86 € | +33,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=1S&shown=2506.86+from+2026-10-01%3B+2551.66+from+2027-07-01%3B+2585.26+from+2028-07-01%3B+2618.86+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.769,81 € | 1.802,21 € | 1.826,51 € | 1.850,81 € | +24,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=4&shown=1769.81+from+2026-10-01%3B+1802.21+from+2027-07-01%3B+1826.51+from+2028-07-01%3B+1850.81+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=5&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=6&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -70,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -91,7 +104,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Arts. 51, 56 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
+    | Premio di risultato | Artt. 51, 56 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
     | Quattordicesima | Art. 20 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Tredicesima | Art. 20 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Una tantum | Art. 60; Allegato D | calcolata, lettura da confermare |
@@ -139,7 +152,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità professionali | Art. 19 quater | non ancora calcolata |
     | Indennità professionali | Art. 19 ter | non ancora calcolata |
     | Indennità professionali | Art. 19; Allegato C | calcolata, lettura da confermare |
-    | Indennità professionali | Arts. 10, 19 bis | calcolata, lettura da confermare |
+    | Indennità professionali | Artt. 10, 19 bis | calcolata, lettura da confermare |
 
 ??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

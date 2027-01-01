@@ -212,11 +212,92 @@ def _groups(work_rules: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
 def _general(rules: dict[str, Any], checked: str) -> list[str]:
     """Return the ferie of the contract as a whole.
 
+    Rules that change after the last check read as one block for each period.
+
+    Returns:
+        The days, then on how long a week they are counted.
+    """
+    ends = _block_ends(rules, checked)
+    lines = _period_blocks(rules, checked, ends) if ends else _days(rules, checked)
+    if not rules.get("week_days_annual_days") and rules.get("ferie_week_days"):
+        lines.extend([
+            (
+                "I giorni sono contati su una settimana di"
+                f" {rules['ferie_week_days']} giorni lavorativi."
+            ),
+            "",
+        ])
+    return lines
+
+
+def _block_ends(rules: dict[str, Any], checked: str) -> list[str]:
+    """Return the dates after the last check on which the days change.
+
+    Tiers of a role are not on the page, so their dates do not count.
+
+    Returns:
+        ISO dates, the first day of each new period.
+    """
+    sets = [rules, *(rules.get("week_days_annual_days") or ())]
+    return sorted({
+        tier["valid_until"]
+        for own in sets
+        for tier in own.get("entitlement_tiers") or ()
+        if not tier.get("role") and (tier.get("valid_until") or "") > checked
+    })
+
+
+def _in_force(rules: dict[str, Any], on: str) -> dict[str, Any]:
+    """Return rules with only the tiers in force on a date, without dates.
+
+    Returns:
+        A copy of the rules, their working weeks included.
+    """
+    tiers = [
+        {k: v for k, v in tier.items() if k not in {"valid_from", "valid_until"}}
+        for tier in rules.get("entitlement_tiers") or ()
+        if (tier.get("valid_from") or on) <= on
+        and (tier.get("valid_until") is None or on < tier["valid_until"])
+    ]
+    weeks = [_in_force(week, on) for week in rules.get("week_days_annual_days") or ()]
+    return {**rules, "entitlement_tiers": tiers, "week_days_annual_days": weeks}
+
+
+def _period_blocks(rules: dict[str, Any], checked: str, ends: list[str]) -> list[str]:
+    """Return the days of each period under its dates.
+
+    Returns:
+        A bold line with the dates, then the days of the period, for each one.
+    """
+    moved = _moved_to_permits(rules)
+    lines: list[str] = []
+    for start, end in zip([None, *ends], [*ends, None], strict=True):
+        parts = [f"dal {day(start)}"] if start else []
+        if end:
+            last = date.fromisoformat(end) - timedelta(days=1)
+            parts.append(f"fino al {day(last.isoformat())}")
+        title = " ".join(parts)
+        lines.extend([f"**{title[0].upper()}{title[1:]}**", ""])
+        lines.extend(_days(_in_force(rules, start or checked), checked, merge=True))
+        if start and (note := moved.get(day(start))):
+            lines.extend([note.strip(), ""])
+    return lines
+
+
+def _days(rules: dict[str, Any], checked: str, *, merge: bool = False) -> list[str]:
+    """Return the days by seniority and by working week.
+
+    Args:
+        rules: The leave rules.
+        checked: ISO date of the last check of the data.
+        merge: Whether steps with the same days read as one sentence.
+
     Returns:
         A sentence, or a table by seniority, then the working weeks.
     """
     steps = _steps(rules, checked)
-    if len(steps) == 1:
+    alike = merge and len({(days, span) for _, days, span in steps}) == 1
+    if len(steps) == 1 or alike:
         _, days, span = steps[0]
         lines = [f"{days} giorni di ferie all'anno, a tempo pieno{span}.", ""]
     else:
@@ -228,19 +309,8 @@ def _general(rules: dict[str, Any], checked: str) -> list[str]:
             *(f"| {when} | {days}{span} |" for when, days, span in steps),
             "",
         ]
-    moved = _moved_to_permits(rules)
-    for when, days in _changes(rules, checked):
-        lines.extend([f"Dal {when}: {days}.{moved.get(when, '')}", ""])
     if weeks := _weeks(rules, checked):
         lines.extend([*weeks, ""])
-    elif rules.get("ferie_week_days"):
-        lines.extend([
-            (
-                "I giorni sono contati su una settimana di"
-                f" {rules['ferie_week_days']} giorni lavorativi."
-            ),
-            "",
-        ])
     return lines
 
 
@@ -284,8 +354,12 @@ def leave_lines(work_rules: dict[str, Any], checked: str) -> list[str]:
     return [*lines, closing, ""]
 
 
-def expiry_lines(meta: dict[str, Any]) -> list[str]:
+def expiry_lines(meta: dict[str, Any], checked: str | None) -> list[str]:
     """Return the expiry written in the contract.
+
+    Args:
+        meta: The metadata of the contract file.
+        checked: ISO date of the last check of the data, ``None`` without one.
 
     Returns:
         Markdown lines, from the section heading to a blank line.
@@ -296,4 +370,9 @@ def expiry_lines(meta: dict[str, Any]) -> list[str]:
         if expiry
         else "La data di scadenza non è nei dati di questa pagina."
     )
+    if expiry and checked and expiry < checked:
+        text += (
+            " All'ultimo controllo dei dati questa data era già passata: verifica"
+            " se il contratto è stato rinnovato."
+        )
     return ["## Scadenza del contratto", "", text, ""]

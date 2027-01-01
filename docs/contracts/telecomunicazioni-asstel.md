@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **D1** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **C4** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B1** | 1.743,34 € | 1.783,70 € | 1.862,81 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1743.34+from+2026-12-01%3B+1783.70+from+2027-07-01%3B+1862.81+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 1.596,04 € | 1.631,58 € | 1.701,25 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1596.04+from+2026-12-01%3B+1631.58+from+2027-07-01%3B+1701.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.429,80 € | 1.459,92 € | 1.518,96 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1429.80+from+2026-12-01%3B+1459.92+from+2027-07-01%3B+1518.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -70,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 37 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -245,11 +258,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `seniority_adjacent_level_amounts`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/telecomunicazioni-asstel.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.

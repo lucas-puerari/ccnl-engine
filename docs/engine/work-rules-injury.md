@@ -42,7 +42,7 @@ absence_integration_item 10.12
 
 ### Registrare l’infortunio { #workinjuryevent }
 
-Usa `injury_on` e `ended_on`. Dichiara `unjustified_absence_hours_before` se la clausola ne tiene conto. Per l’infortunio agricolo vedi anche [gli input per la paga annua e i giorni già integrati](work-rules-taxed-events.md#injury-of-a-florovivaista).
+Usa `injury_on` e `ended_on`. Dichiara `unjustified_absence_hours_before` se la clausola ne tiene conto. Per l’infortunio agricolo vedi anche [gli input per la paga annua e i giorni già integrati](work-rules-farm.md#injury-of-a-florovivaista).
 
 Ripeti lo stesso evento nei cedolini ordinari interessati. Per un mese intero il motore trattiene tutta la paga ordinaria.
 

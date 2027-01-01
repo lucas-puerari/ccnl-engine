@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **DOCENTE PRIMA FASCIA** | 2.523,41 € | 2.569,53 € | +46,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=DOCENTE_PRIMA_FASCIA&shown=2523.41+from+2026-01-01%3B+2569.53+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **ELEVATA QUALIFICAZIONE** | 2.221,27 € | 2.261,86 € | +40,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ELEVATA_QUALIFICAZIONE&shown=2221.27+from+2026-01-01%3B+2261.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -24,9 +24,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **ASSISTENTE** | 1.698,52 € | 1.729,56 € | +31,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ASSISTENTE&shown=1698.52+from+2026-01-01%3B+1729.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORE** | 1.523,83 € | 1.551,68 € | +27,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=OPERATORE&shown=1523.83+from+2026-01-01%3B+1551.68+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -56,6 +58,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 18 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -70,7 +83,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 176, Tabella E3.1 | non cambia la busta paga |
     | Minimo tabellare | Art. 31, Tabella D2 | non cambia la busta paga |
     | Minimo tabellare | Art. 45 (PDF p. 32) | non ancora calcolata |
-    | Minimo tabellare | Art. 65 minute (PDF p. 53) | non ancora calcolata |
+    | Minimo tabellare | Art. 65, PDF p. 53 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Tabella A4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella B4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella C4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
@@ -156,8 +169,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di funzione | Art. 173 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Indennità di funzione | Art. 21 (PDF p. 20) | non ancora calcolata |
     | Indennità di funzione | Art. 40 (PDF p. 29) | non ancora calcolata |
-    | Indennità di funzione | Tabella B, fixed base e row e), p. 62 [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) | calcolata, lettura da confermare |
-    | Indennità di funzione | Tabella B, fixed base, p. 62 [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) | calcolata, lettura da confermare |
+    | Indennità di funzione (2 clausole) | p. 62 [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) | calcolata, lettura da confermare |
     | Indennità di posizione | Art. 159(6) | calcolata |
     | Indennità di posizione | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità di responsabilità | Art. 149 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |

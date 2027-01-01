@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° giugno 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q1** | 3.652,00 € | 3.652,00 € | 3.652,00 € | - | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=Q1&shown=3652.00+from+2026-07-01%3B+3652.00+from+2027-07-01%3B+3652.00+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **Q2** | 3.302,00 € | 3.302,00 € | 3.302,00 € | - | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=Q2&shown=3302.00+from+2026-07-01%3B+3302.00+from+2027-07-01%3B+3302.00+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -41,10 +41,12 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E4** | 1.905,04 € | 1.947,04 € | 1.959,04 € | +12,00 € | 19,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=E4&shown=1905.04+from+2026-07-01%3B+1947.04+from+2027-07-01%3B+1959.04+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.821,46 € | 1.861,46 € | 1.873,46 € | +12,00 € | 18,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=F&shown=1821.46+from+2026-07-01%3B+1861.46+from+2027-07-01%3B+1873.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ??? note "Minimi del settore: abrasivi"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.962,98 € | 3.046,98 € | +84,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=A1&shown=2962.98+from+2025-12-01%3B+3046.98+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **B1** | 2.636,42 € | 2.702,42 € | +66,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=B1&shown=2636.42+from+2025-12-01%3B+2702.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -59,8 +61,10 @@ La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse
     | **E3** | 1.718,12 € | 1.757,12 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=E3&shown=1718.12+from+2025-12-01%3B+1757.12+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.674,78 € | 1.712,78 € | +38,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=F&shown=1674.78+from+2025-12-01%3B+1712.78+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: fibre"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 3.199,48 € | 3.285,48 € | +86,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=A1&shown=3199.48+from+2025-12-01%3B+3285.48+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.898,59 € | 2.971,59 € | +73,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=A2&shown=2898.59+from+2025-12-01%3B+2971.59+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -78,14 +82,18 @@ La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse
     | **E4** | 1.818,04 € | 1.858,04 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=E4&shown=1818.04+from+2025-12-01%3B+1858.04+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.753,46 € | 1.793,46 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=F&shown=1753.46+from+2025-12-01%3B+1793.46+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: lubrificanti"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **F** | 2.076,00 € | 2.123,00 € | +47,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+lubrificanti&level=F&shown=2076.00+from+2025-12-01%3B+2123.00+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -116,6 +124,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 16 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -181,7 +200,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Abrasivi Art.9(A) | calcolata |
     | Straordinario | Abrasivi Art.9(B) | calcolata |
     | Straordinario | Art. 9 A(9), A(10), PDF p. 49 | calcolata |
-    | Straordinario | Art. 9 points 7 e 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
+    | Straordinario | Art. 9 punti 7 e 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
     | Straordinario | Art.21(9) | calcolata |
     | Straordinario | Art.22 B | calcolata |
     | Straordinario | Art.22, settori Lubrificanti/GPL | calcolata |
@@ -203,7 +222,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art.9 A(3),(6) | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 262 | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 263 | calcolata |
-    | Lavoro domenicale | Art. 9 points 3 e 6, PDF p. 49 | calcolata |
+    | Lavoro domenicale | Art. 9 punti 3 e 6, PDF p. 49 | calcolata |
     | Maggiorazione per festività | Abrasivi Gratifica feriale | calcolata |
 
 ??? note "Ferie, permessi e congedi: 34 clausole, 18 calcolate"
@@ -263,12 +282,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Appendice 3 art.31 | calcolata |
-    | Indennità di cassa | Appendice 4 art.20 transitional | non cambia la busta paga |
+    | Indennità di cassa | art.20 | non cambia la busta paga |
     | Indennità di trasferta | Art.19(1) | calcolata |
     | Indennità di trasferta | Art.19(1)(d) | calcolata |
     | Indennità di trasferta | Art.19(2) | calcolata |
     | Indennità fissa contrattuale | Abrasivi Art.15(B1) | calcolata |
-    | Indennità fissa contrattuale | Appendice 4 art.20 transitional | non cambia la busta paga |
     | Indennità fissa contrattuale | Art.10 | calcolata |
     | Indennità fissa contrattuale | Art.15(B)(2) [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf) | calcolata |
     | Indennità fissa contrattuale | Art.15(B)(3) [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf) | calcolata |
@@ -278,6 +296,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 268 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 269 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 9-12, p. 260 | calcolata |
+    | Indennità fissa contrattuale | art.20 | non cambia la busta paga |
     | Rimborso per trasferimento | Art.20 | calcolata |
     | Rimborso spese | Appendice 3 art.31 | non cambia la busta paga |
     | Rimborso spese legali | Appendice 3 art.31 | non cambia la busta paga |
@@ -357,24 +376,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Tabelle minimi e IPO, luglio 2026, Federchimica](https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf), p. 2; [Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf), p. 48.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprenticeship_minimo_without_ipo`: chiuso con una nostra scelta
-    - `excess_hours`: chiuso con una fonte
-    - `ordinary_hours_premiums`: chiuso con una nostra scelta
-    - `night_shift_indemnity`: chiuso con una nostra scelta
-    - `easter_and_sunday_holiday`: chiuso con una fonte
-    - `participation_premiums`: chiuso con una nostra scelta
-    - `una_tantum_withholding_2025`: chiuso con una nostra scelta
-    - `edr_absences`: chiuso con una fonte
-    - `absence_hours`: chiuso con una fonte
-    - `sickness_scales_and_comporto`: chiuso con una nostra scelta
-    - `other_sector_tables`: chiuso con una fonte
-    - `lubrificanti_fourteenth_month`: chiuso con una fonte
-    - `rol_shift_workers`: chiuso con una fonte
-    - `injury_full_pay_periods`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/chimica-farmaceutica-federchimica.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/chimica-farmaceutica-federchimica.md): fonti, controlli e limiti.

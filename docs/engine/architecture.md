@@ -56,12 +56,12 @@ I moduli `domain` non fanno I/O: niente `importlib.resources`, `pathlib`, `open(
 
 | Regola | Limite | Controllo |
 |---|---:|---|
-| Righe di un modulo in `src/italian_payroll_engine` | 300 | revisione |
+| Righe di un modulo in `src/italian_payroll_engine` | 500 | `scripts/architecture/check.py` |
 | Righe di un modulo di test | 500 | revisione |
 | Istruzioni per funzione | 40 | Ruff `PLR0915` |
 | Metodi pubblici per classe | 15 | Ruff `PLR0904` |
 | Complessità cognitiva per funzione | 15 | complexipy (`make complexity`) |
-| Righe di una pagina Markdown scritta a mano | 600 | revisione |
+| Righe di una pagina Markdown scritta a mano | 800 | `tests/integration/scripts/documentation/test_navigation.py` |
 
 Se un modulo supera il limite, sposta parte del contenuto in una directory di sottodominio con un file dello stesso ruolo.
 

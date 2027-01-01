@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° aprile 2028 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° aprile 2028 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q** | 2.497,83 € | 2.571,98 € | 2.646,13 € | 2.664,67 € | +18,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=Q&shown=2497.83+from+2026-01-01%3B+2571.98+from+2027-04-01%3B+2646.13+from+2028-04-01%3B+2664.67+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 2.351,85 € | 2.421,67 € | 2.491,49 € | 2.508,94 € | +17,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=A&shown=2351.85+from+2026-01-01%3B+2421.67+from+2027-04-01%3B+2491.49+from+2028-04-01%3B+2508.94+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **G** | 1.883,45 € | 1.939,36 € | 1.995,27 € | 2.009,25 € | +13,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=G&shown=1883.45+from+2026-01-01%3B+1939.36+from+2027-04-01%3B+1995.27+from+2028-04-01%3B+2009.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **H** | 1.796,11 € | 1.849,43 € | 1.902,75 € | 1.916,08 € | +13,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=H&shown=1796.11+from+2026-01-01%3B+1849.43+from+2027-04-01%3B+1902.75+from+2028-04-01%3B+1916.08+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.614,73 € | 1.662,66 € | 1.710,59 € | 1.722,57 € | +11,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=I&shown=1614.73+from+2026-01-01%3B+1662.66+from+2027-04-01%3B+1710.59+from+2028-04-01%3B+1722.57+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -72,15 +74,26 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 29 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Interessi per ritardo della retribuzione | Art. 20 c. 2 | non cambia la busta paga |
     | Minimo tabellare | Art. 11 c. 5 | calcolata |
     | Minimo tabellare | Art. 17 c. 3 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf) | calcolata |
-    | Minimo tabellare | Art. 17 c. 3 e minimum tabella p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
     | Minimo tabellare | Art. 17 c. 3, PDF p. 15 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf) | calcolata |
     | Minimo tabellare | Art. 17 minimi per livello dal 1 gennaio 2026 e 1 aprile 2027 | calcolata |
+    | Minimo tabellare | Art. 17, p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
     | Minimo tabellare | Art. 18 | calcolata |
     | Minimo tabellare | Art. 19 c. 2 | calcolata |
     | Minimo tabellare | Art. 20 cc. 6-10 | calcolata |
@@ -170,7 +183,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Aspettativa non retribuita | Art. 64, PDF p. 94 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012) | calcolata |
     | Congedo per violenza domestica | Art. 34 c. 5-quater | non cambia la busta paga |
-    | Congedo per violenza domestica | Initiatives for victims of gender violence | non cambia la busta paga |
+    | Congedo per violenza domestica | nel testo | non cambia la busta paga |
     | Ferie | Art. 16 c. 1 | calcolata |
     | Ferie | Art. 16 c. 2 | calcolata |
     | Ferie | Art. 16 c. 3 | calcolata |
@@ -298,12 +311,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `q_allowance_2023_unverified`: chiuso con una fonte
-    - `sickness_pay_bands`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md): fonti, controlli e limiti.

@@ -12,18 +12,20 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2025 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **D1** | 1.177,28 € | 1.258,40 € | +81,12 € | 523,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=D1&shown=1177.28+from+2025-04-01%3B+1258.40+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **7** | 2.175,96 € | 2.325,96 € | +150,00 € | 545,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=7&shown=2175.96+from+2025-04-01%3B+2325.96+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **6** | 1.958,36 € | 2.093,36 € | +135,00 € | 541,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=6&shown=1958.36+from+2025-04-01%3B+2093.36+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **5** | 1.631,98 € | 1.744,48 € | +112,50 € | 534,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=5&shown=1631.98+from+2025-04-01%3B+1744.48+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **4** | 1.523,17 € | 1.628,17 € | +105,00 € | 532,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=4&shown=1523.17+from+2025-04-01%3B+1628.17+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **3** | 1.414,38 € | 1.511,88 € | +97,50 € | 530,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=3&shown=1414.38+from+2025-04-01%3B+1511.88+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **2** | 1.272,94 € | 1.360,69 € | +87,75 € | 527,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=2&shown=1272.94+from+2025-04-01%3B+1360.69+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
-| **1** | 1.087,99 € | 1.162,99 € | +75,00 € | 523,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=1&shown=1087.99+from+2025-04-01%3B+1162.99+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| Livello | Dal 1° aprile 2025 | Dal 1° marzo 2027 | Aumento dal 1° marzo 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° aprile 2025 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **D1** | 1.177,28 € | 1.258,40 € | +81,12 € | 523,79 € | 1.701,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=D1&shown=1177.28+from+2025-04-01%3B+1258.40+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **7** | 2.175,96 € | 2.325,96 € | +150,00 € | 545,45 € | 2.721,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=7&shown=2175.96+from+2025-04-01%3B+2325.96+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **6** | 1.958,36 € | 2.093,36 € | +135,00 € | 541,12 € | 2.499,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=6&shown=1958.36+from+2025-04-01%3B+2093.36+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **5** | 1.631,98 € | 1.744,48 € | +112,50 € | 534,64 € | 2.166,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=5&shown=1631.98+from+2025-04-01%3B+1744.48+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **4** | 1.523,17 € | 1.628,17 € | +105,00 € | 532,48 € | 2.055,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=4&shown=1523.17+from+2025-04-01%3B+1628.17+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **3** | 1.414,38 € | 1.511,88 € | +97,50 € | 530,33 € | 1.944,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=3&shown=1414.38+from+2025-04-01%3B+1511.88+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **2** | 1.272,94 € | 1.360,69 € | +87,75 € | 527,49 € | 1.800,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=2&shown=1272.94+from+2025-04-01%3B+1360.69+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
+| **1** | 1.087,99 € | 1.162,99 € | +75,00 € | 523,79 € | 1.611,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=1&shown=1087.99+from+2025-04-01%3B+1162.99+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -70,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -126,7 +139,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Premio annuo impiegati | Art. 64 | calcolata |
     | Tredicesima | Art. 63 | calcolata |
-    | Tredicesima | Arts. 16, 18 | calcolata |
+    | Tredicesima | Artt. 16, 18 | calcolata |
 
 ??? note "Orario, straordinari e turni: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -164,11 +177,11 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Infortunio sul lavoro | Allegato B2025 | non cambia la busta paga |
     | Infortunio sul lavoro | Allegato E | calcolata |
     | Infortunio sul lavoro | Art. 27 | calcolata |
     | Infortunio sul lavoro | Art. 67 | calcolata |
-    | Malattia | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Malattia | Allegato B2025 | non cambia la busta paga |
     | Malattia | Allegato F | non cambia la busta paga |
     | Malattia | Art. 26 | calcolata |
     | Malattia | Art. 66 | calcolata |
@@ -193,7 +206,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Art. 56 | calcolata |
     | Rimborso per trasferimento | Art. 22 | calcolata |
     | Rimborso per trasferimento | Art. 57 | calcolata |
-    | Vitto e alloggio | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Vitto e alloggio | Allegato B2025 | non cambia la busta paga |
     | Vitto e alloggio | Art. 6 | calcolata |
     | Vitto e alloggio | Art. 87 | non cambia la busta paga |
 
@@ -207,8 +220,8 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 26 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Contributi al fondo pensione | Allegato B2025 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, Verbale | non cambia la busta paga |
-    | Contributi al fondo pensione | Allegato B2025, amendment | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 1 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 3 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, rinnovo | non cambia la busta paga |

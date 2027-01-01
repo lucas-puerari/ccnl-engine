@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Q** | 2.184,70 € | 2.218,79 € | 2.252,88 € | +34,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=Q&shown=2184.70+from+2026-10-01%3B+2218.79+from+2027-01-01%3B+2252.88+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **10** | 2.022,63 € | 2.054,19 € | 2.085,75 € | +31,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=10&shown=2022.63+from+2026-10-01%3B+2054.19+from+2027-01-01%3B+2085.75+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **3** | 1.526,06 € | 1.549,87 € | 1.573,68 € | +23,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=3&shown=1526.06+from+2026-10-01%3B+1549.87+from+2027-01-01%3B+1573.68+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.425,72 € | 1.447,97 € | 1.470,22 € | +22,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=2&shown=1425.72+from+2026-10-01%3B+1447.97+from+2027-01-01%3B+1470.22+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.328,60 € | 1.349,33 € | 1.370,06 € | +20,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=1&shown=1328.60+from+2026-10-01%3B+1349.33+from+2027-01-01%3B+1370.06+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -68,6 +70,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 14 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -221,14 +234,14 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 5, 4, 3S, 3, 2, 1: professionalizzante 12"
+    ??? note "Per i livelli 5, 4, 3S, 3, 2, 1: professionalizzante, 12 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 90% del livello finale |
         | 6 | 12 | 95% del livello finale |
         | 12 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 10, 9, 8, 7, 6: professionalizzante 32"
+    ??? note "Per i livelli 10, 9, 8, 7, 6: professionalizzante, 32 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 28 | 90% del livello finale |

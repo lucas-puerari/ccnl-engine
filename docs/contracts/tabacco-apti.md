@@ -15,17 +15,19 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **1S** | 2.147,06 € | 2.216,02 € | 2.271,18 € | +55,16 € | 539,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=1S&shown=2147.06+from+2026-01-01%3B+2216.02+from+2027-01-01%3B+2271.18+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.988,55 € | 2.054,18 € | 2.106,68 € | +52,50 € | 537,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=1&shown=1988.55+from+2026-01-01%3B+2054.18+from+2027-01-01%3B+2106.68+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.738,38 € | 1.798,75 € | 1.847,04 € | +48,29 € | 530,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=2&shown=1738.38+from+2026-01-01%3B+1798.75+from+2027-01-01%3B+1847.04+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **3A** | 1.524,95 € | 1.580,84 € | 1.625,55 € | +44,71 € | 526,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=3A&shown=1524.95+from+2026-01-01%3B+1580.84+from+2027-01-01%3B+1625.55+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **3B** | 1.367,52 € | 1.420,10 € | 1.462,16 € | +42,06 € | 522,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=3B&shown=1367.52+from+2026-01-01%3B+1420.10+from+2027-01-01%3B+1462.16+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **4A** | 1.244,90 € | 1.294,90 € | 1.334,90 € | +40,00 € | 518,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=4A&shown=1244.90+from+2026-01-01%3B+1294.90+from+2027-01-01%3B+1334.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **4B** | 1.191,31 € | 1.240,19 € | 1.279,29 € | +39,10 € | 518,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=4B&shown=1191.31+from+2026-01-01%3B+1240.19+from+2027-01-01%3B+1279.29+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.155,65 € | 1.203,78 € | 1.242,28 € | +38,50 € | 516,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=5&shown=1155.65+from+2026-01-01%3B+1203.78+from+2027-01-01%3B+1242.28+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.033,88 € | 1.079,45 € | 1.115,90 € | +36,45 € | 515,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=6&shown=1033.88+from+2026-01-01%3B+1079.45+from+2027-01-01%3B+1115.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **1S** | 2.147,06 € | 2.216,02 € | 2.271,18 € | +55,16 € | 539,56 € | 2.686,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=1S&shown=2147.06+from+2026-01-01%3B+2216.02+from+2027-01-01%3B+2271.18+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.988,55 € | 2.054,18 € | 2.106,68 € | +52,50 € | 537,58 € | 2.526,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=1&shown=1988.55+from+2026-01-01%3B+2054.18+from+2027-01-01%3B+2106.68+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.738,38 € | 1.798,75 € | 1.847,04 € | +48,29 € | 530,88 € | 2.269,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=2&shown=1738.38+from+2026-01-01%3B+1798.75+from+2027-01-01%3B+1847.04+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3A** | 1.524,95 € | 1.580,84 € | 1.625,55 € | +44,71 € | 526,09 € | 2.051,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=3A&shown=1524.95+from+2026-01-01%3B+1580.84+from+2027-01-01%3B+1625.55+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3B** | 1.367,52 € | 1.420,10 € | 1.462,16 € | +42,06 € | 522,20 € | 1.889,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=3B&shown=1367.52+from+2026-01-01%3B+1420.10+from+2027-01-01%3B+1462.16+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4A** | 1.244,90 € | 1.294,90 € | 1.334,90 € | +40,00 € | 518,78 € | 1.763,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=4A&shown=1244.90+from+2026-01-01%3B+1294.90+from+2027-01-01%3B+1334.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4B** | 1.191,31 € | 1.240,19 € | 1.279,29 € | +39,10 € | 518,00 € | 1.709,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=4B&shown=1191.31+from+2026-01-01%3B+1240.19+from+2027-01-01%3B+1279.29+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.155,65 € | 1.203,78 € | 1.242,28 € | +38,50 € | 516,85 € | 1.672,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=5&shown=1155.65+from+2026-01-01%3B+1203.78+from+2027-01-01%3B+1242.28+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.033,88 € | 1.079,45 € | 1.115,90 € | +36,45 € | 515,36 € | 1.549,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=6&shown=1033.88+from+2026-01-01%3B+1079.45+from+2027-01-01%3B+1115.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
@@ -65,6 +67,17 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 8 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

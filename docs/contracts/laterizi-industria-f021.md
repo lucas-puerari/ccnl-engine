@@ -15,19 +15,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **ASQ** | 2.491,59 € | 2.580,56 € | 2.588,65 € | +8,09 € | 545,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=ASQ&shown=2491.59+from+2026-07-01%3B+2580.56+from+2027-07-01%3B+2588.65+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **AS** | 2.491,59 € | 2.580,56 € | 2.588,65 € | +8,09 € | 545,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=AS&shown=2491.59+from+2026-07-01%3B+2580.56+from+2027-07-01%3B+2588.65+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **A** | 2.095,20 € | 2.170,02 € | 2.176,82 € | +6,80 € | 538,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=A&shown=2095.20+from+2026-07-01%3B+2170.02+from+2027-07-01%3B+2176.82+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **B** | 1.710,15 € | 1.771,22 € | 1.776,77 € | +5,55 € | 531,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=B&shown=1710.15+from+2026-07-01%3B+1771.22+from+2027-07-01%3B+1776.77+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **CS** | 1.617,95 € | 1.675,78 € | 1.681,04 € | +5,26 € | 527,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=CS&shown=1617.95+from+2026-07-01%3B+1675.78+from+2027-07-01%3B+1681.04+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **C** | 1.539,23 € | 1.594,23 € | 1.599,23 € | +5,00 € | 527,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=C&shown=1539.23+from+2026-07-01%3B+1594.23+from+2027-07-01%3B+1599.23+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **D** | 1.430,08 € | 1.481,04 € | 1.485,67 € | +4,63 € | 526,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=D&shown=1430.08+from+2026-07-01%3B+1481.04+from+2027-07-01%3B+1485.67+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **E** | 1.326,05 € | 1.373,37 € | 1.377,67 € | +4,30 € | 524,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=E&shown=1326.05+from+2026-07-01%3B+1373.37+from+2027-07-01%3B+1377.67+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
-| **F** | 1.134,43 € | 1.174,87 € | 1.178,55 € | +3,68 € | 522,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=F&shown=1134.43+from+2026-07-01%3B+1174.87+from+2027-07-01%3B+1178.55+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Aumento dal 1° luglio 2028 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° luglio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **ASQ** | 2.491,59 € | 2.580,56 € | 2.588,65 € | +8,09 € | 545,17 € | 3.036,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=ASQ&shown=2491.59+from+2026-07-01%3B+2580.56+from+2027-07-01%3B+2588.65+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **AS** | 2.491,59 € | 2.580,56 € | 2.588,65 € | +8,09 € | 545,17 € | 3.036,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=AS&shown=2491.59+from+2026-07-01%3B+2580.56+from+2027-07-01%3B+2588.65+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 2.095,20 € | 2.170,02 € | 2.176,82 € | +6,80 € | 538,34 € | 2.633,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=A&shown=2095.20+from+2026-07-01%3B+2170.02+from+2027-07-01%3B+2176.82+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.710,15 € | 1.771,22 € | 1.776,77 € | +5,55 € | 531,73 € | 2.241,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=B&shown=1710.15+from+2026-07-01%3B+1771.22+from+2027-07-01%3B+1776.77+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **CS** | 1.617,95 € | 1.675,78 € | 1.681,04 € | +5,26 € | 527,91 € | 2.145,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=CS&shown=1617.95+from+2026-07-01%3B+1675.78+from+2027-07-01%3B+1681.04+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.539,23 € | 1.594,23 € | 1.599,23 € | +5,00 € | 527,85 € | 2.067,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=C&shown=1539.23+from+2026-07-01%3B+1594.23+from+2027-07-01%3B+1599.23+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.430,08 € | 1.481,04 € | 1.485,67 € | +4,63 € | 526,32 € | 1.956,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=D&shown=1430.08+from+2026-07-01%3B+1481.04+from+2027-07-01%3B+1485.67+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.326,05 € | 1.373,37 € | 1.377,67 € | +4,30 € | 524,37 € | 1.850,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=E&shown=1326.05+from+2026-07-01%3B+1373.37+from+2027-07-01%3B+1377.67+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.134,43 € | 1.174,87 € | 1.178,55 € | +3,68 € | 522,07 € | 1.656,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=F&shown=1134.43+from+2026-07-01%3B+1174.87+from+2027-07-01%3B+1178.55+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -72,6 +74,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |

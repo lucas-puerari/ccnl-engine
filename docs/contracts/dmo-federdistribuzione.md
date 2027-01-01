@@ -12,20 +12,22 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **OV1** | 1.220,04 € | 1.257,80 € | +37,76 € | 530,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=OV1&shown=1220.04+from+2026-11-01%3B+1257.80+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **OV2** | 1.022,70 € | 1.054,40 € | +31,70 € | 526,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=OV2&shown=1022.70+from+2026-11-01%3B+1054.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **Q** | 2.243,85 € | 2.313,29 € | +69,44 € | 540,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=Q&shown=2243.85+from+2026-11-01%3B+2313.29+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **I** | 2.021,28 € | 2.083,84 € | +62,56 € | 537,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=I&shown=2021.28+from+2026-11-01%3B+2083.84+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **II** | 1.748,39 € | 1.802,50 € | +54,11 € | 532,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=II&shown=1748.39+from+2026-11-01%3B+1802.50+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **III** | 1.494,41 € | 1.540,66 € | +46,25 € | 527,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=III&shown=1494.41+from+2026-11-01%3B+1540.66+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **IV** | 1.292,46 € | 1.332,46 € | +40,00 € | 524,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=IV&shown=1292.46+from+2026-11-01%3B+1332.46+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **V** | 1.167,69 € | 1.203,83 € | +36,14 € | 521,94 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=V&shown=1167.69+from+2026-11-01%3B+1203.83+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Aumento dal 1° febbraio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **OV1** | 1.220,04 € | 1.257,80 € | +37,76 € | 530,04 € | 1.750,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=OV1&shown=1220.04+from+2026-11-01%3B+1257.80+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **OV2** | 1.022,70 € | 1.054,40 € | +31,70 € | 526,11 € | 1.548,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=OV2&shown=1022.70+from+2026-11-01%3B+1054.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 2.243,85 € | 2.313,29 € | +69,44 € | 540,37 € | 2.784,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=Q&shown=2243.85+from+2026-11-01%3B+2313.29+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **I** | 2.021,28 € | 2.083,84 € | +62,56 € | 537,52 € | 2.558,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=I&shown=2021.28+from+2026-11-01%3B+2083.84+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **II** | 1.748,39 € | 1.802,50 € | +54,11 € | 532,54 € | 2.280,93 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=II&shown=1748.39+from+2026-11-01%3B+1802.50+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **III** | 1.494,41 € | 1.540,66 € | +46,25 € | 527,90 € | 2.022,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=III&shown=1494.41+from+2026-11-01%3B+1540.66+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **IV** | 1.292,46 € | 1.332,46 € | +40,00 € | 524,22 € | 1.816,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=IV&shown=1292.46+from+2026-11-01%3B+1332.46+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **V** | 1.167,69 € | 1.203,83 € | +36,14 € | 521,94 € | 1.689,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=V&shown=1167.69+from+2026-11-01%3B+1203.83+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | 1.568,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | 1.415,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -68,6 +70,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -276,13 +289,13 @@ La data di scadenza non è nei dati di questa pagina.
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli II, III: tabella b 48 mesi"
+    ??? note "Per i livelli II, III: tabella b, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello IV: tabella b 42 mesi"
+    ??? note "Per il livello IV: tabella b, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
@@ -293,12 +306,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)](https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf), p. 98.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `commission_guarantee`: chiuso con una fonte
-    - `health_and_bilateral_funds`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/dmo-federdistribuzione.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/dmo-federdistribuzione.md): fonti, controlli e limiti.

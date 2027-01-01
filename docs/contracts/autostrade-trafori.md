@@ -15,21 +15,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° agosto 2026 | Dal 1° gennaio 2027 | Dal 1° agosto 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---:|---|
-| **AQ** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=AQ&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **A** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **A1** | 2.803,37 € | 2.895,60 € | 2.980,74 € | 3.065,88 € | +85,14 € | 533,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A1&shown=2803.37+from+2026-08-01%3B+2895.60+from+2027-01-01%3B+2980.74+from+2027-08-01%3B+3065.88+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **B+** | 2.563,04 € | 2.647,36 € | 2.725,20 € | 2.803,04 € | +77,84 € | 529,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B%2B&shown=2563.04+from+2026-08-01%3B+2647.36+from+2027-01-01%3B+2725.20+from+2027-08-01%3B+2803.04+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **B** | 2.469,60 € | 2.550,85 € | 2.625,85 € | 2.700,85 € | +75,00 € | 529,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B&shown=2469.60+from+2026-08-01%3B+2550.85+from+2027-01-01%3B+2625.85+from+2027-08-01%3B+2700.85+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **B1+** | 2.349,52 € | 2.426,82 € | 2.498,17 € | 2.569,52 € | +71,35 € | 525,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1%2B&shown=2349.52+from+2026-08-01%3B+2426.82+from+2027-01-01%3B+2498.17+from+2027-08-01%3B+2569.52+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **B1** | 2.256,06 € | 2.330,28 € | 2.398,79 € | 2.467,30 € | +68,51 € | 525,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1&shown=2256.06+from+2026-08-01%3B+2330.28+from+2027-01-01%3B+2398.79+from+2027-08-01%3B+2467.30+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **C+** | 2.069,14 € | 2.137,21 € | 2.200,05 € | 2.262,89 € | +62,84 € | 522,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C%2B&shown=2069.14+from+2026-08-01%3B+2137.21+from+2027-01-01%3B+2200.05+from+2027-08-01%3B+2262.89+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **C** | 1.975,70 € | 2.040,70 € | 2.100,70 € | 2.160,70 € | +60,00 € | 522,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C&shown=1975.70+from+2026-08-01%3B+2040.70+from+2027-01-01%3B+2100.70+from+2027-08-01%3B+2160.70+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **C1** | 1.802,17 € | 1.861,46 € | 1.916,19 € | 1.970,92 € | +54,73 € | 519,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C1&shown=1802.17+from+2026-08-01%3B+1861.46+from+2027-01-01%3B+1916.19+from+2027-08-01%3B+1970.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **D** | 1.334,92 € | 1.378,84 € | 1.419,38 € | 1.459,92 € | +40,54 € | 514,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=D&shown=1334.92+from+2026-08-01%3B+1378.84+from+2027-01-01%3B+1419.38+from+2027-08-01%3B+1459.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° agosto 2026 | Dal 1° gennaio 2027 | Dal 1° agosto 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° agosto 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **AQ** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | 3.676,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=AQ&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **A** | 3.137,09 € | 3.240,30 € | 3.335,57 € | 3.430,84 € | +95,27 € | 539,82 € | 3.676,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A&shown=3137.09+from+2026-08-01%3B+3240.30+from+2027-01-01%3B+3335.57+from+2027-08-01%3B+3430.84+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.803,37 € | 2.895,60 € | 2.980,74 € | 3.065,88 € | +85,14 € | 533,72 € | 3.337,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=A1&shown=2803.37+from+2026-08-01%3B+2895.60+from+2027-01-01%3B+2980.74+from+2027-08-01%3B+3065.88+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B+** | 2.563,04 € | 2.647,36 € | 2.725,20 € | 2.803,04 € | +77,84 € | 529,40 € | 3.092,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B%2B&shown=2563.04+from+2026-08-01%3B+2647.36+from+2027-01-01%3B+2725.20+from+2027-08-01%3B+2803.04+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 2.469,60 € | 2.550,85 € | 2.625,85 € | 2.700,85 € | +75,00 € | 529,40 € | 2.999,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B&shown=2469.60+from+2026-08-01%3B+2550.85+from+2027-01-01%3B+2625.85+from+2027-08-01%3B+2700.85+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B1+** | 2.349,52 € | 2.426,82 € | 2.498,17 € | 2.569,52 € | +71,35 € | 525,33 € | 2.874,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1%2B&shown=2349.52+from+2026-08-01%3B+2426.82+from+2027-01-01%3B+2498.17+from+2027-08-01%3B+2569.52+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.256,06 € | 2.330,28 € | 2.398,79 € | 2.467,30 € | +68,51 € | 525,33 € | 2.781,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=B1&shown=2256.06+from+2026-08-01%3B+2330.28+from+2027-01-01%3B+2398.79+from+2027-08-01%3B+2467.30+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C+** | 2.069,14 € | 2.137,21 € | 2.200,05 € | 2.262,89 € | +62,84 € | 522,02 € | 2.591,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C%2B&shown=2069.14+from+2026-08-01%3B+2137.21+from+2027-01-01%3B+2200.05+from+2027-08-01%3B+2262.89+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.975,70 € | 2.040,70 € | 2.100,70 € | 2.160,70 € | +60,00 € | 522,02 € | 2.497,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C&shown=1975.70+from+2026-08-01%3B+2040.70+from+2027-01-01%3B+2100.70+from+2027-08-01%3B+2160.70+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.802,17 € | 1.861,46 € | 1.916,19 € | 1.970,92 € | +54,73 € | 519,97 € | 2.322,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C1&shown=1802.17+from+2026-08-01%3B+1861.46+from+2027-01-01%3B+1916.19+from+2027-08-01%3B+1970.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.334,92 € | 1.378,84 € | 1.419,38 € | 1.459,92 € | +40,54 € | 514,29 € | 1.849,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=D&shown=1334.92+from+2026-08-01%3B+1378.84+from+2027-01-01%3B+1419.38+from+2027-08-01%3B+1459.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -71,6 +73,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 13 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -207,11 +220,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [contratto-collettivo-autostrade-trafori](https://www.aiscat.it/contratto-collettivo-autostrade-trafori).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprenticeship_full_pay_passthrough`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/autostrade-trafori.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/autostrade-trafori.md): fonti, controlli e limiti.

@@ -1,4 +1,4 @@
-# Registro tecnico: CCNL Comparto Funzioni Locali 2022-2024 — ARAN
+# Registro tecnico: CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN
 
 | | |
 |---|---|
@@ -6,7 +6,7 @@
 | **Settore** | Pubblica Amministrazione |
 | **Famiglia** | `pubblico-impiego` |
 | **Settore fiscale** | `pubblica-amministrazione` |
-| **Ultimo rinnovo** | 2026-02-23 |
+| **Ultimo rinnovo** | 2026-10-28 |
 | **Lavoratori** | 382.820 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -16,6 +16,7 @@
 
 ??? note "Firmatari"
     - ARAN
+    - FP CGIL
     - CISL FP
     - UIL FPL
     - CSA RAL
@@ -49,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2026-02-23 |
+| **Ultimo rinnovo** | 2026-10-28 |
 | **Ultimo controllo** | 2026-12-28 |
 | **Ultimo aumento noto** | 2027-01-01 |
 

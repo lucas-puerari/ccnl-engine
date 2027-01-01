@@ -46,7 +46,7 @@ Superata la soglia, tutto il totale annuo diventa imponibile (AdE circ. 4/E/2025
 
 ## Se mancano dati sui figli
 
-Senza composizione familiare, o senza `own_income` di un figlio potenzialmente a carico se nessun altro rientra nel limite, il motore usa 1.000 €. Se la soglia di 2.000 € cambierebbe l’imposta, la decisione è `provisional` e il calcolo non è liquidabile (`incomplete`, `fringe_threshold_undetermined`). Se la composizione è presente, il problema indica `own_income`.
+Senza composizione familiare, o senza `own_income` di un figlio potenzialmente a carico se nessun altro rientra nel limite, il motore usa 1.000 €. Se la soglia di 2.000 € cambierebbe l’imposta, la decisione è `provisional` e il calcolo non è pagabile (`incomplete`, `fringe_threshold_undetermined`). Se la composizione è presente, il problema indica `own_income`.
 
 ## Altri eventi
 

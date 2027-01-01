@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 1.953,67 € | 2.024,66 € | +70,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=A&shown=1953.67+from+2025-10-01%3B+2024.66+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 1.783,21 € | 1.847,98 € | +64,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=B&shown=1783.21+from+2025-10-01%3B+1847.98+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -34,8 +34,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.485,39 € | 1.538,39 € | +53,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=2&shown=1485.39+from+2025-10-01%3B+1538.39+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.404,41 € | 1.454,41 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=1&shown=1404.41+from+2025-10-01%3B+1454.41+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: calzaturiero"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6S** | 2.059,05 € | 2.132,87 € | +73,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+calzaturiero&level=6S&shown=2059.05+from+2025-10-01%3B+2132.87+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.922,16 € | 1.991,40 € | +69,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+calzaturiero&level=6&shown=1922.16+from+2025-10-01%3B+1991.40+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -45,8 +47,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.494,19 € | 1.548,15 € | +53,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+calzaturiero&level=2&shown=1494.19+from+2025-10-01%3B+1548.15+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.409,32 € | 1.460,23 € | +50,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+calzaturiero&level=1&shown=1409.32+from+2025-10-01%3B+1460.23+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: chimica"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.048,42 € | 2.131,57 € | +83,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=6&shown=2048.42+from+2025-10-01%3B+2131.57+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 1.843,02 € | 1.917,80 € | +74,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=5&shown=1843.02+from+2025-10-01%3B+1917.80+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -55,8 +59,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.576,67 € | 1.640,68 € | +64,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=2&shown=1576.67+from+2025-10-01%3B+1640.68+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.473,01 € | 1.532,83 € | +59,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=1&shown=1473.01+from+2025-10-01%3B+1532.83+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: lavorazioni a mano"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6S** | 2.056,74 € | 2.127,92 € | +71,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+lavorazioni+a+mano&level=6S&shown=2056.74+from+2025-10-01%3B+2127.92+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.901,01 € | 1.967,77 € | +66,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+lavorazioni+a+mano&level=6&shown=1901.01+from+2025-10-01%3B+1967.77+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -66,8 +72,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.476,56 € | 1.528,60 € | +52,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+lavorazioni+a+mano&level=2&shown=1476.56+from+2025-10-01%3B+1528.60+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.395,65 € | 1.444,74 € | +49,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+lavorazioni+a+mano&level=1&shown=1395.65+from+2025-10-01%3B+1444.74+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: occhialeria"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 1.977,64 € | 2.049,42 € | +71,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+occhialeria&level=6&shown=1977.64+from+2025-10-01%3B+2049.42+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 1.790,68 € | 1.855,60 € | +64,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+occhialeria&level=5&shown=1790.68+from+2025-10-01%3B+1855.60+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -76,8 +84,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.515,50 € | 1.570,39 € | +54,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+occhialeria&level=2&shown=1515.50+from+2025-10-01%3B+1570.39+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.453,57 € | 1.506,35 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+occhialeria&level=1&shown=1453.57+from+2025-10-01%3B+1506.35+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: pulitintolavanderie"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6S** | 2.062,31 € | 2.134,81 € | +72,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+pulitintolavanderie&level=6S&shown=2062.31+from+2025-10-01%3B+2134.81+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.926,25 € | 1.994,75 € | +68,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+pulitintolavanderie&level=6&shown=1926.25+from+2025-10-01%3B+1994.75+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -87,8 +97,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.487,56 € | 1.540,56 € | +53,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+pulitintolavanderie&level=2&shown=1487.56+from+2025-10-01%3B+1540.56+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.406,64 € | 1.456,64 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+pulitintolavanderie&level=1&shown=1406.64+from+2025-10-01%3B+1456.64+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: vetro"
-    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.048,42 € | 2.131,57 € | +83,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=6&shown=2048.42+from+2025-10-01%3B+2131.57+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 1.843,02 € | 1.917,80 € | +74,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=5&shown=1843.02+from+2025-10-01%3B+1917.80+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -96,6 +108,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **3** | 1.649,46 € | 1.716,46 € | +67,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=3&shown=1649.46+from+2025-10-01%3B+1716.46+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.576,67 € | 1.640,68 € | +64,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=2&shown=1576.67+from+2025-10-01%3B+1640.68+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.473,01 € | 1.532,83 € | +59,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=1&shown=1473.01+from+2025-10-01%3B+1532.83+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -140,10 +154,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato | Art. 68, point 7 - Retribuzione | calcolata |
+    | Apprendistato | Art. 68, punto 7 - Retribuzione | calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -280,12 +305,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `chimica_ceramica_subsectors`: chiuso con una fonte
-    - `chimica_ceramica_level_rules`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/tessile-moda-artigianato-confartigianato.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.

@@ -39,6 +39,16 @@ def test_the_bundled_plan_has_every_ccnl_and_every_anchor() -> None:
     assert page.count("(riferimento)") == len(FIRST_ROUND)
 
 
+def test_the_page_speaks_to_maintainers_with_italian_states() -> None:
+    """One introduction, and the states named as on the other pages."""
+    page = build_page([_agreement("a", "small", 10, 0)])
+
+    assert page.count("Questa pagina serve a chi mantiene i dati.") == 1
+    assert page.count("ricondotte per prime alla fonte") == 1
+    assert "| 📝 Bozza |" in page
+    assert "| draft |" not in page
+
+
 def test_the_committed_page_is_up_to_date() -> None:
     """Regenerate with the script after any change of the bundle."""
     assert PAGE.read_text(encoding="utf-8") == build_page(agreements())

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° settembre 2026 | Aumento dal 1° settembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **7** | 2.435,88 € | 2.481,46 € | +45,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=7&shown=2435.88+from+2026-01-01%3B+2481.46+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 2.326,70 € | 2.370,23 € | +43,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=6&shown=2326.70+from+2026-01-01%3B+2370.23+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **3** | 1.886,03 € | 1.921,32 € | +35,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=3&shown=1886.03+from+2026-01-01%3B+1921.32+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.807,20 € | 1.841,02 € | +33,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=2&shown=1807.20+from+2026-01-01%3B+1841.02+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.571,68 € | 1.601,09 € | +29,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=1&shown=1571.68+from+2026-01-01%3B+1601.09+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -61,6 +63,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -204,11 +217,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [ccnl-agenziemarittime21-23-pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `level_1_seniority_zero`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/agenzie-marittime-i481.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/agenzie-marittime-i481.md): fonti, controlli e limiti.

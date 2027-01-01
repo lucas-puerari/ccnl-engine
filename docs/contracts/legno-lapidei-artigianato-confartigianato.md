@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1** | 2.332,56 € | 2.392,27 € | +59,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=1&shown=2332.56+from+2026-01-01%3B+2392.27+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 2.186,92 € | 2.242,91 € | +55,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=2&shown=2186.92+from+2026-01-01%3B+2242.91+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -30,8 +30,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E** | 1.552,82 € | 1.585,97 € | +33,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=E&shown=1552.82+from+2026-01-01%3B+1585.97+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.458,99 € | 1.490,13 € | +31,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=F&shown=1458.99+from+2026-01-01%3B+1490.13+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: lapidei pmi"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **1** | 2.347,49 € | 2.409,92 € | +62,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=1&shown=2347.49+from+2026-01-01%3B+2409.92+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 2.200,91 € | 2.259,44 € | +58,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=2&shown=2200.91+from+2026-01-01%3B+2259.44+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -41,8 +43,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.650,13 € | 1.694,01 € | +43,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=6&shown=1650.13+from+2026-01-01%3B+1694.01+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.534,12 € | 1.574,92 € | +40,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=7&shown=1534.12+from+2026-01-01%3B+1574.92+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: legno pmi"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **AS** | 2.245,77 € | 2.294,75 € | +48,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=AS&shown=2245.77+from+2026-01-01%3B+2294.75+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **A** | 2.093,28 € | 2.138,93 € | +45,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=A&shown=2093.28+from+2026-01-01%3B+2138.93+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -52,6 +56,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D** | 1.650,71 € | 1.686,71 € | +36,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=D&shown=1650.71+from+2026-01-01%3B+1686.71+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **E** | 1.563,23 € | 1.597,32 € | +34,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=E&shown=1563.23+from+2026-01-01%3B+1597.32+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.468,78 € | 1.500,81 € | +32,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=F&shown=1468.78+from+2026-01-01%3B+1500.81+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -97,6 +103,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 24 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -147,8 +164,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Categoria di inquadramento | Art. 24 bis | non cambia la busta paga |
     | Retribuzione di inserimento | Art. 24 categoria F PDF p. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Retribuzione di inserimento (2 clausole) | Art. 59 PDF p. 62 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Retribuzione di inserimento (2 clausole) | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
-    | Retribuzione di reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Retribuzione di inserimento (2 clausole) | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Retribuzione di reinserimento | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 12 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -156,7 +173,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Tredicesima (2 clausole) | Art. 47 | calcolata |
     | Tredicesima (2 clausole) | Art. 47 bis | calcolata |
     | Tredicesima | Art. 56(15) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
-    | Tredicesima | Arts. 47 e 47 bis | calcolata |
+    | Tredicesima | Artt. 47 e 47 bis | calcolata |
     | Una tantum | Art. 44 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126) | calcolata |
     | Una tantum | Art. 44 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Una tantum (4 clausole) | Nuovo art. 44, PDF p. 7 [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
@@ -165,7 +182,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 34 bis | calcolata |
-    | Banca ore | Arts. 33-34 | calcolata |
+    | Banca ore | Artt. 33-34 | calcolata |
     | Flessibilità oraria | Art. 30 PDF p. 11 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Flessibilità oraria | Art. 30 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Flessibilità oraria (2 clausole) | Art. 30 bis | calcolata |
@@ -175,7 +192,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Orario di lavoro | Art. 27 bis | calcolata |
     | Pausa retribuita | Art. 31 | non cambia la busta paga |
     | Pausa retribuita | Art. 40 | non cambia la busta paga |
-    | Riposo compensativo per straordinari | Art. 29, last paragraph | calcolata |
+    | Riposo compensativo per straordinari | Art. 29 | calcolata |
     | Straordinario | Art. 27 | calcolata |
     | Straordinario | Art. 27 bis p. 31 | calcolata |
     | Straordinario | Art. 29 | calcolata |
@@ -201,8 +218,8 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Aspettativa non retribuita | Art. 60 PDF pp. 62-63 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Aspettativa non retribuita | Art. 62 PDF p. 64; Art. 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Art. 62 PDF p. 64; Arts. 68 e 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Arts. 67 e 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Art. 62 PDF p. 64; Artt. 68 e 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Artt. 67 e 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Assenze non retribuite | Art. 42; Art. 72 | calcolata |
     | Assenze non retribuite | Art. 72 | calcolata |
     | Congedo per vittime di violenza | Nuovo articolo, congedi donne vittime di violenza [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
@@ -216,7 +233,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 27 bis p. 31 | calcolata |
     | Permessi retribuiti | Art. 36 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 37 | calcolata |
-    | Permessi retribuiti | Arts. 34 e 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Permessi retribuiti | Artt. 34 e 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Permessi sindacali retribuiti | Art. 10 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 11 | non cambia la busta paga |
     | Richiamo alle armi | Art. 74 | calcolata |
@@ -231,13 +248,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 49, legno ex impiegati | calcolata |
     | Malattia | Art. 49, legno ex operai | calcolata |
     | Malattia (2 clausole) | Art. 55, comma 13 | calcolata |
-    | Malattia dopo il reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Malattia dopo il reinserimento | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 51 | calcolata |
-    | Congedo di maternità | Art. 51, added paragraph [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
+    | Congedo di maternità | Art. 51 [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
     | Congedo matrimoniale | Art. 50 | non cambia la busta paga |
 
 ??? note "Indennità, trasferte e rimborsi: 15 clausole, 10 calcolate"
@@ -255,7 +272,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità per lavori pericolosi | Art. 80 | calcolata |
     | Rimborso per trasferimento | Art. 48 | non cambia la busta paga |
     | Rimborso per trasferimento | Art. 48 bis | non cambia la busta paga |
-    | Vitto e alloggio | Arts. 48 e 48 bis | non cambia la busta paga |
+    | Vitto e alloggio | Artt. 48 e 48 bis | non cambia la busta paga |
 
 ??? note "Part-time e contratti a termine: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

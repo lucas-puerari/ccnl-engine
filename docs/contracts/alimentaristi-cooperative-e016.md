@@ -15,18 +15,20 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **1A** | 2.770,85 € | 2.836,32 € | +65,47 € | 556,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=1A&shown=2770.85+from+2026-01-01%3B+2836.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 2.409,40 € | 2.466,34 € | +56,94 € | 549,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=1&shown=2409.40+from+2026-01-01%3B+2466.34+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.987,80 € | 2.034,77 € | +46,97 € | 540,84 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=2&shown=1987.80+from+2026-01-01%3B+2034.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **3A** | 1.746,84 € | 1.788,12 € | +41,28 € | 536,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=3A&shown=1746.84+from+2026-01-01%3B+1788.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.566,16 € | 1.603,17 € | +37,01 € | 532,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=3&shown=1566.16+from+2026-01-01%3B+1603.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.445,65 € | 1.479,82 € | +34,17 € | 530,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=4&shown=1445.65+from+2026-01-01%3B+1479.82+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.325,21 € | 1.356,52 € | +31,31 € | 527,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=5&shown=1325.21+from+2026-01-01%3B+1356.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.204,74 € | 1.233,20 € | +28,46 € | 525,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=6&shown=1204.74+from+2026-01-01%3B+1233.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1A** | 2.770,85 € | 2.836,32 € | +65,47 € | 556,05 € | 3.326,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=1A&shown=2770.85+from+2026-01-01%3B+2836.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.409,40 € | 2.466,34 € | +56,94 € | 549,03 € | 2.958,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=1&shown=2409.40+from+2026-01-01%3B+2466.34+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.987,80 € | 2.034,77 € | +46,97 € | 540,84 € | 2.528,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=2&shown=1987.80+from+2026-01-01%3B+2034.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3A** | 1.746,84 € | 1.788,12 € | +41,28 € | 536,16 € | 2.283,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=3A&shown=1746.84+from+2026-01-01%3B+1788.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.566,16 € | 1.603,17 € | +37,01 € | 532,65 € | 2.098,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=3&shown=1566.16+from+2026-01-01%3B+1603.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.445,65 € | 1.479,82 € | +34,17 € | 530,32 € | 1.975,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=4&shown=1445.65+from+2026-01-01%3B+1479.82+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.325,21 € | 1.356,52 € | +31,31 € | 527,98 € | 1.853,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=5&shown=1325.21+from+2026-01-01%3B+1356.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.204,74 € | 1.233,20 € | +28,46 € | 525,64 € | 1.730,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Alimentaristi+Cooperative+%28Fedagripesca%2FLegacoop+Agroalimentare%2FAGCI-Agrital%29&level=6&shown=1204.74+from+2026-01-01%3B+1233.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -65,6 +67,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 17 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |

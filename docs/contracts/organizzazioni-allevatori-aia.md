@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° settembre 2026 | Aumento dal 1° settembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1/2** | 2.392,51 € | 2.399,31 € | +6,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F2&shown=2392.51+from+2025-07-01%3B+2399.31+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **1/3** | 2.288,35 € | 2.294,85 € | +6,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F3&shown=2288.35+from+2025-07-01%3B+2294.85+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2/6** | 1.659,20 € | 1.663,92 € | +4,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F6&shown=1659.20+from+2025-07-01%3B+1663.92+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **3/1** | 1.500,21 € | 1.504,48 € | +4,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F1&shown=1500.21+from+2025-07-01%3B+1504.48+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **3/2** | 1.372,00 € | 1.375,90 € | +3,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F2&shown=1372.00+from+2025-07-01%3B+1375.90+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -76,6 +78,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 9 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -197,21 +210,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 2/3: professional level three"
+    ??? note "Per il livello 2/3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per i livelli 2/4A, 2/4B: professional level four"
+    ??? note "Per i livelli 2/4A, 2/4B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 2 livelli sotto |
         | 8 | 16 | un livello sotto |
         | 16 | fine | come il livello finale |
 
-    ??? note "Per il livello 2/5: professional level five"
+    ??? note "Per il livello 2/5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | un livello sotto |

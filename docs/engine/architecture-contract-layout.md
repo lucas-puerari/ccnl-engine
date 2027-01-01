@@ -58,6 +58,8 @@ docs/examples/
 ├── period/  result/  fixed_term/  family/  seniority/
 ├── apprenticeship/  surtax/  calendar/  balance/  domestic/
 ├── explanation/  event/  pension_fund/  tax_year/      example.py
+├── catalog/  check_payslip/  compare-case/  comparison/
+├── payslip_walkthrough/  resume/  simulate_year/  takeover/
 └── agreement/<slug>/example.py                generated, one per CCNL
 ```
 

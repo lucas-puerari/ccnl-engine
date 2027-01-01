@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **B132 clerk** | 1.981,79 € | 2.025,10 € | +43,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B132_clerk&shown=1981.79+from+2025-07-01%3B+2025.10+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **B128 clerk** | 1.921,73 € | 1.963,73 € | +42,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B128_clerk&shown=1921.73+from+2025-07-01%3B+1963.73+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -45,9 +45,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D104** | 1.561,40 € | 1.595,53 € | +34,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D104&shown=1561.40+from+2025-07-01%3B+1595.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **D100** | 1.501,35 € | 1.534,16 € | +32,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D100&shown=1501.35+from+2025-07-01%3B+1534.16+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -69,6 +71,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 23 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -145,7 +158,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Orario di lavoro (2 clausole) | Art. 47 | non ancora calcolata |
     | Pause retribuite al videoterminale | Allegato N part 3 | non ancora calcolata |
     | Reperibilità (2 clausole) | Art. 51 | non ancora calcolata |
-    | Straordinario | Allegato T point 12 | non ancora calcolata |
+    | Straordinario | Allegato T punto 12 | non ancora calcolata |
     | Straordinario | Art. 122 | non ancora calcolata |
     | Straordinario | Art. 137 | non ancora calcolata |
     | Straordinario | Art. 51 | non ancora calcolata |
@@ -240,7 +253,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Enti bilaterali (2 clausole) | Art. 36 | non ancora calcolata |
-    | Fondo pensione | Allegato V clause 6 | non ancora calcolata |
+    | Fondo pensione | Allegato V | non ancora calcolata |
     | Fondo pensione (2 clausole) | Art. 106 | non ancora calcolata |
     | Fondo pensione | Art. 149 | non ancora calcolata |
     | Fondo sanitario | Allegato M C | non ancora calcolata |
@@ -344,12 +357,6 @@ La data di scadenza non è nei dati di questa pagina.
     **Fonte dei minimi:** [consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf), p. 159; [consorzi-di-bonifica-snebi](https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/).
 
     Per chi è stato assunto prima di una certa data alcuni livelli hanno un minimo diverso: è nel file dei dati, collegato dal registro tecnico.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `higher_tier_scatto_amounts`: chiuso con una fonte
-    - `quadri_function_allowance`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/consorzi-di-bonifica-snebi.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/consorzi-di-bonifica-snebi.md): fonti, controlli e limiti.

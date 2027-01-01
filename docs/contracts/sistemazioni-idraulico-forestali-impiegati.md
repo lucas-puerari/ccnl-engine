@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **I6Q** | 2.018,65 € | 2.067,91 € | 2.096,06 € | +28,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I6Q&shown=2018.65+from+2026-01-01%3B+2067.91+from+2027-01-01%3B+2096.06+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 | **I6** | 2.018,65 € | 2.067,91 € | 2.096,06 € | +28,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I6&shown=2018.65+from+2026-01-01%3B+2067.91+from+2027-01-01%3B+2096.06+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **I3** | 1.520,98 € | 1.558,25 € | 1.579,55 € | +21,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I3&shown=1520.98+from+2026-01-01%3B+1558.25+from+2027-01-01%3B+1579.55+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 | **I2** | 1.433,46 € | 1.468,46 € | 1.488,46 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I2&shown=1433.46+from+2026-01-01%3B+1468.46+from+2027-01-01%3B+1488.46+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 | **I1** | 1.325,73 € | 1.358,14 € | 1.376,66 € | +18,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I1&shown=1325.73+from+2026-01-01%3B+1358.14+from+2027-01-01%3B+1376.66+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -62,10 +64,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Arts. 27, 34-36 | calcolata |
+    | Preavviso | Artt. 27, 34-36 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -109,12 +122,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Accordo di rinnovo del CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025 (FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_idraulico-forestale-Accordo-di_rinnovo_2025.pdf), p. 31.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `ind_funzione_transition_date`: chiuso con una fonte
-    - `structural_rules_from_2021_text`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md): fonti, controlli e limiti.

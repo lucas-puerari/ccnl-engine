@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2025 | Dal 1° aprile 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° novembre 2025 | Dal 1° aprile 2026 | Aumento dal 1° aprile 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **A1S** | 2.162,75 € | 2.212,14 € | +49,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=A1S&shown=2162.75+from+2025-11-01%3B+2212.14+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 2.116,88 € | 2.165,23 € | +48,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=B1&shown=2116.88+from+2025-11-01%3B+2165.23+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B3** | 1.638,59 € | 1.675,99 € | +37,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=B3&shown=1638.59+from+2025-11-01%3B+1675.99+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **A4** | 1.634,12 € | 1.671,42 € | +37,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=A4&shown=1634.12+from+2025-11-01%3B+1671.42+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **B4** | 1.553,89 € | 1.589,36 € | +35,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=B4&shown=1553.89+from+2025-11-01%3B+1589.36+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -67,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

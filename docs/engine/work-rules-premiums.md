@@ -38,19 +38,19 @@ night_holiday_shift_earning 24.95
 
 ## Scegliere l'evento
 
-## Notturno { #nightshiftevent }
+Passa `hours` per ricavare la cifra dal CCNL, oppure `supplement_amount` se la conosci. Le maggiorazioni sono soggette a INPS e IRPEF. Per sapere quali fasce può ricavare il motore, consulta la [scheda del CCNL](../contracts/index.md).
+
+### Notturno { #nightshiftevent }
 
 `NightShiftEvent`.
 
-## Festivo, domenica o riposo { #holidayworkevent }
+### Festivo, domenica o riposo { #holidayworkevent }
 
 `HolidayWorkEvent` con `kind` (`HOLIDAY` se omesso).
 
-## Turno { #shiftworkevent }
+### Turno { #shiftworkevent }
 
 `ShiftWorkEvent` con `kind`.
-
-Passa `hours` per ricavare la cifra dal CCNL, oppure `supplement_amount` se la conosci. Le maggiorazioni sono soggette a INPS e IRPEF. Per sapere quali fasce può ricavare il motore, consulta la [scheda del CCNL](../contracts/index.md).
 
 ## Paga oraria e maggiorazioni CCNL { #hourly-rate-supplements-and-absence-quota-from-the-ccnl }
 

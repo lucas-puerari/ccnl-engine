@@ -15,19 +15,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **Q** | 2.212,99 € | 2.276,24 € | +63,25 € | 542,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=Q&shown=2212.99+from+2026-01-01%3B+2276.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 2.212,99 € | 2.276,24 € | +63,25 € | 542,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=1&shown=2212.99+from+2026-01-01%3B+2276.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 2.002,97 € | 2.060,22 € | +57,25 € | 538,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=2&shown=2002.97+from+2026-01-01%3B+2060.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **3S** | 1.710,74 € | 1.759,64 € | +48,90 € | 532,94 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=3S&shown=1710.74+from+2026-01-01%3B+1759.64+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.574,42 € | 1.619,42 € | +45,00 € | 530,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=3&shown=1574.42+from+2026-01-01%3B+1619.42+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **4S** | 1.468,82 € | 1.510,80 € | +41,98 € | 528,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=4S&shown=1468.82+from+2026-01-01%3B+1510.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.375,68 € | 1.415,00 € | +39,32 € | 526,95 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=4&shown=1375.68+from+2026-01-01%3B+1415.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.233,03 € | 1.268,27 € | +35,24 € | 524,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=5&shown=1233.03+from+2026-01-01%3B+1268.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.070,87 € | 1.101,48 € | +30,61 € | 521,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=6&shown=1070.87+from+2026-01-01%3B+1101.48+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q** | 2.212,99 € | 2.276,24 € | +63,25 € | 542,43 € | 2.755,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=Q&shown=2212.99+from+2026-01-01%3B+2276.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.212,99 € | 2.276,24 € | +63,25 € | 542,43 € | 2.755,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=1&shown=2212.99+from+2026-01-01%3B+2276.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.002,97 € | 2.060,22 € | +57,25 € | 538,73 € | 2.541,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=2&shown=2002.97+from+2026-01-01%3B+2060.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.710,74 € | 1.759,64 € | +48,90 € | 532,94 € | 2.243,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=3S&shown=1710.74+from+2026-01-01%3B+1759.64+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.574,42 € | 1.619,42 € | +45,00 € | 530,19 € | 2.104,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=3&shown=1574.42+from+2026-01-01%3B+1619.42+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4S** | 1.468,82 € | 1.510,80 € | +41,98 € | 528,57 € | 1.997,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=4S&shown=1468.82+from+2026-01-01%3B+1510.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.375,68 € | 1.415,00 € | +39,32 € | 526,95 € | 1.902,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=4&shown=1375.68+from+2026-01-01%3B+1415.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.233,03 € | 1.268,27 € | +35,24 € | 524,41 € | 1.757,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=5&shown=1233.03+from+2026-01-01%3B+1268.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.070,87 € | 1.101,48 € | +30,61 € | 521,73 € | 1.592,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=6&shown=1070.87+from+2026-01-01%3B+1101.48+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -72,6 +74,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -242,7 +255,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 5: professional level five"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 90% del livello finale |
@@ -254,7 +267,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 0 | 1 | 2 livelli sotto |
         | 1 | fine | un livello sotto |
 
-    ??? note "Per il livello 4: professional level four"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
@@ -264,11 +277,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Consorzi agrari 2024-2027, 12 dicembre 2023](https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf), p. 47.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `filcoop_health_fund_missing`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/consorzi-agrari-assocap.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/consorzi-agrari-assocap.md): fonti, controlli e limiti.

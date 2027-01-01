@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° novembre 2025 | Dal 1° giugno 2026 | Aumento dal 1° giugno 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q1** | 2.759,01 € | 2.826,07 € | +67,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=Q1&shown=2759.01+from+2025-11-01%3B+2826.07+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **Q2** | 2.424,11 € | 2.483,02 € | +58,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=Q2&shown=2424.11+from+2025-11-01%3B+2483.02+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
@@ -33,6 +33,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E3** | 1.754,29 € | 1.796,91 € | +42,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=E3&shown=1754.29+from+2025-11-01%3B+1796.91+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **F1** | 1.626,70 € | 1.666,23 € | +39,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F1&shown=1626.70+from+2025-11-01%3B+1666.23+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **F2** | 1.594,81 € | 1.633,56 € | +38,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F2&shown=1594.81+from+2025-11-01%3B+1633.56+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -79,6 +81,17 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 26 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -188,11 +201,11 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 point 3 | calcolata, lettura da confermare |
-    | Malattia | Art. 31 point 6 | calcolata |
-    | Malattia | Art. 31 point 6 | non ancora calcolata |
-    | Malattia | Art. 31 point 8 | non ancora calcolata |
-    | Malattia | Art. 31 point 9 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 punto 3 | calcolata, lettura da confermare |
+    | Malattia | Art. 31 punto 6 | calcolata |
+    | Malattia | Art. 31 punto 6 | non ancora calcolata |
+    | Malattia | Art. 31 punto 8 | non ancora calcolata |
+    | Malattia | Art. 31 punto 9 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 31, punto 6 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
@@ -239,7 +252,7 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Sospensione disciplinare | artt. 59-62 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 57 | non ancora calcolata |
     | Trattenuta disciplinare | Artt. 60-62 | non ancora calcolata |
-    | Trattenuta per assenza | Art. 68 point 6 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 68 punto 6 | non ancora calcolata |
     | Trattenute sindacali | Art. 6 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 9 clausole, 3 calcolate"
@@ -359,11 +372,6 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (testo pubblicato da ORSA Ferrovie)](https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf), p. 117.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `seniority_amounts_before_june_2026`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/trasporto-ferroviario-agens.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/trasporto-ferroviario-agens.md): fonti, controlli e limiti.

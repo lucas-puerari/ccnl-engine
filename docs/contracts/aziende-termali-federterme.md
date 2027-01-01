@@ -12,19 +12,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **1SA** | 2.046,11 € | 2.111,72 € | +65,61 € | 542,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1SA&shown=2046.11+from+2026-06-01%3B+2111.72+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **1SB** | 1.918,11 € | 1.979,64 € | +61,53 € | 541,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1SB&shown=1918.11+from+2026-06-01%3B+1979.64+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **1** | 1.739,08 € | 1.794,86 € | +55,78 € | 539,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1&shown=1739.08+from+2026-06-01%3B+1794.86+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **2** | 1.423,64 € | 1.469,32 € | +45,68 € | 531,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=2&shown=1423.64+from+2026-06-01%3B+1469.32+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **3** | 1.193,48 € | 1.231,76 € | +38,28 € | 526,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=3&shown=1193.48+from+2026-06-01%3B+1231.76+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **4S** | 1.125,29 € | 1.161,39 € | +36,10 € | 525,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=4S&shown=1125.29+from+2026-06-01%3B+1161.39+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **4** | 1.091,20 € | 1.126,20 € | +35,00 € | 525,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=4&shown=1091.20+from+2026-06-01%3B+1126.20+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **5** | 971,64 € | 1.002,82 € | +31,18 € | 523,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=5&shown=971.64+from+2026-06-01%3B+1002.82+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
-| **6** | 852,62 € | 879,97 € | +27,35 € | 521,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=6&shown=852.62+from+2026-06-01%3B+879.97+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| Livello | Dal 1° giugno 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° dicembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1SA** | 2.046,11 € | 2.111,72 € | +65,61 € | 542,28 € | 2.654,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1SA&shown=2046.11+from+2026-06-01%3B+2111.72+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **1SB** | 1.918,11 € | 1.979,64 € | +61,53 € | 541,70 € | 2.521,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1SB&shown=1918.11+from+2026-06-01%3B+1979.64+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **1** | 1.739,08 € | 1.794,86 € | +55,78 € | 539,31 € | 2.334,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=1&shown=1739.08+from+2026-06-01%3B+1794.86+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **2** | 1.423,64 € | 1.469,32 € | +45,68 € | 531,79 € | 2.001,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=2&shown=1423.64+from+2026-06-01%3B+1469.32+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **3** | 1.193,48 € | 1.231,76 € | +38,28 € | 526,74 € | 1.758,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=3&shown=1193.48+from+2026-06-01%3B+1231.76+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **4S** | 1.125,29 € | 1.161,39 € | +36,10 € | 525,33 € | 1.686,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=4S&shown=1125.29+from+2026-06-01%3B+1161.39+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **4** | 1.091,20 € | 1.126,20 € | +35,00 € | 525,18 € | 1.651,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=4&shown=1091.20+from+2026-06-01%3B+1126.20+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **5** | 971,64 € | 1.002,82 € | +31,18 € | 523,64 € | 1.526,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=5&shown=971.64+from+2026-06-01%3B+1002.82+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
+| **6** | 852,62 € | 879,97 € | +27,35 € | 521,21 € | 1.401,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=6&shown=852.62+from+2026-06-01%3B+879.97+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -66,6 +68,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -201,25 +214,25 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 5: L5-terme-18m"
+    ??? note "Per il livello 5: L5-terme, 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | un livello sotto |
         | 9 | fine | a metà tra il livello di partenza e quello finale |
 
-    ??? note "Per il livello 4: L4-terme-24m"
+    ??? note "Per il livello 4: L4-terme, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello 4S: L4S-terme-24m"
+    ??? note "Per il livello 4S: L4S-terme, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
         | 12 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello 3: L3-terme-36m"
+    ??? note "Per il livello 3: L3-terme, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 3 livelli sotto |

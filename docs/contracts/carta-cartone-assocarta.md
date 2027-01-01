@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Aumento dal 1° settembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q** | 2.915,59 € | 2.989,12 € | 3.062,65 € | 3.160,69 € | +98,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=Q&shown=2915.59+from+2026-04-01%3B+2989.12+from+2027-01-01%3B+3062.65+from+2028-01-01%3B+3160.69+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **AS** | 2.906,09 € | 2.979,33 € | 3.052,57 € | 3.150,22 € | +97,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=AS&shown=2906.09+from+2026-04-01%3B+2979.33+from+2027-01-01%3B+3052.57+from+2028-01-01%3B+3150.22+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.672,07 € | 1.707,66 € | 1.743,25 € | 1.790,70 € | +47,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D1&shown=1672.07+from+2026-04-01%3B+1707.66+from+2027-01-01%3B+1743.25+from+2028-01-01%3B+1790.70+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.575,58 € | 1.608,23 € | 1.640,88 € | 1.684,41 € | +43,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D2&shown=1575.58+from+2026-04-01%3B+1608.23+from+2027-01-01%3B+1640.88+from+2028-01-01%3B+1684.41+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.469,67 € | 1.499,08 € | 1.528,49 € | 1.567,71 € | +39,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=E&shown=1469.67+from+2026-04-01%3B+1499.08+from+2027-01-01%3B+1528.49+from+2028-01-01%3B+1567.71+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -74,174 +76,185 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 18 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Elemento perequativo | Page 38 | non ancora calcolata |
+    | Elemento perequativo | p. 38 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 72 | non ancora calcolata |
     | Minimo tabellare | Art. 100, PDF p. 137 | non ancora calcolata |
-    | Minimo tabellare | Page 15 | non ancora calcolata |
-    | Minimo tabellare | Page 16 | calcolata, lettura da confermare |
-    | Minimo tabellare | Page 16 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Page 30 | non ancora calcolata |
-    | Minimo tabellare | Page 32 | non ancora calcolata |
-    | Minimo tabellare | Page 40 | calcolata |
-    | Minimo tabellare | Page 40 | non ancora calcolata |
-    | Minimo tabellare | Page 49 | calcolata, lettura da confermare |
-    | Minimo tabellare | Page 8 | calcolata, lettura da confermare |
-    | Minimo tabellare | Page 8 | non ancora calcolata |
-    | Minimo tabellare | Page 86 | non ancora calcolata |
-    | Minimo tabellare | Page 91 | non ancora calcolata |
-    | Minimo tabellare | Page 92 | calcolata, lettura da confermare |
-    | Minimo tabellare | Page 93 | non ancora calcolata |
+    | Minimo tabellare | p. 15 | non ancora calcolata |
+    | Minimo tabellare | p. 16 | calcolata, lettura da confermare |
+    | Minimo tabellare | p. 16 | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | p. 30 | non ancora calcolata |
+    | Minimo tabellare | p. 32 | non ancora calcolata |
+    | Minimo tabellare | p. 40 | calcolata |
+    | Minimo tabellare | p. 40 | non ancora calcolata |
+    | Minimo tabellare | p. 49 | calcolata, lettura da confermare |
+    | Minimo tabellare | p. 8 | calcolata, lettura da confermare |
+    | Minimo tabellare | p. 8 | non ancora calcolata |
+    | Minimo tabellare | p. 86 | non ancora calcolata |
+    | Minimo tabellare | p. 91 | non ancora calcolata |
+    | Minimo tabellare | p. 92 | calcolata, lettura da confermare |
+    | Minimo tabellare | p. 93 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Aumenti periodici di anzianità | non ancora calcolata |
-    | Scatti di anzianità | Page 13 | non ancora calcolata |
-    | Scatti di anzianità | Page 38 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Page 48 | non ancora calcolata |
-    | Scatti di anzianità (2 clausole) | Page 85 | non ancora calcolata |
+    | Scatti di anzianità | p. 13 | non ancora calcolata |
+    | Scatti di anzianità | p. 38 | calcolata, lettura da confermare |
+    | Scatti di anzianità | p. 48 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | p. 85 | non ancora calcolata |
 
 ??? note "Inquadramento e apprendistato: 9 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | Page 20 | non ancora calcolata |
-    | Categoria di inquadramento | Page 21 | non ancora calcolata |
-    | Categoria di inquadramento | Page 22 | non ancora calcolata |
-    | Categoria di inquadramento | Page 23 | non ancora calcolata |
-    | Categoria di inquadramento | Page 24 | non ancora calcolata |
-    | Categoria di inquadramento | Page 26 | non ancora calcolata |
-    | Categoria di inquadramento | Page 29 | non ancora calcolata |
-    | Categoria di inquadramento | Page 75 | non ancora calcolata |
-    | Categoria di inquadramento | Page 76 | non ancora calcolata |
+    | Categoria di inquadramento | p. 20 | non ancora calcolata |
+    | Categoria di inquadramento | p. 21 | non ancora calcolata |
+    | Categoria di inquadramento | p. 22 | non ancora calcolata |
+    | Categoria di inquadramento | p. 23 | non ancora calcolata |
+    | Categoria di inquadramento | p. 24 | non ancora calcolata |
+    | Categoria di inquadramento | p. 26 | non ancora calcolata |
+    | Categoria di inquadramento | p. 29 | non ancora calcolata |
+    | Categoria di inquadramento | p. 75 | non ancora calcolata |
+    | Categoria di inquadramento | p. 76 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 10 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Page 13 | non ancora calcolata |
-    | Premio di risultato | Page 37 | non ancora calcolata |
-    | Premio di risultato | Page 38 | non ancora calcolata |
-    | Tredicesima | Page 12 | non ancora calcolata |
-    | Tredicesima | Page 49 | non ancora calcolata |
-    | Tredicesima (3 clausole) | Page 65 | non ancora calcolata |
-    | Tredicesima (2 clausole) | Page 86 | non ancora calcolata |
+    | Premio di risultato | p. 13 | non ancora calcolata |
+    | Premio di risultato | p. 37 | non ancora calcolata |
+    | Premio di risultato | p. 38 | non ancora calcolata |
+    | Tredicesima | p. 12 | non ancora calcolata |
+    | Tredicesima | p. 49 | non ancora calcolata |
+    | Tredicesima (3 clausole) | p. 65 | non ancora calcolata |
+    | Tredicesima (2 clausole) | p. 86 | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 30 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Banca ore | Page 23 | non ancora calcolata |
-    | Banca ore | Page 24 | non ancora calcolata |
-    | Banca ore | Page 32 | non ancora calcolata |
-    | Banca ore | Page 33 | non ancora calcolata |
-    | Banca ore | Page 34 | non ancora calcolata |
+    | Banca ore | p. 23 | non ancora calcolata |
+    | Banca ore | p. 24 | non ancora calcolata |
+    | Banca ore | p. 32 | non ancora calcolata |
+    | Banca ore | p. 33 | non ancora calcolata |
+    | Banca ore | p. 34 | non ancora calcolata |
     | Indennità di turno | Art. 50 | non ancora calcolata |
-    | Indennità di turno | Page 20 | non ancora calcolata |
-    | Indennità di turno (3 clausole) | Page 32 | non ancora calcolata |
-    | Indennità di turno | Page 36 | non ancora calcolata |
-    | Indennità di turno | Page 40 | non ancora calcolata |
-    | Indennità di turno | Page 49 | non ancora calcolata |
+    | Indennità di turno | p. 20 | non ancora calcolata |
+    | Indennità di turno (3 clausole) | p. 32 | non ancora calcolata |
+    | Indennità di turno | p. 36 | non ancora calcolata |
+    | Indennità di turno | p. 40 | non ancora calcolata |
+    | Indennità di turno | p. 49 | non ancora calcolata |
     | Interruzione del lavoro | Art. 61 | non ancora calcolata |
     | Lavoro notturno | Art. 59 | non ancora calcolata |
-    | Lavoro notturno | Page 36 | calcolata, lettura da confermare |
-    | Lavoro notturno | Page 36 | non ancora calcolata |
-    | Reperibilità | Page 42 | non ancora calcolata |
+    | Lavoro notturno | p. 36 | calcolata, lettura da confermare |
+    | Lavoro notturno | p. 36 | non ancora calcolata |
+    | Reperibilità | p. 42 | non ancora calcolata |
     | Straordinario | Cambio delle squadre | non ancora calcolata |
-    | Straordinario | Page 3 | non ancora calcolata |
-    | Straordinario (2 clausole) | Page 31 | non ancora calcolata |
-    | Straordinario | Page 35 | calcolata |
-    | Straordinario (2 clausole) | Page 36 | calcolata |
-    | Straordinario (4 clausole) | Page 36 | non ancora calcolata |
-    | Straordinario | Page 56 | non ancora calcolata |
+    | Straordinario | p. 3 | non ancora calcolata |
+    | Straordinario (2 clausole) | p. 31 | non ancora calcolata |
+    | Straordinario | p. 35 | calcolata |
+    | Straordinario (2 clausole) | p. 36 | calcolata |
+    | Straordinario (4 clausole) | p. 36 | non ancora calcolata |
+    | Straordinario | p. 56 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 12 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Giorni Festivi | calcolata, lettura da confermare |
-    | Domeniche e festività | Page 35 | non ancora calcolata |
-    | Domeniche e festività | Page 36 | calcolata, lettura da confermare |
-    | Domeniche e festività | Page 36 | non ancora calcolata |
-    | Domeniche e festività | Page 4 | non ancora calcolata |
-    | Domeniche e festività (3 clausole) | Page 59 | non ancora calcolata |
-    | Domeniche e festività (2 clausole) | Page 60 | non ancora calcolata |
-    | Domeniche e festività | Page 76 | non ancora calcolata |
-    | Domeniche e festività | Page 78 | non ancora calcolata |
+    | Domeniche e festività | p. 35 | non ancora calcolata |
+    | Domeniche e festività | p. 36 | calcolata, lettura da confermare |
+    | Domeniche e festività | p. 36 | non ancora calcolata |
+    | Domeniche e festività | p. 4 | non ancora calcolata |
+    | Domeniche e festività (3 clausole) | p. 59 | non ancora calcolata |
+    | Domeniche e festività (2 clausole) | p. 60 | non ancora calcolata |
+    | Domeniche e festività | p. 76 | non ancora calcolata |
+    | Domeniche e festività | p. 78 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 21 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo per vittime di violenza | Page 47 | non ancora calcolata |
-    | Ferie | Page 10 | non ancora calcolata |
-    | Ferie | Page 12 | non ancora calcolata |
-    | Ferie | Page 135 | non ancora calcolata |
-    | Ferie (2 clausole) | Page 4 | non ancora calcolata |
-    | Ferie | Page 5 | non ancora calcolata |
-    | Ferie | Page 61 | non ancora calcolata |
-    | Ferie | Page 63 | non ancora calcolata |
-    | Ferie | Page 72 | non ancora calcolata |
-    | Ferie | Page 80 | non ancora calcolata |
+    | Congedo per vittime di violenza | p. 47 | non ancora calcolata |
+    | Ferie | p. 10 | non ancora calcolata |
+    | Ferie | p. 12 | non ancora calcolata |
+    | Ferie | p. 135 | non ancora calcolata |
+    | Ferie (2 clausole) | p. 4 | non ancora calcolata |
+    | Ferie | p. 5 | non ancora calcolata |
+    | Ferie | p. 61 | non ancora calcolata |
+    | Ferie | p. 63 | non ancora calcolata |
+    | Ferie | p. 72 | non ancora calcolata |
+    | Ferie | p. 80 | non ancora calcolata |
     | Permessi RLS (2 clausole) | Art. 58 | non ancora calcolata |
-    | Permessi per studio (2 clausole) | Page 44 | non ancora calcolata |
+    | Permessi per studio (2 clausole) | p. 44 | non ancora calcolata |
     | Permessi retribuiti | Giorni Festivi | non ancora calcolata |
-    | Permessi retribuiti | Page 29 | non ancora calcolata |
-    | Permessi retribuiti | Page 30 | non ancora calcolata |
-    | Permessi retribuiti | Page 5 | non ancora calcolata |
-    | Permessi retribuiti | Page 8 | non ancora calcolata |
+    | Permessi retribuiti | p. 29 | non ancora calcolata |
+    | Permessi retribuiti | p. 30 | non ancora calcolata |
+    | Permessi retribuiti | p. 5 | non ancora calcolata |
+    | Permessi retribuiti | p. 8 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 12 | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 15 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Apprenticeship, PDF p. 41 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 70(b), PDF p. 113 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 91, PDF p. 129 | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Page 91 | non ancora calcolata |
-    | Infortunio sul lavoro | Page 92 | non ancora calcolata |
+    | Infortunio sul lavoro | PDF p. 41 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | p. 91 | non ancora calcolata |
+    | Infortunio sul lavoro | p. 92 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 70 | calcolata |
     | Malattia | Art. 70 | calcolata, lettura da confermare |
-    | Malattia | Page 12 | non ancora calcolata |
-    | Malattia | Page 14 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Page 70 | non ancora calcolata |
-    | Malattia (2 clausole) | Page 88 | non ancora calcolata |
+    | Malattia | p. 12 | non ancora calcolata |
+    | Malattia | p. 14 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | p. 70 | non ancora calcolata |
+    | Malattia (2 clausole) | p. 88 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | Page 46 | non ancora calcolata |
-    | Congedo di paternità | Page 47 | non ancora calcolata |
+    | Congedo di maternità | p. 46 | non ancora calcolata |
+    | Congedo di paternità | p. 47 | non ancora calcolata |
     | Congedo matrimoniale (2 clausole) | Congedo matrimoniale | non ancora calcolata |
-    | Congedo parentale | Page 46 | non ancora calcolata |
+    | Congedo parentale | p. 46 | non ancora calcolata |
 
 ??? note "Indennità, trasferte e rimborsi: 8 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di cassa | Page 84 | non ancora calcolata |
-    | Indennità di funzione | Page 27 | non ancora calcolata |
-    | Rimborso per trasferimento (2 clausole) | Page 68 | non ancora calcolata |
-    | Rimborso per trasferimento | Page 86 | non ancora calcolata |
-    | Rimborso per trasferimento | Page 87 | non ancora calcolata |
-    | Rimborso spese di telelavoro | Page 18 | non ancora calcolata |
-    | Rimborso spese di trasferta | Page 42 | non ancora calcolata |
+    | Indennità di cassa | p. 84 | non ancora calcolata |
+    | Indennità di funzione | p. 27 | non ancora calcolata |
+    | Rimborso per trasferimento (2 clausole) | p. 68 | non ancora calcolata |
+    | Rimborso per trasferimento | p. 86 | non ancora calcolata |
+    | Rimborso per trasferimento | p. 87 | non ancora calcolata |
+    | Rimborso spese di telelavoro | p. 18 | non ancora calcolata |
+    | Rimborso spese di trasferta | p. 42 | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time (2 clausole) | Page 10 | non ancora calcolata |
+    | Part-time (2 clausole) | p. 10 | non ancora calcolata |
 
 ??? note "Fondi, previdenza e welfare: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributo per assistenza sanitaria | Page 131 | non ancora calcolata |
-    | Contributo per assistenza sanitaria | Page 39 | non ancora calcolata |
-    | Contributo per assistenza sanitaria | Page 8 | non ancora calcolata |
-    | Enti bilaterali | Page 30 | non ancora calcolata |
-    | Previdenza complementare | Page 112 | non ancora calcolata |
-    | Previdenza complementare | Page 115 | non ancora calcolata |
-    | Previdenza complementare | Page 116 | non ancora calcolata |
-    | Previdenza complementare (3 clausole) | Page 25 | calcolata, lettura da confermare |
-    | Previdenza complementare | Page 39 | calcolata, lettura da confermare |
-    | Previdenza complementare | Page 8 | calcolata, lettura da confermare |
+    | Contributo per assistenza sanitaria | p. 131 | non ancora calcolata |
+    | Contributo per assistenza sanitaria | p. 39 | non ancora calcolata |
+    | Contributo per assistenza sanitaria | p. 8 | non ancora calcolata |
+    | Enti bilaterali | p. 30 | non ancora calcolata |
+    | Previdenza complementare | p. 112 | non ancora calcolata |
+    | Previdenza complementare | p. 115 | non ancora calcolata |
+    | Previdenza complementare | p. 116 | non ancora calcolata |
+    | Previdenza complementare (3 clausole) | p. 25 | calcolata, lettura da confermare |
+    | Previdenza complementare | p. 39 | calcolata, lettura da confermare |
+    | Previdenza complementare | p. 8 | calcolata, lettura da confermare |
 
 ??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -252,19 +265,19 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fine del rapporto e TFR: 16 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Page 13 | non ancora calcolata |
-    | Preavviso (2 clausole) | Page 41 | calcolata |
-    | Preavviso | Page 57 | non ancora calcolata |
-    | Preavviso | Page 83 | non ancora calcolata |
-    | Preavviso | Page 86 | non ancora calcolata |
+    | Preavviso | p. 13 | non ancora calcolata |
+    | Preavviso (2 clausole) | p. 41 | calcolata |
+    | Preavviso | p. 57 | non ancora calcolata |
+    | Preavviso | p. 83 | non ancora calcolata |
+    | Preavviso | p. 86 | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 4, Art. 24 | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 4, Art. 27 | non ancora calcolata |
-    | Trattamento di fine rapporto | Page 10 | non ancora calcolata |
-    | Trattamento di fine rapporto | Page 41 | non ancora calcolata |
-    | Trattamento di fine rapporto | Page 49 | non ancora calcolata |
-    | Trattamento di fine rapporto | Page 51 | calcolata, lettura da confermare |
-    | Trattamento di fine rapporto (3 clausole) | Page 51 | non ancora calcolata |
-    | Trattamento di fine rapporto | Page 52 | non ancora calcolata |
+    | Trattamento di fine rapporto | p. 10 | non ancora calcolata |
+    | Trattamento di fine rapporto | p. 41 | non ancora calcolata |
+    | Trattamento di fine rapporto | p. 49 | non ancora calcolata |
+    | Trattamento di fine rapporto | p. 51 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto (3 clausole) | p. 51 | non ancora calcolata |
+    | Trattamento di fine rapporto | p. 52 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -294,11 +307,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Ipotesi di accordo 10 febbraio 2026 per il rinnovo del CCNL carta e cartotecnica del 28 luglio 2021, signed scan (CNEL G022, deposito 246200)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200), p. 8.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `emc_absorption_unconfirmed`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/carta-cartone-assocarta.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/carta-cartone-assocarta.md): fonti, controlli e limiti.

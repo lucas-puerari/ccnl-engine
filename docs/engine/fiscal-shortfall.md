@@ -37,7 +37,7 @@ Netto: 0.00
 IRPEF da trattenere: 136.02
 ```
 
-### Retribuzione incapiente { #pay-that-does-not-cover-the-tax }
+## Retribuzione incapiente { #pay-that-does-not-cover-the-tax }
 
 Se la paga disponibile dopo contributi e altre trattenute non copre IRPEF e addizionali, il motore trattiene prima IRPEF e poi addizionali fino a zero netto. Non limita i rimborsi. Registra il residuo in `state.cash.shortfall` (`irpef`, `surtax`) e lo trattiene interamente al calcolo successivo oltre all'IRPEF del periodo di quel calcolo. La decisione `withholding_shortfall` indica paga disponibile e dovuto: `withholding_capped` quando rinvia, `shortfall_withheld` quando recupera. All'ultimo pagamento il residuo causa il problema provvisorio `withholding_shortfall_unrecovered`.
 
@@ -45,13 +45,13 @@ Il conguaglio cumulativo regola l'intero anno (art. 23 c. 3 DPR 600/1973, vigent
 
 Anche i recuperi dei crediti (trattamento integrativo, somma esente, rate di anni precedenti) sono limitati dalla paga e vengono prima dell'IRPEF. Il residuo torna sulla riga `credit_recovery_shortfall_{run_id}` e in `shortfall.credit_recovery`, distinto dall'IRPEF. All'ultima busta paga produce lo stesso problema provvisorio (AdE circ. 29/E/2020 par. 6; 4/E/2025 par. 1.2, art. 23 c. 3 DPR 600/1973).
 
-### Debito da cedolino incapiente { #debito-da-cedolino-incapiente }
+## Debito da cedolino incapiente { #debito-da-cedolino-incapiente }
 
 Se le trattenute già contabilizzate superano la paga disponibile, il cedolino chiude a netto zero: `net_pay_shortfall` registra la differenza anticipata dal datore senza cambiare imponibili, contributi o versamenti. `PeriodResult.net_pay_debt` indica il debito residuo. Se il debito nasce prima dell'ultimo cedolino, l'avviso non bloccante `net_pay_debt_carried` indica l'importo da recuperare e ricorda che i contributi INPS sono versati per intero. Per esempio, con zero paga disponibile e 146,35 € di INPS del lavoratore su un fringe benefit in natura, il debito è di 146,35 €.
 
 Il piano annuale riprende il saldo dallo stato e lo recupera con `net_pay_debt_recovery` fino al netto disponibile dopo le altre trattenute. Per un cedolino o un piano annuale, passa lo stato di chiusura precedente oppure importa il saldo del precedente fornitore con `OpeningBalances.net_pay_debt` e usa lo stato restituito da `PayrollEngine.import_opening_balances()`. Il debito non sostituisce lo storico del rapporto. Alla cessazione e nei cedolini calcolati dopo quello che chiude il rapporto, il residuo resta nel risultato con `net_pay_debt_residual`, da regolare fuori busta, e non passa al prossimo stato. Restano distinti l'IRPEF non trattenuta e i recuperi già disciplinati, come pignoramenti e cessioni: i loro limiti non cambiano.
 
-### Rinvio scritto dell'incapienza di fine anno { #written-deferral-of-the-year-end-shortfall }
+## Rinvio scritto dell'incapienza di fine anno { #written-deferral-of-the-year-end-shortfall }
 
 Se il lavoratore chiede per iscritto di rinviare la trattenuta IRPEF del conguaglio, passa `PriorYearTaxFacts.shortfall_deferral` come `ShortfallDeferralRequest(signed_on=...)`. La firma deve cadere tra il 1 gennaio dell'anno fiscale e la fine del febbraio seguente, termine del conguaglio; altrimenti `InvalidInputError`. Senza richiesta comunica il residuo al lavoratore con il problema provvisorio. L'art. 23 c. 3 DPR 600/1973, seconda e terza frase, identico all'art. 33 c. 4 D.Lgs. 33/2025 dal 2027, consente il versamento o la trattenuta sui periodi dopo il secondo e applica interessi dello 0,50% mensile agli importi differiti; il termine è il 28 febbraio.
 

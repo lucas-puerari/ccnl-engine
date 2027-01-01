@@ -15,18 +15,20 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° ottobre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **1** | 2.980,75 € | 3.119,72 € | 3.166,05 € | +46,33 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=1&shown=2980.75+from+2026-10-01%3B+3119.72+from+2027-03-01%3B+3166.05+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 2.754,30 € | 2.879,38 € | 2.921,07 € | +41,69 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=2&shown=2754.30+from+2026-10-01%3B+2879.38+from+2027-03-01%3B+2921.07+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 2.338,28 € | 2.440,19 € | 2.474,16 € | +33,97 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=3&shown=2338.28+from+2026-10-01%3B+2440.19+from+2027-03-01%3B+2474.16+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 2.225,07 € | 2.321,69 € | 2.353,90 € | +32,21 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=4&shown=2225.07+from+2026-10-01%3B+2321.69+from+2027-03-01%3B+2353.90+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 2.134,85 € | 2.224,85 € | 2.254,85 € | +30,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=5&shown=2134.85+from+2026-10-01%3B+2224.85+from+2027-03-01%3B+2254.85+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 2.038,37 € | 2.123,08 € | 2.151,31 € | +28,23 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=6&shown=2038.37+from+2026-10-01%3B+2123.08+from+2027-03-01%3B+2151.31+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **7** | 1.917,53 € | 1.995,62 € | 2.021,65 € | +26,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=7&shown=1917.53+from+2026-10-01%3B+1995.62+from+2027-03-01%3B+2021.65+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **8** | 1.701,38 € | 1.767,55 € | 1.789,61 € | +22,06 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=8&shown=1701.38+from+2026-10-01%3B+1767.55+from+2027-03-01%3B+1789.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° ottobre 2027 | Aumento dal 1° ottobre 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° ottobre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **1** | 2.980,75 € | 3.119,72 € | 3.166,05 € | +46,33 € | 10,33 € | 2.991,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=1&shown=2980.75+from+2026-10-01%3B+3119.72+from+2027-03-01%3B+3166.05+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.754,30 € | 2.879,38 € | 2.921,07 € | +41,69 € | 10,33 € | 2.764,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=2&shown=2754.30+from+2026-10-01%3B+2879.38+from+2027-03-01%3B+2921.07+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 2.338,28 € | 2.440,19 € | 2.474,16 € | +33,97 € | 10,33 € | 2.348,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=3&shown=2338.28+from+2026-10-01%3B+2440.19+from+2027-03-01%3B+2474.16+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 2.225,07 € | 2.321,69 € | 2.353,90 € | +32,21 € | 10,33 € | 2.235,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=4&shown=2225.07+from+2026-10-01%3B+2321.69+from+2027-03-01%3B+2353.90+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 2.134,85 € | 2.224,85 € | 2.254,85 € | +30,00 € | 10,33 € | 2.145,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=5&shown=2134.85+from+2026-10-01%3B+2224.85+from+2027-03-01%3B+2254.85+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.038,37 € | 2.123,08 € | 2.151,31 € | +28,23 € | 10,33 € | 2.048,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=6&shown=2038.37+from+2026-10-01%3B+2123.08+from+2027-03-01%3B+2151.31+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.917,53 € | 1.995,62 € | 2.021,65 € | +26,03 € | 10,33 € | 1.927,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=7&shown=1917.53+from+2026-10-01%3B+1995.62+from+2027-03-01%3B+2021.65+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 1.701,38 € | 1.767,55 € | 1.789,61 € | +22,06 € | 10,33 € | 1.711,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=8&shown=1701.38+from+2026-10-01%3B+1767.55+from+2027-03-01%3B+1789.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -64,6 +66,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -74,7 +87,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 38 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 29, text lines 2613-2644 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 29 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -222,7 +235,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 12 | 24 | un livello sotto |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 6: professional level six"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 2 livelli sotto |

@@ -51,6 +51,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 14 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -163,17 +174,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)](https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf), p. 59; [Ministero del Lavoro, Lavoro domestico, Tabella minimi retributivi, decorrenza 1 gennaio 2026](https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `hourly_inps_bracket_unvalidated`: chiuso con una fonte
-    - `board_lodging_substitute`: chiuso con una fonte
-    - `extra_month_hours`: chiuso con una fonte
-    - `oncological_comporto`: chiuso con una nostra scelta
-    - `sick_board_lodging`: chiuso con una nostra scelta
-    - `hours_within_arrangement`: chiuso con una fonte
-    - `art34_role_conditions`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/lavoro-domestico-convivente-orario-ridotto.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/lavoro-domestico-convivente-orario-ridotto.md): fonti, controlli e limiti.

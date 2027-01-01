@@ -15,26 +15,28 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **P1** | 1.868,83 € | 1.958,00 € | 2.047,17 € | +89,17 € | 530,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P1&shown=1868.83+from+2026-01-01%3B+1958.00+from+2027-04-01%3B+2047.17+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P2** | 1.722,63 € | 1.804,67 € | 1.886,71 € | +82,04 € | 527,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P2&shown=1722.63+from+2026-01-01%3B+1804.67+from+2027-04-01%3B+1886.71+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P3A** | 1.586,42 € | 1.661,77 € | 1.737,12 € | +75,35 € | 524,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3A&shown=1586.42+from+2026-01-01%3B+1661.77+from+2027-04-01%3B+1737.12+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P3B** | 1.476,40 € | 1.546,40 € | 1.616,40 € | +70,00 € | 522,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3B&shown=1476.40+from+2026-01-01%3B+1546.40+from+2027-04-01%3B+1616.40+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P4** | 1.245,96 € | 1.305,26 € | 1.364,56 € | +59,30 € | 517,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P4&shown=1245.96+from+2026-01-01%3B+1305.26+from+2027-04-01%3B+1364.56+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P5** | 1.110,19 € | 1.163,25 € | 1.216,31 € | +53,06 € | 514,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P5&shown=1110.19+from+2026-01-01%3B+1163.25+from+2027-04-01%3B+1216.31+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **P6** | 934,92 € | 979,51 € | 1.024,10 € | +44,59 € | 511,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P6&shown=934.92+from+2026-01-01%3B+979.51+from+2027-04-01%3B+1024.10+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **Q** | 2.870,86 € | 2.988,38 € | 3.105,90 € | +117,52 € | 556,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=Q&shown=2870.86+from+2026-01-01%3B+2988.38+from+2027-04-01%3B+3105.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 2.770,86 € | 2.888,38 € | 3.005,90 € | +117,52 € | 554,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=1&shown=2770.86+from+2026-01-01%3B+2888.38+from+2027-04-01%3B+3005.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 2.409,42 € | 2.511,61 € | 2.613,80 € | +102,19 € | 547,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=2&shown=2409.42+from+2026-01-01%3B+2511.61+from+2027-04-01%3B+2613.80+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.987,81 € | 2.072,12 € | 2.156,43 € | +84,31 € | 539,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=3&shown=1987.81+from+2026-01-01%3B+2072.12+from+2027-04-01%3B+2156.43+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.746,87 € | 1.820,96 € | 1.895,05 € | +74,09 € | 535,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=4&shown=1746.87+from+2026-01-01%3B+1820.96+from+2027-04-01%3B+1895.05+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.566,14 € | 1.632,56 € | 1.698,98 € | +66,42 € | 531,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=5&shown=1566.14+from+2026-01-01%3B+1632.56+from+2027-04-01%3B+1698.98+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.445,64 € | 1.506,95 € | 1.568,26 € | +61,31 € | 529,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=6&shown=1445.64+from+2026-01-01%3B+1506.95+from+2027-04-01%3B+1568.26+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **7** | 1.325,19 € | 1.381,39 € | 1.437,59 € | +56,20 € | 527,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=7&shown=1325.19+from+2026-01-01%3B+1381.39+from+2027-04-01%3B+1437.59+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
-| **8** | 1.204,72 € | 1.255,81 € | 1.306,90 € | +51,09 € | 525,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=8&shown=1204.72+from+2026-01-01%3B+1255.81+from+2027-04-01%3B+1306.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **P1** | 1.868,83 € | 1.958,00 € | 2.047,17 € | +89,17 € | 530,43 € | 2.399,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P1&shown=1868.83+from+2026-01-01%3B+1958.00+from+2027-04-01%3B+2047.17+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P2** | 1.722,63 € | 1.804,67 € | 1.886,71 € | +82,04 € | 527,52 € | 2.250,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P2&shown=1722.63+from+2026-01-01%3B+1804.67+from+2027-04-01%3B+1886.71+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P3A** | 1.586,42 € | 1.661,77 € | 1.737,12 € | +75,35 € | 524,80 € | 2.111,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3A&shown=1586.42+from+2026-01-01%3B+1661.77+from+2027-04-01%3B+1737.12+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P3B** | 1.476,40 € | 1.546,40 € | 1.616,40 € | +70,00 € | 522,81 € | 1.999,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P3B&shown=1476.40+from+2026-01-01%3B+1546.40+from+2027-04-01%3B+1616.40+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P4** | 1.245,96 € | 1.305,26 € | 1.364,56 € | +59,30 € | 517,62 € | 1.763,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P4&shown=1245.96+from+2026-01-01%3B+1305.26+from+2027-04-01%3B+1364.56+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P5** | 1.110,19 € | 1.163,25 € | 1.216,31 € | +53,06 € | 514,66 € | 1.624,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P5&shown=1110.19+from+2026-01-01%3B+1163.25+from+2027-04-01%3B+1216.31+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **P6** | 934,92 € | 979,51 € | 1.024,10 € | +44,59 € | 511,71 € | 1.446,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=P6&shown=934.92+from+2026-01-01%3B+979.51+from+2027-04-01%3B+1024.10+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 2.870,86 € | 2.988,38 € | 3.105,90 € | +117,52 € | 556,76 € | 3.427,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=Q&shown=2870.86+from+2026-01-01%3B+2988.38+from+2027-04-01%3B+3105.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.770,86 € | 2.888,38 € | 3.005,90 € | +117,52 € | 554,75 € | 3.325,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=1&shown=2770.86+from+2026-01-01%3B+2888.38+from+2027-04-01%3B+3005.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.409,42 € | 2.511,61 € | 2.613,80 € | +102,19 € | 547,90 € | 2.957,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=2&shown=2409.42+from+2026-01-01%3B+2511.61+from+2027-04-01%3B+2613.80+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.987,81 € | 2.072,12 € | 2.156,43 € | +84,31 € | 539,91 € | 2.527,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=3&shown=1987.81+from+2026-01-01%3B+2072.12+from+2027-04-01%3B+2156.43+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.746,87 € | 1.820,96 € | 1.895,05 € | +74,09 € | 535,35 € | 2.282,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=4&shown=1746.87+from+2026-01-01%3B+1820.96+from+2027-04-01%3B+1895.05+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.566,14 € | 1.632,56 € | 1.698,98 € | +66,42 € | 531,92 € | 2.098,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=5&shown=1566.14+from+2026-01-01%3B+1632.56+from+2027-04-01%3B+1698.98+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.445,64 € | 1.506,95 € | 1.568,26 € | +61,31 € | 529,64 € | 1.975,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=6&shown=1445.64+from+2026-01-01%3B+1506.95+from+2027-04-01%3B+1568.26+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.325,19 € | 1.381,39 € | 1.437,59 € | +56,20 € | 527,36 € | 1.852,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=7&shown=1325.19+from+2026-01-01%3B+1381.39+from+2027-04-01%3B+1437.59+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 1.204,72 € | 1.255,81 € | 1.306,90 € | +51,09 € | 525,07 € | 1.729,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=8&shown=1204.72+from+2026-01-01%3B+1255.81+from+2027-04-01%3B+1306.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -75,6 +77,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -96,7 +109,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | art. 14, apprenticeship qualification | non ancora calcolata |
+    | Categoria di inquadramento | art. 14 | non ancora calcolata |
     | Categoria di inquadramento | art. 14, formazione | non ancora calcolata |
     | Categoria di inquadramento | art. 14, panificazione trattamento economico | calcolata, lettura da confermare |
     | Categoria di inquadramento | art. 14.2 | non ancora calcolata |
@@ -105,8 +118,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Categoria di inquadramento (2 clausole) | art. 21 | non ancora calcolata |
     | Categoria di inquadramento | art. 8, stagionali | non ancora calcolata |
     | Categoria di inquadramento | art. 9 | non ancora calcolata |
-    | Retribuzione degli apprendisti | Point 3, Art. 43 | calcolata, lettura da confermare |
-    | Retribuzione degli apprendisti | Point 4, Art. 45 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Art. 43 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Art. 45 | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -116,9 +129,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Provvigioni sulle vendite | art. 64 | non ancora calcolata |
     | Quattordicesima | art. 49 | calcolata, lettura da confermare |
     | Quattordicesima | art. 49, viaggiatore | calcolata, lettura da confermare |
-    | Quattordicesima | art. 8, fixed-term accrual | non ancora calcolata |
+    | Quattordicesima | art. 8 | non ancora calcolata |
     | Tredicesima | art. 48 | calcolata, lettura da confermare |
-    | Tredicesima | art. 8, fixed-term accrual | non ancora calcolata |
+    | Tredicesima | art. 8 | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 23 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -161,7 +174,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | art. 14, ferie | non ancora calcolata |
     | Ferie | art. 32 | calcolata, lettura da confermare |
     | Ferie | art. 32 | non ancora calcolata |
-    | Ferie | art. 8, fixed-term accrual | non ancora calcolata |
+    | Ferie | art. 8 | non ancora calcolata |
     | Permessi e congedi | art. 24 panificazione | non ancora calcolata |
     | Permessi e congedi | art. 25 | non ancora calcolata |
     | Permessi e congedi | art. 25.A | non ancora calcolata |
@@ -169,10 +182,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi e congedi | art. 25.C | non ancora calcolata |
     | Permessi e congedi | art. 28 | non ancora calcolata |
     | Permessi e congedi | art. 31, festività abolite | non ancora calcolata |
-    | Permessi e congedi | art. 8, fixed-term accrual | non ancora calcolata |
+    | Permessi e congedi | art. 8 | non ancora calcolata |
     | Permessi per studio | art. 41 | non ancora calcolata |
-    | Permessi per studio | art. 42 | non ancora calcolata |
-    | Permessi per studio | art. 42 from September 2026 | non ancora calcolata |
+    | Permessi per studio (2 clausole) | art. 42 | non ancora calcolata |
     | Permessi per studio | art. 42, nota | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 5, assemblea | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 5, permessi per cariche sindacali | non ancora calcolata |
@@ -186,7 +198,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | art. 36, panificazione industriale | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 37 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 68 | non ancora calcolata |
-    | Malattia | art. 10, non-discrimination | non ancora calcolata |
+    | Malattia | art. 10 | non ancora calcolata |
     | Malattia | art. 14, malattia | calcolata, lettura da confermare |
     | Malattia | art. 36, conservazione | calcolata, lettura da confermare |
     | Malattia | art. 36, nota a verbale | non ancora calcolata |
@@ -248,7 +260,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Preavviso | art. 14, disciplina generale | calcolata, lettura da confermare |
     | Preavviso (2 clausole) | art. 58 | calcolata |
-    | Preavviso | art. 7, probation | calcolata |
+    | Preavviso | art. 7 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | art. 59 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

@@ -15,21 +15,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **A1** | 2.050,03 € | 2.116,33 € | 2.169,37 € | +53,04 € | 545,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A1&shown=2050.03+from+2026-09-01%3B+2116.33+from+2027-09-01%3B+2169.37+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **A2** | 1.818,55 € | 1.878,74 € | 1.926,89 € | +48,15 € | 537,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A2&shown=1818.55+from+2026-09-01%3B+1878.74+from+2027-09-01%3B+1926.89+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **B** | 1.557,25 € | 1.610,43 € | 1.652,98 € | +42,55 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=B&shown=1557.25+from+2026-09-01%3B+1610.43+from+2027-09-01%3B+1652.98+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **C** | 1.432,56 € | 1.482,56 € | 1.522,56 € | +40,00 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=C&shown=1432.56+from+2026-09-01%3B+1482.56+from+2027-09-01%3B+1522.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **D** | 1.365,29 € | 1.413,57 € | 1.452,20 € | +38,63 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=D&shown=1365.29+from+2026-09-01%3B+1413.57+from+2027-09-01%3B+1452.20+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **E** | 1.207,94 € | 1.252,20 € | 1.287,61 € | +35,41 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=E&shown=1207.94+from+2026-09-01%3B+1252.20+from+2027-09-01%3B+1287.61+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
-| **F** | 1.081,01 € | 1.121,83 € | 1.154,49 € | +32,66 € | 517,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=F&shown=1081.01+from+2026-09-01%3B+1121.83+from+2027-09-01%3B+1154.49+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° settembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **A1** | 2.050,03 € | 2.116,33 € | 2.169,37 € | +53,04 € | 545,44 € | 2.595,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A1&shown=2050.03+from+2026-09-01%3B+2116.33+from+2027-09-01%3B+2169.37+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.818,55 € | 1.878,74 € | 1.926,89 € | +48,15 € | 537,81 € | 2.356,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=A2&shown=1818.55+from+2026-09-01%3B+1878.74+from+2027-09-01%3B+1926.89+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **B** | 1.557,25 € | 1.610,43 € | 1.652,98 € | +42,55 € | 524,86 € | 2.082,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=B&shown=1557.25+from+2026-09-01%3B+1610.43+from+2027-09-01%3B+1652.98+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **C** | 1.432,56 € | 1.482,56 € | 1.522,56 € | +40,00 € | 524,86 € | 1.957,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=C&shown=1432.56+from+2026-09-01%3B+1482.56+from+2027-09-01%3B+1522.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **D** | 1.365,29 € | 1.413,57 € | 1.452,20 € | +38,63 € | 524,86 € | 1.890,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=D&shown=1365.29+from+2026-09-01%3B+1413.57+from+2027-09-01%3B+1452.20+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **E** | 1.207,94 € | 1.252,20 € | 1.287,61 € | +35,41 € | 524,86 € | 1.732,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=E&shown=1207.94+from+2026-09-01%3B+1252.20+from+2027-09-01%3B+1287.61+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **F** | 1.081,01 € | 1.121,83 € | 1.154,49 € | +32,66 € | 517,03 € | 1.598,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=F&shown=1081.01+from+2026-09-01%3B+1121.83+from+2027-09-01%3B+1154.49+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -57,6 +59,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |

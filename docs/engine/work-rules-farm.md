@@ -19,6 +19,8 @@ Risultato:
 
 ## Giornate CISOA dell'operaio agricolo { #days-of-cisoa-of-a-farm-worker }
 
+La CISOA è la Cassa integrazione salariale degli operai agricoli.
+
 Per `WeatherStopEvent` e regola `farm_stop` (operai agricoli art. 64), ogni giornata intera riduce il mese di un ventiseiesimo. Il datore anticipa l'80% della paga giornaliera con i ratei delle mensilità aggiuntive, meno il 5,84%, senza massimale (L. 457/1972, D.Lgs. 148/2015 art. 18 c. 2). Aggiunge all'imponibile INPS il 10% della paga contrattuale, scatti inclusi. Il limite è 90 giorni annui: se `days_in_year` manca quando potresti superarlo, c'è `missing_fact`. `other_cause` indica una sospensione non meteorologica. Da luglio a dicembre 2026, per maltempo paga INPS, anche per tempi determinati e mezze giornate (messaggio INPS 2418/2026): il motore registra solo il 10%. INPS calcola l'80% sulla paga del mese precedente, `daily_pay_before` (media giornaliera senza ratei). Se manca, usa il mese corrente; nel mese di una nuova tabella segnala `missing_fact` `farm_stop_pay_before_unknown`.
 
 ## Infortunio del florovivaista { #injury-of-a-florovivaista }

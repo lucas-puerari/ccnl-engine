@@ -15,19 +15,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **Q** | 2.251,50 € | 2.322,33 € | +70,83 € | 541,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=Q&shown=2251.50+from+2026-11-01%3B+2322.33+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 2.048,42 € | 2.112,86 € | +64,44 € | 538,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=1&shown=2048.42+from+2026-11-01%3B+2112.86+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.783,53 € | 1.839,64 € | +56,11 € | 533,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=2&shown=1783.53+from+2026-11-01%3B+1839.64+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **3S** | 1.589,29 € | 1.639,29 € | +50,00 € | 529,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3S&shown=1589.29+from+2026-11-01%3B+1639.29+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.474,52 € | 1.520,91 € | +46,39 € | 528,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3&shown=1474.52+from+2026-11-01%3B+1520.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **4S** | 1.368,56 € | 1.411,62 € | +43,06 € | 525,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4S&shown=1368.56+from+2026-11-01%3B+1411.62+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.271,43 € | 1.311,43 € | +40,00 € | 524,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4&shown=1271.43+from+2026-11-01%3B+1311.43+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.147,80 € | 1.183,91 € | +36,11 € | 522,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=5&shown=1147.80+from+2026-11-01%3B+1183.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 882,93 € | 910,71 € | +27,78 € | 517,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=6&shown=882.93+from+2026-11-01%3B+910.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° novembre 2026 | Dal 1° marzo 2027 | Aumento dal 1° marzo 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q** | 2.251,50 € | 2.322,33 € | +70,83 € | 541,85 € | 2.793,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=Q&shown=2251.50+from+2026-11-01%3B+2322.33+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.048,42 € | 2.112,86 € | +64,44 € | 538,83 € | 2.587,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=1&shown=2048.42+from+2026-11-01%3B+2112.86+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.783,53 € | 1.839,64 € | +56,11 € | 533,85 € | 2.317,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=2&shown=1783.53+from+2026-11-01%3B+1839.64+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.589,29 € | 1.639,29 € | +50,00 € | 529,98 € | 2.119,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3S&shown=1589.29+from+2026-11-01%3B+1639.29+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.474,52 € | 1.520,91 € | +46,39 € | 528,28 € | 2.002,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=3&shown=1474.52+from+2026-11-01%3B+1520.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4S** | 1.368,56 € | 1.411,62 € | +43,06 € | 525,92 € | 1.894,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4S&shown=1368.56+from+2026-11-01%3B+1411.62+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.271,43 € | 1.311,43 € | +40,00 € | 524,49 € | 1.795,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=4&shown=1271.43+from+2026-11-01%3B+1311.43+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.147,80 € | 1.183,91 € | +36,11 € | 522,18 € | 1.669,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=5&shown=1147.80+from+2026-11-01%3B+1183.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 882,93 € | 910,71 € | +27,78 € | 517,25 € | 1.400,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=6&shown=882.93+from+2026-11-01%3B+910.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -67,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A1** | 3.054,52 € | 3.115,61 € | 3.177,92 € | +62,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=A1&shown=3054.52+from+2026-06-01%3B+3115.61+from+2027-06-01%3B+3177.92+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **B3** | 2.771,49 € | 2.826,92 € | 2.883,46 € | +56,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=B3&shown=2771.49+from+2026-06-01%3B+2826.92+from+2027-06-01%3B+2883.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C1** | 2.026,88 € | 2.067,42 € | 2.108,77 € | +41,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=C1&shown=2026.88+from+2026-06-01%3B+2067.42+from+2027-06-01%3B+2108.77+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.984,03 € | 2.023,71 € | 2.064,18 € | +40,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D2&shown=1984.03+from+2026-06-01%3B+2023.71+from+2027-06-01%3B+2064.18+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **D1** | 1.789,14 € | 1.824,92 € | 1.861,42 € | +36,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D1&shown=1789.14+from+2026-06-01%3B+1824.92+from+2027-06-01%3B+1861.42+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -72,6 +74,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 29 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -165,7 +178,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 6 | non ancora calcolata |
     | Straordinario (4 clausole) | Art. 7 | calcolata |
     | Straordinario | Art. 7 IV | non ancora calcolata |
-    | Straordinario | Art. 7 rows f) e m), PDF p. 100; art. 9, PDF p. 101 | calcolata |
+    | Straordinario | Art. 7 righe f) e m), PDF p. 100; art. 9, PDF p. 101 | calcolata |
     | Straordinario | Art. 8 2 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 4 calcolate"
@@ -296,7 +309,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
@@ -304,7 +317,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 95% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 85% del livello finale |
@@ -312,7 +325,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 20 | 30 | 95% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 24"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 85% del livello finale |
@@ -325,11 +338,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [metalmeccanica-cooperative: tabelle retributive (verbale-2026.pdf)](https://www.fiom-cgil.it/attachments/article/13099/verbale-di-incontro-23-giugno-2026-ipca-2025-cooperative-metalmeccaniche.pdf), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `cooperative_inps_rates_unverified`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/metalmeccanica-cooperative.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/metalmeccanica-cooperative.md): fonti, controlli e limiti.

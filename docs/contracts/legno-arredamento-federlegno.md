@@ -15,26 +15,28 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **AD3** | 2.685,16 € | 2.746,28 € | +61,12 € | 542,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD3&shown=2685.16+from+2026-09-01%3B+2746.28+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AD2** | 2.623,56 € | 2.683,22 € | +59,66 € | 542,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD2&shown=2623.56+from+2026-09-01%3B+2683.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AD1** | 2.496,99 € | 2.553,74 € | +56,75 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD1&shown=2496.99+from+2026-09-01%3B+2553.74+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AC5** | 2.371,09 € | 2.424,93 € | +53,84 € | 538,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC5&shown=2371.09+from+2026-09-01%3B+2424.93+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AC4** | 2.182,35 € | 2.231,83 € | +49,48 € | 535,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC4&shown=2182.35+from+2026-09-01%3B+2231.83+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AS4** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS4&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AC3** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC3&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AC2** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC2&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AS3** | 1.899,74 € | 1.942,67 € | +42,93 € | 531,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS3&shown=1899.74+from+2026-09-01%3B+1942.67+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AS2** | 1.804,61 € | 1.845,36 € | +40,75 € | 528,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS2&shown=1804.61+from+2026-09-01%3B+1845.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AC1** | 1.804,61 € | 1.845,36 € | +40,75 € | 528,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC1&shown=1804.61+from+2026-09-01%3B+1845.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AS1** | 1.728,95 € | 1.767,95 € | +39,00 € | 528,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS1&shown=1728.95+from+2026-09-01%3B+1767.95+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AE4** | 1.728,95 € | 1.767,95 € | +39,00 € | 528,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE4&shown=1728.95+from+2026-09-01%3B+1767.95+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AE3** | 1.634,62 € | 1.671,44 € | +36,82 € | 526,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE3&shown=1634.62+from+2026-09-01%3B+1671.44+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AE2** | 1.540,24 € | 1.574,87 € | +34,63 € | 525,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE2&shown=1540.24+from+2026-09-01%3B+1574.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **AE1** | 1.301,59 € | 1.330,69 € | +29,10 € | 522,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE1&shown=1301.59+from+2026-09-01%3B+1330.69+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° settembre 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° settembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **AD3** | 2.685,16 € | 2.746,28 € | +61,12 € | 542,24 € | 3.227,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD3&shown=2685.16+from+2026-09-01%3B+2746.28+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AD2** | 2.623,56 € | 2.683,22 € | +59,66 € | 542,24 € | 3.165,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD2&shown=2623.56+from+2026-09-01%3B+2683.22+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AD1** | 2.496,99 € | 2.553,74 € | +56,75 € | 540,08 € | 3.037,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AD1&shown=2496.99+from+2026-09-01%3B+2553.74+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AC5** | 2.371,09 € | 2.424,93 € | +53,84 € | 538,27 € | 2.909,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC5&shown=2371.09+from+2026-09-01%3B+2424.93+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AC4** | 2.182,35 € | 2.231,83 € | +49,48 € | 535,55 € | 2.717,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC4&shown=2182.35+from+2026-09-01%3B+2231.83+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AS4** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | 2.526,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS4&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AC3** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | 2.526,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC3&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AC2** | 1.993,55 € | 2.038,66 € | +45,11 € | 532,74 € | 2.526,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC2&shown=1993.55+from+2026-09-01%3B+2038.66+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AS3** | 1.899,74 € | 1.942,67 € | +42,93 € | 531,35 € | 2.431,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS3&shown=1899.74+from+2026-09-01%3B+1942.67+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AS2** | 1.804,61 € | 1.845,36 € | +40,75 € | 528,78 € | 2.333,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS2&shown=1804.61+from+2026-09-01%3B+1845.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AC1** | 1.804,61 € | 1.845,36 € | +40,75 € | 528,78 € | 2.333,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AC1&shown=1804.61+from+2026-09-01%3B+1845.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AS1** | 1.728,95 € | 1.767,95 € | +39,00 € | 528,09 € | 2.257,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AS1&shown=1728.95+from+2026-09-01%3B+1767.95+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AE4** | 1.728,95 € | 1.767,95 € | +39,00 € | 528,09 € | 2.257,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE4&shown=1728.95+from+2026-09-01%3B+1767.95+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AE3** | 1.634,62 € | 1.671,44 € | +36,82 € | 526,86 € | 2.161,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE3&shown=1634.62+from+2026-09-01%3B+1671.44+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AE2** | 1.540,24 € | 1.574,87 € | +34,63 € | 525,12 € | 2.065,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE2&shown=1540.24+from+2026-09-01%3B+1574.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **AE1** | 1.301,59 € | 1.330,69 € | +29,10 € | 522,49 € | 1.824,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE1&shown=1301.59+from+2026-09-01%3B+1330.69+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -82,15 +84,26 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 29 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aumento dei minimi retributivi | Trattamento economico | non ancora calcolata |
-    | Aumento dei minimi tabellari | 2017 wage increase | non ancora calcolata |
+    | Aumento dei minimi tabellari | nel testo | non ancora calcolata |
     | Elemento di garanzia retributiva (2 clausole) | Art. 39.2 | non ancora calcolata |
     | Elemento perequativo | Art. 39 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 37 | non ancora calcolata |
-    | Minimi tabellari 2017 | 2017 wage tabella | non ancora calcolata |
+    | Minimi tabellari 2017 | nel testo | non ancora calcolata |
     | Minimo tabellare | Art. 112 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 112 | non ancora calcolata |
     | Minimo tabellare | Art. 22 | non ancora calcolata |
@@ -125,7 +138,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 33 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Anzianità pregressa degli apprendisti | General apprenticeship | non ancora calcolata |
+    | Anzianità pregressa degli apprendisti | nel testo | non ancora calcolata |
     | Apprendistato | Apprendistato, norma generale | calcolata |
     | Apprendistato | Art. 121 | non ancora calcolata |
     | Apprendistato (2 clausole) | Art. 122 | non ancora calcolata |
@@ -148,8 +161,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Mansioni superiori (2 clausole) | Art. 68 | calcolata |
     | Mansioni superiori | Art. 86 | calcolata |
     | Progressione dell'apprendista professionalizzante | Part VII | calcolata |
-    | Retribuzione apprendistato di alta formazione | Advanced apprenticeship | non ancora calcolata |
-    | Retribuzione apprendistato per qualifica | Qualification apprenticeship | non ancora calcolata |
+    | Retribuzione apprendistato di alta formazione | nel testo | non ancora calcolata |
+    | Retribuzione apprendistato per qualifica | nel testo | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -178,7 +191,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione per fermo breve | Art. 105 | non ancora calcolata |
     | Retribuzione per fermo breve | Art. 67 | non ancora calcolata |
     | Retribuzione per fermo breve | Art. 88 | non ancora calcolata |
-    | Soglia di flessibilità per straordinari | Art. 19 flexibility | non ancora calcolata |
+    | Soglia di flessibilità per straordinari | Art. 19 | non ancora calcolata |
     | Straordinario | Art. 18 | non ancora calcolata |
     | Straordinario | Art. 22 | non ancora calcolata |
     | Straordinario | Art. 27 | calcolata, lettura da confermare |
@@ -337,7 +350,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenuta per sanzione disciplinare | Art. 79 | non ancora calcolata |
     | Trattenuta per sanzione disciplinare | Art. 98 | non ancora calcolata |
     | Trattenuta sindacale dell’1% | Art. 5 | calcolata, lettura da confermare |
-    | Trattenuta sindacale mensile | Art. 5 union dues | non ancora calcolata |
+    | Trattenuta sindacale mensile | Art. 5 | non ancora calcolata |
     | Trattenute sindacali | Art. 5 | non ancora calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
@@ -349,7 +362,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 82 | calcolata |
     | Preavviso | Art. 85 | non ancora calcolata |
     | Preavviso | Art. 99 | calcolata |
-    | Preavviso apprendisti al livello attuale | General apprenticeship | non ancora calcolata |
+    | Preavviso apprendisti al livello attuale | nel testo | non ancora calcolata |
     | Premio di risultato e TFR | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 100 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 117 | non ancora calcolata |

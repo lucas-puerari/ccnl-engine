@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **9Q** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9Q&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **9** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 2.101,93 € | 2.153,28 € | 2.195,29 € | +42,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=4&shown=2101.93+from+2026-06-01%3B+2153.28+from+2027-06-01%3B+2195.29+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **3** | 2.013,98 € | 2.063,18 € | 2.103,44 € | +40,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=3&shown=2013.98+from+2026-06-01%3B+2063.18+from+2027-06-01%3B+2103.44+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **2** | 1.816,13 € | 1.860,50 € | 1.896,80 € | +36,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=2&shown=1816.13+from+2026-06-01%3B+1860.50+from+2027-06-01%3B+1896.80+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -67,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 55 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -169,7 +182,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 26 | non ancora calcolata |
     | Straordinario | Art. 27 | calcolata, lettura da confermare |
     | Straordinario (4 clausole) | Art. 27 | non ancora calcolata |
-    | Straordinario | Art. 27 rows f) e m), PDF pp. 135-136; art. 29, PDF p. 138 | calcolata |
+    | Straordinario | Art. 27 righe f) e m), PDF pp. 135-136; art. 29, PDF p. 138 | calcolata |
     | Straordinario | Art. 4 D - Lavoro supplementare | non ancora calcolata |
     | Straordinario | Art. 4 D - Norme particolari | non ancora calcolata |
 
@@ -180,7 +193,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività (3 clausole) | Art. 29 | calcolata, lettura da confermare |
     | Domeniche e festività (3 clausole) | Art. 29 | non ancora calcolata |
     | Domeniche e festività | Art. 29 - Festività | calcolata, lettura da confermare |
-    | Lavoro domenicale | Art. 27 row d), PDF p. 135 | calcolata |
+    | Lavoro domenicale | Art. 27 riga d), PDF p. 135 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 38 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -335,11 +348,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Metalmeccanici CONFIMI — Tabelle 2026-2028 (consulentidellavoro.ts.it, agosto 2026)](https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028); [metalmeccanico-confimi-pmi: rinnovo-2026.pdf](https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf), p. 3.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `overtime_shift_column`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/metalmeccanico-confimi-pmi.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/metalmeccanico-confimi-pmi.md): fonti, controlli e limiti.

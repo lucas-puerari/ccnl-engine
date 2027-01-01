@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.319,03 € | 2.434,74 € | +115,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=Q&shown=2319.03+from+2026-04-01%3B+2434.74+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.992,60 € | 2.086,89 € | +94,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=1&shown=1992.60+from+2026-04-01%3B+2086.89+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
@@ -21,6 +21,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.468,88 € | 1.528,88 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=4&shown=1468.88+from+2026-04-01%3B+1528.88+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.393,87 € | 1.450,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=5&shown=1393.87+from+2026-04-01%3B+1450.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.293,87 € | 1.350,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=6&shown=1293.87+from+2026-04-01%3B+1350.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -73,7 +86,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 34, produttori/esattori subordinati [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Minimo tabellare | Art. 56 c. 3 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Minimo tabellare | GPG, PDF p. 2; 2013 art. 31, PDF p. 39 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Minimo tabellare | VIGILANZA PRIVATA, Paga Conglobata 01/06/23, p. 38; 2024 replacement p. 2 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
+    | Minimo tabellare | p. 38 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
 
 ??? note "Scatti e premi di anzianità: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -96,12 +109,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Quattordicesima | Art. 117 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Tredicesima | Art. 117; art. 108 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Una tantum contrattuale | Art. 142 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
-    | Una tantum contrattuale | UNA TANTUM GPG; one-off 2 dicembre 2024, clauses 2-6 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
+    | Una tantum contrattuale | nel testo [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
 
 ??? note "Orario, straordinari e turni: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Banca ore | Arts. 81-82 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Banca ore | Artt. 81-82 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Lavoro notturno | Art. 108 tabella [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Lavoro notturno | Art. 108, tabella [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Pausa retribuita | Art. 74 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
@@ -127,7 +140,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Aspettativa non retribuita | 2023 Art. ... - Norma generale [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Aspettativa non retribuita | Art. 125 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Aspettativa per cariche elettive | 2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Assenze non retribuite (2 clausole) | Arts. 113 e 115 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Assenze non retribuite (2 clausole) | Artt. 113 e 115 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Congedo per assistenza a tossicodipendenti | 2023 Congedo per tossicodipendenza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo per violenza di genere (2 clausole) | 2023 Congedi violenza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Ferie | Art. 132, Malattia del bimbo tabella, PDF p. 93 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
@@ -140,7 +153,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per studio | Art. 93 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Permessi retribuiti | Art. 121 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Permessi retribuiti | Art. 84 B [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
-    | Permessi retribuiti | Arts. 76, 84 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Permessi retribuiti | Artt. 76, 84 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Permessi sindacali retribuiti | 2023 Art. ... - Permessi sindacali retribuiti (2)-(5), PDF p. 4 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi sindacali retribuiti | 2023 Art. ... - Permessi sindacali retribuiti, PDF p. 4 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi sindacali retribuiti | 2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
@@ -165,7 +178,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo familiare non retribuito | Art. 98, p. 68 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Congedo matrimoniale | 2023 Congedo matrimonio [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo parentale | 2023 Congedo parentale [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
-    | Congedo parentale | 2023 Congedo parentale, (1)(d) e second (4), PDF p. 41 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
+    | Congedo parentale | 2023 PDF p. 41 [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Congedo per malattia del figlio | 2023 Congedo malattia figlio [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi legge 104 | 2023 Permessi handicap [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
     | Permessi legge 104 | 2023 testi condivisi, Art. Congedi e permessi handicap [↗](https://www.cnel.it/Archivio-Contratti) | calcolata |
@@ -215,7 +228,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 129 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Preavviso (3 clausole) | Art. 139 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Recesso per giusta causa | Art. 138 - Recesso, p. 96 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
-    | Recesso per giusta causa | Arts. 138-139, PDF p. 96 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
+    | Recesso per giusta causa | Artt. 138-139, PDF p. 96 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Sospensione per perdita patente | Art. 120 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
@@ -252,11 +265,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf](https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `terziario_tax_sector_unverified`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/vigilanza-privata-assiv.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/vigilanza-privata-assiv.md): fonti, controlli e limiti.

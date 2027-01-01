@@ -12,19 +12,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **9** | 3.124,30 € | 3.186,90 € | 3.263,42 € | +76,52 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=9&shown=3124.30+from+2026-06-01%3B+3186.90+from+2027-06-01%3B+3263.42+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **8** | 2.809,37 € | 2.865,66 € | 2.934,46 € | +68,80 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=8&shown=2809.37+from+2026-06-01%3B+2865.66+from+2027-06-01%3B+2934.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **7** | 2.583,36 € | 2.635,12 € | 2.698,38 € | +63,26 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=7&shown=2583.36+from+2026-06-01%3B+2635.12+from+2027-06-01%3B+2698.38+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 2.407,97 € | 2.456,22 € | 2.515,19 € | +58,97 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=6&shown=2407.97+from+2026-06-01%3B+2456.22+from+2027-06-01%3B+2515.19+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 2.245,87 € | 2.290,87 € | 2.345,87 € | +55,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=5&shown=2245.87+from+2026-06-01%3B+2290.87+from+2027-06-01%3B+2345.87+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 2.096,58 € | 2.138,59 € | 2.189,93 € | +51,34 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=4&shown=2096.58+from+2026-06-01%3B+2138.59+from+2027-06-01%3B+2189.93+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 2.009,48 € | 2.049,75 € | 2.098,96 € | +49,21 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=3&shown=2009.48+from+2026-06-01%3B+2049.75+from+2027-06-01%3B+2098.96+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.811,11 € | 1.847,40 € | 1.891,75 € | +44,35 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=2&shown=1811.11+from+2026-06-01%3B+1847.40+from+2027-06-01%3B+1891.75+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.639,96 € | 1.672,82 € | 1.712,98 € | +40,16 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=1&shown=1639.96+from+2026-06-01%3B+1672.82+from+2027-06-01%3B+1712.98+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° giugno 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **9** | 3.124,30 € | 3.186,90 € | 3.263,42 € | +76,52 € | 10,33 € | 3.134,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=9&shown=3124.30+from+2026-06-01%3B+3186.90+from+2027-06-01%3B+3263.42+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 2.809,37 € | 2.865,66 € | 2.934,46 € | +68,80 € | 10,33 € | 2.819,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=8&shown=2809.37+from+2026-06-01%3B+2865.66+from+2027-06-01%3B+2934.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 2.583,36 € | 2.635,12 € | 2.698,38 € | +63,26 € | 10,33 € | 2.593,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=7&shown=2583.36+from+2026-06-01%3B+2635.12+from+2027-06-01%3B+2698.38+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.407,97 € | 2.456,22 € | 2.515,19 € | +58,97 € | 10,33 € | 2.418,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=6&shown=2407.97+from+2026-06-01%3B+2456.22+from+2027-06-01%3B+2515.19+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 2.245,87 € | 2.290,87 € | 2.345,87 € | +55,00 € | 10,33 € | 2.256,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=5&shown=2245.87+from+2026-06-01%3B+2290.87+from+2027-06-01%3B+2345.87+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 2.096,58 € | 2.138,59 € | 2.189,93 € | +51,34 € | 10,33 € | 2.106,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=4&shown=2096.58+from+2026-06-01%3B+2138.59+from+2027-06-01%3B+2189.93+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 2.009,48 € | 2.049,75 € | 2.098,96 € | +49,21 € | 10,33 € | 2.019,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=3&shown=2009.48+from+2026-06-01%3B+2049.75+from+2027-06-01%3B+2098.96+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.811,11 € | 1.847,40 € | 1.891,75 € | +44,35 € | 10,33 € | 1.821,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=2&shown=1811.11+from+2026-06-01%3B+1847.40+from+2027-06-01%3B+1891.75+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.639,96 € | 1.672,82 € | 1.712,98 € | +40,16 € | 10,33 € | 1.650,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=1&shown=1639.96+from+2026-06-01%3B+1672.82+from+2027-06-01%3B+1712.98+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -73,6 +75,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 30 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -96,9 +109,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Verbale del 19 giugno 2025 | calcolata |
     | Minimo tabellare | Verbale dell'11 giugno 2024 | calcolata |
     | Retribuzione a cottimo | Art. 14, p. 86 | non cambia la busta paga |
-    | Retribuzione a cottimo | Art. 37 point 17, p. 111 | non cambia la busta paga |
-    | Retribuzione a cottimo (2 clausole) | Art. 37 point 2, p. 109 | calcolata |
-    | Retribuzione a cottimo | Art. 37 points 10 e 19, pp. 110-112 | calcolata |
+    | Retribuzione a cottimo | Art. 37 punti 10 e 19, pp. 110-112 | calcolata |
+    | Retribuzione a cottimo | Art. 37 punto 17, p. 111 | non cambia la busta paga |
+    | Retribuzione a cottimo (2 clausole) | Art. 37 punto 2, p. 109 | calcolata |
     | Retribuzione a cottimo | Art. 54, p. 133, art. 55, p. 138 e art. 57, p. 140 | calcolata |
     | Superminimo aziendale | Allegato 8, p. 227 | non cambia la busta paga |
     | Trattamento economico di miglior favore | Art. 89, p. 179 | non cambia la busta paga |
@@ -147,7 +160,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Orario, straordinari e turni: 15 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Art. 29, p. 101 row b) | calcolata |
+    | Lavoro notturno | Art. 29, p. 101 riga b) | calcolata |
     | Orario flessibile | Art. 23, p. 94 | calcolata |
     | Pausa retribuita | Art. 20, p. 91 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 28, p. 99 | calcolata |
@@ -155,10 +168,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Reperibilità | Verbale del 17 giugno 2026 | calcolata |
     | Reperibilità | Verbale del 19 giugno 2025 | calcolata |
     | Reperibilità | Verbale dell'11 giugno 2024 | calcolata |
-    | Reperibilità | Verbali of 2024-2026 | calcolata |
+    | Reperibilità | nel testo | calcolata |
     | Straordinario | Art. 15, pp. 86-87 | calcolata |
-    | Straordinario | Art. 29 rows f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
-    | Straordinario | Art. 29, p. 101 row a) | calcolata |
+    | Straordinario | Art. 29 righe f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
+    | Straordinario | Art. 29, p. 101 riga a) | calcolata |
     | Straordinario | Art. 29, p. 102; 2021 p. 10 | calcolata |
     | Straordinario | Art. 31, p. 103 | calcolata |
 
@@ -169,13 +182,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività (2 clausole) | Art. 32 | calcolata |
     | Domeniche e festività | Art. 32, p. 105; 2026 p. 20 | calcolata |
     | Domeniche e festività | Art. 32, pp. 104-105 | calcolata |
-    | Lavoro domenicale | Art. 29 row d), PDF p. 101 | calcolata |
+    | Lavoro domenicale | Art. 29 riga d), PDF p. 101 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 28 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 18, p. 89 | non cambia la busta paga |
-    | Aspettativa non retribuita | Arts. 63 e 65, pp. 152-154 | non cambia la busta paga |
+    | Aspettativa non retribuita | Artt. 63 e 65, pp. 152-154 | non cambia la busta paga |
     | Ferie | Art. 10 bis, p. 51 | calcolata |
     | Ferie | Art. 15, p. 87 | calcolata |
     | Ferie | Art. 33, norme transitorie, p. 107 | non cambia la busta paga |
@@ -198,7 +211,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 79, p. 175 | non cambia la busta paga |
     | Permessi retribuiti | Art. 84, p. 176 | non cambia la busta paga |
     | Permessi retribuiti | Art. 85, p. 177 | non cambia la busta paga |
-    | Permessi retribuiti | Arts. 61 e 62, pp. 149-150 | non cambia la busta paga |
+    | Permessi retribuiti | Artt. 61 e 62, pp. 149-150 | non cambia la busta paga |
     | Permessi retribuiti | allegato accordo del 20 settembre 2011, pp. 273-274 | non cambia la busta paga |
     | Richiamo alle armi | Art. 59, p. 143 | calcolata |
 
@@ -214,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 55, p. 139 | calcolata |
     | Malattia | Art. 55, pp. 136-138 | calcolata |
     | Malattia | Art. 7 XI a), p. 43 | calcolata |
-    | Malattia | Arts. 3 e 55, pp. 29 e 136-139 | calcolata |
+    | Malattia | Artt. 3 e 55, pp. 29 e 136-139 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -240,7 +253,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Verbale del 17 giugno 2026 | calcolata |
     | Indennità di trasferta | Verbale del 19 giugno 2025 | calcolata |
     | Indennità di trasferta | Verbale dell'11 giugno 2024 | calcolata |
-    | Indennità di trasferta | Verbali of 2024-2026 | calcolata |
+    | Indennità di trasferta | nel testo | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -256,8 +269,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Enti bilaterali | Allegato 13, p. 242 | non cambia la busta paga |
     | Enti bilaterali | Allegato 13, p. 243 | calcolata |
     | Enti bilaterali | Allegato 13, pp. 242-243 | calcolata |
-    | Enti bilaterali | Art. 53, p. 131 | calcolata |
-    | Enti bilaterali | Art. 53, p. 131; EBM contribution sheet | calcolata |
+    | Enti bilaterali (2 clausole) | Art. 53, p. 131 | calcolata |
     | Fondo sanitario (2 clausole) | Art. 51, 2026 p. 22 | calcolata |
     | Fondo sanitario | Art. 51, p. 125 | calcolata |
     | Fondo sanitario | Art. 51, p. 125 | non cambia la busta paga |
@@ -277,8 +289,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute sindacali | Art. 86, p. 177 | calcolata |
     | Trattenute sindacali | Art. 86, pp. 177-178 | calcolata |
     | Trattenute sindacali (2 clausole) | Art. 88, p. 178 | non cambia la busta paga |
-    | Trattenute sindacali | Declaration of Fim, Fiom e Uilm, 2026 pp. 39-40 | calcolata |
-    | Trattenute sindacali | Notice to the workers, 2026 p. 40 | calcolata |
+    | Trattenute sindacali | p. 40 | calcolata |
+    | Trattenute sindacali | pp. 39-40 | calcolata |
     | Trattenute sulla retribuzione | Art. 70, p. 164 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 17 clausole, 9 calcolate"
@@ -330,23 +342,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf), p. 5.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `elemento_perequativo`: chiuso con una nostra scelta
-    - `standby_and_travel`: chiuso con una fonte
-    - `ordinary_hours_premiums`: chiuso con una fonte
-    - `sunday_holiday_and_ex_operai`: chiuso con una nostra scelta
-    - `six_day_leave`: chiuso con una fonte
-    - `sickness_rules`: chiuso con una fonte
-    - `child_sickness_and_oncological_permits`: chiuso con una fonte
-    - `apprentice_seniority_credit`: chiuso con una nostra scelta
-    - `par_sector_shift_and_renewal_hours`: chiuso con una nostra scelta
-    - `par_conto_ore_payout`: chiuso con una nostra scelta
-    - `flexibility_and_hours_bank`: chiuso con una fonte
-    - `holiday_outside_calendar`: chiuso con una fonte
-    - `par_2027_large_units`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/metalmeccanico-confapi.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/metalmeccanico-confapi.md): fonti, controlli e limiti.

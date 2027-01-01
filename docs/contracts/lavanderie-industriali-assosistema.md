@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Aumento dal 1° ottobre 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **D2** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=D2&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 | **C3** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=C3&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
@@ -28,8 +28,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **A2** | 1.786,94 € | 1.832,57 € | 1.887,33 € | +54,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=A2&shown=1786.94+from+2026-12-01%3B+1832.57+from+2027-10-01%3B+1887.33+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.579,32 € | 1.619,00 € | 1.666,62 € | +47,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=A1&shown=1579.32+from+2026-12-01%3B+1619.00+from+2027-10-01%3B+1666.62+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: settore sanitario"
-    | Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Aumento dal 1° ottobre 2028 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **D2** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=D2&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **C3** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=C3&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
@@ -41,6 +43,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **A3** | 1.882,49 € | 1.931,30 € | 1.989,87 € | +58,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A3&shown=1882.49+from+2026-12-01%3B+1931.30+from+2027-10-01%3B+1989.87+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 1.786,94 € | 1.832,57 € | 1.887,33 € | +54,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A2&shown=1786.94+from+2026-12-01%3B+1832.57+from+2027-10-01%3B+1887.33+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **A1** | 1.579,32 € | 1.619,00 € | 1.666,62 € | +47,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A1&shown=1579.32+from+2026-12-01%3B+1619.00+from+2027-10-01%3B+1666.62+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -81,6 +85,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 28 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -318,11 +333,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)](https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf), p. 11.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `tranches_2027_2028_rounding`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/lavanderie-industriali-assosistema.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/lavanderie-industriali-assosistema.md): fonti, controlli e limiti.

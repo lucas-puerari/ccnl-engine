@@ -49,7 +49,7 @@ Il primo calcolo carica CCNL e anno fiscale necessari; i seguenti usano le cache
 
 ## Arrotondamenti { #rounding }
 
-Gli importi sono `Decimal`, mai `float`. Il motore arrotonda ogni risultato monetario (aliquota per imponibile, scaglione, proporzione) al centesimo, metà per eccesso, quando lo calcola. Non arrotonda di nuovo le somme. Il netto non viene arrotondato all'euro: l'arrotondamento netto in busta è esterno (vedi [Ambito e tolleranze](../trust/what-is-verified.md)).
+Gli importi sono `Decimal`, mai `float`. Il motore arrotonda ogni risultato monetario (aliquota per imponibile, scaglione, proporzione) al centesimo, metà per eccesso, quando lo calcola. Non arrotonda di nuovo le somme. Il netto non viene arrotondato all'euro: l'arrotondamento netto in busta è esterno (vedi [Tolleranze](../trust/comparing-payroll-results.md#tolerance)).
 
 ## Cosa conservare { #what-to-persist }
 

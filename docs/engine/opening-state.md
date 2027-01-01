@@ -9,14 +9,14 @@ Ogni cedolino parte dallo stato iniziale per l'IRPEF progressiva dell'anno fisca
 Il motore verifica il contenuto dello stato, non solo se hai passato il campo. Segnala il blocco `missing_fact opening_state` (anomalia `opening_state_unknown`, stato `incomplete`) nei seguenti casi:
 
 * Manca un mese ordinario precedente nell'anno di competenza, da gennaio o dall'inizio del rapporto. `PeriodState.zero()` su giugno, per un assunto a gennaio, perde gennaio fino a maggio anche se passato esplicitamente invece che come default di `PeriodInput.opening_state`.
-* Il rapporto è iniziato prima dell'anno di competenza, oppure `Employment.employment_period` non è specificato, e lo stato non contiene nulla dell'anno fiscale precedente: né cedolini chiusi, né limite dell'anno, né obblighi. Gennaio da zero perderebbe addizionali e recuperi del 2025.
+* Il rapporto è iniziato prima dell'anno di competenza, oppure `Employment.employment_period` non è specificato, e lo stato non contiene nulla dell'anno fiscale precedente: né cedolini chiusi, né dati di cassa (progressivi, limiti usati, obblighi; un solo debito di netto non conta). Gennaio da zero perderebbe addizionali e recuperi del 2025.
 * Lo stato discende da un cedolino senza storico, o dal conguaglio di un sostituto d'imposta calcolato senza `regione` o `comune_belfiore`. Quel conguaglio non determina le addizionali annuali: non trattiene saldo, non apre rate o acconto comunale dell'anno dopo e perde l'acconto pregresso. `PeriodState.history_known` diventa `False` nello stato di chiusura e dopo `close_tax_year()`. I cedolini successivi restano bloccati finché non ricalcoli la catena con i dati mancanti.
 
 Un cedolino dovuto ma non calcolabile perché il bundle non ha regole salariali alla sua data (`uncovered_runs`, blocco annuale `run_not_computed`) non produce saldi. Ogni stato di chiusura lo conserva in `PeriodState.uncomputed_runs`. Il blocco riguarda i cedolini successivi, che perdono i progressivi, e il conguaglio anche se il cedolino mancante è successivo: se mancano le tabelle di dicembre e della tredicesima, il conguaglio di novembre è bloccato.
 
 Ogni cedolino bloccato chiude con `history_known` a `False`; `close_tax_year()` conserva entrambi i campi e il blocco continua nell'anno successivo. Lo stato conserva autonomamente i cedolini omessi: dopo `stored_state_to_json(stored_closing_state(result))` e `stored_state_from_json(text).state`, anche un `calculate_period` senza indicazione dei cedolini mancanti si blocca. Ricalcola la catena con un bundle completo oppure usa `import_opening_balances()` per ripartire senza cedolini non calcolati.
 
-`PeriodState.zero()` è un dato valido solo per il primo cedolino di un rapporto con data iniziale indicata nello stesso mese. Vale anche per il primo pagamento di `CompetenceYearPlan` o `TaxYearPlan` con `opening_state=None`. Se il rapporto è iniziato in un anno precedente, usa `close_tax_year()` dell'anno prima o importa i saldi. Uno stato creato a mano con `PeriodState(...)` dichiara lo storico che hai costruito.
+`PeriodState.zero()` è un dato valido solo per il primo cedolino di un rapporto con data iniziale indicata nello stesso mese. Vale anche per il primo pagamento di `CompetenceYearPlan` o `TaxYearPlan` con `opening_state=None`. Se il rapporto è iniziato in un anno precedente, usa `close_tax_year()` dell'anno prima o importa i saldi con `OpeningBalances` e `import_opening_balances()` (vedi [Saldi di un altro fornitore](#balances-from-a-previous-provider)).
 
 ## Imponibile INPS di altri rapporti { #inps-base-of-other-employments }
 
@@ -109,6 +109,8 @@ L'esempio completo è in `docs/examples/takeover/example.py`: salva lo stato imp
 ```python
 --8<-- "docs/examples/takeover/example.py"
 ```
+
+Per importare un recupero di un credito avviato nel 2026 e ancora aperto, passalo in `recoveries`.
 
 ```python
 from decimal import Decimal
