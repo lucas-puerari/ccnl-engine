@@ -162,3 +162,30 @@ def test_the_notice_within_the_probation_of_an_apprentice(
     assert rules is not None
     own = rules.probation_notice
     assert (None if own is None else own.days) == days
+
+
+def test_a_dismissal_at_the_end_of_training_takes_the_months_of_the_ccnl() -> None:
+    """ABI: one month from 1 April, so to 30 April."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.notice is not None
+    terms = cast(
+        "NoticeTerms",
+        SimpleNamespace(
+            rules=work.notice,
+            training_ended_on=_END,
+            level="3A1",
+            week_days=None,
+            holidays=None,
+            absences=(),
+        ),
+    )
+
+    period = apprentice_end_period(
+        NoticeIndemnityEvent(date(2026, 3, 10)), terms, _D, _END
+    )
+
+    assert period is not None
+    assert (period.first_day, period.last_day) == (date(2026, 4, 1), date(2026, 4, 30))
+    assert (period.band.levels, period.band.causes) == (("3A1",), (_D,))
+    assert (period.band.months, period.band.days) == (1, 0)

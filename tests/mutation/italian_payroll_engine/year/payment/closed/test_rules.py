@@ -44,3 +44,48 @@ def test_changed_payment_date_of_closed_run_is_rejected() -> None:
     )
     with pytest.raises(InvalidInputError):
         check_closed_payments((moved,), opening)
+
+
+def test_an_unchanged_closed_run_does_not_end_the_check() -> None:
+    """Both closed: January as paid, February moved, which is refused."""
+    january, february = prepare_year(
+        year(commercio_l4()), bundled_repository()
+    ).payments[:2]
+    opening = fresh_tax_year(2026)
+    opening = replace(
+        opening,
+        cash=replace(opening.cash, payments=(january.payment, february.payment)),
+        accrual=replace(
+            opening.accrual,
+            competence_runs=(january.payment.run_id, february.payment.run_id),
+        ),
+    )
+    moved = replace(
+        february,
+        payment=replace(february.payment, payment_date=date(2026, 2, 1)),
+    )
+
+    with pytest.raises(InvalidInputError):
+        check_closed_payments((january, moved), opening)
+
+
+def test_a_run_closed_in_an_earlier_tax_year_does_not_end_the_check() -> None:
+    """In a 2027 state, January paid in 2026 is passed; February in 2027 is not."""
+    january, february = prepare_year(
+        year(commercio_l4()), bundled_repository()
+    ).payments[:2]
+    later = replace(
+        february,
+        payment=replace(february.payment, payment_date=date(2027, 2, 26)),
+    )
+    opening = fresh_tax_year(2027)
+    opening = replace(
+        opening,
+        accrual=replace(
+            opening.accrual,
+            competence_runs=(january.payment.run_id, later.payment.run_id),
+        ),
+    )
+
+    with pytest.raises(InvalidInputError):
+        check_closed_payments((january, later), opening)

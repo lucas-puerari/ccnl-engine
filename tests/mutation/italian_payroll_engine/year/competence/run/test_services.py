@@ -7,12 +7,16 @@ from datetime import date
 from decimal import Decimal
 from unittest.mock import patch
 
+import pytest
+
 from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
@@ -252,3 +256,16 @@ def test_year_carries_contractual_reduced_pay_shares() -> None:
         plan, _CALENDAR, ccnl=load_ccnl("istruzione-ricerca-aran")
     )
     assert result.reduced_pay_days[day] == Decimal("0.5")
+
+
+def test_an_employment_with_no_day_in_the_year_has_no_run_to_compute() -> None:
+    """Employed in 2025 only: the 2026 calendar has no run of it."""
+    calendar = standard_calendar(
+        load_ccnl("commercio-confcommercio"), 2026, date(2026, 1, 1)
+    )
+    ended = EmploymentPeriod(date(2025, 1, 1), date(2025, 12, 31))
+
+    with pytest.raises(InvalidInputError) as raised:
+        services.select_runs(calendar, ended)
+
+    assert raised.value.feature == "employment_facts"

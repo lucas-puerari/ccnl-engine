@@ -13,12 +13,14 @@ from datetime import date
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.fund.contractual.deferral.models import ContributionDeferral
 from italian_payroll_engine.fund.contractual.deferral.rules import (
     counted_months,
     deferral_issue,
+    deferred_ratei,
     new_hire,
 )
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
@@ -165,3 +167,43 @@ def test_a_known_history_or_no_clause_has_no_notice() -> None:
     assert deferral_issue(_ctx(paid_before=False)) is None
     assert deferral_issue(_ctx(paid_before=True)) is None
     assert deferral_issue(_ctx(hired_on=date(2025, 9, 30))) is None
+
+
+def test_the_ratei_paid_while_waiting_follow_the_fraction_rule_of_the_ccnl() -> None:
+    """Edilizia ANCE impiegati hired 16 April 2026, July run (the fourth month).
+
+    Only the quattordicesima of June (July to June) was paid since the hire.
+    April has 15 days, which the deferral counts but art. 63-64 do not (a
+    month counts with more than 15 days): May and June, 2 ratei.
+    """
+    assert _ratei(date(2026, 4, 16), (2026, 7)) == 2
+
+
+def test_the_ratei_of_every_extra_month_paid_since_the_hire_add_up() -> None:
+    """Hired 16 April 2026, read in January 2027.
+
+    The quattordicesima of June 2026 holds May and June (2 ratei), the
+    tredicesima of December 2026 May to December (8): 10 ratei.
+    """
+    assert _ratei(date(2026, 4, 16), (2027, 1)) == 10
+
+
+def _ratei(hired_on: date, month: tuple[int, int]) -> int:
+    """Return the deferred ratei of an Edilizia ANCE impiegato of level 3.
+
+    Returns:
+        The ratei at the run of ``month``.
+    """
+    request = SimpleNamespace(
+        employment_period=EmploymentPeriod(started_on=hired_on),
+        level_code="3",
+        category=None,
+        period_id=SimpleNamespace(year=month[0], month=month[1]),
+    )
+    contract = SimpleNamespace(
+        ccnl=load_ccnl("edilizia-ance-impiegati"),
+        tctx=SimpleNamespace(competence=date(month[0], month[1], 1)),
+    )
+    return deferred_ratei(
+        cast("RunContext", SimpleNamespace(contract=contract, request=request))
+    )

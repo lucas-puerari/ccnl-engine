@@ -2,7 +2,11 @@
 
 import pytest
 
-from italian_payroll_engine.apprenticeship.ladder.rules import _group_level, pay_level
+from italian_payroll_engine.apprenticeship.ladder.rules import (
+    _group_level,
+    pay_level,
+    track_level,
+)
 from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
 )
@@ -54,3 +58,16 @@ def test_lowest_group_reports_no_track_for_the_agreement() -> None:
     assert error.feature == "apprenticeship"
     assert error.ruleset == "chimica-farmaceutica-federchimica"
     assert error.remediation == "Use a destination level above the lowest group."
+
+
+def test_a_track_with_a_ladder_counts_the_levels_on_it() -> None:
+    """Bonifica area B: two steps under B128_clerk on C118, C127, B128_clerk."""
+    ccnl = load_ccnl("consorzi-di-bonifica-snebi")
+    track = ccnl.apprenticeship_track_named("area_b_executive_b128")
+    assert isinstance(track, ApprenticeshipUnderClassification)
+
+    level = track_level(
+        ccnl, track, ccnl.level_by_code("B128_clerk"), 2, WorkerCategory.IMPIEGATO
+    )
+
+    assert level == ccnl.level_by_code("C118")

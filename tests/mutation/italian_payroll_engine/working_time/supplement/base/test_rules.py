@@ -111,3 +111,24 @@ def test_a_band_on_the_overtime_hour_holds_the_extra_month() -> None:
     assert base is not None
     assert base.monthly == Decimal(1690)
     assert base.rate == Decimal(1690) / Decimal(156)
+
+
+def test_a_band_with_its_own_shift_divisor_divides_the_month_by_it() -> None:
+    """Comunicazione artigianato, night shift: 1,560 a month over 156 is 10."""
+    ccnl = "comunicazione-artigianato-confartigianato"
+    event = NightShiftEvent(_DAY, hours=Decimal(8))
+
+    base = band_base(
+        event,
+        "field",
+        "night_work",
+        _band(ccnl, "U_NIGHT_SHIFT_7"),
+        _terms(ccnl, 1560),
+    )
+
+    assert base is not None
+    assert (base.monthly, base.divisor, base.rate) == (
+        Decimal(1560),
+        Decimal(156),
+        Decimal(10),
+    )

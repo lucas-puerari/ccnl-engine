@@ -264,3 +264,21 @@ def test_the_ferie_alone_read_the_average() -> None:
     check_commission(ccnl, request)
     assert field_of(ccnl, request, Window.LEAVE) == "twelve_month_average"
     assert field_of(ccnl, request, Window.THIRTEENTH) is None
+
+
+def test_the_flat_mission_rate_is_read_for_the_role_the_clause_names() -> None:
+    """ABI art. 51 c. 4: 40% of the flat missions of the 1999 ACRI cohort."""
+    facts = CommissionFacts(flat_mission_monthly=Decimal(100))
+    request = _request("3A1", facts, roles=frozenset({"acri_1999"}))
+
+    check_commission(load_ccnl("bancari-abi"), request)
+
+
+def test_the_flat_mission_rate_is_refused_without_the_role() -> None:
+    """No clause reads it for another 3A1."""
+    facts = CommissionFacts(flat_mission_monthly=Decimal(100))
+
+    with pytest.raises(InvalidInputError) as raised:
+        check_commission(load_ccnl("bancari-abi"), _request("3A1", facts))
+
+    assert raised.value.field == "CommissionFacts.flat_mission_monthly"
