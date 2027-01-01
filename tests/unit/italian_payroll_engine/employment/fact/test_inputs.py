@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 
 import pytest
 
@@ -27,6 +27,15 @@ def test_fractional_hour_precision_error_identifies_field_and_feature() -> None:
     )
     assert caught.value.field == "WeeklyHours.value"
     assert caught.value.feature == "employment_facts"
+
+
+def test_fractional_hour_rejected_with_low_precision_context() -> None:
+    """Rounding down prevents a carry from hiding the validation error."""
+    with localcontext() as context:
+        context.prec = 3
+        with pytest.raises(InvalidInputError) as caught:
+            WeeklyHours(Decimal("9.999"))
+    assert caught.value.field == "WeeklyHours.value"
 
 
 def test_day_at_24_hours_is_valid() -> None:
