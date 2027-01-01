@@ -123,6 +123,12 @@ def test_a_remainder_of_the_tolerance_is_not_a_portion() -> None:
     assert hours_lots(short) == short.hours_lots
 
 
+def test_a_credit_of_nothing_leaves_the_portions_as_they_are() -> None:
+    """Even those over the residual by the tolerance: nothing is reversed."""
+    over = replace(_BALANCE, hours_lots=((_D(24) + _DUST, _FULL),))
+    assert credited_hours(over, _D(0), _HALF) == over.hours_lots
+
+
 def test_less_than_a_day_left_is_still_a_portion() -> None:
     """Half a day unspent keeps its place, at an unknown ratio."""
     half_day = replace(_BALANCE, taken_twelfths=_D("23.5"))

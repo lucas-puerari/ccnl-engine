@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -9,10 +10,20 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import LeaveBalance
+from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.bank.models import OvertimeBank
+from italian_payroll_engine.leave.bank.rules import conditional_payout
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.types import present
 from tests.knowledge.italian_payroll_engine.leave.test_ricerca_bank_text import (
     _bank,
     _cash,
@@ -20,6 +31,7 @@ from tests.knowledge.italian_payroll_engine.leave.test_ricerca_bank_text import 
 )
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.leave.models import LeaveRules
     from italian_payroll_engine.period.results import PeriodResult
 
 _BANK = LeaveBucket.BANCA_ORE
@@ -64,6 +76,11 @@ def test_ineligible_hours_and_negative_employer_inputs_are_rejected() -> None:
         )
 
 
+def _rules() -> LeaveRules:
+    work = present(load_ccnl("enti-ricerca-aran").work_rules)
+    return present(work.leave_rules)
+
+
 def _notices(result: PeriodResult) -> list[str]:
     return [i.code for i in result.issues if i.code == "bank_payout_fact_missing"]
 
@@ -103,3 +120,26 @@ def test_too_many_hours_are_rejected_on_the_employer_fact() -> None:
         _run(2027, 3, balance=_LEFT, hours=Decimal(4), hourly_amount=Decimal(20))
     assert caught.value.field == "EmployerProfile.bank_service_lapsed_hours"
     assert caught.value.feature == "leave"
+
+
+def test_an_unknown_leave_history_pays_no_bank_hours() -> None:
+    """Balances imported without the leave of the previous provider."""
+    account = LeaveAccount((_LEFT,), known=False)
+    terms = SettlementTerms(
+        leave=LeaveTerms(_rules(), "ccnl/x", "1"),
+        monthly_pay=Decimal(1700),
+        hourly_divisor=Decimal(170),
+        part_time_ratio=None,
+        competence_period=CompetencePeriod(year=2027, month=3),
+        payment_date=date(2027, 3, 27),
+        tag="2027-03-regular",
+        resolver=load_policy_resolver(),
+        context=PolicyContext(year=2027, as_of=date(2027, 3, 1)),
+    )
+    bank = present(_rules().banked_overtime)
+    result = conditional_payout(
+        account, terms, PeriodId(2027, 3), bank, Decimal(2), Decimal(20)
+    )
+    assert result is not None
+    assert result.items == ()
+    assert [i.code for i in result.issues] == ["leave_history_unknown"]

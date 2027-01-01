@@ -18,6 +18,10 @@ from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.working_time.types import OvertimeKind
 
 #: A permit bucket the banked hours accrue to.
@@ -26,10 +30,12 @@ _BANK = LeaveBucket.ROL
 _DAYS_ONLY = LeaveTermination(ferie_divisor=Decimal(26), permits_hourly=False)
 
 
-def _rules(bank: OvertimeBank | None = None) -> LeaveRules:
+def _rules(
+    bank: OvertimeBank | None = None, basis: LeaveTermination = _DAYS_ONLY
+) -> LeaveRules:
     return LeaveRules(
         default_annual_days=Decimal(26),
-        termination=_DAYS_ONLY,
+        termination=basis,
         permits=(
             PermitRules(bucket=_BANK, annual_hours=(PermitHours(hours=Decimal(32)),)),
         ),
@@ -79,7 +85,9 @@ def test_a_bank_without_a_price_keeps_the_termination_basis() -> None:
 
 def test_the_working_time_reduction_is_valued_by_the_hour() -> None:
     """Its cashout is hourly whatever the basis of the permits."""
-    rules = _rules()
+    clause = RuleProvenance(status=ProvenanceStatus.ASSUMED)
+    cashed = _DAYS_ONLY.model_copy(update={"reduction_cashout": clause})
+    rules = _rules(basis=cashed)
     bucket = LeaveBucket.WORKING_TIME_REDUCTION
     assert faults_of(rules, {bucket: Decimal(24)}, _terms(rules)) == {}
 

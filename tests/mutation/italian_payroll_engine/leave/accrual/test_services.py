@@ -358,17 +358,15 @@ def test_a_festivity_of_a_day_not_worked_is_not_scheduled(
 def test_a_part_day_suspension_on_a_festivity_stops_it(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Two hours of unpaid leave on 19 March: a quarter of the day, not a whole one.
+    """Two hours of 19 March that suspend the accrual, the day still paid.
 
-    The day still suspends the accrual (no festivity served, 30 days served), but
-    it is not a whole absence, so the scheduled festivities must drop it too.
+    No festivity is served or scheduled, and 30 days of March are served.
     """
     leave = AbsenceEvent(
         date(2026, 3, 19),
         _D(2),
         end_date=date(2026, 3, 19),
-        working_days=1,
-        no_pay_due=True,
+        no_pay_due=False,
         suspends_accrual=True,
         reason="unpaid_family_leave",
     )

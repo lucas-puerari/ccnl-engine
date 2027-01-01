@@ -19,11 +19,16 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.events import LeaveTakenEvent
 from italian_payroll_engine.extra_month.insurer.results import WithheldRatei
 from italian_payroll_engine.inputs import OpeningBalances
 from italian_payroll_engine.leave.balance.models import LeaveAccount
-from italian_payroll_engine.leave.insurer.services import _withholds, withheld_ferie
+from italian_payroll_engine.leave.insurer.services import (
+    WithheldFerie,
+    _withholds,
+    withheld_ferie,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.builders_autoscuole import autoscuole_run
 
@@ -206,3 +211,9 @@ def test_no_ferie_taken_withholds_nothing_with_no_ferie_left() -> None:
     result = withheld_ferie(cast("RunContext", ctx), Decimal(0), LeaveAccount())
     assert result.kept == 80
     assert result.withheld == WithheldRatei()
+
+
+def test_totals_without_a_leave_account_stay_without_one() -> None:
+    """Nothing to update the account of."""
+    totals = _EventTotals(*(Decimal(0),) * 7)
+    assert WithheldFerie(Decimal(80)).added_to(totals).leave is None
