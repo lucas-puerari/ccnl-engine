@@ -9,6 +9,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.issue.daily_share.rules import daily_share_issues
@@ -29,17 +30,25 @@ def _terms() -> SicknessTerms:
 
 
 @pytest.mark.parametrize(
-    ("days", "recognized", "codes"),
+    ("days", "recognized", "codes", "fact"),
     [
-        (None, None, ["sickness_continuous_work_unknown"]),
+        (
+            None,
+            None,
+            ["sickness_continuous_work_unknown"],
+            "continuous_work_days_before",
+        ),
         # Refused by INPS: no supplement whatever the days.
-        (None, False, []),
+        (None, False, [], None),
         # Stated and short: no supplement, nothing to ask.
-        (0, None, []),
+        (0, None, [], None),
+        # Art. 62: 30 continuous work days at the same employer.
+        (29, None, [], None),
+        (30, None, ["sickness_recognition_unknown"], "inps_recognized"),
     ],
 )
 def test_the_days_are_asked_only_when_they_could_pay(
-    days: int | None, recognized: bool | None, codes: list[str]
+    days: int | None, recognized: bool | None, codes: list[str], fact: str | None
 ) -> None:
     """The streak comes before the recognition."""
     episode = replace(
@@ -49,6 +58,15 @@ def test_the_days_are_asked_only_when_they_could_pay(
     issues = daily_share_issues(episode, _PAY, _terms())
 
     assert [issue.code for issue in issues] == codes
-    assert all(
-        (i.fact, i.blocks) == ("continuous_work_days_before", True) for i in issues
-    )
+    for issue in issues:
+        assert (issue.fact, issue.blocks) == (fact, True)
+        assert (issue.status, issue.capability, issue.cause) == (
+            CalculationStatus.PROVISIONAL,
+            "sickness",
+            IssueCause.FACT,
+        )
+        if fact == "continuous_work_days_before":
+            assert issue.message == (
+                "State certified continuous work days with this employer "
+                "before sickness."
+            )
