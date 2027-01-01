@@ -17,7 +17,10 @@ from italian_payroll_engine.reconciliation.transition.validators import (
     check_run_counters,
     check_ytd_continuity,
 )
-from italian_payroll_engine.reconciliation.types import InvariantCode
+from italian_payroll_engine.reconciliation.types import (
+    InvariantCode,
+    ReconciliationViolation,
+)
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.tax_credit.account.models import (
     SommaEsenteAccount,
@@ -131,6 +134,30 @@ def test_entry_total_returns_decimal_zero_without_matching_entries() -> None:
     assert total == Decimal(0)
 
 
+def test_ytd_gross_violation_reports_opening_plus_cash_earnings() -> None:
+    """Opening gross of 10 plus 3 cash earnings must close at 13, not 3."""
+    opening = replace(
+        OPENING,
+        cash=replace(
+            OPENING.cash,
+            earnings=replace(OPENING.cash.earnings, gross=Decimal(10)),
+        ),
+    )
+    result = ResultBuilder(
+        closing_gross=Decimal(3),
+        closing_inps=Decimal(0),
+        ledger_entries=(ledger_entry("salary", AccountKind.CASH_EARNINGS, Decimal(3)),),
+    ).build()
+    assert check_ytd_continuity(result, opening) == [
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="gross_ytd not correctly accumulated from ledger",
+            expected=Decimal(13),
+            actual=Decimal(3),
+        )
+    ]
+
+
 def test_ytd_inps_violation_reports_opening_plus_employee_contributions() -> None:
     """Opening INPS of 10 plus 3 employee contributions must close at 13."""
     opening = replace(
@@ -151,6 +178,9 @@ def test_ytd_inps_violation_reports_opening_plus_employee_contributions() -> Non
     assert violation.invariant_id == InvariantCode.YTD_CONTINUITY
     assert violation.expected == Decimal(13)
     assert violation.actual == Decimal(12)
+    assert (
+        violation.message == "inps_employee_ytd not correctly accumulated from ledger"
+    )
 
 
 def test_ytd_surtax_excludes_730_and_refunds_and_includes_prior_withholding() -> None:
@@ -181,6 +211,18 @@ def test_ytd_surtax_excludes_730_and_refunds_and_includes_prior_withholding() ->
         result, closing_state=replace(closing, cash=cash), decisions=(decision,)
     )
     assert check_ytd_continuity(result, opening) == []
+
+    # Closing at 31 omits the 4-euro refund.
+    wrong_cash = replace(cash, tax=replace(cash.tax, surtax=Decimal(31)))
+    wrong_result = replace(result, closing_state=replace(closing, cash=wrong_cash))
+    assert check_ytd_continuity(wrong_result, opening) == [
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="surtax_ytd not correctly accumulated from ledger",
+            expected=Decimal(27),
+            actual=Decimal(31),
+        )
+    ]
 
 
 def test_ytd_net_credits_add_prior_payments_and_subtract_run_recoveries() -> None:
@@ -226,3 +268,27 @@ def test_ytd_net_credits_add_prior_payments_and_subtract_run_recoveries() -> Non
         decisions=(decision,),
     )
     assert check_ytd_continuity(result, opening) == []
+
+    # Recovering 9 instead of 10 leaves 25 - 9 = 16; recovering 11 leaves 34 - 11 = 23.
+    wrong_cash = replace(
+        cash,
+        trattamento=TrattamentoAccount(Decimal(25), Decimal(9)),
+        somma_esente=SommaEsenteAccount(Decimal(34), Decimal(11)),
+    )
+    wrong_result = replace(result, closing_state=replace(closing, cash=wrong_cash))
+    violations = check_ytd_continuity(wrong_result, opening)
+    assert len(violations) == 2
+    assert set(violations) == {
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="trattamento net credit not correctly accumulated from ledger",
+            expected=Decimal(15),
+            actual=Decimal(16),
+        ),
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="somma_esente net credit not correctly accumulated from ledger",
+            expected=Decimal(24),
+            actual=Decimal(23),
+        ),
+    }
