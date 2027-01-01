@@ -25,8 +25,10 @@ from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.types import present
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
@@ -91,6 +93,33 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     )
     assert (effect.items, effect.issues) == ([], [])
     assert (effect.insurer_ratei, effect.insurer_ferie) == (Decimal(ratei), Decimal(0))
+
+
+@pytest.mark.parametrize("missing", ["indemnified_days", "contractual_treatment"])
+def test_no_separate_parts_without_covered_days_or_a_clause(missing: str) -> None:
+    """The extra parts are neither advanced nor recorded without those prerequisites."""
+    span = (date(2026, 3, 5), date(2026, 3, 5))
+    event = WorkInjuryEvent(date(2026, 3, 1), span[1], Decimal(12), Decimal(8))
+    slug, level = (
+        ("autoscuole-unasca", "4")
+        if missing == "indemnified_days"
+        else ("metalmeccanico-federmeccanica", "C3")
+    )
+    ctx = event_context(_req(3, slug=slug, level=level, category=None))
+    terms = present(ctx.insured)
+    rule = present(present(terms.rules).injury)
+    pay = InsuredPay(
+        Decimal(1), Decimal(80), Decimal(40), int(missing != "indemnified_days")
+    )
+    effect = EventEffect()
+    with_injury_ratei(effect, event, span, terms, rule, pay, ctx, advanced=True)
+    assert not effect.items
+    assert not effect.issues
+    assert (effect.insurer_ratei, effect.insurer_ferie, effect.irpef_delta) == (
+        Decimal(0),
+        Decimal(0),
+        Decimal(0),
+    )
 
 
 @pytest.mark.parametrize(
