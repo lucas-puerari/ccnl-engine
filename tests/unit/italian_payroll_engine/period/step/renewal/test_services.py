@@ -10,7 +10,7 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent
 from italian_payroll_engine.inputs import (
     EmploymentSector,
     PriorYearTaxFacts,
@@ -77,6 +77,30 @@ def test_only_eligible_income_moves_the_minimo_increment_to_substitute_tax(
         if entry.account is AccountKind.SUBSTITUTE_TAX
     ] == expected_tax
     assert final.items == original.items
+
+
+def test_a_bonus_before_the_renewal_table_is_left_ordinary() -> None:
+    """The Federmeccanica November 2025 renewal's first tranche is June 2026."""
+    ctx = _context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(2026, 1),
+            payment_date=date(2026, 1, 27),
+            ccnl_id="metalmeccanico-federmeccanica",
+            level_code="C3",
+            employer=EmployerProfile(headcount=Headcount(50)),
+            opening_state=PeriodState.zero(),
+            sector=EmploymentSector.PRIVATE,
+            prior_year=PriorYearTaxFacts(employment_income=Decimal(20000)),
+            events=(BonusEvent(date(2026, 1, 12), Decimal(120)),),
+        )
+    )
+    initial = RunEvents(*variable_events(ctx))
+    final = run_renewal(ctx, initial)
+    assert final.totals.renewal is None
+    assert final.totals.renewal_taxed == 0
+    assert final.totals.irpef_base == 120
+    assert final.items == initial.items
+    assert final.entries == initial.entries
 
 
 def test_nurse_overtime_is_reposted_net_of_worker_contributions() -> None:
