@@ -381,3 +381,62 @@ def test_higher_minimum_is_scaled_and_keeps_provenance_by_default() -> None:
         Decimal("62.06"),
         clause.provenance,
     )
+
+
+@pytest.mark.parametrize(
+    ("hours", "gap"),
+    [(None, "85.78"), (WeeklyHours(Decimal(20)), "42.89")],
+    ids=["full_time", "half_time"],
+)
+def test_the_difference_between_the_two_minimums(
+    hours: WeeklyHours | None, gap: str
+) -> None:
+    """Tessile SMI, March 2026: 1938.95 - 1853.17, whatever the worker earns.
+
+    At half time the two minimums are 969.48 and 926.59.
+    """
+    day = date(2026, 3, 1)
+    request = _request(
+        HigherDuties("4", day),
+        ccnl_id="tessile-smi",
+        level_code="3",
+        weekly_hours=hours,
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    above = MonthlyPayChain(Decimal(2500), Decimal(0), ())
+    ccnl = bundled_repository().load_ccnl("tessile-smi")
+
+    ((_, amount),) = with_duties(above, request, ccnl, day).allowances
+
+    assert amount == Decimal(gap)
+
+
+def test_a_ccnl_without_the_clause_says_how_to_state_the_days() -> None:
+    """The level itself is changed for the days at the higher one."""
+    day = date(2026, 3, 1)
+    paid = MonthlyPayChain(Decimal(900), Decimal(0), ())
+    ccnl = _CCNL.model_copy(update={"work_rules": None})
+
+    with pytest.raises(InvalidInputError) as error:
+        with_duties(paid, _request(HigherDuties("5", day)), ccnl, day)
+
+    assert str(error.value) == (
+        "Employment.higher_duties: the data of this CCNL hold no clause that "
+        "pays the difference from the minimum of the higher level; state the "
+        "days at the higher level as EmploymentChange.level_code "
+        "(CompetenceYearPlan.employment_changes), back to the level of the "
+        "contract on the day after the last"
+    )
+
+
+def test_a_replacement_at_a_level_the_ccnl_lacks_is_refused(
+    retention_agreement: CCNL,
+) -> None:
+    """The level retained from cannot be priced."""
+    replacement = HigherDuties("9", date(2025, 9, 1), date(2026, 2, 28), True)
+    paid = MonthlyPayChain(Decimal(900), Decimal(0), ())
+
+    with pytest.raises(
+        InvalidInputError, match=r"higher_duties: unknown replacement level 9$"
+    ):
+        with_duties(paid, _request(replacement), retention_agreement, date(2026, 3, 1))
