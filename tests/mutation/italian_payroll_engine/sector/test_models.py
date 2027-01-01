@@ -84,6 +84,12 @@ def test_inconsistent_year_rules_are_refused_with_the_reason(
     assert [e["msg"] for e in refused.value.errors()] == [f"Value error, {message}"]
 
 
+_HALF_A_MODEL = (
+    "'inps' and 'apprentice' must both be present (standard model) or both "
+    "absent; found one without the other"
+)
+
+
 def _contribution_blocks() -> tuple[object, object]:
     raw = read_inps_rules_raw(2026, TaxSector.INDUSTRIA)
     return raw["inps"], raw["apprentice"]
@@ -119,12 +125,22 @@ def test_a_file_of_the_domestic_model_alone_is_accepted() -> None:
 @pytest.mark.parametrize(
     ("blocks", "message"),
     [
-        (("inps",), "found one without the other"),
-        (("apprentice",), "found one without the other"),
-        ((), "tax file must contain either"),
+        (("inps",), _HALF_A_MODEL),
+        (("apprentice",), _HALF_A_MODEL),
+        (
+            (),
+            (
+                "tax file must contain either 'inps' + 'apprentice' (standard model) "
+                "or 'domestic_contributions' (domestic model)"
+            ),
+        ),
         (
             ("inps", "apprentice", "domestic_contributions"),
-            "tax file must not mix",
+            (
+                "tax file must not mix 'inps'+'apprentice' (standard model) with "
+                "'domestic_contributions' (domestic model): the two contribution "
+                "models are mutually exclusive"
+            ),
         ),
     ],
 )
@@ -138,5 +154,7 @@ def test_a_file_without_exactly_one_model_is_refused(
         "apprentice": apprentice,
         "domestic_contributions": _DOMESTIC.domestic_contributions,
     }
-    with pytest.raises(ValidationError, match=message):
+    with pytest.raises(ValidationError) as refused:
         _raw(**{name: values[name] for name in blocks})
+
+    assert [e["msg"] for e in refused.value.errors()] == [f"Value error, {message}"]
