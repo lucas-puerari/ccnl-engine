@@ -10,22 +10,37 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.fund.health.event.rules import (
     UNNAMED_FUND,
     event_fund_notice,
     less_event_funds,
 )
+from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.provenance.source.models import (
+    SourceDocument,
+    SourceKind,
+    SourceLocation,
+)
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.fund.health.models import ContractualFund
     from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 3, 31)
@@ -41,12 +56,34 @@ def _fund(
     """Build a fund of the CCNL, paid by the run when ``default_paid`` is set.
 
     Returns:
-        A fund with only the attributes the rules read.
+        A fund with an optional fixed monthly worker share.
     """
-    return cast(
-        "ContractualFund",
-        SimpleNamespace(
-            code=code, group=group, default_paid=default_paid, employee=employee
+
+    def monthly(value: Decimal) -> FundAmount:
+        return FundAmount(
+            monthly=TimeSeries(
+                periods=(
+                    ValidityPeriod(valid_from=_DAY, valid_until=None, value=value),
+                ),
+            ),
+        )
+
+    return ContractualFund(
+        code=code,
+        description="Test fund",
+        group=group,
+        default_paid=default_paid,
+        employer=monthly(Decimal(10)),
+        employee=None if employee is None else monthly(employee),
+        provenance=RuleProvenance(
+            status=ProvenanceStatus.DERIVED,
+            location=SourceLocation(
+                source_document=SourceDocument(
+                    document_id="fund-clause",
+                    title="Fund clause",
+                    kind=SourceKind.ASSOCIAZIONE,
+                ),
+            ),
         ),
     )
 
@@ -72,34 +109,39 @@ def _ctx(*events: BilateralFundEvent) -> RunContext:
     Returns:
         The run context the event rules read.
     """
-    return cast(
-        "RunContext",
-        SimpleNamespace(
-            request=SimpleNamespace(
-                events=events,
-                employer=SimpleNamespace(contractual_funds=None),
-            ),
-        ),
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        run=PayrollRun.regular(2026, 3),
+        payment_date=_DAY,
+        ccnl_id="turismo-federalberghi",
+        level_code="4",
+        events=events,
     )
+    return build_context(request, bundled_repository(), bundled_policies())
 
 
 def test_a_named_fund_and_its_group_are_left_to_the_event() -> None:
     """Event names fund_a, group g1 also holds fund_b: both leave, the rest stays."""
     funds = (
-        _fund("fund_a", group="g1", default_paid=True, employee=Decimal(1)),
+        _fund("fund_a", group="g1", employee=Decimal(1)),
         _fund("fund_b", group="g1"),
         _fund("fund_c", employee=Decimal(2)),
-        _fund("fund_d", default_paid=True),
+        _fund("fund_d", group="g2"),
     )
     left = less_event_funds(_ctx(_event("fund_a")), funds)
     assert [f.code for f in left] == ["fund_c", "fund_d"]
 
 
-def test_an_unnamed_event_beside_a_default_quota_asks_for_the_name() -> None:
-    """Unnamed out-of-share event, fund_a paid by default: the run raises."""
-    funds = (_fund("fund_a", default_paid=True, employee=Decimal(1)),)
-    with pytest.raises(MissingRequiredFactError, match="fund_a"):
+def test_an_unnamed_event_beside_default_quotas_asks_for_the_name() -> None:
+    """An unnamed out-of-share event must identify which default quota it replaces."""
+    funds = (
+        _fund("fund_a", default_paid=True, employee=Decimal(1)),
+        _fund("fund_b", default_paid=True, employee=Decimal(2)),
+    )
+    with pytest.raises(MissingRequiredFactError, match="fund_a, fund_b") as error:
         less_event_funds(_ctx(_event(None, in_cassa_share=False)), funds)
+    assert error.value.feature == "bilateral_fund"
 
 
 def test_an_unnamed_event_inside_the_cassa_share_raises_nothing() -> None:
