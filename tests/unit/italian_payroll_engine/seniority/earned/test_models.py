@@ -9,10 +9,15 @@ from italian_payroll_engine.seniority.earned.models import EarnedIncrements
 
 
 @pytest.mark.parametrize(
-    ("count", "monthly"),
-    [(-1, Decimal(0)), (0, Decimal("-0.01"))],
+    ("count", "monthly", "field"),
+    [
+        (-1, Decimal(0), "EarnedIncrements.count"),
+        (0, Decimal("-0.01"), "EarnedIncrements.monthly"),
+    ],
 )
-def test_invalid_earned_increments(count: int, monthly: Decimal) -> None:
+def test_invalid_earned_increments(count: int, monthly: Decimal, field: str) -> None:
     """Both count and monthly amount must be nonnegative."""
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as error:
         EarnedIncrements(count, monthly)
+    assert error.value.field == field
+    assert error.value.feature == "employment_facts"
