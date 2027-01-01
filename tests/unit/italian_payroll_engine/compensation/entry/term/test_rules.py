@@ -226,19 +226,45 @@ def test_a_term_of_at_most_24_months_is_placed(months: int, ends: date | None) -
 
 
 @pytest.mark.parametrize(
-    ("months", "ends"),
-    [(25, None), (25, date(2027, 1, 1)), (12, date(2028, 1, 15))],
-    ids=["agreed_for_25_months", "agreed_too_long", "extended_past_24"],
+    ("agreement", "months", "ends", "message"),
+    [
+        (
+            _ID,
+            25,
+            None,
+            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
+        ),
+        (
+            _ID,
+            25,
+            date(2027, 1, 1),
+            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
+        ),
+        (
+            _ID,
+            12,
+            date(2028, 1, 15),
+            f"the entry pay of a fixed term is for 24 months at most in {_ID}, extensions included",
+        ),
+        (
+            "commercio-confcommercio",
+            4,
+            None,
+            "commercio-confcommercio sets no entry pay of a fixed term",
+        ),
+    ],
+    ids=["agreed_for_25_months", "agreed_too_long", "extended_past_24", "no_clause"],
 )
-def test_a_term_past_24_months_is_refused(months: int, ends: date | None) -> None:
-    """Extensions included, whether agreed or reached."""
-    with pytest.raises(InvalidInputError) as error:
-        on_term_level(_request(months=months, ends=ends), _CCNL)
+def test_entry_pay_requires_a_clause_and_a_term_within_its_limit(
+    agreement: str, months: int, ends: date | None, message: str
+) -> None:
+    """A reduction in rank needs an applicable clause and cannot outlast its limit."""
+    request = replace(_request(months=months, ends=ends), ccnl_id=agreement)
 
-    assert str(error.value) == (
-        "the entry pay of a fixed term is for 24 months at most in "
-        f"{_ID}, extensions included"
-    )
+    with pytest.raises(InvalidInputError) as error:
+        on_term_level(request, load_ccnl(agreement))
+
+    assert str(error.value) == message
     assert (error.value.field, error.value.feature) == (
         "FixedTerm.entry_pay",
         "base_salary",
