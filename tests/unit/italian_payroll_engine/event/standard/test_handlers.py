@@ -30,6 +30,7 @@ from italian_payroll_engine.pay_item.facade import (
     AbsenceDeduction,
     BonusEarning,
     CompetencePeriod,
+    SicknessItem,
 )
 
 if TYPE_CHECKING:
@@ -95,6 +96,25 @@ def test_the_waiting_days_are_rounded_once(waiting: int, gross: str) -> None:
     )
 
     assert _standard_event_gross(event) == Decimal(gross)
+
+
+def test_sick_pay_retains_the_original_spell_days() -> None:
+    """The paid portion is 120 less one third, but the item holds all three days."""
+    event = SickLeaveEvent(
+        date(2026, 7, 6), Decimal(120), sick_days=3, waiting_period_days=1
+    )
+    net_of_waiting = Decimal(120) - Decimal(120) / 3
+    item, kind = _standard_event_item(event, net_of_waiting, "sick_1", _PERIOD, _PAID)
+    assert kind == "sickness_item"
+    assert isinstance(item, SicknessItem)
+    assert item.sick_days == Decimal(3)
+    assert item.amount == net_of_waiting
+    assert item.quantity == Decimal(1)
+    assert (item.item_id, item.competence_period, item.payment_date) == (
+        "sick_1",
+        _PERIOD,
+        _PAID,
+    )
 
 
 def test_a_supplement_the_rate_has_not_resolved_is_refused() -> None:
