@@ -50,8 +50,18 @@ class TestEmploymentSpell:
                 _spell(date(2026, 6, 1), date(2026, 12, 31)),
             ),
             (EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)), _WINTER),
+            (
+                EmploymentPeriod(date(2026, 12, 31)),
+                _spell(date(2026, 12, 31), date(2026, 12, 31)),
+            ),
         ],
-        ids=["start unknown", "begun earlier", "ends later", "within the year"],
+        ids=[
+            "start unknown",
+            "begun earlier",
+            "ends later",
+            "within the year",
+            "one day",
+        ],
     )
     def test_of_clips_the_period_to_the_year(
         self, period: EmploymentPeriod | None, expected: EmploymentSpell
@@ -221,6 +231,12 @@ class TestUnpaidDays:
             EmploymentSpell(date(2026, 1, 1), date(2026, 1, 31), False, days)
         assert caught.value.field == "EmploymentSpell.unpaid_days"
 
+    def test_spell_endpoints_are_valid_unpaid_days(self) -> None:
+        """Both ends belong to the spell, including when added later."""
+        first, last = date(2026, 1, 1), date(2026, 1, 31)
+        expected = EmploymentSpell(first, last, False, (first, last))
+        assert _spell(first, last).with_unpaid((first, last)) == expected
+
 
 class TestUnpaidDaysBetween:
     """A month counts the days the year counts (AdE circ. 15/E/2007 1.5.1).
@@ -237,6 +253,21 @@ class TestUnpaidDaysBetween:
         assert spell_days((spell,)) == 365 - 10
         assert unpaid_days_between((spell,), date(2026, 3, 1), date(2026, 3, 31)) == 10
         assert unpaid_days_between((spell,), date(2026, 4, 1), date(2026, 4, 30)) == 0
+
+    @pytest.mark.parametrize("day_number", [1, 31])
+    def test_interval_endpoints_count_unpaid(self, day_number: int) -> None:
+        """The interval includes both of its endpoints."""
+        day = date(2026, 3, day_number)
+        unpaid = EmploymentSpell(date(2026, 3, 1), date(2026, 3, 31), False, (day,))
+        assert unpaid_days_between((unpaid,), date(2026, 3, 1), date(2026, 3, 31)) == 1
+
+    @pytest.mark.parametrize("day_number", [1, 31])
+    def test_other_spell_pays_its_endpoints(self, day_number: int) -> None:
+        """A concurrent spell pays on its first and last day."""
+        day = date(2026, 3, day_number)
+        unpaid = EmploymentSpell(date(2026, 3, 1), date(2026, 3, 31), False, (day,))
+        paid = _spell(date(2026, 3, 1), date(2026, 3, 31))
+        assert unpaid_days_between((unpaid, paid), day, day) == 0
 
     def test_a_day_another_spell_pays_stays(self) -> None:
         """A day unpaid in one spell and paid by another counts, as in the year."""
