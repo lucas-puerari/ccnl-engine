@@ -124,3 +124,23 @@ def test_the_hospital_and_seasonal_rules_are_read_and_optional() -> None:
     del raw["seasonal"]
     bare = sick_pay_rates_from(raw, _FILE)
     assert (bare.hospital, bare.seasonal) == (None, None)
+
+
+def test_every_record_of_the_table_is_read_from_its_own_key() -> None:
+    """A direct call, so that no cached table stands for the parsing."""
+    raw = _bundled()
+    rates = sick_pay_rates_from(raw, _FILE)
+
+    assert rates.description == raw["description"]
+    assert rates.ruleset is not None
+    assert rates.ruleset.id == "inps/sick-pay-rates"
+    for record, key in (
+        (rates.bands_provenance, "bands_provenance"),
+        (rates.annual_max_provenance, "annual_max_provenance"),
+    ):
+        assert record is not None
+        assert record.location is not None
+        stated = raw[key]["location"]["source_document"]["document_id"]
+        assert record.location.source_document.document_id == stated
+    assert len(rates.regimes) == len(raw["regimes"]) == 3
+    assert all(regime.provenance is not None for regime in rates.regimes)
