@@ -2748,7 +2748,7 @@
       "variant": "tourist_branch",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 108 c. 8 and Annex 3, signed PDF pp. 256, 298"
+        "section": "Arts. 96 c. 6, 108 c. 8 and Annex 3, signed PDF pp. 231, 256, 298"
       },
       "discriminant": "tourist_branch",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
@@ -2759,7 +2759,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_saturday_consultancy_cannot_combine_with_late_exit_pay",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_quadro_can_combine_saturday_consultancy_with_night_turn_pay"
       ],
-      "remediation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a qualifying tourist or retail branch, with a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. The art. 108 c. 8 p. 256 ban on adding shift or art. 109 c. 3 pay applies to areas only; art. 96 c. 6 p. 231 has no such ban for quadri."
+      "remediation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a qualifying tourist or retail branch, with a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. The art. 108 c. 8 p. 256 ban on adding shift or art. 109 c. 3 pay applies to areas only; art. 96 c. 6 p. 231 has no such ban for quadri. Art. 96 c. 6, p. 231 grants the Annex 3 allowance per qualifying Saturday actually worked by a quadro."
     },
     {
       "id": "scholarship_dependent_student",

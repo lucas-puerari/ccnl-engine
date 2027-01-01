@@ -1440,10 +1440,10 @@
     {
       "id": "saturday_work",
       "variant": "tourist_branch",
-      "clause": "Art. 108 c. 8",
+      "clause": "Arts. 96 c. 6, 108 c. 8 and Annex 3",
       "text": 5,
-      "page": 256,
-      "quote": "e consulenza, ovvero è addetto ad una succursale situata",
+      "page": 231,
+      "quote": "per ogni sabato di effettivo espletamento di detto incarico",
       "requirement_ids": [
         "saturday_work_tourist_branch"
       ]
