@@ -11,25 +11,36 @@ from datetime import date
 from decimal import Decimal
 from functools import cache
 from typing import TYPE_CHECKING, Any, NamedTuple
-from unittest.mock import patch
 
 from italian_payroll_engine.absence.insured.public.models import (
     EmployerPaidLeave,
     PublicLeave,
 )
+from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.event.handlers import EventEffect
-from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
-from italian_payroll_engine.events import PaternityLeaveEvent
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.event.handlers import _EventHandlerCtx
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.step.input.terms.services import event_hourly_terms
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.event.handlers import EventEffect
 
 WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
 BORN = date(2025, 6, 1)
@@ -69,24 +80,41 @@ def context() -> _EventHandlerCtx:
     """Return the context the run of the nurse gives to an event handler.
 
     Returns:
-        The context, taken from a run whose handler posts nothing.
+        The handler context with the insured and hourly terms of the request.
     """
-    seen: list[_EventHandlerCtx] = []
-
-    def spy(_event: object, ctx: _EventHandlerCtx) -> EventEffect:
-        seen.append(ctx)
-        return EventEffect()
-
-    with patch.dict(_HANDLER_REGISTRY, {PaternityLeaveEvent: spy}):
-        commercio_run(
-            PaternityLeaveEvent(WEEK),
-            ccnl_id="sanita-aran",
-            level_code="PROFESSIONISTI",
-            category=WorkerCategory.IMPIEGATO,
-            roles=frozenset({"infermiere"}),
-            month=3,
-        )
-    return seen[0]
+    hired = date(2020, 1, 1)
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"infermiere"}),
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
+        run=PayrollRun.regular(2026, 3),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    return _EventHandlerCtx(
+        evt_id="evt0",
+        cp=ctx.cp,
+        payment_date=request.payment_date,
+        resolver=ctx.resolver,
+        context=ctx.policy_context,
+        fringe_threshold=fringe_threshold_of(
+            ctx.var_pay_rules.fringe_benefit,
+            ctx.var_pay_rules.year,
+            with_children=None,
+            missing_fact=None,
+        ),
+        cumulative_fringe=Decimal(0),
+        cumulative_taxed=Decimal(0),
+        hourly=event_hourly_terms(ctx),
+        insured=insured_terms(ctx),
+    )
 
 
 def no_hourly_base() -> _EventHandlerCtx:
