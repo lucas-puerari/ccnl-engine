@@ -13,8 +13,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -136,6 +138,95 @@ def test_a_missed_check_takes_the_share_of_each_day() -> None:
         kept=lambda index, day: shares[index, day],
     )
     assert paid == Decimal("37.95")
+
+
+def test_only_named_monthly_and_hourly_allowances_enter_the_base() -> None:
+    """One day: ((1557 + 173) / 173 + 2) x 6 x 0.3795 = 27.324, paid as 27.32."""
+    first = date(2026, 3, 5)
+
+    def series(value: str) -> TimeSeries:
+        return TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=first, valid_until=None, value=Decimal(value)
+                ),
+            )
+        )
+
+    contingenza = Allowance(
+        code="CONTINGENZA", description="Ex contingenza", monthly=series("173")
+    )
+    edr = Allowance(code="EDR", description="EDR", monthly=series("519"))
+    its = Allowance(
+        code="its",
+        description="Provincial allowance",
+        monthly=series("0"),
+        hourly=series("2"),
+    )
+    evr = Allowance(
+        code="evr",
+        description="Variable allowance",
+        monthly=series("0"),
+        hourly=series("5"),
+    )
+    chain = MonthlyPayChain(
+        Decimal(1557),
+        Decimal(0),
+        (
+            (contingenza, Decimal(173)),
+            (edr, Decimal(519)),
+            (its, Decimal(0)),
+            (evr, Decimal(0)),
+        ),
+    )
+    segment = SickDaySegment(
+        first, first, 4, SickDayKind.INDEMNIFIED, Decimal("0.5"), Decimal("0.5")
+    )
+
+    assert hourly_employer_pay(
+        _hourly_rule(), segment, chain, Decimal(173), Decimal(36), frozenset(), 7
+    ) == Decimal("27.32")
+
+
+def test_sundays_and_holidays_are_unpaid_but_saturday_is_paid() -> None:
+    """April 30, May 2 and May 4 each pay 10 x (40/6) x 0.3795 = 25.30."""
+    segment = SickDaySegment(
+        date(2026, 4, 30),
+        date(2026, 5, 4),
+        4,
+        SickDayKind.INDEMNIFIED,
+        Decimal("0.5"),
+        Decimal("0.5"),
+    )
+
+    assert hourly_employer_pay(
+        _hourly_rule(),
+        segment,
+        MonthlyPayChain(Decimal(1730), Decimal(0), ()),
+        Decimal(173),
+        Decimal(40),
+        frozenset({date(2026, 5, 1)}),
+        8,
+    ) == Decimal("75.90")
+
+
+def test_absence_reduction_applies_to_the_hourly_payment_before_rounding() -> None:
+    """Discontinuous worker: 25.30 x (1 - 52/208) = 18.975, paid as 18.98."""
+    day = date(2026, 3, 5)
+    segment = SickDaySegment(
+        day, day, 4, SickDayKind.INDEMNIFIED, Decimal("0.5"), Decimal("0.5")
+    )
+
+    assert hourly_employer_pay(
+        _hourly_rule(),
+        segment,
+        MonthlyPayChain(Decimal(2080), Decimal(0), ()),
+        Decimal(208),
+        Decimal(40),
+        frozenset(),
+        7,
+        absence_hours=Decimal(52),
+    ) == Decimal("18.98")
 
 
 @pytest.mark.parametrize("hourly", [True, False])
