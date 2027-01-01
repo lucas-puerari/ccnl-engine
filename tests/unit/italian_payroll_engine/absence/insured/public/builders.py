@@ -76,26 +76,31 @@ def section(rule: EmployerPaidLeave) -> str | None:
 
 
 @cache
-def context() -> _EventHandlerCtx:
-    """Return the context the run of the nurse gives to an event handler.
+def context(
+    ccnl_id: str = "sanita-aran",
+    level: str = "PROFESSIONISTI",
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
+    month: int = 3,
+) -> _EventHandlerCtx:
+    """Return the opening context for an insured event, normally of the nurse.
 
     Returns:
         The handler context with the insured and hourly terms of the request.
     """
     hired = date(2020, 1, 1)
     request = PeriodCalculationRequest(
-        period_id=PeriodId(year=2026, month=3),
-        payment_date=date(2026, 3, 27),
-        ccnl_id="sanita-aran",
-        level_code="PROFESSIONISTI",
-        category=WorkerCategory.IMPIEGATO,
-        roles=frozenset({"infermiere"}),
+        period_id=PeriodId(year=2026, month=month),
+        payment_date=date(2026, month, 27),
+        ccnl_id=ccnl_id,
+        level_code=level,
+        category=category,
+        roles=frozenset({"infermiere"}) if ccnl_id == "sanita-aran" else frozenset(),
         employment_period=EmploymentPeriod(hired),
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
         employer=EmployerProfile(headcount=Headcount(20)),
         pension_fund=NoPensionFund(),
         tfr_treasury_fund=False,
-        run=PayrollRun.regular(2026, 3),
+        run=PayrollRun.regular(2026, month),
     )
     ctx = build_context(request, bundled_repository(), bundled_policies())
     return _EventHandlerCtx(
