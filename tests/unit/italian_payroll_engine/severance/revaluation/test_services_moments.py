@@ -13,6 +13,7 @@ from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.inputs import EmploymentPeriod, TfrFundBalance
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.severance.revaluation.rules import _rate
 from italian_payroll_engine.severance.revaluation.services import (
@@ -33,9 +34,24 @@ if TYPE_CHECKING:
 _OPEN = EmploymentPeriod(date(2020, 1, 1))
 
 
-def test_a_month_of_an_employment_in_force_revalues_nothing() -> None:
+@pytest.mark.parametrize(
+    ("kind", "month", "ended"),
+    [
+        (RunKind.REGULAR, 3, None),
+        (RunKind.REGULAR, 3, date(2026, 4, 20)),
+        (RunKind.ADJUSTMENT, 12, date(2026, 12, 20)),
+    ],
+    ids=["ongoing", "before_closing_month", "december_adjustment"],
+)
+def test_a_month_of_an_employment_in_force_revalues_nothing(
+    kind: RunKind, month: int, ended: date | None
+) -> None:
     """Only December and the closing run do."""
-    ctx = settlement_context(month=3, period=_OPEN)
+    ctx = settlement_context(
+        month=month,
+        period=EmploymentPeriod(_OPEN.started_on, ended),
+        run=PayrollRun(kind, month, 2026),
+    )
 
     assert run_tfr_revaluation(ctx) is None
     assert tfr_revaluation_decisions(ctx) == ()
