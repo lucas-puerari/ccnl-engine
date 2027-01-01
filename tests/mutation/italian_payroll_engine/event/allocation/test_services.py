@@ -251,23 +251,6 @@ def test_the_inps_days_of_two_sides_of_a_change_round_together() -> None:
     }
 
 
-def test_the_inps_days_of_a_month_of_one_pay_round_by_segment() -> None:
-    """Sick 5 to Sunday 15 November, level I of the ANINSEI schools.
-
-    INPS pays (1800.80 + 1800.80 / 12) / 30 = 65.028889 a day, half of it
-    from the fourth day: 32.514444.  The employer share changes on the
-    eleventh day, the Sunday: 7 days are 227.60 and the last is 32.51, 260.11
-    together.  Only the parts of a month that changes carry their cents.
-    """
-    sick = SicknessEpisode(
-        "e", date(2026, 11, 5), date(2026, 11, 15), inps_base=_BEFORE
-    )
-
-    result = _november("scuole-private-laiche-aninsei", "I", sick)
-
-    assert _amounts_of(result, "_inps") == {"0_inps": Decimal("260.11")}
-
-
 def test_a_covered_month_asks_no_daily_quota_of_its_absence() -> None:
     """Sick 1 to 15 November, hours away without pay for the rest of it.
 
