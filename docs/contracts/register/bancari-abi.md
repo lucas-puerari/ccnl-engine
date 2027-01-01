@@ -10,7 +10,7 @@
 | **Lavoratori** | 291.295 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 286 su 286 |
+| **Clausole con risposta** | 296 su 296 |
 
 [← Scheda del contratto](../bancari-abi.md)
 
