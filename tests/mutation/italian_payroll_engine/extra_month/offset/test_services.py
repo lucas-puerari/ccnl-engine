@@ -1,7 +1,10 @@
 """Art. 143: only pre-existing remuneration months offset the fourteenth."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -16,7 +19,6 @@ from italian_payroll_engine.extra_month.offset.services import (
     prior_extra_issue,
 )
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
@@ -24,6 +26,9 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _june(
@@ -109,27 +114,35 @@ def test_partial_rateo_offsets_only_its_accrued_share() -> None:
     assert result.base == Decimal("298.86")
 
 
-def test_offset_can_reach_seniority_and_allowances() -> None:
-    """Credit 210 against base 100 + seniority 50 + allowance 80 leaves 20."""
+@pytest.mark.parametrize(
+    ("credit", "seniority", "first"), [(130, 20, 40), (170, 0, 20)]
+)
+def test_offset_can_reach_seniority_and_allowances(
+    credit: int, seniority: int, first: int
+) -> None:
+    """Against 100 base and 50 seniority, 130 leaves 20 seniority.
+
+    A credit of 170 also cuts the first allowance by 20, not the second.
+    """
     contract = bundled_repository().load_ccnl("studi-professionali-confprofessioni")
     allowance = contract.level_by_code("1").fixed_allowances[0]
     chain = MonthlyPayChain(
         base=Decimal(100),
         seniority=Decimal(50),
-        allowances=((allowance, Decimal(80)),),
+        allowances=(
+            (allowance, Decimal(40)),
+            (allowance.model_copy(update={"code": "second"}), Decimal(30)),
+        ),
     )
     result = offset_fourteenth(
         chain,
         contract.parameters.fourteenth_prior_extra_offset,
         EmploymentPeriod(date(2020, 1, 1)),
-        Decimal(210),
+        Decimal(credit),
         Decimal(1),
     )
-    assert (result.base, result.seniority, result.allowances[0][1]) == (
-        Decimal(0),
-        Decimal(0),
-        Decimal(20),
-    )
+    assert (result.base, result.seniority) == (Decimal(0), Decimal(seniority))
+    assert [amount for _, amount in result.allowances] == [Decimal(first), Decimal(30)]
 
 
 def test_negative_historical_amount_is_rejected() -> None:

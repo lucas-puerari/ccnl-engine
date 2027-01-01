@@ -99,6 +99,9 @@ class TestMonthly:
         [
             pytest.param("110000.00", "0", "4315.00", id="under"),
             pytest.param("115000.00", "0", "2610.00", id="crossing"),
+            pytest.param(
+                "119000.00", "5000.00", "3295.00", id="crossing-after-month-pay"
+            ),
             pytest.param("120000.00", "0", None, id="headroom-below-threshold"),
             pytest.param("123000.00", "2000.00", None, id="month-started-beyond"),
         ],
@@ -110,6 +113,8 @@ class TestMonthly:
 
         - YTD 110,000: 119,000 is under it: 9,000 - 4,685 = 4,315;
         - YTD 115,000: 7,295 fit, 7,295 - 4,685 = 2,610;
+        - YTD 119,000 with 5,000 already declared this month: 3,295 more fit
+          and all are above the monthly threshold;
         - YTD 120,000: 2,295 fit, below 4,685: nothing;
         - YTD 123,000 of which 2,000 this month: the month started at
           121,000 and 1,295 of its 11,000 fit: nothing.

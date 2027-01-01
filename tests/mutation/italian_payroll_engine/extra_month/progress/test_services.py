@@ -73,13 +73,16 @@ def _ratei(result: PeriodResult) -> dict[str, tuple[int, Decimal]]:
 
 def test_march_counts_each_window_to_its_month() -> None:
     """March: 3 ratei of the 2026 tredicesima, 9 of the July 2026 one."""
-    progress = _run(3).progressives.extra_months
+    result = _run(3)
 
-    assert _ratei(_run(3)) == {
+    assert _ratei(result) == {
         _THIRTEENTH: (2026, Decimal(3)),
         _FOURTEENTH: (2026, Decimal(9)),
     }
-    assert [p.fraction for p in progress] == [Decimal(3) / 12, Decimal(9) / 12]
+    assert [p.fraction for p in result.progressives.extra_months] == [
+        Decimal("0.25"),
+        Decimal("0.75"),
+    ]
 
 
 def test_august_starts_the_next_quattordicesima() -> None:
@@ -95,12 +98,25 @@ def test_a_hire_in_the_year_counts_from_its_month() -> None:
 
 
 def test_a_termination_counts_to_its_last_day() -> None:
-    """Out on 31 March: the ratei stop there, as the settlement pays them."""
+    """Out on 14 March: two full ratei plus 12/26 for March, excluding two Sundays."""
     employment = _employment(
-        period=EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31))
+        period=EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 14))
     )
 
-    assert _ratei(_run(3, employment))[_THIRTEENTH] == (2026, Decimal(3))
+    assert _ratei(_run(3, employment))[_THIRTEENTH] == (2026, Decimal(64) / 26)
+
+
+def test_a_half_extra_month_counts_all_ratei_at_half_value() -> None:
+    """Twelve twelfths of the half-month entitlement give half a monthly pay."""
+    result = _run(6, _employment("cooperative-sociali", "D2"))
+    (progress,) = (
+        p for p in result.progressives.extra_months if p.kind.value == _FOURTEENTH
+    )
+    assert (progress.payment_year, progress.months, progress.fraction) == (
+        2026,
+        Decimal(12),
+        Decimal("0.5"),
+    )
 
 
 def test_the_plan_accrues_the_tfr_run_by_run() -> None:
