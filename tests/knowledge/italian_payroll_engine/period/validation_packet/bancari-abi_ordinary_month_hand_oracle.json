@@ -1,0 +1,88 @@
+{
+  "_description": "Bancari ABI 3A1, March 2026: gross and complete employer cost from a hand calculation, not an external payslip.",
+  "artifact": {
+    "id": "bancari-abi/3a1-2026-03-hand-worksheet",
+    "kind": "hand_oracle",
+    "sha256": "2054e224f3c77401ced5aa18831a8cc72fba5f7f47d7a8a19a0497012d03d7d1"
+  },
+  "provenance": {
+    "source": "March 2026 3A1 worksheet: signed CCNL of 14 July 2025, Annex 2 pp. 295–296, Art. 31 declaration p. 65, Arts. 35 and 90 pp. 70 and 219; INPS Aliquote contributive (2012), credito p. 22 and 2026 statutory derivation; INPS Circular 90/2015 p. 11, C.1(a), D.I. 83486/2014 art. 6(2); Civil Code art. 2120, L. 297/1982 art. 3; renewal of 23 November 2023, Art. 22 p. 46.",
+    "obtained_on": "2027-01-01",
+    "independence": "Calculated from the cited texts, not taken from engine output or an external provider. The full scenario stipulates no special roles; the generic replay does not carry that fact and checks amounts only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The digest pins the source-linked March 2026 3A1 case and its worksheet."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "bancari-abi",
+    "level_code": "3A1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 37,
+    "full_time_weekly_hours": 37,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": ["prosolidar"],
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "gross",
+      "value": "2763.84",
+      "perimeter": "3A1 salary 2742.34 plus 258.00 / 12 = 21.50 guarantee; monthly instalments stipulated, no steps or other earnings.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "757.15",
+      "perimeter": "Employer INPS 658.11 IVS + 81.54 other + 3.68 credit solidarity, each on 2764, plus 13.82 INAIL at a synthetic 5 per mille on 2763.84.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "tfr",
+      "value": "189.32",
+      "perimeter": "2742.34 / 13.5 = 203.14, less 2764 x 0.5% = 13.82. The guarantee is not in this professional-area TFR base.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "employer_cost",
+      "value": "3710.31",
+      "perimeter": "March gross 2763.84 + employer INPS 743.33 + synthetic INAIL 13.82 + TFR 189.32 + other employer fund payments 0.00. Prosolidar is annual and not paid in this March run; no elective pension fund or FOC cash contribution.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2027-01-01",
+    "owner": "maintainer",
+    "review_by": "2027-07-02"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled",
+    "provider": "None (hand calculation)"
+  }
+}
