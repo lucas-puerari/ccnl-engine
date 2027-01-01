@@ -260,6 +260,47 @@ def test_a_permanent_worker_keeps_the_band_under_a_fixed_term_ratio() -> None:
     assert _period(terms) == (date(2026, 1, 2), date(2026, 2, 1), 12)
 
 
+@pytest.mark.parametrize(
+    ("cause", "term_end", "last_day"),
+    [
+        (_D, date(2025, 1, 16), date(2025, 1, 12)),
+        (_R, date(2025, 1, 31), date(2025, 1, 11)),
+        (_R, date(2025, 1, 14), date(2025, 2, 10)),
+    ],
+    ids=["dismissal_rounds_up", "resignation_halves", "no_blocks_keeps_band"],
+)
+def test_fixed_term_ratio_selects_the_employer_period(
+    cause: TerminationCause, term_end: date, last_day: date
+) -> None:
+    """Sixteen days give two blocks; 31 give one halved resignation day.
+
+    Fourteen days give no completed resignation block, so the one-month
+    service band remains in force.
+    """
+    work = load_ccnl("universita-aran").work_rules
+    assert work is not None
+    assert work.notice is not None
+    ratio = work.notice.fixed_term_contract_notice
+    assert ratio is not None
+    act = date(2025, 1, 10)
+    terms = _worker(
+        _rules(fixed_term_contract_notice=ratio),
+        fixed_term=FixedTerm(term_ends_on=term_end),
+        permanent=False,
+        ended_on=act,
+        ended_by=cause,
+    )
+
+    found = _employer_period(NoticeIndemnityEvent(act), terms, cause, act)
+
+    assert not isinstance(found, EventEffect)
+    assert (found[0].first_day, found[0].last_day, found[1]) == (
+        date(2025, 1, 11),
+        last_day,
+        0,
+    )
+
+
 def test_a_dismissal_soon_after_the_maternity_leave_is_doubled() -> None:
     """Fourteen days doubled are 28, for an act one day after the leave."""
     band = NoticeBand(levels=("D",), causes=(_D,), days=14)
