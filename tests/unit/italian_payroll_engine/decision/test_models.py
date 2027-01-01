@@ -60,6 +60,16 @@ _SOURCE = SourceLocation(
                 "or IssueCause.CONDITION"
             ),
         ),
+        (partial(_DECISION, capability=""), "capability must not be empty"),
+        (
+            partial(_DECISION, reason_code="Bad Code"),
+            (
+                "reason_code must be lower snake case (e.g. 'unknown_table'); "
+                "got 'Bad Code'"
+            ),
+        ),
+        (partial(_DECISION, rule=""), "rule must not be empty"),
+        (partial(_DECISION, rule_version=""), "rule_version must not be empty"),
         (
             partial(_DECISION, amount=Decimal("NaN")),
             "amount must be finite; got NaN",
@@ -78,3 +88,14 @@ def test_a_record_that_says_too_little_or_too_much_is_refused(
         build()
 
     assert str(refused.value) == message
+
+
+def test_worst_status_uses_severity_not_string_order() -> None:
+    """Incomplete is more severe than provisional despite its spelling."""
+    assert (
+        CalculationStatus.worst([
+            CalculationStatus.INCOMPLETE,
+            CalculationStatus.PROVISIONAL,
+        ])
+        is CalculationStatus.INCOMPLETE
+    )
