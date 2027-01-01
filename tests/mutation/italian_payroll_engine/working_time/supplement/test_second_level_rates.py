@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
@@ -30,6 +31,9 @@ from italian_payroll_engine.working_time.supplement.employer.inputs import (
     RateUnit,
     SecondLevelRate,
     check_second_level_rates,
+)
+from italian_payroll_engine.working_time.supplement.employer.rules import (
+    with_second_level_rates,
 )
 from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
@@ -145,3 +149,28 @@ def test_two_rates_of_the_same_work_are_rejected() -> None:
     with pytest.raises(InvalidInputError):
         check_second_level_rates(("rate",), "rates")
     assert check_second_level_rates([_rate()], "rates") == (_rate(),)
+
+
+def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
+    """A rate by the turn of a territorial agreement."""
+    rate = _rate(
+        unit=RateUnit.PER_SHIFT, agreement=SecondLevelAgreement.TERRITORIAL
+    )
+
+    ccnl = with_second_level_rates(
+        load_ccnl("commercio-confcommercio"), "4", (rate,), _DAY
+    )
+
+    rules = ccnl.work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    (band,) = (
+        b
+        for b in rules.time_supplements.supplement_bands
+        if b.work is SupplementWork.NIGHT
+    )
+    assert (band.per_shift, band.fixed_per_hour) == (True, False)
+    location = band.provenance.location
+    assert location is not None
+    assert location.section == "territorial agreement"
+    assert "employer" in (band.provenance.transformation or "")
