@@ -1,8 +1,7 @@
 """Every type a caller must build for a public input is public.
 
 The annotations of the public input classes are followed field by field: a
-dataclass, model or enum they name must be exported by a public module, or
-stand in the exceptions below with the reason.
+dataclass, model or enum they name must be exported by a public module.
 """
 
 from __future__ import annotations
@@ -35,31 +34,6 @@ _ROOT_INPUTS = (
     "PeriodFacts",
     "PeriodInput",
     "TaxYearPlan",
-)
-_STATE = (
-    "Part of PeriodState: the engine returns it in a closing state or from "
-    "import_opening_balances(); a caller does not build it."
-)
-#: Types left internal, by name, each with why.
-_EXCEPTIONS: dict[str, str] = dict.fromkeys(
-    (
-        "EarningsYtd",
-        "EmploymentAccrualState",
-        "EmploymentObligations",
-        "ExtraMonthWindow",
-        "FringeYtd",
-        "LeaveAccount",
-        "RegimeCapAccount",
-        "SommaEsenteAccount",
-        "TaxCashState",
-        "TaxYtd",
-        "TerminationState",
-        "TrattamentoAccount",
-        "UlterioreDetrazioneAccount",
-        "WithheldToDate",
-        "WithholdingShortfall",
-    ),
-    _STATE,
 )
 
 
@@ -164,4 +138,4 @@ def test_every_type_of_a_public_input_is_public() -> None:
                 if id(used) not in public_ids and _is_built_by_value(used):
                     missing[used.__name__] = f"{cls.__name__} takes it"
                 pending.append(used)
-    assert sorted(missing) == sorted(_EXCEPTIONS), missing
+    assert not missing, missing

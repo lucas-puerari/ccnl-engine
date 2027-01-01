@@ -220,6 +220,40 @@ Vedi [Stato paga: pignoramenti e cessioni del quinto](../engine/payroll-state-ne
 
 ::: italian_payroll_engine.inputs.DeferredShortfall
 
+## Saldi di partenza
+
+Sono i tipi che compongono `PeriodState`. Servono se costruisci a mano lo stato iniziale, per esempio quando inizi a calcolare a metà anno: vedi [Stato iniziale e saldi importati](../engine/opening-state.md#state-built-by-hand).
+
+::: italian_payroll_engine.inputs.EmploymentAccrualState
+
+::: italian_payroll_engine.inputs.ExtraMonthWindow
+
+::: italian_payroll_engine.inputs.LeaveAccount
+
+::: italian_payroll_engine.inputs.TaxCashState
+
+::: italian_payroll_engine.inputs.EarningsYtd
+
+::: italian_payroll_engine.inputs.FringeYtd
+
+::: italian_payroll_engine.inputs.TaxYtd
+
+::: italian_payroll_engine.inputs.WithholdingShortfall
+
+::: italian_payroll_engine.inputs.TrattamentoAccount
+
+::: italian_payroll_engine.inputs.SommaEsenteAccount
+
+::: italian_payroll_engine.inputs.UlterioreDetrazioneAccount
+
+::: italian_payroll_engine.inputs.RegimeCapAccount
+
+::: italian_payroll_engine.inputs.EmploymentObligations
+
+::: italian_payroll_engine.inputs.WithheldToDate
+
+::: italian_payroll_engine.inputs.TerminationState
+
 ## Formato JSON della richiesta { #json-form-of-a-request }
 
 `request_to_json` scrive in JSON un `PeriodInput`, `CompetenceYearPlan` o `TaxYearPlan`. `request_from_json` lo ricostruisce uguale passando dai costruttori: la convalida è la stessa di una richiesta Python. Ogni valore porta un tag di tipo (`{"$type": "Employment", "fields": {...}}`, `{"$enum": ...}`); i decimali sono stringhe (`{"$decimal": "1234.50"}`), le date seguono ISO 8601 (`{"$date": "2026-01-28"}`). Le mappe indicizzate per esecuzione conservano chiavi `int` o `str` (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`). L'involucro ha `schema_version`, incrementato quando cambia un campo. A differenza dello stato persistito, una richiesta non contiene la versione del motore o del bundle e si legge anche tra release.
