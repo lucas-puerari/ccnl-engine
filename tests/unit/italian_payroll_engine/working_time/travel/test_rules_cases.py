@@ -113,6 +113,9 @@ def test_the_hiring_letter_must_be_stated_where_it_matters() -> None:
         share_amount(_event(), share, Decimal(2600))
 
     assert error.value.remediation == "Pass TravelAllowanceEvent.agreed_at_hiring."
+    assert "depends on whether the hiring letter provides for it, and" in str(
+        error.value
+    )
 
 
 def test_the_diaria_is_paid_once_per_quota_of_the_mission() -> None:

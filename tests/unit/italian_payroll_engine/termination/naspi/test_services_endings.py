@@ -152,6 +152,7 @@ def test_what_is_not_known_leaves_the_contribution_incomplete(
         True,
     )
     assert cause is None or issue.cause is cause
+    assert issue.capability == "naspi_dismissal"
 
 
 def test_a_collective_dismissal_without_agreement_is_owed_three_times() -> None:

@@ -22,6 +22,7 @@ from italian_payroll_engine.compensation.elastic_allowance.rules import (
 from italian_payroll_engine.errors import InvalidInputError
 
 _DAY = date(2026, 3, 1)
+_NO_ALLOWANCE = "turismo-federalberghi has no allowance in place of the clause premiums"
 
 
 def test_no_allowance_leaves_the_ccnl() -> None:
@@ -30,9 +31,24 @@ def test_no_allowance_leaves_the_ccnl() -> None:
     assert with_elastic_allowance(ccnl, None) is ccnl
 
 
-@pytest.mark.parametrize("missing", ["work", "supplements", "allowance"])
-def test_a_ccnl_without_the_clause_refuses_the_allowance(missing: str) -> None:
-    """An absent rule at any level prevents the allowance."""
+@pytest.mark.parametrize(
+    ("missing", "yearly", "message"),
+    [
+        pytest.param("work", "120", _NO_ALLOWANCE, id="no-work-rules"),
+        pytest.param("supplements", "120", _NO_ALLOWANCE, id="no-time-supplements"),
+        pytest.param("allowance", "120", _NO_ALLOWANCE, id="no-allowance-rule"),
+        pytest.param(
+            None,
+            "119.99",
+            "the allowance is at least 120 EUR a year",
+            id="below-minimum",
+        ),
+    ],
+)
+def test_an_allowance_requires_a_contract_rule_and_its_minimum(
+    missing: str | None, yearly: str, message: str
+) -> None:
+    """The error identifies the field and explains why the allowance is rejected."""
     ccnl = load_ccnl("turismo-federalberghi")
     work = ccnl.work_rules
     assert work is not None
@@ -40,7 +56,7 @@ def test_a_ccnl_without_the_clause_refuses_the_allowance(missing: str) -> None:
     assert supplements is not None
     if missing == "work":
         ccnl = ccnl.model_copy(update={"work_rules": None})
-    else:
+    elif missing is not None:
         value = (
             None
             if missing == "supplements"
@@ -50,23 +66,12 @@ def test_a_ccnl_without_the_clause_refuses_the_allowance(missing: str) -> None:
             update={"work_rules": work.model_copy(update={"time_supplements": value})}
         )
     with pytest.raises(InvalidInputError) as caught:
-        with_elastic_allowance(ccnl, Decimal(120))
+        with_elastic_allowance(ccnl, Decimal(yearly))
     assert (caught.value.field, caught.value.feature) == (
         "Employment.elastic_clause_allowance",
         "overtime",
     )
-
-
-def test_the_allowance_is_at_least_120() -> None:
-    """119.99 is refused, 120 taken."""
-    ccnl = load_ccnl("turismo-federalberghi")
-    with pytest.raises(InvalidInputError) as caught:
-        with_elastic_allowance(ccnl, Decimal("119.99"))
-    assert (caught.value.field, caught.value.feature) == (
-        "Employment.elastic_clause_allowance",
-        "overtime",
-    )
-    assert with_elastic_allowance(ccnl, Decimal(120)) is not ccnl
+    assert str(caught.value) == message
 
 
 @pytest.mark.parametrize("tfr", [False, True])
@@ -86,6 +91,7 @@ def test_every_level_pays_a_twelfth_in_full(*, tfr: bool) -> None:
         update={"work_rules": work.model_copy(update={"time_supplements": supplements})}
     )
     agreed = with_elastic_allowance(ccnl, Decimal(120))
+    assert agreed is not ccnl
     assert len(agreed.levels) == len(ccnl.levels)
     for level in agreed.levels:
         line = level.fixed_allowances[-1]

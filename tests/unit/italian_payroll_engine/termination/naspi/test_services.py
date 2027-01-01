@@ -12,16 +12,22 @@ import pytest
 from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
 )
-from italian_payroll_engine.inputs import Permanent
+from italian_payroll_engine.inputs import NoPensionFund, Permanent
+from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.policies import PolicyContext
-from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.termination.naspi import rules as dismissal_rules
 from italian_payroll_engine.termination.naspi.loaders import load_naspi_dismissal_rules
@@ -159,12 +165,62 @@ def test_dismissal_service_preserves_status_before_result_assembly(
             closes_employment=True,
         ),
     )
+    expected_inputs: dict[str, Decimal | str] = {
+        "cause": cause.value,
+        "contract_type": "permanent",
+        "ended_on": "2026-03-10",
+    }
+    if case is not None:
+        expected_inputs["naspi_case"] = case.value
+    if cause is TerminationCause.RESIGNATION:
+        expected_inputs["just_cause"] = "false"
+    if expected != "0":
+        expected_inputs.update(
+            service_months="12",
+            rate=Decimal("0.41"),
+            monthly_maximum=Decimal("1584.70"),
+        )
+
     result = naspi_dismissal(ctx)
     (decision,) = result.decisions
     assert (decision.status, decision.amount) == (status, Decimal(expected))
+    assert decision.rule_version == "2026"
+    assert decision.inputs == expected_inputs
     assert tuple(entry.amount for entry in result.entries) == (
         (Decimal(expected),) if expected != "0" else ()
     )
     assert tuple(issue.fact for issue in result.issues) == (
         ("naspi_case",) if case is None else ()
     )
+
+
+def test_a_due_contribution_posts_one_employer_item_with_its_policy() -> None:
+    """The ticket is a single employer contribution, not a per-month quantity."""
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+        employer=EmployerProfile(headcount=Headcount(20)),
+        tfr_treasury_fund=False,
+        pension_fund=NoPensionFund(),
+        run=PayrollRun(run_kind=RunKind.REGULAR, month=3, year=2026),
+        employment_period=EmploymentPeriod(
+            date(2025, 3, 10),
+            date(2026, 3, 10),
+            ended_by=TerminationCause.DISMISSAL,
+            naspi_case=NaspiCase.ORDINARY,
+        ),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    result = naspi_dismissal(ctx)
+
+    (item,) = result.items
+    (entry,) = result.entries
+    assert item.kind == "employer_contribution_item"
+    assert item.quantity == Decimal(1)
+    assert item.source == "L. 92/2012 art. 2 c. 31"
+    assert entry.pay_item_id == item.item_id
+    assert entry.account is AccountKind.EMPLOYER_CONTRIBUTIONS
+    assert entry.policy_decision_id == "it/contribution/employer"

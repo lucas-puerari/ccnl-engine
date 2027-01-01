@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -12,14 +13,17 @@ import pytest
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.services import leave_terms
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.leave.usage.services import (
     _event_parts,
     _leave_period,
     _taken,
 )
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from tests.integration.italian_payroll_engine.period.builders import period_request
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.models import LeaveRules
@@ -126,37 +130,56 @@ def test_only_a_rolling_bank_is_taken_by_month(
     assert _leave_period(None, event) == (2026, None)
 
 
-def test_the_difference_is_measured_part_by_part(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Ten days of a six-day week: the clause sees five whole and five halves."""
-    seen: list[object] = []
-
-    def difference(
-        after: tuple[tuple[LeaveAccount, Decimal], ...], *rest: object
-    ) -> None:
-        ferie = [(a.balances[0].taken, ratio) for a, ratio in after]
-        seen.extend((ferie, *rest))
-
-    module = "italian_payroll_engine.leave.usage.services."
-    monkeypatch.setattr(module + "_settlement_terms", lambda *_: "terms")
-    monkeypatch.setattr(module + "taken_difference", difference)
-    rules = cast(
-        "LeaveRules",
-        SimpleNamespace(
-            ferie_week_days=6,
-            ferie_accrual=None,
-            banked_overtime=None,
-            period_hours="clause",
+def test_only_days_taken_after_the_hours_cut_earn_a_supplement() -> None:
+    """Logistica art. 56 c. 22: five days at half hours need 2.5 days of pay."""
+    event = LeaveTakenEvent(date(2026, 11, 6), _FERIE, Decimal(10))
+    request = replace(
+        period_request(
+            month=11,
+            ccnl="logistica-trasporto-confetra",
+            level="3",
+            weekly_hours=20,
+            events=(event,),
+        ),
+        full_time_weekly_hours=_WHOLE,
+        full_time_week_days=5,
+        month_segments=(
+            MonthSegment(date(2026, 11, 1), "3", _WHOLE),
+            MonthSegment(date(2026, 11, 13), "3", _HALF),
         ),
     )
-    ctx = _context(changes=True, week=5, holiday=None)
-    event = LeaveTakenEvent(date(2026, 7, 10), _FERIE, Decimal(10))
-    cast("SimpleNamespace", ctx.request).events = (event,)
-    account = LeaveAccount((LeaveBalance(_FERIE, 2026, Decimal(240), Decimal(0)),))
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    account = LeaveAccount((
+        LeaveBalance(
+            _FERIE,
+            2026,
+            Decimal(120),
+            Decimal(0),
+            hours_lots=((Decimal(120), Decimal(1)),),
+        ),
+    ))
 
-    after, settlement = _taken(ctx, account, LeaveTerms(rules, "test", "1"))
+    after, settlement = _taken(ctx, account, leave_terms(ctx))
 
     assert after.balances[0].taken == Decimal(10)
-    assert settlement is None
-    assert seen == [[(0, 1), (5, 1), (10, Decimal("0.5"))], "terms", "clause"]
+    assert settlement is not None
+    (item,) = settlement.items
+    # Level 3 full-time monthly pay is €1,946.84; 2.5 * €1,946.84 / 22 = €221.23.
+    assert item.amount == Decimal("221.23")
+
+
+def test_day_permit_paid_by_event_does_not_consume_a_balance() -> None:
+    """FIPE art. 141 pays the day permit separately for percentage-paid staff."""
+    event = LeaveTakenEvent(
+        date(2026, 7, 10), LeaveBucket.GIORNATE_PERMESSO, Decimal(1)
+    )
+    request = replace(
+        period_request(
+            month=7, ccnl="pubblici-esercizi-fipe-angem", level="1", events=(event,)
+        ),
+        roles=frozenset({"percentualista"}),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    account = LeaveAccount()
+
+    assert _taken(ctx, account, leave_terms(ctx)) == (account, None)

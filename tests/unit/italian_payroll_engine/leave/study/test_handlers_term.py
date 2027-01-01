@@ -27,6 +27,7 @@ def test_the_term_prorates_the_annual_hours() -> None:
         spec=_EventHandlerCtx,
         hourly=HourlyTerms(
             ccnl=load_ccnl("sanita-aran"),
+            ruleset="sanita-aran",
             full_time_week_days=5,
             roles=frozenset(),
         ),
@@ -43,8 +44,21 @@ def test_the_term_prorates_the_annual_hours() -> None:
 
     assert decision.inputs["hours_granted"] == Decimal(150) * 181 / 365
     assert decision.rule.endswith(".fixed_term_bank")
+    assert decision.rule == (
+        "sanita-aran:work_rules.study_permits.right_to_study.fixed_term_bank"
+    )
+    assert decision.source is not None
+    assert decision.source.section == "Art. 62 c. 2"
     with pytest.raises(InvalidInputError) as refused:
         _handle_study_permit(permit("75"), ctx)
+    assert refused.value.field == "StudyPermitEvent.hours"
+
+    # At 74.38 hours already taken, none of the prorated bank remains.
+    exhausted = StudyPermitEvent(
+        _DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(1), Decimal("74.38")
+    )
+    with pytest.raises(InvalidInputError) as refused:
+        _handle_study_permit(exhausted, ctx)
     assert refused.value.field == "StudyPermitEvent.hours"
 
 

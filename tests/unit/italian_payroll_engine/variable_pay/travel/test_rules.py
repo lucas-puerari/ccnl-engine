@@ -16,6 +16,7 @@ from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import (
     capped,
+    discounted_daily,
     divided_band,
     tfr_part,
 )
@@ -101,6 +102,17 @@ def test_the_tfr_part_of_an_agreed_diaria(
     )
 
 
+@pytest.mark.parametrize(("over_two_months", "daily"), [(False, 20), (True, 10)])
+def test_two_month_mission_discount_replaces_the_one_month_discount(
+    over_two_months: bool, daily: int
+) -> None:
+    """Unimatica art. 47: €30 less one third is €20; less two thirds is €10."""
+    rules = _rules("informatica-pmi-unimatica")
+    event = _event(mission_over_month=True, mission_over_two_months=over_two_months)
+
+    assert discounted_daily(event, rules, Decimal(30)) == Decimal(daily)
+
+
 def test_a_ccnl_that_puts_the_travel_hours_in_the_tfr() -> None:
     """3.00 of travel hours a day for 5 days, whatever the allowance."""
     rules = _rules("laterizi-industria-f021").model_copy(
@@ -112,6 +124,25 @@ def test_a_ccnl_that_puts_the_travel_hours_in_the_tfr() -> None:
         "travel_hours",
         Decimal("15.00"),
     )
+
+
+@pytest.mark.parametrize(
+    "ccnl_id",
+    [pytest.param(None, id="no-ccnl"), "studi-professionali-confprofessioni"],
+)
+def test_an_unstated_tfr_base_reports_the_trip_date_and_how_to_supply_it(
+    ccnl_id: str | None,
+) -> None:
+    """Without a TFR choice on the event or in the CCNL, ask for one."""
+    terms = None if ccnl_id is None else TravelTerms(_rules(ccnl_id), ccnl_id)
+    event = _event(days=1, daily_amount=_RATE)
+
+    with pytest.raises(MissingRuleError) as caught:
+        tfr_part(event, terms, _RATE, Decimal("3.52"))
+
+    assert caught.value.as_of == event.event_date
+    assert caught.value.feature == "travel_allowance"
+    assert caught.value.remediation is not None
 
 
 @pytest.mark.parametrize(
@@ -208,12 +239,26 @@ def test_earlier_travel_in_the_month_can_exhaust_the_cap(
     """Comunicazione art. 53: a two-day trip can take only unused days of ten."""
     slug = "comunicazione-artigianato-confartigianato"
     earlier = _event(event_date=date(2026, 3, 1), days=used)
-    event = _event(event_date=date(2026, 3, 20), days=2)
+    event = _event(event_date=date(2026, 3, 20), days=2, sick_days=2)
     paid, rate = capped(
         event, TravelTerms(_rules(slug), slug, events=(earlier, event)), _RATE
     )
     # Without any quota left, the original trip is retained with a zero rate.
     assert (paid.days, rate) == (remaining, Decimal(expected))
+    assert paid.sick_days == remaining
+
+
+def test_a_stated_daily_amount_bypasses_the_ccnl_monthly_cap() -> None:
+    """The ten-day limit is for a CCNL amount, not the caller's agreed rate."""
+    slug = "comunicazione-artigianato-confartigianato"
+    earlier = _event(event_date=date(2026, 3, 1), days=10)
+    event = _event(days=2, daily_amount=Decimal(50))
+
+    paid, rate = capped(
+        event, TravelTerms(_rules(slug), slug, events=(earlier, event)), _RATE
+    )
+
+    assert (paid.days, rate) == (2, Decimal(50))
 
 
 def test_a_missing_fact_of_the_employer_names_the_day_of_the_event() -> None:

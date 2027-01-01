@@ -6,14 +6,12 @@ rules carry a massimale the worker may be subject to or a 1% threshold.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.contribution.base.models import InpsBaseYtd
@@ -21,11 +19,11 @@ from italian_payroll_engine.contribution.base.other_employment.services import (
     other_employers_issue,
 )
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
-from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.types import present
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.context.services import RunContext
+from tests.integration.italian_payroll_engine.period.builders import period_request
 
 _CODE = "other_employment_inps_base_unknown"
 #: Enrolled in 1990: the massimale does not apply, the 1% threshold does.
@@ -34,33 +32,44 @@ _AFTER_1996 = ContributionHistory(date(2005, 3, 1))
 
 
 @pytest.mark.parametrize(
-    ("history", "base", "reported"),
-    [(_AFTER_1996, 0, False), (_BEFORE_1996, 100, False), (_AFTER_1996, 100, True)],
+    ("history", "base", "has_additional", "other_base", "reported"),
+    [
+        pytest.param(_AFTER_1996, 0, False, None, False, id="no-period-base"),
+        pytest.param(_BEFORE_1996, 100, False, None, False, id="no-eligible-rule"),
+        pytest.param(_AFTER_1996, 100, False, None, True, id="ceiling-only"),
+        pytest.param(_BEFORE_1996, 100, True, None, True, id="additional-band-only"),
+        pytest.param(_AFTER_1996, 100, True, Decimal(0), False, id="known-zero"),
+    ],
 )
-def test_only_a_positive_base_subject_to_the_ceiling_needs_other_employments(
-    history: ContributionHistory, base: int, reported: bool
+def test_other_employers_issue_requires_an_unknown_base_that_can_change_inps(
+    history: ContributionHistory,
+    base: int,
+    has_additional: bool,
+    other_base: Decimal | None,
+    reported: bool,
 ) -> None:
-    """Without the additional band, only the ceiling can change the €100 run."""
-    rules = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
-    inps = present(rules.inps).model_copy(update={"employee_additional": None})
-    ctx = cast(
-        "RunContext",
-        SimpleNamespace(
-            opening=PeriodState(
-                accrual=EmploymentAccrualState(
-                    inps_bases=(InpsBaseYtd(2026, Decimal(0), None),)
-                )
-            ),
-            request=SimpleNamespace(contribution_history=history),
-            cp=SimpleNamespace(year=2026),
-            contract=SimpleNamespace(
-                year_rules=rules.model_copy(update={"inps": inps})
-            ),
-        ),
+    """Either the ceiling or the additional band can make the result incomplete."""
+    opening = PeriodState(
+        accrual=EmploymentAccrualState(
+            inps_bases=(InpsBaseYtd(2026, Decimal(0), other_base),)
+        )
     )
+    request = period_request(month=3, opening=opening, contribution_history=history)
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    if not has_additional:
+        rules = ctx.contract.year_rules
+        inps = present(rules.inps).model_copy(update={"employee_additional": None})
+        ctx = replace(
+            ctx,
+            contract=replace(
+                ctx.contract, year_rules=rules.model_copy(update={"inps": inps})
+            ),
+        )
     issue = other_employers_issue(ctx, Decimal(base))
     if reported:
         assert issue is not None
         assert (issue.code, issue.fact) == (_CODE, "other_employers")
+        assert issue.capability == "inps_employee"
+        assert issue.status is CalculationStatus.INCOMPLETE
     else:
         assert issue is None

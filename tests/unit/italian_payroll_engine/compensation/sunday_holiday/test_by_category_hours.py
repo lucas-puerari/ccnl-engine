@@ -13,6 +13,7 @@ level that admits both reads no clause: the CCNL holidays stay open.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -24,7 +25,12 @@ from italian_payroll_engine.compensation.sunday_holiday.rules import (
     clause_of,
     hours_divisor,
 )
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -91,6 +97,24 @@ def test_the_week_hours_follow_the_stated_week_and_the_level_divisor() -> None:
     assert with_level == Decimal(169) / (Decimal(40) / 6)
     both = clause.model_copy(update={"hours": Decimal(8)})
     assert hours_divisor(_ctx(ccnl, day), both) == Decimal(173) / 8  # type: ignore[arg-type]
+
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        ccnl_id=_CCNL,
+        level_code="6",
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        category=WorkerCategory.OPERAIO,
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    # The legal 40-hour week applies whether the supplement or all work rules are unset.
+    expected = Decimal(173) / (Decimal(40) / 6)
+    for optional_rules in (rules.model_copy(update={"time_supplements": None}), None):
+        agreement = ctx.contract.ccnl.model_copy(update={"work_rules": optional_rules})
+        without_stated_week = replace(
+            ctx, contract=replace(ctx.contract, ccnl=agreement)
+        )
+        assert hours_divisor(without_stated_week, clause) == expected
 
 
 def test_the_clause_of_a_category() -> None:
