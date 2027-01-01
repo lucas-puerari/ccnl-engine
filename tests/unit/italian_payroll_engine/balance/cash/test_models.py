@@ -16,6 +16,7 @@ from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
 )
 from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.employment.spell.models import EmploymentSpell
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.run.models import PayrollRunId
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
@@ -75,11 +76,12 @@ class TestPayments:
 
     def test_rejects_a_payment_of_another_tax_year(self) -> None:
         """December 2026 paid on 13 January 2027 is not a 2026 payment."""
-        with pytest.raises(InvalidInputError, match="belongs to tax year 2027"):
+        with pytest.raises(InvalidInputError, match="belongs to tax year 2027") as info:
             TaxCashState(
                 tax_year=2026,
                 payments=(_paid("2026-12-regular", date(2027, 1, 13)),),
             )
+        assert info.value.feature == "tax_cash_state"
 
     def test_rejects_payments_without_a_tax_year(self) -> None:
         """Payments belong to a tax year."""
@@ -176,8 +178,24 @@ class TestConguaglio:
         [
             ({"conguaglio": "2026-12-regular"}, "TaxCashState.conguaglio"),
             ({"tax_year": 2019}, "TaxCashState.tax_year"),
-            ({"earnings": "0"}, "TaxCashState.earnings"),
+            ({"tax_year": 10000}, "TaxCashState.tax_year"),
+            *[
+                ({name: value}, f"TaxCashState.{name}")
+                for name in (
+                    "earnings",
+                    "fringe",
+                    "tax",
+                    "trattamento",
+                    "somma_esente",
+                    "ulteriore_detrazione",
+                    "work_time_regime",
+                    "shortfall",
+                    "obligations",
+                )
+                for value in (None, "invalid")
+            ],
             ({"payments": "2026-01-regular@2026-01-27"}, _PAYMENTS),
+            ({"payments": ["invalid"]}, "TaxCashState.payments[0]"),
         ],
     )
     def test_rejects_invalid_fields(
@@ -188,6 +206,27 @@ class TestConguaglio:
             TaxCashState(**kwargs)  # type: ignore[arg-type]
 
         assert info.value.field == field
+        assert info.value.feature == "tax_cash_state"
+
+    def test_rejects_spell_from_another_year(self) -> None:
+        """The error identifies the employment spells field."""
+        spell = EmploymentSpell(date(2027, 1, 1), date(2027, 1, 31), False)
+        with pytest.raises(InvalidInputError) as info:
+            TaxCashState(tax_year=2026, employment_spells=(spell,))
+        assert info.value.field == "TaxCashState.employment_spells"
+
+    def test_normalizes_payment_and_spell_lists(self) -> None:
+        """Lists of valid payments and spells become immutable tuples."""
+        payment = _paid("2026-01-regular", date(2026, 1, 27))
+        spell = EmploymentSpell(date(2026, 1, 1), date(2026, 1, 31), False)
+        state = TaxCashState(
+            tax_year=2026,
+            payments=[payment],  # type: ignore[arg-type]
+            employment_spells=[spell],  # type: ignore[arg-type]
+        )
+
+        assert state.payments == (payment,)
+        assert state.employment_spells == (spell,)
 
     def test_keeps_the_ytd_accounts(self) -> None:
         """The accounts are stored as given."""
