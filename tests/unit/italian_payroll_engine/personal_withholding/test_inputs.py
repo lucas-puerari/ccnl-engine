@@ -10,6 +10,7 @@ import pytest
 
 from italian_payroll_engine.balance.obligation.models import EmploymentObligations
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.personal_withholding.damage.inputs import DamageClaim
 from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -41,21 +42,40 @@ def test_the_kind_is_read_from_its_value() -> None:
         ({"starts_on": date(2026, 1, 9)}, "starts_on"),
         ({"total_due": Decimal(0)}, "total_due"),
         ({"withholding_id": " "}, "withholding_id"),
+        ({"kind": "unknown"}, "kind"),
+        ({"notified_on": "2026-01-10"}, "notified_on"),
+        ({"starts_on": "2026-02-01"}, "starts_on"),
+        ({"installment": Decimal(0)}, "installment"),
+        ({"installment": Decimal(-1)}, "installment"),
+        ({"whole_at_end": "yes"}, "whole_at_end"),
+        ({"whole_at_end": True}, "whole_at_end"),
+        ({"damage": "invalid"}, "damage"),
+        ({"damage": DamageClaim()}, "damage"),
     ],
 )
 def test_rejects_an_inconsistent_fact(change: dict[str, Any], field: str) -> None:
     """The installment is stated only where the law does not set the amount."""
-    with pytest.raises(InvalidInputError, match=field):
+    with pytest.raises(InvalidInputError, match=field) as exc:
         PersonalWithholding(**(_FIELDS | change))
+    assert exc.value.field == f"PersonalWithholding.{field}"
+    assert exc.value.feature == "personal_withholdings"
 
 
 def test_two_withholdings_share_no_id() -> None:
     """An id names one order, in the request and in the state."""
     one = PersonalWithholding(**_FIELDS)
-    with pytest.raises(InvalidInputError, match="share an id"):
+    with pytest.raises(InvalidInputError, match="share an id") as exc:
         check_personal_withholdings([one, one], "Employment.personal_withholdings")
-    with pytest.raises(InvalidInputError, match="tuple or a list"):
-        check_personal_withholdings(one, "Employment.personal_withholdings")
+    assert exc.value.field == "Employment.personal_withholdings"
+    assert exc.value.feature == "personal_withholdings"
+    for value, field in [
+        (one, "Employment.personal_withholdings"),
+        ([one, 42], "Employment.personal_withholdings[1]"),
+    ]:
+        with pytest.raises(InvalidInputError) as exc:
+            check_personal_withholdings(value, "Employment.personal_withholdings")
+        assert exc.value.field == field
+        assert exc.value.feature == "personal_withholdings"
     carried = WithheldToDate("cessione_1", Decimal(250))
     with pytest.raises(ValueError, match="personal_withholdings"):
         EmploymentObligations(personal_withholdings=(carried, carried))

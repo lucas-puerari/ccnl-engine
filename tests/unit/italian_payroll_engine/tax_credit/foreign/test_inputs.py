@@ -23,8 +23,10 @@ def _paid(
 @pytest.mark.parametrize("country", ["IT", "fr", "FRA", "", 33])
 def test_country_is_a_foreign_iso_code(country: object) -> None:
     """An ISO 3166-1 alpha-2 code of a State other than Italy."""
-    with pytest.raises(InvalidInputError, match="country"):
+    with pytest.raises(InvalidInputError, match="country") as exc:
         ForeignTaxPaid(country, Decimal(1), Decimal(0))  # type: ignore[arg-type]
+    assert exc.value.field == "ForeignTaxPaid.country"
+    assert exc.value.feature == "foreign_tax_credit"
 
 
 @pytest.mark.parametrize(
@@ -39,8 +41,10 @@ def test_country_is_a_foreign_iso_code(country: object) -> None:
 )
 def test_amounts_are_in_range(income: object, tax: object, field: str) -> None:
     """Positive income, non-negative tax, both finite Decimals."""
-    with pytest.raises(InvalidInputError, match=field):
+    with pytest.raises(InvalidInputError, match=field) as exc:
         ForeignTaxPaid("FR", income, tax)  # type: ignore[arg-type]
+    assert exc.value.field == f"ForeignTaxPaid.{field}"
+    assert exc.value.feature == "foreign_tax_credit"
 
 
 def test_zero_tax_is_accepted() -> None:
@@ -56,8 +60,10 @@ def test_facts_store_a_list_as_a_tuple() -> None:
 
 def test_facts_reject_two_entries_of_one_state() -> None:
     """The credit is per State: the entries of one State are summed first."""
-    with pytest.raises(InvalidInputError, match="same State"):
+    with pytest.raises(InvalidInputError, match="same State") as exc:
         PriorYearTaxFacts(foreign_taxes=(_paid(), _paid(tax="5")))
+    assert exc.value.field == "PriorYearTaxFacts.foreign_taxes"
+    assert exc.value.feature == "foreign_tax_credit"
 
 
 def test_facts_reject_an_entry_of_another_type() -> None:
@@ -96,11 +102,27 @@ def test_earlier_year_amounts_are_not_negative(field: str) -> None:
         "credit_used": Decimal(0),
     }
     values[field] = Decimal(-1)
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as exc:
         EarlierYearTax(2025, **values)
+    assert exc.value.field == f"EarlierYearTax.{field}"
+    assert exc.value.feature == "foreign_tax_credit"
 
 
 def test_earlier_is_an_earlier_year_tax() -> None:
     """Another type for earlier is rejected."""
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as exc:
         ForeignTaxPaid("FR", Decimal(1), Decimal(0), earlier=2025)  # type: ignore[arg-type]
+    assert exc.value.field == "ForeignTaxPaid.earlier"
+    assert exc.value.feature == "foreign_tax_credit"
+
+
+@pytest.mark.parametrize(("year", "valid"), [(1973, False), (1974, True)])
+def test_earlier_year_lower_bound(year: int, valid: bool) -> None:
+    """The first accepted earlier tax year is 1974."""
+    if valid:
+        assert EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0)).year == year
+    else:
+        with pytest.raises(InvalidInputError) as exc:
+            EarlierYearTax(year, Decimal(0), Decimal(0), Decimal(0))
+        assert exc.value.field == "EarlierYearTax.year"
+        assert exc.value.feature == "foreign_tax_credit"

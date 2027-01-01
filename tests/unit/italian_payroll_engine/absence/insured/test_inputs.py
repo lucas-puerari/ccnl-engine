@@ -41,6 +41,11 @@ def test_a_paternity_leave_is_dated_by_its_first_day() -> None:
 
     assert leave.event_date == date(2026, 3, 30)
     assert leave.days_within(*_MARCH) == (date(2026, 3, 30), date(2026, 3, 31))
+    assert leave.within(date(2026, 3, 30), date(2026, 3, 31)) == (
+        date(2026, 3, 30),
+        date(2026, 3, 31),
+    )
+    assert leave.within(date(2026, 5, 1), date(2026, 5, 31)) is None
 
 
 def test_an_injury_is_dated_by_the_injury_day() -> None:

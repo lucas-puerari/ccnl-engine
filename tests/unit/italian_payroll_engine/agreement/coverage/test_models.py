@@ -15,7 +15,12 @@ from italian_payroll_engine.agreement.coverage.models import (
 from italian_payroll_engine.agreement.coverage.rules import required_series
 from italian_payroll_engine.agreement.facade import CCNL
 from italian_payroll_engine.agreement.types import NoteKind
-from italian_payroll_engine.limitation.models import MonetaryImpact, NoteLimitation
+from italian_payroll_engine.limitation.models import (
+    LimitationStatus,
+    MonetaryImpact,
+    NoteLimitation,
+)
+from italian_payroll_engine.limitation.search.models import SearchedDocument
 from tests.unit.italian_payroll_engine.builders import TEST_PROV, make_ccnl_dict
 
 _LATE = "2021-01-01"
@@ -220,6 +225,40 @@ def test_a_simplification_without_impact_may_stay_free_text() -> None:
     note = _note(kind=NoteKind.SIMPLIFICATION, monetary_impact=MonetaryImpact.NO)
 
     assert (note.capability, note.limitation) == (None, None)
+
+
+def test_model_limitation_preserves_covered_paths() -> None:
+    """Covered paths are anchored to the agreement file."""
+    note = _note(
+        **_simplification(
+            limitation=NoteLimitation(
+                variant="a_variant",
+                remediation="read the clause",
+                covers=("parameters.leave",),
+                status=LimitationStatus.UNSOURCED,
+                searched=(
+                    SearchedDocument(
+                        url="https://example.org/rules.pdf",
+                        sha256="a" * 64,
+                        title="Rules",
+                    ),
+                ),
+            )
+        )
+    )
+    limitation = note.model_limitation("example", "source")
+    assert limitation is not None
+    assert limitation.covers == ("agreement/example.json#parameters.leave",)
+
+
+def test_model_limitation_without_a_declaration_is_none() -> None:
+    """A non-monetary note can name a capability without a limitation."""
+    note = _note(
+        kind=NoteKind.SIMPLIFICATION,
+        capability="sickness",
+        monetary_impact=MonetaryImpact.NO,
+    )
+    assert note.model_limitation("example", "source") is None
 
 
 def test_a_declared_limitation_names_its_capability() -> None:

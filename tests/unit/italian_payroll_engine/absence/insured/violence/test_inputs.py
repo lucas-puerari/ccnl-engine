@@ -20,26 +20,68 @@ _HOURLY = tuple(LeaveHours(day, Decimal(4)) for day in _DATES)
 
 
 @pytest.mark.parametrize(
-    ("changes", "field"),
+    ("changes", "field", "message"),
     [
-        ({"days": ()}, "days"),
-        ({"days": [_FIRST]}, "days"),
-        ({"hours": [_HOURLY[0]]}, "hours"),
-        ({"days": _DATES}, "days"),
-        ({"days": (), "hours": _HOURLY}, "hours"),
-        ({"days": (datetime(2026, 3, 30, tzinfo=UTC),)}, "days"),
-        ({"days": (_SECOND, _FIRST)}, "days"),
-        ({"days": (_FIRST, _FIRST)}, "days"),
-        ({"hours": ("days",)}, "hours"),
-        ({"hours": (_HOURLY[2], _HOURLY[1])}, "hours"),
-        ({"hours": (_HOURLY[1], _HOURLY[1])}, "hours"),
-        ({"hours": (_HOURLY[0], _HOURLY[1])}, "hours"),
-        ({"violence_base_pay": 1}, "violence_base_pay"),
-        ({"days_taken_before": Decimal("-.5")}, "days_taken_before"),
-        ({"days_taken_before": Decimal(".25")}, "days_taken_before"),
+        ({"days": ()}, "days", "GenderViolenceLeaveEvent holds no day of leave"),
+        (
+            {"days": [_FIRST]},
+            "days",
+            "GenderViolenceLeaveEvent.days must be a tuple of at most 366",
+        ),
+        (
+            {"hours": [_HOURLY[0]]},
+            "hours",
+            "GenderViolenceLeaveEvent.hours must be a tuple of at most 366",
+        ),
+        (
+            {"days": _DATES},
+            "days",
+            "GenderViolenceLeaveEvent.days must be a tuple of at most 366",
+        ),
+        (
+            {"days": (), "hours": _HOURLY},
+            "hours",
+            "GenderViolenceLeaveEvent.hours must be a tuple of at most 366",
+        ),
+        ({"days": (datetime(2026, 3, 30, tzinfo=UTC),)}, "days", None),
+        (
+            {"days": (_SECOND, _FIRST)},
+            "days",
+            "GenderViolenceLeaveEvent.days must be in order, each day once",
+        ),
+        (
+            {"days": (_FIRST, _FIRST)},
+            "days",
+            "GenderViolenceLeaveEvent.days must be in order, each day once",
+        ),
+        ({"hours": ("days",)}, "hours", None),
+        (
+            {"hours": (_HOURLY[2], _HOURLY[1])},
+            "hours",
+            "GenderViolenceLeaveEvent.hours must be in order, each day once",
+        ),
+        (
+            {"hours": (_HOURLY[1], _HOURLY[1])},
+            "hours",
+            "GenderViolenceLeaveEvent.hours must be in order, each day once",
+        ),
+        (
+            {"hours": (_HOURLY[0], _HOURLY[1])},
+            "hours",
+            "GenderViolenceLeaveEvent: a day is both whole and by the hour",
+        ),
+        ({"violence_base_pay": 1}, "violence_base_pay", None),
+        ({"days_taken_before": Decimal("-.5")}, "days_taken_before", None),
+        (
+            {"days_taken_before": Decimal(".25")},
+            "days_taken_before",
+            "GenderViolenceLeaveEvent.days_taken_before must count whole or half days",
+        ),
     ],
 )
-def test_invalid_inputs_name_the_field(changes: dict[str, object], field: str) -> None:
+def test_invalid_inputs_name_the_field(
+    changes: dict[str, object], field: str, message: str | None
+) -> None:
     """Both sets of dates must be valid, ordered and disjoint."""
     default: dict[str, object] = {"days": (_FIRST,), **changes}
     with pytest.raises(InvalidInputError) as caught:
@@ -49,6 +91,8 @@ def test_invalid_inputs_name_the_field(changes: dict[str, object], field: str) -
         f"GenderViolenceLeaveEvent.{field}",
         "gender_violence_leave",
     )
+    if message is not None:
+        assert str(caught.value) == message
 
 
 def test_entry_limits_include_the_366th_day() -> None:
