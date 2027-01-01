@@ -194,6 +194,16 @@ def test_unknown_condition_issue_explains_the_deduction() -> None:
     assert "dependant takes no deduction" in issue.message
 
 
+def test_unknown_condition_issue_gives_complete_explanation() -> None:
+    """The issue identifies the unknown condition and its deduction consequence."""
+    issue = _unknown_spouse_run().issues()[0]
+    assert issue.message == (
+        "a dependant may give right to an art. 12 TUIR deduction and "
+        "leaves Dependent.own_income unknown: state it; until then the "
+        "dependant takes no deduction"
+    )
+
+
 def test_resolve_family_without_rules_computes_nothing() -> None:
     """Family and rules are both needed: either missing gives no run."""
     assert resolve_family(_spouse_only(), None, None, _D(0), conguaglio=False) is None
