@@ -94,3 +94,8 @@ def test_missing_income_takes_precedence_over_the_prolongation_notice(
     )
     assert missing_table is unpublished
     assert [_key(item) for item in issues] == ([] if notice is None else [notice])
+    if notice == _PROLONG and last_rate == Decimal(0):
+        assert issues[0].message.startswith(
+            "the parental leave runs past the indemnified months and its days "
+            "are paid nothing;"
+        )
