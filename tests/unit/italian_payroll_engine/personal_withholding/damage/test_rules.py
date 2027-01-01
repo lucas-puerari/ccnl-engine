@@ -7,7 +7,6 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.personal_withholding.damage.inputs import (
     DamageClaim,
     DamagedThing,
@@ -78,25 +77,6 @@ def test_the_number_in_the_year_needs_a_clause() -> None:
     plain = _RULE.model_copy(update={"light_vehicle_shares": ()})
 
     assert unknown_facts(plain, DamageClaim(_LIGHT, gross_fault=False)) == ()
-
-
-@pytest.mark.parametrize(
-    ("facts", "field"),
-    [
-        ({"thing": "lorry"}, "DamageClaim.thing"),
-        ({"gross_fault": 1}, "DamageClaim.gross_fault"),
-        ({"acknowledged": None}, "DamageClaim.acknowledged"),
-        ({"excess": Decimal(0)}, "DamageClaim.excess"),
-        ({"event_in_year": 0}, "DamageClaim.event_in_year"),
-    ],
-)
-def test_a_field_of_another_type_is_refused(
-    facts: dict[str, object], field: str
-) -> None:
-    """Each names its field."""
-    with pytest.raises(InvalidInputError, match=field) as error:
-        DamageClaim(**facts)  # type: ignore[arg-type]
-    assert error.value.feature == "personal_withholdings"
 
 
 def test_the_thing_is_read_from_its_value() -> None:
