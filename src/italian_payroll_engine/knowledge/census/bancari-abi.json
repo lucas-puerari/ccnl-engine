@@ -1921,6 +1921,23 @@
       "remediation": "Art. 114(4-5), p. 269: hours 101-150 paid, not banked; 50 weekday hours at 3A1 earn EUR 836.41 at 25%."
     },
     {
+      "id": "overtime_first_50_election",
+      "institute": "overtime",
+      "variant": "first_50_election",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 4, signed PDF p. 269"
+      },
+      "discriminant": "first_50_election",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bank_share",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_first_overtime_hour_can_be_banked_or_paid"
+      ],
+      "remediation": "Art. 114 c. 4, signed PDF p. 269: “le prime 50 ore danno diritto al recupero”. For additional hours 51–100, certify preceding annual hours and set OvertimeEvent.banked=True for rest (one bank hour per worked hour, no immediate cash), False for pay. Omitted banked defaults to False; the article does not specify a default. Confirm the worker’s choice before sending the event."
+    },
+    {
       "id": "overtime_next_month_payment",
       "institute": "overtime",
       "variant": "next_month_payment",

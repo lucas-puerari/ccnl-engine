@@ -63,6 +63,36 @@ def test_middle_tier_election_and_first_tier_night_exception() -> None:
     assert night.period_gross == Decimal("2763.08")
 
 
+def test_first_overtime_hour_can_be_banked_or_paid() -> None:
+    """Signed ABI art. 114 cc. 4, 15, pp. 269, 271: hour 51 banks one hour.
+
+    Banking adds EUR 0 now; pay adds 2,742.34 / 204.92 x 1.25 = EUR 16.73.
+    An omitted election is identical to banked=False.
+    """
+    run = PayrollRun.regular(2026, 3)
+    rest = _run("3A1", run, _hours(50, banked=True, hours=1))
+    cash = _run("3A1", run, _hours(50, banked=False, hours=1))
+    default = _run(
+        "3A1",
+        run,
+        OvertimeEvent(
+            date(2026, 3, 10), Decimal(1), annual_overtime_hours_before=Decimal(50)
+        ),
+    )
+    for result, gross, bank in (
+        (rest, "2742.34", 12),
+        (cash, "2759.07", 0),
+        (default, "2759.07", 0),
+    ):
+        assert result.period_gross == Decimal(gross)
+        assert (
+            result.closing_state.accrual.leave.balance(
+                LeaveBucket.BANCA_ORE, 2026
+            ).residual_twelfths
+            == bank
+        )
+
+
 def test_final_fifty_hours_are_paid_and_cannot_be_banked() -> None:
     """Hours 101 to 150 earn 50 * 2,742.34 / 204.92 * 1.25."""
     result = _run("3A1", PayrollRun.regular(2026, 3), _hours(100, banked=False))

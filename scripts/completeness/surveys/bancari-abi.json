@@ -955,6 +955,17 @@
     },
     {
       "id": "overtime",
+      "variant": "first_50_election",
+      "clause": "Art. 114 c. 4",
+      "text": 5,
+      "page": 269,
+      "quote": "le prime 50 ore danno diritto al recupero",
+      "requirement_ids": [
+        "overtime_first_50_election"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "final_50_paid",
       "clause": "Art. 114 comma 5",
       "text": 5,
