@@ -159,3 +159,17 @@ def test_a_shift_worker_takes_the_average_premium_in_the_thirteenth() -> None:
     assert [v for a, v in chain.allowances if a.code == "shift_average"] == [
         Decimal("405.14")
     ]
+
+
+def test_a_producer_without_a_stated_fixed_part_takes_the_floor_too() -> None:
+    """The floor is then read on the table of the month: 2,000 is over it."""
+    ctx = _leaver(
+        "vigilanza-privata-assiv",
+        "4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"produttore_esattore"}),
+        commission=CommissionFacts(year_average=Decimal(2000)),
+    )
+    assert [c.base for c in window_chains(ctx)] == [Decimal(2000)] * len(
+        ctx.settlements
+    )
