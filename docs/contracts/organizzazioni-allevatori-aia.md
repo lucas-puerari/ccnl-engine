@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° settembre 2026 | Aumento dal 1° settembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1/2** | 2.392,51 € | 2.399,31 € | +6,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F2&shown=2392.51+from+2025-07-01%3B+2399.31+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **1/3** | 2.288,35 € | 2.294,85 € | +6,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=1%2F3&shown=2288.35+from+2025-07-01%3B+2294.85+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2/6** | 1.659,20 € | 1.663,92 € | +4,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=2%2F6&shown=1659.20+from+2025-07-01%3B+1663.92+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **3/1** | 1.500,21 € | 1.504,48 € | +4,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F1&shown=1500.21+from+2025-07-01%3B+1504.48+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **3/2** | 1.372,00 € | 1.375,90 € | +3,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Organizzazioni+Allevatori%2C+Consorzi+ed+Enti+Zootecnici+%28AIA-FLAI-FAI-UILA%29&level=3%2F2&shown=1372.00+from+2025-07-01%3B+1375.90+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **FUNZIONARIO ED ESPERTO** | 2.211,44 € | 2.249,26 € | +37,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=FUNZIONARIO_ED_ESPERTO&shown=2211.44+from+2026-01-01%3B+2249.26+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **DOCENTE LAUREATO SECONDARIA II** | 2.105,59 € | 2.141,60 € | +36,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=DOCENTE_LAUREATO_SECONDARIA_II&shown=2105.59+from+2026-01-01%3B+2141.60+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **ASSISTENTE** | 1.688,33 € | 1.717,20 € | +28,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=ASSISTENTE&shown=1688.33+from+2026-01-01%3B+1717.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORE** | 1.551,31 € | 1.615,41 € | +64,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=OPERATORE&shown=1551.31+from+2026-01-01%3B+1615.41+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **COLLABORATORE SCOLASTICO** | 1.514,59 € | 1.540,49 € | +25,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=COLLABORATORE_SCOLASTICO&shown=1514.59+from+2026-01-01%3B+1540.49+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Aumento dal 1° settembre 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **VIII** | 1.910,42 € | 1.955,38 € | +44,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=VIII&shown=1910.42+from+2026-09-01%3B+1955.38+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
 | **VII** | 1.868,15 € | 1.912,11 € | +43,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=VII&shown=1868.15+from+2026-09-01%3B+1912.11+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
@@ -22,6 +22,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **III** | 1.543,18 € | 1.579,50 € | +36,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=III&shown=1543.18+from+2026-09-01%3B+1579.50+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 1.540,94 € | 1.577,20 € | +36,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=II&shown=1540.94+from+2026-09-01%3B+1577.20+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.482,85 € | 1.517,75 € | +34,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=I&shown=1482.85+from+2026-09-01%3B+1517.75+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

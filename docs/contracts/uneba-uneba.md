@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° marzo 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° marzo 2026 | Aumento dal 1° marzo 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.023,82 € | 2.057,15 € | +33,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=Q&shown=2023.82+from+2025-07-01%3B+2057.15+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.903,35 € | 1.934,70 € | +31,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=1&shown=1903.35+from+2025-07-01%3B+1934.70+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5** | 1.409,44 € | 1.432,66 € | +23,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=5&shown=1409.44+from+2025-07-01%3B+1432.66+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **6S** | 1.373,32 € | 1.395,94 € | +22,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6S&shown=1373.32+from+2025-07-01%3B+1395.94+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.337,17 € | 1.359,20 € | +22,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6&shown=1337.17+from+2025-07-01%3B+1359.20+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

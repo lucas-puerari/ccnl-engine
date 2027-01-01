@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.003,05 € | 2.032,24 € | +29,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=A&shown=2003.05+from+2026-07-01%3B+2032.24+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **B** | 1.822,65 € | 1.849,18 € | +26,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=B&shown=1822.65+from+2026-07-01%3B+1849.18+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D** | 1.281,43 € | 1.300,00 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=D&shown=1281.43+from+2026-07-01%3B+1300.00+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **E** | 1.188,57 € | 1.207,14 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=E&shown=1188.57+from+2026-07-01%3B+1207.14+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
 | **F** | 865,68 € | 865,68 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+SF&level=F&shown=865.68+from+2026-07-01%3B+865.68+from+2026-12-01&details=contract+page%2C+rules+2026.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

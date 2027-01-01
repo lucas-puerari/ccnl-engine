@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A** | 2.416,82 € | 2.466,71 € | 2.495,22 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita&level=A&shown=2416.82+from+2026-05-01%3B+2466.71+from+2027-04-01%3B+2495.22+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 2.237,53 € | 2.283,72 € | 2.310,11 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita&level=B&shown=2237.53+from+2026-05-01%3B+2283.72+from+2027-04-01%3B+2310.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6s** | 1.529,13 € | 1.560,69 € | 1.578,72 € | +18,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita&level=6s&shown=1529.13+from+2026-05-01%3B+1560.69+from+2027-04-01%3B+1578.72+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.507,45 € | 1.538,57 € | 1.556,35 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita&level=6&shown=1507.45+from+2026-05-01%3B+1538.57+from+2027-04-01%3B+1556.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.412,60 € | 1.441,76 € | 1.458,42 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita&level=7&shown=1412.60+from+2026-05-01%3B+1441.76+from+2027-04-01%3B+1458.42+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

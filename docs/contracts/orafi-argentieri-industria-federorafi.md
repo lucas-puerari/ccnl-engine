@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **7Q** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7Q&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.853,99 € | 1.909,00 € | 1.968,91 € | +59,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=4&shown=1853.99+from+2026-10-01%3B+1909.00+from+2027-06-01%3B+1968.91+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **3** | 1.781,80 € | 1.834,67 € | 1.892,24 € | +57,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=3&shown=1781.80+from+2026-10-01%3B+1834.67+from+2027-06-01%3B+1892.24+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.617,24 € | 1.665,23 € | 1.717,48 € | +52,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=2&shown=1617.24+from+2026-10-01%3B+1665.23+from+2027-06-01%3B+1717.48+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

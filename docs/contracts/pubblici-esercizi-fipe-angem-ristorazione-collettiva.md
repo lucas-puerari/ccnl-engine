@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Qa** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=Qa&shown=2462.96+from+2026-09-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **Qb** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=Qb&shown=2271.61+from+2026-09-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6s** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=6s&shown=1514.83+from+2026-09-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

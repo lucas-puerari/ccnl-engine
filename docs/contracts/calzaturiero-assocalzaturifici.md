@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° agosto 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° agosto 2025 | Dal 1° agosto 2026 | Aumento dal 1° agosto 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **8** | 2.447,63 € | 2.509,13 € | +61,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=8&shown=2447.63+from+2025-08-01%3B+2509.13+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 2.295,70 € | 2.355,70 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=7&shown=2295.70+from+2025-08-01%3B+2355.70+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2S** | 1.787,21 € | 1.832,71 € | +45,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=2S&shown=1787.21+from+2025-08-01%3B+1832.71+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.751,40 € | 1.796,40 € | +45,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=2&shown=1751.40+from+2025-08-01%3B+1796.40+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.530,00 € | 1.557,00 € | +27,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=1&shown=1530.00+from+2025-08-01%3B+1557.00+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

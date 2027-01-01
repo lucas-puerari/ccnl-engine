@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.041,62 € | 2.083,49 € | +41,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=Q&shown=2041.62+from+2025-07-01%3B+2083.49+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 | **I** | 1.949,15 € | 1.989,04 € | +39,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=I&shown=1949.15+from+2025-07-01%3B+1989.04+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **IV** | 1.476,82 € | 1.506,82 € | +30,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=IV&shown=1476.82+from+2025-07-01%3B+1506.82+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 | **V** | 1.385,15 € | 1.413,42 € | +28,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=V&shown=1385.15+from+2025-07-01%3B+1413.42+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 | **VI** | 1.310,16 € | 1.336,82 € | +26,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=VI&shown=1310.16+from+2025-07-01%3B+1336.82+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

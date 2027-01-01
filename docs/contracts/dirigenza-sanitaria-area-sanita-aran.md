@@ -15,9 +15,11 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Sanitari%3A+psicologi%2C+farmacisti%2C+biologi%2C+fisici%2C+chimici%29&level=DIRIGENTE&shown=3616.60+from+2021-01-01%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -42,7 +44,7 @@ In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

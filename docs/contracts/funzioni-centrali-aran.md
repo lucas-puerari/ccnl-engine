@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **ISPETTORE SPECIALISTA** | 2.772,39 € | 2.819,79 € | +47,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ISPETTORE_SPECIALISTA&shown=2772.39+from+2026-01-01%3B+2819.79+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **PII4S** | 3.787,84 € | 3.868,43 € | +80,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII4S&shown=3787.84+from+2026-01-01%3B+3868.43+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **ASSISTENTI** | 1.834,56 € | 1.873,56 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ASSISTENTI&shown=1834.56+from+2026-01-01%3B+1873.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORI** | 1.743,47 € | 1.780,57 € | +37,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=OPERATORI&shown=1743.47+from+2026-01-01%3B+1780.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
 Gli importi degli scatti non sono nei dati di questa pagina.
@@ -38,16 +40,22 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
+**Fino al 31 dicembre 2026**
+
 Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
-| All'inizio | 26 (fino al 31 dicembre 2026) |
+| All'inizio | 26 |
 | Dopo 3 anni | 28 |
 
-Dal 1° gennaio 2027: 28 giorni.
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni.
 
-- Con la settimana di 6 giorni: all'inizio 30 giorni (fino al 31 dicembre 2026), dopo 3 anni 32 giorni. Dal 1° gennaio 2027: 32 giorni.
+**Dal 1° gennaio 2027**
+
+28 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 6 giorni: 32 giorni.
 
 In casi particolari i giorni possono essere diversi.
 

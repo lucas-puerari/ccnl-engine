@@ -15,9 +15,11 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° marzo 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **TECNOLOGO** | 2.878,15 € | 3.076,87 € | +198,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0%2C+tecnologi+a+tempo+indeterminato&level=TECNOLOGO&shown=2878.15+from+2026-03-01%3B+3076.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

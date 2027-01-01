@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **8** | 2.497,90 € | 2.548,78 € | +50,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=8&shown=2497.90+from+2026-01-01%3B+2548.78+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 2.355,95 € | 2.403,51 € | +47,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=7&shown=2355.95+from+2026-01-01%3B+2403.51+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -29,8 +29,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.762,14 € | 1.796,58 € | +34,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=2&shown=1762.14+from+2026-01-01%3B+1796.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: calzature"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **8** | 2.507,94 € | 2.558,83 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=8&shown=2507.94+from+2026-01-01%3B+2558.83+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 2.332,33 € | 2.379,89 € | +47,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=7&shown=2332.33+from+2026-01-01%3B+2379.89+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -43,8 +45,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.762,32 € | 1.796,77 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=2&shown=1762.32+from+2026-01-01%3B+1796.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+calzature&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: giocattoli"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **7** | 2.460,07 € | 2.510,96 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=7&shown=2460.07+from+2026-01-01%3B+2510.96+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 2.278,23 € | 2.325,78 € | +47,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=6&shown=2278.23+from+2026-01-01%3B+2325.78+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -55,8 +59,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.781,73 € | 1.816,18 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=2&shown=1781.73+from+2026-01-01%3B+1816.18+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+giocattoli&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: occhiali"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.440,42 € | 2.490,48 € | +50,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=6&shown=2440.42+from+2026-01-01%3B+2490.48+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 2.232,19 € | 2.278,67 € | +46,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=5&shown=2232.19+from+2026-01-01%3B+2278.67+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -66,8 +72,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.773,42 € | 1.809,17 € | +35,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=2&shown=1773.42+from+2026-01-01%3B+1809.17+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+occhiali&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: pelli cuoio"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.394,19 € | 2.444,25 € | +50,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=6&shown=2394.19+from+2026-01-01%3B+2444.25+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 2.177,64 € | 2.224,12 € | +46,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=5&shown=2177.64+from+2026-01-01%3B+2224.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -77,8 +85,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **2** | 1.781,40 € | 1.817,15 € | +35,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=2&shown=1781.40+from+2026-01-01%3B+1817.15+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+pelli+cuoio&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: penne"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **7** | 2.461,97 € | 2.512,86 € | +50,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=7&shown=2461.97+from+2026-01-01%3B+2512.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 2.260,68 € | 2.308,23 € | +47,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=6&shown=2260.68+from+2026-01-01%3B+2308.23+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -88,6 +98,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **3** | 1.867,79 € | 1.905,57 € | +37,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=3&shown=1867.79+from+2026-01-01%3B+1905.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.756,17 € | 1.790,62 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=2&shown=1756.17+from+2026-01-01%3B+1790.62+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

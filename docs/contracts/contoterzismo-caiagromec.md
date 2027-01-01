@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **1** | 2.342,66 € | 2.392,95 € | +50,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=1&shown=2342.66+from+2026-06-01%3B+2392.95+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 2.196,06 € | 2.241,77 € | +45,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=2&shown=2196.06+from+2026-06-01%3B+2241.77+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.827,82 € | 1.862,11 € | +34,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=4&shown=1827.82+from+2026-06-01%3B+1862.11+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.720,14 € | 1.751,00 € | +30,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=5&shown=1720.14+from+2026-06-01%3B+1751.00+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.466,56 € | 1.489,42 € | +22,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=6&shown=1466.56+from+2026-06-01%3B+1489.42+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

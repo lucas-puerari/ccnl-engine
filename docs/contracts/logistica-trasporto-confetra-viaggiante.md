@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **C3** | 1.971,61 € | 1.971,61 € | 1.981,65 € | +10,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29+-+Personale+viaggiante&level=C3&shown=1971.61+from+2026-01-01%3B+1971.61+from+2027-01-01%3B+1981.65+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **B3** | 1.970,37 € | 1.970,37 € | 1.980,37 € | +10,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29+-+Personale+viaggiante&level=B3&shown=1970.37+from+2026-01-01%3B+1970.37+from+2027-01-01%3B+1980.37+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **I116** | 1.718,52 € | 1.718,52 € | 1.727,24 € | +8,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29+-+Personale+viaggiante&level=I116&shown=1718.52+from+2026-01-01%3B+1718.52+from+2027-01-01%3B+1727.24+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **L110** | 1.629,65 € | 1.629,65 € | 1.637,91 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29+-+Personale+viaggiante&level=L110&shown=1629.65+from+2026-01-01%3B+1629.65+from+2027-01-01%3B+1637.91+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **I110** | 1.629,65 € | 1.629,65 € | 1.637,91 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29+-+Personale+viaggiante&level=I110&shown=1629.65+from+2026-01-01%3B+1629.65+from+2027-01-01%3B+1637.91+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

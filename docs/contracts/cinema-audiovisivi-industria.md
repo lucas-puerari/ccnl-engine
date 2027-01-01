@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **7S** | 2.618,73 € | 2.764,07 € | 2.909,42 € | +145,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=7S&shown=2618.73+from+2026-07-01%3B+2764.07+from+2027-07-01%3B+2909.42+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 | **7** | 2.507,92 € | 2.647,11 € | 2.786,30 € | +139,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=7&shown=2507.92+from+2026-07-01%3B+2647.11+from+2027-07-01%3B+2786.30+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **3** | 1.632,79 € | 1.711,05 € | 1.789,31 € | +78,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=3&shown=1632.79+from+2026-07-01%3B+1711.05+from+2027-07-01%3B+1789.31+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 | **2** | 1.462,13 € | 1.528,66 € | 1.595,18 € | +66,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=2&shown=1462.13+from+2026-07-01%3B+1528.66+from+2027-07-01%3B+1595.18+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 | **1** | 1.309,54 € | 1.365,44 € | 1.421,34 € | +55,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=1&shown=1309.54+from+2026-07-01%3B+1365.44+from+2027-07-01%3B+1421.34+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

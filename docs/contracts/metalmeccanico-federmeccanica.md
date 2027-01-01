@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A1** | 2.907,01 € | 2.985,33 € | 3.070,61 € | +85,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=A1&shown=2907.01+from+2026-06-01%3B+2985.33+from+2027-06-01%3B+3070.61+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
 | **B3** | 2.838,99 € | 2.915,48 € | 2.998,76 € | +83,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=B3&shown=2838.99+from+2026-06-01%3B+2915.48+from+2027-06-01%3B+2998.76+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C1** | 2.022,12 € | 2.076,59 € | 2.135,89 € | +59,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=C1&shown=2022.12+from+2026-06-01%3B+2076.59+from+2027-06-01%3B+2135.89+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
 | **D2** | 1.979,37 € | 2.032,70 € | 2.090,76 € | +58,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=D2&shown=1979.37+from+2026-06-01%3B+2032.70+from+2027-06-01%3B+2090.76+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
 | **D1** | 1.784,94 € | 1.833,02 € | 1.885,37 € | +52,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=D1&shown=1784.94+from+2026-06-01%3B+1833.02+from+2027-06-01%3B+1885.37+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -48,15 +50,21 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
+**Fino al 31 dicembre 2026**
+
 Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
 | All'inizio | 20 |
-| Dopo 10 anni | 21 (fino al 31 dicembre 2026) |
-| Dopo 18 anni | 25 (fino al 31 dicembre 2026) |
+| Dopo 10 anni | 21 |
+| Dopo 18 anni | 25 |
 
-Dal 1° gennaio 2027: 20 giorni. I giorni in più per anzianità diventano permessi: 8 ore dopo 10 anni, 40 ore dopo 18 anni.
+**Dal 1° gennaio 2027**
+
+20 giorni di ferie all'anno, a tempo pieno.
+
+I giorni in più per anzianità diventano permessi: 8 ore dopo 10 anni, 40 ore dopo 18 anni.
 
 In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 

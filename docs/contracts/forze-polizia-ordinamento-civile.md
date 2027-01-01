@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **COMM CAPO** | 2.576,06 € | 2.602,52 € | +26,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=COMM_CAPO&shown=2576.06+from+2026-01-01%3B+2602.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **SOST COMM COORD** | 2.533,27 € | 2.559,29 € | +26,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=SOST_COMM_COORD&shown=2533.27+from+2026-01-01%3B+2559.29+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -38,6 +38,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **ASSISTENTE** | 1.917,07 € | 1.936,76 € | +19,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=ASSISTENTE&shown=1917.07+from+2026-01-01%3B+1936.76+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **AGENTE SCELTO** | 1.857,16 € | 1.876,24 € | +19,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE_SCELTO&shown=1857.16+from+2026-01-01%3B+1876.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **AGENTE** | 1.801,53 € | 1.820,04 € | +18,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE&shown=1801.53+from+2026-01-01%3B+1820.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

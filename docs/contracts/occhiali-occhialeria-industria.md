@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° maggio 2027 | Dal 1° maggio 2028 | Dal 1° novembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° maggio 2027 | Dal 1° maggio 2028 | Dal 1° novembre 2028 | Aumento dal 1° novembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q** | 2.546,54 € | 2.604,88 € | 2.657,39 € | 2.680,73 € | +23,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=Q&shown=2546.54+from+2026-10-01%3B+2604.88+from+2027-05-01%3B+2657.39+from+2028-05-01%3B+2680.73+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 2.539,79 € | 2.596,74 € | 2.647,99 € | 2.670,77 € | +22,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=6&shown=2539.79+from+2026-10-01%3B+2596.74+from+2027-05-01%3B+2647.99+from+2028-05-01%3B+2670.77+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **3** | 1.973,99 € | 2.021,22 € | 2.063,73 € | 2.082,62 € | +18,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=3&shown=1973.99+from+2026-10-01%3B+2021.22+from+2027-05-01%3B+2063.73+from+2028-05-01%3B+2082.62+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.864,08 € | 1.908,53 € | 1.948,53 € | 1.966,31 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=2&shown=1864.08+from+2026-10-01%3B+1908.53+from+2027-05-01%3B+1948.53+from+2028-05-01%3B+1966.31+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.622,04 € | 1.661,17 € | 1.696,38 € | 1.712,03 € | +15,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=1&shown=1622.04+from+2026-10-01%3B+1661.17+from+2027-05-01%3B+1696.38+from+2028-05-01%3B+1712.03+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

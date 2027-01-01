@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **VIII B** | 1.785,91 € | 1.819,62 € | +33,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VIII_B&shown=1785.91+from+2026-01-01%3B+1819.62+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **VIII A** | 1.693,59 € | 1.725,56 € | +31,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=VIII_A&shown=1693.59+from+2026-01-01%3B+1725.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **III** | 1.419,45 € | 1.446,24 € | +26,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=III&shown=1419.45+from+2026-01-01%3B+1446.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 1.354,06 € | 1.379,61 € | +25,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=II&shown=1354.06+from+2026-01-01%3B+1379.61+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.322,51 € | 1.347,46 € | +24,95 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Private+Laiche+%28ANINSEI-Assoscuola%29&level=I&shown=1322.51+from+2026-01-01%3B+1347.46+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

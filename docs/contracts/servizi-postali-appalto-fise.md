@@ -15,15 +15,17 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° dicembre 2025 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **1** | 1.833,77 € | 1.875,95 € | +42,18 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=1&shown=1833.77+from+2025-01-01%3B+1875.95+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.615,42 € | 1.650,74 € | +35,32 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=2&shown=1615.42+from+2025-01-01%3B+1650.74+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **3S** | 1.517,45 € | 1.549,72 € | +32,27 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=3S&shown=1517.45+from+2025-01-01%3B+1549.72+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.478,09 € | 1.509,09 € | +31,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=3&shown=1478.09+from+2025-01-01%3B+1509.09+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **4S** | 1.428,42 € | 1.457,90 € | +29,48 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4S&shown=1428.42+from+2025-01-01%3B+1457.90+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.381,24 € | 1.409,19 € | +27,95 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4&shown=1381.24+from+2025-01-01%3B+1409.19+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.300,28 € | 1.325,69 € | +25,41 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=5&shown=1300.28+from+2025-01-01%3B+1325.69+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2025 | Dal 1° dicembre 2025 | Aumento dal 1° dicembre 2025 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° dicembre 2025 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1** | 1.833,77 € | 1.875,95 € | +42,18 € | 10,33 € | 1.886,28 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=1&shown=1833.77+from+2025-01-01%3B+1875.95+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.615,42 € | 1.650,74 € | +35,32 € | 10,33 € | 1.661,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=2&shown=1615.42+from+2025-01-01%3B+1650.74+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.517,45 € | 1.549,72 € | +32,27 € | 10,33 € | 1.560,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=3S&shown=1517.45+from+2025-01-01%3B+1549.72+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.478,09 € | 1.509,09 € | +31,00 € | 10,33 € | 1.519,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=3&shown=1478.09+from+2025-01-01%3B+1509.09+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **4S** | 1.428,42 € | 1.457,90 € | +29,48 € | 10,33 € | 1.468,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4S&shown=1428.42+from+2025-01-01%3B+1457.90+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.381,24 € | 1.409,19 € | +27,95 € | 10,33 € | 1.419,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4&shown=1381.24+from+2025-01-01%3B+1409.19+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.300,28 € | 1.325,69 € | +25,41 € | 10,33 € | 1.336,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=5&shown=1300.28+from+2025-01-01%3B+1325.69+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 

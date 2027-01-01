@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1** | 2.332,56 € | 2.392,27 € | +59,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=1&shown=2332.56+from+2026-01-01%3B+2392.27+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 2.186,92 € | 2.242,91 € | +55,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=2&shown=2186.92+from+2026-01-01%3B+2242.91+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -30,8 +30,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E** | 1.552,82 € | 1.585,97 € | +33,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=E&shown=1552.82+from+2026-01-01%3B+1585.97+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.458,99 € | 1.490,13 € | +31,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato&level=F&shown=1458.99+from+2026-01-01%3B+1490.13+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: lapidei pmi"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **1** | 2.347,49 € | 2.409,92 € | +62,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=1&shown=2347.49+from+2026-01-01%3B+2409.92+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 2.200,91 € | 2.259,44 € | +58,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=2&shown=2200.91+from+2026-01-01%3B+2259.44+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -41,8 +43,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.650,13 € | 1.694,01 € | +43,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=6&shown=1650.13+from+2026-01-01%3B+1694.01+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.534,12 € | 1.574,92 € | +40,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+lapidei+pmi&level=7&shown=1534.12+from+2026-01-01%3B+1574.92+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: legno pmi"
-    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **AS** | 2.245,77 € | 2.294,75 € | +48,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=AS&shown=2245.77+from+2026-01-01%3B+2294.75+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **A** | 2.093,28 € | 2.138,93 € | +45,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=A&shown=2093.28+from+2026-01-01%3B+2138.93+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -52,6 +56,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D** | 1.650,71 € | 1.686,71 € | +36,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=D&shown=1650.71+from+2026-01-01%3B+1686.71+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **E** | 1.563,23 € | 1.597,32 € | +34,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=E&shown=1563.23+from+2026-01-01%3B+1597.32+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.468,78 € | 1.500,81 € | +32,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=F&shown=1468.78+from+2026-01-01%3B+1500.81+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

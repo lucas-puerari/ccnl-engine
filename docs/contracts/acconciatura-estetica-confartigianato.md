@@ -12,12 +12,14 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1** | 1.699,67 € | 1.722,76 € | +23,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Acconciatura+ed+Estetica+%E2%80%94+Confartigianato%2FCNA&level=1&shown=1699.67+from+2026-01-01%3B+1722.76+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.552,68 € | 1.573,78 € | +21,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Acconciatura+ed+Estetica+%E2%80%94+Confartigianato%2FCNA&level=2&shown=1552.68+from+2026-01-01%3B+1573.78+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **3** | 1.472,00 € | 1.492,00 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Acconciatura+ed+Estetica+%E2%80%94+Confartigianato%2FCNA&level=3&shown=1472.00+from+2026-01-01%3B+1492.00+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **4** | 1.387,87 € | 1.406,73 € | +18,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Acconciatura+ed+Estetica+%E2%80%94+Confartigianato%2FCNA&level=4&shown=1387.87+from+2026-01-01%3B+1406.73+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

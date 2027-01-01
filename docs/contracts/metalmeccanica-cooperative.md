@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A1** | 3.054,52 € | 3.115,61 € | 3.177,92 € | +62,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=A1&shown=3054.52+from+2026-06-01%3B+3115.61+from+2027-06-01%3B+3177.92+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **B3** | 2.771,49 € | 2.826,92 € | 2.883,46 € | +56,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=B3&shown=2771.49+from+2026-06-01%3B+2826.92+from+2027-06-01%3B+2883.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C1** | 2.026,88 € | 2.067,42 € | 2.108,77 € | +41,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=C1&shown=2026.88+from+2026-06-01%3B+2067.42+from+2027-06-01%3B+2108.77+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.984,03 € | 2.023,71 € | 2.064,18 € | +40,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D2&shown=1984.03+from+2026-06-01%3B+2023.71+from+2027-06-01%3B+2064.18+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **D1** | 1.789,14 € | 1.824,92 € | 1.861,42 € | +36,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D1&shown=1789.14+from+2026-06-01%3B+1824.92+from+2027-06-01%3B+1861.42+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

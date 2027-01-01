@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2024 | Dal 1° ottobre 2025 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2024 | Dal 1° ottobre 2025 | Aumento dal 1° ottobre 2025 | Errore? |
 |---|---:|---:|---:|---|
 | **F2Q** | 2.455,67 € | 2.504,09 € | +48,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=F2Q&shown=2455.67+from+2024-10-01%3B+2504.09+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **F2** | 2.455,67 € | 2.504,09 € | +48,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=F2&shown=2455.67+from+2024-10-01%3B+2504.09+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B** | 1.408,89 € | 1.436,79 € | +27,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=B&shown=1408.89+from+2024-10-01%3B+1436.79+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 1.345,95 € | 1.372,53 € | +26,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A2&shown=1345.95+from+2024-10-01%3B+1372.53+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.333,54 € | 1.359,85 € | +26,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A1&shown=1333.54+from+2024-10-01%3B+1359.85+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

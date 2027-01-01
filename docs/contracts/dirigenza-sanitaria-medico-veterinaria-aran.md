@@ -15,12 +15,14 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **VETERINARIO AD ESAURIMENTO** | 2.635,58 € | 2.803,58 € | +168,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Medici+e+Veterinari+SSN%29&level=VETERINARIO_AD_ESAURIMENTO&shown=2635.58+from+2021-01-01%3B+2803.58+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **MEDICO AD ESAURIMENTO** | 2.064,85 € | 2.195,85 € | +131,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Medici+e+Veterinari+SSN%29&level=MEDICO_AD_ESAURIMENTO&shown=2064.85+from+2021-01-01%3B+2195.85+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **EX MEDICO CONDOTTO** | 642,83 € | 683,83 € | +41,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Medici+e+Veterinari+SSN%29&level=EX_MEDICO_CONDOTTO&shown=642.83+from+2021-01-01%3B+683.83+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN+%28Dirigenti+Medici+e+Veterinari+SSN%29&level=DIRIGENTE&shown=3616.60+from+2021-01-01%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -45,7 +47,7 @@ In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

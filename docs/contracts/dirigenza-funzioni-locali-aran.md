@@ -15,10 +15,12 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 17 dicembre 2020 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 17 dicembre 2020 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **DIRIGENTE** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=DIRIGENTE&shown=3616.60+from+2020-12-17%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SEGRETARIO C** | 2.893,28 € | 3.077,28 € | +184,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=SEGRETARIO_C&shown=2893.28+from+2020-12-17%3B+3077.28+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -41,7 +43,7 @@ In casi particolari, per esempio con un'altra settimana di lavoro, i giorni poss
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

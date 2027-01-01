@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° febbraio 2027 | Aumento dal 1° febbraio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **1** | 2.269,24 € | 2.303,40 € | +34,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=1&shown=2269.24+from+2026-05-01%3B+2303.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 2.040,06 € | 2.070,77 € | +30,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=2&shown=2040.06+from+2026-05-01%3B+2070.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6** | 1.612,28 € | 1.636,55 € | +24,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=6&shown=1612.28+from+2026-05-01%3B+1636.55+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.495,88 € | 1.518,40 € | +22,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=7&shown=1495.88+from+2026-05-01%3B+1518.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **np** | 1.261,82 € | 1.280,82 € | +19,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=np&shown=1261.82+from+2026-05-01%3B+1280.82+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

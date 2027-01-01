@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **D1** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **C4** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B1** | 1.743,34 € | 1.783,70 € | 1.862,81 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1743.34+from+2026-12-01%3B+1783.70+from+2027-07-01%3B+1862.81+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 1.596,04 € | 1.631,58 € | 1.701,25 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1596.04+from+2026-12-01%3B+1631.58+from+2027-07-01%3B+1701.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.429,80 € | 1.459,92 € | 1.518,96 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1429.80+from+2026-12-01%3B+1459.92+from+2027-07-01%3B+1518.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

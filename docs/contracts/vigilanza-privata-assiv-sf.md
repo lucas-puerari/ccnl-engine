@@ -15,13 +15,15 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.003,05 € | 2.032,24 € | +29,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=A&shown=2003.05+from+2026-04-01%3B+2032.24+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 1.822,65 € | 1.849,18 € | +26,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=B&shown=1822.65+from+2026-04-01%3B+1849.18+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **C** | 1.534,00 € | 1.556,29 € | +22,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=C&shown=1534.00+from+2026-04-01%3B+1556.29+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **D** | 1.281,43 € | 1.300,00 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=D&shown=1281.43+from+2026-04-01%3B+1300.00+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.188,57 € | 1.207,14 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=E&shown=1188.57+from+2026-04-01%3B+1207.14+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

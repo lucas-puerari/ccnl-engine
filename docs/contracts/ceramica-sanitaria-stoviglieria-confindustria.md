@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.340,51 € | 2.400,50 € | +59,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=A&shown=2340.51+from+2026-07-01%3B+2400.50+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 2.167,35 € | 2.222,70 € | +55,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=B1&shown=2167.35+from+2026-07-01%3B+2222.70+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E2** | 1.615,18 € | 1.656,05 € | +40,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=E2&shown=1615.18+from+2026-07-01%3B+1656.05+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **E3** | 1.615,18 € | 1.656,05 € | +40,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=E3&shown=1615.18+from+2026-07-01%3B+1656.05+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.602,65 € | 1.644,34 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=F&shown=1602.65+from+2026-07-01%3B+1644.34+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

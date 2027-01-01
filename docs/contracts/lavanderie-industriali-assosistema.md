@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Aumento dal 1° ottobre 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **D2** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=D2&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 | **C3** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=C3&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
@@ -28,8 +28,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **A2** | 1.786,94 € | 1.832,57 € | 1.887,33 € | +54,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=A2&shown=1786.94+from+2026-12-01%3B+1832.57+from+2027-10-01%3B+1887.33+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.579,32 € | 1.619,00 € | 1.666,62 € | +47,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29&level=A1&shown=1579.32+from+2026-12-01%3B+1619.00+from+2027-10-01%3B+1666.62+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: settore sanitario"
-    | Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2026 | Dal 1° ottobre 2027 | Dal 1° ottobre 2028 | Aumento dal 1° ottobre 2028 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **D2** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=D2&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **C3** | 3.015,43 € | 3.114,24 € | 3.232,81 € | +118,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=C3&shown=3015.43+from+2026-12-01%3B+3114.24+from+2027-10-01%3B+3232.81+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
@@ -41,6 +43,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **A3** | 1.882,49 € | 1.931,30 € | 1.989,87 € | +58,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A3&shown=1882.49+from+2026-12-01%3B+1931.30+from+2027-10-01%3B+1989.87+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 1.786,94 € | 1.832,57 € | 1.887,33 € | +54,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A2&shown=1786.94+from+2026-12-01%3B+1832.57+from+2027-10-01%3B+1887.33+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
     | **A1** | 1.579,32 € | 1.619,00 € | 1.666,62 € | +47,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavanderie+Industriali+%28Assosistema+Confindustria%29%2C+settore+sanitario&level=A1&shown=1579.32+from+2026-12-01%3B+1619.00+from+2027-10-01%3B+1666.62+from+2028-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

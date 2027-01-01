@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **9Q** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9Q&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **9** | 3.133,25 € | 3.209,79 € | 3.272,42 € | +62,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=9&shown=3133.25+from+2026-06-01%3B+3209.79+from+2027-06-01%3B+3272.42+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
@@ -27,6 +27,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 2.101,93 € | 2.153,28 € | 2.195,29 € | +42,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=4&shown=2101.93+from+2026-06-01%3B+2153.28+from+2027-06-01%3B+2195.29+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **3** | 2.013,98 € | 2.063,18 € | 2.103,44 € | +40,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=3&shown=2013.98+from+2026-06-01%3B+2063.18+from+2027-06-01%3B+2103.44+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **2** | 1.816,13 € | 1.860,50 € | 1.896,80 € | +36,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=2&shown=1816.13+from+2026-06-01%3B+1860.50+from+2027-06-01%3B+1896.80+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

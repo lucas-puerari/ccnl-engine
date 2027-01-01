@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **DOCENTE PRIMA FASCIA** | 2.523,41 € | 2.569,53 € | +46,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=DOCENTE_PRIMA_FASCIA&shown=2523.41+from+2026-01-01%3B+2569.53+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **ELEVATA QUALIFICAZIONE** | 2.221,27 € | 2.261,86 € | +40,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ELEVATA_QUALIFICAZIONE&shown=2221.27+from+2026-01-01%3B+2261.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **FUNZIONARIO** | 1.959,58 € | 1.995,39 € | +35,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=FUNZIONARIO&shown=1959.58+from+2026-01-01%3B+1995.39+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **ASSISTENTE** | 1.698,52 € | 1.729,56 € | +31,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=ASSISTENTE&shown=1698.52+from+2026-01-01%3B+1729.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORE** | 1.523,83 € | 1.551,68 € | +27,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+AFAM+%28Alta+formazione+artistica%2C+musicale+e+coreutica%29&level=OPERATORE&shown=1523.83+from+2026-01-01%3B+1551.68+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Dal 1° luglio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Dal 1° luglio 2028 | Aumento dal 1° luglio 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **LD A** | 2.412,52 € | 2.458,93 € | 2.497,61 € | 2.613,65 € | +116,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29&level=LD_A&shown=2412.52+from+2026-10-01%3B+2458.93+from+2027-01-01%3B+2497.61+from+2027-06-01%3B+2613.65+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 | **LD B** | 2.168,27 € | 2.209,52 € | 2.243,90 € | 2.347,03 € | +103,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29&level=LD_B&shown=2168.27+from+2026-10-01%3B+2209.52+from+2027-01-01%3B+2243.90+from+2027-06-01%3B+2347.03+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
@@ -63,8 +63,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E** | 1.834,67 € | 1.859,74 € | 1.880,64 € | 1.943,33 € | +62,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29&level=E&shown=1834.67+from+2026-10-01%3B+1859.74+from+2027-01-01%3B+1880.64+from+2027-06-01%3B+1943.33+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.695,07 € | 1.717,46 € | 1.736,12 € | 1.792,09 € | +55,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29&level=F&shown=1695.07+from+2026-10-01%3B+1717.46+from+2027-01-01%3B+1736.12+from+2027-06-01%3B+1792.09+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: trasformazione vetro piano"
-    | Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Dal 1° luglio 2028 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Dal 1° luglio 2028 | Aumento dal 1° luglio 2028 | Errore? |
     |---|---:|---:|---:|---:|---:|---|
     | **TR 8A** | 2.435,58 € | 2.481,92 € | 2.520,54 € | 2.636,40 € | +115,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_8A&shown=2435.58+from+2026-10-01%3B+2481.92+from+2027-01-01%3B+2520.54+from+2027-06-01%3B+2636.40+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
     | **TR 8** | 2.365,08 € | 2.410,08 € | 2.447,58 € | 2.560,08 € | +112,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_8&shown=2365.08+from+2026-10-01%3B+2410.08+from+2027-01-01%3B+2447.58+from+2027-06-01%3B+2560.08+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
@@ -77,6 +79,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **TR 3** | 1.471,43 € | 1.499,42 € | 1.522,74 € | 1.592,70 € | +69,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_3&shown=1471.43+from+2026-10-01%3B+1499.42+from+2027-01-01%3B+1522.74+from+2027-06-01%3B+1592.70+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
     | **TR 2** | 1.319,72 € | 1.344,79 € | 1.365,69 € | 1.428,38 € | +62,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_2&shown=1319.72+from+2026-10-01%3B+1344.79+from+2027-01-01%3B+1365.69+from+2027-06-01%3B+1428.38+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
     | **TR 1** | 1.177,29 € | 1.199,68 € | 1.218,34 € | 1.274,31 € | +55,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_1&shown=1177.29+from+2026-10-01%3B+1199.68+from+2027-01-01%3B+1218.34+from+2027-06-01%3B+1274.31+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

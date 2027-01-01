@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.716,41 € | 2.793,96 € | +77,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=A&shown=2716.41+from+2026-07-01%3B+2793.96+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 2.445,80 € | 2.515,17 € | +69,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=B1&shown=2445.80+from+2026-07-01%3B+2515.17+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -29,6 +29,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E1** | 1.738,53 € | 1.783,43 € | +44,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=E1&shown=1738.53+from+2026-07-01%3B+1783.43+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **E2** | 1.738,53 € | 1.783,43 € | +44,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=E2&shown=1738.53+from+2026-07-01%3B+1783.43+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.625,62 € | 1.666,45 € | +40,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=F&shown=1625.62+from+2026-07-01%3B+1666.45+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

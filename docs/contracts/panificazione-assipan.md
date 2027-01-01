@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2025 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° novembre 2025 | Dal 1° settembre 2026 | Aumento dal 1° settembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **I** | 2.364,72 € | 2.458,99 € | +94,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=I&shown=2364.72+from+2025-11-01%3B+2458.99+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 2.218,79 € | 2.305,51 € | +86,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=II&shown=2218.79+from+2025-11-01%3B+2305.51+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **IV** | 1.743,76 € | 1.806,45 € | +62,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=IV&shown=1743.76+from+2025-11-01%3B+1806.45+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **V** | 1.608,58 € | 1.664,67 € | +56,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=V&shown=1608.58+from+2025-11-01%3B+1664.67+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **VI** | 1.434,02 € | 1.481,15 € | +47,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=VI&shown=1434.02+from+2025-11-01%3B+1481.15+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

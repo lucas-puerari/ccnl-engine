@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **VP1** | 2.103,15 € | 2.156,91 € | +53,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=VP1&shown=2103.15+from+2026-01-01%3B+2156.91+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **VP2** | 1.982,67 € | 2.033,07 € | +50,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=VP2&shown=1982.67+from+2026-01-01%3B+2033.07+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2S** | 1.799,17 € | 1.843,81 € | +44,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=2S&shown=1799.17+from+2026-01-01%3B+1843.81+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.760,02 € | 1.803,70 € | +43,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=2&shown=1760.02+from+2026-01-01%3B+1803.70+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.469,68 € | 1.560,00 € | +90,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=1&shown=1469.68+from+2026-01-01%3B+1560.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

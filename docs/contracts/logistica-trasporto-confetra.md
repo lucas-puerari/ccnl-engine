@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Q** | 2.528,31 € | 2.528,31 € | 2.541,12 € | +12,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=Q&shown=2528.31+from+2026-01-01%3B+2528.31+from+2027-01-01%3B+2541.12+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 2.374,79 € | 2.374,79 € | 2.386,84 € | +12,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=1&shown=2374.79+from+2026-01-01%3B+2374.79+from+2027-01-01%3B+2386.84+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5** | 1.738,31 € | 1.738,31 € | 1.747,10 € | +8,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=5&shown=1738.31+from+2026-01-01%3B+1738.31+from+2027-01-01%3B+1747.10+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6J** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6J&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

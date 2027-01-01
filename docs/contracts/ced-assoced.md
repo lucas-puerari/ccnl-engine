@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° marzo 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° marzo 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **QDIR** | 3.041,65 € | 3.114,07 € | 3.186,49 € | +72,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=QDIR&shown=3041.65+from+2026-06-01%3B+3114.07+from+2027-03-01%3B+3186.49+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **Q** | 2.764,28 € | 2.830,09 € | 2.895,91 € | +65,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=Q&shown=2764.28+from+2026-06-01%3B+2830.09+from+2027-03-01%3B+2895.91+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.774,51 € | 1.816,76 € | 1.859,01 € | +42,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=4&shown=1774.51+from+2026-06-01%3B+1816.76+from+2027-03-01%3B+1859.01+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.689,53 € | 1.729,75 € | 1.769,98 € | +40,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=5&shown=1689.53+from+2026-06-01%3B+1729.75+from+2027-03-01%3B+1769.98+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.426,80 € | 1.460,77 € | 1.494,74 € | +33,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=6&shown=1426.80+from+2026-06-01%3B+1460.77+from+2027-03-01%3B+1494.74+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

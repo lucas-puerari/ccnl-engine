@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Dal 1° luglio 2029 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Dal 1° luglio 2029 | Aumento dal 1° luglio 2029 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **1Q** | 2.596,11 € | 2.642,51 € | 2.677,31 € | 2.712,11 € | +34,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=1Q&shown=2596.11+from+2026-10-01%3B+2642.51+from+2027-07-01%3B+2677.31+from+2028-07-01%3B+2712.11+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **1S** | 2.506,86 € | 2.551,66 € | 2.585,26 € | 2.618,86 € | +33,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=1S&shown=2506.86+from+2026-10-01%3B+2551.66+from+2027-07-01%3B+2585.26+from+2028-07-01%3B+2618.86+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.769,81 € | 1.802,21 € | 1.826,51 € | 1.850,81 € | +24,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=4&shown=1769.81+from+2026-10-01%3B+1802.21+from+2027-07-01%3B+1826.51+from+2028-07-01%3B+1850.81+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=5&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=6&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

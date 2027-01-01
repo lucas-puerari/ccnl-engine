@@ -12,14 +12,16 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **D1** | 1.208,48 € | 1.262,56 € | +54,08 € | 523,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=D1&shown=1208.48+from+2026-03-01%3B+1262.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **D2** | 1.075,36 € | 1.123,20 € | +47,84 € | 521,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=D2&shown=1075.36+from+2026-03-01%3B+1123.20+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.564,31 € | 1.634,31 € | +70,00 € | 531,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=4&shown=1564.31+from+2026-03-01%3B+1634.31+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.452,56 € | 1.517,56 € | +65,00 € | 529,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=3&shown=1452.56+from+2026-03-01%3B+1517.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Aumento dal 1° marzo 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° marzo 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **D1** | 1.208,48 € | 1.262,56 € | +54,08 € | 523,20 € | 1.731,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=D1&shown=1208.48+from+2026-03-01%3B+1262.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **D2** | 1.075,36 € | 1.123,20 € | +47,84 € | 521,13 € | 1.596,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=D2&shown=1075.36+from+2026-03-01%3B+1123.20+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.564,31 € | 1.634,31 € | +70,00 € | 531,58 € | 2.095,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=4&shown=1564.31+from+2026-03-01%3B+1634.31+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.452,56 € | 1.517,56 € | +65,00 € | 529,49 € | 1.982,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=3&shown=1452.56+from+2026-03-01%3B+1517.56+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | 1.834,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | 1.640,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **B132 clerk** | 1.981,79 € | 2.025,10 € | +43,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B132_clerk&shown=1981.79+from+2025-07-01%3B+2025.10+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **B128 clerk** | 1.921,73 € | 1.963,73 € | +42,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B128_clerk&shown=1921.73+from+2025-07-01%3B+1963.73+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -44,6 +44,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D107** | 1.606,45 € | 1.641,56 € | +35,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D107&shown=1606.45+from+2025-07-01%3B+1641.56+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **D104** | 1.561,40 € | 1.595,53 € | +34,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D104&shown=1561.40+from+2025-07-01%3B+1595.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **D100** | 1.501,35 € | 1.534,16 € | +32,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D100&shown=1501.35+from+2025-07-01%3B+1534.16+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

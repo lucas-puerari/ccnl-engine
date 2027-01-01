@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2023 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2023 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **H** | 3.294,68 € | 3.558,25 € | 3.624,15 € | +65,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=H&shown=3294.68+from+2023-10-01%3B+3558.25+from+2027-01-01%3B+3624.15+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **G** | 2.749,49 € | 2.969,45 € | 3.024,44 € | +54,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=G&shown=2749.49+from+2023-10-01%3B+2969.45+from+2027-01-01%3B+3024.44+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
@@ -29,6 +29,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C** | 1.419,80 € | 1.533,38 € | 1.561,78 € | +28,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=C&shown=1419.80+from+2023-10-01%3B+1533.38+from+2027-01-01%3B+1561.78+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 1.311,68 € | 1.416,61 € | 1.442,85 € | +26,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=B&shown=1311.68+from+2023-10-01%3B+1416.61+from+2027-01-01%3B+1442.85+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 1.223,57 € | 1.321,46 € | 1.345,93 € | +24,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+RSA+e+Strutture+Residenziali+Socio-Assistenziali+%28AIOP%29&level=A&shown=1223.57+from+2023-10-01%3B+1321.46+from+2027-01-01%3B+1345.93+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

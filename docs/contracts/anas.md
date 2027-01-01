@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° marzo 2027 | Dal 1° luglio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° marzo 2027 | Dal 1° luglio 2027 | Aumento dal 1° luglio 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A** | 3.290,11 € | 3.383,01 € | 3.475,91 € | +92,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=A&shown=3290.11+from+2026-09-01%3B+3383.01+from+2027-03-01%3B+3475.91+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 2.741,77 € | 2.819,19 € | 2.896,61 € | +77,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=A1&shown=2741.77+from+2026-09-01%3B+2819.19+from+2027-03-01%3B+2896.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B2** | 1.919,17 € | 1.973,36 € | 2.027,55 € | +54,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=B2&shown=1919.17+from+2026-09-01%3B+1973.36+from+2027-03-01%3B+2027.55+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **C** | 1.576,49 € | 1.621,01 € | 1.665,53 € | +44,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=C&shown=1576.49+from+2026-09-01%3B+1621.01+from+2027-03-01%3B+1665.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **C1** | 1.370,94 € | 1.409,65 € | 1.448,36 € | +38,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=C1&shown=1370.94+from+2026-09-01%3B+1409.65+from+2027-03-01%3B+1448.36+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

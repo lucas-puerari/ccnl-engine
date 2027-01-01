@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **QD4** | 5.059,28 € | 5.160,06 € | +100,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=QD4&shown=5059.28+from+2025-01-01%3B+5160.06+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **QD3** | 4.309,32 € | 4.396,88 € | +87,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=QD3&shown=4309.32+from+2025-01-01%3B+4396.88+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2AP2** | 2.517,71 € | 2.572,11 € | +54,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=2AP2&shown=2517.71+from+2025-01-01%3B+2572.11+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **2AP1** | 2.355,90 € | 2.406,80 € | +50,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=2AP1&shown=2355.90+from+2025-01-01%3B+2406.80+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **1AP** | 2.194,12 € | 2.241,53 € | +47,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=1AP&shown=2194.12+from+2025-01-01%3B+2241.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

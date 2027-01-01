@@ -15,17 +15,17 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2021 | Contingenza ed EDR | Errore? |
-|---|---:|---:|---|
-| **Q1** | 1.668,97 € | 546,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q1&shown=1668.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **Q2** | 1.499,19 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q2&shown=1499.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **Q3** | 1.429,19 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q3&shown=1429.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.429,19 € | 540,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=1&shown=1429.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.215,92 € | 531,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=2&shown=1215.92+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.130,17 € | 529,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=3&shown=1130.17+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.017,02 € | 525,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=4&shown=1017.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 898,97 € | 522,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=5&shown=898.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 807,81 € | 519,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=6&shown=807.81+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° novembre 2021 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2021 | Errore? |
+|---|---:|---:|---:|---|
+| **Q1** | 1.668,97 € | 546,40 € | 2.215,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q1&shown=1668.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q2** | 1.499,19 € | 540,78 € | 2.039,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q2&shown=1499.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q3** | 1.429,19 € | 540,78 € | 1.969,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=Q3&shown=1429.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.429,19 € | 540,78 € | 1.969,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=1&shown=1429.19+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.215,92 € | 531,96 € | 1.747,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=2&shown=1215.92+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.130,17 € | 529,33 € | 1.659,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=3&shown=1130.17+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.017,02 € | 525,73 € | 1.542,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=4&shown=1017.02+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 898,97 € | 522,40 € | 1.421,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=5&shown=898.97+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 807,81 € | 519,44 € | 1.327,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private&level=6&shown=807.81+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 

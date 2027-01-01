@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A** | 2.405,46 € | 2.455,35 € | 2.483,86 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=A&shown=2405.46+from+2026-05-01%3B+2455.35+from+2027-04-01%3B+2483.86+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 2.227,20 € | 2.273,39 € | 2.299,78 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=B&shown=2227.20+from+2026-05-01%3B+2273.39+from+2027-04-01%3B+2299.78+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6s** | 1.523,45 € | 1.555,01 € | 1.573,04 € | +18,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=6s&shown=1523.45+from+2026-05-01%3B+1555.01+from+2027-04-01%3B+1573.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.501,77 € | 1.532,89 € | 1.550,67 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=6&shown=1501.77+from+2026-05-01%3B+1532.89+from+2027-04-01%3B+1550.67+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.407,44 € | 1.436,60 € | 1.453,26 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=7&shown=1407.44+from+2026-05-01%3B+1436.60+from+2027-04-01%3B+1453.26+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

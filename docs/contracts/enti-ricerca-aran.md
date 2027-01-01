@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **I** | 4.724,63 € | 4.803,99 € | +79,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=I&shown=4724.63+from+2026-01-01%3B+4803.99+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 3.662,70 € | 3.724,23 € | +61,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=II&shown=3662.70+from+2026-01-01%3B+3724.23+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **VI** | 2.170,13 € | 2.204,83 € | +34,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=VI&shown=2170.13+from+2026-01-01%3B+2204.83+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **VII** | 1.987,80 € | 2.019,58 € | +31,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=VII&shown=1987.80+from+2026-01-01%3B+2019.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **VIII** | 1.880,26 € | 1.910,33 € | +30,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=VIII&shown=1880.26+from+2026-01-01%3B+1910.33+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

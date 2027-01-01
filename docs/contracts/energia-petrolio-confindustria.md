@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Aumento dal 1° luglio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **1-5** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-5&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **1-4** | 3.658,42 € | 3.748,10 € | +89,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=1-4&shown=3658.42+from+2026-07-01%3B+3748.10+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
@@ -40,6 +40,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5-1** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-1&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **5-0** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-0&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **6-0** | 2.022,90 € | 2.072,49 € | +49,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=6-0&shown=2022.90+from+2026-07-01%3B+2072.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

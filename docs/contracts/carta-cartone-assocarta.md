@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Aumento dal 1° settembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q** | 2.915,59 € | 2.989,12 € | 3.062,65 € | 3.160,69 € | +98,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=Q&shown=2915.59+from+2026-04-01%3B+2989.12+from+2027-01-01%3B+3062.65+from+2028-01-01%3B+3160.69+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **AS** | 2.906,09 € | 2.979,33 € | 3.052,57 € | 3.150,22 € | +97,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=AS&shown=2906.09+from+2026-04-01%3B+2979.33+from+2027-01-01%3B+3052.57+from+2028-01-01%3B+3150.22+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.672,07 € | 1.707,66 € | 1.743,25 € | 1.790,70 € | +47,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D1&shown=1672.07+from+2026-04-01%3B+1707.66+from+2027-01-01%3B+1743.25+from+2028-01-01%3B+1790.70+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.575,58 € | 1.608,23 € | 1.640,88 € | 1.684,41 € | +43,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D2&shown=1575.58+from+2026-04-01%3B+1608.23+from+2027-01-01%3B+1640.88+from+2028-01-01%3B+1684.41+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.469,67 € | 1.499,08 € | 1.528,49 € | 1.567,71 € | +39,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=E&shown=1469.67+from+2026-04-01%3B+1499.08+from+2027-01-01%3B+1528.49+from+2028-01-01%3B+1567.71+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

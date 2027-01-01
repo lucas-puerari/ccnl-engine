@@ -15,11 +15,13 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 16 novembre 2023 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 16 novembre 2023 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **PRIMA FASCIA** | 4.623,30 € | 4.908,30 € | +285,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Centrali+2022-2024+%E2%80%94+ARAN&level=PRIMA_FASCIA&shown=4623.30+from+2023-11-16%3B+4908.30+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SECONDA FASCIA** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Centrali+2022-2024+%E2%80%94+ARAN&level=SECONDA_FASCIA&shown=3616.60+from+2023-11-16%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **DIRIGENTE SANITARIO** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Centrali+2022-2024+%E2%80%94+ARAN&level=DIRIGENTE_SANITARIO&shown=3616.60+from+2023-11-16%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -42,7 +44,7 @@ In casi particolari, per esempio con un'altra settimana di lavoro, i giorni poss
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

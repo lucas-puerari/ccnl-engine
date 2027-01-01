@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **QA** | 2.103,45 € | 2.143,57 € | +40,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=QA&shown=2103.45+from+2025-07-01%3B+2143.57+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **QB** | 1.970,12 € | 2.006,90 € | +36,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=QB&shown=1970.12+from+2025-07-01%3B+2006.90+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -32,6 +32,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.249,95 € | 1.268,67 € | +18,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=2&shown=1249.95+from+2025-07-01%3B+1268.67+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=A&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=1&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

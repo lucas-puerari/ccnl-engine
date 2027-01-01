@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Aumento dal 1° novembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **1QS** | 2.754,48 € | 2.820,94 € | +66,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato&level=1QS&shown=2754.48+from+2026-03-01%3B+2820.94+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 | **1S** | 2.172,40 € | 2.184,74 € | +12,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato&level=1S&shown=2172.40+from+2026-03-01%3B+2184.74+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
@@ -25,8 +25,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5** | 1.595,91 € | 1.615,17 € | +19,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato&level=5&shown=1595.91+from+2026-03-01%3B+1615.17+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.521,84 € | 1.540,21 € | +18,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato&level=6&shown=1521.84+from+2026-03-01%3B+1540.21+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: odontotecnica"
-    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Aumento dal 1° novembre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **1** | 1.964,73 € | 1.975,89 € | +11,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+odontotecnica&level=1&shown=1964.73+from+2026-03-01%3B+1975.89+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.861,07 € | 1.871,64 € | +10,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+odontotecnica&level=2&shown=1861.07+from+2026-03-01%3B+1871.64+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
@@ -35,8 +37,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **5** | 1.517,02 € | 1.525,64 € | +8,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+odontotecnica&level=5&shown=1517.02+from+2026-03-01%3B+1525.64+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.459,60 € | 1.467,89 € | +8,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+odontotecnica&level=6&shown=1459.60+from+2026-03-01%3B+1467.89+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: orafi"
-    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Aumento dal 1° novembre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **1Q** | 2.081,99 € | 2.107,06 € | +25,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+orafi&level=1Q&shown=2081.99+from+2026-03-01%3B+2107.06+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 2.081,99 € | 2.107,06 € | +25,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+orafi&level=1&shown=2081.99+from+2026-03-01%3B+2107.06+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
@@ -46,8 +50,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **5** | 1.596,86 € | 1.616,09 € | +19,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+orafi&level=5&shown=1596.86+from+2026-03-01%3B+1616.09+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.514,02 € | 1.532,25 € | +18,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+orafi&level=6&shown=1514.02+from+2026-03-01%3B+1532.25+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: restauro"
-    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Aumento dal 1° novembre 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **1Q** | 2.754,48 € | 2.820,94 € | +66,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=1Q&shown=2754.48+from+2026-03-01%3B+2820.94+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 2.586,42 € | 2.648,83 € | +62,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=1&shown=2586.42+from+2026-03-01%3B+2648.83+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
@@ -56,6 +62,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **4** | 1.823,55 € | 1.867,55 € | +44,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=4&shown=1823.55+from+2026-03-01%3B+1867.55+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 1.709,27 € | 1.750,51 € | +41,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=5&shown=1709.27+from+2026-03-01%3B+1750.51+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.632,04 € | 1.671,42 € | +39,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=6&shown=1632.04+from+2026-03-01%3B+1671.42+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

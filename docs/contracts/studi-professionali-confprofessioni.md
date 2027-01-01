@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Dal 1° marzo 2028 | Dal 1° novembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Dal 1° marzo 2028 | Dal 1° novembre 2028 | Aumento dal 1° novembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **Q** | 2.436,76 € | 2.536,06 € | 2.578,62 € | 2.677,92 € | 2.720,47 € | +42,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=Q&shown=2436.76+from+2026-12-01%3B+2536.06+from+2027-03-01%3B+2578.62+from+2027-11-01%3B+2677.92+from+2028-03-01%3B+2720.47+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 2.156,38 € | 2.244,25 € | 2.281,91 € | 2.369,78 € | 2.407,45 € | +37,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=1&shown=2156.38+from+2026-12-01%3B+2244.25+from+2027-03-01%3B+2281.91+from+2027-11-01%3B+2369.78+from+2028-03-01%3B+2407.45+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
@@ -22,6 +22,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4S** | 1.674,10 € | 1.742,32 € | 1.771,56 € | 1.839,78 € | 1.869,01 € | +29,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=4S&shown=1674.10+from+2026-12-01%3B+1742.32+from+2027-03-01%3B+1771.56+from+2027-11-01%3B+1839.78+from+2028-03-01%3B+1869.01+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **4** | 1.614,12 € | 1.679,90 € | 1.708,09 € | 1.773,87 € | 1.802,05 € | +28,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=4&shown=1614.12+from+2026-12-01%3B+1679.90+from+2027-03-01%3B+1708.09+from+2027-11-01%3B+1773.87+from+2028-03-01%3B+1802.05+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.502,19 € | 1.563,41 € | 1.589,65 € | 1.650,87 € | 1.677,09 € | +26,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=5&shown=1502.19+from+2026-12-01%3B+1563.41+from+2027-03-01%3B+1589.65+from+2027-11-01%3B+1650.87+from+2028-03-01%3B+1677.09+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° aprile 2028 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° aprile 2028 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q** | 2.497,83 € | 2.571,98 € | 2.646,13 € | 2.664,67 € | +18,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=Q&shown=2497.83+from+2026-01-01%3B+2571.98+from+2027-04-01%3B+2646.13+from+2028-04-01%3B+2664.67+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 2.351,85 € | 2.421,67 € | 2.491,49 € | 2.508,94 € | +17,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=A&shown=2351.85+from+2026-01-01%3B+2421.67+from+2027-04-01%3B+2491.49+from+2028-04-01%3B+2508.94+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **G** | 1.883,45 € | 1.939,36 € | 1.995,27 € | 2.009,25 € | +13,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=G&shown=1883.45+from+2026-01-01%3B+1939.36+from+2027-04-01%3B+1995.27+from+2028-04-01%3B+2009.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **H** | 1.796,11 € | 1.849,43 € | 1.902,75 € | 1.916,08 € | +13,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=H&shown=1796.11+from+2026-01-01%3B+1849.43+from+2027-04-01%3B+1902.75+from+2028-04-01%3B+1916.08+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.614,73 € | 1.662,66 € | 1.710,59 € | 1.722,57 € | +11,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=I&shown=1614.73+from+2026-01-01%3B+1662.66+from+2027-04-01%3B+1710.59+from+2028-04-01%3B+1722.57+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

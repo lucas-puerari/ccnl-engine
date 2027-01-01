@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Aumento dal 1° dicembre 2025 | Errore? |
 |---|---:|---:|---:|---|
 | **6** | 2.336,18 € | 2.412,21 € | +76,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=6&shown=2336.18+from+2024-12-01%3B+2412.21+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 2.115,83 € | 2.185,24 € | +69,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=5&shown=2115.83+from+2024-12-01%3B+2185.24+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
@@ -25,8 +25,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.757,29 € | 1.814,00 € | +56,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=2&shown=1757.29+from+2024-12-01%3B+1814.00+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.345,76 € | 1.379,86 € | +34,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=1&shown=1345.76+from+2024-12-01%3B+1379.86+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: ombrelli"
-    | Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Aumento dal 1° dicembre 2025 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.282,85 € | 2.358,88 € | +76,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=6&shown=2282.85+from+2024-12-01%3B+2358.88+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 2.049,59 € | 2.119,00 € | +69,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=5&shown=2049.59+from+2024-12-01%3B+2119.00+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
@@ -34,6 +36,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **3** | 1.805,86 € | 1.865,86 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=3&shown=1805.86+from+2024-12-01%3B+1865.86+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.713,35 € | 1.770,06 € | +56,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=2&shown=1713.35+from+2024-12-01%3B+1770.06+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.285,11 € | 1.285,11 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=1&shown=1285.11+from+2024-12-01%3B+1285.11+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

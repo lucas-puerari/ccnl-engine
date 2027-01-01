@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2023 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2023 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **RICERCATORE SANITARIO** | - | 2.228,70 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=RICERCATORE_SANITARIO&shown=2228.70+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **COLLABORATORE RICERCA SANITARIA** | - | 2.076,58 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=COLLABORATORE_RICERCA_SANITARIA&shown=2076.58+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **ASSISTENTI** | 1.786,48 € | 1.913,48 € | +127,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=ASSISTENTI&shown=1786.48+from+2023-01-01%3B+1913.48+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORI** | 1.675,45 € | 1.795,45 € | +120,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1675.45+from+2023-01-01%3B+1795.45+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SUPPORTO** | 1.586,59 € | 1.701,59 € | +115,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=SUPPORTO&shown=1586.59+from+2023-01-01%3B+1701.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -49,7 +51,7 @@ In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

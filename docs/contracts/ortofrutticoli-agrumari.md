@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° agosto 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° agosto 2027 | Aumento dal 1° agosto 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.396,58 € | 2.486,48 € | +89,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=Q&shown=2396.58+from+2026-06-01%3B+2486.48+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **1** | 2.286,84 € | 2.372,62 € | +85,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=1&shown=2286.84+from+2026-06-01%3B+2372.62+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6S** | 1.638,89 € | 1.700,37 € | +61,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=6S&shown=1638.89+from+2026-06-01%3B+1700.37+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **6** | 1.599,53 € | 1.659,53 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=6&shown=1599.53+from+2026-06-01%3B+1659.53+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **7** | 1.538,27 € | 1.595,97 € | +57,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=7&shown=1538.27+from+2026-06-01%3B+1595.97+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

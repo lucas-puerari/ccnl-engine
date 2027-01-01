@@ -62,7 +62,7 @@ In casi particolari, per esempio con un'altra settimana di lavoro, i giorni poss
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2018.
+Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

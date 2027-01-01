@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° novembre 2025 | Dal 1° giugno 2026 | Aumento dal 1° giugno 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q1** | 2.759,01 € | 2.826,07 € | +67,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=Q1&shown=2759.01+from+2025-11-01%3B+2826.07+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **Q2** | 2.424,11 € | 2.483,02 € | +58,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=Q2&shown=2424.11+from+2025-11-01%3B+2483.02+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
@@ -33,6 +33,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E3** | 1.754,29 € | 1.796,91 € | +42,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=E3&shown=1754.29+from+2025-11-01%3B+1796.91+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **F1** | 1.626,70 € | 1.666,23 € | +39,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F1&shown=1626.70+from+2025-11-01%3B+1666.23+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **F2** | 1.594,81 € | 1.633,56 € | +38,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F2&shown=1594.81+from+2025-11-01%3B+1633.56+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.794,24 € | 2.838,27 € | +44,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=Q&shown=2794.24+from+2026-01-01%3B+2838.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 2.783,65 € | 2.827,50 € | +43,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=1&shown=2783.65+from+2026-01-01%3B+2827.50+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **8** | 1.656,39 € | 1.678,58 € | +22,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=8&shown=1656.39+from+2026-01-01%3B+1678.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **9** | 1.555,04 € | 1.575,27 € | +20,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=9&shown=1555.04+from+2026-01-01%3B+1575.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **10** | 1.426,58 € | 1.444,33 € | +17,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=10&shown=1426.58+from+2026-01-01%3B+1444.33+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

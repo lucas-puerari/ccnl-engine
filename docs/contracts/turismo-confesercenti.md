@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **QA** | 2.416,82 € | 2.466,71 € | 2.495,22 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QA&shown=2416.82+from+2026-05-01%3B+2466.71+from+2027-04-01%3B+2495.22+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **QB** | 2.237,53 € | 2.283,72 € | 2.310,11 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QB&shown=2237.53+from+2026-05-01%3B+2283.72+from+2027-04-01%3B+2310.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -28,8 +28,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6** | 1.507,45 € | 1.538,57 € | 1.556,35 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=6&shown=1507.45+from+2026-05-01%3B+1538.57+from+2027-04-01%3B+1556.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.412,60 € | 1.441,76 € | 1.458,42 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=7&shown=1412.60+from+2026-05-01%3B+1441.76+from+2027-04-01%3B+1458.42+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie viaggio"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -42,8 +44,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.494,12 € | 1.520,79 € | 1.556,35 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=6&shown=1494.12+from+2026-09-01%3B+1520.79+from+2027-06-01%3B+1556.35+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.400,11 € | 1.425,10 € | 1.458,42 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=7&shown=1400.11+from+2026-09-01%3B+1425.10+from+2027-06-01%3B+1458.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie viaggio minori"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -56,8 +60,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.482,58 € | 1.509,25 € | 1.544,81 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=6&shown=1482.58+from+2026-09-01%3B+1509.25+from+2027-06-01%3B+1544.81+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.389,08 € | 1.414,07 € | 1.447,39 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=7&shown=1389.08+from+2026-09-01%3B+1414.07+from+2027-06-01%3B+1447.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: alberghi diurni"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -70,8 +76,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: alberghi minori"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.405,46 € | 2.455,35 € | 2.483,86 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QA&shown=2405.46+from+2026-05-01%3B+2455.35+from+2027-04-01%3B+2483.86+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.227,20 € | 2.273,39 € | 2.299,78 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QB&shown=2227.20+from+2026-05-01%3B+2273.39+from+2027-04-01%3B+2299.78+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -84,8 +92,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.501,77 € | 1.532,89 € | 1.550,67 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=6&shown=1501.77+from+2026-05-01%3B+1532.89+from+2027-04-01%3B+1550.67+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.407,44 € | 1.436,60 € | 1.453,26 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=7&shown=1407.44+from+2026-05-01%3B+1436.60+from+2027-04-01%3B+1453.26+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: aziende minori"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -98,8 +108,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: pubblici esercizi"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -112,8 +124,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: ristorazione collettiva"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QA&shown=2462.96+from+2026-09-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QB&shown=2271.61+from+2026-09-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -126,8 +140,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -140,8 +156,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -153,6 +171,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6S** | 1.511,99 € | 1.537,53 € | 1.571,58 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6S&shown=1511.99+from+2026-06-01%3B+1537.53+from+2027-06-01%3B+1571.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

@@ -15,14 +15,16 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° giugno 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **6** | 1.632,31 € | 1.751,23 € | +118,92 € | 524,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=6&shown=1632.31+from+2026-01-01%3B+1751.23+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.464,26 € | 1.571,02 € | +106,76 € | 520,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=5&shown=1464.26+from+2026-01-01%3B+1571.02+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.204,53 € | 1.292,26 € | +87,73 € | 515,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=4&shown=1204.53+from+2026-01-01%3B+1292.26+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.028,70 € | 1.103,70 € | +75,00 € | 513,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=3&shown=1028.70+from+2026-01-01%3B+1103.70+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 868,41 € | 931,68 € | +63,27 € | 509,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=2&shown=868.41+from+2026-01-01%3B+931.68+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 725,69 € | 778,55 € | +52,86 € | 506,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=1&shown=725.69+from+2026-01-01%3B+778.55+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° gennaio 2026 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **6** | 1.632,31 € | 1.751,23 € | +118,92 € | 524,37 € | 2.156,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=6&shown=1632.31+from+2026-01-01%3B+1751.23+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.464,26 € | 1.571,02 € | +106,76 € | 520,49 € | 1.984,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=5&shown=1464.26+from+2026-01-01%3B+1571.02+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.204,53 € | 1.292,26 € | +87,73 € | 515,45 € | 1.719,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=4&shown=1204.53+from+2026-01-01%3B+1292.26+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.028,70 € | 1.103,70 € | +75,00 € | 513,11 € | 1.541,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=3&shown=1028.70+from+2026-01-01%3B+1103.70+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 868,41 € | 931,68 € | +63,27 € | 509,71 € | 1.378,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=2&shown=868.41+from+2026-01-01%3B+931.68+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 725,69 € | 778,55 € | +52,86 € | 506,96 € | 1.232,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Radiofonico&level=1&shown=725.69+from+2026-01-01%3B+778.55+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 

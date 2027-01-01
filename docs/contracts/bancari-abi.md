@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2025 | Dal 1° marzo 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2025 | Dal 1° marzo 2026 | Aumento dal 1° marzo 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **QD4** | 5.113,03 € | 5.160,06 € | +47,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=QD4&shown=5113.03+from+2025-06-01%3B+5160.06+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **QD3** | 4.356,02 € | 4.396,88 € | +40,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=QD3&shown=4356.02+from+2025-06-01%3B+4396.88+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **3A2** | 2.861,88 € | 2.890,41 € | +28,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=3A2&shown=2861.88+from+2025-06-01%3B+2890.41+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **3A1** | 2.715,28 € | 2.742,34 € | +27,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=3A1&shown=2715.28+from+2025-06-01%3B+2742.34+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **1e2A** | 2.454,98 € | 2.479,45 € | +24,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=1e2A&shown=2454.98+from+2025-06-01%3B+2479.45+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -68,7 +70,7 @@ In casi particolari, per esempio con un'altra settimana di lavoro, i giorni poss
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 marzo 2026.
+Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 

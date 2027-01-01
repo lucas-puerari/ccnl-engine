@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° giugno 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **Q1** | 3.652,00 € | 3.652,00 € | 3.652,00 € | - | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=Q1&shown=3652.00+from+2026-07-01%3B+3652.00+from+2027-07-01%3B+3652.00+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **Q2** | 3.302,00 € | 3.302,00 € | 3.302,00 € | - | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=Q2&shown=3302.00+from+2026-07-01%3B+3302.00+from+2027-07-01%3B+3302.00+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -41,10 +41,12 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E4** | 1.905,04 € | 1.947,04 € | 1.959,04 € | +12,00 € | 19,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=E4&shown=1905.04+from+2026-07-01%3B+1947.04+from+2027-07-01%3B+1959.04+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.821,46 € | 1.861,46 € | 1.873,46 € | +12,00 € | 18,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=F&shown=1821.46+from+2026-07-01%3B+1861.46+from+2027-07-01%3B+1873.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ??? note "Minimi del settore: abrasivi"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.962,98 € | 3.046,98 € | +84,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=A1&shown=2962.98+from+2025-12-01%3B+3046.98+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **B1** | 2.636,42 € | 2.702,42 € | +66,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=B1&shown=2636.42+from+2025-12-01%3B+2702.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -59,8 +61,10 @@ La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse
     | **E3** | 1.718,12 € | 1.757,12 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=E3&shown=1718.12+from+2025-12-01%3B+1757.12+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.674,78 € | 1.712,78 € | +38,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+abrasivi&level=F&shown=1674.78+from+2025-12-01%3B+1712.78+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: fibre"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 3.199,48 € | 3.285,48 € | +86,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=A1&shown=3199.48+from+2025-12-01%3B+3285.48+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.898,59 € | 2.971,59 € | +73,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=A2&shown=2898.59+from+2025-12-01%3B+2971.59+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -78,10 +82,14 @@ La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse
     | **E4** | 1.818,04 € | 1.858,04 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=E4&shown=1818.04+from+2025-12-01%3B+1858.04+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.753,46 € | 1.793,46 € | +40,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+fibre&level=F&shown=1753.46+from+2025-12-01%3B+1793.46+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: lubrificanti"
-    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **F** | 2.076,00 € | 2.123,00 € | +47,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+lubrificanti&level=F&shown=2076.00+from+2025-12-01%3B+2123.00+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 

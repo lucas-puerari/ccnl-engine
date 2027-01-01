@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **C1** | 2.236,10 € | 2.280,82 € | 2.326,44 € | +45,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=C1&shown=2236.10+from+2026-01-01%3B+2280.82+from+2027-01-01%3B+2326.44+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **C2** | 2.050,57 € | 2.091,58 € | 2.133,41 € | +41,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=C2&shown=2050.57+from+2026-01-01%3B+2091.58+from+2027-01-01%3B+2133.41+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
@@ -37,6 +37,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **A5** | 1.240,42 € | 1.265,23 € | 1.290,53 € | +25,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=A5&shown=1240.42+from+2026-01-01%3B+1265.23+from+2027-01-01%3B+1290.53+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 1.240,42 € | 1.265,23 € | 1.290,53 € | +25,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=A2&shown=1240.42+from+2026-01-01%3B+1265.23+from+2027-01-01%3B+1290.53+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.240,42 € | 1.265,23 € | 1.290,53 € | +25,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=A1&shown=1240.42+from+2026-01-01%3B+1265.23+from+2027-01-01%3B+1290.53+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
