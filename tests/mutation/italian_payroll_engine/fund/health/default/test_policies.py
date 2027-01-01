@@ -16,6 +16,7 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.fund.health.default import policies
 from italian_payroll_engine.fund.health.default.policies import (
@@ -30,6 +31,7 @@ from italian_payroll_engine.fund.health.default.policies import (
     idle_notice,
     province_notice,
     statement_notice,
+    unknown_issue,
 )
 
 if TYPE_CHECKING:
@@ -180,3 +182,60 @@ def test_the_solidarity_notice_reads_the_items_of_this_run(
     items = ()
     assert fund_notices(ctx, (), None, items) == ()
     solidarity.assert_called_once_with((), items, "run-1")
+
+
+def test_default_notice_separates_the_fund_names() -> None:
+    """The notice lists the funds paid by default with a comma separator."""
+    funds = load_ccnl("edilizia-cooperative-ancpl").parameters.health_funds
+    selected = tuple(f for f in funds if f.code in {"sanedil", "quota_nazionale"})
+    unique = (selected[0], next(f for f in selected if f.code == "quota_nazionale"))
+    (issue,) = default_notice(unique, None)
+    assert "the funds sanedil, quota_nazionale are paid by default" in issue.message
+
+
+def test_statement_notice_separates_the_fund_names() -> None:
+    """The notice lists both funds that require a statement."""
+    funds = load_ccnl("turismo-federalberghi").parameters.health_funds
+    selected = tuple(f for f in funds if f.code in {"covelco", "quadrifor"})
+    (issue,) = statement_notice(selected, None)
+    assert "the CCNL provides for covelco, quadrifor and the measure" in issue.message
+
+
+def test_rated_statement_notice_ends_without_a_rate_hint() -> None:
+    """A fund with a CCNL rate needs no extra text after the naming instruction."""
+    funds = load_ccnl("turismo-federalberghi").parameters.health_funds
+    fund = next(f for f in funds if f.code == "covelco")
+    (issue,) = statement_notice((fund,), None)
+    assert issue.message.endswith(
+        "EmployerProfile.contractual_funds if the employer pays it"
+    )
+
+
+def test_province_notice_separates_the_fund_names() -> None:
+    """Both provincial funds are named, separated by a comma."""
+    funds = load_ccnl("commercio-confcommercio").parameters.health_funds
+    fund = next(f for f in funds if f.code == "sanimpresa")
+    other = type(fund).model_validate(fund.model_dump() | {"code": "other"})
+    (issue,) = province_notice((fund, other), None)
+    assert (
+        "the funds sanimpresa, other are owed only in some provinces" in issue.message
+    )
+
+
+def test_idle_notice_explains_the_employer_and_worker_shares() -> None:
+    """The idle-month notice explains the shares and names both funds."""
+    funds = load_ccnl("commercio-confcommercio").parameters.health_funds
+    selected = tuple(f for f in funds if f.code in {"ebt", "fondo_est"})
+    (issue,) = idle_notice(selected, True)
+    assert issue.message.startswith(
+        "the month has no pay: the employer owes its fixed share of "
+        "the funds ebt, fondo_est it pays, and the share of the worker is not withheld."
+    )
+
+
+def test_unknown_issue_names_each_fund() -> None:
+    """The missing-fact issue names the funds the employer must choose."""
+    funds = load_ccnl("commercio-confcommercio").parameters.health_funds
+    selected = tuple(f for f in funds if f.code in {"ebt", "fondo_est"})
+    issue = unknown_issue(selected)
+    assert "the CCNL owes the funds ebt, fondo_est for this worker" in issue.message
