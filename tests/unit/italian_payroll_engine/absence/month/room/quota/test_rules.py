@@ -29,33 +29,38 @@ _STRETCHES = (
 
 
 @pytest.mark.parametrize(
-    ("first", "last", "paid", "pay", "expected"),
+    ("first", "last", "paid", "pay", "out", "expected"),
     [
         # Absent before the change: eleven days left at 50.
-        (0, 10, 11, 1600, 1050),
+        (0, 10, 11, 1600, 0, 1050),
         # Absent after it: ten days left at 100.
-        (10, 21, 10, 1600, 600),
+        (10, 21, 10, 1600, 0, 600),
         # The pay of the month is short of its days: the ten days absent stay whole.
-        (0, 10, 11, 1200, 1000),
+        (0, 10, 11, 1200, 0, 1000),
         # Twelve days absent of 21: the ten highest, all at 100.
-        (0, 12, 9, 1000, 1000),
+        (0, 12, 9, 1000, 0, 1000),
         # The ten highest of eleven at 50.
-        (10, 21, 10, 1200, 500),
+        (10, 21, 10, 1200, 0, 500),
         # A clause leaves one quota: the highest of the days left.
-        (5, 21, 1, 1600, 1500),
-        (0, 20, 1, 1600, 1550),
+        (5, 21, 1, 1600, 0, 1500),
+        (0, 20, 1, 1600, 0, 1550),
         # No day left.
-        (0, 21, 0, 1600, 1600),
+        (0, 21, 0, 1600, 0, 1600),
+        # One day already deducted: (21 // 2 - 1) days at 100 beat 1200 - 500.
+        (0, 10, 10, 1200, 1, 900),
+        # Eleven days already deducted: half is exhausted and nine at 100 keep all pay.
+        (0, 1, 9, 900, 11, 0),
     ],
 )
 def test_the_most_a_changed_month_deducts(
-    first: int, last: int, paid: int, pay: int, expected: int
+    first: int, last: int, paid: int, pay: int, out: int, expected: int
 ) -> None:
     """The pay less the quotas of the days left, or the absent days to half."""
-    absent = _DAYS[first:last]
-    left = tuple(day for day in _DAYS if day not in absent)
+    employed = _DAYS[: len(_DAYS) - out]
+    absent = employed[first:last]
+    left = tuple(day for day in employed if day not in absent)
 
-    found = changed_limit(Decimal(pay), _STRETCHES, absent, left, paid)
+    found = changed_limit(Decimal(pay), _STRETCHES, absent, left, paid, out)
 
     assert found == Decimal(expected)
 
