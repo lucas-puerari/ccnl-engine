@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.input.services import (
     closing_state,
     competence_plan,
+    next_tax_year,
     opening_balances,
     parse_mode,
     period_request,
@@ -19,6 +22,7 @@ from italian_payroll_engine.period.input.services import (
 )
 from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
+from tests.knowledge.italian_payroll_engine.balance.builders import unpaid_months_before
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     year,
@@ -101,3 +105,16 @@ def test_a_tax_year_plan_is_returned_as_it_came() -> None:
     plan = TaxYearPlan(2026, (competence,))
 
     assert tax_year_plan(plan) is plan
+
+
+def test_year_end_input_binds_the_next_cash_year_without_reopening_runs() -> None:
+    """The last payment settled its tax year; its competence records remain closed."""
+    state = unpaid_months_before(2, day=28)
+    settled = replace(
+        state, cash=replace(state.cash, conguaglio=state.cash.payments[-1])
+    )
+    advanced = next_tax_year(settled)
+    assert advanced.cash == TaxCashState(
+        tax_year=2027, obligations=settled.cash.obligations
+    )
+    assert advanced.accrual == settled.accrual
