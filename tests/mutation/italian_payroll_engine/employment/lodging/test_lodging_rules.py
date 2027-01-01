@@ -166,6 +166,7 @@ def test_unstated_value_is_a_notice_that_does_not_block(
     (notice,) = [n for n in result.notices if n.fact == "service_lodging"]
     assert notice.status is CalculationStatus.PROVISIONAL
     assert notice.code == "service_lodging_fringe_unstated"
+    assert notice.capability == "fringe_benefit"
     assert ("central" in notice.message) is (lodging is None)
     assert _items(result, "fringe_benefit_item") == []
     assert {b.code for b in result.blockers} == {b.code for b in _run("A1").blockers}
@@ -201,6 +202,15 @@ def test_extra_month_has_no_notice_and_no_fringe() -> None:
             EmploymentPeriod(date(2026, 2, 3), ended_on=date(2026, 2, 3)),
             Decimal(1) / Decimal(28),
         ),
+        (EmploymentPeriod(date(2026, 1, 1), ended_on=date(2026, 1, 20)), Decimal(0)),
+    ],
+    ids=[
+        "none",
+        "from-before",
+        "from-the-15th",
+        "to-the-7th",
+        "one-day",
+        "ended-before",
     ],
 )
 def test_month_share_counts_the_days_employed(
@@ -251,6 +261,13 @@ def test_heating_substitute_without_months_is_a_notice() -> None:
     result = _run("A2", replace(_STATED, heating=LodgingHeating.SUBSTITUTE))
     assert _cash(result) == {}
     assert _notice_codes(result) == {"service_lodging_heating_months_unstated"}
+
+
+def test_the_amount_notices_name_the_base_salary() -> None:
+    """Only the fringe notice names the fringe benefit; the amounts the salary."""
+    result = _run("A2", replace(_STATED, heating=LodgingHeating.SUBSTITUTE))
+    capabilities = {n.capability for n in result.notices if n.fact == "service_lodging"}
+    assert capabilities == {"base_salary"}
 
 
 def test_december_extra_month_includes_the_heating_substitute() -> None:
@@ -329,6 +346,21 @@ def test_non_resident_substitute_is_paid_by_room_energy_and_heating() -> None:
 def test_non_resident_substitute_without_its_amounts_has_notices() -> None:
     """No heating months and no energy value: two notices."""
     result = _run("A2", replace(_STATED, non_resident_rooms=2))
+    assert _notice_codes(result) == {
+        "service_lodging_heating_months_unstated",
+        "service_lodging_energy_substitute_unstated",
+    }
+
+
+def test_a_non_resident_substitute_asks_no_fringe_benefit() -> None:
+    """No housing in kind for a substitute who does not live with the porter.
+
+    Without the rendita or the expenses, a lodged worker who lives elsewhere
+    has no fringe benefit to state: only the two amount notices.
+    """
+    result = _run(
+        "A2", ServiceLodging(heating=LodgingHeating.CENTRAL, non_resident_rooms=2)
+    )
     assert _notice_codes(result) == {
         "service_lodging_heating_months_unstated",
         "service_lodging_energy_substitute_unstated",
