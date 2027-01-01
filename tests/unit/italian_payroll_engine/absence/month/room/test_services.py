@@ -15,13 +15,14 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.absence.insured.rules import MonthPay
-from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.absence.insured.services import InsuredTerms, insured_terms
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.absence.month.room.models import StretchQuota
+from italian_payroll_engine.absence.month.room.models import MonthRoom, StretchQuota
 from italian_payroll_engine.absence.month.room.services import (
     insured_in_room,
     last_suspension,
     month_room,
+    rest_deductions,
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.events import (
@@ -31,11 +32,15 @@ from italian_payroll_engine.events import (
     SicknessEpisode,
     WorkInjuryEvent,
 )
-from italian_payroll_engine.inputs import (
-    WorkPattern,
-)
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.step.input.terms.services import event_hourly_terms
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.models import InsuredAbsenceRates
@@ -164,6 +169,41 @@ def test_a_leave_deducts_its_quota_within_the_room_of_the_month() -> None:
     assert pay.bounded(_D(1300)) == _D(1300)
     assert replace(pay, room=_D(900)).bounded(_D(1300)) == _D(900)
     assert rest.bounded(_D(1300)) == _D(1400)
+
+
+def test_without_derived_absences_the_room_sets_no_event_deductions() -> None:
+    """A caller-priced absence keeps its own rate even when a room exists."""
+    terms = HourlyTerms()
+    event = AbsenceEvent(_day(1, 7), _D(8), hourly_rate=_D(10))
+    room = MonthRoom(pay=_D(2600), limit=_D(1300), days_left=13, covered=False)
+    assert rest_deductions((event,), terms, room, lambda _: terms) == {}
+
+
+@pytest.mark.parametrize("last", [28, 29, 30])
+def test_equivalent_full_month_of_vertical_leave_deducts_all_ordinary_pay(
+    last: int,
+) -> None:
+    """With no remaining roster days, all 26 equivalent quotas belong to leave."""
+    leave = _parental(1, last)
+    req = replace(
+        _req(7, leave, slug="commercio-confcommercio", level="4"),
+        weekly_hours=WeeklyHours(_D(24)),
+        full_time_weekly_hours=WeeklyHours(_D(40)),
+        work_pattern=WorkPattern(
+            weekday_hours=(_D(8), _D(8), _D(8), _D(0), _D(0), _D(0), _D(0))
+        ),
+    )
+    run = build_context(req, bundled_repository(), bundled_policies())
+    insured = insured_terms(run)
+    room = month_room((leave,), event_hourly_terms(run), insured)
+    assert room is not None
+    # July 29 is the final rostered Wednesday. Ordinary cash is 60% of 1781.68.
+    salary = _D("1069.01")
+    assert room.pay == salary
+    # Commercio art. 214 keeps one quota when at least one payable day is left.
+    assert room.limit == (
+        salary if last >= 29 else salary - (salary / 26).quantize(_D(".01"))
+    )
 
 
 def test_a_leave_of_half_a_changed_month_keeps_its_quotas() -> None:

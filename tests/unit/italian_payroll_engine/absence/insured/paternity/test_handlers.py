@@ -14,8 +14,31 @@ from datetime import date
 
 import pytest
 
+from italian_payroll_engine.absence.insured.paternity.handlers import (
+    _handle_paternity_leave,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import PaternityLeaveEvent
+from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
+
+
+def test_paternity_without_daily_quota_cannot_post() -> None:
+    """The CCNL quota is needed to deduct paternity pay; its absence blocks posting."""
+    effect = _handle_paternity_leave(
+        PaternityLeaveEvent((date(2026, 3, 2),)),
+        event_context(_req(3), daily_quota=False),
+    )
+    assert not effect.items
+    assert not effect.decisions
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.blocks) == (
+        "insured_absence_without_daily_quota",
+        "paternity_leave",
+        True,
+    )
 
 
 @pytest.mark.parametrize(

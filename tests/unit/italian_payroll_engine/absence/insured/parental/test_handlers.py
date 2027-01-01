@@ -18,18 +18,23 @@ By hand (art. 34 c. 1):
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.insured.parental.handlers import (
     _deducted,
+    _handle_parental_leave,
+    _top_up_days,
 )
 from italian_payroll_engine.absence.insured.parental.holiday.rules import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
 )
+from italian_payroll_engine.absence.insured.parental.rules import ParentalDays
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     ParentalTopUp,
 )
@@ -37,10 +42,94 @@ from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.events import (
+    InpsSicknessBase,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    WeeklyHours,
+    WorkerCategory,
+)
 from italian_payroll_engine.sickness.term.rules import DailyQuota
+from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+
+
+_PARENTAL = ParentalLeaveEvent(
+    date(2026, 3, 9), date(2026, 3, 10), date(2022, 6, 1), ParentalLeaveTaken(0, 0, 0)
+)
+
+
+def test_parental_leave_without_pay_basis_is_blocked() -> None:
+    """An unsourced CCNL absence quota prevents both deduction and indemnity."""
+    effect = _handle_parental_leave(
+        _PARENTAL, event_context(_req(3), daily_quota=False)
+    )
+    assert not effect.items
+    assert not effect.decisions
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.blocks) == (
+        "insured_absence_without_daily_quota",
+        "parental_leave",
+        True,
+    )
+
+
+def test_domestic_parental_leave_is_unpaid_even_if_a_prior_wage_is_given() -> None:
+    """Domestic art. 25(7) takes two thirtieths in cash and loses board for TFR."""
+    event = replace(
+        _PARENTAL, parental_base_pay=InpsSicknessBase(Decimal(2400), Decimal(0))
+    )
+    req = replace(
+        _req(3, slug="lavoro-domestico-convivente", level="BS", category=None),
+        employer=EmployerProfile(headcount=Headcount(1)),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        weekly_hours=WeeklyHours(Decimal(54)),
+        contributable_hours=ContributableHours(Decimal(234)),
+    )
+    effect = _handle_parental_leave(event, event_context(req))
+    cash = (Decimal("1053.39") * 2 / 30).quantize(Decimal(".01"))
+    board = Decimal("199.80") * 2 / 30
+    assert [(i.kind, i.amount) for i in effect.items] == [("absence_deduction", cash)]
+    assert effect.tfr_delta == -cash - board
+    assert effect.decisions[0].amount == Decimal(0)
+
+
+def test_parental_daily_base_falls_back_to_the_current_month() -> None:
+    """At 30%, two days use current EUR 2158.26 with the 13th until pay is stated."""
+    effect = _handle_parental_leave(
+        _PARENTAL, event_context(_req(3, category=WorkerCategory.IMPIEGATO))
+    )
+    insurer = (Decimal("2158.26") * 13 / 12 / 30 * Decimal(".30") * 2).quantize(
+        Decimal(".01")
+    )
+    assert [(i.kind, i.amount) for i in effect.items if i.kind == "maternity_item"] == [
+        ("maternity_item", insurer)
+    ]
+    (issue,) = (i for i in effect.issues if i.fact == "parental_base_pay")
+    assert (issue.code, issue.blocks) == ("parental_base_pay_unknown", True)
+
+
+def test_standard_rate_supplement_excludes_sole_parent() -> None:
+    """The Lapidei clause supplements ordinary parental leave, not sole-parent leave."""
+    rules = _insured("materiali-costruzione-lapidei-confapi").parental
+    assert rules is not None
+    eligible = ParentalDays({_PARENTAL.started_on: Decimal(".30")})
+    span = (_PARENTAL.started_on, _PARENTAL.ended_on)
+    ordinary = replace(_PARENTAL, topped_up_days_before=0)
+    sole = replace(ordinary, single_parent=True)
+    assert _top_up_days(ordinary, eligible, span, rules, Decimal(".30")) == [
+        _PARENTAL.started_on
+    ]
+    assert _top_up_days(sole, eligible, span, rules, Decimal(".30")) == []
 
 
 def test_no_leave_days_take_no_quota_or_pay() -> None:
