@@ -18,6 +18,7 @@ import pytest
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -31,9 +32,11 @@ from italian_payroll_engine.fund.contractual.models import (
 from italian_payroll_engine.fund.contractual.rules import (
     PARTIAL_VARIANT,
     ContractualRun,
+    _by_category,
     contractual_rules,
     contractual_run,
 )
+from italian_payroll_engine.fund.models import ContractualFundContribution
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
@@ -46,8 +49,67 @@ from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.fund.models import ContractualFundContribution
     from italian_payroll_engine.period.context.services import RunContext
+
+
+@pytest.mark.parametrize(
+    ("slug", "level", "category", "changes"),
+    [
+        (
+            "edilizia-ance-impiegati",
+            "3",
+            WorkerCategory.IMPIEGATO,
+            {"categories": (WorkerCategory.QUADRO,)},
+        ),
+        (
+            "edilizia-ance-impiegati",
+            "3",
+            WorkerCategory.IMPIEGATO,
+            {"monthly_by_level": {}},
+        ),
+        ("edilizia-ance", "1", WorkerCategory.OPERAIO, {"hourly_by_level": {}}),
+    ],
+    ids=[
+        "category-unpriced",
+        "level-without-monthly-rate",
+        "level-without-hourly-rate",
+    ],
+)
+def test_a_missing_contractual_rate_is_not_a_zero_rate(
+    slug: str, level: str, category: WorkerCategory, changes: dict[str, object]
+) -> None:
+    """An incomplete fund table leaves no charge and a blocker, not a priced zero."""
+    request = PeriodCalculationRequest(
+        ccnl_id=slug,
+        level_code=level,
+        category=category,
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+        paid_into_fund_before=True,
+        ordinary_hours_worked=ContributableHours(Decimal(160))
+        if category is WorkerCategory.OPERAIO
+        else None,
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    original = ctx.contract.ccnl.parameters.contractual_fund_contribution
+    assert original is not None
+    assert contractual_run(ctx).amount > 0
+    spec = ContractualFundContribution.model_validate({
+        **original.model_dump(),
+        **changes,
+    })
+
+    found = _by_category(spec, ctx, extra=False)
+
+    assert (found.amount, found.series) == (Decimal(0), None)
+    assert found.issue is not None
+    assert (found.issue.code, found.issue.blocks) == (
+        "contractual_fund_not_computed",
+        True,
+    )
+    assert "the amounts shown leave it out" in found.issue.message
 
 
 def _series(amount: str) -> TimeSeries:
