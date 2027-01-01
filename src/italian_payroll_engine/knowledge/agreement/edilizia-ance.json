@@ -120,7 +120,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "CAPOSQUADRA ROUNDING (declared reading): calculate 10% on the Art. 24 point 3 remuneration elements in monthly terms, taking any hourly ITS at its existing rate times the divisor. Round the monthly supplement to cents and carry its hourly equivalent without a separate cent rounding until pricing the paid hours. Do not recalculate it on the already rounded hourly minimum and contingenza. The classification gives a percentage of the elements, not a separately tabulated hourly rate. The ANCE Ragusa March 2026 table and cost notes show the ordinary wage and its divisor but give no separate caposquadra rate. Like other untabulated monthly elements, the supplement does not take the hourly rounding of the tabulated minimum, contingenza and EDR.",
+        "text": "CAPOSQUADRA ROUNDING (declared reading): calculate 10% on the Art. 24 point 3 remuneration elements in monthly terms, taking any hourly ITS at its existing rate times the divisor. Round the monthly supplement to cents and carry its hourly equivalent without a separate cent rounding until pricing the paid hours. Do not recalculate it on the already rounded hourly minimum and contingenza. The classification gives a percentage of the elements, not a separately tabulated hourly rate. The ANCE Ragusa March 2026 table and cost notes show the ordinary wage and its divisor but give no separate caposquadra rate. Like other untabulated monthly elements, the supplement does not take the hourly rounding of the tabulated minimum, contingenza and EDR. The Cassa Edile of Trento prints the 10% on the hourly elements already rounded to cents (1.190 at level 2 and 1.366 at level 4 in March 2026, for 1.189 and 1.367 here): over 173 hours that is 0.14 euro more than here at level 2 and 0.09 less at level 4. One provincial table is not a national rule: a payroll that follows it can differ by cents.",
         "provenance": {
           "status": "derived",
           "location": {
@@ -3470,7 +3470,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "137022c2a5fed3888dbebc0051ea495099f5a18dddb1bc2c29faf7020512bfaa",
+    "source_hash": "31d21aca6a7bf0d01feb86a17089b6add64a589aa2b55065f3581dc102e0c496",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
