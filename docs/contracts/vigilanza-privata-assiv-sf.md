@@ -83,9 +83,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | SF artt. 23-24 | calcolata, lettura da confermare |
     | Minimo tabellare | SF tabella A | calcolata, lettura da confermare |
     | Minimo tabellare | SF tabella C | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella retributiva guardie giurate, PDF p. 1 [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) | non cambia la busta paga |
+    | Minimo tabellare (4 clausole) | Tabella retributiva servizi fiduciari, PDF p. 2 | calcolata, lettura da confermare |
     | Minimo tabellare | artt. 111-113 | calcolata, lettura da confermare |
-    | Minimo tabellare (4 clausole) | nel testo | calcolata, lettura da confermare |
-    | Minimo tabellare | nel testo [↗](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf) | non cambia la busta paga |
     | Superminimo aziendale | artt. 8-10 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 4 clausole, 2 calcolate"
@@ -100,8 +100,10 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Categoria di inquadramento | SF art. 6 | calcolata, lettura da confermare |
     | Categoria di inquadramento | SF art. 6 | non ancora calcolata |
+    | Categoria di inquadramento | Servizi di Sicurezza, PDF p. 2 | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Tabelle retributive, addetti ai servizi di sicurezza, PDF p. 2 | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Titolo VI, Capo 1, Apprendistato, PDF p. 46 | calcolata, lettura da confermare |
     | Categoria di inquadramento | art. 6 | calcolata, lettura da confermare |
-    | Categoria di inquadramento (3 clausole) | nel testo | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -196,7 +198,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenute sindacali | nel testo | calcolata, lettura da confermare |
+    | Trattenute sindacali | Art. 22 (testo del 30 maggio 2023), PDF p. 6 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -213,7 +215,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli E, D, C, B, A: professionalizzante"
+    ??? note "Per i livelli E, D, C, B, A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 100% del livello finale |

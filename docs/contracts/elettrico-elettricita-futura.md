@@ -300,7 +300,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello CS: gruppo c"
+    ??? note "Per il livello CS: gruppo C"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 86% del livello finale |
@@ -308,7 +308,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 96% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello B1: gruppo b"
+    ??? note "Per il livello B1: gruppo B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 86% del livello finale |
@@ -316,7 +316,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 96% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli BSS, A1: gruppo a bss"
+    ??? note "Per i livelli BSS, A1: gruppo A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 86% del livello finale |

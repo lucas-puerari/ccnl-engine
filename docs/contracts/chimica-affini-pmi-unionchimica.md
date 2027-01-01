@@ -206,18 +206,18 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli C, D, E, F, G, H: professionalizzante C H"
+    ??? note "Per i livelli C, D, E, F, G, H"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 2 livelli sotto |
         | 10 | fine | un livello sotto |
 
-    ??? note "Per il livello B: professionalizzante B"
+    ??? note "Per il livello B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello A: professionalizzante A"
+    ??? note "Per il livello A"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |

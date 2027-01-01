@@ -278,7 +278,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 6: level 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -286,7 +286,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 3: reservations operator"
+    ??? note "Per il livello 3: addetti alle prenotazioni"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

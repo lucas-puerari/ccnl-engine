@@ -185,33 +185,33 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 3: seasonal third"
+    ??? note "Per il livello 3: stagionale"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per i livelli 1Q, 1, 2: seasonal upper"
+    ??? note "Per i livelli 1Q, 1, 2: stagionale"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: seasonal fourth"
+    ??? note "Per il livello 4: stagionale"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per i livelli 1Q, 1, 2, 3, 4: professional 36"
+    ??? note "Per i livelli 1Q, 1, 2, 3, 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: professional 24"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |

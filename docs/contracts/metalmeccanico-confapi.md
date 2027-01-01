@@ -165,10 +165,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Pausa retribuita | Art. 20, p. 91 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 28, p. 99 | calcolata |
     | Reperibilità | Art. 28, pp. 98-99 | calcolata |
+    | Reperibilità | Trasferta e Reperibilità, PDF p. 3 | calcolata |
     | Reperibilità | Verbale del 17 giugno 2026 | calcolata |
     | Reperibilità | Verbale del 19 giugno 2025 | calcolata |
     | Reperibilità | Verbale dell'11 giugno 2024 | calcolata |
-    | Reperibilità | nel testo | calcolata |
     | Straordinario | Art. 15, pp. 86-87 | calcolata |
     | Straordinario | Art. 29 righe f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
     | Straordinario | Art. 29, p. 101 riga a) | calcolata |
@@ -250,10 +250,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Art. 7 V, pp. 41-42 | calcolata |
     | Indennità di trasferta | Art. 7 X, p. 43 | calcolata |
     | Indennità di trasferta | Art. 7 XI b), pp. 43-44 | non cambia la busta paga |
+    | Indennità di trasferta | Trasferta e Reperibilità, PDF p. 3 | calcolata |
     | Indennità di trasferta | Verbale del 17 giugno 2026 | calcolata |
     | Indennità di trasferta | Verbale del 19 giugno 2025 | calcolata |
     | Indennità di trasferta | Verbale dell'11 giugno 2024 | calcolata |
-    | Indennità di trasferta | nel testo | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -316,21 +316,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 36"
+    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 30"
+    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 2 livelli sotto |
         | 10 | 20 | un livello sotto |
         | 20 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: professionalizzante 24"
+    ??? note "Per il livello 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 2 livelli sotto |

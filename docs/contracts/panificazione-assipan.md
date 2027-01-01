@@ -188,14 +188,14 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli I, II, IIIA, IIIB, IV: panif track a"
+    ??? note "Per i livelli I, II, IIIA, IIIB, IV"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 80% del livello finale |
         | 24 | fine | 90% del livello finale |
 
-    ??? note "Per il livello V: panif track b"
+    ??? note "Per il livello V"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |

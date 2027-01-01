@@ -377,7 +377,7 @@ Il contratto indica come scadenza il 31 dicembre 2026.
         | 18 | 24 | 80% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: restauro livello 2"
+    ??? note "Per il livello 2: restauro"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -386,7 +386,7 @@ Il contratto indica come scadenza il 31 dicembre 2026.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 5, 4, 3: restauro livelli 3 5"
+    ??? note "Per i livelli 5, 4, 3: restauro"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |

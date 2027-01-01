@@ -236,25 +236,25 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 4, 3: professionalizzante 3 4"
+    ??? note "Per i livelli 4, 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: professionalizzante 5"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per il livello 6: professionalizzante 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: professionalizzante 2"
+    ??? note "Per il livello 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 17 | un livello sotto |

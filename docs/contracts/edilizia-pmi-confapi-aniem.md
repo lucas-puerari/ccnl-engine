@@ -355,7 +355,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 54 | 60 | 96% del livello finale |
         | 60 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 4, 5: specialistico 1sp"
+    ??? note "Per i livelli 4, 5: specialistico gruppo 1, operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |
@@ -369,7 +369,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 48 | 54 | 96% del livello finale |
         | 54 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4: specialistico 2sp"
+    ??? note "Per i livelli 3, 4: specialistico gruppo 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |
@@ -382,7 +382,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 42 | 45 | 96% del livello finale |
         | 45 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 3: specialistico 3sp"
+    ??? note "Per il livello 3: specialistico gruppo 3, operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |
@@ -394,7 +394,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 42 | 91% del livello finale |
         | 42 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 2: contratto ante aprile 2024 livello 2"
+    ??? note "Per il livello 2: assunti prima di aprile 2024"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 75% del livello finale |
@@ -403,7 +403,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 18 | 24 | 95% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4, 5, 6, 7: contratto ante aprile 2024"
+    ??? note "Per i livelli 3, 4, 5, 6, 7: assunti prima di aprile 2024"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |

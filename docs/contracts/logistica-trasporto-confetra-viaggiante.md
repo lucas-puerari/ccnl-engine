@@ -285,14 +285,14 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli H1, G1: drivers g h"
+    ??? note "Per i livelli H1, G1: autisti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli C3, B3, A3, F2, E2, D2: drivers a f"
+    ??? note "Per i livelli C3, B3, A3, F2, E2, D2: autisti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 90% del livello finale |

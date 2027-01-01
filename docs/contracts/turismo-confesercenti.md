@@ -245,6 +245,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Allegato Z3 | calcolata |
     | Minimo tabellare | Allegato Z3 2024 agencies | calcolata |
     | Minimo tabellare (2 clausole) | Appalto di servizi | non ancora calcolata |
+    | Minimo tabellare | Apprendistato di alta formazione e ricerca, c. 3, PDF p. 22 | non ancora calcolata |
+    | Minimo tabellare | Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 121 | non ancora calcolata |
+    | Minimo tabellare | Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 21 | non ancora calcolata |
+    | Minimo tabellare | Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 81 | non ancora calcolata |
+    | Minimo tabellare | Art. 155 c. 3, PDF p. 82 | non ancora calcolata |
     | Minimo tabellare | Art. 158 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 159 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 159 | calcolata, lettura da confermare |
@@ -252,6 +257,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Art. 239 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 244 | non ancora calcolata |
+    | Minimo tabellare | Art. 274, PDF p. 36 | non ancora calcolata |
+    | Minimo tabellare | Art. 274, PDF pp. 35-36 | non ancora calcolata |
     | Minimo tabellare | Art. 275 | calcolata |
     | Minimo tabellare | Art. 285 | non ancora calcolata |
     | Minimo tabellare | Art. 305 | non ancora calcolata |
@@ -274,9 +281,24 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Artt. 64-66 | calcolata, lettura da confermare |
     | Minimo tabellare | Artt. 72-76 | non ancora calcolata |
     | Minimo tabellare | Artt. 76-77 | non ancora calcolata |
+    | Minimo tabellare | Aumenti retributivi mensili, PDF p. 79 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale conglobata, PDF p. 80 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale conglobata, c. 2, PDF p. 81 | non ancora calcolata |
+    | Minimo tabellare | Paga base nazionale, PDF p. 39 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, PDF p. 40 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, PDF p. 41 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, PDF p. 43 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, PDF p. 44 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, PDF p. 92 | non ancora calcolata |
+    | Minimo tabellare | Paga base nazionale, PDF pp. 42 e 45 | non ancora calcolata |
+    | Minimo tabellare | Paga base nazionale, PDF pp. 92-93 | non ancora calcolata |
+    | Minimo tabellare | Paga base nazionale, aziende minori, PDF p. 46 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, aziende minori, PDF p. 47 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, aziende minori, PDF p. 48 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, aziende minori, PDF p. 49 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, aziende minori, PDF p. 50 | calcolata, lettura da confermare |
+    | Minimo tabellare | Paga base nazionale, lavoratori extra, PDF p. 51 | non ancora calcolata |
     | Minimo tabellare | Rinnovo catering December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare (12 clausole) | nel testo | calcolata, lettura da confermare |
-    | Minimo tabellare (12 clausole) | nel testo | non ancora calcolata |
     | Retribuzione onnicomprensiva stagionale | Artt. 15-16 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 7 calcolate"
@@ -290,35 +312,36 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Artt. 319-320 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 385-387 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 408-410 | calcolata |
-    | Scatti di anzianità | nel testo | calcolata, lettura da confermare |
+    | Scatti di anzianità | Scatti di anzianità, c. 3, PDF p. 64 | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Artt. 62-64 | non ancora calcolata |
-    | Formazione retribuita (2 clausole) | nel testo | non ancora calcolata |
+    | Formazione retribuita | Art. 59 c. 3, PDF p. 117 | non ancora calcolata |
+    | Formazione retribuita | Art. 59 c. 3, PDF p. 17 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 19 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 11 | non ancora calcolata |
     | Premio di risultato (2 clausole) | Art. 13 | non ancora calcolata |
-    | Premio di risultato | nel testo | non ancora calcolata |
+    | Premio di risultato | Premio di risultato, PDF p. 54 | non ancora calcolata |
     | Quattordicesima | Art. 180 | non ancora calcolata |
     | Quattordicesima | Artt. 144, 160, 161 | non ancora calcolata |
     | Quattordicesima | Artt. 167-168 | non ancora calcolata |
+    | Quattordicesima | Artt. 225 e 269, PDF p. 84 | calcolata, lettura da confermare |
     | Quattordicesima | Artt. 233-236 | calcolata, lettura da confermare |
     | Quattordicesima | Artt. 316-319 | non ancora calcolata |
     | Quattordicesima | Artt. 320-321 | non ancora calcolata |
     | Quattordicesima | Artt. 365-366 | non ancora calcolata |
-    | Quattordicesima | nel testo | calcolata, lettura da confermare |
-    | Quattordicesima | nel testo | non ancora calcolata |
+    | Quattordicesima | Quattordicesima mensilità, c. 4, PDF p. 62 | non ancora calcolata |
     | Tredicesima | Art. 166 | non ancora calcolata |
     | Tredicesima | Art. 178 | non ancora calcolata |
+    | Tredicesima | Artt. 225 e 269, PDF p. 83 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 230-233 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 279-280 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 410-412 | non ancora calcolata |
-    | Tredicesima | nel testo | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 13 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -356,6 +379,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | 2018 artt. 134, 178 | non ancora calcolata |
     | Permessi retribuiti | Allegato N artt. 7 bis-8 | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Allegato O | non ancora calcolata |
+    | Permessi retribuiti | Art. 111 c. 12, PDF p. 38 | non ancora calcolata |
+    | Permessi retribuiti | Art. 111, PDF p. 37 | non ancora calcolata |
     | Permessi retribuiti | Art. 117 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 120 | non ancora calcolata |
     | Permessi retribuiti | Art. 141 | non ancora calcolata |
@@ -373,7 +398,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Artt. 290-294 | non ancora calcolata |
     | Permessi retribuiti | Artt. 340-343 | non ancora calcolata |
     | Permessi retribuiti | Artt. 374-378 | non ancora calcolata |
-    | Permessi retribuiti (3 clausole) | nel testo | non ancora calcolata |
+    | Permessi retribuiti | Riduzione orario, PDF p. 63 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 43 | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
@@ -418,11 +443,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Rimborso spese di trasferta | Artt. 137-139 | non ancora calcolata |
     | Vitto e alloggio | 2018 Allegato D1 | non cambia la busta paga |
     | Vitto e alloggio | 2018 Allegato D2 | non ancora calcolata |
+    | Vitto e alloggio | Allegato 1 lett. d), PDF p. 85 | non ancora calcolata |
+    | Vitto e alloggio | Allegato 1, nota a verbale, PDF p. 86 | non ancora calcolata |
     | Vitto e alloggio | Allegato C D1/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/A D2/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/B | non ancora calcolata |
     | Vitto e alloggio | Artt. 347-349 | non ancora calcolata |
-    | Vitto e alloggio (2 clausole) | nel testo | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 23 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -430,7 +456,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Clausole elastiche part-time | 2018 art. 75 | non ancora calcolata |
     | Clausole elastiche part-time | 2018 art. 76 | non ancora calcolata |
     | Clausole elastiche part-time (2 clausole) | 2018 artt. 75-76 | non ancora calcolata |
-    | Clausole elastiche part-time | nel testo | non ancora calcolata |
+    | Clausole elastiche part-time | Art. 73 c. 8, PDF p. 125 | non ancora calcolata |
     | Contratto a tempo determinato | 2018 art. 279 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 210-214 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 216-218 | non ancora calcolata |
@@ -450,22 +476,23 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 23 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi all'ente bilaterale | nel testo | non ancora calcolata |
+    | Contributi all'ente bilaterale | Art. 23 c. 3, PDF p. 11 | non ancora calcolata |
     | Enti bilaterali | 2018 artt. 13, 23 | non ancora calcolata |
     | Enti bilaterali | Art. 13 e 23 | non ancora calcolata |
     | Enti bilaterali | Art. 23 | non ancora calcolata |
+    | Enti bilaterali | Art. 23 c. 3, PDF p. 111 | non ancora calcolata |
     | Enti bilaterali | Art. 25 | non ancora calcolata |
     | Enti bilaterali | Art. 25 c. 3 | non ancora calcolata |
-    | Enti bilaterali | nel testo | non ancora calcolata |
     | Fondo pensione | Artt. 168-169 | non ancora calcolata |
     | Fondo per la formazione | Artt. 153-154 | non ancora calcolata |
     | Fondo sanitario | 2018 art. 163 ASTER | non ancora calcolata |
     | Fondo sanitario | Art. 163 | calcolata |
     | Fondo sanitario | Art. 163 | calcolata, lettura da confermare |
+    | Fondo sanitario | Art. 163 c. 12, PDF p. 140 | non ancora calcolata |
+    | Fondo sanitario | Art. 163 c. 12, PDF p. 99 | non ancora calcolata |
     | Fondo sanitario | Art. 169 | calcolata |
     | Fondo sanitario | Artt. 111, 130, 144 | non ancora calcolata |
     | Fondo sanitario | Artt. 150-152 | non ancora calcolata |
-    | Fondo sanitario (2 clausole) | nel testo | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato K | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato L | non ancora calcolata |
     | Sostegno al reddito | Art. 21 | non ancora calcolata |
@@ -495,12 +522,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Artt. 60-61 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 202 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 346 | non ancora calcolata |
-    | Trattamento di fine rapporto | nel testo | non ancora calcolata |
+    | Trattamento di fine rapporto | Subentro in concessioni autostradali, c. 4, PDF p. 59 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6S, 6: professionalizzante"
+    ??? note "Per i livelli 2, 3, 4, 5, 6S, 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

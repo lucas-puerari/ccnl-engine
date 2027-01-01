@@ -322,54 +322,54 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 6, 7, 8: prof L6 L8"
+    ??? note "Per i livelli 6, 7, 8: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 2 livelli sotto |
         | 15 | 30 | un livello sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: prof L5"
+    ??? note "Per il livello 5: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 3 livelli sotto |
         | 15 | 30 | un livello sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: prof L4"
+    ??? note "Per il livello 4: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 4 livelli sotto |
         | 15 | 30 | 2 livelli sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 3S: prof L3S"
+    ??? note "Per il livello 3S: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 4 livelli sotto |
         | 12 | 30 | 3 livelli sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: prof L3"
+    ??? note "Per il livello 3: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
         | 12 | 30 | 2 livelli sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello 2S: prof L2S"
+    ??? note "Per il livello 2S: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: prof L2"
+    ??? note "Per il livello 2: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli 1, 2, 2S, 3, 3S, 4, 5, 6, 7, 8: qualifica diploma"
+    ??? note "Per i livelli 1, 2, 2S, 3, 3S, 4, 5, 6, 7, 8: qualifica e diploma"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 60% del livello finale |

@@ -219,7 +219,7 @@ La data di scadenza non è nei dati di questa pagina.
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: professionalizzante"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |

@@ -292,7 +292,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 30 | 90% del livello finale |
         | 30 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli D2, D1: biennale categoria D"
+    ??? note "Per i livelli D2, D1: biennale"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 4 | 70% del livello finale |

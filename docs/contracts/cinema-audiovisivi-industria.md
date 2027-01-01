@@ -206,17 +206,17 @@ La data di scadenza non è nei dati di questa pagina.
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional first period"
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: primo periodo"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
 
-    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional second period"
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: secondo periodo"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional by halves"
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: in due metà"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |

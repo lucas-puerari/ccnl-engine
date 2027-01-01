@@ -440,21 +440,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 30 | 95% del livello finale |
         | 30 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli AS, A, B: gruppo 1 legno pmi"
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 73% del livello finale |
         | 24 | fine | 80% del livello finale |
 
-    ??? note "Per i livelli CS, C, D: gruppo 2 legno pmi"
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 75% del livello finale |
         | 24 | fine | 88% del livello finale |
 
-    ??? note "Per il livello E: gruppo 3 legno pmi"
+    ??? note "Per il livello E: gruppo 3 legno PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 70% del livello finale |
@@ -463,21 +463,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 18 | 24 | 90% del livello finale |
         | 24 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati pmi"
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 73% del livello finale |
         | 24 | fine | 80% del livello finale |
 
-    ??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati pmi"
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 75% del livello finale |
         | 24 | fine | 88% del livello finale |
 
-    ??? note "Per il livello E: gruppo 3 legno impiegati pmi"
+    ??? note "Per il livello E: gruppo 3 legno impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 70% del livello finale |
@@ -487,21 +487,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 30 | 95% del livello finale |
         | 30 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei pmi"
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 73% del livello finale |
         | 24 | fine | 80% del livello finale |
 
-    ??? note "Per i livelli 4, 5: gruppo 2 lapidei pmi"
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 75% del livello finale |
         | 24 | fine | 88% del livello finale |
 
-    ??? note "Per il livello 6: gruppo 3 lapidei pmi"
+    ??? note "Per il livello 6: gruppo 3 lapidei PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 70% del livello finale |
@@ -510,21 +510,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 18 | 24 | 90% del livello finale |
         | 24 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati pmi"
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 73% del livello finale |
         | 24 | fine | 80% del livello finale |
 
-    ??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati pmi"
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 75% del livello finale |
         | 24 | fine | 88% del livello finale |
 
-    ??? note "Per il livello 6: gruppo 3 lapidei impiegati pmi"
+    ??? note "Per il livello 6: gruppo 3 lapidei impiegati PMI"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 70% del livello finale |

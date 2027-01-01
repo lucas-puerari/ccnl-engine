@@ -216,32 +216,32 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 1, 2, 3, 4, 5: professionalizzante (livelli 1-5)"
+    ??? note "Per i livelli 1, 2, 3, 4, 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 6: professionalizzante (livello 6)"
+    ??? note "Per il livello 6: operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per il livello 6: professionalizzante impiegati (livello 6)"
+    ??? note "Per il livello 6: impiegati"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli 3, 4, 5: cicli stagionali operai (livelli 3-5)"
+    ??? note "Per i livelli 3, 4, 5: stagionale operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
         | 0 | fine | come il livello finale |
 
-    ??? note "Per i livelli 1, 2, 3, 4: cicli stagionali impiegati (livelli 1-4)"
+    ??? note "Per i livelli 1, 2, 3, 4: stagionale impiegati"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |

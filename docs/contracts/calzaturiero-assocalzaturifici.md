@@ -173,7 +173,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 85 | calcolata, lettura da confermare |
     | Malattia | Art. 97 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Protocollo n. 16 | non ancora calcolata |
-    | Malattia | nel testo | non ancora calcolata |
+    | Malattia | Protocollo n. 16, PDF p. 171 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 8 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -249,28 +249,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 6, 7, 8: prof L6 L8"
+    ??? note "Per i livelli 6, 7, 8"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 11 | 80% del livello finale |
         | 11 | 22 | 90% del livello finale |
         | 22 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5"
+    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
         | 12 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 6, 7, 8: prof L6 L8 obiettivo 1"
+    ??? note "Per i livelli 6, 7, 8: aree del Mezzogiorno"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 11 | 70% del livello finale |
         | 11 | 22 | 80% del livello finale |
         | 22 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5 obiettivo 1"
+    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: aree del Mezzogiorno"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |

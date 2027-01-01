@@ -201,32 +201,32 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 1: L1-autoscuole, 24 mesi"
+    ??? note "Per il livello 1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: L2-autoscuole, 36 mesi"
+    ??? note "Per il livello 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: L3-autoscuole, 48 mesi"
+    ??? note "Per il livello 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |
         | 16 | 32 | un livello sotto |
         | 32 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: L4-autoscuole, 48 mesi"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |
         | 16 | 32 | un livello sotto |
         | 32 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: L5-autoscuole, 48 mesi"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 16 | 2 livelli sotto |

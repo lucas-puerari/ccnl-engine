@@ -99,11 +99,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aumento dei minimi retributivi | Trattamento economico | non ancora calcolata |
-    | Aumento dei minimi tabellari | nel testo | non ancora calcolata |
+    | Aumento dei minimi tabellari | Aumenti retributivi, PDF p. 46 | non ancora calcolata |
     | Elemento di garanzia retributiva (2 clausole) | Art. 39.2 | non ancora calcolata |
     | Elemento perequativo | Art. 39 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 37 | non ancora calcolata |
-    | Minimi tabellari 2017 | nel testo | non ancora calcolata |
+    | Minimi tabellari 2017 | Aumenti retributivi, tabella, PDF p. 47 | non ancora calcolata |
     | Minimo tabellare | Art. 112 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 112 | non ancora calcolata |
     | Minimo tabellare | Art. 22 | non ancora calcolata |
@@ -138,7 +138,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 33 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Anzianità pregressa degli apprendisti | nel testo | non ancora calcolata |
+    | Anzianità pregressa degli apprendisti | Apprendistato, norma generale, PDF p. 31 | non ancora calcolata |
     | Apprendistato | Apprendistato, norma generale | calcolata |
     | Apprendistato | Art. 121 | non ancora calcolata |
     | Apprendistato (2 clausole) | Art. 122 | non ancora calcolata |
@@ -161,8 +161,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Mansioni superiori (2 clausole) | Art. 68 | calcolata |
     | Mansioni superiori | Art. 86 | calcolata |
     | Progressione dell'apprendista professionalizzante | Part VII | calcolata |
-    | Retribuzione apprendistato di alta formazione | nel testo | non ancora calcolata |
-    | Retribuzione apprendistato per qualifica | nel testo | non ancora calcolata |
+    | Retribuzione apprendistato di alta formazione | Apprendistato di alta formazione e ricerca, PDF p. 45 | non ancora calcolata |
+    | Retribuzione apprendistato per qualifica | Apprendistato per la qualifica e il diploma professionale, PDF p. 40 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -362,7 +362,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 82 | calcolata |
     | Preavviso | Art. 85 | non ancora calcolata |
     | Preavviso | Art. 99 | calcolata |
-    | Preavviso apprendisti al livello attuale | nel testo | non ancora calcolata |
+    | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | non ancora calcolata |
     | Premio di risultato e TFR | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 100 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 117 | non ancora calcolata |
@@ -378,7 +378,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli AE3, AE4: professionalizzante 1"
+    ??? note "Per i livelli AE3, AE4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
@@ -386,7 +386,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS1, AC1: professionalizzante 2"
+    ??? note "Per i livelli AS1, AC1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
@@ -394,7 +394,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS2, AC4: professionalizzante 3"
+    ??? note "Per i livelli AS2, AC4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 4 livelli sotto |
@@ -402,7 +402,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS3, AC3: professionalizzante 4"
+    ??? note "Per i livelli AS3, AC3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 4 livelli sotto |
@@ -410,7 +410,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello AC2: professionalizzante 5"
+    ??? note "Per il livello AC2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
@@ -418,7 +418,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello AS4: professionalizzante 6"
+    ??? note "Per il livello AS4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 5 livelli sotto |

@@ -83,34 +83,34 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello I2: apprendistato I2 20mesi"
+    ??? note "Per il livello I2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 20 | un livello sotto |
         | 20 | fine | come il livello finale |
 
-    ??? note "Per il livello I3: apprendistato I3 22mesi"
+    ??? note "Per il livello I3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 2 livelli sotto |
         | 10 | 16 | un livello sotto |
         | 16 | fine | come il livello finale |
 
-    ??? note "Per il livello I4: apprendistato I4 32mesi"
+    ??? note "Per il livello I4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per i livelli I5, I6: apprendistato I5I6 36mesi"
+    ??? note "Per i livelli I5, I6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello I6Q: apprendistato I6Q 36mesi"
+    ??? note "Per il livello I6Q"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |

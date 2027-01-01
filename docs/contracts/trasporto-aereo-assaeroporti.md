@@ -222,14 +222,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 18 mesi"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
         | 6 | 12 | 85% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 24 mesi"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
@@ -237,7 +237,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
         | 12 | 18 | 90% del livello finale |
         | 18 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 36 mesi"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
