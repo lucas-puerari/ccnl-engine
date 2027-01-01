@@ -16,8 +16,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
+from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.relocation.rules import (
@@ -131,8 +133,12 @@ def test_a_tax_year_without_the_transfer_exemption_is_missing() -> None:
         update={"relocation": None}
     )
     event = _trip(relocation=True)
-    with pytest.raises(MissingRuleError, match="exempt part of a transfer"):
+    with pytest.raises(MissingRuleError) as error:
         relocation_assessment(event, rules, 2026, Decimal(60), None)
+
+    assert error.value.detail == (
+        "the tax year states no exempt part of a transfer allowance"
+    )
 
 
 def test_a_caller_amount_alone_is_half_exempt() -> None:
@@ -302,6 +308,18 @@ def test_a_missing_family_diaria_names_the_day_of_the_transfer() -> None:
     assert error.value.as_of == event.event_date
 
 
+def test_a_missing_family_diaria_names_the_missing_ccnl_rule() -> None:
+    """The error explains that the CCNL has no diaria for the family."""
+    event = _trip(relocation=True, dependants=1)
+
+    with pytest.raises(MissingRuleError) as error:
+        family_daily(event, None, Decimal(60))
+
+    assert error.value.detail == (
+        "the CCNL of the run states no diaria of a transfer for the family"
+    )
+
+
 def test_a_missing_family_diaria_explains_how_to_supply_the_amount() -> None:
     """The caller can supply a combined daily amount without listing dependants."""
     event = _trip(relocation=True, dependants=1)
@@ -309,9 +327,22 @@ def test_a_missing_family_diaria_explains_how_to_supply_the_amount() -> None:
     with pytest.raises(MissingRuleError) as error:
         family_daily(event, None, Decimal(60))
 
-    remediation = error.value.remediation
-    assert remediation is not None
-    assert "daily_amount, no dependants" in remediation.casefold()
+    assert error.value.remediation == (
+        "Pass the family's diaria as daily_amount, no dependants."
+    )
+
+
+def test_a_transfer_only_ccnl_asks_for_the_trip_amount() -> None:
+    """The domestic hourly contract prices a transfer but not a trasferta."""
+    ccnl = load_ccnl("lavoro-domestico-non-convivente")
+    terms = TravelTerms(present(ccnl.work_rules).travel_allowance, "test")
+
+    with pytest.raises(MissingRuleError) as error:
+        relocated(_trip(), terms)
+
+    assert error.value.detail == (
+        "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
+    )
 
 
 def test_the_stop_for_the_family_names_the_capability() -> None:
