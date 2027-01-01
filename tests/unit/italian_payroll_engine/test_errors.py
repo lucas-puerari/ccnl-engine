@@ -66,6 +66,9 @@ class TestUnknownCcnlError:
         assert "Did you mean" not in str(err)
         assert err.code == "unknown_ccnl"
         assert err.ccnl_id == "bad-id"
+        assert err.remediation == (
+            "Call engine.list_contracts() for the valid CCNL identifiers."
+        )
 
     def test_with_suggestions(self) -> None:
         """Message includes suggestions when provided."""
@@ -99,6 +102,10 @@ class TestUnknownLevelError:
         assert err.ruleset == "metalmeccanico-federmeccanica"
         assert err.level_code == "Q1"
         assert err.ccnl_id == "metalmeccanico-federmeccanica"
+        assert err.remediation == (
+            "Check the level codes available in CCNL 'metalmeccanico-federmeccanica' "
+            "via the CCNL data bundle."
+        )
 
 
 class TestOutOfScopeError:
@@ -241,6 +248,20 @@ class TestUnsupportedTaxYearError:
         assert err.year == 2027
         assert err.sector is None
         assert str(err) == "No tax tables for tax year 2027 in the knowledge bundle"
+
+    @pytest.mark.parametrize(
+        ("supported", "years"),
+        [((), "none"), ((2025, 2026), "2025, 2026")],
+    )
+    def test_remediation_lists_supported_years(
+        self, supported: tuple[int, ...], years: str
+    ) -> None:
+        """The remediation lists every supported year, or none if unknown."""
+        err = UnsupportedTaxYearError(2027, supported=supported)
+        assert err.remediation == (
+            f"Supported tax years: {years} (catalog.supported_tax_years); "
+            "upgrade the knowledge bundle once the year is published."
+        )
 
     def test_with_sector(self) -> None:
         """A sector narrows the message to the missing table."""
