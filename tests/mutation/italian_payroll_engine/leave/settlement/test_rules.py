@@ -1,0 +1,98 @@
+"""Which buckets of residual leave are valued by the hour, and with what."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.leave.bank.models import OvertimeBank
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
+from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from italian_payroll_engine.leave.settlement.rules import faults_of, quota_of
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.working_time.types import OvertimeKind
+
+#: A permit bucket the banked hours accrue to.
+_BANK = LeaveBucket.ROL
+#: A basis that values no hour of permit.
+_DAYS_ONLY = LeaveTermination(ferie_divisor=Decimal(26), permits_hourly=False)
+
+
+def _rules(bank: OvertimeBank | None = None) -> LeaveRules:
+    return LeaveRules(
+        default_annual_days=Decimal(26),
+        termination=_DAYS_ONLY,
+        permits=(
+            PermitRules(bucket=_BANK, annual_hours=(PermitHours(hours=Decimal(32)),)),
+        ),
+        banked_overtime=bank,
+    )
+
+
+def _terms(rules: LeaveRules) -> SettlementTerms:
+    return SettlementTerms(
+        leave=LeaveTerms(rules, "ccnl/x", "1"),
+        monthly_pay=Decimal(1730),
+        hourly_divisor=Decimal(173),
+        part_time_ratio=None,
+        competence_period=CompetencePeriod(year=2026, month=10),
+        payment_date=date(2026, 10, 27),
+        tag="2026-10-regular",
+        resolver=load_policy_resolver(),
+        context=PolicyContext(year=2026, as_of=date(2026, 10, 1)),
+        ferie_day_extra=Decimal(2),
+    )
+
+
+@pytest.mark.parametrize(
+    "bank",
+    [
+        OvertimeBank(
+            bucket=_BANK, kind_premiums={OvertimeKind.WEEKDAY: Decimal("0.25")}
+        ),
+        OvertimeBank(bucket=_BANK, cashout_overtime=True),
+    ],
+)
+def test_a_bank_that_prices_its_hours_values_them_by_the_hour(
+    bank: OvertimeBank,
+) -> None:
+    """Either premiums by kind or the overtime cashout price the hours."""
+    rules = _rules(bank)
+    assert faults_of(rules, {_BANK: Decimal(24)}, _terms(rules)) == {}
+
+
+def test_a_bank_without_a_price_keeps_the_termination_basis() -> None:
+    """No clause values its hours."""
+    rules = _rules(OvertimeBank(bucket=_BANK))
+    assert faults_of(rules, {_BANK: Decimal(24)}, _terms(rules)) == {
+        _BANK: "permit_basis_not_sourced"
+    }
+
+
+def test_the_working_time_reduction_is_valued_by_the_hour() -> None:
+    """Its cashout is hourly whatever the basis of the permits."""
+    rules = _rules()
+    bucket = LeaveBucket.WORKING_TIME_REDUCTION
+    assert faults_of(rules, {bucket: Decimal(24)}, _terms(rules)) == {}
+
+
+def test_the_ferie_extra_is_not_added_to_the_days_of_permit() -> None:
+    """EUR 1730 over 26 days, the EUR 2 a day of ferie left out."""
+    rules = _rules()
+    terms = _terms(rules)
+    assert quota_of(LeaveBucket.GIORNATE_PERMESSO, rules, terms) == (
+        Decimal(26),
+        Decimal(1730),
+    )
+    assert quota_of(LeaveBucket.FERIE, rules, terms) == (
+        Decimal(26),
+        Decimal(1730 + 2 * 26),
+    )
