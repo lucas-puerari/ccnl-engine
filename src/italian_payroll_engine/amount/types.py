@@ -278,5 +278,4 @@ class _PeriodAmounts:
     issues: tuple[CalculationIssue, ...] = ()
     assistance: AssistanceContribution | None = None
     apart_inps: Decimal = Decimal(0)
-    prior_irpef_withheld: Decimal = Decimal(0)
-    prior_trattamento_paid: Decimal = Decimal(0)
+    prior: PriorTotals = field(default_factory=PriorTotals)

@@ -143,6 +143,7 @@ def test_prior_decision_is_final_with_the_taken_in_taxable_as_amount() -> None:
         "irpef_withheld": "2500",
         "trattamento_paid": "300",
         "somma_esente_paid": "120",
+        "surtax_withheld": "240",
     }
 
 

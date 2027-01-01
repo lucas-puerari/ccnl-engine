@@ -123,6 +123,14 @@ def test_a_worker_who_may_be_paid_the_hours_must_state_them() -> None:
     )
 
 
+def test_hours_without_an_hourly_base_ask_the_amount_of_the_day() -> None:
+    """The hours are stated: only the amount of the day is left to state."""
+    with pytest.raises(MissingRuleError) as error:
+        travel_hours_pay(_event(travel_hours=Decimal(2)), _terms(None), _NONE)
+
+    assert str(error.value).endswith("state TravelAllowanceEvent.daily_amount")
+
+
 @pytest.mark.parametrize(
     "terms",
     [

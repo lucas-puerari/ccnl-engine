@@ -211,7 +211,6 @@ def _compute_amounts(
         + tfr.issues()
         + tuple(i for i in (extra_deduction_issue(pension),) if i is not None),
         assistance=assistance,
-        prior_irpef_withheld=inp.prior.irpef_withheld,
-        prior_trattamento_paid=inp.prior.trattamento_paid,
+        prior=inp.prior,
     )
     return amounts, breakdown, tax_comp, irpef.tax.recovery_plan

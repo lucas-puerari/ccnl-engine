@@ -101,7 +101,8 @@ def check_ytd_continuity(
     - ``earnings.gross``: the CASH_EARNINGS total;
     - ``earnings.inps_employee``: the EMPLOYEE_CONTRIBUTIONS total;
     - ``tax.surtax``: the SURTAX total less the SURTAX_REFUNDS total and
-      the 730-4 surtax it settles;
+      the 730-4 surtax it settles, plus the surtax of the earlier
+      employments a conguaglio took in;
     - ``trattamento`` net credit: the ``tratt_integ_{run}`` entry less the
       ``tratt_integ_recovery_{run}`` entry, plus the trattamento of the
       earlier employments a conguaglio took in;
@@ -139,7 +140,8 @@ def check_ytd_continuity(
                     and e.remittance_code in FORM730_SURTAX_CODES
                 ),
                 _ZERO,
-            ),
+            )
+            + taken_in(result.decisions, "surtax_withheld"),
             closing.tax.surtax,
         ),
         (
