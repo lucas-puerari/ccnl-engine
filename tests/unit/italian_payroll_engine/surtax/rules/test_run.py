@@ -87,6 +87,10 @@ def test_regular_run_with_tables_withholds_only_opening_debt(
     assert run.parts == (SurtaxPart(component, 2025, Decimal(10)),)
     assert run.carried_in == Decimal(7)
     assert run.refund == Decimal(0)
+    assert [(d.reason_code, d.amount) for d in run.annual.decisions] == [
+        ("determined_at_conguaglio", Decimal(0)),
+        ("determined_at_conguaglio", Decimal(0)),
+    ]
     (remaining,) = run.obligations
     assert remaining.plan.residual == Decimal(100)
     assert [(d.reason_code, d.amount) for d in run.decisions] == [
@@ -184,3 +188,4 @@ def test_final_run_withholds_the_current_year_surtax() -> None:
         SurtaxPart(SurtaxComponent.REGIONAL_BALANCE, 2026, Decimal(100)),
     )
     assert run.obligations == ()
+    assert run.conguaglio.regional_settled == Decimal(100)
