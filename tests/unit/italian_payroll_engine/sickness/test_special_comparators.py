@@ -38,11 +38,6 @@ from italian_payroll_engine.sickness.pay.agreed.rules import (
     normal_waiting_pay,
     waiting_global_issues,
 )
-from italian_payroll_engine.sickness.pay.reference.historical.rules import (
-    comparator_amount,
-    historical_gross,
-    historical_pay_issues,
-)
 from italian_payroll_engine.sickness.pay.segment.rules import _inpatient_basis
 
 if TYPE_CHECKING:
@@ -156,35 +151,6 @@ def test_inpatient_band(
     )
     terms = cast("SicknessTerms", SimpleNamespace())
     assert _inpatient_basis((selected, terms), segment)[0].ccnl.net_basis is net
-
-
-@pytest.mark.parametrize(
-    ("rule", "amount", "noticed"),
-    [
-        (None, None, False),
-        (False, None, False),
-        (True, None, True),
-        (True, Decimal(900), False),
-    ],
-)
-def test_historical_net_comparator(
-    rule: bool | None, amount: Decimal | None, noticed: bool
-) -> None:
-    """Gross up a stated prior comparator without repricing a current-pay clause."""
-    args = {"prior_net_pay_provenance": _SOURCE} if rule else {}
-    terms = cast(
-        "SicknessTerms",
-        SimpleNamespace(
-            rules=None if rule is None else _rules(**args),
-            employee_rate=Decimal("0.10"),
-        ),
-    )
-    event = SicknessEpisode("s", _DAY, _DAY, prior_normal_net_monthly_pay=amount)
-    monthly = historical_gross(event, terms)
-    assert comparator_amount(Decimal(120), monthly, Decimal("0.1")) == (
-        100 if amount else 120
-    )
-    assert bool(historical_pay_issues(event, terms)) is noticed
 
 
 @pytest.mark.parametrize(

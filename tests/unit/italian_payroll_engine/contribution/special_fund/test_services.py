@@ -11,7 +11,7 @@ deduction of 500.00 the fixed pay is 1500.00 and the uplift 270.00.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, cast
 
@@ -32,10 +32,19 @@ from italian_payroll_engine.contribution.special_fund.services import (
     UPLIFT_EMPLOYEE,
     UPLIFT_EMPLOYER,
     FundContributions,
+    _with,
+    uplift_excluded,
     with_fund_contributions,
 )
-from italian_payroll_engine.employment.inputs import Permanent
+from italian_payroll_engine.employer.inputs import Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.period.step.input.services import (
+    amounts_input,
+    variable_events,
+)
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50, run_context
 from tests.unit.italian_payroll_engine.contribution.builders import inps_year_rules
 
 if TYPE_CHECKING:
@@ -107,9 +116,12 @@ def test_the_uplift_and_the_assistance_of_a_month() -> None:
     ]
     amounts = {c.name: c for c in result.breakdown.components}
     assert amounts[UPLIFT_EMPLOYEE].base == Decimal("360.00")
+    assert amounts[UPLIFT_EMPLOYEE].rate == Decimal("0.0885")
     assert amounts[UPLIFT_EMPLOYEE].amount == Decimal("31.86")
+    assert amounts[UPLIFT_EMPLOYER].rate == Decimal("0.2380")
     assert amounts[UPLIFT_EMPLOYER].amount == Decimal("85.68")
     assert amounts[ASSISTANCE_EMPLOYEE].base == Decimal("1458.40")
+    assert amounts[ASSISTANCE_EMPLOYEE].rate == Decimal("0.0040")
     assert amounts[ASSISTANCE_EMPLOYEE].amount == Decimal("5.83")
     assert result.uplift == Decimal("360.00")
     assert result.employee_rate == Decimal("0.0040") * Decimal("0.9115") * Decimal(
@@ -119,6 +131,63 @@ def test_the_uplift_and_the_assistance_of_a_month() -> None:
         "5.83"
     )
     assert result.breakdown.employer == Decimal("476.00") + Decimal("85.68")
+
+
+def test_the_uplift_uses_the_reduced_ivs_rates_of_an_apprentice() -> None:
+    """The 360.00 uplift takes first-year IVS at 5.84% and 1.50%."""
+    ctx = run_context(
+        "poste-italiane-k700",
+        "C",
+        employer=replace(EMPLOYER_50, headcount=Headcount(5000)),
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=Apprentice(months_elapsed=1),
+    )
+    inp = amounts_input(
+        ctx, variable_events(ctx)[0], None, None, ivs_ceiling_applies=False
+    )
+    inp = replace(
+        inp,
+        rules=_rules(),
+        monthly_gross=Decimal(2000),
+        event_inps_base=Decimal(0),
+        public=PublicTerms(special_fund=_FUND),
+    )
+    ordinary = ContributionBreakdown(
+        Decimal("116.80"),
+        Decimal("62.20"),
+        (
+            ContributionComponent(
+                "ivs_employee", Decimal(2000), Decimal("0.0584"), Decimal("116.80")
+            ),
+            ContributionComponent(
+                "ivs_employer", Decimal(2000), Decimal("0.015"), Decimal("30.00")
+            ),
+            ContributionComponent(
+                "non_ivs_employer", Decimal(2000), Decimal("0.0161"), Decimal("32.20")
+            ),
+        ),
+    )
+    result = with_fund_contributions(inp, ordinary, Decimal(2000))
+    components = {
+        component.name: component for component in result.breakdown.components
+    }
+
+    assert components[UPLIFT_EMPLOYEE].amount == Decimal("21.02")
+    assert components[UPLIFT_EMPLOYER].amount == Decimal("5.40")
+
+
+def test_employee_assistance_follows_existing_components_without_an_employer_side() -> (
+    None
+):
+    """With no employer components, append assistance after the worker's IVS."""
+    ordinary = ContributionBreakdown(_EMPLOYEE.amount, Decimal(0), (_EMPLOYEE,))
+    assistance = ContributionComponent(
+        ASSISTANCE_EMPLOYEE, Decimal("1458.40"), Decimal("0.0040"), Decimal("5.83")
+    )
+
+    assert _with(ordinary, (assistance,), ()) == ContributionBreakdown(
+        Decimal("182.83"), Decimal(0), (_EMPLOYEE, assistance)
+    )
 
 
 @pytest.mark.parametrize(
@@ -221,3 +290,27 @@ def test_an_excluded_allowance_above_the_fixed_pay_raises_nothing() -> None:
     """Nothing is left to raise; the accessory pay stays contributory as is."""
     terms = PublicTerms(special_fund=_FUND, uplift_excluded=Decimal("2500.00"))
     assert _run(_Input(_rules(), public=terms)).uplift == Decimal(0)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "excluded"),
+    [
+        ("poste-italiane-k700", "C", "524.86"),
+        ("metalmeccanico-federmeccanica", "C3", "0"),
+    ],
+)
+def test_only_allowances_named_by_the_fund_are_excluded(
+    ccnl: str, level: str, excluded: str
+) -> None:
+    """Poste level C excludes its contingenza; ordinary IVS excludes nothing."""
+    ctx = run_context(
+        ccnl,
+        level,
+        employer=replace(EMPLOYER_50, headcount=Headcount(5000)),
+        category=WorkerCategory.IMPIEGATO,
+    )
+
+    amount = uplift_excluded(ctx)
+
+    assert isinstance(amount, Decimal)
+    assert amount == Decimal(excluded)

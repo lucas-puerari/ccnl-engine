@@ -16,6 +16,7 @@ import pytest
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.insured.reference.rules import (
     WAGE_UNKNOWN,
+    insurer_basis_issues,
     on_february_wage,
     on_prior_net_pay,
     paid_by_fund,
@@ -28,6 +29,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.events import WorkInjuryEvent
+from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
@@ -49,6 +51,12 @@ def _rules() -> InjuryRules:
     rules = work.subsector_rules[FLOWERS].injury_rules
     assert rules is not None
     return rules
+
+
+def _conventional_rules() -> InjuryRules:
+    work = load_ccnl("cooperative-consorzi-agricoli").work_rules
+    assert work is not None
+    return work.fixed_term_injury_rules_by_role["operaio_agricolo"]
 
 
 def _firm(member: bool | None) -> EmployerProfile:
@@ -206,8 +214,78 @@ def test_a_cassa_pays_the_top_up_of_its_members(
 
 def test_a_conventional_wage_without_a_top_up_asks_for_nothing() -> None:
     """With no band to price, neither the fund nor the wage is needed."""
-    law = _rules().model_copy(
-        update={"conventional_wage": True, "integration_bands": ()}
-    )
-    terms = _terms(None, _pay("1300"))
+    law = _conventional_rules().model_copy(update={"integration_bands": ()})
+    terms = replace(_terms(None, _pay("1300")), permanent=False)
     assert on_february_wage(law, terms, _EVENT, _YEAR) == (law, ())
+
+
+def test_the_conventional_daily_wage_leaves_the_top_up_rate_unchanged() -> None:
+    """Art. 63 targets 80% of the stated EUR 40, not of EUR 50 current pay."""
+    terms = replace(
+        _terms(None, _pay("1300")), permanent=False, employer=_firm(member=False)
+    )
+    event = replace(_EVENT, contractual_wage_by_year={_YEAR: D(40)})
+    rules, issues = on_february_wage(_conventional_rules(), terms, event, _YEAR)
+    assert rules is not None
+    assert (rules.reference_daily_wage, _rates(rules), issues) == (
+        D(40),
+        [D("0.80")],
+        (),
+    )
+
+
+@pytest.mark.parametrize(
+    ("member", "wages", "fact"),
+    [
+        (None, {_YEAR: D(40)}, "extra_legem_fund_member"),
+        (False, {_YEAR - 1: D(40)}, "contractual_wage_by_year"),
+    ],
+    ids=["membership-not-stated", "wage-not-stated-for-year"],
+)
+def test_a_missing_conventional_wage_fact_leaves_only_statutory_pay(
+    member: bool | None, wages: dict[int, Decimal], fact: str
+) -> None:
+    """Neither ordinary pay nor another year's wage supplies a missing fact."""
+    terms = replace(
+        _terms("1300", _pay("1300")), permanent=False, employer=_firm(member)
+    )
+    event = replace(_EVENT, contractual_wage_by_year=wages)
+    rules, (issue,) = on_february_wage(_conventional_rules(), terms, event, _YEAR)
+    assert rules is not None
+    assert rules.inail_indemnity
+    assert rules.reference_daily_wage is None
+    assert not rules.integration_bands
+    assert (issue.code, issue.status, issue.capability, issue.cause, issue.fact) == (
+        WAGE_UNKNOWN,
+        CalculationStatus.PROVISIONAL,
+        "workplace_injury",
+        IssueCause.FACT,
+        fact,
+    )
+
+
+@pytest.mark.parametrize(
+    ("certified", "indemnity", "estimated"),
+    [(None, D(32), True), (D(40), D(32), False), (None, D(0), False)],
+    ids=["estimated-advance", "certified-basis", "no-advance"],
+)
+def test_only_an_estimated_net_insurer_payment_needs_a_certified_basis(
+    certified: Decimal | None, indemnity: Decimal, *, estimated: bool
+) -> None:
+    """A positive ENPAIA advance without a certified basis is provisional."""
+    work = load_ccnl("cooperative-consorzi-agricoli").work_rules
+    assert work is not None
+    rule = work.injury_rules_by_category[WorkerCategory.IMPIEGATO]
+    event = replace(_EVENT, insurer_net_daily_pay=certified)
+    issues = insurer_basis_issues(rule, event, indemnity)
+    if not estimated:
+        assert not issues
+        return
+    (issue,) = issues
+    assert (issue.code, issue.status, issue.capability, issue.cause, issue.fact) == (
+        "injury_insurer_net_basis_unknown",
+        CalculationStatus.PROVISIONAL,
+        "workplace_injury",
+        IssueCause.FACT,
+        "insurer_net_daily_pay",
+    )

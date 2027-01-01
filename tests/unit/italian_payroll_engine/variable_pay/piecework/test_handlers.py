@@ -79,8 +79,8 @@ def test_a_profit_under_the_least_is_topped_up_and_posted() -> None:
             Decimal("4.70"),
         ),
     ]
-    assert {(i.quantity, i.payment_date) for i in effect.items} == {
-        (Decimal(100), _PAYDAY)
+    assert {(i.kind, i.quantity, i.payment_date) for i in effect.items} == {
+        ("commission_earning", Decimal(100), _PAYDAY)
     }
     policy = _require_resolution(ctx.resolver, "commission_earning", ctx.context)
     assert [
@@ -184,14 +184,46 @@ def test_the_advances_of_a_job_are_taken_off(
     assert effect.issues == []
 
 
-def test_advances_over_what_is_due_are_noticed() -> None:
-    """50.00 advanced against 30.00 due: 20.00 stay with the worker."""
-    effect = _handle_piecework(_event("30", already_paid=Decimal(50)), _ctx())
+@pytest.mark.parametrize(
+    ("advance", "excess"),
+    [
+        pytest.param("31", None, id="rounding-tolerance"),
+        pytest.param("50", "20.00", id="above-tolerance"),
+    ],
+)
+def test_advances_over_what_is_due_are_noticed(
+    advance: str, excess: str | None
+) -> None:
+    """The worker keeps the excess over 30.00 due; one euro is tolerated."""
+    effect = _handle_piecework(_event("30", already_paid=Decimal(advance)), _ctx())
 
     assert effect.items == []
+    if excess is None:
+        assert effect.issues == []
+    else:
+        (issue,) = effect.issues
+        assert issue.code == "piecework_advances_exceed_job"
+        assert issue.capability == "piecework"
+        assert issue.blocks is False
+        assert f"by {excess}" in issue.message
+
+
+def test_unionchimica_profit_is_excluded_from_tfr() -> None:
+    """The contract excludes piecework profit from TFR, not from ordinary pay."""
+    effect = _handle_piecework(
+        _event("100"), _ctx("chimica-affini-pmi-unionchimica", level="D")
+    )
+
+    assert effect.inps_delta == effect.irpef_delta == Decimal(100)
+    assert effect.tfr_delta == Decimal(0)
+
+
+def test_the_handler_reports_an_unstated_role_minimum() -> None:
+    """The Confapi goldsmith minimum is reported for the day of the event."""
+    effect = _handle_piecework(_event("30"), _ctx("metalmeccanico-confapi", level="3"))
+
     (issue,) = effect.issues
-    assert issue.code == "piecework_advances_exceed_job"
-    assert "by 20.00" in issue.message
+    assert issue.code == "piecework_other_minimum"
 
 
 def test_a_ccnl_without_the_clause_names_the_day_of_the_event() -> None:

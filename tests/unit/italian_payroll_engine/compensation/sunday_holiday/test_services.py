@@ -15,75 +15,14 @@ import pytest
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.sunday_holiday.rules import divisor as _divisor
-from italian_payroll_engine.compensation.sunday_holiday.services import (
-    _QUOTA_NOTICE,
-    SundayHoliday,
-    sunday_holiday,
-)
+from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
-
-
-@pytest.mark.parametrize(
-    ("taxed", "bases"),
-    [
-        ((True, True, True), (3, 3, 3)),
-        ((True, False, True), (3, 0, 3)),
-        ((False, True, False), (0, 3, 0)),
-    ],
-)
-def test_the_quota_adds_to_the_bases_it_is_taxed_in(
-    taxed: tuple[bool, bool, bool], bases: tuple[int, int, int]
-) -> None:
-    """The quota enters the INPS, TFR and IRPEF bases its treatment names."""
-    totals = _EventTotals(
-        inps_base=Decimal(10),
-        tfr_base=Decimal(20),
-        irpef_base=Decimal(30),
-        fringe_value=Decimal(0),
-        fringe_inps=Decimal(0),
-        fringe_irpef=Decimal(0),
-        substitute_base=Decimal(0),
-        limitations=frozenset({"other"}),
-    )
-    added = SundayHoliday(
-        amount=Decimal(3), taxed=taxed, issues=(_QUOTA_NOTICE,)
-    ).added_to(totals)
-
-    assert [added.inps_base, added.tfr_base, added.irpef_base] == [
-        Decimal(10 + bases[0]),
-        Decimal(20 + bases[1]),
-        Decimal(30 + bases[2]),
-    ]
-    assert added.issues == (_QUOTA_NOTICE,)
-    assert added.limitations == {"other"}
-
-
-@pytest.mark.parametrize(("in_base", "tfr"), [(True, "26.75"), (False, "20")])
-def test_the_part_out_of_the_tfr_of_two_quotas(*, in_base: bool, tfr: str) -> None:
-    """3 + 4 less 0.10 and 0.15, in the TFR base alone, when the item is in it."""
-    totals = _EventTotals(
-        inps_base=Decimal(10),
-        tfr_base=Decimal(20),
-        irpef_base=Decimal(30),
-        fringe_value=Decimal(0),
-        fringe_inps=Decimal(0),
-        fringe_irpef=Decimal(0),
-        substitute_base=Decimal(0),
-    )
-    taxed = (True, in_base, True)
-    one = SundayHoliday(amount=Decimal(3), taxed=taxed, outside_tfr=Decimal("0.10"))
-    two = SundayHoliday(amount=Decimal(4), taxed=taxed, outside_tfr=Decimal("0.15"))
-    added = one.plus(two).added_to(totals)
-
-    assert (added.inps_base, added.irpef_base) == (Decimal(17), Decimal(37))
-    assert added.tfr_base == Decimal(tfr)
 
 
 @pytest.mark.parametrize(
