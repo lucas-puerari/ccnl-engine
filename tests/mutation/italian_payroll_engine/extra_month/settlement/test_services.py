@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
@@ -18,6 +19,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
@@ -62,10 +64,10 @@ _CHAIN = MonthlyPayChain(
 )
 
 
-def _accrual(kind: ExtraMonthKind, months: int) -> ExtraMonthAccrual:
-    start = date(2026, 1, 1)
+def _accrual(kind: ExtraMonthKind, months: int, year: int = 2026) -> ExtraMonthAccrual:
+    start = date(year, 1, 1)
     return ExtraMonthAccrual(
-        kind=kind, window=AccrualWindow(start, start, date(2026, 12, 31)), months=months
+        kind=kind, window=AccrualWindow(start, start, date(year, 12, 31)), months=months
     )
 
 
@@ -120,6 +122,31 @@ def test_each_extra_month_pays_its_ratei_of_the_whole_chain() -> None:
         "ratei: 3/12",
     ]
     assert [e.amount for e in settled.entries] == [_D("690.00"), _D("345.00")]
+
+
+def test_same_kind_windows_keep_distinct_items_for_a_post_entry_hire() -> None:
+    """The hire misses the historic offset; 3/12 and 6/12 of €1,380 stay payable."""
+    kind = ExtraMonthKind.FOURTEENTH
+    rule = load_ccnl(
+        "studi-professionali-confprofessioni"
+    ).parameters.fourteenth_prior_extra_offset
+    assert rule is not None
+    settled = settle_extra_months(
+        (_accrual(kind, 3, 2025), _accrual(kind, 6)),
+        _CHAIN,
+        CompetencePeriod(year=2026, month=6),
+        _PAID,
+        "2026-06-regular",
+        _Resolver(included=True),  # type: ignore[arg-type]
+        PolicyContext(year=2026, as_of=_PAID),
+        rule.model_copy(update={"entry_on": date(2025, 1, 1)}),
+        EmploymentPeriod(date(2025, 1, 2)),
+        _D(120),
+    )
+    assert [(i.item_id, i.amount) for i in settled.items] == [
+        ("extra_month_fourteenth_2025-12_2026-06-regular", _D(345)),
+        ("extra_month_fourteenth_2026-06-regular", _D(690)),
+    ]
 
 
 def test_the_ratei_enter_every_base_but_the_edr_stays_out_of_the_tfr() -> None:

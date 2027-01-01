@@ -5,7 +5,11 @@ somma_esente(), for a full year and pro rata, including the TI requisito
 logic.
 """
 
+from __future__ import annotations
+
 from decimal import Decimal
+
+import pytest
 
 from italian_payroll_engine.tax_credit.models import (
     SommaEsenteBand,
@@ -14,9 +18,12 @@ from italian_payroll_engine.tax_credit.models import (
     UlterioreDetrazioneRules,
 )
 from italian_payroll_engine.tax_credit.rules import (
+    CreditOutcome,
     somma_esente,
     trattamento_integrativo,
+    trattamento_integrativo_outcome,
     ulteriore_detrazione_lavoro,
+    ulteriore_detrazione_outcome,
 )
 from tests.unit.italian_payroll_engine.builders import WORK_DEDUCTION_2026
 
@@ -123,6 +130,17 @@ class TestTrattamentoIntegrativo:
         )
         assert result == Decimal("0.00")
 
+    def test_mid_band_equal_deductions_do_not_qualify(self) -> None:
+        """€4,600 deductions against €4,600 gross leave no excess."""
+        assert trattamento_integrativo_outcome(
+            Decimal(20000),
+            Decimal(4600),
+            Decimal("2642.21"),
+            Decimal(4600),
+            _TI_RULES,
+            constants=WORK_DEDUCTION_2026,
+        ) == CreditOutcome(Decimal(0), "deductions_not_above_irpef")
+
     def test_mid_band_requisito_met_capped(self) -> None:
         """RC=20000, relevant_deductions > IRPEF by more than 1200: cap at 1200."""
         result = trattamento_integrativo(
@@ -202,10 +220,6 @@ class TestUlterioreDedrazioneLavoro:
         """Income in the middle of the flat band: max_amount."""
         assert ulteriore_detrazione_lavoro(Decimal(27000), _UD_RULES) == Decimal(1000)
 
-    def test_at_threshold_mid(self) -> None:
-        """Income at threshold_mid (inclusive): max_amount — no discontinuity."""
-        assert ulteriore_detrazione_lavoro(Decimal(32000), _UD_RULES) == Decimal(1000)
-
     def test_just_above_threshold_mid_taper_starts(self) -> None:
         """Income just above threshold_mid: taper begins, rounds to max_amount.
 
@@ -219,9 +233,21 @@ class TestUlterioreDedrazioneLavoro:
         result = ulteriore_detrazione_lavoro(Decimal(36204), _UD_RULES)
         assert result == Decimal("474.50")
 
-    def test_at_threshold_high_returns_zero(self) -> None:
-        """Income at threshold_high: taper reaches zero."""
-        assert ulteriore_detrazione_lavoro(Decimal(40000), _UD_RULES) == Decimal(0)
+    @pytest.mark.parametrize(
+        ("income", "amount", "reason"),
+        [
+            (32000, 1000, "full_amount"),
+            (40000, 0, "tapered_amount"),
+        ],
+    )
+    def test_inclusive_band_ends(self, income: int, amount: int, reason: str) -> None:
+        """The flat band includes €32,000; the taper reaches zero at €40,000."""
+        assert ulteriore_detrazione_outcome(
+            Decimal(income), _UD_RULES
+        ) == CreditOutcome(
+            Decimal(amount),
+            reason,
+        )
 
     def test_above_threshold_high_returns_zero(self) -> None:
         """Income above threshold_high: no deduction."""
@@ -252,9 +278,10 @@ class TestSommaEsente:
         """Zero income: benefit is zero."""
         assert somma_esente(Decimal(0), _SE_RULES) == Decimal(0)
 
-    def test_a_tax_year_without_a_day_of_employment_grants_nothing(self) -> None:
-        """Income paid in a year the employment no longer runs: not annualised."""
-        assert somma_esente(Decimal(5000), _SE_RULES, 0) == Decimal(0)
+    @pytest.mark.parametrize(("days", "amount"), [(0, 0), (1, 240)])
+    def test_first_day_of_employment(self, days: int, amount: int) -> None:
+        """One day annualises €5,000 above all bands, giving 4.8% of €5,000."""
+        assert somma_esente(Decimal(5000), _SE_RULES, days) == Decimal(amount)
 
     def test_negative_income_returns_zero(self) -> None:
         """Negative income: benefit is zero."""
