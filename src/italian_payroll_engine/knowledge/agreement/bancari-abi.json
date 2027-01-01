@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "dda26f3445a3339e54173753ac89e32307a7f8700fa13d4d6a3d7779dac599b9",
+    "source_hash": "3aff28e1346c6892190612eafef0322285c0ef53d1e5d2d209799d1720633c46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20447,7 +20447,8 @@
         },
         {
           "code": "U_NIGHT_SHIFT_4",
-          "description": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+          "description": "Night shift with more than two hours between 22:00 and 06:00",
+          "service": "abi_night_full",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -20459,33 +20460,68 @@
             ]
           },
           "hours_paid_apart": false,
+          "per_shift": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "258",
-              "section": "Allegato n. 3, indennità e compensi vari",
-              "quote": "- turno notturno 30,68"
+              "page": "231, 260, 298",
+              "section": "Arts. 96 c. 7, 110 c. 6 and Annex 3",
+              "quote": "L'indennità di turno notturno viene erogata in misura intera se la prestazione è compresa per oltre 2 ore fra le 22 e le 6"
             },
-            "transformation": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+            "transformation": "Pay EUR 30.68 per turn certified as abi_night_full, the same service as NightShiftEvent. Use only one event for the same turn.",
             "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
             }
+          }
+        },
+        {
+          "code": "ABI_SHIFT_NIGHT_SHORT",
+          "description": "Night shift with up to two hours between 22:00 and 06:00",
+          "service": "abi_night_short",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "15.34"
+              }
+            ]
           },
-          "per_shift": true
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "231, 260, 298",
+              "section": "Arts. 96 c. 7, 110 c. 6 and Annex 3",
+              "quote": "in misura pari alla metà se la prestazione notturna è di durata fino a 2 ore"
+            },
+            "transformation": "Pay EUR 30.68 / 2 per turn certified as abi_night_short, the same service as NightShiftEvent. Use only one event for the same turn.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            }
+          }
         },
         {
           "code": "U_QUADRI_REST_DAY",
@@ -21121,6 +21157,7 @@
             "ABI_LATE_EXIT",
             "ABI_NIGHT_FULL",
             "ABI_NIGHT_SHORT",
+            "ABI_SHIFT_NIGHT_SHORT",
             "U_DAY_SHIFT_3",
             "U_NIGHT_SHIFT_4"
           ],

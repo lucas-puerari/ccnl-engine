@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import NightShiftEvent, ShiftWorkEvent
 from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.working_time.inputs import ShiftKind
@@ -58,7 +59,13 @@ def test_a_single_full_night_uses_only_one_allowance_band(*, legacy_form: bool) 
     """
     day = date(2026, 3, 10)
     event = (
-        ShiftWorkEvent(day, hours=Decimal(3), shifts=1, kind=ShiftKind.NIGHT)
+        ShiftWorkEvent(
+            day,
+            hours=Decimal(3),
+            shifts=1,
+            kind=ShiftKind.NIGHT,
+            service="abi_night_full",
+        )
         if legacy_form
         else NightShiftEvent(day, hours=Decimal(3), shifts=1, service="abi_night_full")
     )
@@ -66,3 +73,38 @@ def test_a_single_full_night_uses_only_one_allowance_band(*, legacy_form: bool) 
     assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")] == [
         Decimal("30.68")
     ]
+
+
+@pytest.mark.parametrize("level", ["3A1", "QD2"])
+def test_short_night_stated_as_shift_work_pays_half_a_turn(level: str) -> None:
+    """Signed ABI CCNL arts. 110 c. 6 p. 260, 96 c. 7 p. 231, Annex 3 p. 298.
+
+    At two hours between 22 and 6, one turn pays 1 x EUR 30.68 / 2 = EUR 15.34.
+    """
+    result = commercio_run(
+        ShiftWorkEvent(
+            date(2026, 3, 10),
+            hours=Decimal(2),
+            shifts=1,
+            kind=ShiftKind.NIGHT,
+            service="abi_night_short",
+        ),
+        ccnl_id="bancari-abi",
+        level_code=level,
+    )
+    assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")] == [
+        Decimal("15.34")
+    ]
+
+
+def test_night_shift_work_requires_the_service() -> None:
+    """Annex 3 p. 298 and arts. 96 c. 7, 110 c. 6: no default to EUR 30.68."""
+    with pytest.raises(
+        InvalidInputError, match="abi_night_full, abi_night_short"
+    ) as exc:
+        commercio_run(
+            ShiftWorkEvent(date(2026, 3, 10), shifts=1, kind=ShiftKind.NIGHT),
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+        )
+    assert exc.value.field == "ShiftWorkEvent.service"
