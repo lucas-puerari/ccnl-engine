@@ -62,9 +62,19 @@ def test_reversed_payment_order_reports_payment_dates_field() -> None:
     assert error.value.field == "CompetenceYearPlan.payment_dates"
 
 
-def test_future_opening_rejects_unclosed_earlier_payments() -> None:
-    """A later opening cannot omit payments in the earlier tax year."""
-    plan = year(commercio_l4(), opening_state=fresh_tax_year(2027))
+@pytest.mark.parametrize(
+    "employment_period",
+    [None, EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31))],
+    ids=["several-payments", "one-payment"],
+)
+def test_future_opening_rejects_unclosed_earlier_payments(
+    employment_period: EmploymentPeriod | None,
+) -> None:
+    """A later opening cannot omit even one payment in the earlier tax year."""
+    employment = (
+        commercio_l4() if employment_period is None else commercio_l4(employment_period)
+    )
+    plan = year(employment, opening_state=fresh_tax_year(2027))
     with pytest.raises(InvalidInputError, match="not closed") as error:
         services.calculate_competence_year(
             plan, repo=bundled_repository(), resolver=bundled_policies()
@@ -204,6 +214,11 @@ def test_late_payment_projects_entitlement_from_first_day_of_competence() -> Non
         periods=(
             ValidityPeriod(
                 valid_from=date(2026, 1, 1),
+                valid_until=date(2026, 12, 1),
+                value=Decimal(14),
+            ),
+            ValidityPeriod(
+                valid_from=date(2026, 12, 1),
                 valid_until=date(2026, 12, 2),
                 value=Decimal("13.5"),
             ),
