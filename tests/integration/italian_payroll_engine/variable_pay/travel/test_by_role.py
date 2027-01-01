@@ -96,6 +96,7 @@ def test_unknown_roles_take_the_ccnl_allowance_with_a_notice() -> None:
     assert issue.status.value == "provisional"
     assert issue.fact == "roles"
     assert issue.capability == "travel_allowance"
+    assert not issue.blocks
 
 
 def test_a_stated_amount_needs_no_roles() -> None:
