@@ -1,7 +1,8 @@
 """Every type a caller must build for a public input is public.
 
 The annotations of the public input classes are followed field by field: a
-dataclass, model or enum they name must be exported by a public module.
+dataclass, model or enum they name must be exported by a public module.  The
+fields of the types in the exceptions below are not followed.
 """
 
 from __future__ import annotations
@@ -35,6 +36,12 @@ _ROOT_INPUTS = (
     "PeriodInput",
     "TaxYearPlan",
 )
+#: Input types a caller does not build, so their fields are not followed.
+_EXCEPTIONS: dict[str, str] = {
+    "PeriodState": (
+        "The engine returns it; a caller imports balances with OpeningBalances."
+    ),
+}
 
 
 def _module_names(module_name: str) -> dict[str, object]:
@@ -140,7 +147,7 @@ def test_every_type_of_a_public_input_is_public() -> None:
     missing: dict[str, str] = {}
     while pending:
         cls = pending.pop()
-        if cls in seen:
+        if cls in seen or cls.__name__ in _EXCEPTIONS:
             continue
         seen.add(cls)
         for annotation in _annotations(cls):

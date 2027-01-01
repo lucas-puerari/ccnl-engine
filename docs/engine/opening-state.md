@@ -16,7 +16,7 @@ Un cedolino dovuto ma non calcolabile perché il bundle non ha regole salariali 
 
 Ogni cedolino bloccato chiude con `history_known` a `False`; `close_tax_year()` conserva entrambi i campi e il blocco continua nell'anno successivo. Lo stato conserva autonomamente i cedolini omessi: dopo `stored_state_to_json(stored_closing_state(result))` e `stored_state_from_json(text).state`, anche un `calculate_period` senza indicazione dei cedolini mancanti si blocca. Ricalcola la catena con un bundle completo oppure usa `import_opening_balances()` per ripartire senza cedolini non calcolati.
 
-`PeriodState.zero()` è un dato valido solo per il primo cedolino di un rapporto con data iniziale indicata nello stesso mese. Vale anche per il primo pagamento di `CompetenceYearPlan` o `TaxYearPlan` con `opening_state=None`. Se il rapporto è iniziato in un anno precedente, usa `close_tax_year()` dell'anno prima o importa i saldi. Uno stato creato a mano con `PeriodState(...)` dichiara lo storico che hai costruito.
+`PeriodState.zero()` è un dato valido solo per il primo cedolino di un rapporto con data iniziale indicata nello stesso mese. Vale anche per il primo pagamento di `CompetenceYearPlan` o `TaxYearPlan` con `opening_state=None`. Se il rapporto è iniziato in un anno precedente, usa `close_tax_year()` dell'anno prima o importa i saldi con `OpeningBalances` e `import_opening_balances()` (vedi [Saldi di un altro fornitore](#balances-from-a-previous-provider)).
 
 ## Imponibile INPS di altri rapporti { #inps-base-of-other-employments }
 
@@ -36,7 +36,7 @@ Prima di calcolare, i piani annuali confrontano tutta la sequenza dei pagamenti 
 
 ## Saldi di un altro fornitore { #balances-from-a-previous-provider }
 
-`OpeningBalances` contiene i progressivi di un anno fiscale del precedente fornitore e i recuperi ancora attivi. `PayrollEngine.import_opening_balances(balances)` li trasforma nel `PeriodState` iniziale: è la via consigliata per i progressivi non calcolati dal motore, perché li controlla uno per uno. In alternativa puoi [costruire lo stato a mano](#state-built-by-hand). Per conservarlo, usa `stored_imported_state(state)` e `stored_state_to_json`. Il JSON indica l'origine `StateOrigin.OPENING_BALANCES` e il motore che lo ha creato, senza `bundle_version`; conserva queste informazioni ai successivi salvataggi.
+`OpeningBalances` contiene i progressivi di un anno fiscale del precedente fornitore e i recuperi ancora attivi. `PayrollEngine.import_opening_balances(balances)` li trasforma nel `PeriodState` iniziale: è l'unico ingresso per progressivi non calcolati dal motore. Per conservarlo, usa `stored_imported_state(state)` e `stored_state_to_json`. Il JSON indica l'origine `StateOrigin.OPENING_BALANCES` e il motore che lo ha creato, senza `bundle_version`; conserva queste informazioni ai successivi salvataggi.
 
 Specifica `inps_bases`, `recoveries` e `surtax_obligations`: non hanno default; usa `()` quando sono vuoti. Ogni anno di competenza presente in `payments` o `competence_runs` richiede il suo `InpsBaseYtd`. `import_opening_balances` verifica ogni saldo: importi non negativi e massimo due decimali, più queste condizioni:
 
@@ -142,19 +142,4 @@ opening = engine.import_opening_balances(OpeningBalances(
     inps_bases=(InpsBaseYtd(2027, Decimal(0), Decimal(0)),),
     surtax_obligations=(),
 ))
-```
-
-## Stato costruito a mano { #state-built-by-hand }
-
-Se inizi a metà anno puoi anche scrivere direttamente un `PeriodState`. Ha due parti principali:
-
-* `accrual`: quello che è maturato. Cedolini di competenza chiusi, imponibile INPS, TFR, ferie e permessi, ratei delle mensilità aggiuntive.
-* `cash`: quello che è stato pagato nell'anno fiscale. Pagamenti, progressivi, crediti riconosciuti e periodi di lavoro.
-
-Il motore non può sapere cosa hai omesso: un campo non indicato vale zero o vuoto, per esempio nessuna addizionale da trattenere. I tipi sono elencati in [Saldi di partenza](../api/inputs.md#state-types).
-
-L'esempio calcola giugno 2026 per un assunto del 1 gennaio. I progressivi da gennaio a maggio sono quelli che il motore calcola per lo stesso lavoratore. Per questo giugno dà lo stesso lordo (1.783,75 €) e lo stesso netto (1.523,46 €) del piano annuale.
-
-```python
---8<-- "docs/examples/midyear/example.py"
 ```
