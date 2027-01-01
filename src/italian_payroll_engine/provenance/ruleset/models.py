@@ -107,7 +107,7 @@ def source_hash(payload: object) -> str:
         separators=(",", ":"),
         ensure_ascii=False,
     )
-    return hashlib.sha256(serialised.encode("utf-8")).hexdigest()
+    return hashlib.sha256(serialised.encode()).hexdigest()
 
 
 def _strip_hash_fields(value: object) -> object:
