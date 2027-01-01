@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.health.stated.inputs import FundRate, FundRateBase
@@ -51,6 +52,27 @@ def test_an_unstated_rate_omits_only_that_fund_and_does_not_block() -> None:
     )
     assert "ascom_covelco" in issue.message
     assert "EmployerProfile.fund_rates" in issue.message
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.FACT
+    assert issue.capability == "contractual_funds"
+
+
+def test_a_printed_rate_excludes_the_share_not_due_from_a_member() -> None:
+    """Logistica art. 66 c. 5 and the FAI note: 3.1% less 0.6% is 2.5%."""
+    (fasc,) = (
+        fund
+        for fund in load_ccnl("logistica-trasporto-confetra").parameters.health_funds
+        if fund.code == "fasc"
+    )
+    employer = EmployerProfile(
+        headcount=Headcount(20), options={"fund_association_share": "not_due"}
+    )
+
+    (fund,), issues = with_stated_rates((fasc,), employer)
+
+    assert issues == ()
+    rate = present(present(fund.employer).rate)
+    assert rate.value_at(date(2026, 3, 1)) == Decimal("0.025")
 
 
 @pytest.mark.parametrize("code", ["fondo_est", "ebt"])
