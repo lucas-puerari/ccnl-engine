@@ -3,20 +3,45 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.absence.insured.commission import services
 from italian_payroll_engine.absence.insured.commission.services import _holds
-from italian_payroll_engine.events import SicknessEpisode
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import (
+    InpsSicknessBase,
+    MaternityLeaveEvent,
+    PaternityLeaveEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import (
+    CommissionFacts,
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 from tests.unit.italian_payroll_engine.sickness.pay.test_episode_parts import (
     _terms as sickness_terms,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 _DAY = date(2026, 3, 2)
@@ -104,3 +129,127 @@ def test_episode_without_pay_is_carried_before_the_next_episode(
         _DAY,
         _DAY,
     )
+
+
+def _context(
+    *events: WorkEvent,
+    kind: RunKind = RunKind.REGULAR,
+    average: int | None = 500,
+    ccnl: str = "commercio-confcommercio",
+    level: str = "4",
+    prior: tuple[SicknessEpisode, ...] = (),
+) -> RunContext:
+    """Return the March context of an employee with a commission guarantee.
+
+    Returns:
+        The built context without running payroll.
+    """
+    hired = date(2020, 1, 1)
+    opening = PeriodState.zero()
+    run = PayrollRun(run_kind=kind, year=2026, month=3)
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id=ccnl,
+        level_code=level,
+        employer=EmployerProfile(headcount=Headcount(20)),
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        category=WorkerCategory.IMPIEGATO,
+        run=run,
+        opening_state=replace(
+            opening, accrual=replace(opening.accrual, sickness_episodes=prior)
+        ),
+        commission=None
+        if average is None
+        else CommissionFacts(
+            fixed_part=Decimal(1000), twelve_month_average=Decimal(average)
+        ),
+        events=events,
+    )
+    return build_context(request, bundled_repository(), bundled_policies())
+
+
+@pytest.mark.parametrize("stated_base", [True, False])
+def test_paternity_without_an_insurer_base_loses_commissions(
+    *, stated_base: bool
+) -> None:
+    """Commercio art. 221: the insurer's base must include the commissions."""
+    base = InpsSicknessBase(Decimal(2000), Decimal(0)) if stated_base else None
+    ctx = _context(PaternityLeaveEvent((_DAY,), paternity_base_pay=base))
+    assert services.days_without_commissions(ctx) == (
+        frozenset() if stated_base else {_DAY}
+    )
+
+
+@pytest.mark.parametrize("stated_base", [True, False])
+@pytest.mark.parametrize("end", [14, 15, 16])
+def test_the_five_maternity_months_end_on_march_fifteenth(
+    end: int, *, stated_base: bool
+) -> None:
+    """From October 16 the CCNL top-up includes March 15, but not March 16."""
+    base = InpsSicknessBase(Decimal(2000), Decimal(0)) if stated_base else None
+    event = MaternityLeaveEvent(
+        date(2026, 3, 14),
+        date(2026, 3, end),
+        first_day_of_leave=date(2025, 10, 16),
+        maternity_base_pay=base,
+    )
+    ctx = _context(event)
+    assert services.days_without_commissions(ctx) == (
+        {date(2026, 3, 16)} if not stated_base and end == 16 else frozenset()
+    )
+
+
+@pytest.mark.parametrize("end", [15, 16, 17])
+def test_injury_without_the_top_up_loses_commissions_from_day_180(end: int) -> None:
+    """Commercio art. 193: September 17 plus 180 days is March 16."""
+    event = WorkInjuryEvent(date(2025, 9, 17), date(2026, 3, end))
+    assert services.days_without_commissions(_context(event)) == {
+        date(2026, 3, day) for day in range(16, end + 1)
+    }
+
+
+def test_the_fifth_short_sickness_loses_commissions_on_waiting_days() -> None:
+    """Commercio art. 186: history makes the fifth waiting period unpaid."""
+    earlier = tuple(
+        SicknessEpisode(f"prior-{day}", day, day, short_absence_exempt=False)
+        for day in (
+            date(2026, 1, 8),
+            date(2026, 1, 20),
+            date(2026, 2, 3),
+            date(2026, 2, 17),
+        )
+    )
+    end = _DAY + timedelta(days=2)
+    current = SicknessEpisode("current", _DAY, end, short_absence_exempt=False)
+    assert (
+        services.days_without_commissions(_context(current, prior=earlier[:3]))
+        == frozenset()
+    )
+    assert services.days_without_commissions(_context(current, prior=earlier)) == {
+        _DAY,
+        _DAY + timedelta(days=1),
+        end,
+    }
+
+
+@pytest.mark.parametrize(
+    ("kind", "average", "ccnl", "level"),
+    [
+        (RunKind.THIRTEENTH, 500, "commercio-confcommercio", "4"),
+        (RunKind.REGULAR, 0, "commercio-confcommercio", "4"),
+        (RunKind.REGULAR, None, "metalmeccanico-federmeccanica", "C3"),
+    ],
+)
+def test_only_the_regular_commission_guarantee_counts_absences(
+    kind: RunKind,
+    average: int | None,
+    ccnl: str,
+    level: str,
+) -> None:
+    """No exclusions without average commissions and a regular monthly guarantee."""
+    ctx = _context(
+        PaternityLeaveEvent((_DAY,)), kind=kind, average=average, ccnl=ccnl, level=level
+    )
+    assert services.days_without_commissions(ctx) == frozenset()
