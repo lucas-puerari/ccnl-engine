@@ -8,6 +8,7 @@ from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.step.input.terms.services import event_hourly_terms
 from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 
 if TYPE_CHECKING:
@@ -34,4 +35,5 @@ def event_context(request: PeriodCalculationRequest) -> _EventHandlerCtx:
         cumulative_fringe=fringe.value,
         cumulative_taxed=fringe.taxed,
         insured=insured_terms(run),
+        hourly=event_hourly_terms(run),
     )
