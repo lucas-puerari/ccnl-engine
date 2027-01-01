@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.termination.notice.rules import add_months
+from italian_payroll_engine.types import present
 
 __all__ = ["LateTfrInterest"]
 
@@ -58,4 +59,4 @@ class LateTfrInterest(BaseModel):
         """
         if self.within_months is not None:
             return add_months(ended_on, self.within_months)
-        return ended_on + timedelta(days=self.within_days or 0)
+        return ended_on + timedelta(days=present(self.within_days))

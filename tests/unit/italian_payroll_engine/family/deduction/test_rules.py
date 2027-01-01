@@ -79,3 +79,23 @@ def test_a_month_takes_a_twelfth_of_each_dependent() -> None:
     deductions = compute_family_deductions(family, _D(30000), _RULES)
 
     assert deductions.of_month(3) == _D("98.23")
+
+
+def test_a_family_without_dependents_sums_to_a_decimal_zero() -> None:
+    """The sums are declared Decimal, also with nothing to add."""
+    deductions = compute_family_deductions(
+        FamilyComposition(dependents=()), _D(30000), _RULES
+    )
+
+    assert str(deductions.of(_SPOUSE).quantize(_D("0.01"))) == "0.00"
+    assert str(deductions.of_month(3).quantize(_D("0.01"))) == "0.00"
+
+
+def test_the_eldest_child_of_a_sole_parent_takes_the_spouse_deduction() -> None:
+    """Art. 12 c. 1 lett. c: at R 30,000 the spouse's 710 beats the child's 649.99."""
+    child = declared_dependent(relationship=_CHILD, birth_date=date(2001, 3, 1))
+    family = FamilyComposition(dependents=(child,), sole_parent=True)
+
+    deductions = compute_family_deductions(family, _D(30000), _RULES)
+
+    assert deductions.of(_CHILD) == _D(710)

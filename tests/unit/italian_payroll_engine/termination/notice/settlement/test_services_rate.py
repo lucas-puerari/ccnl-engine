@@ -17,6 +17,7 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund
 from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.models import NoticeIndemnityItem
 from italian_payroll_engine.period.context.request.services import build_context
@@ -25,6 +26,7 @@ from italian_payroll_engine.period.services import bundled_policies, bundled_rep
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 from italian_payroll_engine.termination.notice.settlement.services import (
     RATE_UNKNOWN,
     notice_tax,
@@ -125,3 +127,37 @@ def test_without_a_tfr_rate_nothing_is_withheld(
         None,
     )
     assert [(i.code, i.blocks) for i in result.issues] == [(RATE_UNKNOWN, True)]
+
+
+def test_only_the_tfr_event_states_the_rate() -> None:
+    """The notice event before it is skipped: 905.10 at 23% is 208.17.
+
+    The entry is remitted with the code of the severance withholding.
+    """
+    ctx = _context()
+    events = (NoticeIndemnityEvent(date(2026, 11, 30)), _stated("0.23"))
+    ctx = replace(ctx, request=replace(ctx.request, events=events))
+
+    (entry,) = notice_tax(ctx, (_ITEM,), _INPS, None).entries
+
+    assert (entry.amount, entry.remittance_code) == (
+        Decimal("208.17"),
+        SEVERANCE_WITHHOLDING,
+    )
+
+
+def test_the_missing_rate_is_reported_on_the_notice() -> None:
+    """The issue and the decision belong to the notice and say what to pass."""
+    result = notice_tax(_context(), (_ITEM,), _INPS, None)
+
+    (issue,) = result.issues
+    assert (issue.capability, issue.status) == (
+        "termination_notice",
+        CalculationStatus.INCOMPLETE,
+    )
+    assert issue.message == (
+        "the notice indemnity is taxed at the rate of the TFR of the "
+        "termination (art. 19 c. 2 TUIR), which the run does not settle: pass "
+        "a TerminationTFREvent; no tax is withheld on it"
+    )
+    assert result.decisions[0].capability == "termination_notice"

@@ -67,8 +67,9 @@ def _interest(
     paid_on: date = _PAID,
     paid: str | None = "10000",
     tax_rate: str | None = "0.23",
+    changes: dict[str, object] | None = None,
 ) -> LateInterest:
-    ccnl = load_ccnl(ccnl_id)
+    ccnl = load_ccnl(ccnl_id).model_copy(update=changes or {})
     ctx = SimpleNamespace(
         request=SimpleNamespace(events=events),
         contract=SimpleNamespace(ccnl=ccnl, tctx=SimpleNamespace(payment=paid_on)),
@@ -221,3 +222,73 @@ def test_a_rate_is_refused_where_the_ccnl_sets_no_interest() -> None:
         _interest((_event(),), ccnl_id="metalmeccanico-federmeccanica")
 
     assert refused.value.field == "TerminationTFREvent.official_rate"
+
+
+def test_the_entries_and_the_item_carry_their_own_identity() -> None:
+    """One interest: quantity 1; the tax entry adds ``_tax`` to the id."""
+    result = _interest((_event(),))
+
+    (item,) = result.items
+    assert item.quantity == 1
+    assert [e.entry_id for e in result.entries] == [
+        "tfr_interest_june",
+        "tfr_interest_june_tax",
+    ]
+    work = load_ccnl(_COMMERCIO).work_rules
+    assert work is not None
+    assert work.late_tfr_interest is not None
+    (decision,) = result.decisions
+    assert decision.capability == "termination_tfr"
+    assert decision.source is not None
+    assert decision.source == work.late_tfr_interest.provenance.location
+
+
+def test_the_decision_takes_the_version_of_the_ruleset() -> None:
+    """The ruleset's own version, or the fiscal year without a ruleset."""
+    ruleset = load_ccnl(_COMMERCIO).ruleset
+    assert ruleset is not None
+    versioned = ruleset.model_copy(update={"version": "7.0"})
+
+    stated = _interest((_event(),), changes={"ruleset": versioned})
+    unstated = _interest((_event(),), changes={"ruleset": None})
+
+    assert stated.decisions[0].rule_version == "7.0"
+    assert unstated.decisions[0].rule_version == "2026"
+
+
+def test_a_ccnl_without_work_rules_owes_nothing() -> None:
+    """No clause to apply, and no rate given."""
+    found = _interest((_event(None),), changes={"work_rules": None})
+
+    assert found == LateInterest()
+
+
+def test_the_refusal_and_the_notice_say_what_they_concern() -> None:
+    """Both belong to the TFR of the termination, and the notice names the term.
+
+    45 days from 31 March 2026 end on 15 May: on 17 May the TFR is 2 days late.
+    """
+    with pytest.raises(InvalidInputError) as refused:
+        _interest((_event(),), ccnl_id="metalmeccanico-federmeccanica")
+    (issue,) = _interest((_event(None),), paid_on=date(2026, 5, 17)).issues
+
+    assert str(refused.value) == "the CCNL sets no interest on a TFR paid late"
+    assert refused.value.feature == "termination_tfr"
+    assert issue.capability == "termination_tfr"
+    assert issue.message == (
+        "the TFR is paid 2 days past its term of 2026-05-15: when the delay is "
+        "not of the worker the CCNL owes an interest at the official rate plus "
+        "2.00 points; state TerminationTFREvent.official_rate, none is posted"
+    )
+
+
+def test_the_legal_interest_notice_names_its_start() -> None:
+    """UNEBA owes it from the end of the employment."""
+    (issue,) = _interest(
+        (_event(None),), ccnl_id="uneba-uneba", paid_on=date(2026, 7, 1)
+    ).issues
+
+    assert (
+        "the CCNL owes the legal interest from the end of the employment; state"
+        in issue.message
+    )

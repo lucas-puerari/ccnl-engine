@@ -12,6 +12,7 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import MonthlyRateiEvent
 from italian_payroll_engine.extra_month.monthly.handlers import _handle_monthly_ratei
+from italian_payroll_engine.extra_month.monthly.inputs import FEATURE
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.unit.italian_payroll_engine.termination.notice.builders import (
@@ -60,3 +61,17 @@ def test_a_ccnl_without_the_clause_refuses_the_event(ccnl_id: str | None) -> Non
         _handle_monthly_ratei(_EVENT, _ctx(HourlyTerms(ccnl=ccnl)))  # type: ignore[arg-type]
 
     assert refused.value.as_of == date(2026, 3, 15)
+
+
+def test_the_refusal_says_what_to_do() -> None:
+    """The message, the feature and the way out are those of the monthly ratei."""
+    with pytest.raises(MissingRuleError) as refused:
+        _handle_monthly_ratei(_EVENT, _ctx(HourlyTerms()))  # type: ignore[arg-type]
+
+    assert refused.value.detail == (
+        "the CCNL does not let this employer pay the extra months by the month"
+    )
+    assert refused.value.feature == FEATURE
+    assert refused.value.remediation == (
+        "Leave the event out, or state the sub-sector of the employer."
+    )

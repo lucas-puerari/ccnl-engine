@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+
+import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.period.step.services import run_events
@@ -137,3 +140,29 @@ def test_without_the_amount_nothing_changes() -> None:
 
     assert reduce_foreign_salary(ctx, totals) == (ctx, totals)
     assert foreign_salary_decision(ctx) == ()
+
+
+@pytest.mark.parametrize("located", [True, False], ids=["article", "contract"])
+def test_the_request_cites_the_clause(*, located: bool) -> None:
+    """The section of the clause, or the contract when it has no location."""
+    ctx = _abroad()
+    clause = ctx.contract.ccnl.parameters.foreign_iis_deduction
+    assert clause is not None
+    assert clause.location is not None
+    section = clause.location.section
+    assert section
+    if not located:
+        bare = clause.model_copy(update={"location": None})
+        parameters = ctx.contract.ccnl.parameters.model_copy(
+            update={"foreign_iis_deduction": bare}
+        )
+        ccnl = ctx.contract.ccnl.model_copy(update={"parameters": parameters})
+        ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+
+    issue = foreign_salary_issue(ctx)
+
+    assert issue is not None
+    assert issue.message == (
+        "state foreign_iis_monthly, the historic personal monthly amount "
+        f"({section if located else 'contract'})"
+    )
