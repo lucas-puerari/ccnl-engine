@@ -11,6 +11,7 @@ import pytest
 from italian_payroll_engine.absence.insured.permit.handlers import (
     _handle_disability_permit,
 )
+from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
@@ -72,21 +73,32 @@ def test_without_a_daily_quota_a_day_cannot_be_replaced() -> None:
     )
 
 
-@pytest.mark.parametrize("day", [14, 15])
-def test_whole_permit_on_a_day_with_no_schedule_is_refused(day: int) -> None:
-    """A Saturday or Sunday with no scheduled hours has no pay to replace."""
-    event = DisabilityPermitEvent((date(2026, 3, day),))
+@pytest.mark.parametrize(
+    ("day", "field"),
+    [
+        (date(2026, 3, 14), "DisabilityPermitEvent.days"),
+        (date(2026, 3, 15), "DisabilityPermitEvent.days"),
+        (date(2026, 4, 1), "DisabilityPermitEvent"),
+    ],
+)
+def test_whole_permit_on_a_day_with_no_schedule_is_refused(
+    day: date, field: str
+) -> None:
+    """A weekend with no scheduled hours or a day outside the run is refused."""
+    event = DisabilityPermitEvent((day,))
     ctx = event_context(_req(3, event, slug=_PORTIERI, level="B4", category=None))
     with pytest.raises(InvalidInputError) as error:
         _handle_disability_permit(event, ctx)
     assert (error.value.field, error.value.feature) == (
-        "DisabilityPermitEvent.days",
+        field,
         "disability_permits",
     )
-    assert str(error.value) == (
-        f"DisabilityPermitEvent.days: the worker has no hours on 2026-03-{day}; "
-        "state the days of his week in Employment.full_time_week_days or work_pattern"
-    )
+    if field == "DisabilityPermitEvent.days":
+        assert str(error.value) == (
+            f"DisabilityPermitEvent.days: the worker has no hours on {day}; "
+            "state the days of his week in Employment.full_time_week_days "
+            "or work_pattern"
+        )
 
 
 def test_no_hourly_base_keeps_the_daily_permit_and_blocks_only_the_hour_price() -> None:
@@ -99,8 +111,10 @@ def test_no_hourly_base_keeps_the_daily_permit_and_blocks_only_the_hour_price() 
         "absence_deduction": quota,
         "maternity_item": quota,
     }
+    assert {i.item_id for i in effect.items} == {"evt0_abs", "evt0_inps"}
     (issue,) = effect.issues
     assert (issue.code, issue.blocks) == ("disability_permit_hours_underived", True)
+    assert issue.capability == "disability_permits"
     (decision,) = effect.decisions
     assert (decision.status, decision.reason_code, decision.amount) == (
         CalculationStatus.INCOMPLETE,
@@ -109,11 +123,32 @@ def test_no_hourly_base_keeps_the_daily_permit_and_blocks_only_the_hour_price() 
     )
 
 
+def test_monthly_worker_gets_an_insured_replacement_for_permit_hours() -> None:
+    """Deduct the permit hours at the CCNL quota and advance them in full."""
+    event = DisabilityPermitEvent((), (LeaveHours(_DAY, D(2)),))
+    # The C3 monthly pay is divided by the CCNL hourly divisor of 173.
+    amount = (D("2158.26") / 173 * 2).quantize(D(".01"))
+    effect = _handle_disability_permit(event, event_context(_req(3, event)))
+    assert [(i.item_id, i.amount) for i in effect.items] == [
+        ("evt0_abshours", amount),
+        ("evt0_inpshours", amount),
+    ]
+    assert effect.cover is DayCover.INSURER
+    assert effect.issues == []
+    (decision,) = effect.decisions
+    assert decision.status is CalculationStatus.FINAL
+
+
 @pytest.mark.parametrize(
-    "kind", [InsuredPermitKind.MEDICAL, InsuredPermitKind.MARRIAGE]
+    ("kind", "stated_base"),
+    [
+        (InsuredPermitKind.MEDICAL, True),
+        (InsuredPermitKind.MEDICAL, False),
+        (InsuredPermitKind.MARRIAGE, False),
+    ],
 )
 def test_partial_allowance_does_not_use_full_disability_permit_rates(
-    kind: InsuredPermitKind,
+    kind: InsuredPermitKind, stated_base: bool
 ) -> None:
     """Medical is at 66.66%; marriage advances only seven twenty-sixths."""
     if kind is InsuredPermitKind.MEDICAL:
@@ -121,11 +156,17 @@ def test_partial_allowance_does_not_use_full_disability_permit_rates(
             (),
             (LeaveHours(_DAY, D(2)),),
             kind=kind,
-            permit_base_pay=InpsSicknessBase(D(2600), D(0), paid_days=26),
+            permit_base_pay=(
+                InpsSicknessBase(D(2600), D(0), paid_days=26) if stated_base else None
+            ),
         )
-        advance = ((D(2600) / 26 + D(2600) / 300) / 8 * 2 * D(".6666")).quantize(
-            D(".01")
+        # Without prior earnings, use the run's pay and thirteenth over 30 days.
+        daily = (
+            D(2600) / 26 + D(2600) / 300
+            if stated_base
+            else D("2158.26") / 30 + D("2158.26") / 360
         )
+        advance = (daily / 8 * 2 * D(".6666")).quantize(D(".01"))
         suffix = "inpshours"
     else:
         event = DisabilityPermitEvent(
