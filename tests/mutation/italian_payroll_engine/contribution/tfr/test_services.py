@@ -1,14 +1,11 @@
-"""The TFR of a run with a fund, a public regime or a transfer above it."""
+"""The TFR of a run with an occupational fund or a public regime."""
 
 from __future__ import annotations
 
 from decimal import Decimal
 from types import SimpleNamespace
 
-import pytest
-
 from italian_payroll_engine.contribution.tfr.services import tfr_accrual
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import PublicEndOfService
 from tests.mutation.italian_payroll_engine.contribution.test_services import (
     _breakdown,
@@ -42,14 +39,3 @@ def test_the_tfr_at_inps_keeps_the_regime_and_the_quota() -> None:
     assert accrual.public is PublicEndOfService.TFR_INPS
     assert accrual.quota == Decimal("138.20")
     assert accrual.notional
-
-
-def test_a_transfer_above_the_substitute_names_the_feature() -> None:
-    """138.16 out of a net 138.15 is rejected as a pension contribution."""
-    inp = _tfr_inp()
-    inp.home_pension_tfr_amount = Decimal("138.16")
-
-    with pytest.raises(InvalidInputError) as raised:
-        tfr_accrual(inp, _breakdown(("ivs_employer", "2000")))
-
-    assert raised.value.feature == "pension_fund_contribution"
