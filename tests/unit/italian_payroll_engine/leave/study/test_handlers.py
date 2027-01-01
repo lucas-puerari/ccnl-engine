@@ -9,6 +9,7 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.events import StudyPermitEvent, StudyPermitKind
@@ -44,6 +45,24 @@ def test_exam_selection_uses_the_annual_day_allowance() -> None:
         "hours": Decimal(6),
     }
     assert decision.amount == 0
+
+
+def test_university_exam_at_the_eight_hour_limit_is_paid_in_monthly_pay() -> None:
+    """Tessile SMI, Annex B art. 7: one paid day per exam, with no extra pay."""
+    event = StudyPermitEvent(_DAY, StudyPermitKind.UNIVERSITY_EXAM, Decimal(8))
+    (decision,) = _handle_study_permit(event, _context("tessile-smi")).decisions
+
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.amount == Decimal(0)
+    assert decision.inputs == {
+        "kind": "university_exam",
+        "hours": Decimal(8),
+        "hours_taken_before": Decimal(0),
+        "hours_granted": Decimal(8),
+        "years": Decimal(1),
+    }
+    assert decision.source is not None
+    assert decision.source.section == "Allegato B, art. 7"
 
 
 def test_missing_required_role_reports_the_kind() -> None:
