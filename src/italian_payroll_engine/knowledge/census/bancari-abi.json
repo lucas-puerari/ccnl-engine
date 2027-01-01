@@ -2318,6 +2318,21 @@
       "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto': documented costs after exit, not wages; no per diem."
     },
     {
+      "id": "relocation_allowance_employer_supplied_housing",
+      "institute": "relocation_allowance",
+      "variant": "employer_supplied_housing",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 cc. 5–7 and 119 c. 10, signed PDF pp. 234–235, 282"
+      },
+      "discriminant": "employer_supplied_housing",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 cc. 5–7 and 119 c. 10, signed PDF pp. 234–235, 282: “fornisce al quadro direttivo l’alloggio nella nuova sede di residenza”. This is a lease or sublease, normally of comparable housing, renewable up to eight years; for areas it can replace the cash rent differential. Do not send that cash allowance if housing replaces it. The article sets no payroll valuation; declare any separately determined taxable benefit as FringeEvent, not as the rent differential."
+    },
+    {
       "id": "relocation_allowance_quadri_family",
       "institute": "relocation_allowance",
       "variant": "quadri_family",
