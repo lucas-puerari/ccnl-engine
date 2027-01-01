@@ -49,6 +49,7 @@ def test_invalid_opening_portions(lots: HoursLots) -> None:
     with pytest.raises(InvalidInputError) as error:
         replace(_BALANCE, hours_lots=lots)
     assert error.value.field == "LeaveBalance.hours_lots"
+    assert error.value.feature == "leave"
 
 
 def test_credits_only_preserve_the_unspent_days() -> None:
@@ -99,3 +100,47 @@ def test_a_schema_31_balance_retains_its_legacy_weight() -> None:
         "hours_changed": False,
     }
     assert "hours_lots" not in fields
+
+
+_DUST = _D("1e-20")
+
+
+def test_portions_over_the_residual_by_the_tolerance_are_accepted() -> None:
+    """The excess must be above 1e-20 days to be rejected."""
+    over = replace(_BALANCE, hours_lots=((_D(24) + _DUST, _FULL),))
+    assert over.hours_lots == ((_D(24) + _DUST, _FULL),)
+
+
+def test_two_portions_are_added_up_against_the_residual() -> None:
+    """13 and 12 days are more than the 24 left, though neither is alone."""
+    with pytest.raises(InvalidInputError):
+        replace(_BALANCE, hours_lots=((_D(13), _FULL), (_D(12), _HALF)))
+
+
+def test_a_remainder_of_the_tolerance_is_not_a_portion() -> None:
+    """Only more than 1e-20 days left unlabelled make a portion of their own."""
+    short = replace(_BALANCE, hours_lots=((_D(24) - _DUST, _FULL),))
+    assert hours_lots(short) == short.hours_lots
+
+
+def test_a_credit_of_nothing_leaves_the_portions_as_they_are() -> None:
+    """Even those over the residual by the tolerance: nothing is reversed."""
+    over = replace(_BALANCE, hours_lots=((_D(24) + _DUST, _FULL),))
+    assert credited_hours(over, _D(0), _HALF) == over.hours_lots
+
+
+def test_less_than_a_day_left_is_still_a_portion() -> None:
+    """Half a day unspent keeps its place, at an unknown ratio."""
+    half_day = replace(_BALANCE, taken_twelfths=_D("23.5"))
+    assert hours_lots(half_day) == ((_HALF, None),)
+
+
+def test_a_credit_below_one_is_added_at_the_ratio_of_its_month() -> None:
+    """Half a day credited to 24 unlabelled ones is a second portion."""
+    assert credited_hours(_BALANCE, _HALF, _FULL) == ((_D(24), None), (_HALF, _FULL))
+
+
+def test_a_credit_at_the_last_ratio_grows_only_the_last_portion() -> None:
+    """The 12 full-time days stay apart from the 12 + 2 at half time."""
+    held = replace(_BALANCE, hours_lots=((_D(12), _FULL), (_D(12), _HALF)))
+    assert credited_hours(held, _D(2), _HALF) == ((_D(12), _FULL), (_D(14), _HALF))
