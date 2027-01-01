@@ -8,8 +8,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 from italian_payroll_engine.compensation.loyalty.rules import LoyaltySettlement
 from italian_payroll_engine.compensation.loyalty.termination.services import (
     closing_award,
@@ -22,12 +28,14 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.context.services import RunContext
 
 _D = Decimal
@@ -45,6 +53,7 @@ def _context(
     *,
     category: WorkerCategory = WorkerCategory.IMPIEGATO,
     already_closed: bool = False,
+    repository: BundledKnowledgeRepository | None = None,
 ) -> RunContext:
     """Resolve a termination context with or without a closed regular run.
 
@@ -74,9 +83,75 @@ def _context(
             roles=frozenset(),
             run=PayrollRun(run_kind=RunKind.TERMINATION, year=2026, month=month),
         ),
-        bundled_repository(),
+        repository if repository is not None else bundled_repository(),
         bundled_policies(),
     )
+
+
+class _HourlyAwardTable(BundledKnowledgeRepository):
+    """A controlled agreement whose hourly divisor table has a gap on 31 March."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Load the agreement with a controlled general hourly divisor.
+
+        Returns:
+            The agreement with a divisor known at competence but not at closing.
+        """
+        contract = super().load_ccnl(ccnl_id)
+        divisor = TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=date(2026, 1, 1), valid_until=_MARCH_END, value=_D(174)
+                ),
+                ValidityPeriod(
+                    valid_from=_MARCH_END,
+                    valid_until=None,
+                    gap_kind=SalaryGapKind.MISSING,
+                ),
+            )
+        )
+        return contract.model_copy(
+            update={
+                "parameters": contract.parameters.model_copy(
+                    update={"hourly_divisor": divisor}
+                ),
+            }
+        )
+
+
+@pytest.mark.parametrize("early", [True, False])
+def test_a_closing_award_cannot_invent_an_unknown_hourly_rate(*, early: bool) -> None:
+    """An otherwise vested hourly closing award needs the divisor on the last day."""
+    cause = TerminationCause.DEATH if early else TerminationCause.DISMISSAL
+    hire = date(2001, 4, 15) if early else date(2000, 9, 15)
+    period = EmploymentPeriod(
+        hire,
+        _MARCH_END,
+        ended_by=cause,
+        disciplinary_dismissal=None if early else False,
+    )
+    ctx = _context(
+        _SUGAR,
+        "6",
+        period,
+        3,
+        category=WorkerCategory.OPERAIO,
+        repository=_HourlyAwardTable(),
+    )
+    source = ctx.contract.ccnl.parameters.loyalty_premium
+    assert source is not None
+    facts = source.model_dump()
+    if not early:
+        facts.update(recurrence="annual", dismissal_pro_rata=True, early_hours={})
+    known = LoyaltyPremium.model_validate(facts)
+    missing = LoyaltyPremium.model_validate({**facts, "hourly_divisor": None})
+
+    paid = closing_award(ctx, known, period)
+    # Sugar level 6 monthly normal pay is 1,796.08. Punto 25 gives 8 hours
+    # per full year; the controlled annual clause instead gives six twelfths
+    # of 200 hours at the same rate (the full award rounds to 2,064.46).
+    assert paid.amount == _D("1981.88" if early else "1032.23")
+    assert closing_award(ctx, missing, period) == LoyaltySettlement()
 
 
 def _close(ctx: RunContext) -> LoyaltySettlement:
