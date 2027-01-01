@@ -4,7 +4,7 @@ Un **CCNL** (*Contratto Collettivo Nazionale di Lavoro*) regola il rapporto di l
 
 ## Fondamento costituzionale { #constitutional-basis }
 
-L'art. 39 della Costituzione garantisce la libertà sindacale a lavoratori e datori di lavoro. Permette ai sindacati registrati di stipulare accordi con effetto *erga omnes*. Nella pratica la registrazione non viene usata: la legge non estende formalmente un CCNL a tutti i lavoratori del settore. I giudici applicano però minimi e condizioni essenziali del principale CCNL di settore a chi svolge quel lavoro, anche se il datore di lavoro non è associato ai firmatari. Ne deriva un'applicazione *di fatto* generale.
+L'art. 39 della Costituzione garantisce la libertà sindacale a lavoratori e datori di lavoro. Permette ai sindacati registrati di stipulare accordi con effetto *erga omnes*, cioè validi per tutti i lavoratori della categoria. Nella pratica la registrazione non viene usata: la legge non estende formalmente un CCNL a tutti i lavoratori del settore. I giudici applicano però minimi e condizioni essenziali del principale CCNL di settore a chi svolge quel lavoro, anche se il datore di lavoro non è associato ai firmatari. Ne deriva un'applicazione *di fatto* generale.
 
 ## Chi firma un CCNL { #who-signs-a-ccnl }
 
@@ -26,7 +26,7 @@ Ogni CCNL definisce le attività economiche e le mansioni a cui si applica. Un d
 
 ## Durata e rinnovo { #lifecycle }
 
-Un CCNL dura di norma un **triennio contrattuale**. Alla scadenza entra in *vacanza contrattuale*: restano le condizioni concordate, ma non scattano nuovi aumenti. Il rinnovo dipende dall'inflazione, di solito l'IPCA al netto dell'energia, e dall'economia del settore. Gli aumenti retributivi sono quasi sempre suddivisi in tranche con date di decorrenza distinte.
+Un CCNL dura di norma un **triennio contrattuale**. Alla scadenza entra in *vacanza contrattuale*: restano le condizioni concordate, ma non scattano nuovi aumenti. Il rinnovo dipende dall'inflazione, di solito misurata con l'IPCA (un indice europeo dei prezzi al consumo) senza i prodotti energetici, e dall'economia del settore. Gli aumenti di paga sono quasi sempre divisi in quote (tranche) che partono in date diverse.
 
 ## Gerarchia delle fonti { #hierarchy-of-sources }
 

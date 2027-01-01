@@ -1,6 +1,6 @@
 # Contributi del pubblico impiego
 
-Vuoi indicare quale trattamento di fine servizio o fine rapporto si applica al dipendente? Passa il regime del rapporto. Qui il TFR matura presso l’INPS, non presso il datore.
+Alla fine del lavoro un dipendente pubblico riceve il **TFS** (trattamento di fine servizio) oppure il **TFR** (trattamento di fine rapporto). Indica al motore quale si applica. Nell’esempio si applica il TFR che matura presso l’INPS, non presso il datore.
 
 ```python
 from italian_payroll_engine.inputs import PublicEndOfService
@@ -17,19 +17,19 @@ tfr_inps
 
 ## Fondo pensionistico e fine servizio
 
-Il [CCNL](../contracts/register/index.md) indica il fondo pensionistico della Gestione Dipendenti Pubblici in `meta.public_pension_fund`: CTPS per lo Stato (8.80% lavoratore, 24.20% datore), CPDEL per enti locali e sanità, CPS per medici e veterinari della sanità (8.85% e 23.80%).
+Il [CCNL](../contracts/register/index.md) indica il fondo pensionistico della Gestione Dipendenti Pubblici in `meta.public_pension_fund`: CTPS per lo Stato (8.80% lavoratore, 24.20% datore), CPDEL per enti locali e sanità, CPS per medici e veterinari della sanità. Per CPDEL e CPS le aliquote sono 8.85% (lavoratore) e 23.80% (datore).
 
-La contribuzione di fine servizio usa l'80% della retribuzione: ENPAS per lo Stato, senza tredicesima, INADEL negli altri casi, con tredicesima. Imposta `Employment.public_end_of_service`:
+I contributi per la fine del servizio si calcolano sull'80% della retribuzione. Il motore distingue due gestioni: ENPAS per lo Stato, senza tredicesima, e INADEL negli altri casi, con tredicesima. Imposta `Employment.public_end_of_service`:
 
 | Valore | Cosa succede |
 |---|---|
 | `tfs` | Il lavoratore versa 2.50%; l'amministrazione 7.10% (ENPAS) o 3.60% (INADEL). Non matura TFR. |
-| `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. L'INPS matura il TFR figurativamente, l'esecuzione non lo registra. |
+| `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. Il TFR matura presso l'INPS come valore figurativo (senza versamenti in quel momento) e il calcolo non lo registra. |
 | `tfr_employer` | Enti pubblici non economici ed enti di ricerca maturano il TFR direttamente e non versano nulla alla Gestione. |
 
-Per un’assenza tutelata a retribuzione ridotta si conserva la retribuzione virtuale intera nella base comune, nel contributo dell’amministrazione e nella riduzione del lordo, che non può superare la paga disponibile. Il messaggio INPS 2968 del 27 luglio 2020, sul congedo parentale a retribuzione ridotta, specifica «l’imponibile determinato dalla retribuzione “virtuale” intera e il relativo contributo». Un’assenza non utile al TFR toglie invece la propria retribuzione dalla base. Gli elementi utili solo al TFR si escludono dalla base comune per la sola parte rimasta.
+Durante un’assenza tutelata a paga ridotta si usa ancora la retribuzione virtuale intera (la paga che spetterebbe senza assenza) nella base comune dei contributi, nel contributo dell’amministrazione e nella riduzione del lordo, che non può superare la paga disponibile. Il messaggio INPS 2968 del 27 luglio 2020, sul congedo parentale a retribuzione ridotta, specifica «l’imponibile determinato dalla retribuzione “virtuale” intera e il relativo contributo». Un’assenza non utile al TFR toglie invece la propria retribuzione dalla base. Gli elementi utili solo al TFR si escludono dalla base comune per la sola parte rimasta.
 
-Con tempo determinato o iscrizione a Perseo Sirio o Espero si applica il TFR: `tfs` produce `InvalidInputError`. Se lasci `None`, i contributi di fine servizio restano fuori e compare `public_end_of_service_unknown`.
+Per chi è a tempo determinato o iscritto a Perseo Sirio o Espero (fondi pensione dei dipendenti pubblici) si applica il TFR: `tfs` produce `InvalidInputError`. Se lasci `None`, i contributi di fine servizio restano fuori e compare `public_end_of_service_unknown`.
 
 ## Altri contributi
 
