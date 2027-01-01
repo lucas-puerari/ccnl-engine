@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.events import NoticeIndemnityEvent
@@ -23,6 +24,7 @@ from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.protection.rules import (
     PROBATION,
     after_maternity,
+    halved_housed_notice,
     housed_notice,
     in_probation,
     nil_reason,
@@ -136,13 +138,26 @@ def test_the_roles_are_asked_within_the_probation_alone() -> None:
     assert not probation_role_unknown(_ACT, _domestic(roles=None))
 
 
-def test_the_three_days_run_from_the_day_after_the_act() -> None:
-    """Received on 10 March: 11, 12 and 13 March."""
-    terms = _domestic(probation_until=_DAY, roles=frozenset({_ROLE}))
-    period = probation_period(_ACT, terms, _D)
+@pytest.mark.parametrize(
+    ("received", "first", "last"),
+    [
+        (_DAY, date(2026, 3, 11), date(2026, 3, 13)),
+        (date(2026, 12, 24), date(2026, 12, 25), date(2026, 12, 27)),
+    ],
+)
+def test_the_three_days_run_from_the_day_after_the_act(
+    received: date, first: date, last: date
+) -> None:
+    """Three calendar days include Christmas and the weekend."""
+    terms = _domestic(
+        probation_until=received,
+        roles=frozenset({_ROLE}),
+        holidays=load_national_holidays(),
+    )
+    period = probation_period(NoticeIndemnityEvent(received), terms, _D)
 
     assert period is not None
-    assert (period.first_day, period.last_day) == (date(2026, 3, 11), date(2026, 3, 13))
+    assert (period.first_day, period.last_day) == (first, last)
     assert period.band.days == 3
     assert probation_period(_ACT, _domestic(), _D) is None
     for rules in (None, _rules("poste-italiane-k700")):
@@ -193,6 +208,20 @@ def test_a_housed_worker_reads_the_bands_of_the_dwelling() -> None:
     assert housed_notice(portieri, lodging) is portieri
 
 
+def test_halved_housed_notice_keeps_whole_days() -> None:
+    """Synthetic odd bands of 31 and 61 days give 15 and 30 whole days."""
+    rules = _rules()
+    bands = tuple(
+        b.model_copy(update={"days": d})
+        for b, d in zip(rules.housed_bands, (31, 61), strict=True)
+    )
+    housed = rules.model_copy(update={"bands": bands, "housed_bands": bands})
+    assert tuple(b.days for b in present(halved_housed_notice(housed)).bands) == (
+        15,
+        30,
+    )
+
+
 def test_the_housed_bands_are_checked_like_the_others() -> None:
     """Bands of the dwelling that end with a ceiling are refused."""
     rules = _rules()
@@ -237,7 +266,7 @@ def test_a_protected_resignation_names_both_amounts(just_cause: bool | None) -> 
     )
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.cause is IssueCause.RULE
-    assert not issue.blocks
+    assert issue.blocks is False
 
 
 @pytest.mark.parametrize(

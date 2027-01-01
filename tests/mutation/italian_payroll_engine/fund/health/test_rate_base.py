@@ -6,12 +6,18 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock, call
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.fund.health.rules import _fund_minimum, fund_rate_base
+from italian_payroll_engine.fund.health import rules
+from italian_payroll_engine.fund.health.rules import (
+    _fund_minimum,
+    _opted_in,
+    fund_rate_base,
+)
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -79,8 +85,18 @@ def test_the_element_reads_no_ratei() -> None:
     assert fund_rate_base(_leaving(3, "1"), fund, ratei=False) == Decimal("1700.00")
 
 
-def test_the_floor_reads_the_full_time_hourly_elements() -> None:
+def test_the_floor_reads_the_full_time_hourly_elements(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Sanedil, 100 hours: (1,307.31 + 516.43) / 173 x 120, nothing else."""
+    ccnl = load_ccnl("edilizia-ance")
+    day = date(2026, 3, 1)
+    level = ccnl.levels[0]
+    roles = frozenset({"shift"})
+    profit = Mock(side_effect=lambda chain, *_: chain)
+    minimum = Mock(wraps=_fund_minimum)
+    monkeypatch.setattr(rules, "with_contractual_profit", profit)
+    monkeypatch.setattr(rules, "_fund_minimum", minimum)
     ctx = SimpleNamespace(
         chain=_chain("755.67", "298.51"),
         full_time_chain=_chain("1307.31", "516.43"),
@@ -89,14 +105,23 @@ def test_the_floor_reads_the_full_time_hourly_elements() -> None:
             hourly=SimpleNamespace(hours=Decimal(100), holiday_hours=None)
         ),
         contract=SimpleNamespace(
-            ccnl=load_ccnl("edilizia-ance"),
-            tctx=SimpleNamespace(competence=date(2026, 3, 1)),
+            ccnl=ccnl, level=level, tctx=SimpleNamespace(competence=day)
         ),
+        request=SimpleNamespace(roles=roles),
     )
-    base = fund_rate_base(
-        cast("RunContext", ctx), _fund("edilizia-ance", "sanedil"), ratei=True
+    fund = _fund("edilizia-ance", "sanedil").model_copy(
+        update={"rate_individual": True}
     )
+    base = fund_rate_base(cast("RunContext", ctx), fund, ratei=True)
     assert base == Decimal("1823.74") / 173 * 120
+    assert minimum.call_args_list == [
+        call(ctx, fund, Decimal("755.67")),
+        call(ctx, fund, Decimal("1307.31")),
+    ]
+    assert profit.call_args_list == [
+        call(ctx.chain, ccnl, level.code, roles, day),
+        call(ctx.full_time_chain, ccnl, level.code, roles, day),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -181,3 +206,33 @@ def test_the_listed_pay() -> None:
     assert base(regular, 0) == Decimal(3840)
     assert base(thirteenth, 3) == Decimal(1600)
     assert base(thirteenth, 3, twelve) == Decimal(1280)
+
+
+def test_monthly_pay_includes_supplements_paid_by_the_hour(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """€1,200 + €50 + €40 + €25 of hourly supplements gives €1,315."""
+    monkeypatch.setattr(
+        rules, "run_percentages", lambda _: (SimpleNamespace(amount=Decimal(25)),)
+    )
+    fund = _fund("logistica-trasporto-confetra", "fasc").model_copy(
+        update={"rate_base": "monthly_pay"}
+    )
+    assert fund_rate_base(
+        _whole_month(RunKind.REGULAR, 0), fund, ratei=False
+    ) == Decimal(1315)
+
+
+def test_an_unstated_choice_keeps_a_default_opt_in_fund() -> None:
+    """On the first choice day, this fund retains workers by default."""
+    fund = _fund("alimentari-federalimentare", "fasa").model_copy(
+        update={"default_opt_in": True}
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(fund_opt_ins=None),
+            contract=SimpleNamespace(tctx=SimpleNamespace(competence=date(2029, 6, 1))),
+        ),
+    )
+    assert _opted_in(fund, ctx) is True

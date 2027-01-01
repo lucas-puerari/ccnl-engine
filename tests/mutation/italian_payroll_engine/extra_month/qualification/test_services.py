@@ -132,6 +132,7 @@ def test_payment_on_last_day_does_not_settle_the_old_window_again() -> None:
         ended_on=date(_YEAR, 7, 31),
     )
     assert thirteenth.fraction == Decimal(7) / 12
+    assert termination_settlements(calendar, period, frozenset()) == result
 
 
 def test_run_deducts_a_whole_unpaid_day_under_the_hotel_clause() -> None:

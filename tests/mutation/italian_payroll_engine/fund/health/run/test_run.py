@@ -75,6 +75,8 @@ def test_fondo_est_shares_are_not_repeated_in_an_adjustment() -> None:
     regular = engine.calculate_period(january)
     shares = {"er": Decimal(13), "solidarity": Decimal("1.30"), "emp": Decimal(2)}
     assert _est(regular) == shares
+    (decision,) = (d for d in regular.decisions if d.inputs.get("fund") == "fondo_est")
+    assert (decision.reason_code, decision.amount) == ("fund_paid", Decimal("16.30"))
     opened = replace(january, opening_state=regular.closing_state)
     adjustment = replace(opened, run=PayrollRun.adjustment(2026, 1))
     adjusted = engine.calculate_period(adjustment)
