@@ -14,16 +14,6 @@ from italian_payroll_engine.provenance.source.rule.models import (
 )
 
 
-def test_unsourced_destination_reports_structured_context() -> None:
-    """An admitted destination without a schedule identifies the missing rule."""
-    ccnl = load_ccnl("farmacie-municipalizzate-assofarm")
-    with pytest.raises(OutOfScopeError) as caught:
-        select_track(ccnl, ccnl.level_by_code("2"), Apprentice(0))
-    assert caught.value.reason == "schedule_not_sourced"
-    assert caught.value.feature == "apprenticeship"
-    assert caught.value.ruleset == "farmacie-municipalizzate-assofarm"
-
-
 def test_destination_outside_unsourced_list_has_no_track() -> None:
     """A destination not admitted by the article has the no-track reason."""
     ccnl = load_ccnl("farmacie-municipalizzate-assofarm")
@@ -48,6 +38,9 @@ def test_unsourced_destination_reports_source_and_missing_data() -> None:
         f"sourced: {missing}"
     )
     assert caught.value.remediation == f"Acquire the missing data: {missing}"
+    assert caught.value.reason == "schedule_not_sourced"
+    assert caught.value.feature == "apprenticeship"
+    assert caught.value.ruleset == "farmacie-municipalizzate-assofarm"
 
 
 def test_unsourced_destination_without_location_is_refused() -> None:

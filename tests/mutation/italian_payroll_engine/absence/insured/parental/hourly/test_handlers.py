@@ -76,31 +76,6 @@ def _leave(
     )
 
 
-def test_collective_hourly_supplement_and_statutory_only() -> None:
-    """Two four-hour days are one day: 2400/30 + 2*2400/360 = 93.3333.
-
-    With 14 monthly payments, INPS pays 28.00 at 30% and an 80% rule
-    adds 46.67. Without a top-up, 13 payments give INPS 26.00 only.
-    """
-    leave = HourlyParentalLeaveEvent(
-        (
-            LeaveHours(date(2026, 3, 2), Decimal(4)),
-            LeaveHours(date(2026, 3, 3), Decimal(4)),
-        ),
-        date(2022, 6, 1),
-        ParentalLeaveTaken(0, 0, 0),
-        Decimal(8),
-        parental_base_pay=InpsSicknessBase(Decimal(2400), Decimal(0)),
-        topped_up_days_before=Decimal(0),
-    )
-    topped = _amounts(_run(leave, ccnl_id="autorimesse-ic35", level_code="C4"))
-    plain = _amounts(_run(leave))
-    assert topped["maternity_item"] == ("inps", Decimal("28.00"))
-    assert plain["maternity_item"] == ("inps", Decimal("26.00"))
-    assert topped["absence_integration_item"] == ("intg", Decimal("46.67"))
-    assert "absence_integration_item" not in plain
-
-
 @pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_half_day_remaining_under_collective_cap() -> None:
     """With 89.5 of 90 days used, two four-hour days yield one half-day.
@@ -132,13 +107,6 @@ def test_half_day_remaining_under_collective_cap() -> None:
         Decimal("0.3"),
         cast("MonthPay", SimpleNamespace(monthly=Decimal(2400))),
     ) == (Decimal("8.67"), Decimal("0.5"))
-
-
-def test_missing_collective_history_does_not_post_a_supplement() -> None:
-    """Without the prior supplemented-day count, no 80% top-up is posted."""
-    result = _run(_leave(2, 3), ccnl_id="autorimesse-ic35", level_code="C4")
-    assert "absence_integration_item" not in _amounts(result)
-    assert "parental_top_up_history_unknown" in {issue.code for issue in result.issues}
 
 
 def test_standard_only_supplement_excludes_single_parent() -> None:
@@ -280,7 +248,12 @@ def _parental_decision(result: PeriodResult) -> CalculationDecision:
 
 
 def test_the_collective_top_up_closes_the_rule_gap() -> None:
-    """Autorimesse: INPS 28.00 plus the 46.67 top-up; no CCNL rule gap."""
+    """Autorimesse: INPS 28.00 plus the 46.67 top-up; no CCNL rule gap.
+
+    Two four-hour days are one day: 2400/30 + 2*2400/360 = 93.3333.
+    With 14 monthly payments, INPS pays 28.00 at 30% and an 80% rule
+    adds 46.67. Without a top-up, 13 payments give INPS 26.00 only.
+    """
     leave = HourlyParentalLeaveEvent(
         (
             LeaveHours(date(2026, 3, 2), Decimal(4)),
@@ -305,6 +278,10 @@ def test_the_collective_top_up_closes_the_rule_gap() -> None:
     assert statutory.reason_code == "statutory_only"
     gap = next(i for i in plain.issues if i.code == NOT_MODELLED)
     assert gap.capability == "parental_leave"
+    assert _amounts(topped)["maternity_item"] == ("inps", Decimal("28.00"))
+    assert _amounts(plain)["maternity_item"] == ("inps", Decimal("26.00"))
+    assert _amounts(topped)["absence_integration_item"] == ("intg", Decimal("46.67"))
+    assert "absence_integration_item" not in _amounts(plain)
 
 
 def test_unknown_history_is_an_incomplete_fact_issue() -> None:
@@ -323,6 +300,7 @@ def test_unknown_history_is_an_incomplete_fact_issue() -> None:
     )
     assert _parental_decision(result).inputs["integration"] == Decimal(0)
     assert NOT_MODELLED not in {i.code for i in result.issues}
+    assert "absence_integration_item" not in _amounts(result)
 
 
 @pytest.mark.parametrize(

@@ -148,6 +148,12 @@ def test_imported_ratei_name_the_absences_of_the_earlier_months() -> None:
     assert {(d.status, d.reason_code) for d in ratei} == {
         ("provisional", "termination_window_absences_unknown")
     }
+    issue = _issue(november, "termination_window_absences_unknown")
+    assert issue.capability == "base_salary"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.message.startswith(
+        "the ratei liquidated at the termination count the absences of this run"
+    )
 
 
 def test_an_employment_of_one_month_has_no_earlier_absences() -> None:
@@ -205,18 +211,6 @@ def test_the_residual_issue_names_its_extra_month_and_blocks() -> None:
     assert issue.capability == "base_salary"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.message.startswith("a thirteenth run closed earlier in the window")
-
-
-def test_the_absences_issue_is_provisional_on_the_base_salary() -> None:
-    """The earlier months of the window may hold absences the state lacks."""
-    november = _run(_LEAVER, PayrollRun.regular(2026, 11), _imported())
-    issue = _issue(november, "termination_window_absences_unknown")
-
-    assert issue.capability == "base_salary"
-    assert issue.status is CalculationStatus.PROVISIONAL
-    assert issue.message.startswith(
-        "the ratei liquidated at the termination count the absences of this run"
-    )
 
 
 def test_a_termination_run_pays_the_ratei_its_month_has_not_paid() -> None:

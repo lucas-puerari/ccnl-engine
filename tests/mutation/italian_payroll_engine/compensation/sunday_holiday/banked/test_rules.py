@@ -96,6 +96,11 @@ def test_the_days_banked(
 
     assert (issue is None) == (listed is None)
     if issue is not None:
+        assert issue.code == REST_DAY_BANKED == "holiday_rest_day_banked"
+        assert issue.capability == "sunday"
+        assert issue.status is CalculationStatus.PROVISIONAL
+        assert issue.cause is IssueCause.CONDITION
+        assert issue.blocks is False
         assert issue.message == (
             f"the CCNL banks a paid day of rest for {listed}, a holiday on the "
             "weekly rest day: the run pays nothing for it and does not credit it; "
@@ -133,18 +138,6 @@ def test_a_sunday_of_rest_is_not_banked_too() -> None:
     ctx = _ctx(11, Weekday.FRIDAY, dates=frozenset({date(2026, 11, 1)}))
 
     assert banked_day_issue(ctx, _clause(), "sunday") is None
-
-
-def test_the_notice_does_not_block() -> None:
-    """A provisional condition of the capability asked."""
-    issue = banked_day_issue(_ctx(5, Weekday.FRIDAY), _clause(), "sunday")
-
-    assert issue is not None
-    assert issue.code == REST_DAY_BANKED == "holiday_rest_day_banked"
-    assert issue.capability == "sunday"
-    assert issue.status is CalculationStatus.PROVISIONAL
-    assert issue.cause is IssueCause.CONDITION
-    assert issue.blocks is False
 
 
 def test_nothing_without_the_clause_or_the_job() -> None:

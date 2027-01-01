@@ -257,15 +257,13 @@ def test_heating_substitute_is_not_paid_out_of_the_period() -> None:
 
 
 def test_heating_substitute_without_months_is_a_notice() -> None:
-    """Unheated lodging, no months: nothing paid, a notice."""
+    """Unheated lodging, no months: nothing paid, a notice.
+
+    Only the fringe notice names the fringe benefit; the amounts the salary.
+    """
     result = _run("A2", replace(_STATED, heating=LodgingHeating.SUBSTITUTE))
     assert _cash(result) == {}
     assert _notice_codes(result) == {"service_lodging_heating_months_unstated"}
-
-
-def test_the_amount_notices_name_the_base_salary() -> None:
-    """Only the fringe notice names the fringe benefit; the amounts the salary."""
-    result = _run("A2", replace(_STATED, heating=LodgingHeating.SUBSTITUTE))
     capabilities = {n.capability for n in result.notices if n.fact == "service_lodging"}
     assert capabilities == {"base_salary"}
 

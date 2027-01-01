@@ -128,6 +128,10 @@ def test_a_leave_without_ccnl_rules_pays_inps_alone() -> None:
     assert "insured_absence_ccnl_not_modelled" in {i.code for i in result.issues}
     (decision,) = (d for d in result.decisions if d.capability == "maternity_leave")
     assert decision.source is None
+    (issue,) = (
+        i for i in result.issues if i.code == "insured_absence_ccnl_not_modelled"
+    )
+    assert issue.capability == "maternity_leave"
 
 
 def test_a_ccnl_without_a_ruleset_is_named_by_its_id_and_year() -> None:
@@ -148,20 +152,14 @@ def test_an_injury_without_ccnl_rules_is_paid_by_inail_itself() -> None:
     assert _decision_of(result, "workplace_injury") == ("provisional", Decimal(0))
 
 
-@pytest.mark.parametrize(
-    ("event", "capability"),
-    [(_LEAVE, "maternity_leave"), (_INJURY, "workplace_injury")],
-)
-def test_the_missing_ccnl_rules_are_named_by_their_capability(
-    event: WorkEvent, capability: str
-) -> None:
-    """The issue is of the leave or of the injury the run paid by law alone."""
-    result = _run(event, engine=PayrollEngine(repository=_NoInsuredRules()))
+def test_the_missing_ccnl_rules_of_an_injury_are_named_by_its_capability() -> None:
+    """The issue is of the injury the run paid by law alone."""
+    result = _run(_INJURY, engine=PayrollEngine(repository=_NoInsuredRules()))
 
     (issue,) = (
         i for i in result.issues if i.code == "insured_absence_ccnl_not_modelled"
     )
-    assert issue.capability == capability
+    assert issue.capability == "workplace_injury"
 
 
 @pytest.mark.parametrize(

@@ -39,15 +39,7 @@ def test_one_accrued_month_uses_ratei_hours() -> None:
     assert result.hours == hours
 
 
-def test_missing_hours_error_identifies_feature() -> None:
-    """Missing hours are reported as an apprenticeship fact."""
-    apprentice = Apprentice(9, programme=ApprenticeshipProgramme.FIRST_LEVEL)
-    with pytest.raises(MissingRequiredFactError) as exc:
-        ratei_apprentice(apprentice, (_one_month(),), "test-ccnl")
-    assert exc.value.feature == "apprenticeship"
-
-
-def test_missing_hours_error_explains_remediation() -> None:
+def test_the_missing_hours_error_names_the_feature_and_the_hours() -> None:
     """The error tells the caller which hours must be supplied."""
     apprentice = Apprentice(9, programme=ApprenticeshipProgramme.FIRST_LEVEL)
     with pytest.raises(MissingRequiredFactError) as exc:
@@ -56,3 +48,4 @@ def test_missing_hours_error_explains_remediation() -> None:
         exc.value.remediation
         == "State Apprentice.ratei_hours: school, company training, work."
     )
+    assert exc.value.feature == "apprenticeship"
