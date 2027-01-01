@@ -71,17 +71,13 @@ def test_half_time_scales_fixed_salary_and_accessory_element() -> None:
 
 
 def test_fundamental_salary_and_accessory_are_separate_items() -> None:
-    """1996 art. 38 p. 89: tabellare is fundamental, award accessory."""
+    """1996 art. 38 p. 89: tabellare is fundamental, award accessory.
+
+    2024 art. 19 cc. 1-4 p. 27: the top-rating increment, 30% of an average
+    award of EUR 300, is an award of EUR 90 that the caller states.
+    """
     result = _run(BonusEvent(date(2026, 3, 10), Decimal(90)))
     assert amounts(result, "base_salary") == [Decimal("2595.74")]
-    assert [d.amount for d in result.decisions if d.capability == "bonus"] == [
-        Decimal(90)
-    ]
-
-
-def test_locally_determined_top_rating_increment() -> None:
-    """2024 art. 19 cc. 1-4 p. 27: 30% of EUR 300 average is EUR 90."""
-    result = _run(BonusEvent(date(2026, 3, 10), Decimal(90)))
     assert [d.amount for d in result.decisions if d.capability == "bonus"] == [
         Decimal(90)
     ]

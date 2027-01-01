@@ -189,7 +189,7 @@ Sotto `src/italian_payroll_engine`, `tests`, `scripts` e `demo` usa per le direc
 
 **Temi di test**, per `tests/knowledge`, `tests/integration`, elencati in `scripts/quality/test_tree/check.py`: `afam`, `boundary`, `earned`, `fasce`, `promotion`.
 
-**Operazioni** in `scripts`: `architecture`, `baseline`, `capability_matrix`, `contract_example`, `contract_page`, `coverage_matrix`, `distribution`, `documentation`, `dossier`, `evidence`, `fiscal`, `label`, `manifest`, `mutation`, `provenance`, `quality`, `readiness`, `reference_case`, `replay`, `review_plan`, `smoke`, `staleness`, `statutory`, `test_tree`, `trust_count`, `validation_matrix`, `validation_packet`.
+**Operazioni** in `scripts`: `architecture`, `baseline`, `capability_matrix`, `contract_example`, `contract_page`, `coverage_matrix`, `distribution`, `documentation`, `dossier`, `duplicate`, `evidence`, `fiscal`, `label`, `manifest`, `mutation`, `provenance`, `quality`, `readiness`, `reference_case`, `replay`, `review_plan`, `smoke`, `staleness`, `statutory`, `test_tree`, `trust_count`, `validation_matrix`, `validation_packet`.
 
 ## Errori da evitare { #anti-patterns }
 

@@ -23,6 +23,8 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import (
     ContributableHours,
+    EmploymentPeriod,
+    LeaveBalance,
     NoPensionFund,
     Permanent,
     WeeklyHours,
@@ -112,6 +114,24 @@ def test_bonus_above_ivs_ceiling_requires_contribution_history() -> None:
     )
     assert decision.reason_code == "required_fact_missing"
     assert decision.amount is None
+
+
+def test_expired_ex_holidays_use_december_pay() -> None:
+    """One day at December 2025 pay: 2715.28 * 13 / 360.
+
+    Hired in January 2022, the worker has the first increment, due after
+    four years, from 2026: the February pay holds it, December's does not.
+    """
+    left = (LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal("88.8"), Decimal(0)),)
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        month=2,
+        employment_period=EmploymentPeriod(date(2022, 1, 1)),
+        opening=fresh_tax_year(2026, leave_balances=left),
+    )
+    assert amounts(result, "seniority_") == [Decimal("49.54")]
+    assert amounts(result, "leave_") == [Decimal("98.05")]
 
 
 def test_sickness_and_absence_exceeding_pay_have_the_sickness_reason() -> None:

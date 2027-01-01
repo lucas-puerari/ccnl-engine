@@ -1162,7 +1162,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_locally_determined_top_rating_increment"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_fundamental_salary_and_accessory_are_separate_items"
       ],
       "remediation": "2019-2021 art. 19 cc. 1-4, p. 27: the local top-rating award of at least 30% of the average is paid from the body-supplied bonus."
     },

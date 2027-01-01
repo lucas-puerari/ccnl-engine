@@ -8,7 +8,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine import Employment
 from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 from tests.knowledge.italian_payroll_engine.support import regular_period
 from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
@@ -18,8 +22,30 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("tessile-smi")
 
 
+def _worker(
+    *,
+    category: WorkerCategory | None = None,
+    roles: frozenset[str] = frozenset(),
+) -> Employment:
+    return Employment(
+        ccnl_id="tessile-smi",
+        level_code="3",
+        category=category,
+        roles=roles,
+        seniority=new_hire(2026),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+
+
 def _run(
-    amount: str | None = None, *, tfr: bool = True, day: date = date(2026, 4, 25)
+    amount: str | None = None,
+    *,
+    tfr: bool = True,
+    day: date = date(2026, 4, 25),
+    employment: Employment | None = None,
 ) -> PeriodResult:
     events = (
         (BonusEvent(day, Decimal(amount), tfr_relevant=tfr),)
@@ -27,8 +53,18 @@ def _run(
         else ()
     )
     return regular_period(
-        ccnl_id="tessile-smi", level_code="3", year=2026, month=day.month, events=events
+        ccnl_id="tessile-smi",
+        level_code="3",
+        year=2026,
+        month=day.month,
+        events=events,
+        employment=employment,
     )
+
+
+def _extra_day_paid(employment: Employment) -> Decimal:
+    paid = _run("85.70", employment=employment)
+    return paid.period_gross - _run(employment=employment).period_gross
 
 
 def test_impiegato_extra_ferie_paid_after_employer_approves_cash() -> None:
@@ -36,13 +72,17 @@ def test_impiegato_extra_ferie_paid_after_employer_approves_cash() -> None:
 
     Only the statutory four-week minimum cannot be bought out during service.
     """
-    assert _run("85.70").period_gross - _run().period_gross == Decimal("85.70")
-    assert tfr_quota(_run("85.70")) > tfr_quota(_run())
+    clerk = _worker(category=WorkerCategory.IMPIEGATO)
+    assert _extra_day_paid(clerk) == Decimal("85.70")
+    assert tfr_quota(_run("85.70", employment=clerk)) > tfr_quota(
+        _run(employment=clerk)
+    )
 
 
 def test_intermedio_extra_ferie_paid_after_employer_approves_cash() -> None:
     """a1 declared reading, R 33: extra day is 8 * 1853.17 / 173 = 85.70."""
-    assert _run("85.70").period_gross - _run().period_gross == Decimal("85.70")
+    intermedio = _worker(roles=frozenset({"intermedio"}))
+    assert _extra_day_paid(intermedio) == Decimal("85.70")
 
 
 def test_repealed_sixth_month_is_not_automatic() -> None:

@@ -57,117 +57,8 @@ def _real_result(
 _OPENING = PeriodState.zero()
 
 
-class TestPayItemPosted:
-    """pay_item_posted: every PayItem must have at least one matching LedgerEntry."""
-
-    def test_no_violation_when_all_items_have_entries(self) -> None:
-        """No pay_item_posted violation when every item has a ledger entry."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        found = [v for v in r.violations if v.invariant_id == "pay_item_posted"]
-        assert found == []
-
-
-class TestEarningContributionExclusive:
-    """earning_contribution_exclusive: no item posts to earnings and contributions."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No earning_contribution_exclusive violation on a real result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v
-            for v in r.violations
-            if v.invariant_id == "earning_contribution_exclusive"
-        ] == []
-
-
-class TestNetIdentity:
-    """net_identity: cash + credits - contributions - taxes = period_net."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No net_identity violation on a real calculate_period result."""
-        result, opening = _real_result()
-        assert reconcile(result, opening).ok
-
-
-class TestIrpefWithheldContinuity:
-    """irpef_withheld_continuity: closing IRPEF delta equals ORDINARY_TAX."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No irpef_withheld_continuity violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "irpef_withheld_continuity"
-        ] == []
-
-
-class TestStateTransition:
-    """Closing state must advance each counter and YTD field correctly."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No counter or YTD violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        codes = {"run_counters_advance", "ytd_continuity"}
-        assert [v for v in r.violations if v.invariant_id in codes] == []
-
-
-class TestEmployerCostIdentity:
-    """employer_cost_identity: earnings + benefits + employer contributions + TFR."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No employer_cost_identity violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "employer_cost_identity"
-        ] == []
-
-
-class TestGrossIdentity:
-    """gross_identity: period_gross must equal the CASH_EARNINGS ledger total."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No gross_identity violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [v for v in r.violations if v.invariant_id == "gross_identity"] == []
-
-
-class TestLedgerEntryUnique:
-    """ledger_entry_unique: all ledger entry IDs within a period must be unique."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No ledger_entry_unique violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "ledger_entry_unique"
-        ] == []
-
-
-class TestGrossNonNegative:
-    """gross_non_negative: period_gross must be non-negative."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No gross_non_negative violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [v for v in r.violations if v.invariant_id == "gross_non_negative"] == []
-
-
 class TestCreditRecoveryBounds:
     """credit_recovery_bounds: trattamento.recovered is in [0, recognized]."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No credit_recovery_bounds violation on a genuine calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "credit_recovery_bounds"
-        ] == []
 
     def test_violation_when_recovered_is_negative(self) -> None:
         """credit_recovery_bounds fires when trattamento.recovered is negative.
@@ -203,53 +94,11 @@ class TestCreditRecoveryBounds:
         assert len(found) == 1
 
 
-class TestSubstituteTaxNonNegative:
-    """substitute_tax_non_negative: every SUBSTITUTE_TAX entry is >= 0."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No substitute_tax_non_negative violation on a real result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "substitute_tax_non_negative"
-        ] == []
-
-
-class TestOrdinaryTaxNonNegative:
-    """ordinary_tax_non_negative: every ORDINARY_TAX entry is >= 0."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No ordinary_tax_non_negative violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v for v in r.violations if v.invariant_id == "ordinary_tax_non_negative"
-        ] == []
-
-
-class TestContributionsNonNegative:
-    """Ordinary employee and employer contributions are never negative."""
-
-    def test_no_violation_on_real_result(self) -> None:
-        """No contribution sign violation on a real calculate_period result."""
-        result, opening = _real_result()
-        r = reconcile(result, opening)
-        assert [
-            v
-            for v in r.violations
-            if v.invariant_id
-            in {
-                "employee_contribution_non_negative",
-                "employer_contribution_non_negative",
-            }
-        ] == []
-
-
 class TestReconcileIntegration:
     """reconcile() aggregates all invariant checks into one result."""
 
     def test_real_result_passes_all_invariants(self) -> None:
-        """A genuine calculate_period result satisfies all 9 invariants."""
+        """A genuine calculate_period result satisfies every invariant."""
         result, opening = _real_result()
         r = reconcile(result, opening)
         assert r.ok, f"Unexpected violations: {r.violations}"

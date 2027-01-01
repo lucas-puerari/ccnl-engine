@@ -1770,7 +1770,7 @@
       "calculation": "suspension_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_custody_still_receives_half_table_indemnity"
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_half_of_sequence_table_during_criminal_case"
       ],
       "remediation": "2024 art. 27(1),(7) PDF pp. 41-42: custody removes ordinary salary but art. 27(7) grants half-table indemnity, EUR 1,439.08 of sequence EUR 2,878.15 in March 2026. The caller reports the custody suspension with the same criminal suspension event; no RIA is assumed."
     },

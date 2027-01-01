@@ -38,8 +38,10 @@ every module on purpose and counts the changes that the tests of `unit/` and
 `mutation/` notice. Those of `integration/` and `knowledge/` are too slow to
 run for every change.
 
-A behaviour of a module is asserted once. Look in `unit/` and in `mutation/`
-before adding a test, and extend the file that is there. Invalid inputs of one
+A behaviour of a module is asserted once:
+`scripts/quality/test_tree/duplicate/check.py` fails on two tests that are copies.
+Look in `unit/` and in `mutation/` before adding a test, and extend the file that
+is there. Invalid inputs of one
 module are one parametrised table: the input, the field and the message of the
 error. Where a unit and a wiring or oracle test of one module would share a
 name, the second takes the suffix `_wiring` or `_oracle`.

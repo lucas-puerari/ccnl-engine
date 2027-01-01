@@ -46,10 +46,9 @@ def test_wood_day_trip_worked_hours() -> None:
 def test_wood_installation_firm_has_no_day_trip_work_premium() -> None:
     """Art. 48(A) p. 46: caller excludes external-installation work hours.
 
-    At EUR 1,639.71 / 174 x 15% for eight hours an ordinary firm
-    pays EUR 11.31; an installation firm supplies zero eligible hours.
+    An ordinary firm's eight hours pay EUR 11.31, as the test above shows;
+    an installation firm supplies zero eligible hours.
     """
-    assert _daily("D", overnight=False, worked_hours=Decimal(8)) == Decimal("11.31")
     assert _daily(
         "D", overnight=False, worked_hours=Decimal(0), travel_hours=Decimal(0)
     ) == Decimal(0)
