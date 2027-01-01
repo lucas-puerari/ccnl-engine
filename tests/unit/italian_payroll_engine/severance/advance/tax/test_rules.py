@@ -25,8 +25,10 @@ from italian_payroll_engine.severance.advance.services import pay_tfr
 from italian_payroll_engine.severance.advance.tax.rules import (
     AccruedTfr,
     AdvanceTax,
+    _gap,
     advance_tax,
 )
+from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
 from italian_payroll_engine.severance.settlement.fund.services import _Fund
 from tests.integration.italian_payroll_engine.severance.advance.test_services import (
     _event,
@@ -144,8 +146,43 @@ def test_a_year_without_rules_withholds_nothing() -> None:
     assert effect.decisions[1].source is None
     (issue,) = effect.issues
     assert "no tax is withheld on it" in issue.message
+    assert issue.blocks
 
 
 def test_a_tax_computed_has_no_issue() -> None:
     """Only a gap raises one."""
     assert tax_issues(AdvanceTax(Decimal(1), Decimal(0))) == ()
+
+
+@pytest.mark.parametrize(
+    ("fund", "advances", "reason", "fact"),
+    [
+        (
+            _Fund(Decimal(1000), None, Decimal(0)),
+            (),
+            "required_fact_missing",
+            "revaluations",
+        ),
+        (
+            _Fund(Decimal(1000), Decimal(0), Decimal(0)),
+            (TfrAdvancePaid(date(2026, 1, 5), Decimal(40)),),
+            "advances_of_year_untaxed",
+            "advances",
+        ),
+    ],
+    ids=["revaluations", "advance_of_the_year_without_tax"],
+)
+def test_a_fact_of_the_fund_or_of_an_advance_stops_the_tax(
+    fund: _Fund,
+    advances: tuple[TfrAdvancePaid, ...],
+    reason: str,
+    fact: str,
+) -> None:
+    """The taxable of the advance cannot be told."""
+    rules = load_tfr_settlement_rules(2026)
+    accrued = AccruedTfr(date(2022, 1, 1), fund, Decimal(100), advances)
+
+    gap = _gap(_context(), accrued, rules)
+
+    assert gap is not None
+    assert (gap.reason, gap.fact) == (reason, fact)
