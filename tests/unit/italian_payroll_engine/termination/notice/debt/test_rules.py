@@ -17,7 +17,6 @@ import pytest
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import TerminationCause
-from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.debt.rules import (
     WITHHELD,
     worker_debt_effect,
@@ -28,6 +27,7 @@ from italian_payroll_engine.termination.notice.resignation.rules import (
 )
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.termination.notice.builders import (
+    hourly_rules,
     notice_of,
     notice_terms_of,
 )
@@ -197,20 +197,12 @@ def test_a_worker_without_a_dwelling_has_one_reading() -> None:
 
 
 def _hourly_terms(pattern: WorkPattern | None) -> NoticeTerms:
-    """Two calendar weeks counted in scheduled hours, from the day after.
+    """Two calendar weeks in scheduled hours, a month of 168 hours.
 
     Returns:
-        The terms, a month of 168 hours.
+        The terms.
     """
-    band = NoticeBand(
-        levels=("D",),
-        causes=(TerminationCause.RESIGNATION,),
-        days=14,
-        scheduled_hours=True,
-    )
-    rules = notice_of("poste-italiane-k700").model_copy(
-        update={"bands": (band,), "starts": "day_after"}
-    )
+    rules = hourly_rules(TerminationCause.RESIGNATION)
     return notice_terms_of(rules=rules, work_pattern=pattern, month_hours=Decimal(168))
 
 

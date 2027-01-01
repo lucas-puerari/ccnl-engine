@@ -19,6 +19,7 @@ from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.services import NoticeTerms
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.event.builders import event_context
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
     from italian_payroll_engine.termination.notice.models import NoticeRules
 
-__all__ = ["handler_context", "notice_of", "notice_terms_of"]
+__all__ = ["handler_context", "hourly_rules", "notice_of", "notice_terms_of"]
 
 
 def notice_of(ccnl_id: str) -> NoticeRules:
@@ -39,9 +40,20 @@ def notice_of(ccnl_id: str) -> NoticeRules:
     return present(present(load_ccnl(ccnl_id).work_rules).notice)
 
 
-def notice_terms_of(
-    ccnl_id: str = "poste-italiane-k700", **changes: object
-) -> NoticeTerms:
+def hourly_rules(cause: TerminationCause) -> NoticeRules:
+    """Return two calendar weeks of notice counted in scheduled hours.
+
+    Returns:
+        The Poste rules with one band of level D for ``cause``, from the day
+        after the act.
+    """
+    band = NoticeBand(levels=("D",), causes=(cause,), days=14, scheduled_hours=True)
+    return notice_of("poste-italiane-k700").model_copy(
+        update={"bands": (band,), "starts": "day_after"}
+    )
+
+
+def notice_terms_of(**changes: object) -> NoticeTerms:
     """Return the terms of a resignation of 2026, with ``changes``.
 
     Returns:
@@ -49,7 +61,7 @@ def notice_terms_of(
         2026 by a resignation without just cause.
     """
     base: dict[str, object] = {
-        "rules": notice_of(ccnl_id),
+        "rules": notice_of("poste-italiane-k700"),
         "level": "D",
         "seniority": SeniorityFact.since(
             date(2025, 1, 1), SenioritySource.EMPLOYER_RECORDS
