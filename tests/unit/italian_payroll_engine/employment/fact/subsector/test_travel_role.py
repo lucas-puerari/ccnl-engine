@@ -59,6 +59,8 @@ def test_unstated_roles_are_a_notice_that_does_not_block() -> None:
     )
     assert issue.status is CalculationStatus.PROVISIONAL
     assert not issue.blocks
+    assert issue.blocks is False
+    assert "(trasporto_merci, trasporto_mobili)" in issue.message
 
 
 @pytest.mark.parametrize(
