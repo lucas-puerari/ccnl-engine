@@ -9,6 +9,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import (
     Jurisdiction,
     get_ccnl,
+    load_ccnl,
     municipalities,
     regions,
     resolve_contract,
@@ -119,3 +120,17 @@ def test_municipalities_are_year_rows_sorted_by_name() -> None:
     )
     assert Jurisdiction("A001", "Abano Terme") in expected
     assert municipalities(2026) == expected
+
+
+def test_a_slug_resolves_its_contract_among_several() -> None:
+    """The exact slug picks the second candidate, not the first."""
+    first = get_ccnl("agenzie-viaggio-fiavet")
+    second = get_ccnl("turismo-federalberghi")
+    assert resolve_contract((first, second), "turismo-federalberghi") == second
+
+
+def test_a_path_to_another_bundled_file_is_not_a_ccnl() -> None:
+    """The family catalog sits under the agreements but is not one of them."""
+    with pytest.raises(UnknownCcnlError) as exc:
+        load_ccnl("family/catalog")
+    assert exc.value.ccnl_id == "family/catalog"
