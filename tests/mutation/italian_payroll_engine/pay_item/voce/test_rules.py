@@ -17,8 +17,10 @@ from italian_payroll_engine.pay_item.facade import (
     OvertimeEarning,
 )
 from italian_payroll_engine.pay_item.voce.rules import (
+    VoceSide,
     VoceUnit,
     measure,
+    side,
     unit,
     unit_rate,
     voce_code,
@@ -117,3 +119,18 @@ def test_a_fixed_allowance_without_a_code_has_no_qualifier() -> None:
     )
 
     assert voce_code(item) == "fixed_allowance_earning"
+
+
+def test_an_absence_is_a_deduction_and_overtime_an_earning() -> None:
+    """The column follows the kind; a kind not listed is an earning."""
+    absence = AbsenceDeduction(
+        item_id="a1",
+        competence_period=_PERIOD,
+        payment_date=_PAID,
+        quantity=Decimal(1),
+        amount=Decimal(100),
+        absence_days=Decimal(1),
+    )
+
+    assert side(absence) is VoceSide.DEDUCTION
+    assert side(_overtime(Decimal(4), Decimal(4), Decimal(100))) is VoceSide.EARNING
