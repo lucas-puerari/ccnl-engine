@@ -61,140 +61,122 @@ def _req(
     )
 
 
-class TestReconcilePassesUnderHypothesis:
-    """reconcile() reports no violations for any structurally valid input."""
+@given(month=_MONTHS)
+@settings(max_examples=12)
+def test_all_months_pass_reconcile(month: int) -> None:
+    """Every calendar month for C3 satisfies all seven reconcile invariants."""
+    opening = PeriodState.zero()
+    result = calculate_period(
+        _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
+    )
+    r = reconcile(result, opening)
+    assert r.ok, f"Month {month}: {r.violations}"
 
-    @given(month=_MONTHS)
-    @settings(max_examples=12)
-    def test_all_months_pass_reconcile(self, month: int) -> None:
-        """Every calendar month for C3 satisfies all seven reconcile invariants."""
-        opening = PeriodState.zero()
-        result = calculate_period(
-            _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
+
+@given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
+@settings(max_examples=30)
+def test_any_irpef_ytd_passes_reconcile(month: int, irpef_ytd: Decimal) -> None:
+    """Any non-negative irpef_withheld_ytd opening value passes reconcile."""
+    opening = PeriodState(cash=TaxCashState(tax=TaxYtd(irpef=irpef_ytd)))
+    result = calculate_period(
+        _req(month=month, irpef_ytd=irpef_ytd),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    r = reconcile(result, opening)
+    assert r.ok, f"Month {month}, ytd={irpef_ytd}: {r.violations}"
+
+
+@given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
+@settings(max_examples=20)
+def test_same_input_same_output(month: int, irpef_ytd: Decimal) -> None:
+    """Two calls with identical inputs produce bit-for-bit identical results."""
+    req = _req(month=month, irpef_ytd=irpef_ytd)
+    first = calculate_period(
+        req, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    second = calculate_period(
+        req, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    assert first.period_gross == second.period_gross
+    assert first.period_net == second.period_net
+    assert first.period_employer_cost == second.period_employer_cost
+    assert first.closing_state == second.closing_state
+
+
+@given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
+@settings(max_examples=30)
+def test_gross_non_negative(month: int, irpef_ytd: Decimal) -> None:
+    """period_gross is always >= 0."""
+    result = calculate_period(
+        _req(month=month, irpef_ytd=irpef_ytd),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert result.period_gross >= Decimal(0)
+
+
+@given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
+@settings(max_examples=30)
+def test_net_non_negative(month: int, irpef_ytd: Decimal) -> None:
+    """period_net is always >= 0 (trattamento integrative can compensate)."""
+    result = calculate_period(
+        _req(month=month, irpef_ytd=irpef_ytd),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert result.period_net >= Decimal(0)
+
+
+@given(month=_MONTHS)
+@settings(max_examples=12)
+def test_all_ledger_entries_survive_json(month: int) -> None:
+    """Every LedgerEntry in every month round-trips through JSON unchanged."""
+    result = calculate_period(
+        _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
+    )
+    for original in result.ledger_entries:
+        restored = LedgerEntry.model_validate_json(original.model_dump_json())
+        assert restored == original
+
+
+@given(month=_MONTHS)
+@settings(max_examples=12)
+def test_closing_state_fields_are_exact_decimal(month: int) -> None:
+    """YTD accumulators in closing_state carry the exact Decimal amounts."""
+    result = calculate_period(
+        _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
+    )
+    irpef_from_ledger = sum(
+        e.amount for e in result.ledger_entries if e.account == AccountKind.ORDINARY_TAX
+    )
+    assert result.closing_state.cash.tax.irpef == irpef_from_ledger
+
+
+@given(month=_MONTHS, months_closed=_MONTHS_CLOSED)
+@settings(max_examples=24)
+def test_gross_ytd_accumulates_correctly(month: int, months_closed: int) -> None:
+    """gross_ytd closing = opening.gross_ytd + CASH_EARNINGS for any month."""
+    opening_gross = Decimal("1000.00") * months_closed
+    opening = PeriodState(
+        cash=TaxCashState(
+            earnings=EarningsYtd(gross=opening_gross),
         )
-        r = reconcile(result, opening)
-        assert r.ok, f"Month {month}: {r.violations}"
-
-    @given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
-    @settings(max_examples=30)
-    def test_any_irpef_ytd_passes_reconcile(
-        self, month: int, irpef_ytd: Decimal
-    ) -> None:
-        """Any non-negative irpef_withheld_ytd opening value passes reconcile."""
-        opening = PeriodState(cash=TaxCashState(tax=TaxYtd(irpef=irpef_ytd)))
-        result = calculate_period(
-            _req(month=month, irpef_ytd=irpef_ytd),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        r = reconcile(result, opening)
-        assert r.ok, f"Month {month}, ytd={irpef_ytd}: {r.violations}"
-
-
-class TestDeterminism:
-    """calculate_period is deterministic for identical inputs."""
-
-    @given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
-    @settings(max_examples=20)
-    def test_same_input_same_output(self, month: int, irpef_ytd: Decimal) -> None:
-        """Two calls with identical inputs produce bit-for-bit identical results."""
-        req = _req(month=month, irpef_ytd=irpef_ytd)
-        first = calculate_period(
-            req, repo=bundled_repository(), resolver=bundled_policies()
-        )
-        second = calculate_period(
-            req, repo=bundled_repository(), resolver=bundled_policies()
-        )
-        assert first.period_gross == second.period_gross
-        assert first.period_net == second.period_net
-        assert first.period_employer_cost == second.period_employer_cost
-        assert first.closing_state == second.closing_state
-
-
-class TestNetNonNegative:
-    """period_net and period_gross are non-negative for any valid opening state."""
-
-    @given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
-    @settings(max_examples=30)
-    def test_gross_non_negative(self, month: int, irpef_ytd: Decimal) -> None:
-        """period_gross is always >= 0."""
-        result = calculate_period(
-            _req(month=month, irpef_ytd=irpef_ytd),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert result.period_gross >= Decimal(0)
-
-    @given(month=_MONTHS, irpef_ytd=_IRPEF_YTD)
-    @settings(max_examples=30)
-    def test_net_non_negative(self, month: int, irpef_ytd: Decimal) -> None:
-        """period_net is always >= 0 (trattamento integrative can compensate)."""
-        result = calculate_period(
-            _req(month=month, irpef_ytd=irpef_ytd),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert result.period_net >= Decimal(0)
-
-
-class TestSerializationLossless:
-    """Pydantic JSON round-trip is lossless for all periods."""
-
-    @given(month=_MONTHS)
-    @settings(max_examples=12)
-    def test_all_ledger_entries_survive_json(self, month: int) -> None:
-        """Every LedgerEntry in every month round-trips through JSON unchanged."""
-        result = calculate_period(
-            _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
-        )
-        for original in result.ledger_entries:
-            restored = LedgerEntry.model_validate_json(original.model_dump_json())
-            assert restored == original
-
-    @given(month=_MONTHS)
-    @settings(max_examples=12)
-    def test_closing_state_fields_are_exact_decimal(self, month: int) -> None:
-        """YTD accumulators in closing_state carry the exact Decimal amounts."""
-        result = calculate_period(
-            _req(month=month), repo=bundled_repository(), resolver=bundled_policies()
-        )
-        irpef_from_ledger = sum(
-            e.amount
-            for e in result.ledger_entries
-            if e.account == AccountKind.ORDINARY_TAX
-        )
-        assert result.closing_state.cash.tax.irpef == irpef_from_ledger
-
-
-class TestOpeningPlusMovementsEqualsClosing:
-    """I11: closing = opening + ledger movements, verified via hypothesis."""
-
-    @given(month=_MONTHS, months_closed=_MONTHS_CLOSED)
-    @settings(max_examples=24)
-    def test_gross_ytd_accumulates_correctly(
-        self, month: int, months_closed: int
-    ) -> None:
-        """gross_ytd closing = opening.gross_ytd + CASH_EARNINGS for any month."""
-        opening_gross = Decimal("1000.00") * months_closed
-        opening = PeriodState(
-            cash=TaxCashState(
-                earnings=EarningsYtd(gross=opening_gross),
-            )
-        )
-        req = PeriodCalculationRequest(
-            employer=EmployerProfile(headcount=Headcount(50)),
-            period_id=PeriodId(year=_YEAR, month=month),
-            payment_date=date(_YEAR, month, 28),
-            ccnl_id=_CCNL,
-            level_code=_LEVEL,
-            opening_state=opening,
-        )
-        result = calculate_period(
-            req, repo=bundled_repository(), resolver=bundled_policies()
-        )
-        cash = sum(
-            e.amount
-            for e in result.ledger_entries
-            if e.account == AccountKind.CASH_EARNINGS
-        )
-        assert result.closing_state.cash.earnings.gross == opening_gross + cash
+    )
+    req = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=_YEAR, month=month),
+        payment_date=date(_YEAR, month, 28),
+        ccnl_id=_CCNL,
+        level_code=_LEVEL,
+        opening_state=opening,
+    )
+    result = calculate_period(
+        req, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    cash = sum(
+        e.amount
+        for e in result.ledger_entries
+        if e.account == AccountKind.CASH_EARNINGS
+    )
+    assert result.closing_state.cash.earnings.gross == opening_gross + cash

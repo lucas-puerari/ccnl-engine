@@ -241,8 +241,14 @@ def test_the_holidays_no_event_holds(events: tuple[object, ...], paid: Decimal) 
 
 @pytest.mark.parametrize(
     ("patron", "paid"),
-    [("12-14", "27.40"), ("12-08", "18.27"), ("12-13", "18.27"), ("11-16", "18.27")],
-    ids=["monday", "a-holiday", "sunday", "another-month"],
+    [
+        ("12-14", "27.40"),
+        ("12-08", "18.27"),
+        ("12-13", "18.27"),
+        ("11-16", "18.27"),
+        ("02-29", "18.27"),
+    ],
+    ids=["monday", "a-holiday", "sunday", "another-month", "no-such-day"],
 )
 def test_the_patron_saint_day(patron: str, paid: str) -> None:
     """A third holiday when it is another working day of the month."""

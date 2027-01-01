@@ -79,7 +79,7 @@ def test_hourly_basis_uses_first_day_without_a_selected_rate() -> None:
 def test_daily_basis_prices_the_actual_and_possible_probation_span(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Seven 7.4-hour weekdays remain payable while probation is unknown."""
+    """Ten calendar days remain payable while probation is unknown."""
     ccnl = load_ccnl("bancari-abi")
     period = EmploymentPeriod(_FIRST, _LAST, TerminationCause.DISMISSAL)
     roles = frozenset({"sample"})
@@ -114,7 +114,10 @@ def test_daily_basis_prices_the_actual_and_possible_probation_span(
         None,
     )
     assert result.proration is not None
-    assert (result.proration.days, result.proration.units) == (7, Decimal("51.8"))
+    assert result.proration.units == Decimal(10)
+    assert result.proration.divisor == Decimal(30)
+    clause = f"{ccnl.ruleset.id}:work_rules.absence_rules.part_month_thirtieths"
+    assert clause in {name for name, _ in result.rules}
 
 
 def test_probation_exit_reads_default_sector_override() -> None:

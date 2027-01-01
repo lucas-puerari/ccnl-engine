@@ -181,6 +181,11 @@ class AbsenceRules(BaseModel):
     "Ai lavoratori che abbiano prestato la loro opera per un periodo
     inferiore ad un mese [...] verrà detratta la retribuzione afferente le
     ore non lavorate"), in place of the hours worked;
+    ``part_month_thirtieths`` the clause under which, with ``by_hourly``, a
+    month the employment covers in part is paid by thirtieths, one a
+    calendar day, because the daily quota of the CCNL is a share of the days of the year
+    (ABI art. 114 c. 15: "1/360 della retribuzione annua per ogni
+    giornata"), while an unpaid absence keeps the hourly quota;
     ``unpaid_day`` independently prices whole working days of unpaid absence
     when verified; insured and partial-month pay continue to use this rule's
     existing fields;
@@ -202,6 +207,7 @@ class AbsenceRules(BaseModel):
     hours: AbsentHours | None = None
     quota_per_absent_day: bool = False
     part_month_less_hours: bool = False
+    part_month_thirtieths: RuleProvenance | None = None
     base_excluded: tuple[str, ...] | None = None
     unpaid_day: tuple[UnpaidDay, ...] = ()
     declared_reading: bool = False
@@ -209,12 +215,18 @@ class AbsenceRules(BaseModel):
     hospital_suspends_vacation: RuleProvenance | None = None
 
     @model_validator(mode="after")
-    def _less_hours_by_the_hour(self) -> Self:
-        if (
-            self.part_month_less_hours
-            and self.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY
-        ):
+    def _part_month_by_the_hour(self) -> Self:
+        by_hour = self.daily_divisor_method is DailyDivisorMethod.BY_HOURLY
+        if self.part_month_less_hours and not by_hour:
             msg = "part_month_less_hours needs the by_hourly method"
+            raise ValueError(msg)
+        if self.part_month_thirtieths is not None and (
+            self.part_month_less_hours or not by_hour
+        ):
+            msg = (
+                "part_month_thirtieths needs the by_hourly method "
+                "and excludes part_month_less_hours"
+            )
             raise ValueError(msg)
         return self
 
