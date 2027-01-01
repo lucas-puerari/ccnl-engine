@@ -107,6 +107,14 @@ def test_severe_disability_one_and_a_half_times() -> None:
     )
 
 
+def test_certified_aids_uses_the_serious_illness_floor() -> None:
+    """Signed ABI art. 66 c. 4, pp. 172-173: 6 x 1.5 months, floored at 12.
+
+    Days 351-360 are still paid: 10 x EUR 100 = EUR 1,000.
+    """
+    assert _ten_days(0, 351, kind=SeriousIllnessKind.AIDS) == Decimal(1000)
+
+
 def test_certified_tuberculosis_uses_the_minimum_and_maximum() -> None:
     """Art. 66(4), pp. 172-173: 150% with bounds of 12 and 30 months.
 

@@ -99,6 +99,23 @@
       "remediation": "Art. 60 cc. 2-3, pp. 153-154: first-year disabled role ensures at least 12/6 days for the areas or exactly 20/12 days for direct quadro hires, by hire semester."
     },
     {
+      "id": "annual_leave_fixed_five_day_week",
+      "institute": "annual_leave",
+      "variant": "fixed_five_day_week",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 10, signed PDF p. 154"
+      },
+      "discriminant": "fixed_five_day_week",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.ferie_week_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_four_day_full_time_uses_five_ferie_days_per_week"
+      ],
+      "remediation": "Art. 60 c. 10, signed PDF p. 154: “il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì”. Full-time four- and six-day schedules count ferie Monday to Friday. State LeaveTakenEvent.quantity in contractual days. Do not apply art. 38 c. 2(a) vertical proration to a compressed full-time week; it still applies to vertical part time."
+    },
+    {
       "id": "annual_leave_part_time_current_rate",
       "institute": "annual_leave",
       "variant": "part_time_current_rate",
@@ -128,9 +145,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_quadro_week_reduces_days_not_the_full_day_rate"
       ],
-      "remediation": "A 3/5 week matures 12 days at 3A1. One residual day in March 2026 pays full-time 2742.34 × 13/360 = EUR 99.03. Horizontal schedules keep the full day count with the reduced daily pay."
+      "remediation": "A 3/5 week matures 12 days at 3A1 and 15.6 for an established quadro. Value residual working days at their full rate for whole-day shifts; horizontal schedules keep the full day count with the reduced daily pay."
     },
     {
       "id": "annual_leave_quadri",
@@ -179,9 +197,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_ferie_credits_the_whole_hiring_month_at_termination"
       ],
-      "remediation": "Art. 60 c. 12: the case tests one whole month at 3A1; a leaver who took more ferie than accrued is not tested."
+      "remediation": "Art. 60 cc. 2 and 12 pp. 153, 155: the hiring month counts in full, even for a 20 March start. A leaver who took more ferie than accrued is not tested here."
     },
     {
       "id": "apprenticeship_training_extension",
@@ -1364,7 +1383,7 @@
       "variant": "ex_holidays",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 81 cc. 1, 4-5, signed PDF pp. 156-157"
+        "section": "Art. 61 cc. 1, 4-5, signed PDF pp. 156-157"
       },
       "discriminant": "ex_holidays",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
@@ -1386,7 +1405,7 @@
       "variant": "ex_holidays_unused",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 81 c. 3, signed PDF p. 156"
+        "section": "Art. 61 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
@@ -1439,7 +1458,7 @@
       "variant": "foc_contribution",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 35 cc. 5-6 and Appendix 10 art. 4 cc. 1, 3, signed PDF pp. 70 and 379-380"
+        "section": "Arts. 35 cc. 5–6, 61 c. 5, 108 c. 9 and Appendix 10 art. 4 cc. 1, 3, signed PDF pp. 70, 157, 256, 379–380"
       },
       "discriminant": "foc_contribution",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.banked_reduction",
@@ -1452,7 +1471,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_36_hour_area_staff_waive_the_first_qualifying_day",
         "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_fixed_term_keeps_the_2026_reduction"
       ],
-      "remediation": "The professional-area bank loses 7.5 hours for 2012-2026 under art. 108 c. 9; the quadro loses one qualifying abolished holiday under art. 61 c. 5. Art. 35 c. 5 separately dates fund financing to 31 March 2026 unless extended. Permanent and apprentice area staff on 36-hour weeks give up one qualifying abolished holiday instead. Art. 108 c. 9 does not distinguish fixed terms: their ordinary 2026 bank also remains 15.5 hours."
+      "remediation": "The professional-area bank loses 7.5 hours for 2012-2026 under art. 108 c. 9; the quadro loses one qualifying abolished holiday under art. 61 c. 5. Art. 35 c. 5 separately dates fund financing to 31 March 2026 unless extended. Permanent and apprentice area staff on 36-hour weeks give up one qualifying abolished holiday instead. Art. 108 c. 9 does not distinguish fixed terms: their ordinary 2026 bank also remains 15.5 hours. The ABI notice of 21 December 2026 suspends the 31 March 2026 terms through 31 January 2027 and says the current contract applies in full. It does not expressly extend the separate 2012–2026 reductions. From January 2027 the professional-area bank is 23 hours on the bank election, and quadri again qualify for all five ex-holidays subject to schedule and pay. Revisit only on an express extension of those reductions."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1838,9 +1857,11 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-full]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_short_night_stated_as_shift_work_pays_half_a_turn[3A1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_night_shift_work_requires_the_service"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
+      "remediation": "State abi_night_short for up to two hours inclusive or abi_night_full for more than two hours between 22 and 6. Use either NightShiftEvent or ShiftWorkEvent, not both for one turn; the employer certifies the tier."
     },
     {
       "id": "night_work_quadri_shift",
@@ -1858,9 +1879,10 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-short]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-full]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_night_shifts_text.py::test_short_night_stated_as_shift_work_pays_half_a_turn[QD2]"
       ],
-      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event. Annex 3 p. 298 covers both professional areas and quadri."
+      "remediation": "Signed art. 96 c. 7 p. 231 applies the same two tiers to quadri. The employer certifies the tier on either NightShiftEvent or ShiftWorkEvent, not both for one turn."
     },
     {
       "id": "on_call_standby",
@@ -1899,6 +1921,21 @@
       "remediation": "Art. 114(2-3), p. 269: first 50 weekday hours banked without cash; worker states yearly preceding hours, EUR 669.12 base for 50 at 3A1."
     },
     {
+      "id": "overtime_claim_deadline",
+      "institute": "overtime",
+      "variant": "claim_deadline",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 17, signed PDF p. 271"
+      },
+      "discriminant": "claim_deadline",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 114 c. 17, signed PDF p. 271: “entro 12 mesi dalla data in cui avrebbe dovuto effettuarsi l’erogazione”. This is the worker’s claim window measured from when payment was due, not a rate or deduction. Resolve timeliness and entitlement before submitting historical overtime for pricing; payroll does not reject or zero an agreed amount based on claim age."
+    },
+    {
       "id": "overtime_final_50_paid",
       "institute": "overtime",
       "variant": "final_50_paid",
@@ -1914,6 +1951,23 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_final_fifty_hours_are_paid_and_cannot_be_banked"
       ],
       "remediation": "Art. 114(4-5), p. 269: hours 101-150 paid, not banked; 50 weekday hours at 3A1 earn EUR 836.41 at 25%."
+    },
+    {
+      "id": "overtime_first_50_election",
+      "institute": "overtime",
+      "variant": "first_50_election",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 4, signed PDF p. 269"
+      },
+      "discriminant": "first_50_election",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bank_share",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_first_overtime_hour_can_be_banked_or_paid"
+      ],
+      "remediation": "Art. 114 c. 4, signed PDF p. 269: “le prime 50 ore danno diritto al recupero”. For additional hours 51–100, certify preceding annual hours and set OvertimeEvent.banked=True for rest (one bank hour per worked hour, no immediate cash), False for pay. Omitted banked defaults to False; the article does not specify a default. Confirm the worker’s choice before sending the event."
     },
     {
       "id": "overtime_next_month_payment",
@@ -2196,6 +2250,21 @@
       "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. At a QD3 scatto absorb only EUR 109.61 - EUR 49.54 = EUR 60.07, the difference from QD2, not the whole QD3 step; employer states the updated balance. Future minimo increases absorb the balance automatically."
     },
     {
+      "id": "relocation_allowance_actual_transfer_expenses",
+      "institute": "relocation_allowance",
+      "variant": "actual_transfer_expenses",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 c. 4(1–2)(a)–(c) and 119 c. 5(1–2)(a)–(c), signed PDF pp. 233–234, 280–281"
+      },
+      "discriminant": "actual_transfer_expenses",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 c. 4(1–2)(a)–(c) and 119 c. 5(1–2)(a)–(c), signed PDF pp. 233–234, 280–281: “il rimborso delle spese effettive per il trasporto del mobilio e dei bagagli e relativa assicurazione”. The employer settles approved receipts for travel (including eligible cohabitants and household help), removal and insurance, and actual irrecoverable old rent (at most one year). These are actual costs, not the settlement diaria, lump sum, or new-rent differential that payroll prices. Do not send them as those allowances."
+    },
+    {
       "id": "relocation_allowance_area_family",
       "institute": "relocation_allowance",
       "variant": "area_family",
@@ -2281,6 +2350,36 @@
       "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto': documented costs after exit, not wages; no per diem."
     },
     {
+      "id": "relocation_allowance_employee_requested_move_expenses",
+      "institute": "relocation_allowance",
+      "variant": "employee_requested_move_expenses",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 c. 13 and 119 c. 14, signed PDF pp. 237, 283"
+      },
+      "discriminant": "employee_requested_move_expenses",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 c. 13 and 119 c. 14, signed PDF pp. 237, 283: “rimborso totale o parziale delle spese effettivamente sostenute”. For a worker-requested move the normal transfer package does not apply; on proven need the employer settles the documented costs in full or in part. This is a receipt settlement, not a diaria or lump sum, and sets no calculated wage amount."
+    },
+    {
+      "id": "relocation_allowance_employer_supplied_housing",
+      "institute": "relocation_allowance",
+      "variant": "employer_supplied_housing",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 cc. 5–7 and 119 c. 10, signed PDF pp. 234–235, 282"
+      },
+      "discriminant": "employer_supplied_housing",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 cc. 5–7 and 119 c. 10, signed PDF pp. 234–235, 282: “fornisce al quadro direttivo l’alloggio nella nuova sede di residenza”. This is a lease or sublease, normally of comparable housing, renewable up to eight years; for areas it can replace the cash rent differential. Do not send that cash allowance if housing replaces it. The article sets no payroll valuation; declare any separately determined taxable benefit as FringeEvent, not as the rent differential."
+    },
+    {
       "id": "relocation_allowance_quadri_family",
       "institute": "relocation_allowance",
       "variant": "quadri_family",
@@ -2347,9 +2446,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-child-and-household-help]"
       ],
-      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; separate moving days from settlement days. Art. 97(4), signed PDF p. 234, applies 60% of the worker’s daily rate to each eligible family member on the moving days. State children as dependent_children and other eligible family members as dependants."
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; separate moving days from settlement days. Signed art. 97 c. 4 p. 234 applies 60% of the worker's daily rate to each eligible family member and to household help who move, for the moving days. State children as dependent_children and other qualifying people, including household help, as dependants."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",
@@ -2532,9 +2632,10 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-5.77]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_four_desk_hours_cover_the_part_timers_whole_four_hour_day"
       ],
-      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
+      "remediation": "Signed art. 38 c. 13 p. 97 and annex 5 pp. 300-301 do not specify the reference day. Use the more favourable own scheduled day; four hours out of four pay EUR 4.22 in profile a busy, versus EUR 2.28 if divided by a 7.4-hour full-time day. Keep the 2/5 floor and the separate duty role. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -2647,7 +2748,7 @@
       "variant": "tourist_branch",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 108 c. 8 and Annex 3, signed PDF pp. 256, 298"
+        "section": "Arts. 96 c. 6, 108 c. 8 and Annex 3, signed PDF pp. 231, 256, 298"
       },
       "discriminant": "tourist_branch",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
@@ -2655,9 +2756,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_a_tourist_branch_consultant_working_on_saturday",
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_saturday_consultancy_cannot_combine_with_late_exit_pay"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_saturday_consultancy_cannot_combine_with_late_exit_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_quadro_can_combine_saturday_consultancy_with_night_turn_pay"
       ],
-      "remediation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a qualifying tourist or retail branch, with a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Do not add shift or art. 109 c. 3 pay. Annex 3 groups the amount with areas and quadri while art. 108 is in the areas chapter; the existing level scope is unchanged."
+      "remediation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a qualifying tourist or retail branch, with a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. The art. 108 c. 8 p. 256 ban on adding shift or art. 109 c. 3 pay applies to areas only; art. 96 c. 6 p. 231 has no such ban for quadri. Art. 96 c. 6, p. 231 grants the Annex 3 allowance per qualifying Saturday actually worked by a quadro."
     },
     {
       "id": "scholarship_dependent_student",
@@ -3267,16 +3369,17 @@
       "variant": "severe_disability",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 66 c. 4, signed PDF p. 173"
+        "section": "Art. 66 c. 4 (AIDS and severe disability), signed PDF pp. 172–173"
       },
       "discriminant": "severe_disability",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times"
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times",
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_certified_aids_uses_the_serious_illness_floor"
       ],
-      "remediation": "Art. 66 c. 4: the caller states the certified disability; the second model has not read the row yet."
+      "remediation": "Art. 66 c. 4, pp. 172–173: state SicknessEpisode.serious_illness_kind=aids or severe_disability as certified. The same 150% period, floored at 12 and capped at 30 months, applies to certified tuberculosis care."
     },
     {
       "id": "sickness_statutory_last_episode",
@@ -3381,6 +3484,23 @@
       "remediation": "Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost."
     },
     {
+      "id": "solidarity_fund_employer_extraordinary_contribution",
+      "institute": "solidarity_fund",
+      "variant": "employer_extraordinary_contribution",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 6 cc. 3, 3-bis, signed PDF p. 322"
+      },
+      "discriminant": "employer_extraordinary_contribution",
+      "rule": "ccnl/bancari-abi:solidarity_fund",
+      "calculation": "bilateral_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_solidarity_text.py::test_extraordinary_contributions_use_the_committee_amounts"
+      ],
+      "remediation": "Annex 10 art. 6 cc. 3, 3-bis, signed PDF p. 322: “il cui ammontare è determinato dal Comitato amministratore”. Submit the Committee’s certified amount as BilateralFundEvent.employer_amount with zero employee_amount when accounted for in the run. The decision covers the extraordinary or integrative cheque and correlated contributions, or the coverage required for eligible generational part-time. No national rate or Committee decision is inferred."
+    },
+    {
       "id": "solidarity_fund_employer_ordinary_contribution",
       "institute": "solidarity_fund",
       "variant": "employer_ordinary_contribution",
@@ -3445,7 +3565,22 @@
         "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[2592.02-16-351.94]",
         "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[1600-10-301.31]"
       ],
-      "remediation": "Use one WageSupportEvent per month with employer-certified eligibility, reference pay, scheduled and unworked hours and the current deduction. Dated ceilings are sourced for 2026 only; work outside the fund claim and direct INPS payments are not calculated."
+      "remediation": "Use one WageSupportEvent per month with employer-certified eligibility, reference pay, scheduled and unworked hours and the current deduction. Dated ceilings are sourced for 2026 only; work outside the fund claim and direct INPS payments are not calculated. Annex 10 art. 9 c. 5, p. 325, separately allocates the excess over the firm/group ceiling to the employer, not the worker."
+    },
+    {
+      "id": "solidarity_fund_ordinary_intervention_above_fund_ceiling",
+      "institute": "solidarity_fund",
+      "variant": "ordinary_intervention_above_fund_ceiling",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 9 c. 5, signed PDF p. 325"
+      },
+      "discriminant": "ordinary_intervention_above_fund_ceiling",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Annex 10 art. 9 c. 5, signed PDF p. 325: “la differenza di erogazione resta a carico del datore di lavoro”. The ceiling in cc. 3–4 is on the enterprise/group’s aggregate ordinary intervention. This clause reallocates the excess to the employer under INPS settlement procedures; it neither reduces the individual Art. 10 benefit nor creates a second employee benefit. The individual advance is covered separately; this engine does not split or settle the firm’s aggregate INPS claim."
     },
     {
       "id": "study_leave_annual_20_hours",
@@ -3528,9 +3663,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_stated_as_holiday_work_pays_only_the_premium"
       ],
-      "remediation": "Art. 117(12): the employer certifies daytime-guardian duty and actually granted compensatory rest; these facts are not checked."
+      "remediation": "Signed arts. 115 c. 3 p. 273 and 117 c. 12 p. 277: certify day guarding and grant compensatory rest separately. Both HolidayWorkEvent and OvertimeEvent can pay the 30% if submitted for the same hours; submit only one."
     },
     {
       "id": "sunday_holiday_holiday_30",
@@ -4313,7 +4449,7 @@
       "variant": "foreign",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 78(8), signed PDF p. 197; annex 7 p. 306"
+        "section": "Art. 78 cc. 1(a)–(c), 8–9, signed PDF pp. 195, 197; Annex 7 p. 306"
       },
       "discriminant": "foreign",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.21; caller TravelAllowanceEvent.daily_amount",
@@ -4322,15 +4458,15 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_foreign_travel_text.py::test_first_foreign_day_after_five_in_the_month"
       ],
-      "remediation": "Once foreign missions exceed five days in the month, the caller certifies payable days and states abroad and daily_amount (at least half the domestic rate). Only for quadri omit the first five days."
+      "remediation": "Once the missions of the month, in Italy and abroad together, exceed five days (c. 8: \"superamento dei 5 giorni di missione nel mese\"), the caller certifies payable days and states abroad and daily_amount (at least half the domestic rate). Only for quadri omit the first five days. Art. 78 c. 1(a)–(c) applies to both domestic and foreign missions: certified actual travel, baggage and assignment expenses remain separate from the diária. Art. 78 c. 9 and its clarification determine short range, without removing reimbursement of actual travel."
     },
     {
       "id": "travel_allowance_italy",
       "institute": "travel_allowance",
       "variant": "italy",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 78 commi 2-4"
+        "document_id": "cnel-221747",
+        "section": "Art. 78 cc. 1(a)–(c), 2–5, 9 and clarification, signed PDF pp. 195–197"
       },
       "discriminant": "italy",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
@@ -4342,7 +4478,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_domestic_mission_receipts_then_diaria[3A1-476.40]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_domestic_mission_receipts_then_diaria[QD1-283.67]"
       ],
-      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67. In a domestic calendar month, count the chronologically supplied non-short-range mission blocks: up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67. In a calendar month, count the chronologically supplied non-short-range mission blocks, those abroad included (c. 2 counts \"giornate di missione nel corso di un mese\" and limits only the refund cap to Italy): up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt. Art. 78 c. 1(a)–(c), p. 195, separately reimburses approved actual travel, baggage and expenses incurred on the assignment. State any certified mileage reimbursement separately as TravelAllowanceEvent.mileage_reimbursement; other actual costs are externally settled, not inferred from board and lodging receipts. Art. 78 c. 9, p. 197, includes exactly 25 km in short range; the clarification excludes multiple same-day moves totalling more than 50 km despite each location being within 25 km. Supply that employer-certified classification rather than a single short-range distance."
     },
     {
       "id": "travel_allowance_italy_city_level",
@@ -4619,6 +4755,21 @@
       "remediation": "Art. 38 c. 11, signed PDF p. 97: \"superiore alla metà dell'orario mensile\". The firm counts the hours of the month in each duty and states the level that prevails, as for full-time staff under art. 99(7); the engine pays that level and does not check the count."
     },
     {
+      "id": "worker_category_permanent_higher_substitution",
+      "institute": "worker_category",
+      "variant": "permanent_higher_substitution",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 106 cc. 1–2, signed PDF p. 252"
+      },
+      "discriminant": "permanent_higher_substitution",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 106 cc. 1–2, signed PDF p. 252: “al livello retributivo corrispondente ai compiti”. This vests the classification, not a second payment. The employer records the resulting Employment.level_code or a dated MonthSegment. Check five months within six with 30 consecutive working days; for a protected absence, check cessation and at least six months, or nine months without cessation for the specified higher-level substitution outside intra-third-area moves. The separate c. 3 row pays the temporary difference."
+    },
+    {
       "id": "worker_category_quadri_branch_staffing",
       "institute": "worker_category",
       "variant": "quadri_branch_staffing",
@@ -4720,6 +4871,21 @@
         "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit"
       ],
       "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
+    },
+    {
+      "id": "working_time_data_centre_shift_break",
+      "institute": "working_time",
+      "variant": "data_centre_shift_break",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 110 c. 4, signed PDF p. 260"
+      },
+      "discriminant": "data_centre_shift_break",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 110 c. 4, signed PDF p. 260: “una pausa di 30 minuti nella giornata”. Roster the break for data-processing shift workers without interrupting service. The clause neither calls it unpaid nor grants additional pay. Leave ordinary contracted pay unchanged; do not turn it into an unpaid AbsenceEvent or subtract it again from already classified OvertimeEvent.hours."
     },
     {
       "id": "working_time_disconnection",

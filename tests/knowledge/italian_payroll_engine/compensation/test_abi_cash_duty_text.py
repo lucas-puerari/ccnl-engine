@@ -6,13 +6,18 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.period.facts.inputs import PeriodFacts
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.inputs import WeeklyHours
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 
 
-def _duty(*days: tuple[str, str] | None, level: str = "3A1") -> Decimal:
+def _duty(
+    *days: tuple[str, str] | None,
+    level: str = "3A1",
+    weekly_hours: WeeklyHours | None = None,
+) -> Decimal:
     """Return cash risk above the identical noncash payroll run.
 
     Returns:
@@ -26,12 +31,21 @@ def _duty(*days: tuple[str, str] | None, level: str = "3A1") -> Decimal:
             for hours, day in (item,)
         )
     )
-    plain = commercio_run(ccnl_id="bancari-abi", level_code=level, facts=facts)
+    full_time = WeeklyHours(Decimal(37)) if weekly_hours is not None else None
+    plain = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code=level,
+        facts=facts,
+        weekly_hours=weekly_hours,
+        full_time_weekly_hours=full_time,
+    )
     assigned = commercio_run(
         ccnl_id="bancari-abi",
         level_code=level,
         facts=facts,
         roles=frozenset({"cash_duty_a_busy"}),
+        weekly_hours=weekly_hours,
+        full_time_weekly_hours=full_time,
     )
     return assigned.period_gross - plain.period_gross
 
@@ -49,6 +63,16 @@ def test_part_time_cash_duty_day(hours: str, expected: str) -> None:
     No desk work: EUR 0, not the minimum.
     """
     assert _duty((hours, "7.5")) == Decimal(expected)
+
+
+def test_four_desk_hours_cover_the_part_timers_whole_four_hour_day() -> None:
+    """Signed ABI CCNL art. 38 c. 13 p. 97 and Annex 5 pp. 300-301.
+
+    At EUR 126.62 monthly, the declared own-day basis gives
+    EUR 126.62 / 30 x max(4/4, 2/5) = EUR 4.22, with no >5h uplift.
+    A 37/5-hour full-time denominator would give EUR 2.28 (4/7.4).
+    """
+    assert _duty(("4", "4"), weekly_hours=WeeklyHours(Decimal(20))) == Decimal("4.22")
 
 
 def test_unified_area_qualifying_duty_uses_the_same_floor() -> None:

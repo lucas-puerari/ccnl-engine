@@ -322,7 +322,8 @@ def test_a_vertical_week_values_its_days_by_their_hours(
     chains = SimpleNamespace(full_stretches=stretches, full_time="whole")
     ctx = SimpleNamespace(request=object(), month_chains=chains)
     read = {"last" if stretches else "whole": _D(1000)}
-    monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _: week)
+    rules = LeaveRules(default_annual_days=_D(20))
+    monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _ctx, _rules: week)
     monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: hours)
     monkeypatch.setattr(_MODULE + "_monthly_pay", lambda _, chain: read[chain])
-    assert _vertical_ferie_pay(cast("RunContext", ctx)) == expected
+    assert _vertical_ferie_pay(cast("RunContext", ctx), rules) == expected

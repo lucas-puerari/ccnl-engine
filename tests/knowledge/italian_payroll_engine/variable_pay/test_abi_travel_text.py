@@ -91,6 +91,37 @@ def test_domestic_mission_counts_prior_long_range_days_only() -> None:
 
 
 @pytest.mark.parametrize(
+    ("abroad", "expected"),
+    [(1, "120.00"), (3, "317.60")],
+    ids=["five-days", "seven-days"],
+)
+def test_the_days_abroad_count_among_the_missions_of_the_month(
+    abroad: int, expected: str
+) -> None:
+    """Art. 78(2, 3, 8): "giorni di missione nel mese", in Italy or abroad.
+
+    Four days in Italy with receipts of 30 a day. With one day abroad the
+    month has five and pays the receipts, 4 x 30 = 120; with three it has
+    seven and pays the diaria, 4 x 79.40 = 317.60. The employer states apart
+    what the days abroad are paid, due only past the fifth.
+    """
+    italy = TravelAllowanceEvent(
+        date(2026, 3, 3), 4, True, "none", documented_expenses=Decimal(30)
+    )
+    foreign = TravelAllowanceEvent(
+        date(2026, 3, 16),
+        abroad,
+        True,
+        "none",
+        abroad=True,
+        daily_amount=Decimal("39.70"),
+    )
+    result = commercio_run(italy, foreign, ccnl_id="bancari-abi", level_code="3A1")
+    items = [item for item in result.pay_items if isinstance(item, TravelAllowanceItem)]
+    assert items[0].amount == Decimal(expected)
+
+
+@pytest.mark.parametrize(
     ("level", "city_population", "daily"),
     [
         ("1e2A", 200001, "69.02"),

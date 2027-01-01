@@ -49,14 +49,15 @@ def test_monthly_rule_applies_only_to_unsettled_domestic_missions(
 
 
 def test_receipt_days_count_only_eligible_prior_days_and_cap_expenses() -> None:
-    """Three counting days leave two receipt days in this three-day block."""
+    """Three days in Italy and one abroad leave one receipt day in this block."""
     event = replace(_DAY, days=3, documented_expenses=Decimal(120))
     short = replace(_DAY, distance_km=Decimal(25), days=4)
-    abroad = replace(_DAY, abroad=True, days=4)
+    abroad = replace(_DAY, abroad=True, days=1)
     previous_month = replace(_DAY, event_date=date(2026, 2, 20), days=4)
     ordinary = replace(_DAY, distance_km=Decimal("25.01"), days=3)
     terms = _terms(previous_month, abroad, short, ordinary, event, ordinary)
-    assert monthly_receipts(event, terms, _RATE) == (2, _RATE)
+    assert monthly_receipts(event, terms, _RATE) == (1, _RATE)
+    assert monthly_receipts(abroad, terms, _RATE) == (0, Decimal(0))
     assert monthly_receipts(short, terms, _RATE) == (4, Decimal(0))
     assert monthly_receipts(ordinary, terms, _RATE) == (3, Decimal(0))
 

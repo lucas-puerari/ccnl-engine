@@ -160,7 +160,38 @@ def test_week_pattern_distinguishes_hours_from_days_worked(
     """Monday alone is one of five days; short hours on all five are not vertical."""
     request = _request(work_pattern=pattern, full_time_week_days=full_days)
     assert _week_hours(request) == tuple(map(_D, hours))
-    assert vertical_week_ratio(request) == ratio
+    assert vertical_week_ratio(request, _RULES) == ratio
+
+
+@pytest.mark.parametrize(
+    ("leave_week", "weekly", "full_time", "expected"),
+    [
+        (5, 37, 37, None),
+        (5, 36, 37, _D("0.8")),
+        (None, 37, 37, _D("0.8")),
+        (5, None, 37, _D("0.8")),
+        (5, 37, None, _D("0.8")),
+    ],
+)
+def test_only_part_time_prorates_a_fixed_leave_week(
+    leave_week: int | None,
+    weekly: int | None,
+    full_time: int | None,
+    expected: Decimal | None,
+) -> None:
+    """Four long days of a full-time week of five are not a vertical part time."""
+    daily = _D(weekly or 32) / 4
+    facts: _RequestFacts = {
+        "full_time_week_days": 5,
+        "work_pattern": WorkPattern(weekday_hours=(*(daily,) * 4, *(_D(0),) * 3)),
+    }
+    if weekly is not None:
+        facts["weekly_hours"] = WeeklyHours(_D(weekly))
+    if full_time is not None:
+        facts["full_time_weekly_hours"] = WeeklyHours(_D(full_time))
+    request = _request(**facts)
+    rules = LeaveRules(default_annual_days=_D(20), ferie_week_days=leave_week)
+    assert vertical_week_ratio(request, rules) == expected
 
 
 def test_idle_month_does_not_count_as_employment_for_accrual() -> None:
