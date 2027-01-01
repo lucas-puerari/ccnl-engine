@@ -111,3 +111,38 @@ def test_a_clause_not_in_the_bundle_is_a_rule_missing(terms: SicknessTerms) -> N
         "sickness episode 'a': the CCNL scales the full-pay and comporto days to "
         "the length of a fixed-term contract, which is not modelled"
     )
+
+
+@pytest.mark.parametrize(
+    ("protection", "caps_term"),
+    [
+        pytest.param(object(), False, id="protection-alone"),
+        pytest.param(None, True, id="paid-period-alone"),
+    ],
+)
+def test_either_clause_of_the_term_asks_for_the_expiry(
+    protection: object, *, caps_term: bool
+) -> None:
+    """A contract with no expiry known is asked for it, whichever the clause."""
+    paid = SimpleNamespace(scale_by_contract=caps_term, term_caps_protection=False)
+    cumulation = SimpleNamespace(
+        scales_term=True,
+        fixed_term_rounded_pay=None,
+        fixed_term_paid_period=paid,
+        fixed_term_protection_provenance=protection,
+        fixed_term_proportion=None,
+    )
+    rules = SimpleNamespace(
+        ccnl=SimpleNamespace(cumulation=cumulation),
+        worker=SimpleNamespace(contract_days=lambda: None),
+    )
+    terms = SicknessTerms(fixed_term=True, rules=cast("SickPayRules", rules))
+
+    (issue,) = fixed_term_issues(_EPISODE, _WITHIN, terms)
+
+    assert (issue.code, issue.fact, issue.capability, issue.status) == (
+        "sickness_contract_months_unknown",
+        "planned_months",
+        "sickness",
+        CalculationStatus.PROVISIONAL,
+    )
