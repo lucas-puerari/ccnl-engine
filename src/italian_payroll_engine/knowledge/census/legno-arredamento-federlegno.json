@@ -132,7 +132,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "Advanced apprenticeship"
+        "section": "Apprendistato di alta formazione e ricerca, PDF p. 45"
       },
       "discriminant": "Above-year duration underclassification two levels then one; 10% internal training, no pay external training.",
       "rule": "ccnl/legno-arredamento-federlegno:apprentice_higher_education_levels_training",
@@ -147,7 +147,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "General apprenticeship"
+        "section": "Apprendistato, norma generale, PDF p. 32"
       },
       "discriminant": "Notice on termination uses apprentice category at termination.",
       "rule": "ccnl/legno-arredamento-federlegno:apprentice_notice_at_current_level",
@@ -162,7 +162,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "General apprenticeship"
+        "section": "Apprendistato, norma generale, PDF p. 31"
       },
       "discriminant": "Prior service with same duties and <=12 month gap counts; accrues seniority increments.",
       "rule": "ccnl/legno-arredamento-federlegno:apprentice_prior_service_seniority",
@@ -224,7 +224,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "Qualification apprenticeship"
+        "section": "Apprendistato per la qualifica e il diploma professionale, PDF p. 40"
       },
       "discriminant": "55/60/65/70 percent by year; in-house training 10%, external training unpaid.",
       "rule": "ccnl/legno-arredamento-federlegno:apprentice_qualification_percent_55_60_65_70",
@@ -1279,7 +1279,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "2017 wage increase"
+        "section": "Aumenti retributivi, PDF p. 46"
       },
       "discriminant": "€35 at parameter 100 from 1 January 2017.",
       "rule": "ccnl/legno-arredamento-federlegno:minimum_increase_35_from",
@@ -3697,7 +3697,7 @@
       "variant": "v_2016",
       "source": {
         "document_id": "filca-legno-2016",
-        "section": "2017 wage table"
+        "section": "Aumenti retributivi, tabella, PDF p. 47"
       },
       "discriminant": "2017 per-category amounts and parameters.",
       "rule": "ccnl/legno-arredamento-federlegno:wage_table_2017_by",

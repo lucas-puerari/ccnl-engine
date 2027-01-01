@@ -1765,7 +1765,7 @@
       "variant": "home_worker_same_purpose_absorption",
       "source": {
         "document_id": "cnel-101877-tessile-pmi",
-        "section": "Protocollo 1, paragraph 6"
+        "section": "Protocollo n. 1 punto 6, PDF p. 257"
       },
       "discriminant": "home_worker_same_purpose_absorption",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",

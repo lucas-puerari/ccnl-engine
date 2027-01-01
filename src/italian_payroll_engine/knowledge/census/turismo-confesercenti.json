@@ -248,7 +248,7 @@
       "variant": "catering_mensa_six_super_fifteen_months",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments classification"
+        "section": "Art. 274, PDF pp. 35-36"
       },
       "discriminant": "catering_mensa_six_super_fifteen_months",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -750,7 +750,7 @@
       "variant": "renewal_agency_september_2026_increase",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Agency pay increases"
+        "section": "Paga base nazionale, PDF p. 92"
       },
       "discriminant": "renewal_agency_september_2026_increase",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -765,7 +765,7 @@
       "variant": "renewal_agency_small_september_2026",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Agency and smaller agency pay tables"
+        "section": "Paga base nazionale, PDF pp. 92-93"
       },
       "discriminant": "renewal_agency_small_september_2026",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -795,7 +795,7 @@
       "variant": "renewal_catering_september_2025",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal catering September 2025"
+        "section": "Paga base nazionale, PDF p. 43"
       },
       "discriminant": "renewal_catering_september_2025",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
@@ -810,7 +810,7 @@
       "variant": "renewal_catering_september_2026",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal catering September 2026"
+        "section": "Paga base nazionale, PDF p. 44"
       },
       "discriminant": "renewal_catering_september_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.ristorazione_collettiva",
@@ -825,7 +825,7 @@
       "variant": "renewal_extra_worker_2026_2027_hourly",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments extra worker rates"
+        "section": "Paga base nazionale, lavoratori extra, PDF p. 51"
       },
       "discriminant": "renewal_extra_worker_2026_2027_hourly",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -840,7 +840,7 @@
       "variant": "renewal_hotel_extra_2026_2027_hourly",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel extra wages"
+        "section": "Art. 155 c. 3, PDF p. 82"
       },
       "discriminant": "renewal_hotel_extra_2026_2027_hourly",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -855,7 +855,7 @@
       "variant": "renewal_hotel_full_2026_2027_table",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel pay table"
+        "section": "Paga base nazionale conglobata, PDF p. 80"
       },
       "discriminant": "renewal_hotel_full_2026_2027_table",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
@@ -870,7 +870,7 @@
       "variant": "renewal_hotel_may_2026_increase",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Fixed term and hotel increases"
+        "section": "Aumenti retributivi mensili, PDF p. 79"
       },
       "discriminant": "renewal_hotel_may_2026_increase",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary",
@@ -885,7 +885,7 @@
       "variant": "renewal_hotel_small_2026_2027_table",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel small pay table"
+        "section": "Paga base nazionale conglobata, c. 2, PDF p. 81"
       },
       "discriminant": "renewal_hotel_small_2026_2027_table",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -900,7 +900,7 @@
       "variant": "renewal_public_establishments_2024_table",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments wages"
+        "section": "Paga base nazionale, PDF p. 39"
       },
       "discriminant": "renewal_public_establishments_2024_table",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
@@ -915,7 +915,7 @@
       "variant": "renewal_public_establishments_december_2027",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public establishments Dec 2027/catering"
+        "section": "Paga base nazionale, PDF pp. 42 e 45"
       },
       "discriminant": "renewal_public_establishments_december_2027",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -930,7 +930,7 @@
       "variant": "renewal_public_establishments_june_2026",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments wages"
+        "section": "Paga base nazionale, PDF p. 40"
       },
       "discriminant": "renewal_public_establishments_june_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
@@ -945,7 +945,7 @@
       "variant": "renewal_public_establishments_june_2027",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public establishments June 2027"
+        "section": "Paga base nazionale, PDF p. 41"
       },
       "discriminant": "renewal_public_establishments_june_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.pubblici_esercizi",
@@ -960,7 +960,7 @@
       "variant": "renewal_public_small_december_2027",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public small employers December 2027"
+        "section": "Paga base nazionale, aziende minori, PDF p. 50"
       },
       "discriminant": "renewal_public_small_december_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
@@ -975,7 +975,7 @@
       "variant": "renewal_public_small_employer_reduction",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public small employers 2024"
+        "section": "Paga base nazionale, aziende minori, PDF p. 46"
       },
       "discriminant": "renewal_public_small_employer_reduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
@@ -990,7 +990,7 @@
       "variant": "renewal_public_small_june_2025",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public small employers June 2025"
+        "section": "Paga base nazionale, aziende minori, PDF p. 47"
       },
       "discriminant": "renewal_public_small_june_2025",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
@@ -1005,7 +1005,7 @@
       "variant": "renewal_public_small_june_2026",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public small employers June 2026"
+        "section": "Paga base nazionale, aziende minori, PDF p. 48"
       },
       "discriminant": "renewal_public_small_june_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
@@ -1020,7 +1020,7 @@
       "variant": "renewal_public_small_june_2027",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Renewal public small employers June 2027"
+        "section": "Paga base nazionale, aziende minori, PDF p. 49"
       },
       "discriminant": "renewal_public_small_june_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#levels[*].base_salary_by_subsector.aziende_minori",
@@ -1158,7 +1158,7 @@
       "variant": "y18_higher_education_apprentice_reference",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 higher-education apprenticeship"
+        "section": "Apprendistato di alta formazione e ricerca, c. 3, PDF p. 22"
       },
       "discriminant": "y18_higher_education_apprentice_reference",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -1203,7 +1203,7 @@
       "variant": "y18_hotel_qualification_apprentice_percentages",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 hotel qualification apprentice"
+        "section": "Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 121"
       },
       "discriminant": "y18_hotel_qualification_apprentice_percentages",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -1218,7 +1218,7 @@
       "variant": "y18_qualification_apprentice_percentages",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 apprendistato qualification pay"
+        "section": "Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 21"
       },
       "discriminant": "y18_qualification_apprentice_percentages",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -1263,7 +1263,7 @@
       "variant": "y18_travel_qualification_apprentice_percentages",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 travel qualifying apprentice pay"
+        "section": "Apprendistato per la qualifica e il diploma professionale, c. 1, PDF p. 81"
       },
       "discriminant": "y18_travel_qualification_apprentice_percentages",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -1278,7 +1278,7 @@
       "variant": "y24_renewal_mensa_six_super_transition",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments classification"
+        "section": "Art. 274, PDF p. 36"
       },
       "discriminant": "y24_renewal_mensa_six_super_transition",
       "rule": "ccnl/turismo-confesercenti:base_salary",
@@ -1293,7 +1293,7 @@
       "variant": "y18_omitted_contribution_substitute_0_60",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 bilateral fund"
+        "section": "Art. 23 c. 3, PDF p. 11"
       },
       "discriminant": "y18_omitted_contribution_substitute_0_60",
       "rule": "ccnl/turismo-confesercenti:bilateral_fund",
@@ -1368,7 +1368,7 @@
       "variant": "y18_hotel_omission_zero_point_six_percent",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 hotel bilateral fund"
+        "section": "Art. 23 c. 3, PDF p. 111"
       },
       "discriminant": "y18_hotel_omission_zero_point_six_percent",
       "rule": "ccnl/turismo-confesercenti:bilateral_funds",
@@ -1458,7 +1458,7 @@
       "variant": "renewal_hotel_2026_meal_lodging_prices",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel board and lodging 2026"
+        "section": "Allegato 1 lett. d), PDF p. 85"
       },
       "discriminant": "renewal_hotel_2026_meal_lodging_prices",
       "rule": "ccnl/turismo-confesercenti:board_lodging",
@@ -1473,7 +1473,7 @@
       "variant": "renewal_hotel_territorial_additional_price",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel board and lodging territorial"
+        "section": "Allegato 1, nota a verbale, PDF p. 86"
       },
       "discriminant": "renewal_hotel_territorial_additional_price",
       "rule": "ccnl/turismo-confesercenti:board_lodging",
@@ -1548,7 +1548,7 @@
       "variant": "renewal_hotel_company_performance",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel/camping performance award"
+        "section": "Premio di risultato, PDF p. 54"
       },
       "discriminant": "renewal_hotel_company_performance",
       "rule": "ccnl/turismo-confesercenti:bonus_pdr",
@@ -1803,7 +1803,7 @@
       "variant": "hotel_twenty_sixths_accrual",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel fourteenth month"
+        "section": "Artt. 225 e 269, PDF p. 84"
       },
       "discriminant": "hotel_twenty_sixths_accrual",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
@@ -1893,7 +1893,7 @@
       "variant": "y18_calendar_thirty_day_accrual",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 fourteenth monthly accrual"
+        "section": "Quattordicesima mensilità, c. 4, PDF p. 62"
       },
       "discriminant": "y18_calendar_thirty_day_accrual",
       "rule": "ccnl/turismo-confesercenti:fourteenth_month",
@@ -2008,7 +2008,7 @@
       "variant": "y18_hotel_omitted_aster_sixteen_euros",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 hotel ASTER substitute"
+        "section": "Art. 163 c. 12, PDF p. 140"
       },
       "discriminant": "y18_hotel_omitted_aster_sixteen_euros",
       "rule": "ccnl/turismo-confesercenti:health_fund",
@@ -2038,7 +2038,7 @@
       "variant": "y18_travel_omitted_aster_sixteen_euros",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 travel ASTER substitute"
+        "section": "Art. 163 c. 12, PDF p. 99"
       },
       "discriminant": "y18_travel_omitted_aster_sixteen_euros",
       "rule": "ccnl/turismo-confesercenti:health_fund",
@@ -2388,7 +2388,7 @@
       "variant": "y18_new_hire_phased_32_68_104_hours",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 phased paid leave hours"
+        "section": "Riduzione orario, PDF p. 63"
       },
       "discriminant": "y18_new_hire_phased_32_68_104_hours",
       "rule": "ccnl/turismo-confesercenti:paid_leave",
@@ -2673,7 +2673,7 @@
       "variant": "renewal_public_establishments_104_beach_108",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments PTO"
+        "section": "Art. 111, PDF p. 37"
       },
       "discriminant": "renewal_public_establishments_104_beach_108",
       "rule": "ccnl/turismo-confesercenti:paid_time_off",
@@ -2688,7 +2688,7 @@
       "variant": "renewal_unused_hours_september_payout",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Public establishments PTO"
+        "section": "Art. 111 c. 12, PDF p. 38"
       },
       "discriminant": "renewal_unused_hours_september_payout",
       "rule": "ccnl/turismo-confesercenti:paid_time_off",
@@ -2793,7 +2793,7 @@
       "variant": "apprenticeship_hours_outside_shift",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 apprentice training"
+        "section": "Art. 59 c. 3, PDF p. 17"
       },
       "discriminant": "apprenticeship_hours_outside_shift",
       "rule": "ccnl/turismo-confesercenti:paid_training",
@@ -2808,7 +2808,7 @@
       "variant": "y18_hotel_outside_shift_training",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 hotel training outside shift"
+        "section": "Art. 59 c. 3, PDF p. 117"
       },
       "discriminant": "y18_hotel_outside_shift_training",
       "rule": "ccnl/turismo-confesercenti:paid_training",
@@ -3097,7 +3097,7 @@
       "variant": "y18_hotel_elastic_thirty_one_point_five",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 hotel elastic variations"
+        "section": "Art. 73 c. 8, PDF p. 125"
       },
       "discriminant": "y18_hotel_elastic_thirty_one_point_five",
       "rule": "ccnl/turismo-confesercenti:part_time_elastic",
@@ -3369,7 +3369,7 @@
       "variant": "y18_six_four_yearly_steps_by_level",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 seniority amounts"
+        "section": "Scatti di anzianità, c. 3, PDF p. 64"
       },
       "discriminant": "y18_six_four_yearly_steps_by_level",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#parameters.seniority_increments_by_subsector.pubblici_esercizi.cadence_change",
@@ -3879,7 +3879,7 @@
       "variant": "y18_motorway_transfer_advance_settlement",
       "source": {
         "document_id": "cnel-90033",
-        "section": "2018 motorway concessions"
+        "section": "Subentro in concessioni autostradali, c. 4, PDF p. 59"
       },
       "discriminant": "y18_motorway_transfer_advance_settlement",
       "rule": "ccnl/turismo-confesercenti:termination_tfr",
@@ -3954,7 +3954,7 @@
       "variant": "hotel_twenty_sixths_accrual",
       "source": {
         "document_id": "cnel-194334",
-        "section": "Hotel thirteenth month"
+        "section": "Artt. 225 e 269, PDF p. 83"
       },
       "discriminant": "hotel_twenty_sixths_accrual",
       "rule": "src/italian_payroll_engine/knowledge/agreement/turismo-confesercenti.json#parameters.accrual_rule",
