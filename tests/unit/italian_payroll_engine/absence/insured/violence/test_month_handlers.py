@@ -7,6 +7,7 @@ months.  Commercio art. 17 adds ninety days.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from unittest.mock import Mock
@@ -30,6 +31,7 @@ from italian_payroll_engine.events import GenderViolenceLeaveEvent, LeaveHours
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.unit.italian_payroll_engine.absence.insured.public.builders import context
 
 _ID = "acconciatura-estetica-confartigianato"
 
@@ -63,6 +65,32 @@ def test_a_closing_deduction_only_adjusts_the_ordinary_employer_target(
         Decimal(173),
         adjustment=Decimal(-10),
     ) == Decimal(expected)
+
+
+def test_hourly_only_clause_uses_the_run_base_without_a_closing_day() -> None:
+    """The closing adjustment belongs to a whole day, not the hourly extension."""
+    ctx = context("commercio-confcommercio", "4")
+    rules = present(present(present(ctx.insured).rules).gender_violence)
+    day = date(2026, 3, 5)
+    event = GenderViolenceLeaveEvent(
+        hours=(LeaveHours(day, Decimal(2)),), days_taken_before=Decimal(90)
+    )
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(1680), Decimal(143), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+    )
+    # The hourly rule includes increments: 1823 / 168, not 1680 / 168.
+    assert _clause_pay(
+        (DayShare(day, True, Decimal(0), Decimal("0.5")),),
+        event,
+        pay,
+        rules,
+        replace(ctx.hourly, chain=pay.chain),
+        Decimal(168),
+        adjustment=Decimal(-10),
+    ) == Decimal("21.70")
 
 
 def test_measure_keeps_monthly_leave_distinct_from_statutory_days() -> None:
