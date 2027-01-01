@@ -8,14 +8,20 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.balance.cash.account.models import TaxYtd
+from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
 )
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.year.competence import services
+from italian_payroll_engine.year.payment.services import prepare_year
 from tests.integration.italian_payroll_engine.year.coverage.test_services import _plan
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
@@ -110,3 +116,67 @@ def test_result_reports_uncovered_payments() -> None:
     )
     assert [u.payment.competence.month for u in result.uncovered_runs] == [1, 2]
     assert len(result.coverage.uncovered) == 2
+
+
+def test_a_resumed_year_does_not_compute_an_already_closed_payment() -> None:
+    """The January payment already closed in 2026 is not repeated in either year."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31)))
+    plan = replace(year(employment), payment_day=27)
+    repo = bundled_repository()
+    prepared = prepare_year(plan, repo)
+    (planned,) = prepared.payments
+    assert planned.payment.payment_date == date(2026, 1, 27)
+    accrual = EmploymentAccrualState(competence_runs=(planned.payment.run_id,))
+    opening = PeriodState(accrual=accrual, cash=TaxCashState(tax_year=2027))
+    result = services.calculate_competence_year(
+        replace(plan, opening_state=opening), repo=repo, resolver=bundled_policies()
+    )
+    assert result.period_results == ()
+    assert result.closing_state == opening
+
+
+def test_moving_to_the_next_tax_year_clears_the_settled_cash_year() -> None:
+    """Advance across the tax year boundary without reopening the closed run."""
+    plan = year(commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 31))))
+    prepared = prepare_year(plan, bundled_repository())
+    (planned,) = prepared.payments
+    payment = planned.payment
+    accrual = EmploymentAccrualState(competence_runs=(payment.run_id,))
+    state = PeriodState(
+        accrual=accrual,
+        cash=TaxCashState(
+            tax_year=2026,
+            payments=(payment,),
+            conguaglio=payment,
+            tax=TaxYtd(irpef=Decimal(71)),
+        ),
+    )
+    assert services._open_tax_year(state, 2026, prepared) is state
+    next_year = services._open_tax_year(state, 2027, prepared)
+    assert next_year == PeriodState(accrual=accrual, cash=TaxCashState(tax_year=2027))
+
+
+def test_late_payment_projects_only_employed_months_in_its_tax_year() -> None:
+    """A December payment after Jan 12 projects Jan to Mar, before termination."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 12, 1), date(2027, 3, 31)))
+    plan = replace(
+        year(
+            employment,
+            payment_dates={
+                "2026-12-regular": date(2027, 1, 13),
+            },
+        ),
+        payment_day=26,
+    )
+    prepared = prepare_year(plan, bundled_repository())
+    pending = tuple(p for p in prepared.payments if p.payment.tax_year == 2027)
+    assert tuple(p.run.run_id for p in pending) == ("2026-12-regular",)
+    slots = services._projection(prepared, pending)
+    assert [
+        (str(slot.payment.run_id), slot.payment.payment_date, slot.pay_fraction)
+        for slot in slots
+    ] == [
+        ("2027-01-regular", date(2027, 1, 26), Decimal(1)),
+        ("2027-02-regular", date(2027, 2, 26), Decimal(1)),
+        ("2027-03-regular", date(2027, 3, 26), Decimal(1)),
+    ]
