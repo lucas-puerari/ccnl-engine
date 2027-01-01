@@ -329,7 +329,8 @@ def with_duties(
         minimum = money(minimum * ratio)
     if clause.difference_between_minimums:
         own = next(level for level in ccnl.levels if level.code == request.level_code)
-        paid = _minimum_with_allowances(own, day, clause.minimum_allowances)
+        competence = date(request.period_id.year, request.period_id.month, 1)
+        paid = _minimum_with_allowances(own, competence, clause.minimum_allowances)
         if part_time:
             paid = money(
                 paid

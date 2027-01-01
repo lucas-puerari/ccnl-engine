@@ -346,6 +346,41 @@ def test_the_ratei_of_a_leaver_hold_the_duties_of_the_last_day() -> None:
     assert ratei(duties=True) > ratei(duties=False)
 
 
+@pytest.mark.parametrize("stretches", [True, False])
+def test_the_ratei_of_a_promoted_leaver_are_of_the_last_level(
+    *, stretches: bool
+) -> None:
+    """Commercio, level 4 to 3 on 16 March, out on the 31st: 1981.84 a month.
+
+    The month pays a mix of the two levels; its ratei are of level 3, whether
+    the promotion is stated as such or as two stretches of the month.
+    """
+    full = WeeklyHours(Decimal(40))
+    facts: dict[str, object] = (
+        {
+            "month_segments": (
+                MonthSegment(date(2026, 3, 1), "4", full),
+                MonthSegment(date(2026, 3, 16), "3", full),
+            )
+        }
+        if stretches
+        else {
+            "seniority": _seniority(
+                14, promotion=SeniorityPromotion(date(2026, 3, 16), "4")
+            )
+        }
+    )
+    chain = _context(
+        "commercio-confcommercio",
+        "3",
+        employment_period=EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31)),
+        weekly_hours=full,
+        **facts,
+    ).ratei_chain
+    monthly = chain.base + chain.seniority + chain.allowances_total
+    assert monthly == Decimal("1981.84")
+
+
 def test_the_level_left_keeps_the_cadence_its_own_nomination_restarted() -> None:
     """Bancari: named QD3 in January 2024, QD4 on 16 March 2026.
 

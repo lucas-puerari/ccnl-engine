@@ -411,6 +411,48 @@ def test_the_difference_between_the_two_minimums(
     assert amount == Decimal(gap)
 
 
+def _raised_on_the_16th(before: int, after: int) -> TimeSeries[Decimal]:
+    start, raised = date(2026, 1, 1), date(2026, 3, 16)
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=start, valid_until=raised, value=Decimal(before)),
+            ValidityPeriod(valid_from=raised, valid_until=None, value=Decimal(after)),
+        )
+    )
+
+
+@pytest.mark.parametrize("day", [1, 31])
+def test_a_raise_inside_the_month_keeps_the_gap_of_the_two_minimums(day: int) -> None:
+    """Level 3 at 1800 then 1900, level 4 at 1900 then 2000: always 100.
+
+    No bundled table of this CCNL is raised inside a month, so the two
+    minimums are written here.
+    """
+    ccnl = bundled_repository().load_ccnl("tessile-smi")
+    raised = {
+        "3": _raised_on_the_16th(1800, 1900),
+        "4": _raised_on_the_16th(1900, 2000),
+    }
+    levels = tuple(
+        level.model_copy(update={"base_salary": raised[level.code]})
+        if level.code in raised
+        else level
+        for level in ccnl.levels
+    )
+    request = _request(
+        HigherDuties("4", date(2026, 3, 1)), ccnl_id="tessile-smi", level_code="3"
+    )
+
+    ((_, amount),) = with_duties(
+        MonthlyPayChain(Decimal(1800), Decimal(0), ()),
+        request,
+        ccnl.model_copy(update={"levels": levels}),
+        date(2026, 3, day),
+    ).allowances
+
+    assert amount == Decimal(100)
+
+
 def test_a_ccnl_without_the_clause_says_how_to_state_the_days() -> None:
     """The level itself is changed for the days at the higher one."""
     day = date(2026, 3, 1)

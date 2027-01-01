@@ -246,18 +246,18 @@ def ratei_chain(
     """Return the regular chain the ratei the run liquidates are paid at.
 
     The ratei are paid at the terms in force at the end of the month, the
-    hours of each rateo weighed by their scale: a month paid by stretches
-    pays them on the chain of its last terms, not on its mix of the
-    stretches, which the scale already counts.  A first- or third-level
+    hours of each rateo weighed by their scale: a month paid by stretches,
+    or split by a promotion, pays them on the chain of its last terms, not
+    on its mix of the stretches, which the scale already counts.  A first- or third-level
     apprentice's final settlement weighs them by the hours they accrued
     over, the promotion of the month included.
 
     Returns:
-        The chain of ``chains``, of the month's last terms when it is paid
-        by stretches, but for such a settlement.
+        The chain of ``chains``, of the month's last terms when they change
+        in the month, but for such a settlement.
     """
     chain, settlements = chains
-    if settlements and request.month_segments:
+    if settlements and (request.month_segments or change is not None):
         chain = base_chain(request, contract, worker_category)[0]
         closing = terms_day(request, RunKind.REGULAR)
         chain = with_duties(chain, request, contract.ccnl, closing)
