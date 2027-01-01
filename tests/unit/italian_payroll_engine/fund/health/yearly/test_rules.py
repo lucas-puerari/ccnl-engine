@@ -26,9 +26,13 @@ if TYPE_CHECKING:
 
 
 def _context(
-    slug: str, level: str, run: PayrollRun, period: EmploymentPeriod
+    slug: str, level: str, run: PayrollRun, period: EmploymentPeriod | None
 ) -> RunContext:
-    """Build the real run of the worker covered by a yearly fund."""
+    """Build the real run of the worker whose fund is under test.
+
+    Returns:
+        The resolved run context without calculating a payslip.
+    """
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(20)),
         period_id=PeriodId(run.year, run.month),
@@ -88,7 +92,7 @@ def test_tessile_moda_reserves_the_annual_charge_for_staff_on_january_first(
 def test_fia_partial_year_limitation_distinguishes_dismissal_from_other_ends(
     cause: TerminationCause | None, *, unresolved: bool
 ) -> None:
-    """FIA settles late entries and dismissals; a resignation leaves the balance open."""
+    """FIA settles dismissals; for a resignation it leaves the balance open."""
     ctx = _context(
         "impiegati-tecnici-agricoli",
         "3",
@@ -103,3 +107,22 @@ def test_fia_partial_year_limitation_distinguishes_dismissal_from_other_ends(
     assert partial_year_paths(ctx) == (
         {"impiegati-tecnici-agricoli/health_fund_partial_year"} if unresolved else set()
     )
+
+
+def test_a_monthly_fund_does_not_flag_partial_year_service() -> None:
+    """A monthly fund does not get the annual limitation for a new hire."""
+    ctx = _context(
+        "commercio-confcommercio",
+        "4",
+        PayrollRun.regular(2026, 3),
+        EmploymentPeriod(date(2026, 3, 10)),
+    )
+
+    assert partial_year_paths(ctx) == frozenset()
+
+
+def test_unknown_employment_dates_do_not_assert_a_partial_year() -> None:
+    """Without a period the annual schedule is used, not flagged as a partial year."""
+    ctx = _context("bancari-abi", "3A1", PayrollRun.regular(2026, 12), None)
+
+    assert partial_year_paths(ctx) == frozenset()
