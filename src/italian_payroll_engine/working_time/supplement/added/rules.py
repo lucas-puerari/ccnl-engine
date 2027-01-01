@@ -61,7 +61,11 @@ def added_supplement(
         reject_underived(field, feature, day, found)
     band, rate = found
     if not band.per_shift:  # the model holds an added band to a fixed amount
-        hours = event.hours or Decimal(0)
+        hours = event.hours
+        if hours is None:
+            name = f"{type(event).__name__}.hours"
+            why = f"the CCNL band {band.code} pays the hour and {name} is not stated"
+            reject_underived(field, feature, day, Unstated(name, why))
         return SupplementPay(money(hours * rate), band, rate, hours, None)
     shifts = getattr(event, "shifts", None)
     if shifts is None:

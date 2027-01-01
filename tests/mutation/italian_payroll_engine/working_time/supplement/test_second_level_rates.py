@@ -38,10 +38,11 @@ from italian_payroll_engine.working_time.supplement.employer.rules import (
 from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _DAY = date(2026, 3, 11)
-_NIGHT = NightShiftEvent(_DAY, hours=Decimal(8))
 
 
 def _rate(**changes: object) -> SecondLevelRate:
@@ -56,7 +57,9 @@ def _rate(**changes: object) -> SecondLevelRate:
     return SecondLevelRate(**fields)  # type: ignore[arg-type]
 
 
-def _night(ccnl: str, level: str, *rates: SecondLevelRate) -> CalculationDecision:
+def _night(
+    ccnl: str, level: str, *rates: SecondLevelRate, day: date = _DAY
+) -> CalculationDecision:
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50), second_level_rates=rates),
@@ -65,7 +68,7 @@ def _night(ccnl: str, level: str, *rates: SecondLevelRate) -> CalculationDecisio
             ccnl_id=ccnl,
             level_code=level,
             opening_state=PeriodState.zero(),
-            events=(_NIGHT,),
+            events=(NightShiftEvent(day, hours=Decimal(8)),),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -114,6 +117,83 @@ def test_a_rate_out_of_force_or_of_another_level_leaves_the_ccnl_band() -> None:
     ):
         decision = _night("commercio-confcommercio", "4", rate)
         assert decision.inputs["band_code"] != "EMPLOYER_NIGHT"
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "day", "employer"),
+    [
+        pytest.param("2026-01-01", "2026-03-11", 11, True, id="last-day"),
+        pytest.param("2026-01-01", "2026-03-11", 12, False, id="day-after"),
+        pytest.param("2026-03-11", None, 11, True, id="first-day"),
+        pytest.param("2026-03-11", None, 10, False, id="day-before"),
+        pytest.param("2026-03-11", "2026-03-11", 11, True, id="one-day"),
+        pytest.param("2026-03-31", None, 31, True, id="last-of-the-month"),
+    ],
+)
+def test_a_night_is_priced_with_the_rate_of_its_day(
+    first: str, last: str | None, day: int, employer: bool
+) -> None:
+    """Inside the agreement 8 hours at 3.00 are 24.00; outside, the CCNL 15%."""
+    rate = _rate(
+        valid_from=date.fromisoformat(first),
+        valid_until=None if last is None else date.fromisoformat(last),
+    )
+    night = date(2026, 3, day)
+    decision = _night("commercio-confcommercio", "4", rate, day=night)
+
+    if employer:
+        assert decision.inputs["band_code"] == "EMPLOYER_NIGHT"
+        assert decision.amount == Decimal("24.00")
+    else:
+        ccnl = _night("commercio-confcommercio", "4", day=night)
+        assert decision.inputs == ccnl.inputs
+        assert decision.amount == ccnl.amount
+
+
+@pytest.mark.parametrize(
+    ("day", "amount"), [(10, "24.00"), (11, "32.00"), (20, "32.00"), (21, "24.00")]
+)
+def test_a_later_rate_takes_the_place_of_an_open_one(day: int, amount: str) -> None:
+    """3.00 an hour all year, 4.00 from 11 to 20 March, in any order."""
+    rates = (
+        _rate(
+            rate=Decimal(4), valid_from=date(2026, 3, 11), valid_until=date(2026, 3, 20)
+        ),
+        _rate(),
+    )
+    for stated in (rates, rates[::-1]):
+        decision = _night(
+            "commercio-confcommercio", "4", *stated, day=date(2026, 3, day)
+        )
+        assert decision.amount == Decimal(amount)
+
+
+def test_a_rate_that_names_the_level_wins_over_a_general_one() -> None:
+    """Level 4 has 4.00 of its own, even if the general rate starts later."""
+    own = _rate(rate=Decimal(4), levels=("4",))
+    general = _rate(valid_from=date(2026, 2, 1))
+    decision = _night("commercio-confcommercio", "4", own, general)
+
+    assert decision.amount == Decimal("32.00")
+
+
+def test_only_the_bands_of_the_work_are_replaced() -> None:
+    """A whole month of the rate leaves one night band; the others stay as they are."""
+    before = load_ccnl("commercio-confcommercio")
+    after = with_second_level_rates(before, "4", (_rate(),), _DAY)
+
+    def bands(ccnl: CCNL, *, night: bool) -> list[SupplementBand]:
+        rules = ccnl.work_rules
+        assert rules is not None
+        assert rules.time_supplements is not None
+        return [
+            b
+            for b in rules.time_supplements.supplement_bands
+            if (b.work is SupplementWork.NIGHT) is night
+        ]
+
+    assert bands(after, night=False) == bands(before, night=False)
+    assert [b.code for b in bands(after, night=True)] == ["EMPLOYER_NIGHT"]
 
 
 def test_a_shift_rate_is_paid_by_the_turn() -> None:

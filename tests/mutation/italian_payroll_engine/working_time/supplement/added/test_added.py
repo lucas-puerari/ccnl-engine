@@ -234,3 +234,10 @@ def test_a_missing_fact_names_the_input_and_its_alternative(
     assert error.feature == "shift_work"
     assert error.remediation == f"Pass {missing}, or ShiftWorkEvent.supplement_amount."
     assert "ShiftWorkEvent.supplement_amount on 2026-03-19" in str(error)
+
+
+def test_an_amount_by_the_hour_needs_the_hours() -> None:
+    """Without the hours the event is rejected, not paid nothing."""
+    event = ShiftWorkEvent(_DAY, kind=ShiftKind.NIGHT, shifts=1)
+    with pytest.raises(InvalidInputError, match=r"ShiftWorkEvent\.hours"):
+        added_supplement(event, _terms(frozenset(), per_hour=True))
