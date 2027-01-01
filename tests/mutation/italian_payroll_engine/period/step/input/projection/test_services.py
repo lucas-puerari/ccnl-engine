@@ -3,6 +3,7 @@
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import patch
 
 import pytest
 
@@ -72,6 +73,16 @@ def test_allowance_counts_in_full_month() -> None:
         Decimal(10),
         Decimal(0),
     )
+
+
+def test_zero_upcoming_does_not_read_funds() -> None:
+    """No upcoming slots need neither a projection nor a fund assessment."""
+    ctx = _context("100", gross="0")
+    with patch(
+        "italian_payroll_engine.period.step.input.projection.services.run_funds"
+    ) as funds:
+        assert upcoming_adjustments(ctx) == (Decimal(0), Decimal(0))
+        funds.assert_not_called()
 
 
 def test_zero_full_month_returns_zero() -> None:
