@@ -29,6 +29,18 @@ from italian_payroll_engine.variable_pay.inputs import (
         (BonusEvent, {"tfr_relevant": 1}, "BonusEvent.tfr_relevant", "bonus"),
         (
             BonusEvent,
+            {"kind": "commission", "tfr_relevant": True},
+            "BonusEvent.tfr_relevant",
+            "bonus",
+        ),
+        (
+            BonusEvent,
+            {"project_pay": True, "positive_rating_mean": Decimal(1)},
+            "BonusEvent.positive_rating_mean",
+            "bonus",
+        ),
+        (
+            BonusEvent,
             {"kind": "contract_renewal", "agreement_signed_on": "2026-01-01"},
             "BonusEvent.agreement_signed_on",
             "bonus",
@@ -109,10 +121,29 @@ def test_invalid_events_report_field_and_feature(
         event_type(**defaults)
     assert caught.value.field == field
     assert caught.value.feature == feature
-    if values.get("local_rating_premium") == Decimal(1):
-        assert caught.value.args[0] == (
+    messages = {
+        "local_rating_premium": (
             "A local rating premium needs the mean award for positive ratings"
-        )
+        ),
+        "support_contributions_due": (
+            "state the contribution treatment only for bilateral income support"
+        ),
+        "positive_rating_mean": (
+            "A rating premium applies to an ordinary non-project bonus only"
+        ),
+        "tfr_relevant": (
+            "BonusEvent.tfr_relevant applies only to the kinds 'bonus' and "
+            "'productivity_bonus'; got kind='commission'"
+        ),
+    }
+    if values == {"local_rating_premium": Decimal(1)}:
+        assert caught.value.args[0] == messages["local_rating_premium"]
+    elif values == {"support_contributions_due": True}:
+        assert caught.value.args[0] == messages["support_contributions_due"]
+    elif values == {"project_pay": True, "positive_rating_mean": Decimal(1)}:
+        assert caught.value.args[0] == messages["positive_rating_mean"]
+    elif values == {"kind": "commission", "tfr_relevant": True}:
+        assert caught.value.args[0] == messages["tfr_relevant"]
 
 
 @pytest.mark.parametrize("fund", [None, "sanedil"])
