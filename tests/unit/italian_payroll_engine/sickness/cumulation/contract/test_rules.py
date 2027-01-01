@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 import pytest
 
@@ -13,14 +13,14 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.sickness.cumulation.contract.rules import fixed_term_issues
 from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _EPISODE = SicknessEpisode("a", date(2026, 3, 2), date(2026, 3, 5))
 #: The days of a contract of one month: 6 of whole pay, 8 of comporto.
@@ -111,6 +111,33 @@ def test_a_clause_not_in_the_bundle_is_a_rule_missing(terms: SicknessTerms) -> N
         "sickness episode 'a': the CCNL scales the full-pay and comporto days to "
         "the length of a fixed-term contract, which is not modelled"
     )
+
+
+@pytest.mark.parametrize(
+    ("months", "expected_facts"),
+    [(None, ("planned_months",)), (3, ())],
+    ids=["duration-unknown", "months-without-dates"],
+)
+def test_rounded_pay_requires_the_duration_but_not_the_expiry(
+    months: int | None, expected_facts: tuple[str, ...]
+) -> None:
+    """Autostrade's rounded pay banks can use stated months without dates."""
+    episode = SicknessEpisode("rounded", date(2026, 7, 6), date(2026, 7, 9))
+    work = load_ccnl("autostrade-trafori").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    ccnl = work.sickness_rules.in_force(episode.started_on)
+    assert ccnl.cumulation is not None
+    report = replace(
+        _WITHIN, band=ccnl.cumulation.bands[0], chain_days=4, window_days=4
+    )
+    worker = SicknessWorker(fixed_term=True, contract_months=months)
+    rules = SickPayRules(load_sick_pay_rates(), True, ccnl, worker, fixed_term=True)
+    terms = SicknessTerms(fixed_term=True, rules=rules)
+
+    issues = fixed_term_issues(episode, report, terms)
+
+    assert tuple(issue.fact for issue in issues) == expected_facts
 
 
 @pytest.mark.parametrize(
