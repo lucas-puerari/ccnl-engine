@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 from italian_payroll_engine.run.types import (
     PeriodId,
     RunKind,
@@ -14,28 +20,21 @@ from italian_payroll_engine.run.types import (
 
 
 @pytest.mark.parametrize(
-    ("case", "field"),
+    ("construct", "field"),
     [
-        ("period_month", "PeriodId.month"),
-        ("period_year", "PeriodId.year"),
-        ("check_month", "request.month"),
-        ("check_year", "request.year"),
-        ("kind", "request.kind"),
+        (lambda: PeriodId(2026, 0), "PeriodId.month"),
+        (lambda: PeriodId(0, 1), "PeriodId.year"),
+        (lambda: check_year_month("request", 2026, 0), "request.month"),
+        (lambda: check_year_month("request", 0, 1), "request.year"),
+        (lambda: run_kind("invalid", "request.kind"), "request.kind"),
     ],
 )
-def test_invalid_run_values_report_context(case: str, field: str) -> None:
+def test_invalid_run_values_report_context(
+    construct: Callable[[], object], field: str
+) -> None:
     """Invalid run values identify their field and feature."""
     with pytest.raises(InvalidInputError) as error:
-        if case == "period_month":
-            PeriodId(2026, 0)
-        elif case == "period_year":
-            PeriodId(0, 1)
-        elif case == "check_month":
-            check_year_month("request", 2026, 0)
-        elif case == "check_year":
-            check_year_month("request", 0, 1)
-        else:
-            run_kind("invalid", "request.kind")
+        construct()
     assert error.value.field == field
     assert error.value.feature == "payroll_run"
 
