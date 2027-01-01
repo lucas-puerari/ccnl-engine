@@ -15,10 +15,24 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import cast
 
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
 
 _MAY_1 = date(2026, 5, 1)
+
+
+def test_clause_without_categories_covers_unknown_category() -> None:
+    """An unrestricted clause covers every category, even if unknown."""
+    holiday = SicknessHoliday(
+        rate=Decimal(1), provenance=RuleProvenance(status=ProvenanceStatus.MISSING)
+    )
+
+    assert holiday.covers(None) is True
 
 
 def _rules(*, holiday: bool) -> SickPayRules:
