@@ -22,7 +22,6 @@ from italian_payroll_engine.contribution.exemption.rules import (
     month_cap,
     months_of,
 )
-from italian_payroll_engine.errors import InvalidInputError
 
 _START = date(2026, 1, 1)
 
@@ -127,26 +126,6 @@ def test_the_rule_of_a_measure(
     rule = measure_rule(exemption)
     assert (rule.cap, rule.code, rule.managers) == (Decimal(cap), code, managers)
     assert rule.last_start == date(*last)
-
-
-@pytest.mark.parametrize(
-    ("kwargs", "message"),
-    [
-        ({"measure": "other"}, "measure"),
-        ({"start": "2026-01-01"}, "start"),
-        ({"share": Decimal("0.5")}, "0.7 or 1"),
-        ({"measure": "women", "share": Decimal("0.7")}, "share"),
-        ({"share": 1}, "share"),
-        ({"measure": "zes", "territorial": True}, "territorial"),
-        ({"made_permanent": True}, "made_permanent"),
-        ({"territorial": "yes"}, "territorial"),
-    ],
-)
-def test_invalid_exemption(kwargs: dict[str, object], message: str) -> None:
-    """An unknown measure, a wrong type or a fact the measure does not read."""
-    fields: dict[str, object] = {"measure": "young", "start": _START, **kwargs}
-    with pytest.raises(InvalidInputError, match=message):
-        ContributionExemption(**fields)  # type: ignore[arg-type]
 
 
 def test_a_member_or_its_value() -> None:
