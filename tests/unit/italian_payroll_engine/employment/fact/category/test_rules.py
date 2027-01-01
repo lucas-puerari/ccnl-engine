@@ -41,6 +41,12 @@ def test_either_rule_is_enough(dropped: str) -> None:
     issue = pay_category_issue(ccnl.model_copy(update={"parameters": one}), None)
 
     assert issue is not None
+    assert (issue.code, issue.fact, issue.capability, issue.status) == (
+        _CODE,
+        "category",
+        "base_salary",
+        CalculationStatus.INCOMPLETE,
+    )
     assert issue.message.startswith("the CCNL sets the pay (by the hour")
     assert issue.message.endswith("state Employment.category")
     bare = ccnl.model_copy(update={"parameters": none})
@@ -72,20 +78,21 @@ def test_the_other_facts_keep_their_issues_and_order() -> None:
 
 
 @pytest.mark.parametrize(
-    ("hire", "blocked"),
+    ("hire", "level_started_on", "blocked"),
     [
-        (date(2025, 4, 1), False),
-        (date(2025, 3, 1), True),
-        (date(2025, 2, 1), True),
-        (date(2024, 4, 1), True),
-        (date(2024, 3, 1), False),
-        (date(2024, 2, 1), False),
+        (date(2025, 4, 1), None, False),
+        (date(2025, 3, 1), None, True),
+        (date(2025, 2, 1), None, True),
+        (date(2024, 4, 1), None, True),
+        (date(2024, 3, 1), None, False),
+        (date(2024, 2, 1), None, False),
+        (date(2024, 3, 1), date(2025, 3, 1), True),
     ],
 )
 def test_category_only_blocks_when_the_sixth_level_waits_differ(
-    hire: date, *, blocked: bool
+    hire: date, level_started_on: date | None, *, blocked: bool
 ) -> None:
-    """Art. 17: from hire, impiegati move after 12 months and operai after 24."""
+    """Art. 17: from level entry (or hire), impiegati wait 12 months, operai 24."""
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(20)),
         period_id=PeriodId(2026, 3),
@@ -93,6 +100,7 @@ def test_category_only_blocks_when_the_sixth_level_waits_differ(
         ccnl_id="metalmeccanico-artigianato",
         level_code="6",
         employment_period=EmploymentPeriod(hire),
+        level_started_on=level_started_on,
     )
     ctx = build_context(request, bundled_repository(), bundled_policies())
 
@@ -105,6 +113,8 @@ def test_category_only_blocks_when_the_sixth_level_waits_differ(
             "category",
             True,
         )
+        assert issue.capability == "base_salary"
+        assert issue.status is CalculationStatus.INCOMPLETE
         assert (
             "from level 6 to level 5 after 12 months for impiegato, "
             "24 months for operaio" in issue.message
