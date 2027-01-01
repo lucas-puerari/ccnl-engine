@@ -6,7 +6,12 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import OutOfScopeError
-from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, SicknessEpisode
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    BonusEvent,
+    LeaveBucket,
+    SicknessEpisode,
+)
 from italian_payroll_engine.inputs import LeaveBalance
 from tests.integration.italian_payroll_engine.api.test_sickness_month_quota import (
     _METALMECCANICO,
@@ -17,6 +22,17 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
+
+
+def test_bonus_above_ivs_ceiling_requires_contribution_history() -> None:
+    """A 200,000 bonus crosses the 2026 ceiling of 122,295 euros."""
+    bonus = BonusEvent(event_date=date(2026, 3, 10), amount=Decimal(200_000))
+    result = commercio_run(bonus)
+    (decision,) = (
+        d for d in result.decisions if d.capability == "ivs_ceiling_eligibility"
+    )
+    assert decision.reason_code == "required_fact_missing"
+    assert decision.amount is None
 
 
 def test_expired_ex_holidays_use_december_pay() -> None:
