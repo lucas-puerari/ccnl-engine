@@ -184,3 +184,25 @@ def test_a_ccnl_without_the_clause_keeps_no_part(
     result = withheld_ferie(cast("RunContext", ctx), Decimal(0), LeaveAccount())
     assert result.kept == after
     assert result.withheld == WithheldRatei()
+
+
+def test_the_end_withholds_the_part_with_no_ferie_taken() -> None:
+    """The last pay keeps nothing back for ferie that will not be taken."""
+    result = autoscuole_run(_AUGUST, _july("80"), ended=date(2026, 8, 31))
+    assert _withheld(result) == 80
+    assert result.closing_state.accrual.leave.insurer_ferie == 0
+
+
+def test_no_ferie_taken_withholds_nothing_with_no_ferie_left() -> None:
+    """An account without ferie, before the end: the whole part is kept."""
+    ctx = SimpleNamespace(
+        contract=SimpleNamespace(ccnl=load_ccnl("autoscuole-unasca")),
+        opening=SimpleNamespace(
+            accrual=SimpleNamespace(leave=LeaveAccount(insurer_ferie=Decimal(80)))
+        ),
+        request=SimpleNamespace(events=()),
+        closes_employment=False,
+    )
+    result = withheld_ferie(cast("RunContext", ctx), Decimal(0), LeaveAccount())
+    assert result.kept == 80
+    assert result.withheld == WithheldRatei()
