@@ -64,8 +64,9 @@ def test_a_producer_with_a_wrong_version_is_rejected(
 
 def test_a_producer_origin_is_a_state_origin() -> None:
     """A bare string is not an origin."""
-    with pytest.raises(InvalidInputError, match=r"StateProducer\.origin"):
+    with pytest.raises(InvalidInputError, match=r"StateProducer\.origin") as exc:
         StateProducer("engine", "1.0.0", "2026.1")  # type: ignore[arg-type]
+    assert exc.value.feature == "period_state"
 
 
 @pytest.mark.parametrize(
