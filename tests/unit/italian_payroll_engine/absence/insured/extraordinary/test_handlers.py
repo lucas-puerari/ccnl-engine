@@ -108,6 +108,22 @@ def _effect(
     return _handle_extraordinary_leave(event, ctx)
 
 
+def test_extraordinary_leave_does_not_post_without_an_absence_quota() -> None:
+    """The leave cannot replace ordinary pay without the CCNL quota."""
+    event = ExtraordinaryLeaveEvent(*_MARCH, D(2000))
+    effect = _handle_extraordinary_leave(
+        event, event_context(_req(3), daily_quota=False)
+    )
+    assert not effect.items
+    assert not effect.decisions
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.blocks) == (
+        "insured_absence_without_daily_quota",
+        "extraordinary_leave",
+        True,
+    )
+
+
 def test_full_month_deducts_ordinary_pay_but_insurer_pays_calendar_days() -> None:
     """Art. 42 c. 5-quinquies: the unpaid month accrues no TFR or ordinary INPS pay."""
     effect = _effect(D(2000))
