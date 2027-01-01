@@ -102,6 +102,14 @@ def test_the_profit_of_a_span() -> None:
     assert profit_between(profit, _MON, _WED, frozenset({_TUE})) == Decimal(101)
 
 
+def test_a_span_without_profit_is_a_decimal_zero() -> None:
+    """No day in the span: the zero is money, as the sum of the days is."""
+    result = profit_between({}, _MON, _WED)
+
+    assert isinstance(result, Decimal)
+    assert result == Decimal(0)
+
+
 def _ccnl(*, piecework: bool = True, apprentices: bool = False) -> CCNL:
     rules = SimpleNamespace(apprentices=apprentices) if piecework else None
     return cast(
