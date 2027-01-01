@@ -3369,16 +3369,17 @@
       "variant": "severe_disability",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 66 c. 4, signed PDF p. 173"
+        "section": "Art. 66 c. 4 (AIDS and severe disability), signed PDF pp. 172–173"
       },
       "discriminant": "severe_disability",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times"
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times",
+        "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_certified_aids_uses_the_serious_illness_floor"
       ],
-      "remediation": "Art. 66 c. 4: the caller states the certified disability; the second model has not read the row yet."
+      "remediation": "Art. 66 c. 4, pp. 172–173: state SicknessEpisode.serious_illness_kind=aids or severe_disability as certified. The same 150% period, floored at 12 and capped at 30 months, applies to certified tuberculosis care."
     },
     {
       "id": "sickness_statutory_last_episode",

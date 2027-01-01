@@ -1748,10 +1748,10 @@
     {
       "id": "sickness",
       "variant": "severe_disability",
-      "clause": "Art. 66 c. 4",
-      "text": 0,
+      "clause": "Art. 66 c. 4 (AIDS and severe disability)",
+      "text": 5,
       "page": 173,
-      "quote": "caso di disabilità riconosciuta ai sensi dell'art. 3, comma\n3, legge 5 febbraio 1992, n. 104, con un minimo di 12\nmesi ed un massimo di 30 mesi complessivi.",
+      "quote": "di sindrome da immunodeficienza acquisita (AIDS) e in caso di disabilità riconosciuta",
       "requirement_ids": [
         "sickness_severe_disability"
       ]
