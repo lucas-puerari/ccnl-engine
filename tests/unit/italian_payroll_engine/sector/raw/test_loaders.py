@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import json
+from typing import Any
+
 import pytest
 
 from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.bundle.loaders import Resource
-from italian_payroll_engine.errors import UnsupportedTaxYearError
+from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
 from italian_payroll_engine.sector.raw import loaders
 
 
@@ -24,6 +27,24 @@ def test_years_filters_dataset_year_and_scope(monkeypatch: pytest.MonkeyPatch) -
         lambda dataset: tuple(r for r in entries if r.dataset == dataset),
     )
     assert loaders._years("sector") == {2026}
+
+
+@pytest.mark.parametrize(
+    ("payload", "reason"),
+    [
+        ({"ruleset": {"source_hash": "stale"}}, "source_hash mismatch"),
+        ({"provenance": {"status": "verified"}}, "provenance labels"),
+    ],
+)
+def test_invalid_resource_identifies_its_filename(
+    monkeypatch: pytest.MonkeyPatch, payload: dict[str, Any], reason: str
+) -> None:
+    """Integrity errors identify the resource for either verification failure."""
+    monkeypatch.setattr(loaders, "read_resource", lambda path: json.dumps(payload))
+    with pytest.raises(DataIntegrityError) as caught:
+        loaders._read_json("sector/2026/terziario.json")
+    assert reason in str(caught.value)
+    assert "sector/2026/terziario.json" in str(caught.value)
 
 
 def test_absent_provenance_returns_none() -> None:
