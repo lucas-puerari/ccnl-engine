@@ -105,7 +105,8 @@ _NO_PENSION_FUND = frozenset({
 })
 _CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
-#: A second run of a scenario: the provider on its own pay table and INPS row.
+_ABI_ORACLE = "bancari-abi_ordinary_month_hand_oracle"
+#: Additional runs of a scenario, e.g. a provider on its own pay table.
 _EXTRA = {
     "portieri-fabbricati-confedilizia_ordinary_month_assistant",
     "portieri-fabbricati-confedilizia_ordinary_month_office",
@@ -126,6 +127,7 @@ _EXTRA = {
     "vigilanza-privata-assiv_ordinary_month_own_table",
     "bancari-abi_ordinary_month_own_table",
     "bancari-abi_ordinary_month_typed_pay",
+    _ABI_ORACLE,
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
@@ -473,16 +475,21 @@ _PROVIDED = {
 
 
 def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
-    """A provisional packet lends no independence; a provider packet its matches."""
+    """Provider coverage stays exact; the ABI worksheet counts only as a hand oracle."""
     assert check_all(FOLDER) == []
     assert coverage(FOLDER) == {
         (_PACKETS[name]["inputs"]["ccnl_id"], output, "provider output")
         for name, outputs in _PROVIDED.items()
         for output in outputs
+    } | {
+        ("bancari-abi", output, "hand oracle")
+        for output in ("gross", "employer_contributions", "tfr", "employer_cost")
     }
+    assert _PACKETS[_ABI_ORACLE]["artifact"]["kind"] == "hand_oracle"
     for name, packet in _PACKETS.items():
-        kind = "provider_output" if name in _PROVIDED else "engine_provisional"
-        assert packet["artifact"]["kind"] == kind, name
+        if name != _ABI_ORACLE:
+            kind = "provider_output" if name in _PROVIDED else "engine_provisional"
+            assert packet["artifact"]["kind"] == kind, name
 
 
 def test_no_cost_is_covered_over_a_gross_that_is_not() -> None:

@@ -896,6 +896,7 @@ def test_the_scenarios_are_described_for_the_validation_matrix() -> None:
 
     assert {name: d["ccnl"] for name, d in described.items()} == {
         ANASTE_SCENARIO: ANASTE,
+        "abi-march-cost": "bancari-abi",
         **{name: s.ccnl for name, s in SCENARIOS.items()},
     }
     for name, scenario in SCENARIOS.items():
