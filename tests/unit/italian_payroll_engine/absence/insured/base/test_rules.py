@@ -17,6 +17,10 @@ from italian_payroll_engine.absence.insured.base.rules import (
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import InpsSicknessBase
+from italian_payroll_engine.types import present
+from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
+from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
@@ -99,6 +103,20 @@ def _base(
 def test_a_leave_inps_pays_directly_has_a_base_of_zero() -> None:
     """Zero, not unknown: the run posts no indemnity and asks for nothing."""
     assert _base(WorkerCategory.IMPIEGATO, inps_direct=True) == LeaveBase(Decimal(0))
+
+
+def test_stated_prior_pay_gives_the_daily_base_without_issues() -> None:
+    """Art. 23: a clerk takes a thirtieth of the prior wage plus its 13th rateo."""
+    ctx = event_context(_req(3, category=WorkerCategory.IMPIEGATO))
+    base = leave_base(
+        InpsSicknessBase(Decimal(2400), Decimal(0)),
+        present(ctx.insured),
+        date(2026, 3, 2),
+        capability="maternity_leave",
+        field="MaternityLeaveEvent.maternity_base_pay",
+        code="maternity_base_unknown",
+    )
+    assert base == LeaveBase((Decimal(2400) + Decimal(200)) / 30)
 
 
 def test_a_base_the_leave_does_not_state_names_its_field() -> None:
