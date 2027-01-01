@@ -30,6 +30,9 @@ from italian_payroll_engine.variable_pay.commission.rules import (
     leave_commission,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.mutation.italian_payroll_engine.variable_pay.reflection import (
+    test_services as reflection,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -123,6 +126,37 @@ def test_the_floor_is_the_greater_of_the_table_and_the_average(over: Decimal) ->
     assert annual_floor(_ASSIV, request, _MARCH) == max(average, _table(_ASSIV))
 
 
+def test_no_annual_floor_without_work_rules() -> None:
+    """An agreement with no work rules cannot give an annual floor."""
+    ccnl = _ASSIV.model_copy(update={"work_rules": None})
+    request = reflection._request(ccnl.meta.ccnl_id, "4")
+
+    assert annual_floor(ccnl, request, _MARCH) is None
+
+
+def test_the_annual_floor_applies_the_guaranteed_share_to_the_minimum() -> None:
+    """125% of a 1,000 minimum exceeds the stated average of 1,100."""
+    work = _ASSIV.work_rules
+    assert work is not None
+    assert work.commission_guarantee is not None
+    guarantee = work.commission_guarantee.model_copy(
+        update={"annual_floor_minimum": Decimal(1000), "share": Decimal("1.25")}
+    )
+    ccnl = _ASSIV.model_copy(
+        update={
+            "work_rules": work.model_copy(update={"commission_guarantee": guarantee})
+        }
+    )
+    request = reflection._request(
+        ccnl.meta.ccnl_id,
+        "4",
+        roles=_PRODUCER,
+        commission=CommissionFacts(year_average=Decimal(1100)),
+    )
+
+    assert annual_floor(ccnl, request, _MARCH) == Decimal(1250)
+
+
 def test_the_floor_is_read_in_the_competence_month() -> None:
     """The table rises by 50 on 1 April 2026: March keeps the old one."""
     request = _request("4", _PRODUCER, CommissionFacts(year_average=Decimal(1000)))
@@ -213,3 +247,20 @@ def test_a_producer_without_a_stated_fixed_part_is_paid_over_the_table() -> None
     assert leave_commission(_ASSIV, request, date(2026, 3, 31)) == (
         (Decimal(2000) - _table(_ASSIV)) / 26
     ).quantize(Decimal("0.01"))
+
+
+def test_the_sales_roles_commission_average_pays_ferie_but_not_permits() -> None:
+    """Chimica Appendix 3 art. 31: one ferie day pays 175 / (175 / 8) = 8."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    request = reflection._request(
+        ccnl.meta.ccnl_id,
+        "D1",
+        roles=frozenset({"operatore_vendita"}),
+        commission=CommissionFacts(twelve_month_average=Decimal(175)),
+        events=(
+            LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(1)),
+            LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.EX_FESTIVITA, Decimal(2)),
+        ),
+    )
+
+    assert leave_commission(ccnl, request, _MARCH) == Decimal(8)
