@@ -40,6 +40,7 @@ def conditional_payout(
     Returns:
         The partial settlement or a notice when a necessary caller fact is
         missing; ``None`` before the deadline or with no remaining hours.
+        Hours that are not paid stay on the account.
 
     Raises:
         InvalidInputError: When the stated hours exceed the eligible balance.
@@ -79,9 +80,10 @@ def conditional_payout(
             part_time_ratio=None,
         ),
     )
+    unpaid = settlement.decision.status is CalculationStatus.INCOMPLETE
     return replace(
         settlement,
-        account=account.taken(bank.bucket, last, hours),
+        account=account if unpaid else account.taken(bank.bucket, last, hours),
     )
 
 

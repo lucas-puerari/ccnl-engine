@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -106,3 +107,17 @@ def test_the_months_are_a_whole_number_from_zero(months: int) -> None:
             SenioritySource.PAYSLIP,
             operaio_months=months,
         )
+
+
+def test_a_role_with_days_of_its_own_needs_no_notice() -> None:
+    """30 days for the role whatever the service: the fact changes nothing."""
+    rules = _rules("0.5")
+    of_role = LeaveEntitlementTier(
+        service_months_min=0, annual_days=Decimal(30), role="shift"
+    )
+    rules = rules.model_copy(
+        update={"entitlement_tiers": (*rules.entitlement_tiers, of_role)}
+    )
+    facts = replace(_facts(180), roles=frozenset({"shift"}))
+
+    assert operaio_service_notice(rules, facts) == ()

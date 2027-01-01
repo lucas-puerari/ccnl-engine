@@ -166,3 +166,65 @@ def test_invalid_fund_facts() -> None:
         WorkInjuryEvent(_ON, _DAY, direct_fund_days_by_year=1)  # type: ignore[arg-type]
     with pytest.raises(InvalidInputError):
         WorkInjuryEvent(_ON, _DAY, direct_fund_days_by_year={2026: -1})
+
+
+def _ordinary(start: date = _ON, end: date = _DAY) -> WorkInjuryEvent:
+    return WorkInjuryEvent(start, end, direct_fund_payment="ordinary")
+
+
+def test_each_insured_day_of_the_month_is_offset(fund: DirectFundOffset) -> None:
+    """Two days of EUR 100 with INAIL 60: EUR 10 each."""
+    next_day = date(2026, 3, 20)
+    shares = {_DAY: Decimal(60), next_day: Decimal(60)}
+    event = _ordinary(end=next_day)
+    assert direct_fund_offset(fund, event, _PAY, _DAY, shares) == 20
+
+
+def test_an_hourly_quota_values_the_hours_of_a_day(fund: DirectFundOffset) -> None:
+    """EUR 2000 over 160 hours, 8 hours a day: EUR 100, 80 less 75 is 5."""
+    hourly = replace(
+        _PAY,
+        chain=replace(_PAY.chain, base=Decimal(2000)),
+        quota=DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(160), Decimal(8)),
+    )
+    shares = {_DAY: Decimal(75)}
+    assert direct_fund_offset(fund, _ordinary(), hourly, _DAY, shares) == 5
+
+
+def test_the_agreed_share_is_part_of_the_day(fund: DirectFundOffset) -> None:
+    """EUR 2700 and 300 agreed over 30 days: EUR 100, 80 less 75 is 5."""
+    agreed = replace(
+        _PAY,
+        chain=replace(_PAY.chain, base=Decimal(2700)),
+        agreed_share=Decimal(300),
+    )
+    shares = {_DAY: Decimal(75)}
+    assert direct_fund_offset(fund, _ordinary(), agreed, _DAY, shares) == 5
+
+
+def test_the_piecework_of_the_day_raises_its_wage(fund: DirectFundOffset) -> None:
+    """EUR 100 and 5 of piecework: 80% is 84, less INAIL 75 is 9."""
+    pieceworker = replace(_PAY, piecework={_DAY: Decimal(5)})
+    shares = {_DAY: Decimal(75)}
+    assert direct_fund_offset(fund, _ordinary(), pieceworker, _DAY, shares) == 9
+
+
+def test_the_sixtieth_day_of_a_first_year_is_offset(fund: DirectFundOffset) -> None:
+    """1 March 2026 is 59 days after 1 January, with no earlier counts."""
+    first = date(2026, 1, 1)
+    sixtieth = date(2026, 3, 1)
+    shares = {sixtieth: Decimal(60)}
+    event = _ordinary(first, sixtieth)
+    assert direct_fund_offset(fund, event, _PAY, first, shares) == 10
+
+
+def test_a_month_ending_on_the_first_day_of_the_fund_asks(
+    fund: DirectFundOffset,
+) -> None:
+    """The fund pays from its first day included."""
+    first = fund.effective_from
+    unstated = WorkInjuryEvent(first, first)
+    (issue,) = direct_fund_issues(fund, unstated, first, 1)
+    assert issue.code == "injury_direct_fund_unstated"
+    assert issue.capability == "workplace_injury"
+    assert issue.blocks is False
