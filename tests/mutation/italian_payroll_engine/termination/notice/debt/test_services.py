@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
@@ -44,6 +45,10 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.termination.notice.debt import services
 from italian_payroll_engine.termination.notice.debt.services import (
     owed_by_worker,
     withhold_worker_debt,
@@ -187,3 +192,34 @@ def test_the_statement_must_be_a_bool() -> None:
     """A string is refused."""
     with pytest.raises(InvalidInputError, match="withheld_from_worker"):
         NoticeIndemnityEvent(_ENDED, withheld_from_worker="yes")  # type: ignore[arg-type]
+
+
+def test_no_decision_owes_a_decimal_zero() -> None:
+    """The amount is money, also when there is nothing to sum."""
+    assert isinstance(owed_by_worker(()), Decimal)
+
+
+def test_a_covered_debt_posts_one_line_and_leaves_nothing_owed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """300 out of a net of 1,000: one line of one unit, under its policy."""
+    monkeypatch.setattr(services, "run_net", lambda _: Decimal(1000))
+    ctx = SimpleNamespace(
+        run_id="2026-01-regular",
+        resolver=bundled_policies(),
+        policy_context=PolicyContext(year=2026, as_of=date(2026, 1, 1)),
+        cp=CompetencePeriod(year=2026, month=1),
+        request=SimpleNamespace(payment_date=_ENDED),
+    )
+
+    items, entries, issues = withhold_worker_debt(
+        cast("RunContext", ctx), (), Decimal(300)
+    )
+
+    assert [(i.item_id, i.quantity, i.amount) for i in items] == [
+        (_LINE, Decimal(1), Decimal(300))
+    ]
+    (entry,) = entries
+    assert entry.amount == Decimal(300)
+    assert entry.policy_decision_id
+    assert issues == ()
