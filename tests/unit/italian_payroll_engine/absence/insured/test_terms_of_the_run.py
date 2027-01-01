@@ -66,6 +66,7 @@ def test_the_period_and_the_part_time_of_the_request() -> None:
 
     assert terms.period == _EMPLOYED
     assert terms.part_time == Decimal("0.5")
+    assert terms.seniority == new_hire()
 
 
 @pytest.mark.parametrize(
@@ -88,19 +89,24 @@ def test_the_rule_is_named_by_the_ruleset() -> None:
     """The id of the ruleset, not one made from the CCNL."""
     ctx = _context()
     ruleset = present(ctx.contract.ccnl.ruleset).model_copy(update={"id": "another"})
+    ruleset = ruleset.model_copy(update={"version": "2026.1"})
 
     terms = insured_terms(_with(ctx, ruleset=ruleset))
 
     assert terms.rule == "another:work_rules.insured_absence"
+    assert terms.rule_version == "2026.1"
 
 
 def test_a_ccnl_without_work_rules_has_no_clause() -> None:
     """No rules, no hourly parental leave and no holiday to pay."""
     terms = insured_terms(_with(_context(Weekday.MONDAY), work_rules=None))
+    bare = insured_terms(_with(_context(Weekday.MONDAY), work_rules=None, ruleset=None))
 
     assert terms.rules is None
     assert terms.hourly_clause is None
     assert terms.sunday_holidays == frozenset()
+    assert terms.source is None
+    assert bare.rule_version == "2026"
 
 
 @pytest.mark.parametrize(
@@ -119,6 +125,7 @@ def test_the_clause_read_tells_what_to_ask_about_the_payer() -> None:
     terms = replace(insured_terms(_context()), seasonal_direct=None)
     (notice,) = terms.payer("maternity_leave")
     assert notice.fact == "peak_period"
+    assert notice.capability == "maternity_leave"
 
     (unread,) = replace(terms, rules=None).payer("maternity_leave")
     assert unread.fact is None
