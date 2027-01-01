@@ -15,19 +15,21 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **Q** | 3.493,60 € | 3.577,50 € | +83,90 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=Q&shown=3493.60+from+2025-07-01%3B+3577.50+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **8** | 3.154,98 € | 3.230,75 € | +75,77 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=8&shown=3154.98+from+2025-07-01%3B+3230.75+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **7** | 2.915,01 € | 2.985,02 € | +70,01 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=7&shown=2915.01+from+2025-07-01%3B+2985.02+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 2.674,75 € | 2.738,99 € | +64,24 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=6&shown=2674.75+from+2025-07-01%3B+2738.99+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 2.435,69 € | 2.494,19 € | +58,50 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=5&shown=2435.69+from+2025-07-01%3B+2494.19+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 2.287,08 € | 2.342,01 € | +54,93 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=4&shown=2287.08+from+2025-07-01%3B+2342.01+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 2.139,70 € | 2.191,09 € | +51,39 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=3&shown=2139.70+from+2025-07-01%3B+2191.09+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.934,30 € | 1.980,76 € | +46,46 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=2&shown=1934.30+from+2025-07-01%3B+1980.76+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.740,34 € | 1.782,14 € | +41,80 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=1&shown=1740.34+from+2025-07-01%3B+1782.14+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° luglio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **Q** | 3.493,60 € | 3.577,50 € | +83,90 € | 10,33 € | 3.587,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=Q&shown=3493.60+from+2025-07-01%3B+3577.50+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 3.154,98 € | 3.230,75 € | +75,77 € | 10,33 € | 3.241,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=8&shown=3154.98+from+2025-07-01%3B+3230.75+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 2.915,01 € | 2.985,02 € | +70,01 € | 10,33 € | 2.995,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=7&shown=2915.01+from+2025-07-01%3B+2985.02+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 2.674,75 € | 2.738,99 € | +64,24 € | 10,33 € | 2.749,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=6&shown=2674.75+from+2025-07-01%3B+2738.99+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 2.435,69 € | 2.494,19 € | +58,50 € | 10,33 € | 2.504,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=5&shown=2435.69+from+2025-07-01%3B+2494.19+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 2.287,08 € | 2.342,01 € | +54,93 € | 10,33 € | 2.352,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=4&shown=2287.08+from+2025-07-01%3B+2342.01+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 2.139,70 € | 2.191,09 € | +51,39 € | 10,33 € | 2.201,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=3&shown=2139.70+from+2025-07-01%3B+2191.09+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.934,30 € | 1.980,76 € | +46,46 € | 10,33 € | 1.991,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=2&shown=1934.30+from+2025-07-01%3B+1980.76+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.740,34 € | 1.782,14 € | +41,80 € | 10,33 € | 1.792,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=1&shown=1740.34+from+2025-07-01%3B+1782.14+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -67,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -198,7 +211,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 7, 8: professionalizzante 24"
+    ??? note "Per i livelli 7, 8: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 80% del livello finale |
@@ -206,7 +219,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 16 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 4, 5, 6: professionalizzante 30"
+    ??? note "Per i livelli 2, 4, 5, 6: professionalizzante, 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 80% del livello finale |
@@ -214,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 20 | 30 | 90% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 3: professionalizzante 36"
+    ??? note "Per il livello 3: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -227,11 +240,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [gas-acqua-utilitalia: filctem-2025.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36; [gas-acqua-utilitalia: 2025-renewal.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `industria_rates_proxy`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/gas-acqua-utilitalia.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/gas-acqua-utilitalia.md): fonti, controlli e limiti.

@@ -1,8 +1,8 @@
 # Lavoro a domicilio { #home-work-lavoro-a-domicilio }
 
-Usa `PeriodFacts.home_work` per calcolare la paga a tariffa del lavorante a domicilio. Per esempio, con 1.000,00 € di tariffa (`1,000`) la clausola del bundle paga 220,00 € di indennità indiretta (`220`).
+Usa `PeriodFacts.home_work` per calcolare la paga a tariffa del lavorante a domicilio. Per esempio, con 1.000,00 € di paga a tariffa la clausola del bundle paga 220,00 € di indennità indiretta.
 
-La clausola `parameters.home_work` riguarda il cottimo a tariffa (L. 877/1973); il CCNL Area comunicazione artigianato la prevede all'art. 54. Indica il ruolo `lavorante_a_domicilio` e passa `PeriodFacts.home_work=HomeWorkFacts(tariff_pay=..., measured_hours=...)`. `tariff_pay` è la paga lorda a tariffa prima delle percentuali CCNL. `measured_hours` sono le ore misurate dalla tariffa, non quelle lavorate. Entrambi sono `Decimal` non negativi. Se mancano le ore, il cedolino ha un blocco `missing_fact`, salvo tariffa zero. Non esiste una tariffa nazionale. Leggi il [riferimento degli input](../api/inputs.md).
+Il lavorante a domicilio lavora per un'impresa a casa propria o in un locale di cui dispone. Il cottimo è la paga per pezzo prodotto, secondo una tariffa. La clausola `parameters.home_work` riguarda il cottimo a tariffa (L. 877/1973); il CCNL Area comunicazione artigianato la prevede all'art. 54. Indica il ruolo `lavorante_a_domicilio` e passa `PeriodFacts.home_work=HomeWorkFacts(tariff_pay=..., measured_hours=...)`. `tariff_pay` è la paga lorda a tariffa prima delle percentuali CCNL. `measured_hours` sono le ore misurate dalla tariffa, non quelle lavorate. Entrambi sono `Decimal` non negativi. Se mancano le ore, il cedolino ha un blocco `missing_fact`, salvo tariffa zero. Non esiste una tariffa nazionale. Leggi il [riferimento degli input](../api/inputs.md).
 
 | Su 1.000,00 € a tariffa | Componente | Importo |
 |---|---|---|

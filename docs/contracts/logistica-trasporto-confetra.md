@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Q** | 2.528,31 € | 2.528,31 € | 2.541,12 € | +12,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=Q&shown=2528.31+from+2026-01-01%3B+2528.31+from+2027-01-01%3B+2541.12+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 2.374,79 € | 2.374,79 € | 2.386,84 € | +12,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=1&shown=2374.79+from+2026-01-01%3B+2374.79+from+2027-01-01%3B+2386.84+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5** | 1.738,31 € | 1.738,31 € | 1.747,10 € | +8,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=5&shown=1738.31+from+2026-01-01%3B+1738.31+from+2027-01-01%3B+1747.10+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6J** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6J&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -66,6 +68,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 14 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -227,7 +240,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6, 6J: standard"
+    ??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6, 6J"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
@@ -246,17 +259,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 80; [CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 81.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `holiday_during_injury`: chiuso con una fonte
-    - `edr_2021_in_daily_base`: chiuso con una fonte
-    - `sixth_day_overtime`: chiuso con una fonte
-    - `health_and_bilateral_funds`: chiuso con una fonte
-    - `inps_employer_class_unconfirmed`: chiuso con una fonte
-    - `level_6j_apprenticeship`: chiuso con una fonte
-    - `part_time_supplementary_rate`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/logistica-trasporto-confetra.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/logistica-trasporto-confetra.md): fonti, controlli e limiti.

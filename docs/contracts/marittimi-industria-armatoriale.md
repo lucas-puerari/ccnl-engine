@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **VIIQ** | 2.723,46 € | 2.800,07 € | +76,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=VIIQ&shown=2723.46+from+2025-07-01%3B+2800.07+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **VII** | 2.723,46 € | 2.800,07 € | +76,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=VII&shown=2723.46+from+2025-07-01%3B+2800.07+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **III** | 1.711,84 € | 1.755,00 € | +43,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=III&shown=1711.84+from+2025-07-01%3B+1755.00+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 1.552,53 € | 1.591,25 € | +38,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=II&shown=1552.53+from+2025-07-01%3B+1591.25+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.473,72 € | 1.509,42 € | +35,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=I&shown=1473.72+from+2025-07-01%3B+1509.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

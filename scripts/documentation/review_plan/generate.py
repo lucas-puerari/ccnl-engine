@@ -29,6 +29,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from scripts.documentation.contract_page.italian import READINESS
 from scripts.documentation.workers.rules import workers
 from scripts.provenance.rules import KNOWLEDGE_DIR, inventory
 
@@ -176,29 +177,20 @@ def build_page(items: list[Agreement]) -> str:
         "# Piano dei controlli { #review-plan }",
         "",
         (
-            "I CCNL sono divisi per settore fiscale perché condividono le regole "
-            "INPS e fiscali. Un primo contratto fa da riferimento al controllo "
-            "del gruppo. Prima di promuovere le regole tratte dalla stessa fonte "
-            "per un altro contratto, occorre controllare per intero un altro "
-            "contratto del gruppo. Gruppi e contratti seguono il numero di "
-            "lavoratori coperti, poi le regole deboli. I numeri dei lavoratori "
-            "vengono dal CNEL o da stime. Se le sezioni di un accordo ripetono "
-            "lo stesso numero, il totale del gruppo non indica lavoratori "
-            "distinti. Un aggregatore usa un servizio di tabelle invece di "
-            "una parte firmataria o una fonte ufficiale. Le sue regole vanno "
-            "ricondotte per prime alla fonte."
-        ),
-        "",
-        (
-            "I gruppi sono ordinati per lavoratori coperti, poi per regole deboli "
-            "(`assumed` o `missing`). Anche i CCNL di ogni gruppo seguono "
-            "questo ordine. *Aggregatore* indica un servizio di tabelle come "
-            "fonte principale, non una parte firmataria o un ente ufficiale. "
-            "Le sue regole vanno ricondotte per prime alla fonte. Il numero dei "
-            "lavoratori è quello pubblicato dal CNEL per il codice del CCNL o, "
-            "se manca, una stima. I CCNL di uno stesso comparto, come le quattro "
-            "sezioni di Istruzione e Ricerca, ripetono lo stesso numero. Il totale "
-            "del gruppo serve solo per ordinare i gruppi."
+            "Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per "
+            "settore fiscale perché condividono le regole INPS e fiscali. Un "
+            "primo contratto fa da riferimento al controllo del "
+            "gruppo. Prima di promuovere le regole tratte dalla stessa fonte per "
+            "un altro contratto, occorre controllare per intero un altro "
+            "contratto del gruppo. Gruppi e contratti sono ordinati per "
+            "lavoratori coperti, poi per regole deboli (`assumed` o `missing`). "
+            "*Aggregatore* indica un servizio di tabelle come fonte principale, "
+            "non una parte firmataria o un ente ufficiale: le sue regole vanno "
+            "ricondotte per prime alla fonte. Il numero dei lavoratori è quello "
+            "pubblicato dal CNEL per il codice del CCNL o, se manca, una stima. "
+            "I CCNL di uno stesso comparto, come le quattro sezioni di "
+            "Istruzione e Ricerca, ripetono lo stesso numero: il totale del "
+            "gruppo serve solo per ordinare i gruppi."
         ),
         "",
         _GROUP_HEADER,
@@ -231,8 +223,9 @@ def build_page(items: list[Agreement]) -> str:
                 if item.aggregator
                 else "parte firmataria o fonte ufficiale"
             )
+            state = READINESS[item.readiness]
             lines.append(
-                f"| {name} | {_thousands(item.workers)} | {item.readiness} | "
+                f"| {name} | {_thousands(item.workers)} | {state} | "
                 f"{item.weak} | {item.derived} | {item.verified} | {source} | "
                 f"{item.owner or 'nessuno'} | {item.review_due or 'nessuno'} |"
             )

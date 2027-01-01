@@ -1,6 +1,6 @@
 # Preavviso e contributo di cessazione
 
-Se il rapporto finisce prima che scada il preavviso, calcola l’indennità per i giorni non lavorati. Nel cedolino finale il motore può registrare anche il contributo NASpI a carico del datore.
+Se il rapporto finisce prima che scada il preavviso, calcola l’indennità per i giorni non lavorati. Nel cedolino finale il motore può registrare anche il contributo NASpI, per l’indennità di disoccupazione, a carico del datore.
 
 ```python
 from datetime import date
@@ -45,7 +45,7 @@ L'art. 2118 c.c. rinvia al CCNL per il tempo indeterminato. `work_rules.notice` 
 
 Misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese. `working_days` esclude domeniche, festivi nazionali e, sulla settimana corta, sabati. L'indennità usa 26 giorni mensili su sei giorni, 22 su cinque, senza dipendere dal giorno dell'atto. Nel preavviso parziale conta i giorni lavorativi residui: dieci dal 11 marzo 2026, uscita venerdì 13 o domenica 15, lasciano sette dal 16 al 24 marzo, pari a 7/10. Le assenze documentate sospensive spostano la scadenza dei giorni lavorativi corrispondenti.
 
-`suspended_by` elenca `sickness` (episodi documentati), `injury`, `ferie`, `unpaid` (`AbsenceEvent`, Confimi art. 68). `suspended_on` limita le cause; default: entrambe. AGIDAE art. 87 c. 2 sospende solo per malattia. Una clausola sul licenziamento non sospende le dimissioni.
+`suspended_by` elenca `sickness` (episodi documentati), `injury`, `ferie`, `unpaid` (`AbsenceEvent`, Confimi art. 68). `suspended_on` limita la sospensione a una causa di cessazione; senza indicazione vale per licenziamento e dimissioni. AGIDAE art. 87 c. 2 sospende solo per malattia. Una clausola sul licenziamento non sospende le dimissioni.
 
 Altre condizioni della fascia:
 

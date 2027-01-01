@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° febbraio 2027 | Dal 1° luglio 2027 | Dal 1° febbraio 2028 | Dal 1° novembre 2028 | Dal 1° dicembre 2029 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° febbraio 2027 | Dal 1° luglio 2027 | Dal 1° febbraio 2028 | Dal 1° novembre 2028 | Dal 1° dicembre 2029 | Aumento dal 1° dicembre 2029 | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | **1** | 1.693,84 € | 1.725,68 € | 1.770,26 € | 1.821,20 € | 1.872,14 € | 1.884,88 € | +12,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=1&shown=1693.84+from+2026-07-01%3B+1725.68+from+2027-02-01%3B+1770.26+from+2027-07-01%3B+1821.20+from+2028-02-01%3B+1872.14+from+2028-11-01%3B+1884.88+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
 | **2** | 1.552,71 € | 1.581,90 € | 1.622,76 € | 1.669,46 € | 1.716,16 € | 1.727,83 € | +11,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=2&shown=1552.71+from+2026-07-01%3B+1581.90+from+2027-02-01%3B+1622.76+from+2027-07-01%3B+1669.46+from+2028-02-01%3B+1716.16+from+2028-11-01%3B+1727.83+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
@@ -21,6 +21,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.373,93 € | 1.399,76 € | 1.435,92 € | 1.477,24 € | 1.518,56 € | 1.528,89 € | +10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=4&shown=1373.93+from+2026-07-01%3B+1399.76+from+2027-02-01%3B+1435.92+from+2027-07-01%3B+1477.24+from+2028-02-01%3B+1518.56+from+2028-11-01%3B+1528.89+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
 | **5** | 1.329,97 € | 1.354,97 € | 1.389,97 € | 1.429,97 € | 1.469,97 € | 1.479,97 € | +10,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=5&shown=1329.97+from+2026-07-01%3B+1354.97+from+2027-02-01%3B+1389.97+from+2027-07-01%3B+1429.97+from+2028-02-01%3B+1469.97+from+2028-11-01%3B+1479.97+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
 | **6** | 1.281,15 € | 1.305,23 € | 1.338,95 € | 1.377,48 € | 1.416,01 € | 1.425,64 € | +9,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=6&shown=1281.15+from+2026-07-01%3B+1305.23+from+2027-02-01%3B+1338.95+from+2027-07-01%3B+1377.48+from+2028-02-01%3B+1416.01+from+2028-11-01%3B+1425.64+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -60,6 +62,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 17 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |

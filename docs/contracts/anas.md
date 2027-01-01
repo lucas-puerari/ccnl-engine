@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° marzo 2027 | Dal 1° luglio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° marzo 2027 | Dal 1° luglio 2027 | Aumento dal 1° luglio 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A** | 3.290,11 € | 3.383,01 € | 3.475,91 € | +92,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=A&shown=3290.11+from+2026-09-01%3B+3383.01+from+2027-03-01%3B+3475.91+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 2.741,77 € | 2.819,19 € | 2.896,61 € | +77,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=A1&shown=2741.77+from+2026-09-01%3B+2819.19+from+2027-03-01%3B+2896.61+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B2** | 1.919,17 € | 1.973,36 € | 2.027,55 € | +54,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=B2&shown=1919.17+from+2026-09-01%3B+1973.36+from+2027-03-01%3B+2027.55+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **C** | 1.576,49 € | 1.621,01 € | 1.665,53 € | +44,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=C&shown=1576.49+from+2026-09-01%3B+1621.01+from+2027-03-01%3B+1665.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **C1** | 1.370,94 € | 1.409,65 € | 1.448,36 € | +38,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gruppo+ANAS&level=C1&shown=1370.94+from+2026-09-01%3B+1409.65+from+2027-03-01%3B+1448.36+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -67,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -173,12 +186,12 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Indennità di bilinguismo | Art. 115 | non ancora calcolata |
     | Indennità di cassa | Art. 108 | calcolata, lettura da confermare |
-    | Indennità di cassa | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
+    | Indennità di cassa | p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 A | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 B | calcolata, lettura da confermare |
     | Indennità di missione | Art. 53 | non ancora calcolata |
     | Indennità di rischio | Art. 108 | calcolata, lettura da confermare |
-    | Indennità di rischio | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
+    | Indennità di rischio | p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di zona | Art. 109 | non ancora calcolata |
     | Indennità di zona | Art. 109 cc. 6-10 | non ancora calcolata |
     | Indennità fissa contrattuale | Art. 97 B | calcolata, lettura da confermare |
@@ -243,11 +256,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [anas: CCNL-2025-2027.pdf](https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf), p. 146.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `anas_protocol_rates_missing`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/anas.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/anas.md): fonti, controlli e limiti.

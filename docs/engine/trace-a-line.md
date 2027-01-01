@@ -18,7 +18,7 @@ Usa questa pagina quando un importo del cedolino non torna e vuoi trovare la reg
 |---|---|---|
 | Lordo e voci retributive | `period/step/services.py` `run_events`, poi le voci di `compensation/` | Tabelle CCNL del livello (`agreement/`), scatti (`seniority/`), mensilità aggiuntive (`extra_month/`) |
 | Contributi INPS | `contribution/services.py` `run_contributions` | `contribution/rules.py`, aliquote annuali in `YearRules.inps` (fascia per numero di dipendenti in `contribution/headcount/rules.py`) |
-| Rateo TFR | `contribution/services.py` `tfr_accrual` | `severance/`: divisore, trattenuta IVS dello 0.50%, compensazione in `severance/relief/services.py` |
+| Rateo TFR | `contribution/tfr/services.py` `tfr_accrual` | `severance/`: divisore, trattenuta IVS dello 0.50%, compensazione in `severance/relief/services.py` |
 | Imponibile | `irpef/taxable/services.py` | Importi esenti in `withholding/agent/services.py` |
 | IRPEF | `irpef/services.py` `withhold_irpef`, poi `irpef/computation/services.py` `compute_tax` | Scaglioni (`irpef/rules.py`), detrazione art. 13 (`irpef/deduction/rules.py`), IRPEF netta (`irpef/net/rules.py`), crediti (`tax_credit/`) |
 | Addizionali | `surtax/rules.py` `run_surtax` | Tabelle in `surtax/stage/rules.py`, conguaglio e acconto in `surtax/conguaglio/rules.py` |

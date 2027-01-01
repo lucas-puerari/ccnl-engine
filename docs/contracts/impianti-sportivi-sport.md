@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.041,62 € | 2.083,49 € | +41,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=Q&shown=2041.62+from+2025-07-01%3B+2083.49+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 | **I** | 1.949,15 € | 1.989,04 € | +39,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=I&shown=1949.15+from+2025-07-01%3B+1989.04+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
@@ -25,9 +25,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **V** | 1.385,15 € | 1.413,42 € | +28,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=V&shown=1385.15+from+2025-07-01%3B+1413.42+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 | **VI** | 1.310,16 € | 1.336,82 € | +26,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impianti+e+Attivit%C3%A0+Sportive+Profit+e+No-profit&level=VI&shown=1310.16+from+2025-07-01%3B+1336.82+from+2026-07-01&details=contract+page%2C+rules+2024.1) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -49,6 +51,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 16 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -215,12 +228,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [impianti-sportivi-sport: cusi-2024-2026.pdf](https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf), p. 105.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `long_week_divisor_195`: chiuso con una fonte
-    - `night_overtime_cumulation`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/impianti-sportivi-sport.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/impianti-sportivi-sport.md): fonti, controlli e limiti.

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **I** | 4.724,63 € | 4.803,99 € | +79,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=I&shown=4724.63+from+2026-01-01%3B+4803.99+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **II** | 3.662,70 € | 3.724,23 € | +61,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=II&shown=3662.70+from+2026-01-01%3B+3724.23+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,9 +26,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **VII** | 1.987,80 € | 2.019,58 € | +31,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=VII&shown=1987.80+from+2026-01-01%3B+2019.58+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **VIII** | 1.880,26 € | 1.910,33 € | +30,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Enti+pubblici+di+ricerca+%28ASI+compresa%29&level=VIII&shown=1880.26+from+2026-01-01%3B+1910.33+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -58,6 +60,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 22 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -78,10 +91,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 25 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 69-71 | non cambia la busta paga |
     | Minimo tabellare | Art. 71-73 | non cambia la busta paga |
-    | Minimo tabellare | Notes to arts. 11 e 17, CCNL 7 aprile 2006 | calcolata |
     | Minimo tabellare | Tabelle A-B | non cambia la busta paga |
     | Minimo tabellare | Tabelle D-E | non cambia la busta paga |
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
+    | Minimo tabellare | artt. 11 e 17 | calcolata |
     | Voci della retribuzione | Art. 38 | calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
@@ -92,7 +105,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |
-    | Scatti di anzianità | Art. 89, comma 2, physical pages 118-119; May 2009 CCNL Tabella C, physical page 13 | calcolata |
+    | Scatti di anzianità | Art. 89, pp. 118-119 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -127,7 +140,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 12, comma 1 | calcolata |
-    | Aspettativa non retribuita | Art. 124, comma 10, physical page 151 | calcolata |
+    | Aspettativa non retribuita | Art. 124, p. 151 | calcolata |
     | Aspettativa non retribuita | Art. 133 | calcolata |
     | Aspettativa non retribuita | Art. 133, comma 1 | calcolata |
     | Aspettativa non retribuita (2 clausole) | Art. 135, comma 3 | calcolata |
@@ -137,7 +150,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per disintossicazione | Art. 18 bis, comma 1 | non cambia la busta paga |
     | Congedo per ricerca all’estero | Art. 139, comma 1 | calcolata |
-    | Ferie | Art. 124, comma 9 (replaces Art. 4, comma 9) | calcolata |
+    | Ferie | Art. 124 | calcolata |
     | Ferie | Art. 125, comma 1 | calcolata |
     | Ferie | Art. 126, comma 1 | non cambia la busta paga |
     | Ferie (2 clausole) | Art. 142, comma 1(a) | calcolata |
@@ -224,8 +237,8 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Retribuzione in distacco sindacale | Art. 40 | non cambia la busta paga |
     | Sospensione cautelare | Art. 26, comma 1 | non cambia la busta paga |
+    | Sospensione disciplinare | Art. 24 | calcolata |
     | Sospensione disciplinare | Art. 24, comma 1(d-e) | calcolata |
-    | Sospensione disciplinare | Art. 24, comma 1(d-e) (supersedes Art. 27) | calcolata |
     | Trattenuta disciplinare | Art. 24, comma 1(c) | calcolata |
     | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |

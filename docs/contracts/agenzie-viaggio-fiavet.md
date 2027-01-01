@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **QA** | 2.395,44 € | 2.438,20 € | 2.495,21 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio&level=QA&shown=2395.44+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.21+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -28,8 +28,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6** | 1.494,12 € | 1.520,79 € | 1.556,35 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio&level=6&shown=1494.12+from+2026-09-01%3B+1520.79+from+2027-06-01%3B+1556.35+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.400,10 € | 1.425,09 € | 1.458,41 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio&level=7&shown=1400.10+from+2026-09-01%3B+1425.09+from+2027-06-01%3B+1458.41+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie minori"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **1** | 2.049,23 € | 2.086,11 € | 2.135,29 € | +49,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=1&shown=2049.23+from+2026-09-01%3B+2086.11+from+2027-06-01%3B+2135.29+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.872,54 € | 1.906,25 € | 1.951,20 € | +44,95 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=2&shown=1872.54+from+2026-09-01%3B+1906.25+from+2027-06-01%3B+1951.20+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -39,6 +41,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6S** | 1.503,72 € | 1.530,77 € | 1.566,84 € | +36,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=6S&shown=1503.72+from+2026-09-01%3B+1530.77+from+2027-06-01%3B+1566.84+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.482,76 € | 1.509,43 € | 1.544,99 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=6&shown=1482.76+from+2026-09-01%3B+1509.43+from+2027-06-01%3B+1544.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.389,25 € | 1.414,24 € | 1.447,56 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=7&shown=1389.25+from+2026-09-01%3B+1414.24+from+2027-06-01%3B+1447.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -79,6 +83,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -255,7 +270,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 7: standard"
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 7"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

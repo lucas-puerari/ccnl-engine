@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Qa** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=Qa&shown=2462.96+from+2026-09-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **Qb** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=Qb&shown=2271.61+from+2026-09-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6s** | 1.514,83 € | 1.540,37 € | 1.574,42 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=6s&shown=1514.83+from+2026-09-01%3B+1540.37+from+2027-06-01%3B+1574.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -64,6 +66,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 18 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -247,14 +260,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 6: professionalizzante 24 mesi"
+    ??? note "Per il livello 6: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3: professionalizzante 48 mesi"
+    ??? note "Per i livelli 2, 3: professionalizzante, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -263,7 +276,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 4: professionalizzante 42 mesi"
+    ??? note "Per il livello 4: professionalizzante, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -285,11 +298,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf), p. 2.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `health_and_bilateral_funds`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md): fonti, controlli e limiti.

@@ -31,8 +31,9 @@ _PAGE = """\
 **{count} contratti: {human} verificati da una persona, {ai} verificati da AI, \
 {draft} in bozza.**
 
-Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contratti \
-con più lavoratori.
+Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, a \
+volte, il codice. Più contratti possono avere lo stesso codice. In cima ci sono i \
+contratti con più lavoratori.
 
 {table}
 
@@ -56,6 +57,7 @@ Per chi sviluppa: [registro tecnico](register/index.md) e \
 def _row(row: CCNLCoverageRow) -> str:
     return (
         f"| [{cell(row.name)}]({row.ccnl_id}.md)"
+        f" | {cell(row.cnel_code)}"
         f" | {workers_text(row.workers_estimate)}"
         f" | {month(row.renewed)} | {row.clauses} | {_STATE[row.readiness]} |"
     )
@@ -69,8 +71,11 @@ def render_contracts_index(report: CoverageReport) -> str:
     """
     tiers = Counter(row.readiness for row in report.ccnl_rows)
     table = [
-        "| Contratto | Lavoratori[^1] | Ultimo rinnovo | Clausole | Verifica |",
-        "|---|---:|---|---:|---|",
+        (
+            "| Contratto | Codice CNEL | Lavoratori[^1] | Ultimo rinnovo | Clausole"
+            " | Verifica |"
+        ),
+        "|---|---|---:|---|---:|---|",
         *(_row(row) for row in report.ccnl_rows),
     ]
     page = _PAGE.format(

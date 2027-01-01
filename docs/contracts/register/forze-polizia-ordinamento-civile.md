@@ -1,4 +1,4 @@
-# Registro tecnico: DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)
+# Registro tecnico: DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)
 
 | | |
 |---|---|
@@ -6,7 +6,7 @@
 | **Settore** | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile |
 | **Famiglia** | `forze-polizia` |
 | **Settore fiscale** | `pubblica-amministrazione` |
-| **Ultimo rinnovo** | 2025-03-24 |
+| **Ultimo rinnovo** | 2026-10-13 |
 | **Lavoratori** | 133.775 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -58,7 +58,7 @@ Semplificazioni documentate: 5. Funzioni mancanti: 1. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2025-03-24 |
+| **Ultimo rinnovo** | 2026-10-13 |
 | **Ultimo controllo** | 2026-12-24 |
 | **Ultimo aumento noto** | 2027-01-01 |
 

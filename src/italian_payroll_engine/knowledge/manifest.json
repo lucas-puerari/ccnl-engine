@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "6c9d9577a5c2ffbae666f541e2710ba821e842d57653002a73cec2b7ed8a313e",
+      "source_hash": "17cecfbc3123d12bfa9d0254e9ca26931249c5b7134bb8bf56202866e180f537",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "19d4bf050a143b02225080d83b92d09265e21dd8c68d2137810c76384056d1c7",
+      "source_hash": "6c666993acd75f23a9c4c17140017bb493255398613b2ab152abfcc82abf7a28",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"
@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "73910a7017c3165620c565fb9455c648057e2374562c701044e34fd9e47640d6",
+      "source_hash": "bd9242a519dcbac56947a93be5940126b90f212bc740d08b7f660a49f1912e23",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"

@@ -15,22 +15,24 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° ottobre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **AD3** | 2.627,73 € | 2.710,23 € | +82,50 € | 543,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD3&shown=2627.73+from+2026-10-01%3B+2710.23+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AD2** | 2.352,42 € | 2.426,28 € | +73,86 € | 540,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD2&shown=2352.42+from+2026-10-01%3B+2426.28+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AD1** | 2.152,20 € | 2.219,77 € | +67,57 € | 533,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD1&shown=2152.20+from+2026-10-01%3B+2219.77+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AC3** | 2.039,63 € | 2.103,67 € | +64,04 € | 533,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC3&shown=2039.63+from+2026-10-01%3B+2103.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AC2** | 1.964,58 € | 2.026,26 € | +61,68 € | 533,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC2&shown=1964.58+from+2026-10-01%3B+2026.26+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AC1** | 1.864,45 € | 1.922,99 € | +58,54 € | 529,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC1&shown=1864.45+from+2026-10-01%3B+1922.99+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AS3** | 1.751,82 € | 1.806,82 € | +55,00 € | 529,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS3&shown=1751.82+from+2026-10-01%3B+1806.82+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AS2** | 1.676,77 € | 1.729,41 € | +52,64 € | 527,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS2&shown=1676.77+from+2026-10-01%3B+1729.41+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AS1** | 1.614,21 € | 1.664,89 € | +50,68 € | 527,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS1&shown=1614.21+from+2026-10-01%3B+1664.89+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AQ2** | 1.514,08 € | 1.561,62 € | +47,54 € | 525,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AQ2&shown=1514.08+from+2026-10-01%3B+1561.62+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AQ1** | 1.451,47 € | 1.497,04 € | +45,57 € | 525,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AQ1&shown=1451.47+from+2026-10-01%3B+1497.04+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AE1** | 1.260,61 € | 1.299,90 € | +39,29 € | 523,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AE1&shown=1260.61+from+2026-10-01%3B+1299.90+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° ottobre 2026 | Dal 1° ottobre 2027 | Aumento dal 1° ottobre 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° ottobre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **AD3** | 2.627,73 € | 2.710,23 € | +82,50 € | 543,76 € | 3.171,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD3&shown=2627.73+from+2026-10-01%3B+2710.23+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AD2** | 2.352,42 € | 2.426,28 € | +73,86 € | 540,57 € | 2.892,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD2&shown=2352.42+from+2026-10-01%3B+2426.28+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AD1** | 2.152,20 € | 2.219,77 € | +67,57 € | 533,44 € | 2.685,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AD1&shown=2152.20+from+2026-10-01%3B+2219.77+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AC3** | 2.039,63 € | 2.103,67 € | +64,04 € | 533,44 € | 2.573,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC3&shown=2039.63+from+2026-10-01%3B+2103.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AC2** | 1.964,58 € | 2.026,26 € | +61,68 € | 533,44 € | 2.498,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC2&shown=1964.58+from+2026-10-01%3B+2026.26+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AC1** | 1.864,45 € | 1.922,99 € | +58,54 € | 529,88 € | 2.394,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AC1&shown=1864.45+from+2026-10-01%3B+1922.99+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AS3** | 1.751,82 € | 1.806,82 € | +55,00 € | 529,79 € | 2.281,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS3&shown=1751.82+from+2026-10-01%3B+1806.82+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AS2** | 1.676,77 € | 1.729,41 € | +52,64 € | 527,98 € | 2.204,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS2&shown=1676.77+from+2026-10-01%3B+1729.41+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AS1** | 1.614,21 € | 1.664,89 € | +50,68 € | 527,98 € | 2.142,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AS1&shown=1614.21+from+2026-10-01%3B+1664.89+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AQ2** | 1.514,08 € | 1.561,62 € | +47,54 € | 525,82 € | 2.039,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AQ2&shown=1514.08+from+2026-10-01%3B+1561.62+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AQ1** | 1.451,47 € | 1.497,04 € | +45,57 € | 525,82 € | 1.977,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AQ1&shown=1451.47+from+2026-10-01%3B+1497.04+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AE1** | 1.260,61 € | 1.299,90 € | +39,29 € | 523,57 € | 1.784,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AE1&shown=1260.61+from+2026-10-01%3B+1299.90+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -78,6 +80,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 19 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -269,7 +282,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli AQ2, AS1: professionalizzante 24 mesi"
+    ??? note "Per i livelli AQ2, AS1: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |

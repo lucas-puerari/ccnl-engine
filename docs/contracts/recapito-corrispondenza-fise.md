@@ -15,16 +15,18 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2025 | Dal 1° giugno 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **1** | 2.172,33 € | 2.224,51 € | +52,18 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=1&shown=2172.33+from+2025-07-01%3B+2224.51+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **2** | 1.961,11 € | 2.006,77 € | +45,66 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=2&shown=1961.11+from+2025-07-01%3B+2006.77+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **3S** | 1.752,16 € | 1.791,30 € | +39,14 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=3S&shown=1752.16+from+2025-07-01%3B+1791.30+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.651,29 € | 1.687,29 € | +36,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=3&shown=1651.29+from+2025-07-01%3B+1687.29+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.567,59 € | 1.600,99 € | +33,40 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=4&shown=1567.59+from+2025-07-01%3B+1600.99+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **5S** | 1.459,70 € | 1.489,70 € | +30,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=5S&shown=1459.70+from+2025-07-01%3B+1489.70+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.418,01 € | 1.446,71 € | +28,70 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=5&shown=1418.01+from+2025-07-01%3B+1446.71+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.333,83 € | 1.359,91 € | +26,08 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=6&shown=1333.83+from+2025-07-01%3B+1359.91+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° luglio 2025 | Dal 1° giugno 2026 | Aumento dal 1° giugno 2026 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° giugno 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1** | 2.172,33 € | 2.224,51 € | +52,18 € | 10,33 € | 2.234,84 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=1&shown=2172.33+from+2025-07-01%3B+2224.51+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 1.961,11 € | 2.006,77 € | +45,66 € | 10,33 € | 2.017,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=2&shown=1961.11+from+2025-07-01%3B+2006.77+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **3S** | 1.752,16 € | 1.791,30 € | +39,14 € | 10,33 € | 1.801,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=3S&shown=1752.16+from+2025-07-01%3B+1791.30+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.651,29 € | 1.687,29 € | +36,00 € | 10,33 € | 1.697,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=3&shown=1651.29+from+2025-07-01%3B+1687.29+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.567,59 € | 1.600,99 € | +33,40 € | 10,33 € | 1.611,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=4&shown=1567.59+from+2025-07-01%3B+1600.99+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **5S** | 1.459,70 € | 1.489,70 € | +30,00 € | 10,33 € | 1.500,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=5S&shown=1459.70+from+2025-07-01%3B+1489.70+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.418,01 € | 1.446,71 € | +28,70 € | 10,33 € | 1.457,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=5&shown=1418.01+from+2025-07-01%3B+1446.71+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.333,83 € | 1.359,91 € | +26,08 € | 10,33 € | 1.370,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=6&shown=1333.83+from+2025-07-01%3B+1359.91+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
@@ -66,6 +68,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -88,12 +101,12 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 5: professional level 5"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello 4: professional level 4"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |

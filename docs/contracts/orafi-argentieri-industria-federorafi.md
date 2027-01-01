@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Aumento dal 1° giugno 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **7Q** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7Q&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 2.471,05 € | 2.544,37 € | 2.624,22 € | +79,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=7&shown=2471.05+from+2026-10-01%3B+2544.37+from+2027-06-01%3B+2624.22+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.853,99 € | 1.909,00 € | 1.968,91 € | +59,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=4&shown=1853.99+from+2026-10-01%3B+1909.00+from+2027-06-01%3B+1968.91+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **3** | 1.781,80 € | 1.834,67 € | 1.892,24 € | +57,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=3&shown=1781.80+from+2026-10-01%3B+1834.67+from+2027-06-01%3B+1892.24+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.617,24 € | 1.665,23 € | 1.717,48 € | +52,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+orafa%2C+argentiera+e+della+gioielleria+%28Federorafi%29&level=2&shown=1617.24+from+2026-10-01%3B+1665.23+from+2027-06-01%3B+1717.48+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -141,7 +154,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per studio | Art. 28 | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Art. 5 | non ancora calcolata |
     | Permessi retribuiti | Art. Banca ore Solidale | non ancora calcolata |
-    | Permessi sindacali retribuiti | Allegato 7 clause 4 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 7 | non ancora calcolata |
     | Permessi sindacali retribuiti | Allegato 8 art. 5 | non ancora calcolata |
     | Permessi sindacali retribuiti | Sez. II art. 1 | non ancora calcolata |
     | Permessi sindacali retribuiti | Sez. II art. 4 | non ancora calcolata |
@@ -203,8 +216,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Altro: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro a domicilio | Allegato 3 clause 4 | calcolata, lettura da confermare |
-    | Lavoro a domicilio | Allegato 3 clause 5 | calcolata, lettura da confermare |
+    | Lavoro a domicilio (2 clausole) | Allegato 3 | calcolata, lettura da confermare |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

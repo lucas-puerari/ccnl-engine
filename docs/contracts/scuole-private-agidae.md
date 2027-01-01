@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° settembre 2026 | Dal 1° gennaio 2027 | Dal 1° settembre 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° settembre 2026 | Dal 1° gennaio 2027 | Dal 1° settembre 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
 | **L6** | 2.138,71 € | 2.160,90 € | 2.183,09 € | 2.205,27 € | +22,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Formative+Private+%28Scuole+Private+Religiose%29+%E2%80%94+AGIDAE&level=L6&shown=2138.71+from+2026-09-01%3B+2160.90+from+2027-01-01%3B+2183.09+from+2027-09-01%3B+2205.27+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **L5** | 1.927,80 € | 1.947,80 € | 1.967,80 € | 1.987,80 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Formative+Private+%28Scuole+Private+Religiose%29+%E2%80%94+AGIDAE&level=L5&shown=1927.80+from+2026-09-01%3B+1947.80+from+2027-01-01%3B+1967.80+from+2027-09-01%3B+1987.80+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -23,6 +23,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **L3** | 1.783,87 € | 1.801,85 € | 1.820,21 € | 1.838,95 € | +18,74 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Formative+Private+%28Scuole+Private+Religiose%29+%E2%80%94+AGIDAE&level=L3&shown=1783.87+from+2026-09-01%3B+1801.85+from+2027-01-01%3B+1820.21+from+2027-09-01%3B+1838.95+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **L2** | 1.734,18 € | 1.750,51 € | 1.767,33 € | 1.784,67 € | +17,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Formative+Private+%28Scuole+Private+Religiose%29+%E2%80%94+AGIDAE&level=L2&shown=1734.18+from+2026-09-01%3B+1750.51+from+2027-01-01%3B+1767.33+from+2027-09-01%3B+1784.67+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **L1** | 1.686,20 € | 1.700,62 € | 1.715,60 € | 1.731,18 € | +15,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Formative+Private+%28Scuole+Private+Religiose%29+%E2%80%94+AGIDAE&level=L1&shown=1686.20+from+2026-09-01%3B+1700.62+from+2027-01-01%3B+1715.60+from+2027-09-01%3B+1731.18+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -60,13 +62,24 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Minimo tabellare (2 clausole) | Art. 30 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 38 | calcolata, lettura da confermare |
-    | Minimo tabellare | Economic tabella, PDF p. 1 | calcolata, lettura da confermare |
     | Minimo tabellare | Norme transitorie | non ancora calcolata |
+    | Minimo tabellare | PDF p. 1 | calcolata, lettura da confermare |
     | Retribuzione di secondo livello | Art. 13 | non ancora calcolata |
     | Retribuzione di secondo livello | artt. 13-16 | non ancora calcolata |
 
@@ -224,11 +237,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [14bis-2024-pdf](https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `salario_di_anzianita`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/scuole-private-agidae.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/scuole-private-agidae.md): fonti, controlli e limiti.

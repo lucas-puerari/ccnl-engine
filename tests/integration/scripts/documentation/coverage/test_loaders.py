@@ -119,5 +119,10 @@ def test_the_largest_contract_comes_first_with_its_card() -> None:
     """A reader finds the contracts with most workers at the top."""
     page = render_contracts_index(build_coverage_report(latest_catalog_year()))
     rows = [line for line in page.splitlines() if line.startswith("| [")]
-    assert "](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 |" in rows[0]
-    assert "](metalmeccanico-federmeccanica.md) | 1.584.560 |" in rows[1]
+    assert (
+        "](commercio-confcommercio.md) | H011 | 2.353.179 | marzo&nbsp;2024 |"
+        in rows[0]
+    )
+    assert "](metalmeccanico-federmeccanica.md) | C011 | 1.584.560 |" in rows[1]
+    assert "| Contratto | Codice CNEL |" in page
+    assert "per nome o per codice CNEL" in page

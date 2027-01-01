@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Qa** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo&level=Qa&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **Qb** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo&level=Qb&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -25,8 +25,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: aziende minori"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **Qa** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+aziende+minori&level=Qa&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **Qb** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+aziende+minori&level=Qb&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -39,8 +41,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+aziende+minori&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+aziende+minori&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **Qa** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+stabilimenti+balneari+terza+quarta+categoria&level=Qa&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **Qb** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+stabilimenti+balneari+terza+quarta+categoria&level=Qb&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -52,6 +56,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6s** | 1.511,99 € | 1.537,53 € | 1.571,58 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+stabilimenti+balneari+terza+quarta+categoria&level=6s&shown=1511.99+from+2026-06-01%3B+1537.53+from+2027-06-01%3B+1571.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+stabilimenti+balneari+terza+quarta+categoria&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo%2C+stabilimenti+balneari+terza+quarta+categoria&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -92,6 +98,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 28 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -291,14 +308,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 6: professionalizzante 24 mesi"
+    ??? note "Per il livello 6: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3: professionalizzante 48 mesi"
+    ??? note "Per i livelli 2, 3: professionalizzante, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -307,7 +324,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 4: professionalizzante 42 mesi"
+    ??? note "Per il livello 4: professionalizzante, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

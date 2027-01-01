@@ -15,21 +15,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **1S** | 2.097,82 € | 2.174,53 € | +76,71 € | 596,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1S&shown=2097.82+from+2026-07-01%3B+2174.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **1** | 1.903,58 € | 1.973,18 € | +69,60 € | 588,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1&shown=1903.58+from+2026-07-01%3B+1973.18+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **2A** | 1.740,42 € | 1.804,05 € | +63,63 € | 581,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2A&shown=1740.42+from+2026-07-01%3B+1804.05+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **2B** | 1.631,64 € | 1.691,30 € | +59,66 € | 575,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2B&shown=1631.64+from+2026-07-01%3B+1691.30+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **3** | 1.515,09 € | 1.570,49 € | +55,40 € | 570,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=3&shown=1515.09+from+2026-07-01%3B+1570.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **4** | 1.367,47 € | 1.417,47 € | +50,00 € | 564,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=4&shown=1367.47+from+2026-07-01%3B+1417.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **5** | 1.289,77 € | 1.336,93 € | +47,16 € | 560,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=5&shown=1289.77+from+2026-07-01%3B+1336.93+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **6** | 1.212,08 € | 1.256,39 € | +44,31 € | 556,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=6&shown=1212.08+from+2026-07-01%3B+1256.39+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **7** | 1.087,76 € | 1.127,53 € | +39,77 € | 551,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=7&shown=1087.76+from+2026-07-01%3B+1127.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **8** | 978,98 € | 1.014,78 € | +35,80 € | 546,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=8&shown=978.98+from+2026-07-01%3B+1014.78+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
-| **9** | 776,97 € | 805,38 € | +28,41 € | 537,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=9&shown=776.97+from+2026-07-01%3B+805.38+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Aumento dal 1° luglio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° luglio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **1S** | 2.097,82 € | 2.174,53 € | +76,71 € | 596,63 € | 2.694,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1S&shown=2097.82+from+2026-07-01%3B+2174.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 1.903,58 € | 1.973,18 € | +69,60 € | 588,24 € | 2.491,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=1&shown=1903.58+from+2026-07-01%3B+1973.18+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2A** | 1.740,42 € | 1.804,05 € | +63,63 € | 581,16 € | 2.321,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2A&shown=1740.42+from+2026-07-01%3B+1804.05+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **2B** | 1.631,64 € | 1.691,30 € | +59,66 € | 575,78 € | 2.207,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=2B&shown=1631.64+from+2026-07-01%3B+1691.30+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.515,09 € | 1.570,49 € | +55,40 € | 570,03 € | 2.085,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=3&shown=1515.09+from+2026-07-01%3B+1570.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.367,47 € | 1.417,47 € | +50,00 € | 564,04 € | 1.931,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=4&shown=1367.47+from+2026-07-01%3B+1417.47+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.289,77 € | 1.336,93 € | +47,16 € | 560,33 € | 1.850,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=5&shown=1289.77+from+2026-07-01%3B+1336.93+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.212,08 € | 1.256,39 € | +44,31 € | 556,80 € | 1.768,88 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=6&shown=1212.08+from+2026-07-01%3B+1256.39+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **7** | 1.087,76 € | 1.127,53 € | +39,77 € | 551,21 € | 1.638,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=7&shown=1087.76+from+2026-07-01%3B+1127.53+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **8** | 978,98 € | 1.014,78 € | +35,80 € | 546,19 € | 1.525,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=8&shown=978.98+from+2026-07-01%3B+1014.78+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
+| **9** | 776,97 € | 805,38 € | +28,41 € | 537,06 € | 1.314,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=9&shown=776.97+from+2026-07-01%3B+805.38+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -71,6 +73,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 42 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -209,14 +222,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 18m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
         | 6 | 12 | 85% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 24m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
@@ -224,7 +237,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
         | 12 | 18 | 90% del livello finale |
         | 18 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 36m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
@@ -238,11 +251,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `level_9_seniority_zero`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/trasporto-aereo-assaeroporti.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.

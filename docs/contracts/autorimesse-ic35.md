@@ -15,21 +15,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **Q1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **Q2** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q2&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **A1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **A2** | 2.033,94 € | 2.108,65 € | 2.183,36 € | +74,71 € | 537,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A2&shown=2033.94+from+2026-10-01%3B+2108.65+from+2027-03-01%3B+2183.36+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **B1** | 1.854,79 € | 1.922,92 € | 1.991,05 € | +68,13 € | 534,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B1&shown=1854.79+from+2026-10-01%3B+1922.92+from+2027-03-01%3B+1991.05+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **B2** | 1.770,48 € | 1.835,52 € | 1.900,55 € | +65,03 € | 532,79 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B2&shown=1770.48+from+2026-10-01%3B+1835.52+from+2027-03-01%3B+1900.55+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **B3** | 1.696,71 € | 1.759,03 € | 1.821,35 € | +62,32 € | 531,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B3&shown=1696.71+from+2026-10-01%3B+1759.03+from+2027-03-01%3B+1821.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **C1** | 1.633,48 € | 1.693,48 € | 1.753,48 € | +60,00 € | 531,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C1&shown=1633.48+from+2026-10-01%3B+1693.48+from+2027-03-01%3B+1753.48+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **C2** | 1.454,32 € | 1.507,74 € | 1.561,16 € | +53,42 € | 527,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C2&shown=1454.32+from+2026-10-01%3B+1507.74+from+2027-03-01%3B+1561.16+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **C3** | 1.348,94 € | 1.398,49 € | 1.448,04 € | +49,55 € | 526,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C3&shown=1348.94+from+2026-10-01%3B+1398.49+from+2027-03-01%3B+1448.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
-| **C4** | 1.053,85 € | 1.092,56 € | 1.131,27 € | +38,71 € | 521,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C4&shown=1053.85+from+2026-10-01%3B+1092.56+from+2027-03-01%3B+1131.27+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° ottobre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Q1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | 2.700,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **Q2** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | 2.700,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=Q2&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.160,40 € | 2.239,76 € | 2.319,11 € | +79,35 € | 540,08 € | 2.700,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A1&shown=2160.40+from+2026-10-01%3B+2239.76+from+2027-03-01%3B+2319.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 2.033,94 € | 2.108,65 € | 2.183,36 € | +74,71 € | 537,82 € | 2.571,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=A2&shown=2033.94+from+2026-10-01%3B+2108.65+from+2027-03-01%3B+2183.36+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 1.854,79 € | 1.922,92 € | 1.991,05 € | +68,13 € | 534,43 € | 2.389,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B1&shown=1854.79+from+2026-10-01%3B+1922.92+from+2027-03-01%3B+1991.05+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.770,48 € | 1.835,52 € | 1.900,55 € | +65,03 € | 532,79 € | 2.303,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B2&shown=1770.48+from+2026-10-01%3B+1835.52+from+2027-03-01%3B+1900.55+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **B3** | 1.696,71 € | 1.759,03 € | 1.821,35 € | +62,32 € | 531,39 € | 2.228,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=B3&shown=1696.71+from+2026-10-01%3B+1759.03+from+2027-03-01%3B+1821.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.633,48 € | 1.693,48 € | 1.753,48 € | +60,00 € | 531,08 € | 2.164,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C1&shown=1633.48+from+2026-10-01%3B+1693.48+from+2027-03-01%3B+1753.48+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 1.454,32 € | 1.507,74 € | 1.561,16 € | +53,42 € | 527,59 € | 1.981,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C2&shown=1454.32+from+2026-10-01%3B+1507.74+from+2027-03-01%3B+1561.16+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 1.348,94 € | 1.398,49 € | 1.448,04 € | +49,55 € | 526,00 € | 1.874,94 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C3&shown=1348.94+from+2026-10-01%3B+1398.49+from+2027-03-01%3B+1448.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+| **C4** | 1.053,85 € | 1.092,56 € | 1.131,27 € | +38,71 € | 521,77 € | 1.575,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C4&shown=1053.85+from+2026-10-01%3B+1092.56+from+2027-03-01%3B+1131.27+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -71,6 +73,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -220,13 +233,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [autorimesse-ic35: renewal-2025.pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/verbale_accordo_ccnl_09_dicembre_2025.pdf), p. 20.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `meal_voucher`: chiuso con una fonte
-    - `apprenticeship_percentages_2019`: chiuso con una fonte
-    - `parental_top_up_scope`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/autorimesse-ic35.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/autorimesse-ic35.md): fonti, controlli e limiti.

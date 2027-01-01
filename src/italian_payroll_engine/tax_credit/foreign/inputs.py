@@ -47,7 +47,8 @@ class EarlierYearTax:
         net_tax: Its imposta netta (CU punto 375).
         taxable_income: Its reddito complessivo taxed in Italy.
         credit_used: Foreign tax credit already used against that year's
-            tax, for any State (CU punto 376).
+            tax, for any State (CU punto 376). No default: an amount left
+            out would overstate the credit.
 
     Raises:
         InvalidInputError: When a field is not of its type or in its range.
@@ -57,7 +58,7 @@ class EarlierYearTax:
     gross_tax: Decimal
     net_tax: Decimal
     taxable_income: Decimal
-    credit_used: Decimal = Decimal(0)
+    credit_used: Decimal
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(self.year, "EarlierYearTax.year", feature=_FEATURE, minimum=1974)

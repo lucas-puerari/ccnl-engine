@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **A** | 2.405,46 € | 2.455,35 € | 2.483,86 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=A&shown=2405.46+from+2026-05-01%3B+2455.35+from+2027-04-01%3B+2483.86+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 2.227,20 € | 2.273,39 € | 2.299,78 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=B&shown=2227.20+from+2026-05-01%3B+2273.39+from+2027-04-01%3B+2299.78+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6s** | 1.523,45 € | 1.555,01 € | 1.573,04 € | +18,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=6s&shown=1523.45+from+2026-05-01%3B+1555.01+from+2027-04-01%3B+1573.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.501,77 € | 1.532,89 € | 1.550,67 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=6&shown=1501.77+from+2026-05-01%3B+1532.89+from+2027-04-01%3B+1550.67+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.407,44 € | 1.436,60 € | 1.453,26 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%E2%80%94+Federalberghi%2FFaita+-+Alberghi+a+una+e+due+stelle+e+campeggi+minori&level=7&shown=1407.44+from+2026-05-01%3B+1436.60+from+2027-04-01%3B+1453.26+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -64,6 +66,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 23 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -164,7 +177,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Ferie, permessi e congedi: 18 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 133 comma 5; arts. 174-175; arts. 221 e 272 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 133 comma 5; artt. 174-175; artt. 221 e 272 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
     | Congedo per vittime di violenza | Art. 177 bis comma 7 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Congedo per vittime di violenza | Art. 177 bis commi 2-6 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Ferie | Art. 129 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
@@ -240,7 +253,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Assistenza sanitaria integrativa | Art. 144 commi 3 e 5 (2024) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Art. 163 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Art. 163 comma 10 [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf) | calcolata |
-    | Assistenza sanitaria integrativa | Arts. 163–165 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
+    | Assistenza sanitaria integrativa | Artt. 163–165 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
     | Assistenza sanitaria integrativa | Assistenza sanitaria integrativa comma 2 (2014) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf) | calcolata |
     | Assistenza sanitaria integrativa | Assistenza sanitaria integrativa comma 3 (2014) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf) | non cambia la busta paga |
     | Assistenza sanitaria integrativa | Assistenza sanitaria integrativa comma 6 (2014) [↗](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf) | calcolata |
@@ -277,14 +290,14 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Contributi e imposte: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributo alla commissione paritetica | Arts. 244–247 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
-    | Contributo alla commissione paritetica | Arts. 248–249 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
-    | Contributo alla commissione paritetica | Arts. 282-287 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
+    | Contributo alla commissione paritetica | Artt. 244–247 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
+    | Contributo alla commissione paritetica | Artt. 248–249 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
+    | Contributo alla commissione paritetica | Artt. 282-287 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6s: standard"
+    ??? note "Per i livelli 2, 3, 4, 5, 6s"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -377,11 +390,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [turismo-federalberghi-alberghi-minori: 2024-federalberghi.pdf](https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf), p. 43.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `balneari_reduction_hours`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/turismo-federalberghi-alberghi-minori.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/turismo-federalberghi-alberghi-minori.md): fonti, controlli e limiti.

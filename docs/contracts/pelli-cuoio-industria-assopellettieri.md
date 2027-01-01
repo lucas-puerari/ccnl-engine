@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Ultimo aumento | Errore? |
+| Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Aumento dal 1° dicembre 2025 | Errore? |
 |---|---:|---:|---:|---|
 | **6** | 2.336,18 € | 2.412,21 € | +76,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=6&shown=2336.18+from+2024-12-01%3B+2412.21+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 2.115,83 € | 2.185,24 € | +69,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=5&shown=2115.83+from+2024-12-01%3B+2185.24+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
@@ -25,8 +25,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2** | 1.757,29 € | 1.814,00 € | +56,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=2&shown=1757.29+from+2024-12-01%3B+1814.00+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.345,76 € | 1.379,86 € | +34,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29&level=1&shown=1345.76+from+2024-12-01%3B+1379.86+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: ombrelli"
-    | Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° dicembre 2024 | Dal 1° dicembre 2025 | Aumento dal 1° dicembre 2025 | Errore? |
     |---|---:|---:|---:|---|
     | **6** | 2.282,85 € | 2.358,88 € | +76,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=6&shown=2282.85+from+2024-12-01%3B+2358.88+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **5** | 2.049,59 € | 2.119,00 € | +69,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=5&shown=2049.59+from+2024-12-01%3B+2119.00+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
@@ -34,6 +36,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **3** | 1.805,86 € | 1.865,86 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=3&shown=1805.86+from+2024-12-01%3B+1865.86+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.713,35 € | 1.770,06 € | +56,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=2&shown=1713.35+from+2024-12-01%3B+1770.06+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.285,11 € | 1.285,11 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+alle+industrie+delle+pelli+e+dei+succedanei+della+pelle+%28Assopellettieri%29%2C+ombrelli&level=1&shown=1285.11+from+2024-12-01%3B+1285.11+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -77,6 +81,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 25 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -92,7 +107,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (2 clausole) | Art. 45 | non ancora calcolata |
     | Minimo tabellare | Art. 46 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 72 | non ancora calcolata |
-    | Minimo tabellare | Arts. 34-35 | non ancora calcolata |
+    | Minimo tabellare | Artt. 34-35 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 73 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 73 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 73 E | non ancora calcolata |
@@ -141,7 +156,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario (4 clausole) | Art. 38 | calcolata, lettura da confermare |
     | Straordinario | Art. 76 | calcolata |
     | Straordinario | Art. 76 | non ancora calcolata |
-    | Straordinario | Arts. 38, 43 e 44, PDF pp. 71 e 76 | calcolata |
+    | Straordinario | Artt. 38, 43 e 44, PDF pp. 71 e 76 | calcolata |
 
 ??? note "Domeniche e festività: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -212,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trasferta (2 clausole) | Art. 50 | calcolata |
     | Trasferta | Art. 50 | non cambia la busta paga |
     | Vitto e alloggio | Art. 49 | non ancora calcolata |
-    | Vitto e alloggio | Protocol V | non ancora calcolata |
+    | Vitto e alloggio | Protocollo V | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -308,11 +323,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf), p. 137; [Ipotesi di rinnovo del CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, aprile 2023 - marzo 2026, Firenze 26 maggio 2023 (Assopellettieri, Femca-Cisl, Filctem-Cgil, Uiltec-Uil; CNEL 20042, scansione firmata)](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20042.pdf), p. 12.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `ombrelli_minimi`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/pelli-cuoio-industria-assopellettieri.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/pelli-cuoio-industria-assopellettieri.md): fonti, controlli e limiti.

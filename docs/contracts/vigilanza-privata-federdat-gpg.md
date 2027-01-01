@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° dicembre 2026 | Aumento dal 1° dicembre 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.319,03 € | 2.434,74 € | +115,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+GPG&level=Q&shown=2319.03+from+2026-07-01%3B+2434.74+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.992,60 € | 2.086,89 € | +94,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+GPG&level=I&shown=1992.60+from+2026-07-01%3B+2086.89+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **IV** | 1.468,88 € | 1.528,88 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+GPG&level=IV&shown=1468.88+from+2026-07-01%3B+1528.88+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **V** | 1.393,87 € | 1.450,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+GPG&level=V&shown=1393.87+from+2026-07-01%3B+1450.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **VI** | 1.293,87 € | 1.350,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vigilanza+Privata+e+Servizi+Fiduciari+FEDERDAT+%E2%80%94+GPG&level=VI&shown=1293.87+from+2026-07-01%3B+1350.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -65,6 +67,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -221,11 +234,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848), p. 63.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `leave_days_by_rota`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/vigilanza-privata-federdat-gpg.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/vigilanza-privata-federdat-gpg.md): fonti, controlli e limiti.

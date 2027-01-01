@@ -12,20 +12,22 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **OV1** | 1.220,04 € | 1.257,80 € | +37,76 € | 530,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=OV1&shown=1220.04+from+2026-11-01%3B+1257.80+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **OV2** | 1.022,70 € | 1.054,40 € | +31,70 € | 526,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=OV2&shown=1022.70+from+2026-11-01%3B+1054.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **Q** | 2.243,85 € | 2.313,29 € | +69,44 € | 540,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=Q&shown=2243.85+from+2026-11-01%3B+2313.29+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **I** | 2.021,28 € | 2.083,84 € | +62,56 € | 537,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=I&shown=2021.28+from+2026-11-01%3B+2083.84+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **II** | 1.748,39 € | 1.802,50 € | +54,11 € | 532,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=II&shown=1748.39+from+2026-11-01%3B+1802.50+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **III** | 1.494,41 € | 1.540,66 € | +46,25 € | 527,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=III&shown=1494.41+from+2026-11-01%3B+1540.66+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **IV** | 1.292,46 € | 1.332,46 € | +40,00 € | 524,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=IV&shown=1292.46+from+2026-11-01%3B+1332.46+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **V** | 1.167,69 € | 1.203,83 € | +36,14 € | 521,94 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=V&shown=1167.69+from+2026-11-01%3B+1203.83+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
-| **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Aumento dal 1° febbraio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° novembre 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **OV1** | 1.220,04 € | 1.257,80 € | +37,76 € | 530,04 € | 1.750,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=OV1&shown=1220.04+from+2026-11-01%3B+1257.80+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **OV2** | 1.022,70 € | 1.054,40 € | +31,70 € | 526,11 € | 1.548,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=OV2&shown=1022.70+from+2026-11-01%3B+1054.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 2.243,85 € | 2.313,29 € | +69,44 € | 540,37 € | 2.784,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=Q&shown=2243.85+from+2026-11-01%3B+2313.29+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **I** | 2.021,28 € | 2.083,84 € | +62,56 € | 537,52 € | 2.558,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=I&shown=2021.28+from+2026-11-01%3B+2083.84+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **II** | 1.748,39 € | 1.802,50 € | +54,11 € | 532,54 € | 2.280,93 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=II&shown=1748.39+from+2026-11-01%3B+1802.50+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **III** | 1.494,41 € | 1.540,66 € | +46,25 € | 527,90 € | 2.022,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=III&shown=1494.41+from+2026-11-01%3B+1540.66+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **IV** | 1.292,46 € | 1.332,46 € | +40,00 € | 524,22 € | 1.816,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=IV&shown=1292.46+from+2026-11-01%3B+1332.46+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **V** | 1.167,69 € | 1.203,83 € | +36,14 € | 521,94 € | 1.689,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=V&shown=1167.69+from+2026-11-01%3B+1203.83+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | 1.568,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
+| **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | 1.415,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -68,6 +70,17 @@ Il contratto indica come scadenza il 31 marzo 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 20 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -112,7 +125,6 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Categoria di inquadramento | Allegato profili ICT sviluppo [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Apprendistato, ICT [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Apprendistato, ICT gestione tecnica [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
-    | Categoria di inquadramento | Apprendistato, area front office [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Apprendistato, logistica food [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Apprendistato, logistica no food [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Apprendistato, magazzino no food [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
@@ -132,7 +144,6 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Categoria di inquadramento (2 clausole) | Art. 69 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Categoria di inquadramento (3 clausole) | Art. 70 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Categoria di inquadramento | Art. 81 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
-    | Categoria di inquadramento | Profilo consulente Corporate Finance [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Categoria di inquadramento | Protocollo agenzie immobiliari art. 1 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Protocollo consulenza specialistica art. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Categoria di inquadramento | Protocollo consulenza specialistica art. 5 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
@@ -143,6 +154,8 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Categoria di inquadramento | Protocollo revisione legale, art. 5 (pp. 315-316) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Categoria di inquadramento | Protocollo scommesse art. 1 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
     | Categoria di inquadramento | Protocollo sosta art. 1 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
+    | Categoria di inquadramento | nel testo [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
+    | Categoria di inquadramento | nel testo [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | non cambia la busta paga |
 
 ??? note "Tredicesima, quattordicesima e premi: 11 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -316,7 +329,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie residue alla cessazione | Art. 162; Art. 165 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
-    | Preavviso | Allegato 6 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
+    | Preavviso | Allegato 6, art. 108, p. 206 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Preavviso | Art. 100 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Preavviso | Art. 204 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Preavviso | Art. 246 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
@@ -335,7 +348,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli II, III, IV, V: standard"
+    ??? note "Per i livelli II, III, IV, V"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
@@ -347,13 +360,13 @@ Il contratto indica come scadenza il 31 marzo 2027.
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli II, III: tabella b 48 mesi"
+    ??? note "Per i livelli II, III: tabella b, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello IV: tabella b 42 mesi"
+    ??? note "Per il livello IV: tabella b, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
@@ -375,18 +388,18 @@ Il contratto indica come scadenza il 31 marzo 2027.
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello II: revisione legale 24 mesi"
+    ??? note "Per il livello II: revisione legale, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello II: revisione legale 36 mesi"
+    ??? note "Per il livello II: revisione legale, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello II: consulenza 24 mesi"
+    ??? note "Per il livello II: consulenza, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
@@ -396,13 +409,6 @@ Il contratto indica come scadenza il 31 marzo 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Accordo integrativo 28 marzo 2024 al CCNL Terziario, Distribuzione e Servizi del 22 marzo 2024 (Confesercenti, Filcams, Fisascat, Uiltucs), tabelle retributive 2023-2027, CNEL 20279 (scansione firmata)](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20279.pdf), p. 3.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `cashier_allowance`: chiuso con una fonte
-    - `long_week_divisors`: chiuso con una fonte
-    - `permit_deadline_payout`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/terziario-confesercenti.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/terziario-confesercenti.md): fonti, controlli e limiti.

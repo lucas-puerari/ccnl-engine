@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Aumento dal 1° giugno 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **A** | 2.340,51 € | 2.400,50 € | +59,99 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=A&shown=2340.51+from+2026-07-01%3B+2400.50+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 2.167,35 € | 2.222,70 € | +55,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=B1&shown=2167.35+from+2026-07-01%3B+2222.70+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **E2** | 1.615,18 € | 1.656,05 € | +40,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=E2&shown=1615.18+from+2026-07-01%3B+1656.05+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **E3** | 1.615,18 € | 1.656,05 € | +40,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=E3&shown=1615.18+from+2026-07-01%3B+1656.05+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.602,65 € | 1.644,34 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria%29+-+Ceramica+sanitaria+e+stoviglieria&level=F&shown=1602.65+from+2026-07-01%3B+1644.34+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -81,6 +83,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 20 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -89,8 +102,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 21 | non ancora calcolata |
     | Minimo tabellare | Art. 30 | non ancora calcolata |
     | Minimo tabellare | Art. 63 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 65 amended 2024 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 65 as amended 2020 | non ancora calcolata |
+    | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 65 | non ancora calcolata |
     | Minimo tabellare | Art. 66 | calcolata, lettura da confermare |
     | Minimo tabellare | Capitolo VII Art. 21 | non ancora calcolata |
     | Minimo tabellare | Capitolo VII Art. 66 | calcolata, lettura da confermare |
@@ -125,7 +138,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Tredicesima, quattordicesima e premi: 8 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio annuo orario | Art. 21 amended 2024 | non ancora calcolata |
+    | Premio annuo orario | Art. 21 | non ancora calcolata |
     | Premio annuo orario | Art. 21 §30 | non ancora calcolata |
     | Premio annuo orario | Capitolo VII Art. 21 | non ancora calcolata |
     | Premio di risultato | Art. 6 | non ancora calcolata |
@@ -163,7 +176,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Capitolo VII Art. 25 A | calcolata, lettura da confermare |
     | Domeniche e festività | Capitolo VII Art. 34 | calcolata, lettura da confermare |
     | Maggiorazione per festività | Art. 44 | calcolata |
-    | Maggiorazione per festività | August former-holiday annual quota, PDF p. 102 | calcolata, lettura da confermare |
+    | Maggiorazione per festività | PDF p. 102 | calcolata, lettura da confermare |
 
 ??? note "Ferie, permessi e congedi: 24 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -177,11 +190,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 12 | non ancora calcolata |
     | Permessi retribuiti | Art. 14 | non ancora calcolata |
     | Permessi retribuiti | Art. 15 | non ancora calcolata |
-    | Permessi retribuiti | Art. 2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 2 amended 2024 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 2 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 32 | non ancora calcolata |
-    | Permessi retribuiti | Art. 39 | non ancora calcolata |
-    | Permessi retribuiti | Art. 39 as amended 2020 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 39 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 5 | non ancora calcolata |
     | Permessi retribuiti | Capitolo I Parte I 2024 | non ancora calcolata |
     | Permessi retribuiti | Capitolo VII Art. 14 | non ancora calcolata |
@@ -191,8 +202,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (2 clausole) | Art. 38 | calcolata, lettura da confermare |
-    | Malattia (3 clausole) | Art. 37 | calcolata |
-    | Malattia | Art. 37 amended 2024 | calcolata |
+    | Malattia (4 clausole) | Art. 37 | calcolata |
     | Malattia | Parte V | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 1 calcolata"
@@ -258,11 +268,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [ceramica-sanitaria-stoviglieria-confindustria: tabelle retributive (renewal-tables-2024.pdf)](https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf), p. 3.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprentice_seniority_amount`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/ceramica-sanitaria-stoviglieria-confindustria.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/ceramica-sanitaria-stoviglieria-confindustria.md): fonti, controlli e limiti.

@@ -37,7 +37,22 @@ sickness_inps_item 83.01
 
 ## Chi riceve l’indennità
 
-Il motore considera coperti operai industria e terziario e impiegati terziario (fonte secondaria), operai edilizia e artigianato, quadri terziario e apprendisti (non verificati); esclusi impiegati e quadri industria (fonte secondaria), dirigenti, dipendenti pubblici e domestici (non verificati). Vedi le fonti nella decisione. Senza regola, paga solo il CCNL e segnala `provisional` `sickness_inps_cover_unknown`, indicando `category` se il livello non la determina.
+La tabella dei dati decide per settore, categoria, tipo di contratto o CCNL. Prima di leggerla, il motore esclude chi appartiene a un gruppo di assicurati che non versa il contributo di malattia (salvo gli apprendisti). Vedi le fonti nella decisione.
+
+| Lavoratori | INPS paga | Fonte |
+|---|---|---|
+| Operai di industria e terziario, impiegati del terziario | Sì | Secondaria |
+| Operai edili | Sì | INPS |
+| Operai artigiani | Sì | Non verificata (analogia con l'industria) |
+| Quadri del terziario | Sì | Non verificata (analogia con gli impiegati) |
+| Apprendisti | Sì | Non verificata (testo di legge non scaricato) |
+| Operai di credito, agricoltura ed enti pubblici economici | Sì | INPS |
+| Lavoratori dei CCNL cinema-audiovisivi ed esercizi cinematografici | Sì | INPS |
+| Impiegati e quadri di industria, edilizia, credito, agricoltura ed enti pubblici economici | No | INPS (per alcuni quadri, con la L. 190/1985) |
+| Impiegati e quadri artigiani, dirigenti, lavoratori domestici | No | INPS |
+| Dipendenti pubblici | No | Non verificata |
+
+Senza una riga per il caso, paga solo il CCNL e segnala `provisional` `sickness_inps_cover_unknown`, indicando `category` se il livello non la determina.
 
 ## Regimi particolari
 

@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° dicembre 2027 | Dal 1° giugno 2028 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° dicembre 2027 | Dal 1° giugno 2028 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **H** | 3.168,51 € | 3.243,27 € | 3.274,67 € | 3.364,38 € | 3.388,30 € | +23,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=H&shown=3168.51+from+2026-01-01%3B+3243.27+from+2027-04-01%3B+3274.67+from+2027-12-01%3B+3364.38+from+2028-06-01%3B+3388.30+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **G** | 2.973,58 € | 3.046,05 € | 3.076,49 € | 3.163,46 € | 3.186,65 € | +23,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=G&shown=2973.58+from+2026-01-01%3B+3046.05+from+2027-04-01%3B+3076.49+from+2027-12-01%3B+3163.46+from+2028-06-01%3B+3186.65+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
@@ -22,6 +22,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C** | 2.033,35 € | 2.088,59 € | 2.111,79 € | 2.178,08 € | 2.195,76 € | +17,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=C&shown=2033.35+from+2026-01-01%3B+2088.59+from+2027-04-01%3B+2111.79+from+2027-12-01%3B+2178.08+from+2028-06-01%3B+2195.76+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **B** | 1.830,43 € | 1.878,58 € | 1.898,80 € | 1.956,58 € | 1.971,99 € | +15,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=B&shown=1830.43+from+2026-01-01%3B+1878.58+from+2027-04-01%3B+1898.80+from+2027-12-01%3B+1956.58+from+2028-06-01%3B+1971.99+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 1.690,69 € | 1.732,50 € | 1.750,06 € | 1.800,23 € | 1.813,61 € | +13,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=A&shown=1690.69+from+2026-01-01%3B+1732.50+from+2027-04-01%3B+1750.06+from+2027-12-01%3B+1800.23+from+2028-06-01%3B+1813.61+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -71,6 +73,17 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -170,7 +183,7 @@ Il contratto indica come scadenza il 31 dicembre 2028.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Contributi al fondo pensione | Art. A-4 | calcolata |
-    | Contributi al fondo pensione | Fondapi appendix | calcolata |
+    | Contributi al fondo pensione | Fondapi Appendice | calcolata |
     | Welfare ente bilaterale | Diritto alle prestazioni della bilateralità | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"

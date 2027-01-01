@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.649,11 € | 2.700,25 € | +51,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=Q&shown=2649.11+from+2025-01-01%3B+2700.25+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **1S** | 2.414,76 € | 2.460,21 € | +45,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=1S&shown=2414.76+from+2025-01-01%3B+2460.21+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -25,6 +25,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.628,44 € | 1.655,26 € | +26,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=4&shown=1628.44+from+2025-01-01%3B+1655.26+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.551,97 € | 1.576,97 € | +25,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=5&shown=1551.97+from+2025-01-01%3B+1576.97+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.455,92 € | 1.478,65 € | +22,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=6&shown=1455.92+from+2025-01-01%3B+1478.65+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -126,9 +139,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (2 clausole) | Articolo 57 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Article 56 (PDF p. 33) | calcolata, lettura da confermare |
     | Malattia | Articolo 17 | non ancora calcolata |
     | Malattia | Articolo 56 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Articolo 56 (PDF p. 33) | calcolata, lettura da confermare |
     | Malattia | Articolo 58 | non ancora calcolata |
     | Malattia | Articolo 59 | non ancora calcolata |
 

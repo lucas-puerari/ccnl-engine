@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° maggio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° maggio 2027 | Aumento dal 1° maggio 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **Q** | 2.664,62 € | 2.724,41 € | 2.799,14 € | +74,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=Q&shown=2664.62+from+2026-01-01%3B+2724.41+from+2027-01-01%3B+2799.14+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 2.459,35 € | 2.514,53 € | 2.583,51 € | +68,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=I&shown=2459.35+from+2026-01-01%3B+2514.53+from+2027-01-01%3B+2583.51+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
@@ -24,6 +24,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **IV** | 1.782,68 € | 1.822,68 € | 1.872,68 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=IV&shown=1782.68+from+2026-01-01%3B+1822.68+from+2027-01-01%3B+1872.68+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
 | **V** | 1.666,82 € | 1.704,22 € | 1.750,97 € | +46,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=V&shown=1666.82+from+2026-01-01%3B+1704.22+from+2027-01-01%3B+1750.97+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
 | **VI** | 1.549,75 € | 1.582,39 € | 1.623,19 € | +40,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=VI&shown=1549.75+from+2026-01-01%3B+1582.39+from+2027-01-01%3B+1623.19+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -63,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 18 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -191,35 +204,35 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello II: II-agenti-immobiliari-36m"
+    ??? note "Per il livello II: II-agenti-immobiliari, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello III: III-agenti-immobiliari-36m"
+    ??? note "Per il livello III: III-agenti-immobiliari, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello III: III-mediazione-specialistico-24m"
+    ??? note "Per il livello III: III-mediazione-specialistico, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello IV: IV-agenti-immobiliari-36m"
+    ??? note "Per il livello IV: IV-agenti-immobiliari, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello V: V-agenti-immobiliari-36m"
+    ??? note "Per il livello V: V-agenti-immobiliari, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 36 | un livello sotto |

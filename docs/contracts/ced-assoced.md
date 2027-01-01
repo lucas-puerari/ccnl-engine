@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° marzo 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° marzo 2027 | Dal 1° gennaio 2028 | Aumento dal 1° gennaio 2028 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **QDIR** | 3.041,65 € | 3.114,07 € | 3.186,49 € | +72,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=QDIR&shown=3041.65+from+2026-06-01%3B+3114.07+from+2027-03-01%3B+3186.49+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **Q** | 2.764,28 € | 2.830,09 € | 2.895,91 € | +65,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=Q&shown=2764.28+from+2026-06-01%3B+2830.09+from+2027-03-01%3B+2895.91+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **4** | 1.774,51 € | 1.816,76 € | 1.859,01 € | +42,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=4&shown=1774.51+from+2026-06-01%3B+1816.76+from+2027-03-01%3B+1859.01+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.689,53 € | 1.729,75 € | 1.769,98 € | +40,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=5&shown=1689.53+from+2026-06-01%3B+1729.75+from+2027-03-01%3B+1769.98+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.426,80 € | 1.460,77 € | 1.494,74 € | +33,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+CED%2C+ICT%2C+Professioni+Digitali+e+STP+%28Assoced-UGL%29&level=6&shown=1426.80+from+2026-06-01%3B+1460.77+from+2027-03-01%3B+1494.74+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -68,6 +70,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 11 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -80,7 +93,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 50 | non ancora calcolata |
     | Minimo tabellare | Art. 70 | non ancora calcolata |
     | Minimo tabellare | Art. 71 | non ancora calcolata |
-    | Minimo tabellare | Arts. 22-24 | calcolata, lettura da confermare |
+    | Minimo tabellare | Artt. 22-24 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -231,16 +244,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [ced-assoced: tabelle retributive (2025-searchable.pdf)](https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf), p. 28.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `conditional_allowances_title_xxiii`: chiuso con una nostra scelta
-    - `terziario_inps_rates_unverified`: chiuso con una fonte
-    - `maternity_holiday_scope`: chiuso con una nostra scelta
-    - `injury_rate_text_conflict`: chiuso con una nostra scelta
-    - `shift_allowances`: chiuso con una fonte
-    - `fixed_night_shift_allowance`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/ced-assoced.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/ced-assoced.md): fonti, controlli e limiti.

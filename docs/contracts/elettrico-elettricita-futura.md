@@ -15,22 +15,24 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° aprile 2026 | Dal 1° aprile 2027 | Dal 1° ottobre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---:|---|
-| **QS** | 4.207,56 € | 4.299,79 € | 4.399,12 € | +99,33 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=QS&shown=4207.56+from+2026-04-01%3B+4299.79+from+2027-04-01%3B+4399.12+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **Q** | 3.775,71 € | 3.858,48 € | 3.947,61 € | +89,13 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=Q&shown=3775.71+from+2026-04-01%3B+3858.48+from+2027-04-01%3B+3947.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **ASS** | 3.332,68 € | 3.405,73 € | 3.484,41 € | +78,68 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=ASS&shown=3332.68+from+2026-04-01%3B+3405.73+from+2027-04-01%3B+3484.41+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **AS** | 3.119,27 € | 3.187,65 € | 3.261,28 € | +73,63 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=AS&shown=3119.27+from+2026-04-01%3B+3187.65+from+2027-04-01%3B+3261.28+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **A1S** | 2.988,10 € | 3.053,60 € | 3.124,14 € | +70,54 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=A1S&shown=2988.10+from+2026-04-01%3B+3053.60+from+2027-04-01%3B+3124.14+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **A1** | 2.851,16 € | 2.913,66 € | 2.980,97 € | +67,31 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=A1&shown=2851.16+from+2026-04-01%3B+2913.66+from+2027-04-01%3B+2980.97+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **BSS** | 2.715,11 € | 2.774,63 € | 2.838,72 € | +64,09 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=BSS&shown=2715.11+from+2026-04-01%3B+2774.63+from+2027-04-01%3B+2838.72+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **BS** | 2.599,38 € | 2.656,35 € | 2.717,72 € | +61,37 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=BS&shown=2599.38+from+2026-04-01%3B+2656.35+from+2027-04-01%3B+2717.72+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **B1S** | 2.476,88 € | 2.531,17 € | 2.589,64 € | +58,47 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B1S&shown=2476.88+from+2026-04-01%3B+2531.17+from+2027-04-01%3B+2589.64+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **B1** | 2.365,63 € | 2.417,49 € | 2.473,33 € | +55,84 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B1&shown=2365.63+from+2026-04-01%3B+2417.49+from+2027-04-01%3B+2473.33+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **B2S** | 2.209,28 € | 2.257,71 € | 2.309,87 € | +52,16 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B2S&shown=2209.28+from+2026-04-01%3B+2257.71+from+2027-04-01%3B+2309.87+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **B2** | 2.055,67 € | 2.100,73 € | 2.149,26 € | +48,53 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B2&shown=2055.67+from+2026-04-01%3B+2100.73+from+2027-04-01%3B+2149.26+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **CS** | 1.822,69 € | 1.862,64 € | 1.905,67 € | +43,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=CS&shown=1822.69+from+2026-04-01%3B+1862.64+from+2027-04-01%3B+1905.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
-| **C1** | 1.649,61 € | 1.685,77 € | 1.724,71 € | +38,94 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=C1&shown=1649.61+from+2026-04-01%3B+1685.77+from+2027-04-01%3B+1724.71+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° aprile 2026 | Dal 1° aprile 2027 | Dal 1° ottobre 2027 | Aumento dal 1° ottobre 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° aprile 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **QS** | 4.207,56 € | 4.299,79 € | 4.399,12 € | +99,33 € | 10,33 € | 4.217,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=QS&shown=4207.56+from+2026-04-01%3B+4299.79+from+2027-04-01%3B+4399.12+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **Q** | 3.775,71 € | 3.858,48 € | 3.947,61 € | +89,13 € | 10,33 € | 3.786,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=Q&shown=3775.71+from+2026-04-01%3B+3858.48+from+2027-04-01%3B+3947.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **ASS** | 3.332,68 € | 3.405,73 € | 3.484,41 € | +78,68 € | 10,33 € | 3.343,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=ASS&shown=3332.68+from+2026-04-01%3B+3405.73+from+2027-04-01%3B+3484.41+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **AS** | 3.119,27 € | 3.187,65 € | 3.261,28 € | +73,63 € | 10,33 € | 3.129,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=AS&shown=3119.27+from+2026-04-01%3B+3187.65+from+2027-04-01%3B+3261.28+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **A1S** | 2.988,10 € | 3.053,60 € | 3.124,14 € | +70,54 € | 10,33 € | 2.998,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=A1S&shown=2988.10+from+2026-04-01%3B+3053.60+from+2027-04-01%3B+3124.14+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 2.851,16 € | 2.913,66 € | 2.980,97 € | +67,31 € | 10,33 € | 2.861,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=A1&shown=2851.16+from+2026-04-01%3B+2913.66+from+2027-04-01%3B+2980.97+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **BSS** | 2.715,11 € | 2.774,63 € | 2.838,72 € | +64,09 € | 10,33 € | 2.725,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=BSS&shown=2715.11+from+2026-04-01%3B+2774.63+from+2027-04-01%3B+2838.72+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **BS** | 2.599,38 € | 2.656,35 € | 2.717,72 € | +61,37 € | 10,33 € | 2.609,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=BS&shown=2599.38+from+2026-04-01%3B+2656.35+from+2027-04-01%3B+2717.72+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **B1S** | 2.476,88 € | 2.531,17 € | 2.589,64 € | +58,47 € | 10,33 € | 2.487,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B1S&shown=2476.88+from+2026-04-01%3B+2531.17+from+2027-04-01%3B+2589.64+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 2.365,63 € | 2.417,49 € | 2.473,33 € | +55,84 € | 10,33 € | 2.375,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B1&shown=2365.63+from+2026-04-01%3B+2417.49+from+2027-04-01%3B+2473.33+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **B2S** | 2.209,28 € | 2.257,71 € | 2.309,87 € | +52,16 € | 10,33 € | 2.219,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B2S&shown=2209.28+from+2026-04-01%3B+2257.71+from+2027-04-01%3B+2309.87+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 2.055,67 € | 2.100,73 € | 2.149,26 € | +48,53 € | 10,33 € | 2.066,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=B2&shown=2055.67+from+2026-04-01%3B+2100.73+from+2027-04-01%3B+2149.26+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **CS** | 1.822,69 € | 1.862,64 € | 1.905,67 € | +43,03 € | 10,33 € | 1.833,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=CS&shown=1822.69+from+2026-04-01%3B+1862.64+from+2027-04-01%3B+1905.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.649,61 € | 1.685,77 € | 1.724,71 € | +38,94 € | 10,33 € | 1.659,94 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=C1&shown=1649.61+from+2026-04-01%3B+1685.77+from+2027-04-01%3B+1724.71+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
@@ -89,6 +91,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 31 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -96,8 +109,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Elementi retributivi fissi | Art. 22 | non ancora calcolata |
     | Elementi retributivi fissi | Art. 38 | calcolata, lettura da confermare |
     | Elementi retributivi fissi (2 clausole) | Art. 38 | non ancora calcolata |
-    | Elementi retributivi fissi (2 clausole) | Arts.34-38 | non ancora calcolata |
-    | Elemento perequativo | Art.38 protocol | non ancora calcolata |
+    | Elementi retributivi fissi (2 clausole) | Artt.34-38 | non ancora calcolata |
+    | Elemento perequativo | Art.38 | non ancora calcolata |
     | Elemento perequativo (2 clausole) | Art.44 bis | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 14 | non ancora calcolata |
     | Minimo tabellare | Art. 16 | non ancora calcolata |
@@ -107,9 +120,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (2 clausole) | Art. 38 | non ancora calcolata |
     | Minimo tabellare (5 clausole) | Art.15 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art.38 tabella | non ancora calcolata |
-    | Minimo tabellare | Arts.12 bis-14 | non ancora calcolata |
-    | Minimo tabellare | Arts.14-15 | non ancora calcolata |
-    | Minimo tabellare | Arts.34-38 | non ancora calcolata |
+    | Minimo tabellare | Artt.12 bis-14 | non ancora calcolata |
+    | Minimo tabellare | Artt.14-15 | non ancora calcolata |
+    | Minimo tabellare | Artt.34-38 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -117,8 +130,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Art. 16 | non ancora calcolata |
     | Scatti di anzianità | Art. 39 | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 39 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Arts.38-39 | non ancora calcolata |
-    | Scatti di anzianità | Arts.39-41 | non ancora calcolata |
+    | Scatti di anzianità | Artt.38-39 | non ancora calcolata |
+    | Scatti di anzianità | Artt.39-41 | non ancora calcolata |
 
 ??? note "Inquadramento e apprendistato: 13 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -150,7 +163,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di turno (7 clausole) | Art. 29 | non ancora calcolata |
     | Indennità di turno | Art.27 | non ancora calcolata |
     | Lavoro notturno (3 clausole) | Art. 28 | calcolata, lettura da confermare |
-    | Lavoro notturno | Arts.27-28 | non ancora calcolata |
+    | Lavoro notturno | Artt.27-28 | non ancora calcolata |
     | Orario di lavoro | Art.27 | non ancora calcolata |
     | Reperibilità | Accordo sciopero art.2 | non ancora calcolata |
     | Reperibilità (7 clausole) | Art. 30 | non ancora calcolata |
@@ -173,15 +186,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 29 | non ancora calcolata |
     | Domeniche e festività | Art.27 | non ancora calcolata |
     | Domeniche e festività | Art.28 | non ancora calcolata |
-    | Domeniche e festività | Arts.27-28 | non ancora calcolata |
-    | Domeniche e festività | Arts.28-30 | non ancora calcolata |
+    | Domeniche e festività | Artt.27-28 | non ancora calcolata |
+    | Domeniche e festività | Artt.28-30 | non ancora calcolata |
     | Retribuzione delle festività (2 clausole) | Art.27 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 39 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita (2 clausole) | Art. 32 | non ancora calcolata |
-    | Cessione solidale di ferie e permessi | Arts.48-49 | non ancora calcolata |
+    | Cessione solidale di ferie e permessi | Artt.48-49 | non ancora calcolata |
     | Ferie | Art. 15 | non ancora calcolata |
     | Ferie | Art. 16 | non ancora calcolata |
     | Ferie | Art. 31 | calcolata, lettura da confermare |
@@ -200,7 +213,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art.49 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art.50 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art.8 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Arts.30-33 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Artt.30-33 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 16 | non ancora calcolata |
     | Permessi sindacali retribuiti (2 clausole) | Art. 8 | non ancora calcolata |
 
@@ -208,7 +221,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 21 | non ancora calcolata |
-    | Infortunio sul lavoro | Arts.50-51 | non ancora calcolata |
+    | Infortunio sul lavoro | Artt.50-51 | non ancora calcolata |
     | Malattia | Art. 15 | non ancora calcolata |
     | Malattia | Art. 16 | non ancora calcolata |
     | Malattia | Art. 17 | non ancora calcolata |
@@ -243,18 +256,18 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assicurazione sulla vita | Art.51 | non ancora calcolata |
-    | Assicurazione sulla vita | Arts.50-51 | non ancora calcolata |
+    | Assicurazione sulla vita | Artt.50-51 | non ancora calcolata |
     | Assicurazione sulla vita | Lettera polizza 2017 | non ancora calcolata |
     | Contributi alla previdenza complementare | Art. 38 | calcolata |
     | Contributi alla previdenza complementare | Art. 39 | calcolata |
-    | Contributi alla previdenza complementare | Art.38 protocol | non ancora calcolata |
+    | Contributi alla previdenza complementare | Art.38 | non ancora calcolata |
     | Contributi alla previdenza complementare (3 clausole) | Art.46 | calcolata |
     | Contributi alla previdenza complementare (4 clausole) | Art.46 | non ancora calcolata |
-    | Contributi alla previdenza complementare | Arts.39-41 | non ancora calcolata |
+    | Contributi alla previdenza complementare | Artt.39-41 | non ancora calcolata |
     | Contributo sanitario | Art. 38 | non ancora calcolata |
-    | Contributo sanitario | Art.38 protocol | non ancora calcolata |
+    | Contributo sanitario | Art.38 | non ancora calcolata |
     | Contributo sanitario | Art.47 | non ancora calcolata |
-    | Contributo sanitario | Arts.47-48 | non ancora calcolata |
+    | Contributo sanitario | Artt.47-48 | non ancora calcolata |
     | Contributo sanitario | Lettera sanità 2017 | non ancora calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
@@ -278,7 +291,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 26 | non ancora calcolata |
     | Preavviso | Art.15 | non ancora calcolata |
     | Preavviso (2 clausole) | Art.50 | non ancora calcolata |
-    | Preavviso | Arts.12 bis-14 | non ancora calcolata |
+    | Preavviso | Artt.12 bis-14 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 26 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 45 | non ancora calcolata |
     | Trattamento di fine rapporto | Art.45 | non ancora calcolata |

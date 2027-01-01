@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
 |---|---:|---:|---:|---:|---|
 | **QA** | 2.416,82 € | 2.466,71 € | 2.495,22 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QA&shown=2416.82+from+2026-05-01%3B+2466.71+from+2027-04-01%3B+2495.22+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **QB** | 2.237,53 € | 2.283,72 € | 2.310,11 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=QB&shown=2237.53+from+2026-05-01%3B+2283.72+from+2027-04-01%3B+2310.11+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -28,8 +28,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6** | 1.507,45 € | 1.538,57 € | 1.556,35 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=6&shown=1507.45+from+2026-05-01%3B+1538.57+from+2027-04-01%3B+1556.35+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.412,60 € | 1.441,76 € | 1.458,42 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29&level=7&shown=1412.60+from+2026-05-01%3B+1441.76+from+2027-04-01%3B+1458.42+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie viaggio"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -42,8 +44,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.494,12 € | 1.520,79 € | 1.556,35 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=6&shown=1494.12+from+2026-09-01%3B+1520.79+from+2027-06-01%3B+1556.35+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.400,11 € | 1.425,10 € | 1.458,42 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio&level=7&shown=1400.11+from+2026-09-01%3B+1425.10+from+2027-06-01%3B+1458.42+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie viaggio minori"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.395,45 € | 2.438,20 € | 2.495,22 € | +57,02 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QA&shown=2395.45+from+2026-09-01%3B+2438.20+from+2027-06-01%3B+2495.22+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.217,74 € | 2.257,33 € | 2.310,11 € | +52,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=QB&shown=2217.74+from+2026-09-01%3B+2257.33+from+2027-06-01%3B+2310.11+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -56,8 +60,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.482,58 € | 1.509,25 € | 1.544,81 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=6&shown=1482.58+from+2026-09-01%3B+1509.25+from+2027-06-01%3B+1544.81+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.389,08 € | 1.414,07 € | 1.447,39 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+agenzie+viaggio+minori&level=7&shown=1389.08+from+2026-09-01%3B+1414.07+from+2027-06-01%3B+1447.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: alberghi diurni"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -70,8 +76,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+diurni&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: alberghi minori"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Dal 1° novembre 2027 | Aumento dal 1° novembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.405,46 € | 2.455,35 € | 2.483,86 € | +28,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QA&shown=2405.46+from+2026-05-01%3B+2455.35+from+2027-04-01%3B+2483.86+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.227,20 € | 2.273,39 € | 2.299,78 € | +26,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=QB&shown=2227.20+from+2026-05-01%3B+2273.39+from+2027-04-01%3B+2299.78+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
@@ -84,8 +92,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.501,77 € | 1.532,89 € | 1.550,67 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=6&shown=1501.77+from+2026-05-01%3B+1532.89+from+2027-04-01%3B+1550.67+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.407,44 € | 1.436,60 € | 1.453,26 € | +16,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+alberghi+minori&level=7&shown=1407.44+from+2026-05-01%3B+1436.60+from+2027-04-01%3B+1453.26+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: aziende minori"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -98,8 +108,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+aziende+minori&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: pubblici esercizi"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -112,8 +124,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+pubblici+esercizi&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: ristorazione collettiva"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QA&shown=2462.96+from+2026-09-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=QB&shown=2271.61+from+2026-09-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -126,8 +140,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+ristorazione+collettiva&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.462,96 € | 2.512,30 € | 2.578,07 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QA&shown=2462.96+from+2026-06-01%3B+2512.30+from+2027-06-01%3B+2578.07+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.271,61 € | 2.316,16 € | 2.375,56 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=QB&shown=2271.61+from+2026-06-01%3B+2316.16+from+2027-06-01%3B+2375.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -140,8 +156,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=6&shown=1491.57+from+2026-06-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari&level=7&shown=1390.20+from+2026-06-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
-    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **QA** | 2.457,28 € | 2.506,62 € | 2.572,39 € | +65,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QA&shown=2457.28+from+2026-06-01%3B+2506.62+from+2027-06-01%3B+2572.39+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **QB** | 2.266,45 € | 2.311,00 € | 2.370,40 € | +59,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=QB&shown=2266.45+from+2026-06-01%3B+2311.00+from+2027-06-01%3B+2370.40+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -153,6 +171,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **6S** | 1.511,99 € | 1.537,53 € | 1.571,58 € | +34,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6S&shown=1511.99+from+2026-06-01%3B+1537.53+from+2027-06-01%3B+1571.58+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.488,73 € | 1.513,68 € | 1.546,94 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=6&shown=1488.73+from+2026-06-01%3B+1513.68+from+2027-06-01%3B+1546.94+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.387,62 € | 1.410,01 € | 1.439,87 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Turismo+%28Assoturismo-Confesercenti%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=7&shown=1387.62+from+2026-06-01%3B+1410.01+from+2027-06-01%3B+1439.87+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -194,40 +214,36 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 86 clausole, 39 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per formazione | Art. 67 | non ancora calcolata |
     | Elemento perequativo (2 clausole) | Art. 13 | non ancora calcolata |
-    | Minimo tabellare | 2018 apprendistato qualification pay | non ancora calcolata |
     | Minimo tabellare | 2018 art. 23 e 51 | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 323 catering guarantee | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 51 hotel higher duties | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 58 apprentice pay | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 art. 58 travel apprentice | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 arts. 23 e 51 | non ancora calcolata |
-    | Minimo tabellare | 2018 higher-education apprenticeship | non ancora calcolata |
-    | Minimo tabellare | 2018 hotel art. 58 apprentice pay | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 hotel qualification apprentice | non ancora calcolata |
-    | Minimo tabellare | 2018 travel qualifying apprentice pay | non ancora calcolata |
-    | Minimo tabellare | Agency e smaller agency pay tabelle | non ancora calcolata |
-    | Minimo tabellare | Agency pay increases | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 323 | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 51 | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | 2018 art. 58 | calcolata, lettura da confermare |
+    | Minimo tabellare | 2018 artt. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Allegato 4 | non ancora calcolata |
     | Minimo tabellare | Allegato B | non ancora calcolata |
     | Minimo tabellare | Allegato R Bingo artt. 2-3 | non ancora calcolata |
     | Minimo tabellare | Allegato Z1 2024 hotel tabella | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z1 hotel 2024 minori ed extra | non ancora calcolata |
-    | Minimo tabellare | Allegato Z2 2024 general Dec 2027/catering | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 2024 general June 2024-2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 2024 general June 2026-2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 collective catering June/Dec 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 collective catering Sept 2025-2026 | calcolata, lettura da confermare |
+    | Minimo tabellare (8 clausole) | Allegato Z2 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 minori December 2027 e extra | non ancora calcolata |
-    | Minimo tabellare | Allegato Z2 minori June 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 minori June 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 small public 2024-2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z3 | calcolata |
     | Minimo tabellare | Allegato Z3 2024 agencies | calcolata |
-    | Minimo tabellare | Allegato Z3 2024 small agencies | calcolata |
     | Minimo tabellare (2 clausole) | Appalto di servizi | non ancora calcolata |
     | Minimo tabellare | Art. 158 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 159 | calcolata |
@@ -235,7 +251,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 161 | non ancora calcolata |
     | Minimo tabellare | Art. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Art. 239 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Art. 244 hotel classification | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 244 | non ancora calcolata |
     | Minimo tabellare | Art. 275 | calcolata |
     | Minimo tabellare | Art. 285 | non ancora calcolata |
     | Minimo tabellare | Art. 305 | non ancora calcolata |
@@ -258,30 +274,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Artt. 64-66 | calcolata, lettura da confermare |
     | Minimo tabellare | Artt. 72-76 | non ancora calcolata |
     | Minimo tabellare | Artt. 76-77 | non ancora calcolata |
-    | Minimo tabellare | Fixed term e hotel increases | calcolata, lettura da confermare |
-    | Minimo tabellare | Hotel extra wages | non ancora calcolata |
-    | Minimo tabellare | Hotel pay tabella | calcolata, lettura da confermare |
-    | Minimo tabellare | Hotel small pay tabella | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Public establishments classification | non ancora calcolata |
-    | Minimo tabellare | Public establishments extra worker rates | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Public establishments wages | calcolata, lettura da confermare |
     | Minimo tabellare | Rinnovo catering December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo catering September 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo catering September 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public establishments Dec 2027/catering | non ancora calcolata |
-    | Minimo tabellare | Rinnovo public establishments June 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers 2024 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare (12 clausole) | nel testo | calcolata, lettura da confermare |
+    | Minimo tabellare (12 clausole) | nel testo | non ancora calcolata |
     | Retribuzione onnicomprensiva stagionale | Artt. 15-16 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | 2018 art. 323 personal quota | non ancora calcolata |
-    | Scatti di anzianità | 2018 seniority amounts | calcolata, lettura da confermare |
+    | Scatti di anzianità | 2018 art. 323 | non ancora calcolata |
     | Scatti di anzianità | Allegato F | non ancora calcolata |
     | Scatti di anzianità | Art. 364 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 162-164 | calcolata, lettura da confermare |
@@ -289,21 +290,20 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Artt. 319-320 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 385-387 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 408-410 | calcolata |
+    | Scatti di anzianità | nel testo | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Artt. 62-64 | non ancora calcolata |
-    | Formazione retribuita | 2018 apprentice training | non ancora calcolata |
-    | Formazione retribuita | 2018 hotel training outside shift | non ancora calcolata |
+    | Formazione retribuita (2 clausole) | nel testo | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 19 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 11 | non ancora calcolata |
     | Premio di risultato (2 clausole) | Art. 13 | non ancora calcolata |
-    | Premio di risultato | Hotel/camping performance award | non ancora calcolata |
-    | Quattordicesima | 2018 fourteenth monthly accrual | non ancora calcolata |
+    | Premio di risultato | nel testo | non ancora calcolata |
     | Quattordicesima | Art. 180 | non ancora calcolata |
     | Quattordicesima | Artt. 144, 160, 161 | non ancora calcolata |
     | Quattordicesima | Artt. 167-168 | non ancora calcolata |
@@ -311,13 +311,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Quattordicesima | Artt. 316-319 | non ancora calcolata |
     | Quattordicesima | Artt. 320-321 | non ancora calcolata |
     | Quattordicesima | Artt. 365-366 | non ancora calcolata |
-    | Quattordicesima | Hotel fourteenth month | calcolata, lettura da confermare |
+    | Quattordicesima | nel testo | calcolata, lettura da confermare |
+    | Quattordicesima | nel testo | non ancora calcolata |
     | Tredicesima | Art. 166 | non ancora calcolata |
     | Tredicesima | Art. 178 | non ancora calcolata |
     | Tredicesima | Artt. 230-233 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 279-280 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 410-412 | non ancora calcolata |
-    | Tredicesima | Hotel thirteenth month | calcolata, lettura da confermare |
+    | Tredicesima | nel testo | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 13 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -329,9 +330,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro notturno | Artt. 378-381 | non ancora calcolata |
     | Orario di lavoro | Artt. 356-360 | calcolata |
     | Orario di lavoro | Artt. 391-392 | non ancora calcolata |
-    | Straordinario | 2018 art. 115 travel multiperiod | non ancora calcolata |
-    | Straordinario | 2018 arts. 115, 126, 134 | non ancora calcolata |
-    | Straordinario | 2018 hotel art. 115 multi period | non ancora calcolata |
+    | Straordinario (2 clausole) | 2018 art. 115 | non ancora calcolata |
+    | Straordinario | 2018 artt. 115, 126, 134 | non ancora calcolata |
     | Straordinario | Artt. 129-130 | non ancora calcolata |
     | Straordinario | Artt. 223-227 | calcolata |
     | Straordinario | Artt. 392-394 | calcolata |
@@ -351,15 +351,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie | Artt. 136-137 | calcolata, lettura da confermare |
-    | Permessi retribuiti | 2018 art. 134 travel family leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 art. 327 catering paid leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 arts. 134, 178 | non ancora calcolata |
-    | Permessi retribuiti | 2018 hotel art. 134 family leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 phased paid leave hours | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | 2018 art. 134 | non ancora calcolata |
+    | Permessi retribuiti | 2018 art. 327 | non ancora calcolata |
+    | Permessi retribuiti | 2018 artt. 134, 178 | non ancora calcolata |
     | Permessi retribuiti | Allegato N artt. 7 bis-8 | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §4 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §6 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §§8-10 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Allegato O | non ancora calcolata |
     | Permessi retribuiti | Art. 117 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 120 | non ancora calcolata |
     | Permessi retribuiti | Art. 141 | non ancora calcolata |
@@ -377,7 +373,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Artt. 290-294 | non ancora calcolata |
     | Permessi retribuiti | Artt. 340-343 | non ancora calcolata |
     | Permessi retribuiti | Artt. 374-378 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Public establishments PTO | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | nel testo | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 43 | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
@@ -398,12 +394,10 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Maternità, paternità e famiglia: 16 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | 2018 arts. 178-180 maternity | calcolata, lettura da confermare |
-    | Congedo di maternità | 2018 hotel art. 179 maternity | calcolata, lettura da confermare |
-    | Congedo di maternità | 2018 travel art. 179 maternity | calcolata, lettura da confermare |
-    | Congedo parentale | 2018 arts. 180-181 bis parental leave | non ancora calcolata |
-    | Congedo parentale | 2018 hotel art. 181 parenting break | non ancora calcolata |
-    | Congedo parentale | 2018 travel art. 181 parenting breaks | non ancora calcolata |
+    | Congedo di maternità (2 clausole) | 2018 art. 179 | calcolata, lettura da confermare |
+    | Congedo di maternità | 2018 artt. 178-180 | calcolata, lettura da confermare |
+    | Congedo parentale (2 clausole) | 2018 art. 181 | non ancora calcolata |
+    | Congedo parentale | 2018 artt. 180-181 bis | non ancora calcolata |
     | Congedo parentale | Allegato T artt. 178-180 | calcolata, lettura da confermare |
     | Congedo parentale | Allegato T artt. 181-183 | non ancora calcolata |
     | Congedo parentale (2 clausole) | Art. 178 | non ancora calcolata |
@@ -422,35 +416,31 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Artt. 397-398 | calcolata, lettura da confermare |
     | Rimborso spese di trasferta | Artt. 113-114 | non ancora calcolata |
     | Rimborso spese di trasferta | Artt. 137-139 | non ancora calcolata |
-    | Vitto e alloggio | 2018 Allegato D1 meal e accommodation | non cambia la busta paga |
-    | Vitto e alloggio | 2018 Allegato D2 meal | non ancora calcolata |
+    | Vitto e alloggio | 2018 Allegato D1 | non cambia la busta paga |
+    | Vitto e alloggio | 2018 Allegato D2 | non ancora calcolata |
     | Vitto e alloggio | Allegato C D1/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/A D2/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/B | non ancora calcolata |
     | Vitto e alloggio | Artt. 347-349 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board e lodging 2026 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board e lodging territorial | non ancora calcolata |
+    | Vitto e alloggio (2 clausole) | nel testo | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 23 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Clausole elastiche part-time | 2018 art. 75 elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 art. 76 annual alternative | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 arts. 75-76 elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 arts. 75-76 travel elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 hotel elastic variations | non ancora calcolata |
-    | Contratto a tempo determinato | 2018 art. 279 fixed term | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 art. 75 | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 art. 76 | non ancora calcolata |
+    | Clausole elastiche part-time (2 clausole) | 2018 artt. 75-76 | non ancora calcolata |
+    | Clausole elastiche part-time | nel testo | non ancora calcolata |
+    | Contratto a tempo determinato | 2018 art. 279 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 210-214 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 216-218 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 258-262 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 287-290 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 352-355 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 371-373 | non ancora calcolata |
-    | Lavoro supplementare | 2018 art. 70 supplementary | non ancora calcolata |
-    | Lavoro supplementare | 2018 art. 70 travel supplementary | non ancora calcolata |
-    | Lavoro supplementare | 2018 hotel art. 70 supplemental | non ancora calcolata |
+    | Lavoro supplementare (3 clausole) | 2018 art. 70 | non ancora calcolata |
     | Part-time | 2018 art. 69 part time | non ancora calcolata |
-    | Part-time | 2018 arts. 69-70 part-time | non ancora calcolata |
+    | Part-time | 2018 artt. 69-70 part-time | non ancora calcolata |
     | Part-time | 2018 hotel art. 69 part time | non ancora calcolata |
     | Part-time | Art. 78 | non ancora calcolata |
     | Part-time (2 clausole) | Art. 82 | non ancora calcolata |
@@ -460,23 +450,22 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 23 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi all'ente bilaterale | 2018 bilateral fund | non ancora calcolata |
-    | Enti bilaterali | 2018 arts. 13, 23 bilateral fund | non ancora calcolata |
-    | Enti bilaterali | 2018 hotel bilateral fund | non ancora calcolata |
+    | Contributi all'ente bilaterale | nel testo | non ancora calcolata |
+    | Enti bilaterali | 2018 artt. 13, 23 | non ancora calcolata |
     | Enti bilaterali | Art. 13 e 23 | non ancora calcolata |
     | Enti bilaterali | Art. 23 | non ancora calcolata |
     | Enti bilaterali | Art. 25 | non ancora calcolata |
     | Enti bilaterali | Art. 25 c. 3 | non ancora calcolata |
+    | Enti bilaterali | nel testo | non ancora calcolata |
     | Fondo pensione | Artt. 168-169 | non ancora calcolata |
     | Fondo per la formazione | Artt. 153-154 | non ancora calcolata |
     | Fondo sanitario | 2018 art. 163 ASTER | non ancora calcolata |
-    | Fondo sanitario | 2018 hotel ASTER substitute | non ancora calcolata |
-    | Fondo sanitario | 2018 travel ASTER substitute | non ancora calcolata |
     | Fondo sanitario | Art. 163 | calcolata |
     | Fondo sanitario | Art. 163 | calcolata, lettura da confermare |
     | Fondo sanitario | Art. 169 | calcolata |
     | Fondo sanitario | Artt. 111, 130, 144 | non ancora calcolata |
     | Fondo sanitario | Artt. 150-152 | non ancora calcolata |
+    | Fondo sanitario (2 clausole) | nel testo | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato K | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato L | non ancora calcolata |
     | Sostegno al reddito | Art. 21 | non ancora calcolata |
@@ -496,21 +485,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di licenziamento | Artt. 39-40 | non ancora calcolata |
-    | Preavviso | 2018 art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 art. 189 resignation | non ancora calcolata |
-    | Preavviso | 2018 hotel art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 hotel art. 189 resignation | non ancora calcolata |
-    | Preavviso | 2018 travel art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 travel art. 189 resignation | non ancora calcolata |
+    | Preavviso (3 clausole) | 2018 art. 178 | calcolata |
+    | Preavviso (3 clausole) | 2018 art. 189 | non ancora calcolata |
     | Preavviso | Allegato T art. 178 | non ancora calcolata |
     | Preavviso | Artt. 192-193 | calcolata, lettura da confermare |
     | Preavviso | Artt. 193-195 | non ancora calcolata |
     | Preavviso | Artt. 195-197 | non ancora calcolata |
     | Preavviso | Artt. 263-267 | calcolata, lettura da confermare |
     | Preavviso | Artt. 60-61 | non ancora calcolata |
-    | Trattamento di fine rapporto | 2018 motorway concessions | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 202 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 346 | non ancora calcolata |
+    | Trattamento di fine rapporto | nel testo | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

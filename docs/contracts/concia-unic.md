@@ -15,21 +15,23 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
-|---|---:|---:|---:|---:|---|
-| **A** | 2.872,98 € | 2.937,60 € | +64,62 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=A&shown=2872.98+from+2025-01-01%3B+2937.60+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **B1** | 2.441,73 € | 2.494,04 € | +52,31 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=B1&shown=2441.73+from+2025-01-01%3B+2494.04+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **B2** | 2.441,73 € | 2.494,04 € | +52,31 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=B2&shown=2441.73+from+2025-01-01%3B+2494.04+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **C1** | 2.188,67 € | 2.234,82 € | +46,15 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=C1&shown=2188.67+from+2025-01-01%3B+2234.82+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **C2** | 2.188,67 € | 2.234,82 € | +46,15 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=C2&shown=2188.67+from+2025-01-01%3B+2234.82+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **D1** | 2.001,99 € | 2.041,99 € | +40,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=D1&shown=2001.99+from+2025-01-01%3B+2041.99+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **D2** | 2.001,99 € | 2.041,99 € | +40,00 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=D2&shown=2001.99+from+2025-01-01%3B+2041.99+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **E1** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E1&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **E2** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E2&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **E3** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E3&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
-| **F1** | 1.658,53 € | 1.689,30 € | +30,77 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=F1&shown=1658.53+from+2025-01-01%3B+1689.30+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
+|---|---:|---:|---:|---:|---:|---|
+| **A** | 2.872,98 € | 2.937,60 € | +64,62 € | 10,33 € | 2.947,93 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=A&shown=2872.98+from+2025-01-01%3B+2937.60+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **B1** | 2.441,73 € | 2.494,04 € | +52,31 € | 10,33 € | 2.504,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=B1&shown=2441.73+from+2025-01-01%3B+2494.04+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **B2** | 2.441,73 € | 2.494,04 € | +52,31 € | 10,33 € | 2.504,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=B2&shown=2441.73+from+2025-01-01%3B+2494.04+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **C1** | 2.188,67 € | 2.234,82 € | +46,15 € | 10,33 € | 2.245,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=C1&shown=2188.67+from+2025-01-01%3B+2234.82+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **C2** | 2.188,67 € | 2.234,82 € | +46,15 € | 10,33 € | 2.245,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=C2&shown=2188.67+from+2025-01-01%3B+2234.82+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **D1** | 2.001,99 € | 2.041,99 € | +40,00 € | 10,33 € | 2.052,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=D1&shown=2001.99+from+2025-01-01%3B+2041.99+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **D2** | 2.001,99 € | 2.041,99 € | +40,00 € | 10,33 € | 2.052,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=D2&shown=2001.99+from+2025-01-01%3B+2041.99+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **E1** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | 1.794,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E1&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **E2** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | 1.794,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E2&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **E3** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | 1.794,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E3&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
+| **F1** | 1.658,53 € | 1.689,30 € | +30,77 € | 10,33 € | 1.699,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=F1&shown=1658.53+from+2025-01-01%3B+1689.30+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+Vale la colonna «Dal …» con la data più recente già passata.
+
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -78,6 +80,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 29 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -2,10 +2,6 @@
 
 Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze nello stesso giorno possono condividere il limite della quota giornaliera. Torna a [assenze non retribuite e paga del mese](work-rules-unpaid.md#unpaid-absences-and-the-pay-of-the-month).
 
-Per la sospensione cautelare penale usa `AbsenceEvent` con `reason="criminal_case_suspension"`, `event_date`, `end_date` e le ore del periodo: il CCNL paga metà tabellare e l'anzianità individuale intera.
-Indica l'importo mensile di RIA eventualmente dovuta in `ria_monthly`; se manca, il motore segnala la quota non conosciuta.
-L'assegno familiare spettante si paga con `BonusEvent(kind="family_allowance", amount=...)`, mentre il conguaglio dopo la sentenza si dichiara come `ArrearsEvent` dell'importo accertato.
-
 ## Un'ora, senza superare il giorno { #one-hour-and-no-more-than-the-day }
 
 Se passi ore in `AbsenceEvent` ma non `working_days`, il motore usa la quota oraria. Se vale il limite giornaliero, somma le assenze della stessa data e non trattiene più della paga di un giorno. Turismo, 4° livello, aprile 2026: 1.726,79 € al mese, divisore 1/172. Un'ora costa 10,04 €, tre 30,12 €. Otto ore costerebbero 80,32 €, ma la trattenuta si ferma a 1/26, cioè 66,42 €, anche con più eventi. Per il part time il limite è 1/26 della sua paga.
@@ -30,3 +26,7 @@ Nessuna clausola fissa il limite: è la lettura del motore, favorevole al lavora
 Ogni data usa livello e orario vigenti. I giorni sono contati singolarmente; le ore di un intervallo si ripartiscono in proporzione all'orario di ciascuna data. Commercio, 4° livello, dal 13 al 17 aprile 2026: da 20 a 40 ore il 16, tre quote da 34,26 € e due da 68,53 €, totale 239,84 €. Da 40 a 20 ore: 274,10 €.
 
 Vale anche per i CCNL con trattenuta oraria. Aziende termali, stessi cinque giorni, da livello 3 e 20 ore a livello 5 e 40 ore: dodici ore a 9,70 €, sedici a 8,45 €, totale 251,60 €. Prima di un passaggio da 40 a 20 ore: 300,47 €.
+
+## Sospensione cautelare penale { #criminal-case-suspension }
+
+Per la sospensione cautelare penale usa `AbsenceEvent` con `reason="criminal_case_suspension"`, `event_date`, `end_date` e le ore del periodo: il CCNL paga metà tabellare e l'anzianità individuale intera. Indica l'importo mensile di RIA (retribuzione individuale di anzianità) eventualmente dovuta in `ria_monthly`; se manca, il motore segnala la quota non conosciuta. L'assegno familiare spettante si paga con `BonusEvent(kind="family_allowance", amount=...)`, mentre il conguaglio dopo la sentenza si dichiara come `ArrearsEvent` dell'importo accertato.

@@ -38,7 +38,14 @@ Ogni tranche e indennità CCNL ha una propria riga e un proprio record. I parame
 
 Un sottoblocco fiscale con record proprio, come minimo art. 13, IVS aggiuntiva TFR o IVS del lavoratore dell'1%, è una regola pagabile con le funzioni del blocco. L'inventario visita tutti i record annidati, non una lista fissa. Eccezione: per le addizionali conta una regola per tabella, mentre l'esecuzione mostra il record della riga letta.
 
-Non sono pagabili i valori non letti dall'esecuzione: le fasce di straordinario oltre una soglia di ore, condizionate o pagate per ora o turno, i percorsi di apprendistato, detrazioni art. 15 e blocco `sterilizzazione_detrazioni`. Quest'ultimo contiene la riduzione di 440 € dell'art. 16-ter c. 5-bis TUIR (art. 1 c. 4 L. 199/2025). Riduce solo gli oneri al 19%, le donazioni ai partiti e i premi per calamità. Il motore non li calcola: non riduce quindi le detrazioni degli artt. 12 e 13 né l'ulteriore detrazione.
+L'inventario delle regole pagabili non conta:
+
+* le fasce di straordinario oltre una soglia di ore, condizionate o pagate per ora o turno;
+* i percorsi di apprendistato, che il motore usa per la paga dell'apprendista;
+* le detrazioni dell'art. 15, i cui importi sono scritti nel codice e non nel bundle;
+* il blocco `sterilizzazione_detrazioni`, che il calcolo non legge.
+
+Il blocco descrive la riduzione di 440 € dell'art. 16-ter c. 5-bis TUIR (art. 1 c. 4 L. 199/2025), che riduce solo gli oneri al 19%, le donazioni ai partiti e i premi per calamità. Di queste voci il motore calcola solo i premi dell'art. 15 lett. f e applica lì la riduzione. Non riduce le detrazioni degli artt. 12 e 13 né l'ulteriore detrazione.
 
 ### Il record di provenienza { #the-provenance-record }
 

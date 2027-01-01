@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **A1** | 2.429,72 € | 2.500,91 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=A1&shown=2429.72+from+2026-05-01%3B+2500.91+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 2.249,96 € | 2.315,88 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=A2&shown=2249.96+from+2026-05-01%3B+2315.88+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -24,8 +24,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.539,69 € | 1.584,80 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=D1&shown=1539.69+from+2026-05-01%3B+1584.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.422,88 € | 1.464,57 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29&level=D2&shown=1422.88+from+2026-05-01%3B+1464.57+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: agenzie viaggio minori"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **A1** | 2.401,24 € | 2.458,19 € | 2.500,91 € | +42,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=A1&shown=2401.24+from+2026-09-01%3B+2458.19+from+2027-06-01%3B+2500.91+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.223,59 € | 2.276,33 € | 2.315,88 € | +39,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=A2&shown=2223.59+from+2026-09-01%3B+2276.33+from+2027-06-01%3B+2315.88+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -37,8 +39,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.509,51 € | 1.545,59 € | 1.572,66 € | +27,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=D1&shown=1509.51+from+2026-09-01%3B+1545.59+from+2027-06-01%3B+1572.66+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.395,36 € | 1.428,71 € | 1.453,72 € | +25,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+agenzie+viaggio+minori&level=D2&shown=1395.36+from+2026-09-01%3B+1428.71+from+2027-06-01%3B+1453.72+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: alberghi minori"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.415,26 € | 2.486,02 € | +70,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=A1&shown=2415.26+from+2026-05-01%3B+2486.02+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.236,81 € | 2.302,35 € | +65,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=A2&shown=2236.81+from+2026-05-01%3B+2302.35+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -50,8 +54,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.532,44 € | 1.577,34 € | +44,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=D1&shown=1532.44+from+2026-05-01%3B+1577.34+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.416,31 € | 1.457,80 € | +41,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+alberghi+minori&level=D2&shown=1416.31+from+2026-05-01%3B+1457.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: aria aperta minori"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.418,36 € | 2.489,55 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=A1&shown=2418.36+from+2026-05-01%3B+2489.55+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.239,63 € | 2.305,55 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=A2&shown=2239.63+from+2026-05-01%3B+2305.55+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -63,8 +69,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.534,01 € | 1.579,12 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=D1&shown=1534.01+from+2026-05-01%3B+1579.12+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.417,72 € | 1.459,41 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aria+aperta+minori&level=D2&shown=1417.72+from+2026-05-01%3B+1459.41+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: aziende intrattenimento"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.635,75 € | 2.706,94 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=A1&shown=2635.75+from+2026-05-01%3B+2706.94+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.435,88 € | 2.501,80 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=A2&shown=2435.88+from+2026-05-01%3B+2501.80+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -76,8 +84,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.645,72 € | 1.690,83 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=D1&shown=1645.72+from+2026-05-01%3B+1690.83+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.500,18 € | 1.541,87 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+aziende+intrattenimento&level=D2&shown=1500.18+from+2026-05-01%3B+1541.87+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: imprese viaggi turismo"
-    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Aumento dal 1° dicembre 2027 | Errore? |
     |---|---:|---:|---:|---:|---|
     | **A1** | 2.401,24 € | 2.458,19 € | 2.500,91 € | +42,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=A1&shown=2401.24+from+2026-09-01%3B+2458.19+from+2027-06-01%3B+2500.91+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.223,59 € | 2.276,33 € | 2.315,88 € | +39,55 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=A2&shown=2223.59+from+2026-09-01%3B+2276.33+from+2027-06-01%3B+2315.88+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
@@ -89,8 +99,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.521,65 € | 1.557,73 € | 1.584,80 € | +27,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=D1&shown=1521.65+from+2026-09-01%3B+1557.73+from+2027-06-01%3B+1584.80+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.406,21 € | 1.439,56 € | 1.464,57 € | +25,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+imprese+viaggi+turismo&level=D2&shown=1406.21+from+2026-09-01%3B+1439.56+from+2027-06-01%3B+1464.57+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: pubblici esercizi terza quarta categoria"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.424,04 € | 2.495,23 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=A1&shown=2424.04+from+2026-05-01%3B+2495.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.244,80 € | 2.310,72 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=A2&shown=2244.80+from+2026-05-01%3B+2310.72+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -102,8 +114,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **D1** | 1.536,85 € | 1.581,96 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=D1&shown=1536.85+from+2026-05-01%3B+1581.96+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.420,30 € | 1.461,99 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+pubblici+esercizi+terza+quarta+categoria&level=D2&shown=1420.30+from+2026-05-01%3B+1461.99+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
+    Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: stabilimenti balneari terza quarta categoria"
-    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Aumento dal 1° aprile 2027 | Errore? |
     |---|---:|---:|---:|---|
     | **A1** | 2.424,04 € | 2.495,23 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=A1&shown=2424.04+from+2026-05-01%3B+2495.23+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **A2** | 2.244,80 € | 2.310,72 € | +65,92 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=A2&shown=2244.80+from+2026-05-01%3B+2310.72+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
@@ -114,6 +128,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
     | **C3** | 1.597,90 € | 1.644,81 € | +46,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=C3&shown=1597.90+from+2026-05-01%3B+1644.81+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D1** | 1.536,85 € | 1.581,96 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D1&shown=1536.85+from+2026-05-01%3B+1581.96+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.420,30 € | 1.461,99 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D2&shown=1420.30+from+2026-05-01%3B+1461.99+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -153,6 +169,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 19 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -393,12 +420,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Federturismo Confindustria, circolare 'Tabelle retributive CCNL Industria Turistica' del 16 gennaio 2025 (rinnovo del 21 dicembre 2024)](https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `seniority_cadence_unconfirmed`: chiuso con una fonte
-    - `seasonal_business_notice`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/industria-turistica-federturismo.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/industria-turistica-federturismo.md): fonti, controlli e limiti.

@@ -12,18 +12,22 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2025 | Dal 1° giugno 2026 | Aumento dal 1° giugno 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **Area1** | 1.458,61 € | 1.533,00 € | +74,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA&level=Area1&shown=1458.61+from+2025-01-01%3B+1533.00+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **Area2** | 1.330,25 € | 1.398,09 € | +67,84 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA&level=Area2&shown=1330.25+from+2025-01-01%3B+1398.09+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **Area3** | 991,85 € | 1.042,43 € | +50,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA&level=Area3&shown=991.85+from+2025-01-01%3B+1042.43+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ??? note "Minimi del settore: florovivaisti"
-    | Livello | Dal 1° gennaio 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
+    | Livello | Dal 1° gennaio 2025 | Dal 1° giugno 2026 | Aumento dal 1° giugno 2026 | Errore? |
     |---|---:|---:|---:|---|
     | **Area1** | 1.492,27 € | 1.568,38 € | +76,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA%2C+florovivaisti&level=Area1&shown=1492.27+from+2025-01-01%3B+1568.38+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
     | **Area2** | 1.367,21 € | 1.436,94 € | +69,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA%2C+florovivaisti&level=Area2&shown=1367.21+from+2025-01-01%3B+1436.94+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
     | **Area3** | 1.284,40 € | 1.349,90 € | +65,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA%2C+florovivaisti&level=Area3&shown=1284.40+from+2025-01-01%3B+1349.90+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -57,6 +61,17 @@ Il contratto indica come scadenza il 31 dicembre 2029.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 20 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |

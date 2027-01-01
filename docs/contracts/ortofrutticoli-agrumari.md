@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2026 | Dal 1° agosto 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2026 | Dal 1° agosto 2027 | Aumento dal 1° agosto 2027 | Errore? |
 |---|---:|---:|---:|---|
 | **Q** | 2.396,58 € | 2.486,48 € | +89,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=Q&shown=2396.58+from+2026-06-01%3B+2486.48+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **1** | 2.286,84 € | 2.372,62 € | +85,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=1&shown=2286.84+from+2026-06-01%3B+2372.62+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **6S** | 1.638,89 € | 1.700,37 € | +61,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=6S&shown=1638.89+from+2026-06-01%3B+1700.37+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **6** | 1.599,53 € | 1.659,53 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=6&shown=1599.53+from+2026-06-01%3B+1659.53+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **7** | 1.538,27 € | 1.595,97 € | +57,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=7&shown=1538.27+from+2026-06-01%3B+1595.97+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -65,6 +67,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -200,7 +213,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Part-time | Art. 50-quater [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | calcolata, lettura da confermare |
-    | Periodo minimo di occupazione | Arts. 31, 34 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
+    | Periodo minimo di occupazione | Artt. 31, 34 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
     | Ratei del contratto a termine | Art. 31 norma transitoria [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
     | Ratei del contratto a termine | Art. 70-bis [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | calcolata, lettura da confermare |
 
@@ -266,12 +279,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL per i dipendenti da aziende ortofrutticole ed agrumarie, rinnovo 19 luglio 2024 (testo FLAI-CGIL 2025)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf), p. 59.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `quas_contribution`: chiuso con una fonte
-    - `apprenticeship_other_durations`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/ortofrutticoli-agrumari.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/ortofrutticoli-agrumari.md): fonti, controlli e limiti.

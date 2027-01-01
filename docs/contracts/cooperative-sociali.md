@@ -12,7 +12,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2024 | Dal 1° ottobre 2025 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2024 | Dal 1° ottobre 2025 | Aumento dal 1° ottobre 2025 | Errore? |
 |---|---:|---:|---:|---|
 | **F2Q** | 2.455,67 € | 2.504,09 € | +48,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=F2Q&shown=2455.67+from+2024-10-01%3B+2504.09+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **F2** | 2.455,67 € | 2.504,09 € | +48,42 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=F2&shown=2455.67+from+2024-10-01%3B+2504.09+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
@@ -30,6 +30,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **B** | 1.408,89 € | 1.436,79 € | +27,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=B&shown=1408.89+from+2024-10-01%3B+1436.79+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **A2** | 1.345,95 € | 1.372,53 € | +26,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A2&shown=1345.95+from+2024-10-01%3B+1372.53+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.333,54 € | 1.359,85 € | +26,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A1&shown=1333.54+from+2024-10-01%3B+1359.85+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -76,6 +78,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 15 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -169,7 +182,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 69 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | calcolata |
     | Permessi retribuiti | Art. 70 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
     | Permessi retribuiti | Art. 9(C)(2) [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | calcolata |
-    | Permessi retribuiti | Arts. 17-18 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
+    | Permessi retribuiti | Artt. 17-18 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
     | Permessi retribuiti | L. 300/1970 Art. 23 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
     | Permessi retribuiti | L. 300/1970 Art. 32 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
     | Permessi retribuiti | Protocollo sicurezza 1995, punto 5 [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
@@ -241,28 +254,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli A2, C2: professionalizzante 18m"
+    ??? note "Per i livelli A2, C2: professionalizzante, 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | 85% del livello finale |
         | 9 | 18 | 90% del livello finale |
         | 18 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli B, C1, C3: professionalizzante 24m"
+    ??? note "Per i livelli B, C1, C3: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D1, D2, D3, E1, E2: professionalizzante 36m"
+    ??? note "Per i livelli D1, D2, D3, E1, E2: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |
         | 18 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello D2: professionalizzante educatore titolato 24m"
+    ??? note "Per il livello D2: professionalizzante educatore titolato, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |

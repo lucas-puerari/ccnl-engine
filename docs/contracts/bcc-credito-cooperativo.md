@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Aumento dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **QD4** | 5.059,28 € | 5.160,06 € | +100,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=QD4&shown=5059.28+from+2025-01-01%3B+5160.06+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **QD3** | 4.309,32 € | 4.396,88 € | +87,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=QD3&shown=4309.32+from+2025-01-01%3B+4396.88+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -28,6 +28,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **2AP2** | 2.517,71 € | 2.572,11 € | +54,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=2AP2&shown=2517.71+from+2025-01-01%3B+2572.11+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **2AP1** | 2.355,90 € | 2.406,80 € | +50,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=2AP1&shown=2355.90+from+2025-01-01%3B+2406.80+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **1AP** | 2.194,12 € | 2.241,53 € | +47,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+Banche+di+Credito+Cooperativo%2C+Casse+Rurali+ed+Artigiane&level=1AP&shown=2194.12+from+2025-01-01%3B+2241.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -70,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 32 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -108,7 +121,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato (2 clausole) | Allegato F, Art. 4 | non ancora calcolata |
-    | Premio di risultato | Allegato F, Arts. 1-3 | non ancora calcolata |
+    | Premio di risultato | Allegato F, Artt. 1-3 | non ancora calcolata |
     | Premio di risultato | Art. 48 | non ancora calcolata |
     | Tredicesima | Art. 46 | calcolata, lettura da confermare |
 
@@ -191,7 +204,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Arts. 103 e 114 | calcolata, lettura da confermare |
+    | Trattenuta per assenza | Artt. 103 e 114 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 13 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

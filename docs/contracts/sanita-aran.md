@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2023 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2023 | Dal 1° gennaio 2024 | Aumento dal 1° gennaio 2024 | Errore? |
 |---|---:|---:|---:|---|
 | **RICERCATORE SANITARIO** | - | 2.228,70 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=RICERCATORE_SANITARIO&shown=2228.70+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **COLLABORATORE RICERCA SANITARIA** | - | 2.076,58 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=COLLABORATORE_RICERCA_SANITARIA&shown=2076.58+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
@@ -25,9 +25,11 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **OPERATORI** | 1.675,45 € | 1.795,45 € | +120,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1675.45+from+2023-01-01%3B+1795.45+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SUPPORTO** | 1.586,59 € | 1.701,59 € | +115,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=SUPPORTO&shown=1586.59+from+2023-01-01%3B+1701.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
+Vale la colonna «Dal …» con la data più recente già passata.
+
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -49,7 +51,7 @@ In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
@@ -57,6 +59,17 @@ Il contratto indica come scadenza il 31 dicembre 2024.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 29 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -128,7 +141,7 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
     | Straordinario | Art. 48 c. 3 | non ancora calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
-    | Straordinario | Arts. 5 c. 12 b e 13 c. 3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
+    | Straordinario | Artt. 5 c. 12 b e 13 c. 3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
 
 ??? note "Domeniche e festività: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -155,7 +168,7 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     | Ferie | Art. 38 cc. 1-2 | non cambia la busta paga |
     | Ferie | Art. 51 c. 1 lett. a | calcolata |
     | Ferie | Art. 75 c. 9 | calcolata |
-    | Ferie | Arts. 36 c. 1 e 53 c. 6 | calcolata |
+    | Ferie | Artt. 36 c. 1 e 53 c. 6 | calcolata |
     | Permessi per formazione | Art. 48 cc. 3-4 | non cambia la busta paga |
     | Permessi per formazione | Art. 68 c. 2 | non cambia la busta paga |
     | Permessi per studio | Art. 62 c. 1 | calcolata |
@@ -212,7 +225,7 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     | Indennità di posizione | Art. 5 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Indennità di posizione | Art. 5 cc. 7-9 e Art. 6 cc. 8-10 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non ancora calcolata |
     | Indennità di posizione | Art. 6 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
-    | Indennità di posizione | Arts. 36 c. 2 e 99 cc. 6-8 | non ancora calcolata |
+    | Indennità di posizione | Artt. 36 c. 2 e 99 cc. 6-8 | non ancora calcolata |
     | Indennità di pronto soccorso | Art. 107 c. 4 | non cambia la busta paga |
     | Indennità di pronto soccorso | Art. 69 c. 2 | non cambia la busta paga |
     | Indennità di qualifica (3 clausole) | Tabella K | calcolata |

@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° ottobre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
+| Livello | Dal 1° ottobre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
 |---|---:|---:|---:|---|
 | **EDQ** | 2.729,00 € | 2.790,87 € | +61,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=EDQ&shown=2729.00+from+2025-10-01%3B+2790.87+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **ED1** | 2.718,67 € | 2.780,28 € | +61,61 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=ED1&shown=2718.67+from+2025-10-01%3B+2780.28+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
@@ -38,6 +38,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.663,88 € | 1.702,42 € | +38,54 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=D1&shown=1663.88+from+2025-10-01%3B+1702.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.543,15 € | 1.578,32 € | +35,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=D2&shown=1543.15+from+2025-10-01%3B+1578.32+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.415,50 € | 1.446,08 € | +30,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=E&shown=1415.50+from+2025-10-01%3B+1446.08+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -92,6 +94,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 18 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -206,7 +219,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | Parte terza art. 12 | calcolata, lettura da confermare |
     | Malattia | Art. 26 b | non ancora calcolata |
     | Malattia | Art. 26 e | non ancora calcolata |
-    | Malattia | Part II Article 10 A; Part III Article 11 (PDF pp. 90, 101) | calcolata, lettura da confermare |
+    | Malattia | Part II Articolo 10 A; Part III Articolo 11 (PDF pp. 90, 101) | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Parte seconda art. 10 A | calcolata, lettura da confermare |
     | Malattia | Parte terza art. 11 | calcolata, lettura da confermare |
 

@@ -9,9 +9,8 @@ from decimal import Decimal
 from italian_payroll_engine import (
     EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
 )
-from italian_payroll_engine.inputs import Permanent
-from italian_payroll_engine.withholding.assistance.inputs import (
-    Form730Kind, Form730Line, Form730Settlement,
+from italian_payroll_engine.inputs import (
+    Form730Kind, Form730Line, Form730Settlement, Permanent,
 )
 result = PayrollEngine.bundled().calculate_period(
     PeriodInput(
@@ -54,9 +53,9 @@ Questi importi liquidano la dichiarazione, non sono trattenute sul reddito della
 
 ### Rapporti di lavoro precedenti nel conguaglio { #earlier-employments-of-the-year-at-the-conguaglio }
 
-Se il lavoratore lo chiede e consegna le altre CU, passa un `PriorEmployerIncome` per ciascuna in `CurrentYearTaxFacts.prior_employers` (art. 23 c. 4 DPR 600/1973). Indica il periodo `EmploymentSpell`, l'imponibile, l'IRPEF trattenuta e il trattamento integrativo pagato. Includi lo stesso imponibile in `other_employment_income`: il conguaglio lo sposta da quel conto al reddito di questo rapporto senza contarlo due volte nel reddito complessivo.
+Se il lavoratore lo chiede e consegna le altre CU, passa un `PriorEmployerIncome` per ciascuna in `CurrentYearTaxFacts.prior_employers` (art. 23 c. 4 DPR 600/1973). Indica tutti i campi: il periodo `spell` (`EmploymentSpell`), l'imponibile `taxable`, `irpef_withheld`, `trattamento_paid`, `somma_esente_paid` e le addizionali trattenute `regional_surtax_withheld`, `municipal_advance_withheld` e `municipal_surtax_withheld`. Includi lo stesso imponibile in `other_employment_income`: il conguaglio lo sposta da quel conto al reddito di questo rapporto senza contarlo due volte nel reddito complessivo.
 
-Il motore calcola imposta lorda e detrazioni sul totale. Conta i giorni dell'art. 13 sull'unione dei periodi, senza duplicare i giorni sovrapposti. Somma IRPEF e trattamento integrativo già pagati ai rispettivi totali dell'anno. Calcola le addizionali regionali e comunali sul reddito totale e considera le trattenute precedenti per addizionale regionale, acconto e saldo comunale (punti 546-548 della CU). Registra la decisione finale `additional_irpef_base` con il reddito. Anche un pagamento successivo che rifà il conguaglio acquisisce le trattenute una sola volta.
+Il motore calcola imposta lorda e detrazioni sul totale. Conta i giorni dell'art. 13 sull'unione dei periodi, senza duplicare i giorni sovrapposti. Somma IRPEF e trattamento integrativo già pagati ai rispettivi totali dell'anno. Calcola le addizionali regionali e comunali sul reddito totale e considera le trattenute precedenti per addizionale regionale, acconto e saldo comunale (punti 546-548 della CU). Queste addizionali entrano una sola volta anche nelle addizionali trattenute dell'anno (`cash.tax.surtax`). Registra la decisione finale `additional_irpef_base` con il reddito e `surtax_withheld`. Anche un pagamento successivo che rifà il conguaglio acquisisce le trattenute una sola volta.
 
 La somma esente pagata dagli altri datori (punto 725 della CU) entra nel conto annuale: il conguaglio recupera quella non dovuta sul totale. Non serve indicare l'ulteriore detrazione: il motore la calcola sul totale e quella già riconosciuta è compresa nell'IRPEF trattenuta dagli altri datori.
 
@@ -67,7 +66,7 @@ Nel conguaglio indica in `CurrentYearTaxFacts.art15_expenses` una voce `Art15Exp
 | Spesa | Limite |
 |---|---|
 | Medica, lett. c | Solo la parte oltre la franchigia di 129,11 €. Nessuna riduzione per reddito. |
-| Premi, lett. f | Fino a 530 € per morte o invalidità permanente almeno del 5%; fino a 750 € per coperture di persone con disabilità grave; fino a 1.291,14 € per non autosufficienza, al netto dei premi precedenti. Spettano per intero fino a 120.000 € di reddito complessivo, poi si riducono con `(240,000 - reddito) / 120,000` (c. 3-bis). |
+| Premi, lett. f | Fino a 530 € per morte o invalidità permanente almeno del 5%; fino a 750 € per coperture di persone con disabilità grave; fino a 1.291,14 € per non autosufficienza, al netto dei premi precedenti. Spettano per intero fino a 120.000 € di reddito complessivo, poi si riducono con `(240.000 - reddito) / 120.000` (c. 3-bis). |
 
 L'art. 16-ter limita le spese sopra 75.000 € di reddito, ma esclude quelle mediche. Il suo limite minimo di 4.000 € supera il massimo della lett. f: qui non interviene. La detrazione riduce l'IRPEF netta nel conguaglio, nel componente e nella decisione finale `art15_deductions`. Le elaborazioni precedenti non la applicano.
 
@@ -84,7 +83,7 @@ Solo al conguaglio, nell'ultima trattenuta utile o nell'ultima elaborazione del 
 
 Prima del conguaglio applica solo le detrazioni degli artt. 12 e 13 (art. 23 c. 2). La somma dei crediti non supera l'imposta netta (art. 165 c. 1 TUIR; circ. AdE 9/E/2015 par. 3.1, LIMITE 1 e LIMITE 2). La quota usa l'imposta lorda e un rapporto massimo di 1, come nelle istruzioni Redditi PF 2026, fascicolo 3, quadro CE, sezione I-A. Poiché il sostituto conosce solo il reddito che paga, usa come reddito complessivo l'imponibile annuo del conguaglio. Il componente `foreign_tax_credit` riduce l'IRPEF netta annua. La decisione `foreign_tax_credit` registra per Stato reddito, imposta, quota e credito; la ragione è `credit_applied` oppure `limited_to_net_tax`.
 
-Per redditi esteri tassati in Italia in anni precedenti, passa `earlier` come `EarlierYearTax` (art. 165 c. 7 TUIR; art. 23 ammette anche periodi d'imposta precedenti). Indica anno e dati certificati dalla CU: imposta lorda (punto 361), netta (punto 375), reddito complessivo, credito già usato (punto 376). La quota usa l'imposta lorda di quell'anno e il rapporto fra reddito estero e reddito dell'anno. Il credito non supera l'imposta estera né l'imposta netta dell'anno meno il credito già usato. Si sottrae all'imposta del conguaglio insieme agli altri crediti (circ. AdE 9/E/2015 par. 3.3). È ammessa una voce per Stato e anno. Restano alla dichiarazione il riporto dell'eccedenza di imposta estera (art. 165 c. 6) e il credito oltre l'imposta netta (art. 11 c. 4 TUIR).
+Per redditi esteri tassati in Italia in anni precedenti, passa `earlier` come `EarlierYearTax` (art. 165 c. 7 TUIR; art. 23 ammette anche periodi d'imposta precedenti). Indica anno e dati certificati dalla CU: imposta lorda (punto 361), netta (punto 375), reddito complessivo, credito già usato (punto 376). Il credito già usato è obbligatorio: scrivi zero se non c'è. La quota usa l'imposta lorda di quell'anno e il rapporto fra reddito estero e reddito dell'anno. Il credito non supera l'imposta estera né l'imposta netta dell'anno meno il credito già usato. Si sottrae all'imposta del conguaglio insieme agli altri crediti (circ. AdE 9/E/2015 par. 3.3). È ammessa una voce per Stato e anno. Restano alla dichiarazione il riporto dell'eccedenza di imposta estera (art. 165 c. 6) e il credito oltre l'imposta netta (art. 11 c. 4 TUIR).
 
 ## Datori senza ruolo di sostituto d'imposta { #employers-that-are-not-withholding-agents }
 

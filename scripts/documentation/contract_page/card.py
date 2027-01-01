@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from scripts.documentation.contract_page.apprentice import apprentice_lines
 from scripts.documentation.contract_page.clauses import clause_lines
 from scripts.documentation.contract_page.italian import READINESS, collapsed, day
 from scripts.documentation.contract_page.pay import (
-    apprentice_lines,
     minimum_lines,
     minimum_notes,
     seniority_lines,
@@ -25,7 +25,6 @@ from scripts.documentation.contract_page.terms import (
     monthly_lines,
 )
 from scripts.documentation.coverage.loaders import clauses_modelled
-from scripts.documentation.limitation.generate import CLOSURE_LABELS
 from scripts.documentation.workers.rules import workers_text
 
 __all__ = ["card_page"]
@@ -66,34 +65,6 @@ def _facts(data: dict[str, Any], ccnl_id: str) -> list[str]:
     return [first.replace("**", ""), "|---|---|", *others, ""]
 
 
-def _closed_limits(data: dict[str, Any], ccnl_id: str) -> list[str]:
-    """List closed contract limits and link to their closure notes.
-
-    Returns:
-        The lines of the closed limits, empty without any.
-    """
-    notes = data.get("coverage", {}).get("notes", [])
-    limits = [note.get("limitation") or {} for note in notes]
-    rows = [
-        f"- `{limit['variant']}`: {CLOSURE_LABELS[limit['resolved_by']]}"
-        for limit in limits
-        if limit.get("status") == "resolved"
-    ]
-    if not rows:
-        return []
-    return collapsed(
-        "Casi limite del calcolo già chiusi",
-        [
-            *rows,
-            "",
-            (
-                "[Note di chiusura nel registro tecnico]"
-                f"(register/{ccnl_id}.md#voci-chiuse)."
-            ),
-        ],
-    )
-
-
 def _seniority(parameters: dict[str, Any]) -> list[str]:
     """Return the seniority raises, or say that the page has none.
 
@@ -103,7 +74,11 @@ def _seniority(parameters: dict[str, Any]) -> list[str]:
     return seniority_lines(parameters) or [
         "## Scatti di anzianità",
         "",
-        "Gli importi degli scatti non sono nei dati di questa pagina.",
+        (
+            "Gli importi degli scatti non sono nei dati di questa pagina. Questo"
+            " non dice se il contratto li prevede: guarda le clausole qui sotto o"
+            " la tua busta paga."
+        ),
         "",
     ]
 
@@ -135,7 +110,7 @@ def card_page(data: dict[str, Any], ccnl_id: str) -> str:
         *_seniority(data["parameters"]),
         *monthly_lines(data["parameters"]),
         *leave_lines(data["work_rules"], checked),
-        *expiry_lines(meta),
+        *expiry_lines(meta, reviews[-1].get("date")),
         (
             "[Controlla la tua busta paga](../../demo/payslip.html) ·"
             " [Simula un anno](../../demo/simulator.html)"
@@ -144,7 +119,6 @@ def card_page(data: dict[str, Any], ccnl_id: str) -> str:
         *clause_lines(ccnl_id, documents),
         *apprentice_lines(data.get("apprenticeship") or []),
         *minimum_notes(data),
-        *_closed_limits(data, ccnl_id),
         *collapsed(
             "Fonti, controlli e altri contratti",
             [

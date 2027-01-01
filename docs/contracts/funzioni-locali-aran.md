@@ -1,4 +1,4 @@
-# CCNL Comparto Funzioni Locali 2022-2024 — ARAN
+# CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN
 
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
@@ -6,7 +6,7 @@
 | Lavoratori | 382.820 |
 |---|---|
 | **Codice CNEL** | S105 |
-| **Ultimo rinnovo** | 23 febbraio 2026 |
+| **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 109 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
@@ -15,16 +15,18 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
-| **FUNZIONARI EQ** | 2.192,02 € | 2.231,36 € | +39,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=FUNZIONARI_EQ&shown=2192.02+from+2026-01-01%3B+2231.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **ISTRUTTORI** | 2.019,63 € | 2.055,86 € | +36,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=ISTRUTTORI&shown=2019.63+from+2026-01-01%3B+2055.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **OPERATORI ESPERTI** | 1.796,60 € | 1.828,80 € | +32,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI_ESPERTI&shown=1796.60+from+2026-01-01%3B+1828.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **OPERATORI** | 1.724,21 € | 1.755,04 € | +30,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1724.21+from+2026-01-01%3B+1755.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **FUNZIONARI EQ** | 2.192,02 € | 2.231,36 € | +39,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=FUNZIONARI_EQ&shown=2192.02+from+2026-01-01%3B+2231.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISTRUTTORI** | 2.019,63 € | 2.055,86 € | +36,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=ISTRUTTORI&shown=2019.63+from+2026-01-01%3B+2055.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORI ESPERTI** | 1.796,60 € | 1.828,80 € | +32,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=OPERATORI_ESPERTI&shown=1796.60+from+2026-01-01%3B+1828.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORI** | 1.724,21 € | 1.755,04 € | +30,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=OPERATORI&shown=1724.21+from+2026-01-01%3B+1755.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -32,23 +34,30 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
+**Fino al 31 dicembre 2026**
+
 Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
-| All'inizio | 26 (fino al 31 dicembre 2026) |
+| All'inizio | 26 |
 | Dopo 3 anni | 28 |
 
-Dal 1° gennaio 2027: 28 giorni.
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni.
+- Con la settimana di 4 giorni: all'inizio 20,8 giorni, dopo 3 anni 22,4 giorni.
 
-- Con la settimana di 6 giorni: all'inizio 30 giorni (fino al 31 dicembre 2026), dopo 3 anni 32 giorni. Dal 1° gennaio 2027: 32 giorni.
-- Con la settimana di 4 giorni: all'inizio 20,8 giorni (fino al 31 dicembre 2026), dopo 3 anni 22,4 giorni. Dal 1° gennaio 2027: 22,4 giorni.
+**Dal 1° gennaio 2027**
+
+28 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 6 giorni: 32 giorni.
+- Con la settimana di 4 giorni: 22,4 giorni.
 
 In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024.
+Il contratto indica come scadenza il 31 dicembre 2027.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
@@ -56,6 +65,17 @@ Il contratto indica come scadenza il 31 dicembre 2024.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 11 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -144,9 +164,9 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     | Aspettativa non retribuita | Art. 51(2) | calcolata |
     | Aspettativa non retribuita | Art. 51(3) | calcolata |
     | Congedo per servizio militare | Art. 53(2) | non ancora calcolata |
-    | Ferie | 2025-2027 Art. 30(2), PDF p. 39; previously 2022-2024 Art. 28(2), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Ferie | 2025-2027 Art. 30(3), PDF p. 39; previously 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Ferie | 2025-2027 Art. 30(5), PDF p. 40; previously 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(2), PDF p. 39; prima 2022-2024 Art. 28(2), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(3), PDF p. 39; prima 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(5), PDF p. 40; prima 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 22(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
@@ -175,9 +195,9 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     |---|---|---|
     | Infortunio sul lavoro | 2022-2024 Art. 29(1), (4), PDF p. 41 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | 2022-2024 Art. 36(17), PDF p. 52 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
-    | Malattia | 2025-2027 Art. 28(1), (3), PDF p. 36; previously 2022-2024 Art. 30(1), (3), PDF p. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Malattia | 2025-2027 Art. 32(3)(b), PDF p. 43; previously 2022-2024 Art. 33(3)(b), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Malattia | 2025-2027 Art. 32(6), PDF p. 43; previously 2022-2024 Art. 33(6), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 28(1), (3), PDF p. 36; prima 2022-2024 Art. 30(1), (3), PDF p. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 32(3)(b), PDF p. 43; prima 2022-2024 Art. 33(3)(b), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 32(6), PDF p. 43; prima 2022-2024 Art. 33(6), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Malattia | Art. 21(4-5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Malattia | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | Art. 36(11)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -192,7 +212,7 @@ Il contratto indica come scadenza il 31 dicembre 2024.
     |---|---|---|
     | Congedo di maternità | Art. 35(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Congedo di maternità | Art. 55(9-bis)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Congedo parentale | 2025-2027 Art. 29(7), PDF p. 38; previously 2022-2024 Art. 35(8), PDF p. 50 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Congedo parentale | 2025-2027 Art. 29(7), PDF p. 38; prima 2022-2024 Art. 35(8), PDF p. 50 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Congedo parentale | Art. 29(2 bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Congedo parentale | Art. 35(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Congedo parentale | Art. 35(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -276,11 +296,6 @@ Il contratto indica come scadenza il 31 dicembre 2024.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL comparto Funzioni locali 2025-2027, sottoscritto il 28 ottobre 2026](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf), p. 55.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `renewal_2025_2027_missing`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/funzioni-locali-aran.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/funzioni-locali-aran.md): fonti, controlli e limiti.

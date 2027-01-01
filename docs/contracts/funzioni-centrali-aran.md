@@ -1,4 +1,4 @@
-# CCNL Comparto Funzioni Centrali — Triennio 2022-2024
+# CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN
 
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
@@ -15,22 +15,24 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
+| Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
-| **ISPETTORE SPECIALISTA** | 2.772,39 € | 2.819,79 € | +47,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ISPETTORE_SPECIALISTA&shown=2772.39+from+2026-01-01%3B+2819.79+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **PII4S** | 3.787,84 € | 3.868,43 € | +80,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII4S&shown=3787.84+from+2026-01-01%3B+3868.43+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **PII4** | 3.530,24 € | 3.605,35 € | +75,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII4&shown=3530.24+from+2026-01-01%3B+3605.35+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **PII3** | 3.145,12 € | 3.212,03 € | +66,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII3&shown=3145.12+from+2026-01-01%3B+3212.03+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **PII2** | 2.762,04 € | 2.820,80 € | +58,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII2&shown=2762.04+from+2026-01-01%3B+2820.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **PII1** | 2.420,11 € | 2.471,60 € | +51,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=PII1&shown=2420.11+from+2026-01-01%3B+2471.60+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **ELEVATE PROFESSIONALITA** | 3.042,41 € | 3.107,21 € | +64,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ELEVATE_PROFESSIONALITA&shown=3042.41+from+2026-01-01%3B+3107.21+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **FUNZIONARI** | 2.227,99 € | 2.275,39 € | +47,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=FUNZIONARI&shown=2227.99+from+2026-01-01%3B+2275.39+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **ASSISTENTI** | 1.834,56 € | 1.873,56 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ASSISTENTI&shown=1834.56+from+2026-01-01%3B+1873.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **OPERATORI** | 1.743,47 € | 1.780,57 € | +37,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=OPERATORI&shown=1743.47+from+2026-01-01%3B+1780.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISPETTORE SPECIALISTA** | 2.772,39 € | 2.819,79 € | +47,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=ISPETTORE_SPECIALISTA&shown=2772.39+from+2026-01-01%3B+2819.79+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **PII4S** | 3.787,84 € | 3.868,43 € | +80,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=PII4S&shown=3787.84+from+2026-01-01%3B+3868.43+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **PII4** | 3.530,24 € | 3.605,35 € | +75,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=PII4&shown=3530.24+from+2026-01-01%3B+3605.35+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **PII3** | 3.145,12 € | 3.212,03 € | +66,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=PII3&shown=3145.12+from+2026-01-01%3B+3212.03+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **PII2** | 2.762,04 € | 2.820,80 € | +58,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=PII2&shown=2762.04+from+2026-01-01%3B+2820.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **PII1** | 2.420,11 € | 2.471,60 € | +51,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=PII1&shown=2420.11+from+2026-01-01%3B+2471.60+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ELEVATE PROFESSIONALITA** | 3.042,41 € | 3.107,21 € | +64,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=ELEVATE_PROFESSIONALITA&shown=3042.41+from+2026-01-01%3B+3107.21+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **FUNZIONARI** | 2.227,99 € | 2.275,39 € | +47,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=FUNZIONARI&shown=2227.99+from+2026-01-01%3B+2275.39+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ASSISTENTI** | 1.834,56 € | 1.873,56 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=ASSISTENTI&shown=1834.56+from+2026-01-01%3B+1873.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORI** | 1.743,47 € | 1.780,57 € | +37,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=OPERATORI&shown=1743.47+from+2026-01-01%3B+1780.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -38,16 +40,22 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
+**Fino al 31 dicembre 2026**
+
 Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
-| All'inizio | 26 (fino al 31 dicembre 2026) |
+| All'inizio | 26 |
 | Dopo 3 anni | 28 |
 
-Dal 1° gennaio 2027: 28 giorni.
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni.
 
-- Con la settimana di 6 giorni: all'inizio 30 giorni (fino al 31 dicembre 2026), dopo 3 anni 32 giorni. Dal 1° gennaio 2027: 32 giorni.
+**Dal 1° gennaio 2027**
+
+28 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 6 giorni: 32 giorni.
 
 In casi particolari i giorni possono essere diversi.
 
@@ -61,6 +69,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -282,11 +301,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (ARAN)](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 67; [CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 66.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `ctps_rates_proxy`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/funzioni-centrali-aran.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/funzioni-centrali-aran.md): fonti, controlli e limiti.

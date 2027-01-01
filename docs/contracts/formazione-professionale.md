@@ -15,7 +15,7 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° giugno 2024 | Dal 1° settembre 2025 | Ultimo aumento | Errore? |
+| Livello | Dal 1° giugno 2024 | Dal 1° settembre 2025 | Aumento dal 1° settembre 2025 | Errore? |
 |---|---:|---:|---:|---|
 | **IX** | 3.160,14 € | 3.222,79 € | +62,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=IX&shown=3160.14+from+2024-06-01%3B+3222.79+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 | **VIII** | 2.576,62 € | 2.627,71 € | +51,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=VIII&shown=2576.62+from+2024-06-01%3B+2627.71+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
@@ -26,6 +26,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **III** | 1.798,93 € | 1.834,59 € | +35,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=III&shown=1798.93+from+2024-06-01%3B+1834.59+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 | **II** | 1.697,07 € | 1.730,71 € | +33,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=II&shown=1697.07+from+2024-06-01%3B+1730.71+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 | **I** | 1.604,19 € | 1.635,99 € | +31,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=I&shown=1604.19+from+2024-06-01%3B+1635.99+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
+
+Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
@@ -65,6 +67,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
