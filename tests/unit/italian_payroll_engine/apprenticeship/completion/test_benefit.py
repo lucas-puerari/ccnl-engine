@@ -9,15 +9,22 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.apprenticeship.completion.rules import (
+    BENEFIT_HIRE_UNKNOWN,
+    benefit_hire_issue,
     contribution_contract,
 )
 from italian_payroll_engine.employment.apprentice.rules import on_month
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _END = date(2025, 12, 31)
 
@@ -83,3 +90,22 @@ def test_the_hire_is_a_bool() -> None:
     """A non-bool hire is rejected."""
     with pytest.raises(InvalidInputError, match="hired_on_unemployment_benefit"):
         replace(_apprentice(), hired_on_unemployment_benefit="no")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("kept", "asked"),
+    [
+        (None, False),
+        (_apprentice(None), True),
+        (_apprentice(False), False),
+        (_apprentice(True), False),
+    ],
+    ids=["no-kept-rates", "unstated", "not-on-benefit", "on-benefit"],
+)
+def test_the_hire_on_benefit_is_asked_while_the_rates_are_kept(
+    kept: Apprentice | None, asked: bool
+) -> None:
+    """Art. 47 c. 4 matters only to a run that keeps the apprentice rates."""
+    ctx = cast("RunContext", SimpleNamespace(contribution_apprentice=kept))
+
+    assert benefit_hire_issue(ctx) is (BENEFIT_HIRE_UNKNOWN if asked else None)

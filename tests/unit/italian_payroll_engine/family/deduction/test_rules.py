@@ -66,3 +66,16 @@ def test_entitled_is_about_months_not_amounts() -> None:
     deductions = compute_family_deductions(child, _D(20000), _RULES)
     assert not deductions.entitled
     assert deductions.total == _D(0)
+
+
+def test_a_month_takes_a_twelfth_of_each_dependent() -> None:
+    """R 30,000: spouse 710 / 12 = 59.17, ascendant 468.75 / 12 = 39.06."""
+    family = FamilyComposition(
+        dependents=(
+            declared_dependent(relationship=_SPOUSE),
+            declared_dependent(relationship=_ASCENDANT),
+        )
+    )
+    deductions = compute_family_deductions(family, _D(30000), _RULES)
+
+    assert deductions.of_month(3) == _D("98.23")
