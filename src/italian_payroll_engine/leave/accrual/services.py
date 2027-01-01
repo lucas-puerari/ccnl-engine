@@ -75,13 +75,24 @@ def _week_hours(request: PeriodCalculationRequest) -> tuple[Decimal, ...]:
     return tuple(Decimal(1) if n < full else Decimal(0) for n in range(7))
 
 
-def vertical_week_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+def vertical_week_ratio(
+    request: PeriodCalculationRequest, rules: LeaveRules
+) -> Decimal | None:
     """Return the share of the full-time week a vertical part time works.
 
     Returns:
         The days with hours over the days of the full-time week; ``None``
-        without a stated pattern or when every day is worked.
+        without a pattern, when every day is worked, or when stated hours
+        establish full time and the CCNL counts a fixed leave week.
     """
+    weekly, full_time = request.weekly_hours, request.full_time_weekly_hours
+    if (
+        rules.ferie_week_days is not None
+        and weekly is not None
+        and full_time is not None
+        and weekly.value >= full_time.value
+    ):
+        return None
     pattern = request.work_pattern
     if pattern is None or pattern.weekday_hours is None:
         return None
@@ -194,7 +205,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else request.seniority.operaio_months,
         part_time_ratio=ratio,
         hours_ratio=month_ratio(request),
-        vertical_week_ratio=vertical_week_ratio(request),
+        vertical_week_ratio=vertical_week_ratio(request, rules),
         worked_weeks=worked_weeks(
             month.year, month.month, period, off | cut.permits, _week_hours(request)
         ),

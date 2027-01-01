@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "c4a26857502a4e6342ac674d3b341e9ec94d31282510a250f3711de4a3d00271",
+    "source_hash": "d382cb68756f6b607a3257b3ac5bd37e9d81242c4ae2217865d270baad7d49e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21789,6 +21789,29 @@
           }
         },
         "skip_wholly_unpaid_month": true
+      },
+      "ferie_week_days": 5,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "93, 154",
+          "section": "Arts. 38 c. 2(a) and 60 c. 10",
+          "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+        },
+        "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+          "verification_status": "unverified"
+        }
       }
     },
     "leave_rules_by_category": {
@@ -22027,6 +22050,29 @@
           "annual_days": "24",
           "cap_days": "20",
           "role": "direct_quadro_hire"
+        },
+        "ferie_week_days": 5,
+        "vertical_week_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "93, 154",
+            "section": "Arts. 38 c. 2(a) and 60 c. 10",
+            "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+          },
+          "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+            "verification_status": "unverified"
+          }
         }
       }
     },
@@ -26217,6 +26263,29 @@
             }
           },
           "skip_wholly_unpaid_month": true
+        },
+        "ferie_week_days": 5,
+        "vertical_week_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "93, 154",
+            "section": "Arts. 38 c. 2(a) and 60 c. 10",
+            "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+          },
+          "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+            "verification_status": "unverified"
+          }
         }
       }
     },

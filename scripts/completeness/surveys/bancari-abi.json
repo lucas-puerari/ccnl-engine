@@ -64,6 +64,17 @@
     },
     {
       "id": "annual_leave",
+      "variant": "fixed_five_day_week",
+      "clause": "Art. 60 c. 10",
+      "text": 5,
+      "page": 154,
+      "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì",
+      "requirement_ids": [
+        "annual_leave_fixed_five_day_week"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "employer_recall_expenses",
       "clause": "2019 Art. 58 commi 7–9, vacation recall and rescheduling expenses",
       "text": 2,

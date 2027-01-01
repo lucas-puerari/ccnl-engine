@@ -99,6 +99,23 @@
       "remediation": "Art. 60 cc. 2-3, pp. 153-154: first-year disabled role ensures at least 12/6 days for the areas or exactly 20/12 days for direct quadro hires, by hire semester."
     },
     {
+      "id": "annual_leave_fixed_five_day_week",
+      "institute": "annual_leave",
+      "variant": "fixed_five_day_week",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 10, signed PDF p. 154"
+      },
+      "discriminant": "fixed_five_day_week",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.ferie_week_days",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_four_day_full_time_uses_five_ferie_days_per_week"
+      ],
+      "remediation": "Art. 60 c. 10, signed PDF p. 154: “il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì”. Full-time four- and six-day schedules count ferie Monday to Friday. State LeaveTakenEvent.quantity in contractual days. Do not apply art. 38 c. 2(a) vertical proration to a compressed full-time week; it still applies to vertical part time."
+    },
+    {
       "id": "annual_leave_part_time_current_rate",
       "institute": "annual_leave",
       "variant": "part_time_current_rate",
