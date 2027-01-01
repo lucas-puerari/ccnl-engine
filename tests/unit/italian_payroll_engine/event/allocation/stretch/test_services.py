@@ -18,12 +18,18 @@ from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.event.allocation.stretch.services import (
     Part,
     by_stretch,
+    changed_absences,
     changed_room,
     on_its_days,
     stretch_issues,
 )
 from italian_payroll_engine.event.handlers import FringeThreshold
-from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    OvertimeEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource, WeeklyHours
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -54,6 +60,15 @@ _CENT = Decimal("0.01")
 
 @pytest.fixture
 def changed() -> _EventHandlerCtx:
+    """Build a month split by a reduction from full to half time.
+
+    Returns:
+        The event context before handling any events.
+    """
+    return _changed()
+
+
+def _changed(end_level: str = "4") -> _EventHandlerCtx:
     """Commercio level 4 changes from 40 to 20 hours on 16 November.
 
     Returns:
@@ -64,14 +79,14 @@ def changed() -> _EventHandlerCtx:
         period_id=PeriodId(2026, 11),
         payment_date=_day(30),
         ccnl_id="commercio-confcommercio",
-        level_code="4",
+        level_code=end_level,
         employer=EmployerProfile(headcount=Headcount(20)),
         opening_state=PeriodState.zero(),
         full_time_weekly_hours=full,
         weekly_hours=half,
         month_segments=(
             MonthSegment(_day(1), "4", full),
-            MonthSegment(_day(16), "4", half),
+            MonthSegment(_day(16), end_level, half),
         ),
         seniority=SeniorityFact.since(
             date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
@@ -204,3 +219,54 @@ def test_split_issues_keep_first_occurrence(changed: _EventHandlerCtx) -> None:
         ("impatriati_minor_child_unknown", True),
     ]
     assert stretch_issues(replace(changed, stretched=None), repeated) == repeated
+
+
+def test_hourly_overtime_is_not_split_into_suspension_parts(
+    changed: _EventHandlerCtx,
+) -> None:
+    """A dated overtime event stays whole even in a month of changing terms."""
+    overtime = OvertimeEvent(_day(16), Decimal(2))
+    assert tuple(by_stretch(((0, overtime),), changed)) == ((0, overtime, None),)
+
+
+def test_absence_ignores_sunday_and_weights_its_full_time_tariff_by_hours() -> None:
+    """Two payable days touch the change: Saturday full time, Monday half time."""
+    ctx = _changed("3")
+    absence = AbsenceEvent(_day(14), Decimal(8), end_date=_day(16), working_days=2)
+    terms = on_its_days(ctx, absence, None).hourly
+    assert terms.chain is not None
+    # The full-time hourly tariff uses full-time pay, weighted 2:1 by
+    # actual working time and rounded per stretch. Signed table, p. 65.
+    older = (Decimal("1292.46") * 2 / 3).quantize(_CENT, ROUND_HALF_UP)
+    newer = (Decimal("1494.41") / 3).quantize(_CENT, ROUND_HALF_UP)
+    assert terms.chain.base == older + newer
+    assert terms.level_code == "3"
+    assert terms.pay_chain == ctx.hourly.pay_chain
+
+
+def test_unpaid_absences_share_the_full_month_remainder(
+    changed: _EventHandlerCtx,
+) -> None:
+    """Equal calendar spans of an entirely unpaid month divide its residual equally."""
+    absences = (
+        AbsenceEvent(
+            _day(1), Decimal(8), end_date=_day(15), working_days=12, no_pay_due=True
+        ),
+        AbsenceEvent(
+            _day(16), Decimal(4), end_date=_day(30), working_days=13, no_pay_due=True
+        ),
+    )
+    room = changed_room(absences, changed)
+    assert room is not None
+    assert room.covered
+    expected_month_pay = sum(
+        (component * units / 25).quantize(_CENT, ROUND_HALF_UP)
+        for component in _COMPONENTS
+        for units in (Decimal(12), Decimal("6.5"))
+    )
+    deductions = changed_absences(absences, changed, room)
+    assert {index: hold.amount for index, hold in deductions.items()} == {
+        0: expected_month_pay / 2,
+        1: expected_month_pay / 2,
+    }
+    assert all(hold.rest for hold in deductions.values())
