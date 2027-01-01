@@ -157,17 +157,14 @@ def test_independent_errors_are_all_reported_at_their_paths() -> None:
 
 
 def test_a_constructor_error_keeps_its_message_at_the_node_path() -> None:
-    """The field of a constructor moves under the path of its node."""
+    """The field of a constructor moves under the path of its node.
+
+    The parent of a rejected value is not built: it adds no consequential error.
+    """
     _, (error,) = _read(_tree(_leaf({"$decimal": "-1"})))
     assert error.field == "Node.leaves[0].amount"
     assert str(error) == "Leaf.amount must be >= 0"
     assert error.remediation == "Fix it."
-
-
-def test_a_node_with_a_rejected_child_is_not_built() -> None:
-    """The parent of a rejected value adds no consequential error."""
-    _, errors = _read(_tree(_leaf({"$decimal": "-1"})))
-    assert len(errors) == 1
 
 
 @pytest.mark.parametrize(

@@ -39,22 +39,17 @@ class TestVerifyRulesetHash:
         verify_ruleset_hash(payload)
 
     def test_mismatched_hash_raises(self) -> None:
-        """A wrong source_hash raises DataIntegrityError."""
+        """A wrong source_hash raises; without a filename it is '<unknown>'."""
         payload = {"a": 2, "ruleset": {"source_hash": "0" * 64}}
-        with pytest.raises(DataIntegrityError, match="source_hash mismatch"):
+        with pytest.raises(DataIntegrityError, match="source_hash mismatch") as exc:
             verify_ruleset_hash(payload)
+        assert "<unknown>" in str(exc.value)
 
     def test_mismatched_hash_includes_filename(self) -> None:
         """The error message includes the filename when provided."""
         payload = {"a": 2, "ruleset": {"source_hash": "0" * 64}}
         with pytest.raises(DataIntegrityError, match=r"in my-file\.json"):
             verify_ruleset_hash(payload, "my-file.json")
-
-    def test_default_filename_used_when_omitted(self) -> None:
-        """The default filename '<unknown>' appears in the error message."""
-        payload = {"a": 2, "ruleset": {"source_hash": "0" * 64}}
-        with pytest.raises(DataIntegrityError, match="<unknown>"):
-            verify_ruleset_hash(payload)
 
 
 class TestAsRuleset:

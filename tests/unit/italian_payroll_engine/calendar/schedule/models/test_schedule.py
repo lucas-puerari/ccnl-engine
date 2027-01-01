@@ -28,11 +28,6 @@ class TestPayrollScheduleFromCalendar:
         schedule = PayrollSchedule.from_calendar(cal)
         assert len(schedule.runs) == 12
         assert all(r.run_kind == "regular" for r in schedule.runs)
-
-    def test_regular_runs_cover_all_months(self) -> None:
-        """Months 1-12 appear in order in the regular run sequence."""
-        cal = WorkCalendar(year=2026)
-        schedule = PayrollSchedule.from_calendar(cal)
         assert [r.month for r in schedule.runs] == list(range(1, 13))
 
     def test_tredicesima_adds_thirteenth_run_in_december(self) -> None:
@@ -52,6 +47,12 @@ class TestPayrollScheduleFromCalendar:
         thirteenth_runs = [r for r in schedule.runs if r.run_kind == "thirteenth"]
         assert len(thirteenth_runs) == 1
         assert thirteenth_runs[0].month == 12
+        dec_regular_idx = next(
+            i
+            for i, r in enumerate(schedule.runs)
+            if r.run_kind == "regular" and r.month == 12
+        )
+        assert schedule.runs[dec_regular_idx + 1].run_kind == "thirteenth"
 
     def test_quattordicesima_adds_fourteenth_run(self) -> None:
         """A quattordicesima in July produces 14 runs with a fourteenth in July."""
@@ -75,26 +76,6 @@ class TestPayrollScheduleFromCalendar:
         fourteenth_runs = [r for r in schedule.runs if r.run_kind == "fourteenth"]
         assert len(fourteenth_runs) == 1
         assert fourteenth_runs[0].month == 7
-
-    def test_extra_run_inserted_after_regular_month(self) -> None:
-        """The thirteenth run appears directly after the regular December run."""
-        cal = WorkCalendar(
-            year=2026,
-            extra_months=(
-                ExtraMonthSchedule(
-                    kind=ExtraMonthKind.THIRTEENTH,
-                    name="tredicesima",
-                    payment_month=12,
-                ),
-            ),
-        )
-        schedule = PayrollSchedule.from_calendar(cal)
-        dec_regular_idx = next(
-            i
-            for i, r in enumerate(schedule.runs)
-            if r.run_kind == "regular" and r.month == 12
-        )
-        assert schedule.runs[dec_regular_idx + 1].run_kind == "thirteenth"
 
     def test_year_propagated_correctly(self) -> None:
         """All runs carry the calendar year."""
