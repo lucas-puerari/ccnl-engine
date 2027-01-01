@@ -250,6 +250,9 @@ class CCNLWorkRules(BaseModel):
     )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     injury_rules_by_role: Mapping[str, InjuryRules] = Field(default_factory=dict)
+    fixed_term_injury_rules_by_role: Mapping[str, InjuryRules] = Field(
+        default_factory=dict
+    )
     apprentice_injury_rules: InjuryRules | None = None
     apprentice_sickness_rules: SicknessRules | None = None
     apprentice_sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = (

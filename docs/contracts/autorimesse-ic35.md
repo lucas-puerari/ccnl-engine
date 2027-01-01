@@ -8,7 +8,7 @@
 | **Codice CNEL** | IC35 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 14 su 99 |
+| **Clausole con risposta** | 16 su 99 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,15 +141,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 80 | non ancora calcolata |
     | Trattenuta per assenze non retribuite | Art. 69 | calcolata, lettura da confermare |
 
-??? note "Malattia e infortunio: 8 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 60 | calcolata, lettura da confermare |
-    | Malattia | Art. 29 | non ancora calcolata |
+    | Malattia | Art. 29 | calcolata |
     | Malattia | Art. 30 | calcolata, lettura da confermare |
     | Malattia | Art. 32 | calcolata, lettura da confermare |
-    | Malattia (3 clausole) | Art. 60 | calcolata |
-    | Malattia | Art. 60 | calcolata, lettura da confermare |
+    | Malattia (4 clausole) | Art. 60 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

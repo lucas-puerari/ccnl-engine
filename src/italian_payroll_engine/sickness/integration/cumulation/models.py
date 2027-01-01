@@ -18,6 +18,9 @@ from italian_payroll_engine.sickness.comporto.disability.models import (
 from italian_payroll_engine.sickness.comporto.leave.models import LeavePastComporto
 from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
 from italian_payroll_engine.sickness.comporto.prolonged.models import ProlongedComporto
+from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
+    CalendarFullPay,
+)
 from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
@@ -187,6 +190,8 @@ class SicknessCumulation(BaseModel):
     fixed_term_paid_period: PaidPeriodProportion | None = None
     fixed_term_rounded_pay: RoundedTermPay | None = None
     fixed_term_whole: RuleProvenance | None = None
+    fixed_term_protection_provenance: RuleProvenance | None = None
+    calendar_full_pay: CalendarFullPay | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     restart_after_well_months: int | None = Field(default=None, ge=1)
     restart_provenance: RuleProvenance | None = None
@@ -228,6 +233,7 @@ class SicknessCumulation(BaseModel):
             or self.fixed_term_paid_period is not None
             or self.fixed_term_rounded_pay is not None
             or self.fixed_term_whole is not None
+            or self.fixed_term_protection_provenance is not None
         )
 
     def in_proportion(self, months: int | None) -> Self:

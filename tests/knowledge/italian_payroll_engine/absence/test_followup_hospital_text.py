@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource, WorkerCategory
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
@@ -169,6 +170,31 @@ def test_police_certified_service() -> None:
         paid = treatment.day(1, day)
         assert not paid.beyond_comporto
         assert paid.rate * _WAGE == 100
+
+
+@pytest.mark.census("forze-polizia-ordinamento-civile")
+def test_police_recognised_service_injury() -> None:
+    """Keep the fixed pay even when ordinary health leave is at half pay."""
+    first = date(2026, 3, 1)
+    start = first - 366 * _DAY
+    employment = {"level_code": "AGENTE", "category": WorkerCategory.IMPIEGATO}
+    health = SicknessEpisode("leave", start, date(2026, 3, 31))
+    recognised = run(
+        "regular",
+        3,
+        ccnl=_POLICE,
+        employment=employment,
+        events=(replace(health, service_cause=True),),
+    )
+    unrecognised = run(
+        "regular", 3, ccnl=_POLICE, employment=employment, events=(health,)
+    )
+    assert recognised.period_gross - recognised.unpaid_absence_deduction == Decimal(
+        "1801.53"
+    )
+    assert unrecognised.period_gross - unrecognised.unpaid_absence_deduction == Decimal(
+        "900.77"
+    )
 
 
 @pytest.mark.census("cemento-calce-gesso-industria")

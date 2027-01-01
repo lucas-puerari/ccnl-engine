@@ -63,12 +63,16 @@ from italian_payroll_engine.absence.insured.probation.rules import (
 from italian_payroll_engine.absence.insured.qualified.rules import injury_month
 from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
 from italian_payroll_engine.absence.insured.reference.rules import (
+    insurer_basis_issues,
     on_february_wage,
     on_prior_net_pay,
 )
 from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
 from italian_payroll_engine.absence.insured.shared.rules import shared_injury_rules
-from italian_payroll_engine.absence.insured.term.policies import term_issues
+from italian_payroll_engine.absence.insured.term.policies import (
+    term_issues,
+    with_certified_streak,
+)
 from italian_payroll_engine.absence.insured.term.rules import with_percentages
 from italian_payroll_engine.absence.part_time.week.rules import READING
 from italian_payroll_engine.absence.payer.rules import day_cover
@@ -274,7 +278,8 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         rules, event, span, ctx.sickness, terms.injury_rates.carenza_days
     )
     rules, payer_issues = injury_payer(rules, terms.employer)
-    asked_days = term_issues(rules, terms, event, span[1])
+    rules, asked_streak = with_certified_streak(rules, terms, event)
+    asked_days = (*asked_streak, *term_issues(rules, terms, event, span[1]))
     rules, asked_wage = on_february_wage(rules, terms, event, span[1].year)
     rules = shared_injury_rules(
         rules, ctx.sickness, on, span, terms.injury_rates.carenza_days
@@ -318,6 +323,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         *asked_days,
         *asked_wage,
         *historical_issues,
+        *insurer_basis_issues(rules, event, pay.indemnity),
         *comporto_issues,
         *payer_issues,
     ))

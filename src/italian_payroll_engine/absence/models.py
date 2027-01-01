@@ -206,6 +206,7 @@ class AbsenceRules(BaseModel):
     unpaid_day: tuple[UnpaidDay, ...] = ()
     declared_reading: bool = False
     declared_day_provenance: RuleProvenance | None = None
+    hospital_suspends_vacation: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _less_hours_by_the_hour(self) -> Self:

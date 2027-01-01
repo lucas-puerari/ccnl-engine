@@ -8,7 +8,7 @@
 | **Codice CNEL** | H601 |
 | **Ultimo rinnovo** | 28 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 20 su 101 |
+| **Clausole con risposta** | 21 su 101 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -152,8 +152,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Infortunio sul lavoro | Art. 147 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 149 | calcolata, lettura da confermare |
-    | Malattia | Accordo apprendistato 2012, art. 17 (pp. 191-192) | calcolata |
-    | Malattia | Accordo apprendistato 2012, art. 17 (pp. 191-192) | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Accordo apprendistato 2012, art. 17 (pp. 191-192) | calcolata |
     | Malattia (2 clausole) | Art. 145 | calcolata |
     | Malattia | Art. 145, p. 96 | calcolata |
     | Malattia | Art. 149 | calcolata |
