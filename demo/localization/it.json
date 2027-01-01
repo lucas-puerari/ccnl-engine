@@ -318,6 +318,7 @@
   "trust.gap.role": "le mansioni che danno diritto a indennità",
   "trust.gap.rules": "alcune regole di questo contratto, non ancora applicate del tutto",
   "trust.gap.seniority": "l'anzianità di servizio, quindi gli scatti",
+  "trust.gap.year": "i valori definitivi di tasse e contributi del {year}: quelli non ancora pubblicati sono provvisori",
   "trust.no_comparison": "Per questo CCNL nessun totale è stato ancora confrontato con un'altra fonte.",
   "trust.none": "nessuno",
   "trust.not_payable": "È una stima, non una busta paga da pagare. Il motore non conosce:",

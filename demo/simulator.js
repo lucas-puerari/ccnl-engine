@@ -532,6 +532,9 @@ function totalNames(totals) {
 // a blocker names it, null hides one the breakdown already explains.
 const GAPS = [
   [b => b.detail === "deferred_to_installments" || b.code === "run_not_computed", null],
+  // Values of the year not published yet, so those of the bundle are provisional.
+  [b => (b.code === "rule_source_weak" && b.detail === "assumed")
+    || b.detail === "provisional_ruleset" || b.detail === "provisional_inps_ruleset", "year"],
   [b => b.feature === "inail", "inail"],
   [b => b.feature === "family_deductions", "family"],
   [b => b.code === "requirement_unresolved" && b.feature?.startsWith("addizionale"), "residence"],
@@ -565,7 +568,7 @@ function renderTrust(r) {
     r.payability === "payable" ? "trust.payable" : "trust.not_payable",
   );
   document.getElementById("trust-gaps").innerHTML =
-    gapsOf(r.blockers).map(gap => `<li>${esc(t(`trust.gap.${gap}`))}</li>`).join("");
+    gapsOf(r.blockers).map(gap => `<li>${esc(t(`trust.gap.${gap}`, { year: r.year }))}</li>`).join("");
   show("trust-blockers", r.blockers.length > 0);
   document.getElementById("trust-blocker-list").innerHTML = r.blockers.map(b =>
     `<li><code>${esc(b.code)}</code>: ${esc(b.detail)}</li>`,
