@@ -1,5 +1,6 @@
 """Rule identifiers and records reported for a real payroll context."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -15,6 +16,7 @@ from italian_payroll_engine.capability.rule.services import (
     tax_rules,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.period.context.request.services import build_context
@@ -178,6 +180,49 @@ def test_fixed_term_reports_additional_rate_only_for_fixed_term() -> None:
     )
     assert item in contract_rules(fixed)["inps_employer"]
     assert item not in contract_rules(permanent)["inps_employer"]
+
+
+def test_public_tfr_reports_public_rate() -> None:
+    """The public INPS regime uses its public rate when available."""
+    ctx = _context()
+    rules = ctx.contract.year_rules
+    assert rules.ruleset is not None
+    tfr = rules.tfr.model_copy(update={"public_rate": Decimal("0.0691")})
+    year = rules.model_copy(update={"tfr": tfr})
+    ctx = replace(
+        ctx,
+        contract=replace(ctx.contract, year_rules=year),
+        request=replace(ctx.request, public_end_of_service=PublicEndOfService.TFR_INPS),
+    )
+    assert tax_rules(ctx)["tfr"] == (
+        (f"{rules.ruleset.id}:tfr.public_rate", tfr.public_rate_provenance),
+    )
+
+
+def test_private_tfr_reports_accrual_even_with_public_rate() -> None:
+    """A public rate does not replace the ordinary private accrual rule."""
+    ctx = _context()
+    rules = ctx.contract.year_rules
+    assert rules.ruleset is not None
+    tfr = rules.tfr.model_copy(update={"public_rate": Decimal("0.0691")})
+    year = rules.model_copy(update={"tfr": tfr})
+    ctx = replace(ctx, contract=replace(ctx.contract, year_rules=year))
+    assert tax_rules(ctx)["tfr"][0] == (f"{rules.ruleset.id}:tfr", tfr.provenance)
+
+
+def test_termination_tfr_reports_settlement_rules() -> None:
+    """Termination includes the separate taxation settlement source."""
+    ctx = _context()
+    settlement = ctx.contract.year_rules.tfr_settlement
+    assert settlement is not None
+    name = (
+        settlement.ruleset.id
+        if settlement.ruleset is not None
+        else f"tax/{settlement.year}/tfr-settlement"
+    )
+    assert (f"{name}:separate_taxation", settlement.separate_taxation.provenance) in (
+        tax_rules(ctx)["termination_tfr"]
+    )
 
 
 def test_regional_surtax_uses_region_table() -> None:
