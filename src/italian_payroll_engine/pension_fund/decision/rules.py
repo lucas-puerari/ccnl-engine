@@ -27,12 +27,8 @@ def minimum_extra(chain: MonthlyPayChain, fund: EmployerFund) -> Decimal:
     """
     named = fund.minimum_allowances
     extra = sum(
-        (
-            value
-            for allowance, value in chain.allowances
-            if allowance.code in named
-            or (fund.minimum_individual and allowance.individual)
-        ),
-        _ZERO,
+        value
+        for allowance, value in chain.allowances
+        if allowance.code in named or (fund.minimum_individual and allowance.individual)
     )
     return extra + (chain.seniority if fund.minimum_seniority else _ZERO)
