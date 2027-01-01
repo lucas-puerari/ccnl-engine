@@ -51,6 +51,11 @@ def test_an_invalid_element_is_rejected(fields: dict[str, object], path: str) ->
     with pytest.raises(InvalidInputError) as raised:
         IndividualElement(**fields)  # type: ignore[arg-type]
     assert (raised.value.field, raised.value.feature) == (path, "base_salary")
+    if fields.get("absorbable") is True and "as_of" not in fields:
+        assert str(raised.value) == (
+            "IndividualElement.as_of must be the day of the stated amount, "
+            "required for an absorbable element; got None"
+        )
 
 
 def test_the_elements_are_a_sequence_of_elements_with_unique_codes() -> None:
@@ -58,14 +63,20 @@ def test_the_elements_are_a_sequence_of_elements_with_unique_codes() -> None:
     element = IndividualElement("superminimo", Decimal(100))
 
     assert check_individual_elements([element], "p") == (element,)
-    for value, location in (
-        ((element, element), "p"),
-        (element, "p"),
-        ((element, "superminimo"), "p[1]"),
+    for value, location, message in (
+        (
+            (element, element),
+            "p",
+            "two individual elements share a code: ['superminimo', 'superminimo']",
+        ),
+        (42, "p", "p must be a tuple or a list of IndividualElement; got 42"),
+        ((element, "superminimo"), "p[1]", None),
     ):
         with pytest.raises(InvalidInputError) as caught:
             check_individual_elements(value, "p")
         assert (caught.value.field, caught.value.feature) == (location, "base_salary")
+        if message is not None:
+            assert str(caught.value) == message
 
 
 def test_the_employment_stores_its_elements() -> None:
