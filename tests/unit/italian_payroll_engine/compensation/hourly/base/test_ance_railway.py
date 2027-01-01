@@ -47,13 +47,26 @@ def test_a_role_percentage_needs_the_role() -> None:
     assert rail.role == "armamento_ferroviario"
 
 
-def test_the_overtime_worked_beyond_the_paid_hours() -> None:
+@pytest.mark.parametrize(
+    ("events", "hours"),
+    [
+        pytest.param(
+            (
+                OvertimeEvent(_DAY, Decimal(3)),
+                OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.ELASTIC_PLACEMENT),
+                TravelAllowanceEvent(_DAY, 1, True, "none"),
+            ),
+            Decimal(3),
+            id="only-overtime-beyond-normal-hours",
+        ),
+        pytest.param((), Decimal(0), id="no-events"),
+    ],
+)
+def test_the_overtime_worked_beyond_the_paid_hours(
+    events: tuple[OvertimeEvent | TravelAllowanceEvent, ...], hours: Decimal
+) -> None:
     """Overtime hours count, the premium-only kinds and other events do not."""
-    events = (
-        OvertimeEvent(_DAY, Decimal(3)),
-        OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.ELASTIC_PLACEMENT),
-        TravelAllowanceEvent(_DAY, 1, True, "none"),
-    )
+    found = overtime_worked_hours(events)
 
-    assert overtime_worked_hours(events) == Decimal(3)
-    assert overtime_worked_hours(()) == Decimal(0)
+    assert isinstance(found, Decimal)
+    assert found == hours
