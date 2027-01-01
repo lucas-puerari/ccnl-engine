@@ -16,6 +16,8 @@ from italian_payroll_engine.compensation.una_tantum.rules import (
     owed_months,
     subsector_missing,
 )
+from italian_payroll_engine.compensation.una_tantum.services import _status
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from tests.mutation.italian_payroll_engine.compensation.una_tantum.test_rules import (
     _una,
@@ -79,3 +81,22 @@ def test_subsector_table_reads_the_employers_declaration(
     )
 
     assert subsector_missing(request, (_una(installments=(installment,)),)) is missing
+
+
+def test_a_sub_sector_not_stated_leaves_the_lump_sum_incomplete() -> None:
+    """The amount of the table depends on it."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employment_period=EmploymentPeriod(date(2024, 1, 1)),
+            employer=SimpleNamespace(subsector=None),
+        ),
+    )
+    installment = UnaTantumInstallment(
+        paid_in=date(2025, 3, 1), subsector_amounts={"sample": {"A": Decimal(12)}}
+    )
+
+    assert _status(request, (_una(installments=(installment,)),)) == (
+        CalculationStatus.INCOMPLETE,
+        "una_tantum_subsector_missing",
+    )
