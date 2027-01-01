@@ -89,3 +89,7 @@ def test_leap_patron_only_applies_in_leap_years() -> None:
     )
     assert date(2024, 2, 29) in days
     assert date(2025, 2, 28) not in days
+    # The 2025 window starts in 2023; skipping it must not lose leap day 2024.
+    assert date(2024, 2, 29) in covered_target_holidays(
+        work.sickness_rules.holiday, load_national_holidays(), 2025, employer
+    )

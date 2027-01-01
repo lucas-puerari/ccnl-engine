@@ -76,6 +76,12 @@ _WHERE = ("NightShiftEvent.supplement_amount", "night_work")
             "NightShiftEvent.hours",
             id="too-many-hours",
         ),
+        pytest.param(
+            NightShiftEvent(_DAY, shifts=1),
+            {"maximum_shift_hours": "8"},
+            "NightShiftEvent.hours",
+            id="no-hours-for-the-limit",
+        ),
     ],
 )
 def test_a_rejection_of_the_turn_names_the_fact(
@@ -89,6 +95,12 @@ def test_a_rejection_of_the_turn_names_the_fact(
     assert raised.value.feature == "night_work"
     remediation = raised.value.remediation or ""
     assert "None" not in remediation
+    if field == "NightShiftEvent.shifts":
+        assert str(_DAY) in str(raised.value)
+        assert "band TURN pays the turn" in str(raised.value)
+    else:
+        assert "at most 8 hours per turn" in str(raised.value)
+        assert "eligible hours per turn" in remediation.casefold()
 
 
 def test_a_share_of_the_salary_without_it_asks_for_the_amount() -> None:
@@ -101,6 +113,19 @@ def test_a_share_of_the_salary_without_it_asks_for_the_amount() -> None:
         )
 
     assert "NightShiftEvent.supplement_amount" in (raised.value.remediation or "")
+    assert raised.value.as_of == _DAY
+    assert raised.value.feature == "night_work"
+
+
+def test_turns_at_the_inclusive_hours_limit_are_all_paid() -> None:
+    """Two turns allow 16 hours; 2 * 5.003 rounds from 10.006 to 10.01."""
+    event = NightShiftEvent(_DAY, hours=Decimal(16), shifts=2)
+    band = _turn_band(maximum_shift_hours="8")
+
+    assert shift_pay(event, band, Decimal("5.003"), HourlyTerms(), _WHERE) == (
+        Decimal("10.01"),
+        Decimal(2),
+    )
 
 
 @pytest.mark.parametrize(

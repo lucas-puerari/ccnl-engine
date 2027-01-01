@@ -12,6 +12,14 @@ import pytest
 
 from italian_payroll_engine.absence.insured.commission import services
 from italian_payroll_engine.absence.insured.commission.services import _holds
+from italian_payroll_engine.absence.insured.injury.models import (
+    InjuryIntegrationBand,
+    InjuryRules,
+)
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.events import (
@@ -31,10 +39,17 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
+from italian_payroll_engine.sickness.services import (
+    sickness_terms as run_sickness_terms,
+)
 from tests.unit.italian_payroll_engine.sickness.pay.test_episode_parts import (
     _terms as sickness_terms,
 )
@@ -45,6 +60,23 @@ if TYPE_CHECKING:
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 _DAY = date(2026, 3, 2)
+_UNSOURCED = RuleProvenance(status=ProvenanceStatus.MISSING)
+_LIMITED_INJURY = InjuryRules(
+    integration_bands=(
+        InjuryIntegrationBand(day_from=4, rate=Decimal(1)),
+        InjuryIntegrationBand(day_from=30, rate=Decimal(0)),
+    ),
+    fixed_term=FixedTermInjury(from_day=1, annual_max_days=2),
+    provenance=_UNSOURCED,
+)
+_STAFF_MATERNITY = InsuredAbsenceRules(
+    maternity=MaternityRules(
+        integration_rate=Decimal(1),
+        integration_days=2,
+        integration_categories=(WorkerCategory.IMPIEGATO,),
+        provenance=_UNSOURCED,
+    )
+)
 
 
 @pytest.mark.parametrize(
@@ -201,6 +233,27 @@ def test_the_five_maternity_months_end_on_march_fifteenth(
     )
 
 
+@pytest.mark.parametrize(
+    ("rules", "category", "days"),
+    [
+        pytest.param(_STAFF_MATERNITY, WorkerCategory.IMPIEGATO, (), id="staff"),
+        pytest.param(_STAFF_MATERNITY, WorkerCategory.OPERAIO, (_DAY,), id="not-staff"),
+        pytest.param(_STAFF_MATERNITY, None, (_DAY,), id="category-unknown"),
+        pytest.param(None, WorkerCategory.IMPIEGATO, (_DAY,), id="no-clause"),
+    ],
+)
+def test_only_the_categories_covered_by_the_maternity_clause_keep_commissions(
+    rules: InsuredAbsenceRules | None,
+    category: WorkerCategory | None,
+    days: tuple[date, ...],
+) -> None:
+    """The second day of leave is topped up for staff only; no base is stated."""
+    event = MaternityLeaveEvent(_DAY, _DAY, first_day_of_leave=date(2026, 3, 1))
+    terms = replace(insured_terms(_context(event)), rules=rules, category=category)
+
+    assert tuple(services._maternity_days(event, terms)) == days
+
+
 @pytest.mark.parametrize("end", [15, 16, 17])
 def test_injury_without_the_top_up_loses_commissions_from_day_180(end: int) -> None:
     """Commercio art. 193: September 17 plus 180 days is March 16."""
@@ -208,6 +261,67 @@ def test_injury_without_the_top_up_loses_commissions_from_day_180(end: int) -> N
     assert services.days_without_commissions(_context(event)) == {
         date(2026, 3, day) for day in range(16, end + 1)
     }
+
+
+@pytest.mark.parametrize(
+    ("rules", "used", "unheld"),
+    [
+        pytest.param(None, None, (6, 7, 8), id="no-insured-rules"),
+        pytest.param(
+            InjuryRules(provenance=_UNSOURCED), None, (6, 7, 8), id="no-top-up"
+        ),
+        pytest.param(
+            InjuryRules(integration_rate=Decimal(1), provenance=_UNSOURCED),
+            None,
+            (),
+            id="flat-top-up",
+        ),
+        pytest.param(_LIMITED_INJURY, None, (8,), id="unstated-previous-days"),
+        pytest.param(_LIMITED_INJURY, 1, (7, 8), id="one-day-already-used"),
+    ],
+)
+def test_injury_days_without_a_top_up_start_after_the_waiting_days(
+    rules: InjuryRules | None, used: int | None, unheld: tuple[int, ...]
+) -> None:
+    """March 2 plus three waiting days: INAIL starts March 6.
+
+    The two-day annual cap covers March 6 and 7 when unused, or March 6
+    alone when an earlier injury already used one day.
+    """
+    event = WorkInjuryEvent(_DAY, date(2026, 3, 8), top_up_days_in_year=used)
+    terms = replace(
+        insured_terms(_context(event)),
+        rules=None if rules is None else InsuredAbsenceRules(injury=rules),
+        permanent=False,
+    )
+
+    assert tuple(services._injury_days(event, terms)) == tuple(
+        date(2026, 3, day) for day in unheld
+    )
+
+
+@pytest.mark.parametrize("apprentice", [False, True])
+def test_a_waiting_day_loses_commissions_for_an_excluded_apprentice(
+    *, apprentice: bool
+) -> None:
+    """The employer's carenza pay includes commissions unless it is excluded."""
+    episode = SicknessEpisode("waiting", _DAY, _DAY, short_absence_exempt=False)
+    terms = run_sickness_terms(_context(episode))
+    rules = terms.rules
+    assert rules is not None
+    terms = replace(
+        terms,
+        apprentice=apprentice,
+        rules=replace(
+            rules,
+            ccnl=rules.ccnl.model_copy(update={"apprentices_excluded": True}),
+            worker=replace(rules.worker, apprentice=apprentice),
+        ),
+    )
+
+    assert tuple(services._sick_days((episode,), terms)) == (
+        (_DAY,) if apprentice else ()
+    )
 
 
 def test_the_fifth_short_sickness_loses_commissions_on_waiting_days() -> None:
@@ -235,11 +349,19 @@ def test_the_fifth_short_sickness_loses_commissions_on_waiting_days() -> None:
 
 
 @pytest.mark.parametrize(
-    ("kind", "average", "ccnl", "level"),
+    ("kind", "average", "ccnl", "level", "has_work_rules"),
     [
-        (RunKind.THIRTEENTH, 500, "commercio-confcommercio", "4"),
-        (RunKind.REGULAR, 0, "commercio-confcommercio", "4"),
-        (RunKind.REGULAR, None, "metalmeccanico-federmeccanica", "C3"),
+        (RunKind.THIRTEENTH, 500, "commercio-confcommercio", "4", True),
+        (RunKind.REGULAR, 0, "commercio-confcommercio", "4", True),
+        (RunKind.REGULAR, None, "metalmeccanico-federmeccanica", "C3", True),
+        pytest.param(
+            RunKind.REGULAR,
+            500,
+            "commercio-confcommercio",
+            "4",
+            False,
+            id="no-work-rules",
+        ),
     ],
 )
 def test_only_the_regular_commission_guarantee_counts_absences(
@@ -247,9 +369,14 @@ def test_only_the_regular_commission_guarantee_counts_absences(
     average: int | None,
     ccnl: str,
     level: str,
+    *,
+    has_work_rules: bool,
 ) -> None:
     """No exclusions without average commissions and a regular monthly guarantee."""
     ctx = _context(
         PaternityLeaveEvent((_DAY,)), kind=kind, average=average, ccnl=ccnl, level=level
     )
+    if not has_work_rules:
+        bare = ctx.contract.ccnl.model_copy(update={"work_rules": None})
+        ctx = replace(ctx, contract=replace(ctx.contract, ccnl=bare))
     assert services.days_without_commissions(ctx) == frozenset()

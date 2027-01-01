@@ -65,6 +65,7 @@ def test_the_notice_names_the_sections_apart() -> None:
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.fact == "subsector"
     assert not issue.blocks
+    assert issue.blocks is False
 
 
 def test_the_run_collects_the_notice() -> None:

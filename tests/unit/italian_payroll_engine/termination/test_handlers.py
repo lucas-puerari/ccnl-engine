@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+from italian_payroll_engine.event.facade import BilateralFundEvent
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
-from italian_payroll_engine.termination.handlers import _handle_termination_tfr
+from italian_payroll_engine.termination.handlers import (
+    _handle_bilateral_fund,
+    _handle_termination_tfr,
+)
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
 from tests.unit.italian_payroll_engine.termination.notice.builders import (
     handler_context,
@@ -31,6 +36,7 @@ def test_a_stated_payout_is_posted_with_its_separate_tax() -> None:
         Decimal("10000.10"),
         date(2026, 3, 27),
     )
+    assert item.quantity == Decimal(1)
     paid, tax = effect.intents
     assert (paid.account, paid.amount, paid.remittance_code) == (
         AccountKind.TFR_SETTLEMENT,
@@ -43,6 +49,16 @@ def test_a_stated_payout_is_posted_with_its_separate_tax() -> None:
         SEVERANCE_WITHHOLDING,
     )
     assert paid.policy_decision_id == tax.policy_decision_id
+    assert (paid.entry_id, paid.source_item_id, paid.pay_item_kind) == (
+        "tfr_settle_notice-1",
+        item.item_id,
+        "tfr_settlement_item",
+    )
+    assert (tax.entry_id, tax.source_item_id, tax.pay_item_kind) == (
+        "sep_tax_notice-1",
+        item.item_id,
+        "tfr_settlement_item",
+    )
 
 
 def test_a_settlement_the_run_computes_is_not_posted_here() -> None:
@@ -50,3 +66,26 @@ def test_a_settlement_the_run_computes_is_not_posted_here() -> None:
     effect = _handle_termination_tfr(TerminationTFREvent(_ENDED), handler_context(None))
 
     assert effect == EventEffect()
+
+
+def test_bilateral_fund_postings_keep_each_contributions_lineage() -> None:
+    """Each side posts one item under its own contribution policy."""
+    ctx = replace(handler_context(None), evt_id="fund-1")
+    event = BilateralFundEvent(_ENDED, Decimal(2), Decimal(5))
+
+    effect = _handle_bilateral_fund(event, ctx)
+
+    employee, employer = effect.items
+    assert employee.quantity == Decimal(1)
+    assert employer.quantity == Decimal(1)
+    withheld, contributed = effect.intents
+    assert (
+        withheld.source_item_id,
+        withheld.pay_item_kind,
+        withheld.policy_decision_id,
+    ) == (employee.item_id, "employee_withholding_item", "it/contribution/employee")
+    assert (
+        contributed.source_item_id,
+        contributed.pay_item_kind,
+        contributed.policy_decision_id,
+    ) == (employer.item_id, "employer_contribution_item", "it/contribution/employer")

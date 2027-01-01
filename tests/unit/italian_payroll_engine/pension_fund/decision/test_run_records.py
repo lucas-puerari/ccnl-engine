@@ -7,6 +7,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.pension_fund.decision.services import (
     pension_decision,
     pension_fund_issue,
@@ -22,19 +23,30 @@ _COMMERCE = "commercio-confcommercio"
 
 
 @pytest.mark.parametrize(
-    ("enrolment", "unresolved"),
+    ("enrolment", "unresolved", "agreement", "level", "hours"),
     [
-        (None, True),
-        (NoPensionFund(), False),
-        (PensionFundEnrolment("FONTE", Decimal("0.0055"), tfr_to_fund=True), False),
+        (None, True, _COMMERCE, "4", None),
+        (NoPensionFund(), False, _COMMERCE, "4", None),
+        (
+            PensionFundEnrolment("FONTE", Decimal("0.0055"), tfr_to_fund=True),
+            False,
+            _COMMERCE,
+            "4",
+            None,
+        ),
+        (None, False, "lavoro-domestico-convivente", "A", WeeklyHours(Decimal(54))),
     ],
-    ids=["not-stated", "not-enrolled", "enrolled"],
+    ids=["not-stated", "not-enrolled", "enrolled", "domestic-no-negotiated-fund"],
 )
 def test_only_an_unstated_enrolment_leaves_the_run_unresolved(
-    enrolment: PensionFundEnrolment | NoPensionFund | None, unresolved: bool
+    enrolment: PensionFundEnrolment | NoPensionFund | None,
+    unresolved: bool,
+    agreement: str,
+    level: str,
+    hours: WeeklyHours | None,
 ) -> None:
     """The issue asks for it exactly when the run is unresolved."""
-    ctx = run_context(_COMMERCE, "4", pension_fund=enrolment)
+    ctx = run_context(agreement, level, pension_fund=enrolment, weekly_hours=hours)
 
     assert pension_unresolved(ctx) is unresolved
     assert (pension_fund_issue(ctx) is not None) is unresolved

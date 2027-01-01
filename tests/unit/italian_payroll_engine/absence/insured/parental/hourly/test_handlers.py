@@ -32,8 +32,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     HourlyDays,
     hourly_top_up,
 )
+from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
@@ -41,7 +42,8 @@ from italian_payroll_engine.events import (
     LeaveHours,
     ParentalLeaveTaken,
 )
-from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from italian_payroll_engine.inputs import FixedTerm, WeeklyHours, WorkerCategory
+from italian_payroll_engine.pay_item.facade import AbsenceIntegrationItem, MaternityItem
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
@@ -134,14 +136,36 @@ def test_missing_hourly_rate_retains_statutory_pay_but_blocks_the_deduction() ->
     )
     (issue,) = (i for i in effect.issues if i.code == "parental_hours_underived")
     assert issue.blocks
+    assert issue.capability == "parental_leave"
+    (base_issue,) = (i for i in effect.issues if i.fact == "parental_base_pay")
+    assert (base_issue.code, base_issue.capability) == (
+        "parental_base_pay_unknown",
+        "parental_leave",
+    )
 
 
-def test_abi_clause_does_not_require_a_declaration_of_local_agreement() -> None:
+@pytest.mark.parametrize("effective_from", [None, date(2026, 3, 3)])
+def test_abi_clause_does_not_require_a_declaration_of_local_agreement(
+    effective_from: date | None,
+) -> None:
     """With the ABI rule, silence about a local agreement is not a blocker."""
     req = _req(3, slug="bancari-abi", level="1e2A", category=WorkerCategory.IMPIEGATO)
     ctx = event_context(req)
     leave = _leave(2, 3, average=D("7.5"))
+    if effective_from is not None:
+        terms = present(ctx.insured)
+        clause = present(terms.hourly_clause).model_copy(
+            update={"effective_from": effective_from}
+        )
+        ctx = replace(ctx, insured=replace(terms, hourly_clause=clause))
     effect = _handle_hourly_parental(leave, ctx)
+    if effective_from is not None:
+        assert [
+            (i.code, i.capability, i.blocks)
+            for i in effect.issues
+            if i.fact == "local_hourly_agreement"
+        ] == [("parental_hourly_agreement_unknown", "parental_leave", True)]
+        return
     assert not [
         i for i in effect.issues if i.code.startswith("parental_hourly_agreement")
     ]
@@ -155,7 +179,7 @@ def test_abi_clause_does_not_require_a_declaration_of_local_agreement() -> None:
     ] == [("parental_hourly_agreement_unmodelled", True)]
 
 
-@pytest.mark.parametrize("hours", [".99", "1", "1.01"])
+@pytest.mark.parametrize("hours", [".99", "1", "1.01", "3.75"])
 def test_abi_hourly_minimum(hours: str) -> None:
     """ABI sets a one-hour minimum and a 7.5-hour equivalent day."""
     ctx = event_context(
@@ -163,6 +187,13 @@ def test_abi_hourly_minimum(hours: str) -> None:
     )
     terms = present(ctx.insured)
     leave = replace(_leave(2), hours=(LeaveHours(date(2026, 3, 2), D(hours)),))
+    if hours == "3.75":
+        with pytest.raises(InvalidInputError, match="must make whole days") as error:
+            _handle_hourly_parental(leave, ctx)
+        assert (error.value.field, error.value.feature) == (
+            "HourlyParentalLeaveEvent.hours",
+            "parental_leave",
+        )
     if hours == ".99":
         with pytest.raises(InvalidInputError) as error:
             _day_hours(leave, terms)
@@ -177,22 +208,61 @@ def test_abi_hourly_minimum(hours: str) -> None:
         assert _day_hours(leave, terms) == D("7.5")
 
 
-def test_missing_autorimesse_history_withholds_only_the_ccnl_top_up() -> None:
+def test_abi_complementary_contract_converts_eight_hours_to_one_day() -> None:
+    """ABI uses eight hours, rather than 7.5, for complementary activities."""
+    req = _req(3, slug="bancari-abi", level="1e2A", category=WorkerCategory.IMPIEGATO)
+    ctx = event_context(replace(req, roles=frozenset({"complementary_activity"})))
+    effect = _handle_hourly_parental(_leave(2, 3), ctx)
+    (advance,) = (i for i in effect.items if isinstance(i, MaternityItem))
+    assert advance.absence_days == D(1)
+
+
+@pytest.mark.parametrize("history", [None, D(0)])
+def test_missing_autorimesse_history_withholds_only_the_ccnl_top_up(
+    history: Decimal | None,
+) -> None:
     """Before any top-up the 30% INPS amount is 2400 x 14/12 / 30 x 30%."""
     leave = replace(
         _leave(2, 3, born=date(2022, 6, 1)),
         protection_ended_on=None,
         parental_base_pay=InpsSicknessBase(D(2400), D(0)),
+        topped_up_days_before=history,
     )
     ctx = event_context(
         _req(3, slug="autorimesse-ic35", level="C4", category=WorkerCategory.IMPIEGATO)
     )
+    daily = D(2400) * 14 / 12 / 30
+    # Autorimesse Art. 68 raises the statutory 30% to 80% for the first 30 days.
+    supplement = (daily * (D(".80") - D(".30"))).quantize(D(".01"))
     effect = _handle_hourly_parental(leave, ctx)
+    (decision,) = effect.decisions
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    assert effect.cover is DayCover.INSURER
+    assert not [
+        i for i in effect.issues if i.code == "insured_absence_ccnl_not_modelled"
+    ]
+    if history is not None:
+        assert [(i.item_id, i.kind) for i in effect.items] == [
+            ("evt0_abs", "absence_deduction"),
+            ("evt0_inps", "maternity_item"),
+            ("evt0_intg", "absence_integration_item"),
+        ]
+        assert [
+            (i.amount, i.absence_days)
+            for i in effect.items
+            if isinstance(i, (MaternityItem, AbsenceIntegrationItem))
+        ] == [(D(28), D(1)), (supplement, D(1))]
+        assert decision.inputs["integration"] == supplement
+        assert decision.amount == D(28) + supplement
+        assert decision.status is CalculationStatus.FINAL
+        return
+    assert decision.status is CalculationStatus.PROVISIONAL
     assert [
         (i.kind, i.amount) for i in effect.items if i.kind != "absence_deduction"
     ] == [("maternity_item", D(28))]
     assert effect.decisions[0].inputs["integration"] == D(0)
     (issue,) = (i for i in effect.issues if i.code == "parental_top_up_history_unknown")
+    assert (issue.capability, issue.cause) == ("parental_leave", IssueCause.FACT)
     assert (issue.fact, issue.status, issue.blocks) == (
         "topped_up_days_before",
         CalculationStatus.INCOMPLETE,
@@ -241,8 +311,79 @@ def test_professional_offices_divide_month_hours_by_statutory_days() -> None:
         level="3",
         category=WorkerCategory.IMPIEGATO,
     )
-    terms = present(event_context(req).insured)
+    ctx = event_context(req)
+    terms = present(ctx.insured)
     assert _day_hours(_leave(2), terms) == D("5.8")
+    leave = replace(_leave(2), hours=(LeaveHours(date(2026, 3, 2), D(1)),))
+    effect = _handle_hourly_parental(leave, ctx)
+    (advance,) = (i for i in effect.items if isinstance(i, MaternityItem))
+    assert advance.absence_days == D(30) / 174
+    assert not [
+        i for i in effect.issues if i.code == "parental_hourly_general_criterion"
+    ]
+
+
+def test_unrecorded_ccnl_treatment_keeps_hourly_decision_provisional() -> None:
+    """Statutory pay is provisional without a recorded CCNL treatment."""
+    ctx = event_context(_req(3, category=WorkerCategory.IMPIEGATO))
+    terms = replace(present(ctx.insured), rules=None, hourly_clause=None)
+    leave = replace(_leave(2, 3), local_hourly_agreement=False)
+    effect = _handle_hourly_parental(leave, replace(ctx, insured=terms))
+    (decision,) = effect.decisions
+    assert (decision.status, decision.reason_code) == (
+        CalculationStatus.PROVISIONAL,
+        "statutory_only",
+    )
+    (issue,) = (
+        i for i in effect.issues if i.code == "insured_absence_ccnl_not_modelled"
+    )
+    assert issue.capability == "parental_leave"
+    (notice,) = (
+        i for i in effect.issues if i.code == "parental_hourly_general_criterion"
+    )
+    assert not notice.blocks
+
+
+@pytest.mark.parametrize("income", [None, D(10000)])
+def test_further_hourly_leave_distinguishes_missing_income_from_unpublished_threshold(
+    income: Decimal | None,
+) -> None:
+    """After 90 own and 90 shared days, income and the pension minimum are needed."""
+    ctx = event_context(_req(3, category=WorkerCategory.IMPIEGATO))
+    terms = present(ctx.insured)
+    parental = terms.rates.parental.model_copy(update={"minimum_pension_yearly": {}})
+    terms = replace(terms, rates=terms.rates.model_copy(update={"parental": parental}))
+    leave = replace(
+        _leave(2, 3),
+        taken=ParentalLeaveTaken(90, 90, 90),
+        individual_income=income,
+        local_hourly_agreement=False,
+    )
+    effect = _handle_hourly_parental(leave, replace(ctx, insured=terms))
+    issues = [i for i in effect.issues if i.code == "parental_income_unknown"]
+    if income is None:
+        assert [(i.fact, i.capability) for i in issues] == [
+            ("individual_income", "parental_leave")
+        ]
+        assert not effect.limitations
+    else:
+        assert not issues
+        assert effect.limitations == ("parental_income_condition",)
+
+
+def test_unknown_seasonal_payer_notice_belongs_to_parental_leave() -> None:
+    """Tourism needs the contract facts to identify who pays the indemnity."""
+    req = _req(
+        3, slug="turismo-federalberghi", level="4", category=WorkerCategory.IMPIEGATO
+    )
+    ctx = event_context(replace(req, contract_type=FixedTerm()))
+    effect = _handle_hourly_parental(_leave(2, 3), ctx)
+    (issue,) = (i for i in effect.issues if i.code == "inps_seasonal_payer_unknown")
+    assert (issue.fact, issue.capability, issue.blocks) == (
+        "peak_period",
+        "parental_leave",
+        False,
+    )
 
 
 def test_standard_only_supplement_excludes_single_parent() -> None:

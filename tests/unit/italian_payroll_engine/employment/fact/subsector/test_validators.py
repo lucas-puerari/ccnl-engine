@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.subsector.validators import (
     fund_subsector_issue,
@@ -24,12 +24,18 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import TaxSector
 from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.ports import KnowledgeRepository
 
 _DAY = date(2026, 3, 10)
 
@@ -42,6 +48,7 @@ def _context(
     sector: TaxSector | None = None,
     subsector: str | None = None,
     roles: frozenset[str] | None = None,
+    repository: KnowledgeRepository | None = None,
 ) -> RunContext:
     """Resolve March contract terms with the stated employer and worker facts.
 
@@ -60,7 +67,7 @@ def _context(
             roles=roles,
             events=() if event is None else (event,),
         ),
-        bundled_repository(),
+        bundled_repository() if repository is None else repository,
         bundled_policies(),
     )
 
@@ -158,7 +165,9 @@ def test_railway_travel_without_a_subsector_uses_the_general_rule(
     assert issue is not None
     assert issue.code == "travel_subsector_default"
     assert issue.fact == "subsector"
+    assert issue.capability == "travel_allowance"
     assert not issue.blocks
+    assert issue.blocks is False
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "(anav, ferrovie, navigazione)" in issue.message
     assert "priced with the general rule" in issue.message
@@ -187,11 +196,63 @@ def test_sales_operator_diaria_is_agreed_outside_the_ccnl() -> None:
     assert issue is not None
     assert issue.code == "travel_diaria_agreed"
     assert issue.fact is None
+    assert issue.capability == "travel_allowance"
+    assert issue.cause is IssueCause.CONDITION
     assert issue.status is CalculationStatus.PROVISIONAL
     assert not issue.blocks
+    assert issue.blocks is False
     assert "leaves the diaria of the worker's level to an agreement" in issue.message
     assert issue.message.endswith("TravelAllowanceEvent.daily_amount")
     assert travel_subsector_issue(_context(slug, "4", trip)) is None
+
+
+@pytest.mark.parametrize(
+    ("roles", "expected_code"),
+    [
+        (frozenset({"operatore_vendita"}), "travel_diaria_agreed"),
+        (frozenset(), None),
+    ],
+)
+def test_chemical_industry_diaria_is_agreed_only_for_sales_operators(
+    roles: frozenset[str], expected_code: str | None
+) -> None:
+    """The agreed diaria clause requires the sales role even at a covered level."""
+    trip = TravelAllowanceEvent(
+        _DAY, days=1, outside_municipality=True, meals_lodging="none"
+    )
+    ctx = _context(
+        "chimica-farmaceutica-federchimica",
+        "E4",
+        trip,
+        subsector="chimica",
+        roles=roles,
+    )
+    issue = travel_subsector_issue(ctx)
+    assert (issue.code if issue is not None else None) == expected_code
+
+
+class _NoWorkRules(BundledKnowledgeRepository):
+    """Supply the contract as a dataset without modelled work rules."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Load a contract with no modelled work rules.
+
+        Returns:
+            The bundled contract with the optional work rules left unset.
+        """
+        return super().load_ccnl(ccnl_id).model_copy(update={"work_rules": None})
+
+
+@pytest.mark.parametrize("validator", [travel_role_issue, travel_subsector_issue])
+def test_no_travel_issue_without_work_rules(
+    validator: Callable[[RunContext], CalculationIssue | None],
+) -> None:
+    """Without work rules there is no contractual travel fallback to flag."""
+    trip = TravelAllowanceEvent(
+        _DAY, days=1, outside_municipality=True, meals_lodging="none"
+    )
+    ctx = _context("commercio-confcommercio", "4", trip, repository=_NoWorkRules())
+    assert validator(ctx) is None
 
 
 def test_textile_sector_can_leave_the_diaria_to_an_agreement() -> None:
