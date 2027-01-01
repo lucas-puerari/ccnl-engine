@@ -26,6 +26,8 @@ the tredicesima from the signature.  Level 4, 1,692.69 in 2026 and 1,722.69
 for the quattordicesima of 2027 (the pay on 30 June):
 - 1,692.69 * 11 / 12 = 1,551.63;
 - 1,722.69 * 11 / 12 = 1,579.13.
+Ristorazione collettiva, level 4, 1,652.69 in 2026 (its June table from
+September 2025): 1,652.69 * 11 / 12 = 1,514.97.
 """
 
 from __future__ import annotations
@@ -67,6 +69,7 @@ _TAKEN = ParentalLeaveTaken(0, 0, 0)
 _FEDERALBERGHI = "turismo-federalberghi"
 _MINORI = "turismo-federalberghi-alberghi-minori"
 _FIPE = "pubblici-esercizi-fipe-angem"
+_COLLETTIVA = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 
 
 def _march(year: int, kind: str) -> tuple[WorkEvent, ...]:
@@ -109,6 +112,7 @@ def _extra_months(ccnl_id: str, year: int, kind: str) -> dict[str, Decimal]:
         (_MINORI, 2027, "1757.03", "1610.62"),
         (_FIPE, 2026, "1692.69", "1551.63"),
         (_FIPE, 2027, "1722.69", "1579.13"),
+        (_COLLETTIVA, 2026, "1652.69", "1514.97"),
     ],
 )
 def test_a_month_of_parental_leave_takes_a_twelfth_of_the_fourteenth(
