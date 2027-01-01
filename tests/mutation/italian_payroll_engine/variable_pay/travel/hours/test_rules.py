@@ -9,11 +9,12 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
@@ -25,9 +26,7 @@ from italian_payroll_engine.variable_pay.travel.hours.rules import (
 )
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
+from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 _DAY = date(2026, 3, 10)
@@ -59,12 +58,69 @@ def _terms(
     )
 
 
+def test_travel_hours_use_the_travel_base_without_seniority() -> None:
+    """Assaeroporti G31: 10% of minimo and contingenza, not the gross base."""
+    ccnl = load_ccnl("trasporto-aereo-assaeroporti")
+    level = next(level for level in ccnl.levels if level.code == "4")
+    contingenza = next(a for a in level.fixed_allowances if a.code == "CONTINGENZA")
+    chain = MonthlyPayChain(
+        base=Decimal("1307.47"),
+        seniority=Decimal("27.42"),
+        allowances=((contingenza, Decimal("522.19")),),
+    )
+    terms = TravelTerms(
+        present(ccnl.work_rules).travel_allowance,
+        "ccnl/trasporto-aereo-assaeroporti",
+        hourly=HourlyTerms(ccnl=ccnl, chain=chain, level_code="4"),
+    )
+    # One hour: (1307.47 + 522.19) / 173 * 10% rounds to 1.06.
+    # Including the 27.42 increment would instead round to 1.07.
+    expected = Decimal("1.06")
+
+    assert travel_hours_pay(_event(travel_hours=Decimal(1)), terms, _NONE) == expected
+
+
+def test_legacy_section_resolution_error_names_the_travel_date() -> None:
+    """An unknown employer section cannot select the trip's allowance."""
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    terms = TravelTerms(present(ccnl.work_rules).travel_allowance, "x")
+
+    with pytest.raises(MissingRuleError) as error:
+        travel_hours_pay(_event(travel_hours=Decimal(1)), terms, _NONE)
+
+    assert error.value.as_of == _DAY
+
+
+def test_subsector_entitlement_error_names_the_travel_date() -> None:
+    """The employer's subsector is required when the allowance is restricted."""
+    rules = CcnlTravelAllowance(
+        travel_hours_share=Decimal("0.5"), subsectors=("travel_agencies",)
+    )
+    terms = TravelTerms(rules, "x")
+
+    with pytest.raises(MissingRuleError) as error:
+        travel_hours_pay(_event(travel_hours=Decimal(1)), terms, _NONE)
+
+    assert error.value.as_of == _DAY
+
+
+def test_no_hours_pay_when_the_ccnl_has_no_allowance_rule() -> None:
+    """Travel terms can exist without a CCNL allowance."""
+    assert (
+        travel_hours_pay(_event(travel_hours=Decimal(1)), TravelTerms(None, "x"), _NONE)
+        == _NONE
+    )
+
+
 def test_a_worker_who_may_be_paid_the_hours_must_state_them() -> None:
     """Level C3 with no allowance of the day: the hours are the whole pay."""
     with pytest.raises(MissingRuleError) as error:
         travel_hours_pay(_event(), _terms(), _NONE)
 
     assert (error.value.as_of, error.value.feature) == (_DAY, "travel_allowance")
+    assert error.value.detail == (
+        "the CCNL pays the hours of travel: state TravelAllowanceEvent.travel_hours"
+    )
 
 
 @pytest.mark.parametrize(
@@ -101,6 +157,28 @@ def test_hours_without_a_pay_to_take_the_hour_from_name_the_capability() -> None
         travel_hours_pay(_event(travel_hours=Decimal(2)), _terms(), _NONE)
 
     assert error.value.feature == "travel_allowance"
+    assert error.value.remediation == (
+        "Pass TravelAllowanceEvent.daily_amount: the engine does not derive it here."
+    )
+
+
+def test_the_whole_pay_span_requires_travel_hours_within_work() -> None:
+    """Federterme counts travel within working hours against the first span."""
+    ccnl = load_ccnl("aziende-termali-federterme")
+    chain = MonthlyPayChain(base=Decimal("1464.11"), seniority=_NONE, allowances=())
+    terms = TravelTerms(
+        present(ccnl.work_rules).travel_allowance,
+        "ccnl/aziende-termali-federterme",
+        hourly=HourlyTerms(ccnl=ccnl, chain=chain, level_code="5"),
+    )
+
+    with pytest.raises(MissingRuleError) as error:
+        travel_hours_pay(_event(travel_hours=Decimal(1)), terms, _NONE)
+
+    assert error.value.detail == (
+        "the CCNL pays whole the first hours of travel of the day: state "
+        "TravelAllowanceEvent.travel_hours_at_work, 0 for none"
+    )
 
 
 def test_the_notice_of_unstated_hours_is_about_the_allowance() -> None:
