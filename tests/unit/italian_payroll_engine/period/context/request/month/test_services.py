@@ -290,3 +290,39 @@ def test_promotion_old_stretch_retains_worker_category() -> None:
 
 def _ending(day: date) -> Apprentice:
     return Apprentice(36, training_ends_on=day, hired_on_unemployment_benefit=False)
+
+
+@pytest.mark.parametrize(
+    ("last_training_day", "expected"),
+    [
+        (14, [(1, 40), (15, 40), (16, 20)]),
+        (15, [(1, 40), (16, 20)]),
+        (16, [(1, 40), (16, 20), (17, 20)]),
+    ],
+)
+def test_training_end_inserts_one_segment_without_changing_held_hours(
+    last_training_day: int, expected: list[tuple[int, int]]
+) -> None:
+    """D.Lgs. 81/2015 art. 42 c. 4: qualified pay starts the following day."""
+    request, contract = _date_context()
+    end = date(2026, 1, last_training_day)
+    full, half = WeeklyHours(Decimal(40)), WeeklyHours(Decimal(20))
+    request = replace(
+        request,
+        contract_type=_ending(end),
+        weekly_hours=half,
+        month_segments=(
+            MonthSegment(date(2026, 1, 1), "4", full),
+            MonthSegment(date(2026, 1, 16), "4", half),
+        ),
+    )
+    result = services.with_segments(request, contract, None, end)
+    assert result.segments == tuple(
+        MonthSegment(date(2026, 1, day), "4", WeeklyHours(Decimal(hours)))
+        for day, hours in expected
+    )
+    # Assofarm level 4, September 2025 table: the final segment is qualified.
+    assert result.full_stretches[-1].base == Decimal("1652.61")
+    assert result.stretches[-1][1].base == (Decimal("1652.61") / 2).quantize(
+        Decimal("0.01"), ROUND_HALF_UP
+    )
