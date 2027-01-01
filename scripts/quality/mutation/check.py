@@ -5,7 +5,7 @@ Two campaigns use it, both reading the per-mutant exit codes mutmut keeps in
 
 - the full campaign, of a release or started by hand, mutates every module
   of ``[tool.mutmut] source_paths``;
-- the pull request campaign mutates only the money-moving modules the pull
+- the pull request campaign mutates only the modules the pull
   request changed (``--changed-since REF``).
 
 Both are split into parallel shards.  ``--shard I/N --print-globs`` prints
@@ -119,10 +119,24 @@ def source_paths(pyproject: Path = ROOT / "pyproject.toml") -> tuple[str, ...]:
     """Return the modules the mutation campaigns mutate.
 
     Returns:
-        The ``[tool.mutmut] source_paths``, relative to the repository.
+        The ``[tool.mutmut] source_paths``, relative to the repository; for
+        a directory, every module under it but the package files, which only
+        describe it.
     """
     config = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-    return tuple(config["tool"]["mutmut"]["source_paths"])
+    found: list[str] = []
+    for entry in config["tool"]["mutmut"]["source_paths"]:
+        folder = pyproject.parent / entry
+        found += (
+            sorted(
+                path.relative_to(pyproject.parent).as_posix()
+                for path in folder.rglob("*.py")
+                if path.name != "__init__.py"
+            )
+            if folder.is_dir()
+            else [entry]
+        )
+    return tuple(found)
 
 
 def changed_modules(ref: str, perimeter: tuple[str, ...]) -> tuple[str, ...]:

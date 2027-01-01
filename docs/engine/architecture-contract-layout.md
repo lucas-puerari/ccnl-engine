@@ -77,7 +77,7 @@ tests/
 │   ├── demo/
 │   └── scripts/
 └── mutation/
-    └── italian_payroll_engine/   the tests mutmut runs: those of the [tool.mutmut] source_paths
+    └── italian_payroll_engine/   tests written to notice a change of the code
 ```
 
 - Ogni categoria contiene al massimo le radici specchio `italian_payroll_engine`, `demo` e `scripts`. Non creare quelle assenti.

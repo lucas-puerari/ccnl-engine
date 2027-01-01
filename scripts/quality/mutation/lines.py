@@ -2,13 +2,13 @@
 
 mutmut mutates only the lines its tests run (``mutate_only_covered_lines``).
 A line that none of them runs gets no mutant, so it lowers no score: the
-campaign would skip it and say nothing.  This check reads the coverage of
-``tests/mutation`` alone and names every such line of the modules in
+campaign would skip it and say nothing.  This check reads the coverage of the
+tests mutmut runs, alone, and names every such line of the modules in
 ``[tool.mutmut] source_paths``.
 
 Usage::
 
-    uv run pytest tests/mutation --cov=italian_payroll_engine \
+    uv run pytest tests/mutation tests/unit --cov=italian_payroll_engine \
         --cov-fail-under=0 --cov-report=json:coverage.json
     uv run python scripts/quality/mutation/lines.py coverage.json
 

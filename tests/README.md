@@ -19,15 +19,16 @@ tests/
 │   ├── demo/
 │   └── scripts/       tooling and the static rules of the repository
 └── mutation/
-    └── italian_payroll_engine/   the tests mutmut runs against the mutated modules
+    └── italian_payroll_engine/   tests written to notice a change of the code
 ```
 
-`mutation/` holds every test of the modules listed in `[tool.mutmut]
-source_paths` of `pyproject.toml`, whatever its kind (unit, wiring or
-oracle): mutmut runs `tests/mutation` and nothing else, and `make check` runs
-it with the rest of the suite. A test that kills mutants of one of those
-modules goes there; a new module entering `source_paths` brings its tests
-with it. Where a unit and a wiring or oracle test of one module would share a
+A unit test and a mutation campaign are two different things: the first
+checks a function, the second changes the code of every module on purpose and
+counts how many changes a test notices. mutmut counts the tests of `mutation/`
+and of `unit/`, each where it belongs; those of `integration/` and
+`knowledge/` are too slow to run for every change. A test written because a
+change went unnoticed goes to `mutation/`, next to where its module mirrors;
+`make check` runs it with the rest of the suite. Where a unit and a wiring or oracle test of one module would share a
 name, the second takes the suffix `_wiring` or `_oracle`.
 A mutant meets first the tests in the folder that mirrors its module, and the
 others only when they all pass (`scripts/quality/mutation/run.py`): a test next
@@ -36,8 +37,7 @@ to the module it checks makes the campaign faster.
 module at low priority with `MUTATION_WORKERS` (2) children, then checks the
 scores of the modules the glob matches, without touching
 `scripts/quality/mutation/record.json`; without `MODULE` it runs every module
-and rewrites that record. `scripts/quality/test_tree/check.py` fails when a
-test named after a `source_paths` module sits outside `mutation/`.
+and rewrites that record.
 
 Under each category the path mirrors the code: a directory of
 `tests/<category>/italian_payroll_engine/` is a directory of `src/italian_payroll_engine/`, or

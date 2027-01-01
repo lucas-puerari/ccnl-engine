@@ -1,10 +1,9 @@
 name: Mutation Testing
 
-# A pull request mutates the money-moving modules of [tool.mutmut]
-# source_paths it changes.  The full campaign mutates them all: the release
+# A pull request mutates the modules it changes.  The full campaign mutates them all: the release
 # calls it on the tagged commit and publishes only when it passes, and it
 # can be started by hand at any time (workflow_dispatch).
-# mutmut kills the mutants with the tests of tests/mutation/ alone
+# mutmut kills the mutants with the tests of tests/mutation/ and tests/unit/
 # ([tool.mutmut] pytest_add_cli_args_test_selection).
 # Every campaign records the commit, the date and the modules its score
 # covers (mutants/mutation-score.json).
@@ -17,6 +16,7 @@ on:
     paths:
       - "src/italian_payroll_engine/**"
       - "tests/mutation/**"
+      - "tests/unit/**"
       - "pyproject.toml"
 
 concurrency:
@@ -56,7 +56,7 @@ jobs:
 
       - name: Run the mutation tests with coverage
         run: >-
-          uv run pytest tests/mutation -q -n auto --cov=italian_payroll_engine
+          uv run pytest tests/mutation tests/unit -q -n auto --cov=italian_payroll_engine
           --cov-fail-under=0 --cov-report=json:coverage.json
 
       - name: Name the lines they never run
