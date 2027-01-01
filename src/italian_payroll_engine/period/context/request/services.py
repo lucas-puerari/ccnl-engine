@@ -74,6 +74,7 @@ from italian_payroll_engine.variable_pay.travel.agreed.services import month_pay
 from italian_payroll_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     upcoming_recurring_gross,
+    worked_slots,
 )
 
 if TYPE_CHECKING:
@@ -254,7 +255,7 @@ def build_context(
             contract.ccnl,
             chain,
             competence,
-            withholding.upcoming,
+            worked_slots(withholding.upcoming, request.work_pattern),
             request.contract_type,
             request.roles,
         )

@@ -54,19 +54,14 @@ def test_june_termination_excludes_july_payable_fourteenth() -> None:
 
 
 def test_vertical_work_projects_only_worked_regular_and_extra_months() -> None:
-    """January and June qualify: 2/12 of EUR 1000 is EUR 166.67.
-
-    Regular pay-chain projections stay EUR 1000 per slot; the fraction
-    helper distinguishes February's idle 0 from June's worked 1.
-    """
+    """January and June are worked: EUR 2000 and 2/12 of EUR 1000, 166.67."""
     schedule = calendar_schedule(WorkCalendar.from_additional_months(2026, Decimal(13)))
     slots = tuple(s for s in schedule.slots if s.run.month in {1, 2, 6, 12})
     pattern = WorkPattern(months=frozenset({1, 6}))
     chain = MonthlyPayChain(base=Decimal(1000), seniority=Decimal(0), allowances=())
-    assert _slot_fraction(slots[1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {}) == 0
     assert _slot_fraction(slots[2], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {}) == 1
     assert (
         _slot_fraction(slots[-1], None, DEFAULT_MONTH_ACCRUAL_RULE, pattern, {})
         == Decimal(2) / 12
     )
-    assert upcoming_recurring_gross(chain, slots, pattern=pattern) == Decimal("4166.67")
+    assert upcoming_recurring_gross(chain, slots, pattern=pattern) == Decimal("2166.67")

@@ -21,6 +21,7 @@ from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.models import MonthAccrualRule
@@ -45,6 +46,7 @@ from italian_payroll_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     slot_share,
     upcoming_recurring_gross,
+    worked_slots,
 )
 from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
 from tests.integration.italian_payroll_engine.withholding.builders import (
@@ -334,6 +336,30 @@ class TestUpcomingRecurringGross:
     def test_last_slot_has_nothing_upcoming(self) -> None:
         """On the last slot the projection adds nothing."""
         assert upcoming_recurring_gross(_chain(), ()) == 0
+
+    def test_a_month_not_worked_is_left_out(self) -> None:
+        """Every month but August: 10 regular months and 11/12 of a thirteenth.
+
+        From January's run, 10 x 1000 + 916.67 = 10916.67.
+        """
+        slots = calendar_schedule(
+            WorkCalendar.from_additional_months(_YEAR, Decimal(13))
+        ).slots[1:]
+        gross = upcoming_recurring_gross(
+            _chain(), slots, pattern=WorkPattern(months=frozenset(range(1, 13)) - {8})
+        )
+        assert gross == Decimal("10916.67")
+
+    def test_an_extra_month_is_paid_in_a_month_not_worked(self) -> None:
+        """Worked from January to June: the thirteenth of December stays."""
+        slots = calendar_schedule(
+            WorkCalendar.from_additional_months(_YEAR, Decimal(13))
+        ).slots[1:]
+        worked = worked_slots(slots, WorkPattern(months=frozenset(range(1, 7))))
+        assert [(s.run.run_kind, s.run.month) for s in worked] == [
+            *(("regular", m) for m in range(2, 7)),
+            ("thirteenth", 12),
+        ]
 
 
 def test_slot_share_divides_by_run_count() -> None:
