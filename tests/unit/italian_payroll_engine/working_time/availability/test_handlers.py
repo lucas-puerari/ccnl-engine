@@ -141,3 +141,17 @@ def test_the_record_cites_the_clause_and_the_posting_policy() -> None:
     assert intent.policy_decision_id == policy.policy_id
     assert rule.provenance.location is not None
     assert decision.source == rule.provenance.location
+
+
+def test_with_the_ratei_the_base_holds_the_extra_months() -> None:
+    """Fourteen payments: 1,200 x 14 / 12 = 1,400."""
+    rule = _RULE.model_copy(update={"with_extra_months": True})
+    months = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(14)
+            ),
+        )
+    )
+
+    assert _base(_HALF, replace(_TERMS, rule=rule, months=months)) == Decimal(1400)

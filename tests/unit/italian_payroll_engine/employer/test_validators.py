@@ -35,3 +35,13 @@ def test_fund_codes_to_dates_are_kept() -> None:
     )
 
     assert profile.funds_joined_on == {"fund": date(2026, 1, 1)}
+
+
+def test_the_public_life_insurance_is_a_boolean() -> None:
+    """A text is refused, naming the field."""
+    with pytest.raises(InvalidInputError) as error:
+        EmployerProfile(headcount=Headcount(20), public_life_insurance="yes")  # type: ignore[arg-type]
+
+    assert error.value.field == "EmployerProfile.public_life_insurance"
+    stated = EmployerProfile(headcount=Headcount(20), public_life_insurance=False)
+    assert stated.public_life_insurance is False

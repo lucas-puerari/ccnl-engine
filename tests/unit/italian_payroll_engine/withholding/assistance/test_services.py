@@ -20,6 +20,8 @@ from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Installment,
     Form730Kind,
+    Form730Line,
+    Form730Settlement,
 )
 from italian_payroll_engine.withholding.assistance.services import settle_form730
 
@@ -110,3 +112,32 @@ def test_unpaid_interest_is_included_in_the_carried_residual() -> None:
     (carried,) = result.carried
     assert carried.amount == Decimal(11)
     assert carried.interest == Decimal("0.04")
+
+
+_STATEMENT = Form730Settlement(
+    date(2026, 6, 20), (Form730Line(_K.IRPEF_BALANCE, Decimal(100)),)
+)
+
+
+def test_a_statement_of_june_is_withheld_on_the_july_pay() -> None:
+    """The month after the receipt settles it."""
+    ctx = cast("SimpleNamespace", _settlement_context())
+    ctx.request.tax_returns = (_STATEMENT,)
+
+    result = settle_form730(cast("RunContext", ctx), Decimal(500))
+
+    (item,) = result.items
+    assert item.amount == Decimal(100)
+    assert result.carried == ()
+
+
+def test_an_extra_month_run_carries_the_installments_as_they_are() -> None:
+    """The 730-4 is settled on the monthly pay alone."""
+    installment = _installment("10")
+    ctx = cast("SimpleNamespace", _settlement_context(installment))
+    ctx.run_kind = RunKind.THIRTEENTH
+
+    result = settle_form730(cast("RunContext", ctx), Decimal(500))
+
+    assert result.carried == (installment,)
+    assert (result.items, result.entries, result.decisions) == ((), (), ())

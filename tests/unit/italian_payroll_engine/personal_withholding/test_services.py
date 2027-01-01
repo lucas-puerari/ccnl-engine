@@ -21,10 +21,12 @@ from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.pay_item.services import _make_entry
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.personal_withholding.inputs import (
+    INSTALLMENT_KINDS,
     PersonalWithholding,
     PersonalWithholdingKind,
 )
 from italian_payroll_engine.personal_withholding.services import (
+    _applies,
     post_personal_withholdings,
 )
 from italian_payroll_engine.run.models import RunKind
@@ -112,3 +114,40 @@ def test_last_month_prioritizes_creditor_and_closes_only_the_advance(
     assert employer.amount == Decimal(1050 if net else 150)
     (issue,) = result.issues
     assert issue.code == "employer_advance_residual"
+
+
+@pytest.mark.parametrize(
+    ("kind", "starts", "run", "applies"),
+    [
+        (PersonalWithholdingKind.SALARY_ASSIGNMENT, 27, RunKind.REGULAR, True),
+        (PersonalWithholdingKind.SALARY_ASSIGNMENT, 27, RunKind.THIRTEENTH, False),
+        (PersonalWithholdingKind.SALARY_ASSIGNMENT, 28, RunKind.REGULAR, False),
+        (PersonalWithholdingKind.TAX_COLLECTION, 27, RunKind.THIRTEENTH, True),
+        (PersonalWithholdingKind.TAX_COLLECTION, 27, RunKind.ADJUSTMENT, False),
+    ],
+)
+def test_a_deduction_applies_from_its_start_to_the_runs_of_its_kind(
+    kind: PersonalWithholdingKind, starts: int, run: RunKind, applies: bool
+) -> None:
+    """Paid on the 27th; an instalment is monthly, a garnishment every payment."""
+    paid = date(2026, 3, 27)
+    installment = Decimal(100) if kind in INSTALLMENT_KINDS else None
+    withholding = PersonalWithholding(
+        "order",
+        kind,
+        date(2026, 1, 1),
+        date(2026, 3, starts),
+        Decimal(1000),
+        installment,
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(payment_date=paid),
+            installment_run=InstallmentRun(),
+            closes_employment=False,
+            run_kind=run,
+        ),
+    )
+
+    assert _applies(ctx, withholding) is applies

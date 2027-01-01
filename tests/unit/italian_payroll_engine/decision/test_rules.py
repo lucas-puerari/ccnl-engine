@@ -252,3 +252,10 @@ def test_run_records_completed_apprentice() -> None:
     decisions = contract_decisions_for_run(ctx, seniority)
     assert decisions[-1].capability == "base_salary"
     assert decisions[-1].inputs["training_ends_on"] == "2025-12-31"
+
+
+def test_a_run_without_a_bonus_has_no_pdr_decision() -> None:
+    """Nothing routed to the substitute tax records nothing."""
+    rules = load_variable_pay_rules(2026).pdr
+
+    assert pdr_decision(Decimal(0), Decimal(0), Decimal(0), rules, 2026) is None

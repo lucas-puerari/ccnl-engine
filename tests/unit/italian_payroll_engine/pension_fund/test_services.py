@@ -16,6 +16,7 @@ from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
 from italian_payroll_engine.pension_fund.rules import PensionFundTerms, resolve_terms
 from italian_payroll_engine.pension_fund.services import (
+    conventional_base_unknown,
     projected_adjustment,
     run_pension,
 )
@@ -124,3 +125,62 @@ def test_the_home_worker_substitute_takes_its_own_base_and_rate(
 
     assert result is not None
     assert (result.base, result.employer) == (Decimal(800), Decimal("23.92"))
+
+
+@pytest.mark.parametrize(
+    ("base", "stated", "rate", "unknown"),
+    [
+        (FundContributionBase.CONVENTIONAL, None, "0.01", True),
+        (FundContributionBase.CONVENTIONAL, Decimal(900), "0.01", False),
+        (FundContributionBase.CONVENTIONAL, None, "0", False),
+        (FundContributionBase.INPS_BASE, None, "0.01", False),
+    ],
+)
+def test_a_conventional_base_is_asked_of_a_paying_member_only(
+    terms: PensionFundTerms,
+    base: FundContributionBase,
+    stated: Decimal | None,
+    rate: str,
+    unknown: bool,
+) -> None:
+    """The fund on that base, no amount stated and a rate to apply to it."""
+    member = replace(
+        terms,
+        fund=terms.fund.model_copy(update={"contribution_base": base}),
+        conventional_base=stated,
+        employee_rate=Decimal(rate),
+    )
+
+    assert conventional_base_unknown(member) is unknown
+    assert conventional_base_unknown(None) is False
+
+
+@pytest.mark.parametrize("amount", [0, 15])
+def test_a_worker_not_enrolled_owes_the_contractual_contribution_alone(
+    amount: int,
+) -> None:
+    """15.00 of the employer, deductible within the 20.00 left of the cap."""
+    rules = ComplementaryPensionRules(
+        deduction_cap=Decimal(5300), solidarity_rate=Decimal("0.10")
+    )
+    inp = SimpleNamespace(
+        pension=None,
+        opening=SimpleNamespace(
+            earnings=SimpleNamespace(pension_deducted=Decimal(5280))
+        ),
+        contractual_fund=SimpleNamespace(amount=Decimal(amount)),
+        rules=SimpleNamespace(complementary_pension=rules),
+    )
+
+    result = run_pension(cast("_AmountsInput", inp))
+
+    if not amount:
+        assert result is None
+        return
+    assert result is not None
+    assert (result.employer, result.employee, result.contractual) == (
+        Decimal(15),
+        Decimal(0),
+        Decimal(15),
+    )
+    assert result.deductible == Decimal(15)

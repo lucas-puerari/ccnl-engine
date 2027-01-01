@@ -39,6 +39,7 @@ from italian_payroll_engine.contribution.results import (
     ContributionComponent,
 )
 from italian_payroll_engine.end_of_service.services import (
+    END_OF_SERVICE_UNKNOWN,
     LIFE_INSURANCE_UNKNOWN,
     end_of_service_employee_rate,
     end_of_service_issue,
@@ -164,3 +165,110 @@ def test_employee_components_go_before_the_employer_ones() -> None:
         Decimal("120.00"),
         Decimal("156.80"),
     )
+
+
+def test_an_unstated_regime_is_missing_where_the_fund_has_rates() -> None:
+    """A public employee must state TFS or TFR."""
+    inps = SimpleNamespace(end_of_service=_ENPAS)
+
+    assert end_of_service_issue(_input(inps=inps, end_of_service=None)) is (
+        END_OF_SERVICE_UNKNOWN
+    )
+    assert end_of_service_issue(_input(inps=inps)) is None
+
+
+@pytest.mark.parametrize(
+    ("regime", "only", "lost", "shares"),
+    [
+        ("tfr_inps", "0", "0", [("tfr_employer", "1782.39", "171.11")]),
+        (
+            "tfr_inps",
+            "200",
+            "50",
+            [
+                ("tfr_employer", "1662.39", "159.59"),
+                ("tfr_only_employer", "150", "10.37"),
+            ],
+        ),
+        ("tfr_employer", "0", "0", []),
+    ],
+    ids=["at-inps", "with-pay-useful-to-the-tfr-alone", "at-the-employer"],
+)
+def test_under_the_tfr_the_administration_alone_pays(
+    regime: str, only: str, lost: str, shares: list[tuple[str, str, str]]
+) -> None:
+    """9.60% of 80%; 6.91% on the pay useful to the TFR alone, less what is lost."""
+    inp = cast(
+        "SimpleNamespace",
+        _input(
+            inps=SimpleNamespace(end_of_service=_ENPAS),
+            gross=Decimal("2227.99"),
+            end_of_service=PublicEndOfService(regime),
+            tfr_only_pay=Decimal(only),
+            tfr_only_lost=Decimal(lost),
+        ),
+    )
+    inp.rules.tfr = SimpleNamespace(public_rate=Decimal("0.0691"))
+
+    result = with_end_of_service(cast("_AmountsInput", inp), _EMPTY)
+
+    assert result.employee == Decimal(0)
+    assert [(c.name, c.base, c.amount) for c in result.components] == [
+        (name, Decimal(base), Decimal(amount)) for name, base, amount in shares
+    ]
+
+
+def test_the_credit_fund_takes_its_share_of_the_pension_base() -> None:
+    """0.35% of 2,227.99 is 7.80, of the worker."""
+    inp = _input(
+        inps=SimpleNamespace(
+            public_credit=SimpleNamespace(employee_rate=Decimal("0.0035"))
+        )
+    )
+
+    result, rate = with_public_credit(inp, _EMPTY, Decimal("2227.99"))
+
+    assert rate == Decimal("0.0035")
+    assert [(c.name, c.amount) for c in result.components] == [
+        ("credit_employee", Decimal("7.80"))
+    ]
+    assert result.employee == Decimal("7.80")
+
+
+def test_the_life_insurance_is_shared_when_the_employer_owes_it() -> None:
+    """0.027% and 0.093% of 2,000: 0.54 and 1.86; nothing when not owed."""
+    inps = SimpleNamespace(
+        public_life_insurance=SimpleNamespace(
+            employee_rate=Decimal("0.00027"), employer_rate=Decimal("0.00093")
+        )
+    )
+
+    owed = _input(inps=inps, life_insurance=True)
+    result, rate = with_life_insurance(owed, _EMPTY, Decimal(2000))
+
+    assert rate == Decimal("0.00027")
+    assert (result.employee, result.employer) == (Decimal("0.54"), Decimal("1.86"))
+    assert [c.name for c in result.components] == [
+        "life_insurance_employee",
+        "life_insurance_employer",
+    ]
+    spared = _input(inps=inps, life_insurance=False)
+    assert with_life_insurance(spared, _EMPTY, Decimal(2000)) == (_EMPTY, Decimal(0))
+
+
+def test_the_enam_is_on_a_share_of_the_stipendio() -> None:
+    """1% of 80% of 2,000 is 16.00: 0.8% on the gross."""
+    inps = SimpleNamespace(
+        public_enam=SimpleNamespace(
+            employee_rate=Decimal("0.01"), base_share=Decimal("0.8")
+        )
+    )
+
+    teacher = _input(inps=inps, enam_stipendio=Decimal(2000))
+    result, rate = with_enam(teacher, _EMPTY)
+
+    assert rate == Decimal("0.008")
+    assert [(c.name, c.base, c.amount) for c in result.components] == [
+        ("enam_employee", Decimal(1600), Decimal(16))
+    ]
+    assert with_enam(_input(inps=inps), _EMPTY) == (_EMPTY, Decimal(0))

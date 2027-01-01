@@ -12,9 +12,11 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.multiweek.rules import (
+    MULTIWEEK_UNKNOWN,
     with_multiweek_premium,
 )
 
@@ -77,3 +79,17 @@ def test_the_decision_of_the_excess_cites_the_clause() -> None:
     assert decision.inputs["hours"] == Decimal(10)
     assert excess.provenance.location is not None
     assert decision.source == excess.provenance.location
+
+
+def test_without_the_earlier_hours_the_excess_is_left_unpaid_and_flagged() -> None:
+    """The 81st hour cannot be placed: the event as paid, and the missing fact."""
+    bands = CCNLOvertimeBands.of(load_ccnl(_SLUG), 2026, "D1")
+    event = _event(None)
+    paid = _event(None, multiplier=Decimal("0.15"))
+
+    result, decision, issue = with_multiweek_premium(event, paid, bands)
+
+    assert (result, decision) == (paid, None)
+    assert issue is not None
+    assert (issue.code, issue.fact) == (MULTIWEEK_UNKNOWN, "multiweek_hours_before")
+    assert (issue.status, issue.blocks) == (CalculationStatus.INCOMPLETE, True)

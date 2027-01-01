@@ -211,3 +211,15 @@ def test_the_acconto_keeps_the_rate_of_the_year() -> None:
     by_component = {o.component: o.plan.original_amount for o in out.obligations}
     assert by_component[SurtaxComponent.MUNICIPAL_BALANCE] == Decimal("200.00")
     assert by_component[SurtaxComponent.MUNICIPAL_ADVANCE] == Decimal("60.00")
+
+
+def test_without_a_municipal_amount_only_the_regional_balance_settles() -> None:
+    """An unknown municipal table defers no saldo and no acconto."""
+    annual = _annual("300", "0")
+    regional = replace(annual, decisions=annual.decisions[:1])
+
+    out = conguaglio_surtax(regional, 2026, TaxYtd(), final=False, fraction=_FRACTION)
+
+    assert [(o.component, o.plan.original_amount) for o in out.obligations] == [
+        (SurtaxComponent.REGIONAL_BALANCE, Decimal(300))
+    ]

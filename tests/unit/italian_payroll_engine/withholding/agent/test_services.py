@@ -7,13 +7,18 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.results import ContributionBreakdown
 from italian_payroll_engine.contribution.tfr.services import TfrAccrual
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
 from italian_payroll_engine.pension_fund.rules import contribute, resolve_terms
-from italian_payroll_engine.withholding.agent.services import untaxed_amounts
+from italian_payroll_engine.withholding.agent.services import (
+    _decisions,
+    untaxed_amounts,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.amount.types import _AmountsInput
@@ -78,3 +83,19 @@ def test_untaxed_run_keeps_taxable_pension_and_the_tfr_issue() -> None:
     )
     (pdr,) = (d for d in amounts.decisions if d.capability == "bonus_pdr")
     assert pdr.inputs == {"eligible_amount": _D(0), "ordinary_amount": _D(300)}
+
+
+@pytest.mark.parametrize("pdr", [0, 300])
+def test_a_bonus_is_recorded_only_when_paid(pdr: int) -> None:
+    """The skipped taxes always; the PdR that stays ordinary income when due."""
+    inp = cast(
+        "_AmountsInput",
+        SimpleNamespace(
+            rules=SimpleNamespace(year=2026), event_substitute_base=_D(pdr)
+        ),
+    )
+
+    capabilities = [d.capability for d in _decisions(inp)]
+
+    assert ("bonus_pdr" in capabilities) is bool(pdr)
+    assert "irpef" in capabilities
