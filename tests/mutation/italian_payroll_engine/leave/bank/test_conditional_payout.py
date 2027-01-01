@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
@@ -17,6 +18,9 @@ from tests.knowledge.italian_payroll_engine.leave.test_ricerca_bank_text import 
     _cash,
     _run,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 _BANK = LeaveBucket.BANCA_ORE
 _LEFT = LeaveBalance(_BANK, 2026, Decimal(36), Decimal(0))
@@ -58,3 +62,44 @@ def test_ineligible_hours_and_negative_employer_inputs_are_rejected() -> None:
         EmployerProfile(
             headcount=Headcount(10), bank_overtime_hourly_amount=Decimal(-1)
         )
+
+
+def _notices(result: PeriodResult) -> list[str]:
+    return [i.code for i in result.issues if i.code == "bank_payout_fact_missing"]
+
+
+def test_every_eligible_hour_can_be_paid() -> None:
+    """All three hours left at EUR 17.50 pay EUR 52.50."""
+    result = _run(
+        2027, 3, balance=_LEFT, hours=Decimal(3), hourly_amount=Decimal("17.50")
+    )
+    assert _cash(result) == [Decimal("52.50")]
+    assert _bank(result).residual == 0
+
+
+def test_no_hours_prevented_asks_for_no_hourly_amount() -> None:
+    """Zero hours is an answer: nothing to pay and nothing missing."""
+    result = _run(2027, 3, balance=_LEFT, hours=Decimal(0))
+    assert _cash(result) == []
+    assert _notices(result) == []
+
+
+def test_a_bank_already_rested_asks_for_no_fact() -> None:
+    """Three hours banked and three taken leave nothing to ask about."""
+    rested = LeaveBalance(_BANK, 2026, Decimal(36), Decimal(36))
+    assert _notices(_run(2027, 3, balance=rested)) == []
+
+
+def test_hours_past_their_deadline_are_still_due_the_next_february() -> None:
+    """The hours of 2025 fell due after March 2026, so also in February 2027."""
+    old = LeaveBalance(_BANK, 2025, Decimal(36), Decimal(0))
+    result = _run(2027, 2, balance=old, hours=Decimal(1), hourly_amount=Decimal(20))
+    assert _cash(result) == [Decimal(20)]
+
+
+def test_too_many_hours_are_rejected_on_the_employer_fact() -> None:
+    """Four hours against three name the input to correct."""
+    with pytest.raises(InvalidInputError) as caught:
+        _run(2027, 3, balance=_LEFT, hours=Decimal(4), hourly_amount=Decimal(20))
+    assert caught.value.field == "EmployerProfile.bank_service_lapsed_hours"
+    assert caught.value.feature == "leave"
