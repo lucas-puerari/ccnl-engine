@@ -18,7 +18,7 @@ Una regola pagabile è un valore del bundle letto durante l'esecuzione per calco
 | Malattia | `agreement/*.json`: `work_rules.sickness_rules` | Per regola |
 | Fasce indennità INPS di malattia | `sickness/indemnity/rates.json`: `bands`, `regimes[<id>]` | `bands_provenance` accanto alle fasce; un `provenance` per regime |
 | Aliquote IRPEF | `sector/<year>/<sector>.json`: `irpef_brackets` | `irpef_brackets_provenance` accanto al blocco |
-| Detrazione lavoro art. 13 e minimo | `sector/<year>/<sector>.json`: `work_deduction`, `work_deduction.minimum` | Per blocco |
+| Detrazione lavoro art. 13 e minimo | `irpef/work_deduction/<year>.json`: `work_deduction`, `work_deduction.minimum` | Per blocco |
 | Trattamento integrativo e ulteriore detrazione | `sector/<year>/<sector>.json` | Per blocco |
 | Somma esente | `tax_credit/somma_esente/<year>.json`: `somma_esente` | Per blocco |
 | Divisore TFR e IVS aggiuntiva | `sector/<year>/<sector>.json`: `tfr`, `tfr.additional_ivs` | Per blocco |
@@ -28,12 +28,17 @@ Una regola pagabile è un valore del bundle letto durante l'esecuzione per calco
 | Detrazioni familiari art. 12 | `family/<year>.json`: `spouse`, `children`, `other_dependents` | Per blocco |
 | Soglie fringe benefit e limiti PdR | `variable_pay/2026.json`: `fringe_benefit`, `pdr` | Per blocco |
 | Regimi d'imposta sostitutiva | `variable_pay/2026.json`: `rinnovo`, `notte_festivi_turni` | Posizione `source` e `source_status` |
+| Maggiorazioni notturne, festive e dei turni, e paga oraria di base | `agreement/*.json`: `work_rules.time_supplements.supplement_bands[]`, `hourly_base_provenance` | Per fascia o blocco |
+| Maturazione di ferie e permessi, ferie residue alla cessazione | `agreement/*.json`: `work_rules.leave_rules` | Per regola |
+| Fondi pensione del datore, contributi contrattuali, di solidarietà e di assistenza | `agreement/*.json`: `parameters.employer_funds`, `contractual_fund_contribution`, `solidarity_fund`, `solidarity_funds`, `assistance_contribution` | Per periodo o blocco |
+| Altre voci di paga del CCNL | `agreement/*.json`: `parameters.hourly_pay`, `service_percentage`, `home_work`, `raccordo_element`, `work_rules.subsector_rules` | Per regola |
+| TFR, NASpI da licenziamento e assenze indennizzate | `severance/`, `termination/naspi/`, `absence/insured/rates.json` | Per blocco |
 
 Ogni tranche e indennità CCNL ha una propria riga e un proprio record. I parametri fiscali di uno stesso comma o articolo condividono la citazione per blocco: un record per aliquota la ripeterebbe, uno per file mescolerebbe fonti diverse, come l'esenzione sul tempo determinato nella PA tratta da un commento accanto alle aliquote IRPEF di legge. Una pubblicazione MEF sostiene ciascuna tabella di addizionali, quindi basta un record per tabella.
 
 Un sottoblocco fiscale con record proprio, come minimo art. 13, IVS aggiuntiva TFR o IVS del lavoratore dell'1%, è una regola pagabile con le funzioni del blocco. L'inventario visita tutti i record annidati, non una lista fissa. Eccezione: per le addizionali conta una regola per tabella, mentre l'esecuzione mostra il record della riga letta.
 
-Non sono pagabili i valori non letti dall'esecuzione: altre regole CCNL sul lavoro (straordinario oltre una soglia di ore, condizionale o pagato per ora o turno, congedi e permessi), percorsi di apprendistato, detrazioni art. 15 e blocco `sterilizzazione_detrazioni`. Quest'ultimo contiene la riduzione di 440 € dell'art. 16-ter c. 5-bis TUIR (art. 1 c. 4 L. 199/2025). Riduce solo gli oneri al 19%, le donazioni ai partiti e i premi per calamità. Il motore non li calcola: non riduce quindi le detrazioni degli artt. 12 e 13 né l'ulteriore detrazione.
+Non sono pagabili i valori non letti dall'esecuzione: le fasce di straordinario oltre una soglia di ore, condizionate o pagate per ora o turno, i percorsi di apprendistato, detrazioni art. 15 e blocco `sterilizzazione_detrazioni`. Quest'ultimo contiene la riduzione di 440 € dell'art. 16-ter c. 5-bis TUIR (art. 1 c. 4 L. 199/2025). Riduce solo gli oneri al 19%, le donazioni ai partiti e i premi per calamità. Il motore non li calcola: non riduce quindi le detrazioni degli artt. 12 e 13 né l'ulteriore detrazione.
 
 ### Il record di provenienza { #the-provenance-record }
 
@@ -102,7 +107,7 @@ Loader e controllo dello schema rifiutano `derived` o `verified` se:
 
 Per `verified` occorrono nome e data del revisore. In `verified_by` una persona è indicata per ruolo (`maintainer`), un modello AI per identificatore (`claude-opus-5-5`). Nei CCNL `extraction.review_id` collega anche la voce del [registro di revisione](../contributing/quality-and-review.md#review-log). Il solo `extraction.verification_status: "verified"` o una voce del registro non identifica chi ha controllato quale valore: quei record restano `derived`.
 
-Un blocco di legge comune ai settori sta in un file annuale separato con insieme di regole `official_primary`, non nei file settoriali `estimated`. La somma esente dell'art. 1 cc. 4-5 L. 207/2024 (`tax_credit/somma_esente/<year>.json`, insieme `tax/<year>/somma-esente`) è `derived`: il record cita i due commi della Gazzetta Ufficiale e `transformation` spiega le fasce. Il loader la unisce alle regole di ogni settore; una copia nel file settoriale impedisce il caricamento. Aliquote IRPEF, detrazione art. 13 e altri crediti restano `assumed` nei file settoriali finché non viene citato il testo nello stesso modo.
+Un blocco di legge comune ai settori sta in un file annuale separato con insieme di regole `official_primary`, non nei file settoriali, che possono essere `estimated`. La somma esente dell'art. 1 cc. 4-5 L. 207/2024 (`tax_credit/somma_esente/<year>.json`, insieme `tax/<year>/somma-esente`) è `verified` nel 2026 e `assumed` nella copia provvisoria del 2027. Il record cita i due commi della Gazzetta Ufficiale e `transformation` spiega le fasce. Il loader la unisce alle regole di ogni settore; una copia nel file settoriale impedisce il caricamento. Nei file del 2027 aliquote IRPEF, detrazione art. 13 e altri crediti restano `assumed` finché non viene citato il testo nello stesso modo.
 
 `scripts/provenance/assign.py` assegna gli stati in base ai record esistenti e riempie i blocchi fiscali dalle citazioni nelle note e nella fonte dell'insieme di regole. Se mancano, usa i docstring del modello di regola e lo dichiara in `transformation`. Puoi rieseguirlo senza cambiare il risultato; ricalcola gli hash dei file modificati.
 
@@ -121,7 +126,7 @@ Generati dal bundle con `scripts/documentation/trust_count/generate.py`; la CI f
 
 <!-- /trust:provenance-table -->
 
-Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing`, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> riguardano soglie dei ratei delle mensilità aggiuntive la cui clausola firmata non è nel bundle. `assumed` include tutte le regole degli insiemi `source_type: "estimated"` (file settoriali 2026 per imposte e INPS e alcuni CCNL), valori CCNL estratti dall'AI (incluse <!-- trust:accrual-assumed -->0<!-- /trust:accrual-assumed --> soglie di ratei lette da testi firmati, con articolo e citazione), mensilità aggiuntive senza clausola individuata, proxy INPS dell'edilizia, valore provvisorio per apprendisti PA, esenzione PA sul tempo determinato e tabella delle addizionali regionali. `python scripts/provenance/check.py --rules` stampa gli stessi conteggi.
+Delle <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> regole `missing`, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> riguardano soglie dei ratei delle mensilità aggiuntive la cui clausola firmata non è nel bundle. Oggi le regole `assumed` sono blocchi fiscali e contributivi dei file del 2027, provvisori (`source_type: "estimated"`): aliquote e detrazioni, contributi INPS, retribuzione variabile e addizionali. Le soglie dei ratei `assumed` sono <!-- trust:accrual-assumed -->0<!-- /trust:accrual-assumed -->. `python scripts/provenance/check.py --rules` stampa gli stessi conteggi.
 
 ### Leggere la provenienza { #reading-provenance }
 

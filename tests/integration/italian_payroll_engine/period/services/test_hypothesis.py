@@ -52,61 +52,53 @@ def _req(
     )
 
 
-class TestPeriodNonNegativity:
-    """Gross and net are non-negative for any valid level and month."""
-
-    @given(level_code=_LEVELS, month=_MONTHS)
-    @settings(max_examples=36)
-    def test_gross_non_negative(self, level_code: str, month: int) -> None:
-        """period_gross is >= 0 for every level and month combination."""
-        result = calculate_period(
-            _req(level_code=level_code, month=month),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert result.period_gross >= Decimal(0)
-
-    @given(level_code=_LEVELS, month=_MONTHS)
-    @settings(max_examples=36)
-    def test_net_non_negative(self, level_code: str, month: int) -> None:
-        """period_net is >= 0 for every level and month combination."""
-        result = calculate_period(
-            _req(level_code=level_code, month=month),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert result.period_net >= Decimal(0)
+@given(level_code=_LEVELS, month=_MONTHS)
+@settings(max_examples=36)
+def test_gross_non_negative(level_code: str, month: int) -> None:
+    """period_gross is >= 0 for every level and month combination."""
+    result = calculate_period(
+        _req(level_code=level_code, month=month),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert result.period_gross >= Decimal(0)
 
 
-class TestPeriodDeterminism:
-    """calculate_period is deterministic for identical inputs."""
-
-    @given(level_code=_LEVELS, month=_MONTHS)
-    @settings(max_examples=36)
-    def test_period_is_deterministic(self, level_code: str, month: int) -> None:
-        """Two calls with identical inputs produce identical results."""
-        req = _req(level_code=level_code, month=month)
-        first = calculate_period(
-            req, repo=bundled_repository(), resolver=bundled_policies()
-        )
-        second = calculate_period(
-            req, repo=bundled_repository(), resolver=bundled_policies()
-        )
-        assert first.period_gross == second.period_gross
-        assert first.period_net == second.period_net
-        assert first.closing_state == second.closing_state
+@given(level_code=_LEVELS, month=_MONTHS)
+@settings(max_examples=36)
+def test_net_non_negative(level_code: str, month: int) -> None:
+    """period_net is >= 0 for every level and month combination."""
+    result = calculate_period(
+        _req(level_code=level_code, month=month),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert result.period_net >= Decimal(0)
 
 
-class TestNetLeGross:
-    """period_net <= period_gross for any valid level and month."""
+@given(level_code=_LEVELS, month=_MONTHS)
+@settings(max_examples=36)
+def test_period_is_deterministic(level_code: str, month: int) -> None:
+    """Two calls with identical inputs produce identical results."""
+    req = _req(level_code=level_code, month=month)
+    first = calculate_period(
+        req, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    second = calculate_period(
+        req, repo=bundled_repository(), resolver=bundled_policies()
+    )
+    assert first.period_gross == second.period_gross
+    assert first.period_net == second.period_net
+    assert first.closing_state == second.closing_state
 
-    @given(level_code=_LEVELS, month=_MONTHS)
-    @settings(max_examples=36)
-    def test_net_le_gross(self, level_code: str, month: int) -> None:
-        """Net pay is always <= gross pay (deductions and taxes reduce take-home)."""
-        result = calculate_period(
-            _req(level_code=level_code, month=month),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert result.period_net <= result.period_gross
+
+@given(level_code=_LEVELS, month=_MONTHS)
+@settings(max_examples=36)
+def test_net_le_gross(level_code: str, month: int) -> None:
+    """Net pay is always <= gross pay (deductions and taxes reduce take-home)."""
+    result = calculate_period(
+        _req(level_code=level_code, month=month),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert result.period_net <= result.period_gross

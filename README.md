@@ -1,7 +1,8 @@
 # italian-payroll-engine
 
-Italian payroll from versioned CCNL and tax rules: gross, net and employer
-cost, each amount traced to the clause or law it comes from.
+Italian payroll from versioned rules: gross, net and employer cost, each amount
+traced to the clause or law it comes from. The rules are tax law and the CCNL,
+the national collective labour agreement of each trade.
 
 > **Alpha.** The API may change between minor versions. Check amounts
 > against official sources or a payroll professional.

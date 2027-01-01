@@ -1,6 +1,6 @@
 # Fiducia { #trust }
 
-Qui trovi come valutare un risultato prima di usare un totale. Verifica a parte le prove del ruleset.
+Qui trovi come valutare un risultato prima di usare un totale. Controlla a parte le prove del contratto usato: il suo insieme di regole (ruleset).
 
 - [Leggere un risultato](reading-a-result.md): `is_payable`, blocchi, decisioni, assi di garanzia, modalità simulazione e operativa.
 - [Decisioni e versioni](decisions.md): importi contabilizzati; [provenienza](provenance.md): fonti delle regole.

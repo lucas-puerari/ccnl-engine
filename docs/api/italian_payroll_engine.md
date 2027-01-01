@@ -60,7 +60,7 @@ Per garanzie, blocchi, decisioni e report delle funzioni leggi [`italian_payroll
 
 ::: italian_payroll_engine.TaxYearResult
 
-Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`. Un pagamento già chiuso nello stato iniziale, per un piano ripreso o ritentato o per dicembre dell'anno precedente pagato tardi, è garantito dal risultato della chiamata che lo ha calcolato. Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_production`.
+Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`. Un pagamento già chiuso nello stato iniziale, per un piano ripreso o ritentato o per dicembre dell'anno precedente pagato tardi, è garantito dal risultato della chiamata che lo ha calcolato. Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_verified`.
 
 `annual_gross`, `annual_net` e `annual_employer_cost` sommano solo `coverage.assessed`, mai i progressivi dello stato iniziale. `coverage.closed` elenca pagamenti già chiusi, `coverage.uncovered` esecuzioni non coperte dal bundle. `coverage.is_partial` è `True` se uno dei due non è vuoto o non è stato calcolato nulla: riprendendo un piano dopo maggio i totali partono da giugno.
 

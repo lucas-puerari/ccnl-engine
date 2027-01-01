@@ -40,7 +40,7 @@ Il contratto individuale non può ridurre il minimo fissato dal CCNL. Il motore 
 
 ## Indennità storiche { #3-historical-allowances-indennità-storiche }
 
-La contingenza è un adeguamento al costo della vita congelato nel 1993. L’EDR (Elemento Distinto della Retribuzione) è una somma storica di 10,33 € mensili. Il terzo elemento dipende dal contratto. Se il CCNL ha incluso contingenza ed EDR nel minimo, il motore non le aggiunge di nuovo.
+La contingenza adeguava la paga al costo della vita. La legge sull’adeguamento automatico è stata prorogata fino al 31 dicembre 1991 (L. 191/1990 art. 1). Oggi è un importo fisso: diversi contratti lo indicano congelato dal 1° novembre 1991. L’EDR (Elemento Distinto della Retribuzione) è una somma storica di 10,33 € mensili. Il terzo elemento dipende dal contratto. Se il CCNL ha incluso contingenza ed EDR nel minimo, il motore non le aggiunge di nuovo.
 
 ## Scatti di anzianità { #4-seniority-increments-scatti-di-anzianità }
 
@@ -52,7 +52,7 @@ Gli scatti aumentano la paga per anni di servizio presso l’azienda, non per et
 
 `parameters.additional_months` indica quanto spetta per un anno intero, non il numero di cedolini. Per esempio, con 13,5 mensilità equivalenti hai 12 mesi ordinari, una tredicesima intera e mezza quattordicesima: 14 cedolini e 14 scadenze previste dal calendario. Il motore non ammette una tredicesima parziale (valore strettamente tra 12 e 13).
 
-Il motore proietta l’IRPEF sulle scadenze del `WithholdingSchedule`, usando anche la frazione di mensilità aggiuntiva. L’ultima scadenza fa il conguaglio. Un rapporto più breve genera solo le esecuzioni dei mesi interessati. L’aggiuntiva ha una propria esecuzione se il rapporto copre il mese in cui si paga. Le trattenute seguono i pagamenti effettivi dell’anno fiscale.
+Una **esecuzione** è il calcolo di un cedolino. Per trattenere l’IRPEF, il motore stima il reddito dell’anno sulle scadenze di pagamento (`WithholdingSchedule`), compresa la frazione di mensilità aggiuntiva. All’ultima scadenza fa il **conguaglio**, cioè il ricalcolo dell’imposta di tutto l’anno. Un rapporto più breve genera solo le esecuzioni dei mesi interessati. La mensilità aggiuntiva ha una propria esecuzione se il rapporto copre il mese in cui si paga. Le trattenute seguono i pagamenti effettivi dell’anno fiscale.
 
 Di norma matura un dodicesimo per ogni mese utile con almeno 15 giorni utili nella finestra. Controlla [le regole di maturazione](../engine/extra-month-accrual.md) e le eccezioni del tuo CCNL. Alla cessazione il motore paga i ratei non ancora corrisposti nell’ultima esecuzione ordinaria.
 
@@ -78,7 +78,7 @@ Il tempo determinato può cambiare i contributi del datore. Vedi [Maggiorazione 
 
 ### Contributi percentuali { #percentage-based-all-sectors-except-domestic-work }
 
-Le aliquote del lavoratore e del datore dipendono da settore, organico e tipo di rapporto. Il [massimale IVS](../engine/contribution-ivs.md) limita l’imponibile pensionistico quando si applica. Per i dipendenti pubblici vedi [Contributi del pubblico impiego](public-contributions.md).
+Le aliquote del lavoratore e del datore dipendono da settore, organico e tipo di rapporto. Quando si applica, il [massimale IVS](../engine/contribution-ivs.md) limita la paga su cui si versano i contributi per la pensione (IVS: invalidità, vecchiaia e superstiti). Per i dipendenti pubblici vedi [Contributi del pubblico impiego](public-contributions.md).
 
 ### Lavoro domestico { #flat-hourly-rate-domestic-work }
 
@@ -86,13 +86,13 @@ I [contributi domestici](../engine/domestic-work.md) sono fissi per ora, per fas
 
 ### Imponibile contributivo { #contribution-base }
 
-La base INPS comprende le voci del lordo e gli eventi soggetti a contributi. Il bundle non ammette `contribution_relevant = false` per un’indennità fissa del contratto. Può invece escluderla dalla base TFR con `tfr_relevant = false`. L’esclusione vale anche per le basi derivate dal TFR, come previdenza complementare e fine servizio pubblico.
+L’imponibile è la cifra su cui si calcolano i contributi. La base INPS comprende le voci del lordo e gli eventi soggetti a contributi. Il bundle non ammette `contribution_relevant = false` per un’indennità fissa del contratto. Può invece escluderla dalla base TFR con `tfr_relevant = false`. L’esclusione vale anche per le basi derivate dal TFR, come previdenza complementare e fine servizio pubblico.
 
 ## Imposte { #10-irpef-and-surcharges }
 
 ### IRPEF { #irpef }
 
-L’[IRPEF](../engine/fiscal.md) usa scaglioni sull’imponibile: si parte dal lordo meno i contributi del lavoratore. Le [detrazioni e i crediti](../engine/tax-credits.md) seguono le regole dell’anno fiscale. Il trattamento integrativo non spetta automaticamente a chi è sotto 28.000 €.
+L’[IRPEF](../engine/fiscal.md), l’imposta sul reddito delle persone, usa scaglioni sull’imponibile: si parte dal lordo meno i contributi del lavoratore. Le [detrazioni e i crediti](../engine/tax-credits.md) seguono le regole dell’anno fiscale. Il trattamento integrativo non spetta automaticamente a chi è sotto 28.000 €.
 
 ### Addizionale regionale { #addizionale-regionale }
 
@@ -104,11 +104,11 @@ Il comune di domicilio fiscale stabilisce la propria addizionale. Identificalo c
 
 ### Eccezione per il lavoro domestico { #domestic-work-exception }
 
-Il datore domestico non è sostituto d’imposta. Non trattiene IRPEF né addizionali e non eroga trattamento integrativo, somma esente o ulteriore detrazione. Il lavoratore dichiara il reddito e paga direttamente. Vedi [Lavoro domestico](../engine/domestic-work.md).
+Il datore domestico non è sostituto d’imposta, cioè non trattiene e versa le imposte per il lavoratore. Non trattiene IRPEF né addizionali e non eroga trattamento integrativo, somma esente o ulteriore detrazione. Il lavoratore dichiara il reddito e paga direttamente. Vedi [Lavoro domestico](../engine/domestic-work.md).
 
 ## Trattamento di fine rapporto { #11-tfr-trattamento-di-fine-rapporto }
 
-La [quota TFR](../engine/pay-components-tfr.md#tfr) matura sulla retribuzione rilevante divisa per 13,5. Dove si applica, il motore sottrae fino a capienza lo 0,50% già compreso nell’IVS del datore. Usa l’imponibile IVS, anche per voci fuori dalla base TFR. Non lo sottrae per apprendisti, PA senza FPLD, lavoro domestico e aliquote contrattuali superiori alla quota di legge. Una quota solo arrotondata, come il 7,40% negli ortofrutticoli, non esclude la sottrazione.
+Il TFR è la somma che si accumula durante il rapporto. La [quota TFR](../engine/pay-components-tfr.md#tfr) matura sulla retribuzione rilevante divisa per 13,5. Dove si applica, il motore sottrae fino a capienza lo 0,50% già compreso nell’IVS del datore. Usa l’imponibile IVS, anche per voci fuori dalla base TFR. Non lo sottrae per apprendisti, PA senza FPLD, lavoro domestico e aliquote contrattuali superiori alla quota di legge. Una quota solo arrotondata, come il 7,40% negli ortofrutticoli, non esclude la sottrazione.
 
 Indica `Employment.tfr_treasury_fund` quando il datore deve versare la quota non destinata alla previdenza complementare al [Fondo Tesoreria](../engine/pay-components-tfr.md#fondo-tesoreria). Non dedurlo dall’organico del singolo cedolino. Vedi [Rivalutazione e imposta sul fondo](../engine/pay-components-tfr-revaluation.md) per il fondo degli anni precedenti.
 
