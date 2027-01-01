@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -9,7 +10,10 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
@@ -29,7 +33,6 @@ from tests.knowledge.italian_payroll_engine.variable_pay import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
-    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _COOPERATIVE = load_ccnl("alimentaristi-cooperative-e016")
@@ -81,6 +84,41 @@ def test_each_institute_reads_its_window(
     for level, amount in (("4", level_4), ("OV1", sales_operator)):
         request = _request(level, _ALL)
         assert window_amount(_COMMERCIO, request, window) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("window", "field"),
+    [
+        (Window.THIRTEENTH, "year_average"),
+        (Window.FOURTEENTH, "year_average"),
+        (Window.LEAVE, "year_average"),
+        (Window.NOTICE, None),
+        (Window.OVERTIME, None),
+        (Window.OTHER, None),
+    ],
+)
+def test_only_the_producers_floor_institutes_read_the_annual_average(
+    window: Window, field: str | None
+) -> None:
+    """ASSIV art. 34: annual commissions cover the extra months and ferie, not every institute."""
+    slug = "vigilanza-privata-assiv"
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 12),
+        payment_date=date(2026, 12, 18),
+        ccnl_id=slug,
+        level_code="4",
+        roles=frozenset({"produttore_esattore"}),
+        commission=CommissionFacts(
+            year_average=Decimal(1700), twelve_month_average=Decimal(650)
+        ),
+    )
+    ccnl = load_ccnl(slug)
+
+    assert field_of(ccnl, request, window) == field
+    assert window_amount(ccnl, request, window) == (
+        Decimal(1700) if field else Decimal(0)
+    )
 
 
 def test_an_unstated_average_is_none_and_no_commissions_zero() -> None:
