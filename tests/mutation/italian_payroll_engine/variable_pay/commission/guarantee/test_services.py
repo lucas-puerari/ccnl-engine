@@ -19,6 +19,22 @@ from tests.mutation.italian_payroll_engine.variable_pay.commission.guarantee.tes
 )
 
 
+def test_the_top_up_description_identifies_the_commission_minimum() -> None:
+    """The allowance labels the shortfall as the minimum for commission staff."""
+    paid = with_commission_guarantee(
+        _COMMERCIO,
+        "OV1",
+        _MARCH,
+        Decimal(1187),
+        Decimal("58.35"),
+        Decimal(1),
+        regular=True,
+    ).level_by_code("OV1")
+    (top_up,) = [a for a in paid.fixed_allowances if a.code == COMMISSION_GUARANTEE]
+
+    assert top_up.description == "minimum of the staff paid by commission"
+
+
 def test_a_one_euro_shortfall_is_paid() -> None:
     """The minimum of 1246.35 less 1187 and 58.35 still leaves 1.00 due."""
     _, top_up = _paid(Decimal(1187), "58.35")
