@@ -1824,6 +1824,17 @@
     },
     {
       "id": "solidarity_fund",
+      "variant": "employer_extraordinary_contribution",
+      "clause": "Annex 10 art. 6 cc. 3, 3-bis",
+      "text": 5,
+      "page": 322,
+      "quote": "il cui ammontare è determinato dal Comitato amministratore",
+      "requirement_ids": [
+        "solidarity_fund_employer_extraordinary_contribution"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
       "variant": "generational_part_time",
       "clause": "Art. 35 comma 28",
       "text": 0,
@@ -3209,6 +3220,17 @@
       ]
     },
     {
+      "id": "solidarity_fund",
+      "variant": "ordinary_intervention_above_fund_ceiling",
+      "clause": "Annex 10 art. 9 c. 5",
+      "text": 5,
+      "page": 325,
+      "quote": "la differenza di erogazione resta a carico del datore di lavoro",
+      "requirement_ids": [
+        "solidarity_fund_ordinary_intervention_above_fund_ceiling"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "entry_pay_foc_2019",
       "clause": "Art. 50 transition cc. 1-3 and Annex 2 p. 293",
@@ -3415,7 +3437,7 @@
     {
       "institute": "fund_ordinary_suspension_payment",
       "clause": "Renewal Art. 6, fund Art. 5(1)(a)(2)",
-      "reason": "The solidarity fund, rather than employer payroll, administers ordinary income-support payments; employer contributions have separate census rows. Confirm disbursement channel before including as wage.",
+      "reason": "Excludes only direct Fund/INPS disbursements. Employer advances are covered by solidarity_fund_ordinary_income_support (Annex 10 art. 10 c. 2); art. 9 c. 5, p. 325, leaves the difference above the aggregate fund ceiling to the employer under INPS procedures, not to the Fund.",
       "text": 3,
       "page": 12,
       "quote": "Il Fondo provvede, nell'ambito dei processi di cui all'art. 2:"

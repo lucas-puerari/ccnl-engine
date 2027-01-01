@@ -3466,6 +3466,23 @@
       "remediation": "Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost."
     },
     {
+      "id": "solidarity_fund_employer_extraordinary_contribution",
+      "institute": "solidarity_fund",
+      "variant": "employer_extraordinary_contribution",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 6 cc. 3, 3-bis, signed PDF p. 322"
+      },
+      "discriminant": "employer_extraordinary_contribution",
+      "rule": "ccnl/bancari-abi:solidarity_fund",
+      "calculation": "bilateral_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_solidarity_text.py::test_extraordinary_contributions_use_the_committee_amounts"
+      ],
+      "remediation": "Annex 10 art. 6 cc. 3, 3-bis, signed PDF p. 322: “il cui ammontare è determinato dal Comitato amministratore”. Submit the Committee’s certified amount as BilateralFundEvent.employer_amount with zero employee_amount when accounted for in the run. The decision covers the extraordinary or integrative cheque and correlated contributions, or the coverage required for eligible generational part-time. No national rate or Committee decision is inferred."
+    },
+    {
       "id": "solidarity_fund_employer_ordinary_contribution",
       "institute": "solidarity_fund",
       "variant": "employer_ordinary_contribution",
@@ -3530,7 +3547,22 @@
         "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[2592.02-16-351.94]",
         "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[1600-10-301.31]"
       ],
-      "remediation": "Use one WageSupportEvent per month with employer-certified eligibility, reference pay, scheduled and unworked hours and the current deduction. Dated ceilings are sourced for 2026 only; work outside the fund claim and direct INPS payments are not calculated."
+      "remediation": "Use one WageSupportEvent per month with employer-certified eligibility, reference pay, scheduled and unworked hours and the current deduction. Dated ceilings are sourced for 2026 only; work outside the fund claim and direct INPS payments are not calculated. Annex 10 art. 9 c. 5, p. 325, separately allocates the excess over the firm/group ceiling to the employer, not the worker."
+    },
+    {
+      "id": "solidarity_fund_ordinary_intervention_above_fund_ceiling",
+      "institute": "solidarity_fund",
+      "variant": "ordinary_intervention_above_fund_ceiling",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 9 c. 5, signed PDF p. 325"
+      },
+      "discriminant": "ordinary_intervention_above_fund_ceiling",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Annex 10 art. 9 c. 5, signed PDF p. 325: “la differenza di erogazione resta a carico del datore di lavoro”. The ceiling in cc. 3–4 is on the enterprise/group’s aggregate ordinary intervention. This clause reallocates the excess to the employer under INPS settlement procedures; it neither reduces the individual Art. 10 benefit nor creates a second employee benefit. The individual advance is covered separately; this engine does not split or settle the firm’s aggregate INPS claim."
     },
     {
       "id": "study_leave_annual_20_hours",
