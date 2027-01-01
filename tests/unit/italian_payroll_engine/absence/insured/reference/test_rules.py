@@ -128,6 +128,16 @@ def test_the_wage_the_event_states_for_the_year() -> None:
         assert (_rates(rules), issues) == ([rate, D(0)], ())
 
 
+def test_a_wage_per_insured_day_is_read_as_a_daily_amount() -> None:
+    """1,300 / 26 = 50 for each day the INAIL pays; the bands stay as written."""
+    rule = _rules().model_copy(update={"reference_wage_per_insured_day": True})
+    terms = _terms("1300", _pay("1430", "260"))
+    rules, issues = on_february_wage(rule, terms, _EVENT, _YEAR)
+    assert rules is not None
+    assert (rules.reference_daily_wage, issues) == (D(50), ())
+    assert rules.integration_bands == rule.integration_bands
+
+
 def test_a_wage_not_known_is_that_of_the_month() -> None:
     """The contractual pay of the run, without the firm's, and it is asked for."""
     terms = _terms(None, _pay("1170", "130", firm="130"))
