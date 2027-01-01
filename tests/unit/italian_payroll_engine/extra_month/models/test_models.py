@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.compensation.models import AccrualComparison
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.days.rules import absence_days
@@ -81,11 +82,100 @@ class TestMonthAccrualRule:
         )
         assert current.at(date(2026, 3, 1)) == current
         assert current.at(date(2026, 2, 1)) == previous
+        oldest = MonthAccrualRule(min_days=5)
+        middle = MonthAccrualRule(
+            min_days=10, valid_from=date(2026, 2, 1), previous=oldest
+        )
+        latest = MonthAccrualRule(
+            min_days=20, valid_from=date(2026, 3, 1), previous=middle
+        )
+        assert latest.at(date(2026, 1, 1)) == oldest
+
+    def test_month_uses_rule_at_calendar_start(self) -> None:
+        """A change on February 2 does not apply to February."""
+        old = MonthAccrualRule(min_days=1)
+        rule = MonthAccrualRule(min_days=28, valid_from=date(2026, 2, 2), previous=old)
+        window = _THIRTEENTH.accrual_window(2026)
+        assert rule.qualifying_months(window, ended_on=date(2026, 2, 1)) == 2
+
+    def test_day_based_counts_only_full_month(self) -> None:
+        """A day-based rule counts a full month, not its threshold."""
+        rule = MonthAccrualRule(comparison=AccrualComparison.DAYS_360)
+        assert not rule.counts(15, 31)
+        assert rule.counts(31, 31)
 
     def test_one_day_is_a_partial_month(self) -> None:
         """One employed day is neither a full month nor an empty month."""
         window = _THIRTEENTH.accrual_window(2026)
         assert partial_months(window, ended_on=date(2026, 1, 1)) == 1
+
+
+class TestDayAccrual:
+    """Day-based accrual across partial months and rule changes."""
+
+    def test_day_units_continue_after_threshold_rule(self) -> None:
+        """An earlier threshold rule does not stop later day accrual."""
+        old = MonthAccrualRule()
+        rule = MonthAccrualRule(
+            comparison=AccrualComparison.DAYS_360,
+            valid_from=date(2026, 2, 1),
+            previous=old,
+        )
+        window = _THIRTEENTH.accrual_window(2026)
+        assert rule.day_units(window, ended_on=date(2026, 2, 15)) == Decimal(15) / 30
+
+    def test_deducted_absence_reduces_twenty_sixths(self) -> None:
+        """A full February less one working day earns 25/26."""
+        rule = MonthAccrualRule(
+            comparison=AccrualComparison.WORKING_DAYS_26, unpaid_deducted=True
+        )
+        window = AccrualWindow(
+            nominal_start=date(2026, 2, 1),
+            start=date(2026, 2, 1),
+            end=date(2027, 1, 31),
+        )
+        assert (
+            rule.day_units(
+                window,
+                ended_on=date(2026, 2, 28),
+                non_accruing_days=frozenset({date(2026, 2, 2)}),
+            )
+            == Decimal(25) / 26
+        )
+
+    def test_one_day_accrues_in_thirtieths(self) -> None:
+        """One partial calendar day earns one thirtieth of a month."""
+        rule = MonthAccrualRule(comparison=AccrualComparison.DAYS_360)
+        window = _THIRTEENTH.accrual_window(2026)
+        assert rule.day_units(window, ended_on=date(2026, 1, 1)) == Decimal(1) / 30
+
+    def test_cumulated_days_exclude_absence_at_threshold(self) -> None:
+        """Fifteen employed days minus one absent day do not earn a rateo."""
+        rule = MonthAccrualRule(comparison=AccrualComparison.CUMULATED_FRACTIONS)
+        window = _THIRTEENTH.accrual_window(2026)
+        assert rule.day_units(
+            window,
+            ended_on=date(2026, 1, 15),
+            non_accruing_days=frozenset({date(2026, 1, 2)}),
+        ) == Decimal(0)
+
+    def test_cumulated_single_day_contributes_to_threshold(self) -> None:
+        """One January day plus fourteen February days earn one rateo."""
+        rule = MonthAccrualRule(comparison=AccrualComparison.CUMULATED_FRACTIONS)
+        window = AccrualWindow(
+            nominal_start=date(2026, 1, 1),
+            start=date(2026, 1, 31),
+            end=date(2026, 12, 31),
+        )
+        assert rule.day_units(window, ended_on=date(2026, 2, 14)) == Decimal(1)
+
+    def test_either_rule_does_not_add_a_phantom_day(self) -> None:
+        """Fourteen January days earn twelve working days over 26, not one."""
+        rule = MonthAccrualRule(
+            comparison=AccrualComparison.WORKING_DAYS_26_OR_CUMULATED
+        )
+        window = _THIRTEENTH.accrual_window(2026)
+        assert rule.day_units(window, ended_on=date(2026, 1, 14)) == Decimal(12) / 26
 
     def test_fraction_of_month_at_termination(self) -> None:
         """Ended 14 June: June has 14 days and does not count; Jan-May do."""
