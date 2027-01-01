@@ -15,7 +15,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
 from italian_payroll_engine.events import CallBackEvent
 from italian_payroll_engine.ledger.models import AccountKind
@@ -23,6 +23,7 @@ from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.policies import (
     PolicyContext,
     PolicyResolver,
+    _Rule,
 )
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.period.step.input.terms.services import (
@@ -59,19 +60,53 @@ def _ctx(
 
 
 @pytest.mark.parametrize(
-    "ccnl_id", [None, "commercio-confcommercio"], ids=["no-ccnl", "no-clause"]
+    ("ccnl_id", "event_date", "error", "message"),
+    [
+        pytest.param(None, _DAY, InvalidInputError, "no rule for a call", id="no-ccnl"),
+        pytest.param(
+            "commercio-confcommercio",
+            _DAY,
+            InvalidInputError,
+            "no rule for a call",
+            id="no-clause",
+        ),
+        pytest.param(
+            "edilizia-ance-impiegati",
+            date(2025, 1, 31),
+            MissingRuleError,
+            "no hourly divisor",
+            id="before-dated-hourly-divisor",
+        ),
+    ],
 )
-def test_a_ccnl_without_the_clause_refuses_the_call(ccnl_id: str | None) -> None:
-    """Nothing is paid in silence for a clause the CCNL does not have."""
-    ccnl = None if ccnl_id is None else load_ccnl(ccnl_id)
+def test_a_ccnl_without_the_clause_refuses_the_call(
+    ccnl_id: str | None,
+    event_date: date,
+    error: type[InvalidInputError | MissingRuleError],
+    message: str,
+) -> None:
+    """Refuse the call if either the clause or its hourly base is missing."""
+    if ccnl_id == "edilizia-ance-impiegati":
+        hourly = event_hourly_terms(run_context(ccnl_id, "3"))
+    else:
+        ccnl = None if ccnl_id is None else load_ccnl(ccnl_id)
+        hourly = HourlyTerms(ccnl=ccnl)
 
-    with pytest.raises(InvalidInputError, match="no rule for a call") as raised:
-        _handle_call_back(CallBackEvent(_DAY), _ctx(HourlyTerms(ccnl=ccnl)))
+    with pytest.raises(error, match=message) as raised:
+        _handle_call_back(CallBackEvent(event_date), _ctx(hourly))
 
-    assert (raised.value.field, raised.value.feature) == (
-        "CallBackEvent",
-        "overtime",
-    )
+    if isinstance(raised.value, InvalidInputError):
+        assert (raised.value.field, raised.value.feature) == (
+            "CallBackEvent",
+            "overtime",
+        )
+    else:
+        assert isinstance(raised.value, MissingRuleError)
+        assert raised.value.as_of == event_date
+        assert raised.value.feature == "overtime"
+        assert raised.value.remediation == (
+            "Pass CallBackEvent.event_date: the engine does not derive it here."
+        )
 
 
 @pytest.mark.parametrize(
@@ -100,6 +135,10 @@ def test_the_call_adds_its_hours_at_the_normal_pay(
         AccountKind.CASH_EARNINGS,
         Decimal(amount),
     )
+    assert intent.entry_id == "cash_ev1_call_back"
+    assert intent.source_item_id == item.item_id
+    assert intent.pay_item_kind == "overtime_earning"
+    assert intent.policy_decision_id == "it/earning/supplement"
     assert (effect.inps_delta, effect.irpef_delta, effect.tfr_delta) == (
         Decimal(amount),
         Decimal(amount),
@@ -116,3 +155,32 @@ def test_the_call_adds_its_hours_at_the_normal_pay(
     )
     assert decision.rule == terms.rule_of("work_rules.call_back")
     assert decision.rule_version == terms.version
+    assert decision.source is not None
+    assert decision.source.section == "Art. 54 Lavoro straordinario, notturno e festivo"
+
+
+def test_call_back_enters_only_the_bases_selected_by_policy() -> None:
+    """With a TFR-only policy the two daytime hours add 22.91 only to TFR."""
+    terms = event_hourly_terms(run_context("edilizia-ance-impiegati", "3"))
+    resolver = PolicyResolver([
+        _Rule(
+            policy_id="call-back-tfr-only",
+            policy_version="1",
+            kinds=("overtime_earning",),
+            effective_from=date(2026, 1, 1),
+            effective_until=None,
+            tax="exempt",
+            contribution="excluded",
+            tfr="included",
+            cost="employee_cash",
+            legal_basis="Synthetic call-back policy",
+        )
+    ])
+
+    effect = _handle_call_back(CallBackEvent(_DAY), _ctx(terms, resolver))
+
+    assert (effect.inps_delta, effect.irpef_delta, effect.tfr_delta) == (
+        Decimal(0),
+        Decimal(0),
+        Decimal("22.91"),
+    )
