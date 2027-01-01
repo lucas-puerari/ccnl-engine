@@ -279,23 +279,31 @@ def test_assoced_vouchers_value_each_employed_eligible_day(
 
 
 @pytest.mark.parametrize(
-    ("headcount", "days", "blocks"),
-    [(10, None, False), (11, None, True), (11, 0, False)],
+    ("headcount", "days", "blocks", "extra_month"),
+    [
+        (10, None, False, False),
+        (11, None, True, False),
+        (11, 0, False, False),
+        (11, None, False, True),
+    ],
 )
 def test_only_an_eligible_run_needs_an_unknown_day_count(
     headcount: int,
     days: int | None,
     *,
     blocks: bool,
+    extra_month: bool,
 ) -> None:
     """No inferred vouchers: zero is a known count; an eligible unknown blocks."""
-    ctx = _voucher_context(days, headcount=headcount)
+    ctx = _voucher_context(days, headcount=headcount, extra_month=extra_month)
     assert meal_benefit(ctx) == ()
     assert meal_benefit_decisions(ctx) == ()
     issue = meal_benefit_issue(ctx)
     if blocks:
         assert issue is not None
         assert issue.code == "meal_benefit_days_unknown"
+        assert issue.capability == "welfare"
+        assert issue.status is CalculationStatus.INCOMPLETE
         assert issue.fact == "meal_benefit_days"
         assert issue.blocks
         assert "including zero when none are due" in issue.message
