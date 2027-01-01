@@ -77,7 +77,7 @@ tests/
 │   ├── demo/
 │   └── scripts/
 └── mutation/
-    └── italian_payroll_engine/   tests written to notice a change of the code
+    └── italian_payroll_engine/   one module, with the contract data or the payroll run it needs
 ```
 
 - Ogni categoria contiene al massimo le radici specchio `italian_payroll_engine`, `demo` e `scripts`. Non creare quelle assenti.

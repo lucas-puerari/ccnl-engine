@@ -19,17 +19,31 @@ tests/
 │   ├── demo/
 │   └── scripts/       tooling and the static rules of the repository
 └── mutation/
-    └── italian_payroll_engine/   tests written to notice a change of the code
+    └── italian_payroll_engine/   one module with the contract data or the payroll run it needs
 ```
 
-A unit test and a mutation campaign are two different things: the first
-checks a function, the second changes the code of every module on purpose and
-counts how many changes a test notices. mutmut counts the tests of `mutation/`
-and of `unit/`, each where it belongs; those of `integration/` and
-`knowledge/` are too slow to run for every change. A test written because a
-change went unnoticed goes to `mutation/`, next to where its module mirrors;
-`make check` runs it with the rest of the suite. Where a unit and a wiring or oracle test of one module would share a
+A test goes where its content says, never where the reason it was written
+would put it:
+
+- `unit/`: one module, values built by hand, no bundled contract and no
+  payroll run;
+- `mutation/`: one module with whatever it needs, contract data or a whole
+  payroll run, as long as it is fast enough to repeat for every mutant. The
+  tests of one pure function already there stay there;
+- `integration/`: modules working together, the public API, the scripts;
+- `knowledge/`: a result checked against an independent source.
+
+The mutation campaign is a measure, not a kind of test: it changes the code of
+every module on purpose and counts the changes that the tests of `unit/` and
+`mutation/` notice. Those of `integration/` and `knowledge/` are too slow to
+run for every change.
+
+A behaviour of a module is asserted once. Look in `unit/` and in `mutation/`
+before adding a test, and extend the file that is there. Invalid inputs of one
+module are one parametrised table: the input, the field and the message of the
+error. Where a unit and a wiring or oracle test of one module would share a
 name, the second takes the suffix `_wiring` or `_oracle`.
+
 A mutant meets first the tests in the folder that mirrors its module, and the
 others only when they all pass (`scripts/quality/mutation/run.py`): a test next
 to the module it checks makes the campaign faster.
@@ -77,6 +91,7 @@ what it alone can show.
 | Category | Owns |
 |---|---|
 | unit | formula, value object, local boundary |
+| mutation | the same, for a module that needs contract data or a payroll run |
 | integration, below a mirror root directory | wiring, loaders, pipeline, state transitions |
 | integration, root of `italian_payroll_engine/` | contract and shape visible to the consumer |
 | integration, `scripts/` | tooling and the static rules of the repository |
