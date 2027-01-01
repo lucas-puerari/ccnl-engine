@@ -31,8 +31,11 @@ def test_no_increase_without_both_conditions(
 ) -> None:
     """The amount is unchanged without a harsh site or a configured increase."""
     event = TravelAllowanceEvent(
-        date(2026, 3, 2), days=1, outside_municipality=True,
-        meals_lodging="none", harsh_site=harsh_site,
+        date(2026, 3, 2),
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        harsh_site=harsh_site,
     )
     quotas = TravelQuotas(meal=_SERIES, overnight=_SERIES, harsh_site_increase=increase)
 
