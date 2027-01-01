@@ -29,11 +29,27 @@ from __future__ import annotations
 
 from dataclasses import replace
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine import CompetenceYearPlan, Employment, InvalidInputError
+from italian_payroll_engine.contribution.rate.models import EndOfServiceRates
+from italian_payroll_engine.contribution.results import (
+    ContributionBreakdown,
+    ContributionComponent,
+)
+from italian_payroll_engine.end_of_service.services import (
+    LIFE_INSURANCE_UNKNOWN,
+    end_of_service_employee_rate,
+    end_of_service_issue,
+    life_insurance_issue,
+    with_enam,
+    with_end_of_service,
+    with_life_insurance,
+    with_public_credit,
+)
 from italian_payroll_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
@@ -54,6 +70,7 @@ from tests.knowledge.italian_payroll_engine.support import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.amount.types import _AmountsInput
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -219,3 +236,111 @@ def test_regimes_the_employment_cannot_have(employment: Employment) -> None:
     """The TFS of a fixed term or of a fund member, any regime off the PA."""
     with pytest.raises(InvalidInputError, match="public_end_of_service"):
         regular_period(employment=employment, current_year=employment_only())
+
+
+_ENPAS = EndOfServiceRates(
+    base_share=Decimal("0.8"),
+    tfs_employee_rate=Decimal("0.025"),
+    tfs_employer_rate=Decimal("0.071"),
+    tfr_employer_rate=Decimal("0.096"),
+    thirteenth=False,
+)
+_EMPTY = ContributionBreakdown(Decimal(0), Decimal(0), ())
+
+
+def _input(
+    *,
+    inps: object | None,
+    gross: Decimal = Decimal(1000),
+    **public: object,
+) -> _AmountsInput:
+    """Build the facts of a run the end-of-service functions read.
+
+    Returns:
+        A stand-in for the amounts input.
+    """
+    facts: dict[str, object] = {
+        "end_of_service": PublicEndOfService.TFS,
+        "tfr_only_pay": Decimal(0),
+        "tfr_only_lost": Decimal(0),
+        "life_insurance": None,
+        "enam_stipendio": None,
+        **public,
+    }
+    return cast(
+        "_AmountsInput",
+        SimpleNamespace(
+            rules=SimpleNamespace(inps=inps),
+            public=SimpleNamespace(**facts),
+            tfr_pay=gross,
+            monthly_gross=gross,
+            additional_month=False,
+        ),
+    )
+
+
+def test_a_run_without_inps_rules_has_no_public_contribution() -> None:
+    """Domestic work has no INPS table: no fund, credit, ASV or ENAM."""
+    inp = _input(inps=None)
+    assert end_of_service_issue(inp) is None
+    assert life_insurance_issue(inp) is None
+    assert end_of_service_employee_rate(inp) == 0
+    assert with_end_of_service(inp, _EMPTY) is _EMPTY
+    assert with_public_credit(inp, _EMPTY, Decimal(1000)) == (_EMPTY, Decimal(0))
+    assert with_life_insurance(inp, _EMPTY, Decimal(1000)) == (_EMPTY, Decimal(0))
+    assert with_enam(inp, _EMPTY) == (_EMPTY, Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("gross", "only", "rate"),
+    [
+        ("1000", "0", "0.02"),
+        ("1000", "200", "0.016"),
+        ("0", "0", "0.02"),
+        ("0", "200", "0.02"),
+    ],
+    ids=["whole-pay", "tfr-only-cash-pay", "nothing-paid", "no-gross"],
+)
+def test_the_worker_rate_on_the_gross(gross: str, only: str, rate: str) -> None:
+    """2.50% of 80% is 2%; with 200 of 1,000 outside the base, 1.6%."""
+    inp = _input(
+        inps=SimpleNamespace(end_of_service=_ENPAS),
+        gross=Decimal(gross),
+        tfr_only_pay=Decimal(only),
+    )
+    assert end_of_service_employee_rate(inp) == Decimal(rate)
+
+
+@pytest.mark.parametrize(
+    ("stated", "issue"),
+    [(None, LIFE_INSURANCE_UNKNOWN), (False, None), (True, None)],
+)
+def test_the_life_insurance_is_missing_only_when_unstated(
+    stated: bool | None, issue: object
+) -> None:
+    """A stated employer, owing it or not, raises no issue."""
+    inps = SimpleNamespace(public_life_insurance=object())
+    assert life_insurance_issue(_input(inps=inps, life_insurance=stated)) is issue
+
+
+def test_employee_components_go_before_the_employer_ones() -> None:
+    """The TFS shares join their own side of the breakdown."""
+    ordinary = tuple(
+        ContributionComponent(name, Decimal(1000), Decimal("0.1"), Decimal(100))
+        for name in ("ivs_employee", "ivs_employer")
+    )
+    breakdown = ContributionBreakdown(Decimal(100), Decimal(100), ordinary)
+    inp = _input(inps=SimpleNamespace(end_of_service=_ENPAS))
+
+    result = with_end_of_service(inp, breakdown)
+
+    assert [c.name for c in result.components] == [
+        "ivs_employee",
+        "tfs_employee",
+        "ivs_employer",
+        "tfs_employer",
+    ]
+    assert (result.employee, result.employer) == (
+        Decimal("120.00"),
+        Decimal("156.80"),
+    )
