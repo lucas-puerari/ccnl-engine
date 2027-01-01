@@ -13,7 +13,7 @@ from italian_payroll_engine.agreement.validity.rules import (
     TimeSeries,
     ValidityPeriod,
 )
-from italian_payroll_engine.fund.models import ContractualFundContribution
+from italian_payroll_engine.fund.models import ContractualFundContribution, EmployerFund
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
@@ -55,3 +55,33 @@ def test_negative_amount_rejected() -> None:
     """A negative monthly amount is a data-entry error."""
     with pytest.raises(ValidationError, match=r"monthly_by_level\[5\] must be >= 0"):
         _contribution("-1")
+
+
+def test_fund_rate_series_names_and_values() -> None:
+    """Each series is returned under its stable field name, including absent ones."""
+    rate = _series("0.01")
+    minimum = _series("0.02")
+    young = _series("0.03")
+    support = _series("0.04")
+    erc = _series("0.05")
+    monthly = _series("6")
+    fund = EmployerFund(
+        code="FUND",
+        description="Fund",
+        rate=rate,
+        employee_min_rate=minimum,
+        young_member_rate=young,
+        support_contract_rate=support,
+        erc_holder_rate=erc,
+        enrolled_monthly=monthly,
+    )
+
+    assert fund.rate_series() == (
+        ("rate", rate),
+        ("employee_min_rate", minimum),
+        ("young_member_rate", young),
+        ("pre_1996_rate", None),
+        ("support_contract_rate", support),
+        ("erc_holder_rate", erc),
+        ("enrolled_monthly", monthly),
+    )
