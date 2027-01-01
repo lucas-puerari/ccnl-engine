@@ -133,29 +133,52 @@ def test_patron_choice(
 
 
 @pytest.mark.parametrize(
-    ("start", "end", "patron", "choice", "extra", "listed", "expected"),
+    ("day", "rest", "patron", "choice", "extra", "listed", "sunday_paid", "expected"),
     [
-        (1, 1, None, None, False, True, True),
-        (31, 31, None, "holiday", False, True, True),
-        (2, 2, None, None, False, True, False),
-        (4, 4, None, None, False, True, False),
-        (31, 31, "01-31", None, False, True, False),
-        (31, 31, None, "permits", False, True, False),
-        (31, 31, None, None, True, True, False),
-        (31, 31, None, None, False, False, False),
+        (1, Weekday.THURSDAY, None, None, False, True, None, True),
+        (31, Weekday.THURSDAY, None, "holiday", False, True, None, True),
+        (2, Weekday.THURSDAY, None, None, False, True, None, False),
+        (4, Weekday.THURSDAY, None, None, False, True, None, False),
+        (31, Weekday.THURSDAY, "01-31", None, False, True, None, False),
+        (31, Weekday.THURSDAY, None, "permits", False, True, None, False),
+        (31, Weekday.THURSDAY, None, None, True, True, None, False),
+        (31, Weekday.THURSDAY, None, None, False, False, None, False),
+        pytest.param(
+            4,
+            Weekday.SUNDAY,
+            None,
+            None,
+            False,
+            True,
+            (),
+            False,
+            id="sunday-override-excludes-patron",
+        ),
+        pytest.param(
+            4,
+            Weekday.SUNDAY,
+            None,
+            None,
+            False,
+            True,
+            ("patron",),
+            True,
+            id="sunday-override-includes-patron",
+        ),
     ],
 )
 def test_patron_day(
-    start: int,
-    end: int,
+    day: int,
+    rest: Weekday,
     patron: str | None,
     choice: str | None,
     *,
     extra: bool,
     listed: bool,
+    sunday_paid: tuple[str, ...] | None,
     expected: bool,
 ) -> None:
-    """A potential paid patron day may lie on the last day of the month."""
+    """Report an unstated patron day only if the clause pays it during employment."""
     request = _req(1, slug=patron_cases._SLUG, level="C3")
     ctx = build_context(request, patron_cases._NoDefault(), bundled_policies())
     clause = clause_of(ctx)
@@ -166,17 +189,17 @@ def test_patron_day(
             "holidays": ("patron",) if listed else (),
             "on_rest_day": True,
             "on_saturday": True,
+            "sunday_paid": sunday_paid,
         }
     )
     ctx = _with_clause(ctx, clause)
+    employment_day = date(2026, 1, day)
     ctx = replace(
         ctx,
         request=replace(
             ctx.request,
-            weekly_rest_day=Weekday.THURSDAY,
-            employment_period=EmploymentPeriod(
-                date(2026, 1, start), date(2026, 1, end)
-            ),
+            weekly_rest_day=rest,
+            employment_period=EmploymentPeriod(employment_day, employment_day),
             employer=replace(
                 ctx.request.employer,
                 patron_saint_day=patron,
