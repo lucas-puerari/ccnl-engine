@@ -13,6 +13,7 @@ from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
     MonthAccrualRule,
+    partial_months,
 )
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
@@ -67,6 +68,24 @@ class TestMonthAccrualRule:
     def test_fraction_of_month_at_hire(self, hired_on: date, months: int) -> None:
         """March has 31 days: hire on the 17th leaves 15, on the 18th 14."""
         assert _months(_THIRTEENTH, EmploymentPeriod(hired_on)) == months
+
+    def test_threshold_accepts_shortest_month_length(self) -> None:
+        """A 28-day threshold still admits a full February."""
+        assert MonthAccrualRule(min_days=28).counts(28, 28)
+
+    def test_rule_changes_on_its_valid_from_date(self) -> None:
+        """The new rule applies on the effective date, not the next day."""
+        previous = MonthAccrualRule(min_days=10)
+        current = MonthAccrualRule(
+            min_days=20, valid_from=date(2026, 3, 1), previous=previous
+        )
+        assert current.at(date(2026, 3, 1)) == current
+        assert current.at(date(2026, 2, 1)) == previous
+
+    def test_one_day_is_a_partial_month(self) -> None:
+        """One employed day is neither a full month nor an empty month."""
+        window = _THIRTEENTH.accrual_window(2026)
+        assert partial_months(window, ended_on=date(2026, 1, 1)) == 1
 
     def test_fraction_of_month_at_termination(self) -> None:
         """Ended 14 June: June has 14 days and does not count; Jan-May do."""
