@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from enum import StrEnum
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -207,6 +207,9 @@ class SupplementBand(BaseModel):
         ordinary_tax: Whether its pay is taxed as ordinary pay: an allowance
             counted in turns that is no pay of a shift, a night or a holiday
             (Logistica art. 9 c. 15), out of the work-time substitute tax.
+        weekdays: Eligible ISO weekdays, or empty for any day.
+        exclusive_with: Other supplement band codes a claim for this band
+            must not be combined with on the same day.
         provenance: Source of the band.
     """
 
@@ -245,6 +248,8 @@ class SupplementBand(BaseModel):
     on_overtime_hour: bool = False
     tfr: SupplementTfr | None = None
     ordinary_tax: bool = False
+    weekdays: frozenset[Literal[1, 2, 3, 4, 5, 6, 7]] = frozenset()
+    exclusive_with: frozenset[str] = frozenset()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

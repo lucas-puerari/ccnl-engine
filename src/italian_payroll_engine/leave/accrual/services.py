@@ -20,7 +20,10 @@ from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.employment.rota.inputs import roles_with_rota
 from italian_payroll_engine.extra_month.injury.rules import late_injury_days
-from italian_payroll_engine.leave.accrual.abolished.rules import festivities_served
+from italian_payroll_engine.leave.accrual.abolished.rules import (
+    DEFAULT_ABOLISHED_DAYS,
+    festivities_served,
+)
 from italian_payroll_engine.leave.accrual.absence.services import month_absences
 from italian_payroll_engine.leave.accrual.models import AccrualFacts
 from italian_payroll_engine.leave.accrual.patron.rules import patron_permit_day
@@ -72,7 +75,7 @@ def _week_hours(request: PeriodCalculationRequest) -> tuple[Decimal, ...]:
     return tuple(Decimal(1) if n < full else Decimal(0) for n in range(7))
 
 
-def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+def vertical_week_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     """Return the share of the full-time week a vertical part time works.
 
     Returns:
@@ -129,6 +132,15 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     known = all(e.suspends_accrual is not None for e in absences)
     competence = ctx.contract.tctx.competence
     unpaid = month_absences(ctx, suspended)
+    abolished = next((p for p in rules.permits if p.abolished_festivities), None)
+    scheduled = festivities_served(
+        competence,
+        period,
+        unpaid.whole | suspended,
+        _week_hours(request),
+        days=DEFAULT_ABOLISHED_DAYS if abolished is None else abolished.abolished_days,
+        patron=None if abolished is None else request.employer.patron_saint_day,
+    )
     # Commercio art. 193: past day 180 of an injury the permits stop too.
     late = late_injury_days(request.events, ctx.contract.ccnl, request.seniority)
     off = unpaid.whole | suspended | late
@@ -172,12 +184,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         week_days=5 if cut.fifths else request.full_time_week_days or 5,
         sick_twelfths=_sick_twelfths(ctx, rules),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
-        scheduled_festivities=festivities_served(
-            competence,
-            period,
-            unpaid.whole | suspended | idle,
-            _week_hours(request),
-        ),
+        scheduled_festivities=scheduled,
         quadro=ctx.worker_category is WorkerCategory.QUADRO,
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
@@ -187,7 +194,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else request.seniority.operaio_months,
         part_time_ratio=ratio,
         hours_ratio=month_ratio(request),
-        vertical_week_ratio=_vertical_ratio(request),
+        vertical_week_ratio=vertical_week_ratio(request),
         worked_weeks=worked_weeks(
             month.year, month.month, period, off | cut.permits, _week_hours(request)
         ),

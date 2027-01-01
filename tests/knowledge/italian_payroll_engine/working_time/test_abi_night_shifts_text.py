@@ -7,8 +7,9 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import NightShiftEvent
+from italian_payroll_engine.events import NightShiftEvent, ShiftWorkEvent
 from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.working_time.inputs import ShiftKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -47,3 +48,21 @@ def test_the_night_turn_in_its_own_tier(
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
     ] == [Decimal(amount)]
+
+
+@pytest.mark.parametrize("legacy_form", [False, True])
+def test_a_single_full_night_uses_only_one_allowance_band(*, legacy_form: bool) -> None:
+    """Arts. 96(6-7), 110(6), pp. 231, 260 and Annex 3 p. 298.
+
+    One three-hour night earns 1 x EUR 30.68, not 2 x EUR 30.68.
+    """
+    day = date(2026, 3, 10)
+    event = (
+        ShiftWorkEvent(day, hours=Decimal(3), shifts=1, kind=ShiftKind.NIGHT)
+        if legacy_form
+        else NightShiftEvent(day, hours=Decimal(3), shifts=1, service="abi_night_full")
+    )
+    result = commercio_run(event, ccnl_id="bancari-abi", level_code="3A1")
+    assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")] == [
+        Decimal("30.68")
+    ]

@@ -13,7 +13,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
-| credito | 3 | 384 920 | 0 | 39 | 541 | 0 | `bancari-abi` |
+| credito | 3 | 384 920 | 0 | 50 | 530 | 0 | `bancari-abi` |
 | spettacolo | 4 | 40 347 | 0 | 9 | 249 | 1 | nessuno |
 | enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 65 | 0 | nessuno |
 
@@ -185,7 +185,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`bancari-abi`](../contracts/bancari-abi.md) (riferimento) | 291 295 | 📝 Bozza | 0 | 21 | 434 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
+| [`bancari-abi`](../contracts/bancari-abi.md) (riferimento) | 291 295 | 📝 Bozza | 0 | 32 | 423 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 57 281 | 📝 Bozza | 0 | 9 | 64 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`bcc-credito-cooperativo`](../contracts/bcc-credito-cooperativo.md) | 36 344 | 📝 Bozza | 0 | 9 | 43 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 

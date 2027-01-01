@@ -86,6 +86,9 @@ class StandbyRules(BaseModel):
         call_fee: Amount for each call followed by an intervention.
         in_tfr_base: Whether the standby pay enters the TFR base (art. 2120
             c. 2 c.c. lets the CCNL exclude it).
+        continuous_tfr_role: Certified continuous assignment whose standby
+            pay enters TFR at the levels in ``continuous_tfr_levels``.
+        continuous_tfr_levels: Levels eligible for that treatment.
         turn_rate: Flat rate for a complete on-call turn, where the CCNL
             specifies turns rather than separate day and week rates.
         turn_hours: Duration of a complete turn in hours.
@@ -126,6 +129,8 @@ class StandbyRules(BaseModel):
     hourly_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     call_fee: TimeSeries | None = None
     in_tfr_base: bool
+    continuous_tfr_role: str | None = None
+    continuous_tfr_levels: tuple[str, ...] = ()
     turn_rate: TimeSeries | None = None
     turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     minimum_turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
@@ -159,6 +164,17 @@ class StandbyRules(BaseModel):
             msg = "standby rules without turn_rate require bands and call_fee"
             raise ValueError(msg)
         return self
+
+    def tfr_applies(self, level_code: str, roles: frozenset[str] | None) -> bool:
+        """Return whether the standby pay is part of severance remuneration.
+
+        Returns:
+            True for blanket inclusion or a qualifying continuous assignment.
+        """
+        return self.in_tfr_base or (
+            level_code in self.continuous_tfr_levels
+            and self.continuous_tfr_role in (roles or ())
+        )
 
     def band_of(self, level_code: str) -> StandbyBand | None:
         """Return the band of a level.

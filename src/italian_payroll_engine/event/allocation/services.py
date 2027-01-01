@@ -55,6 +55,9 @@ from italian_payroll_engine.sickness.month.validators import (
     month_issues,
 )
 from italian_payroll_engine.sickness.pay.insurer.rules import CalendarAdvance
+from italian_payroll_engine.working_time.supplement.policies import (
+    check_shift_exclusivity,
+)
 
 _MAX_MONTHLY_HOURS = Decimal(240)
 #: What two halves of a month can leave of its pay by rounding alone.
@@ -150,6 +153,7 @@ def _run_handlers(
     check_medical_visit_overlap(events, count_hours=count_visits)
     check_days_held_once(events, terms.employed)
     hourly = base_ctx.hourly
+    check_shift_exclusivity(events, hourly)
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
     room = changed_room(events, base_ctx) if mixed else None
     deductions = {} if mixed else changed_absences(events, base_ctx, None)

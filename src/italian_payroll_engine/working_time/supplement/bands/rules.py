@@ -32,6 +32,8 @@ def _in_force(
     for band in bands:
         if band.work is not work or band.added is not added:
             continue
+        if band.weekdays and day.isoweekday() not in band.weekdays:
+            continue
         period = band.rate.period_at(day)
         if (
             (not band.levels or terms.level_code in band.levels)

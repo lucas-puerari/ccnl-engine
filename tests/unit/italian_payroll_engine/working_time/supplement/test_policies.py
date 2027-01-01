@@ -27,6 +27,7 @@ from italian_payroll_engine.working_time.supplement.models import (
 from italian_payroll_engine.working_time.supplement.policies import (
     HOURS_NOT_POSTED,
     _check_max_hours,
+    check_shift_exclusivity,
     resolve_supplement,
     supplement_decision,
     supplement_issue,
@@ -81,6 +82,38 @@ def _terms(ccnl: CCNL = _COMMERCIO, **changes: object) -> HourlyTerms:
 
 def _sunday() -> HolidayWorkEvent:
     return HolidayWorkEvent(_DAY, hours=_HOURS, kind=HolidayWorkKind.SUNDAY)
+
+
+@pytest.mark.parametrize("exclusive", [False, True])
+def test_mutually_exclusive_shift_band_claims(exclusive: bool) -> None:
+    """Reject two incompatible claims on a date, not unclassified or other work."""
+    prototype = _bands()[0]
+    first = prototype.model_copy(
+        update={
+            "code": "first",
+            "service": "first",
+            "work": SupplementWork.DAY_SHIFT,
+            "levels": (),
+            "exclusive_with": frozenset({"second"}) if exclusive else frozenset(),
+        }
+    )
+    second = first.model_copy(
+        update={"code": "second", "service": "second", "exclusive_with": frozenset()}
+    )
+    terms = _terms(_with_bands((first, second)))
+    day = date(2026, 3, 14)
+    a = ShiftWorkEvent(day, shifts=1, kind=ShiftKind.DAY, service="first")
+    b = ShiftWorkEvent(day, shifts=1, kind=ShiftKind.DAY, service="second")
+    unspecified = ShiftWorkEvent(day, shifts=1)
+    unmatched = ShiftWorkEvent(day, shifts=1, kind=ShiftKind.DAY, service="other")
+    check_shift_exclusivity((_sunday(), unspecified, unmatched, a), terms)
+    if exclusive:
+        with pytest.raises(
+            InvalidInputError, match="first cannot be combined with second"
+        ):
+            check_shift_exclusivity((a, b), terms)
+    else:
+        check_shift_exclusivity((a, b), terms)
 
 
 def test_the_role_band_applies_to_its_role() -> None:

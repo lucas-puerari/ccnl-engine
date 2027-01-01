@@ -30,9 +30,9 @@ from italian_payroll_engine.employment.rota.inputs import Rota
 from italian_payroll_engine.leave.accrual.patron.rules import PatronDay
 from italian_payroll_engine.leave.accrual.services import (
     _idle_days,
-    _vertical_ratio,
     _week_hours,
     accrual_facts,
+    vertical_week_ratio,
 )
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.models import LeaveRules
@@ -160,7 +160,7 @@ def test_week_pattern_distinguishes_hours_from_days_worked(
     """Monday alone is one of five days; short hours on all five are not vertical."""
     request = _request(work_pattern=pattern, full_time_week_days=full_days)
     assert _week_hours(request) == tuple(map(_D, hours))
-    assert _vertical_ratio(request) == ratio
+    assert vertical_week_ratio(request) == ratio
 
 
 def test_idle_month_does_not_count_as_employment_for_accrual() -> None:

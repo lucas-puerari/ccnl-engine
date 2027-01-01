@@ -127,3 +127,23 @@ def test_incapacity_without_company_pension_owes_two_months() -> None:
     assert [
         item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
     ] == [Decimal("5941.74")]
+
+
+def test_a_certified_incapacity_resignation_owes_no_notice() -> None:
+    """Annex 6(1), p. 302 and art. 86(1)(a), p. 214: exempt worker owes zero.
+
+    An ordinary resignation with no notice owes a month. At 3A1 with no
+    steps that is 2742.34 x 13/12 = 2970.87; none is due for certified incapacity.
+    """
+    result = terminate(
+        Leaver("bancari-abi", "3A1", date(2024, 1, 1), WorkerCategory.IMPIEGATO),
+        date(2026, 3, 31),
+        TerminationCause.RESIGNATION,
+        ground=DismissalGround.INCAPACITY,
+    )
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.reason_code == "notice_excluded_on_incapacity_resignation"
+    )
+    assert decision.amount == Decimal(0)

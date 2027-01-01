@@ -48,7 +48,10 @@ _RESIGNED = partial(EmploymentPeriod, _START, _END, TerminationCause.RESIGNATION
         ),
         (
             partial(_RESIGNED, dismissal_ground=DismissalGround.CLOSURE),
-            "EmploymentPeriod.dismissal_ground applies only to a dismissal",
+            (
+                "EmploymentPeriod.dismissal_ground applies only to a dismissal or "
+                "an incapacity resignation"
+            ),
             "EmploymentPeriod.dismissal_ground",
         ),
         (

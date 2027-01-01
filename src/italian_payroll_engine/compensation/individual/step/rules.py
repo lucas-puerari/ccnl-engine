@@ -14,6 +14,9 @@ from italian_payroll_engine.seniority.rules import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.individual.step.models import (
+        RelativeAbsorption,
+    )
     from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 
@@ -60,3 +63,55 @@ def step_increase(
         is_apprentice=False,
         seniority_months=None,
     )
+
+
+def relative_reduction(
+    ccnl: CCNL,
+    rule: RelativeAbsorption,
+    fact: SeniorityFact | None,
+    granted: date,
+    day: date,
+) -> Decimal:
+    """Find the amount absorbed by increases beyond the comparator grade.
+
+    Returns:
+        The positive change of the difference in minima, plus the bare step
+        differential for each newly earned step (not restructuring pay).
+    """
+    if day <= granted:
+        return Decimal(0)
+    levels = {level.code: level.base_salary for level in ccnl.levels}
+    target, comparison = levels[rule.level], levels[rule.comparison_level]
+    differential = target.value_at(day) - comparison.value_at(day)
+    previous = target.value_at(granted) - comparison.value_at(granted)
+    return max(Decimal(0), differential - previous) + _relative_steps(
+        ccnl, rule, fact, granted, day
+    )
+
+
+def _relative_steps(
+    ccnl: CCNL,
+    rule: RelativeAbsorption,
+    fact: SeniorityFact | None,
+    granted: date,
+    day: date,
+) -> Decimal:
+    """Return the comparative value of newly earned bare steps.
+
+    Returns:
+        Zero without a service fact, or the bare differential times new steps.
+    """
+    if fact is None:
+        return Decimal(0)
+    rules = ccnl.parameters.seniority_increments
+    adjustment = fact.step_months_adjustment or 0
+    before, after = (
+        _resolve_seniority_count(
+            rules,
+            rule.level,
+            None,
+            max(0, (fact.service_months_on(at.replace(day=1)) or 0) + adjustment),
+        )
+        for at in (granted, day)
+    )
+    return max(0, after - before) * rule.bare_step_difference

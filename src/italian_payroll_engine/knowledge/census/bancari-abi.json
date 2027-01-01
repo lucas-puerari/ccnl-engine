@@ -121,7 +121,7 @@
       "variant": "part_time_vertical",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 38 c. 2(a), signed PDF p. 93"
+        "section": "Art. 38 cc. 2(a), 12, signed PDF pp. 93, 97"
       },
       "discriminant": "part_time_vertical",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
@@ -130,7 +130,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days"
       ],
-      "remediation": "Art. 38 p. 93: 3/5 week matures 12 days, EUR 59.42 March payout; changes of weekly schedule midyear remain untested."
+      "remediation": "A 3/5 week matures 12 days at 3A1. One residual day in March 2026 pays full-time 2742.34 × 13/360 = EUR 99.03. Horizontal schedules keep the full day count with the reduced daily pay."
     },
     {
       "id": "annual_leave_quadri",
@@ -232,7 +232,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_2023_arrears_text.py::test_2023_full_service_arrears_on_the_employers_settlement_date"
       ],
-      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month. The ordinary salary uses the December 2022 table for July through November 2023; do not add the rise to the monthly pay of those months."
+      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month. The ordinary salary uses the December 2022 table for July through November 2023; do not add the rise to the monthly pay of those months. Only staff in service on 23 November 2023 qualify. The amount counts for TFR and company retirement or pension benefits."
     },
     {
       "id": "base_salary_all_levels",
@@ -539,7 +539,7 @@
       "variant": "substitute_quadri",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 92 c. 3, signed PDF p. 225"
+        "section": "Art. 92 cc. 2-3, signed PDF p. 225"
       },
       "discriminant": "substitute_quadri",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
@@ -548,7 +548,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
       ],
-      "remediation": "Art. 92(3), p. 225: employer states assignment dates; seven weekdays at QD3 add EUR 137.26 to QD2; six-month permanence untested."
+      "remediation": "Employer states assignment dates; seven weekdays at QD3 add EUR 137.26 to QD2. Six months makes assignment definitive, except substitution of protected absences."
     },
     {
       "id": "base_salary_telework_parity",
@@ -632,7 +632,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_blind_switchboard_text.py::test_qualifying_days_pay_the_switchboard_rate[blind_switchboard_five-7-70.00]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_blind_switchboard_text.py::test_no_qualifying_days_pay_no_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_blind_switchboard_text.py::test_no_qualifying_days_pay_no_allowance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_blind_switchboard_text.py::test_continuous_switchboard_allowance_is_in_the_declared_tfr_base"
       ],
       "remediation": "Only employer-certified qualifying presence_days and five-day role earn EUR 7/day; six-day role pays EUR 6/day; no automatic role inference."
     },
@@ -991,7 +992,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[ex_premio_rendimento-75]"
       ],
-      "remediation": "Art. 50(6): EUR 75 IndividualElement is paid; pre-1999 cohort and rating require employer records."
+      "remediation": "Art. 50(6), signed p. 126: the employer states the EUR 75 individual amount. Also eligible are post-1 November 1999 hires at firms without supplementary retirement provision for the covered hires. Negative appraisal excludes payment."
     },
     {
       "id": "company_supplement_precrisis",
@@ -1030,8 +1031,8 @@
       "institute": "disability_allowance",
       "variant": "dependent_child",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 77 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 77 cc. 9-10, signed PDF p. 193"
       },
       "discriminant": "dependent_child",
       "rule": "ccnl/bancari-abi:disability_allowance",
@@ -1040,7 +1041,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_certified_dependent_child_disability_annual_provision"
       ],
-      "remediation": "Art. 77(9-10), p. 193: EUR 103.29 by June; employer checks certificate, dependency and age below 26."
+      "remediation": "EUR 103.29 by June only for a dependent with disability affecting learning. Employer checks the annual certificate, dependency and age condition."
     },
     {
       "id": "disciplinary_fine",
@@ -1362,8 +1363,8 @@
       "institute": "leave",
       "variant": "ex_holidays",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 61"
+        "document_id": "cnel-221747",
+        "section": "Art. 81 cc. 1, 4-5, signed PDF pp. 156-157"
       },
       "discriminant": "ex_holidays",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
@@ -1374,9 +1375,10 @@
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_the_quadro_reduction_ends_after_2026",
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_whose_first_date_was_unpaid_loses_the_next_eligible_day",
         "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_an_unpaid_abolished_day_is_not_credited",
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_an_abolished_date_outside_the_ordinary_week_is_not_credited"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_an_abolished_date_outside_the_ordinary_week_is_not_credited",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_annual_ex_holiday_credit_includes_november_unless_a_patron_day[3A4-06-29-29.6]"
       ],
-      "remediation": "Art. 61(1),(5) pp. 156-157: 2026 QD3 earns 22.2 hours on four eligible dates; a nonworking or unpaid date earns zero."
+      "remediation": "Five scheduled full-pay dates in 2026 give 37 hours at 7.4 per day, excluding the local patron holiday. A quadro gives up the first qualifying day through 2026 (29.6 hours with five eligible dates)."
     },
     {
       "id": "leave_ex_holidays_unused",
@@ -1384,16 +1386,17 @@
       "variant": "ex_holidays_unused",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 61 c. 3, signed PDF p. 156"
+        "section": "Art. 81 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
-      "calculation": "February settlement currently uses February pay, not December pay",
+      "calculation": "February settlement uses the final monthly salary of the prior year.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_rows_text.py::test_ex_holiday_uses_december_pay_at_february_deadline"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_rows_text.py::test_ex_holiday_uses_december_pay_at_february_deadline",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_level_and_quadro_deadlines_use_pay_before_the_new_step[QD3-157.30]"
       ],
-      "remediation": "Art. 61(3), p. 156: unused day paid in February at last December monthly salary times 13/360."
+      "remediation": "Unused prior-year permits pay 13/360 of the final monthly salary of the year of competence per day, including 3A4 and quadri."
     },
     {
       "id": "leave_family_hospital",
@@ -1525,8 +1528,8 @@
       "institute": "leave",
       "variant": "student_exam",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 69 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 69 c. 3, signed PDF p. 180"
       },
       "discriminant": "student_exam",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
@@ -1535,7 +1538,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_abi_exam_notice_text.py::test_exam_preparation_days_keep_pay"
       ],
-      "remediation": "One graduation day is paid; five-day cap, one-time eligibility and firm approval are not enforced in the run."
+      "remediation": "One-time additional paid exam leave is eight working days for qualifying secondary-school diplomas, five for a degree and three for a master’s degree, on request at least five days in advance, not discretionary approval."
     },
     {
       "id": "leave_time_bank",
@@ -1873,7 +1876,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay",
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_short_availability_has_its_minimum[1-13.95]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_short_availability_has_its_minimum[1-13.95]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_only_continuous_quadro_standby_adds_to_tfr[QD3-roles0-30.68]"
       ],
       "remediation": "Art. 44(2), p. 116: EUR 13.95 floor for short availability; transport on an intervention requires documented EUR expenses."
     },
@@ -1974,14 +1978,15 @@
       },
       "discriminant": "on_call_intervention",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.separate_work",
-      "calculation": "SeparateWorkEvent(kind=on_call_on_site, time=day/saturday/rest/holiday/night/night_holiday): hourly base times overtime tier, at least EUR 18.42 per intervention; quadro excluded",
+      "calculation": "SeparateWorkEvent(kind=on_call_on_site or on_call_remote, time=day/saturday/rest/holiday/night/night_holiday): hourly base times overtime tier, at least EUR 18.42 per intervention; quadro excluded",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[1-day-18.42]",
         "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[2-day-33.46]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_a_quadro_does_not_receive_a_separate_intervention_payment"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_a_quadro_does_not_receive_a_separate_intervention_payment",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_standby_text.py::test_remote_intervention_also_has_its_own_minimum"
       ],
-      "remediation": "Art. 44(2), p. 116: EUR 18.42 floor per on-site call; transport reimbursement requires documented EUR expenses; self-managed QD time is excluded."
+      "remediation": "Art. 44(2), p. 116: EUR 18.42 floor per intervention, remote or on site; transport reimbursement requires documented EUR expenses; self-managed QD time is excluded."
     },
     {
       "id": "overtime_quadri_self_managed",
@@ -2344,7 +2349,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
       ],
-      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; the annual cap and separated move days are not enforced. Art. 97(4), signed PDF p. 234, applies 60% of the worker’s daily rate to each eligible family member on the moving days. State children as dependent_children and other eligible family members as dependants."
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; separate moving days from settlement days. Art. 97(4), signed PDF p. 234, applies 60% of the worker’s daily rate to each eligible family member on the moving days. State children as dependent_children and other eligible family members as dependants."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",
@@ -2596,7 +2601,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_new_qd3_step_absorbs_only_the_bare_step_differential"
       ],
       "remediation": "Employer states the ex intesa 8 dicembre 2007 allowance as an absorbable IndividualElement; no automatic role allowance or prior-pay inference. At a QD3 scatto employer reduces it by the difference EUR 109.61 - EUR 49.54 = EUR 60.07 against the QD2 scatto only; later minimi absorb it through as_of."
     },
@@ -2640,17 +2646,18 @@
       "institute": "saturday_work",
       "variant": "tourist_branch",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 108 comma 8"
+        "document_id": "cnel-221747",
+        "section": "Art. 108 c. 8 and Annex 3, signed PDF pp. 256, 298"
       },
       "discriminant": "tourist_branch",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_a_tourist_branch_consultant_working_on_saturday"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_a_tourist_branch_consultant_working_on_saturday",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_tourist_saturday_text.py::test_saturday_consultancy_cannot_combine_with_late_exit_pay"
       ],
-      "remediation": "Art. 108(8): the employer certifies tourist-branch assignment; the EUR 18.42 scenario does not test the prohibition on stacking shift pay."
+      "remediation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a qualifying tourist or retail branch, with a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Do not add shift or art. 109 c. 3 pay. Annex 3 groups the amount with areas and quadri while art. 108 is in the areas chapter; the existing level scope is unchanged."
     },
     {
       "id": "scholarship_dependent_student",
@@ -2695,8 +2702,8 @@
       "institute": "seniority",
       "variant": "abi_1994_automatismi",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1994 ABI art. 117"
+        "document_id": "cnel-221747",
+        "section": "Art. 118 p. 279; Annex 2 p. 297"
       },
       "discriminant": "abi_1994_automatismi",
       "rule": "ccnl/bancari-abi:seniority",
@@ -2705,7 +2712,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
       ],
-      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
+      "remediation": "Employer states the vested monthly amount. Annex 2 p. 297 lists EUR 23.71 for third area levels 2 and 3 and EUR 22.35 for the unified area in 13 instalments from January 2020. Prior recipients keep the earlier table."
     },
     {
       "id": "seniority_abi_1994_lire_allowance",
@@ -3572,7 +3579,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_a_shift_worker_earns_the_semiholiday_premium_outside_the_unified_area[QD3-57.18]"
       ],
       "remediation": "Art. 115(6): employer certifies semiholiday and guardian or shift role; hours before the event must be stated and five-hour limit is not validated."
     },
@@ -3614,7 +3622,7 @@
       "variant": "quadri_level_pay",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 106 cc. 1-3, signed PDF p. 252"
+        "section": "Art. 92 cc. 2-3, signed PDF p. 225"
       },
       "discriminant": "quadri_level_pay",
       "rule": "src/italian_payroll_engine/compensation/change/rules.py#MonthSegment",
@@ -3623,7 +3631,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
       ],
-      "remediation": "Art. 106 cc. 1-3: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2."
+      "remediation": "Art. 92 cc. 2-3: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2."
     },
     {
       "id": "termination_bonus_justified_employee",
@@ -3767,7 +3775,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_abi_death_notice_text.py::test_survivors_notice_by_area_service_and_improved_pension[QD3-4-False-5]",
-        "tests/knowledge/italian_payroll_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary"
+        "tests/knowledge/italian_payroll_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary",
+        "tests/knowledge/italian_payroll_engine/termination/test_abi_death_notice_text.py::test_quadro_death_counts_only_completed_years_above_six"
       ],
       "remediation": "Art. 87(5), annex 6(4): recheck half-month QD steps beyond six years and improved-pension status on renewal."
     },
@@ -3846,15 +3855,15 @@
       "institute": "termination_notice",
       "variant": "legacy_workers",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "2015 ABI allegato 6"
+        "document_id": "cnel-221747",
+        "section": "Art. 87 c. 6, signed PDF p. 216"
       },
-      "discriminant": "legacy_workers",
+      "discriminant": "former_acri_in_service_on_1999_11_01",
       "rule": "ccnl/bancari-abi:termination_notice",
       "calculation": "termination_notice",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 87(6), PDF p. 216: \"in servizio alla data del 1° novembre 1999\"; 1994/1995 ACRI tables absent; employer states preserved personal terms for 2026."
+      "remediation": "Only former ACRI staff in service on 1 November 1999 are covered. The applicable notice comes from arts. 132 and 89 of the 19 December 1994 and 16 June 1995 ACRI agreements, respectively. Their terms are not printed in the coordinated text; employer supplies the preserved notice."
     },
     {
       "id": "termination_notice_maternity_resignation_month_end",
@@ -4400,7 +4409,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[1e2A]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[3A1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[QD3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[QD3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_underground_text.py::test_underground_allowance_does_not_add_a_thirteenth_installment"
       ],
       "remediation": "Employer must supply role sottosuolo only for continuous predominant underground assignment; the scenario does not test the physical half-height threshold."
     },

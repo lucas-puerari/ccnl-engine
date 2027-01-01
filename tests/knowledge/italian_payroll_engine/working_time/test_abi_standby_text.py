@@ -119,3 +119,50 @@ def test_a_quadro_does_not_receive_a_separate_intervention_payment() -> None:
                 SeparateWorkKind.ON_CALL_ON_SITE,
             ),
         )
+
+
+def test_remote_intervention_also_has_its_own_minimum() -> None:
+    """Art. 44(2), p. 116: max(0.5 x 2742.34/204.92 x 1.25, 18.42) = 18.42."""
+    run = PayrollRun.regular(2026, 3)
+    ordinary = _run("3A1", run)
+    called = _run(
+        "3A1",
+        run,
+        SeparateWorkEvent(
+            date(2026, 3, 10), Decimal("0.5"), SeparateWorkKind.ON_CALL_REMOTE
+        ),
+    )
+    assert called.period_gross - ordinary.period_gross == Decimal("18.42")
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "expected"),
+    [
+        ("QD3", {"continuous_standby"}, "30.68"),
+        ("QD3", set(), "0"),
+        ("3A1", {"continuous_standby"}, "0"),
+    ],
+)
+def test_only_continuous_quadro_standby_adds_to_tfr(
+    level: str, roles: set[str], expected: str
+) -> None:
+    """Arts. 44(2), 90(2-3), pp. 116, 219: one turn adds 24/24 x 30.68.
+
+    Continuous quadro standby adds the full EUR 30.68 to the TFR base.
+    Occasional standby or a professional-area turn adds EUR 0.
+    """
+    run = PayrollRun.regular(2026, 3)
+    ordinary = _run(level, run, roles=frozenset(roles))
+    standby = _run(
+        level,
+        run,
+        StandbyEvent(date(2026, 3, 10), StandbyKind.HOURS, Decimal(24)),
+        roles=frozenset(roles),
+    )
+    bases = [
+        Decimal(
+            str(next(d.inputs["base"] for d in r.decisions if d.capability == "tfr"))
+        )
+        for r in (ordinary, standby)
+    ]
+    assert bases[1] - bases[0] == Decimal(expected)

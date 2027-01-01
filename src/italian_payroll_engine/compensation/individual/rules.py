@@ -25,7 +25,10 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
-from italian_payroll_engine.compensation.individual.step.rules import step_increase
+from italian_payroll_engine.compensation.individual.step.rules import (
+    relative_reduction,
+    step_increase,
+)
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -37,6 +40,9 @@ from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+    from italian_payroll_engine.compensation.individual.step.models import (
+        RelativeAbsorption,
+    )
     from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
@@ -126,24 +132,42 @@ def with_individual_elements(
         )
         for e in elements
     )
-    kept = ccnl.parameters.minimum_not_absorbed_from
-    amounts = {
-        e.code: monthly_on(
-            e,
-            worker,
-            day,
-            kept,
-            step_increase(ccnl, level_code, seniority, e.as_of or day, day)
-            if e.absorbable
-            else _ZERO,
-        )
-        for e in elements
-    }
+    amounts = {e.code: _amount_on(ccnl, e, worker, day, seniority)[0] for e in elements}
     whole = ccnl.parameters.individual_elements_whole_at_part_time
     levels = tuple(
         _with(level, elements, dict(amounts), day, whole) for level in ccnl.levels
     )
     return ccnl.model_copy(update={"levels": levels})
+
+
+def _amount_on(
+    ccnl: CCNL,
+    element: IndividualElement,
+    level: Level,
+    day: date,
+    seniority: SeniorityFact | None,
+) -> tuple[Decimal, RelativeAbsorption | None]:
+    """Value individual pay under the relative or ordinary absorption rule.
+
+    Returns:
+        The monthly pay and the applicable relative clause, if any.
+    """
+    relative = ccnl.parameters.relative_individual_absorption
+    if not element.absorbable or element.as_of is None:
+        return element.monthly, None
+    if relative is not None and (level.code, element.code) == (
+        relative.level,
+        relative.code,
+    ):
+        absorbed = relative_reduction(ccnl, relative, seniority, element.as_of, day)
+        return max(_ZERO, element.monthly - absorbed), relative
+    return monthly_on(
+        element,
+        level,
+        day,
+        ccnl.parameters.minimum_not_absorbed_from,
+        step_increase(ccnl, level.code, seniority, element.as_of, day),
+    ), None
 
 
 def _outside_tfr(ccnl: CCNL) -> bool:
@@ -330,21 +354,8 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     ruleset = ccnl.ruleset
     decisions = []
     for element in elements:
-        kept = ccnl.parameters.minimum_not_absorbed_from
-        paid = monthly_on(
-            element,
-            contract.level,
-            day,
-            kept,
-            step_increase(
-                ccnl,
-                contract.level.code,
-                ctx.request.seniority,
-                element.as_of or day,
-                day,
-            )
-            if element.absorbable
-            else _ZERO,
+        paid, relative = _amount_on(
+            ccnl, element, contract.level, day, ctx.request.seniority
         )
         absorbed = paid < element.monthly
         inputs: dict[str, Decimal | str] = {
@@ -363,6 +374,7 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
                 rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
                 rule_version=str(day.year) if ruleset is None else ruleset.version,
                 inputs=inputs,
+                source=None if relative is None else relative.provenance.location,
                 amount=paid,
             )
         )

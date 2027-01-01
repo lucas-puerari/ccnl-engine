@@ -69,8 +69,9 @@ class EmploymentPeriod:
             award that settles its ratei on it (Alimentari saccarifero,
             punto 25); ``None`` when not stated.
         dismissal_ground: The ground of a dismissal, read by a CCNL whose
-            notice depends on it (ABI allegato 6, Federcasse art. 84);
-            ``None`` when not stated.
+            notice depends on it (ABI annex 6, Federcasse art. 84). On a
+            resignation, only certified ``INCAPACITY`` may be stated for
+            the exception in ABI annex 6(1). ``None`` when not stated.
         recover_excess_ferie: Whether the employer withholds the ferie taken
             beyond the accrual at the end, where the CCNL allows it
             (Autoscuole art. 22 c. 7); ``None`` when not stated.
@@ -85,8 +86,9 @@ class EmploymentPeriod:
             ``probation_until`` is before ``started_on``, the service start
             is after ``ended_on``, ``ended_by`` comes without ``ended_on``,
             ``just_cause`` comes with neither a dismissal nor a resignation,
-            ``disciplinary_dismissal`` or ``dismissal_ground`` without a
-            dismissal, ``naspi_case`` without its own cause, or
+            ``disciplinary_dismissal`` without a dismissal, ``dismissal_ground``
+            without a dismissal or an incapacity resignation, ``naspi_case``
+            without its own cause, or
             ``training_hours`` below zero.
     """
 
@@ -203,8 +205,15 @@ class EmploymentPeriod:
         ground = parse_enum(
             self.dismissal_ground, DismissalGround, path, feature=FEATURE
         )
-        if self.ended_by is not TerminationCause.DISMISSAL:
-            msg = f"{path} applies only to a dismissal"
+        incapacity_resignation = (
+            self.ended_by is TerminationCause.RESIGNATION
+            and ground is DismissalGround.INCAPACITY
+        )
+        if (
+            self.ended_by is not TerminationCause.DISMISSAL
+            and not incapacity_resignation
+        ):
+            msg = f"{path} applies only to a dismissal or an incapacity resignation"
             raise InvalidInputError(msg, field=path, feature=FEATURE)
         return ground
 

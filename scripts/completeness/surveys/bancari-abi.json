@@ -307,10 +307,10 @@
     {
       "id": "base_salary",
       "variant": "substitute_quadri",
-      "clause": "Art. 92 comma 3",
-      "text": 0,
-      "page": 130,
-      "quote": "l’assegno contrattuale inerente al livello superiore corrispondente ai compiti che effet-\n              tivamente la lavoratrice/lavoratore è stato chiamato ad esplicare.",
+      "clause": "Art. 92 cc. 2-3",
+      "text": 5,
+      "page": 225,
+      "quote": "l'assegno contrattuale inerente al livello supe-\nriore",
       "requirement_ids": [
         "base_salary_substitute_quadri"
       ]
@@ -648,10 +648,10 @@
     {
       "id": "leave",
       "variant": "ex_holidays",
-      "clause": "Art. 61",
-      "text": 0,
-      "page": 90,
-      "quote": "spetta annualmente un numero di permessi giornalieri\n              retribuiti",
+      "clause": "Art. 81 cc. 1, 4-5",
+      "text": 5,
+      "page": 156,
+      "quote": "spetta annualmente\nun numero di permessi giornalieri retribuiti",
       "requirement_ids": [
         "leave_ex_holidays"
       ]
@@ -659,10 +659,10 @@
     {
       "id": "leave",
       "variant": "ex_holidays_unused",
-      "clause": "Art. 61 c. 3",
+      "clause": "Art. 81 c. 3",
       "text": 5,
       "page": 156,
-      "quote": "sulla base dell'ultima mensilità percepita nell'anno di competenza",
+      "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza",
       "requirement_ids": [
         "leave_ex_holidays_unused"
       ]
@@ -1385,10 +1385,10 @@
     {
       "id": "saturday_work",
       "variant": "tourist_branch",
-      "clause": "Art. 108 comma 8",
-      "text": 0,
-      "page": 145,
-      "quote": "per ogni sabato di effettivo espletamento di detto incarico.",
+      "clause": "Art. 108 c. 8",
+      "text": 5,
+      "page": 256,
+      "quote": "e consulenza, ovvero è addetto ad una succursale situata",
       "requirement_ids": [
         "saturday_work_tourist_branch"
       ]
@@ -1418,10 +1418,10 @@
     {
       "id": "seniority",
       "variant": "abi_1994_automatismi",
-      "clause": "1994 ABI art. 117",
-      "text": 0,
-      "page": 285,
-      "quote": "nei confronti del personale interessato, assunto successivamente al 19 dicembre\n                  1994, viene riconosciuto un unico assegno mensile",
+      "clause": "Art. 118",
+      "text": 5,
+      "page": 279,
+      "quote": "In materia di automatismi continuano a trovare\napplicazione le normative contenute nei cenl del 19 di-\ncembre 1994",
       "requirement_ids": [
         "seniority_abi_1994_automatismi"
       ]
@@ -2034,10 +2034,10 @@
     {
       "id": "termination_notice",
       "variant": "legacy_workers",
-      "clause": "2015 ABI allegato 6",
-      "text": 0,
-      "page": 296,
-      "quote": "1ª area professionale, nonché      1 mensilità         trattamento sub c)   1/4 di mensilità per ogni",
+      "clause": "Art. 87 c. 6",
+      "text": 5,
+      "page": 216,
+      "quote": "Per il personale già destinatario dei contratti\ncollettivi ACRI continueranno a trovare applicazione",
       "requirement_ids": [
         "termination_notice_legacy_workers"
       ]

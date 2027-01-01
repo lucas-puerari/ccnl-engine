@@ -25,6 +25,7 @@ from italian_payroll_engine.leave.settlement.valuation.services import (
     _exit_hours_shares,
     _proportional_chain,
     _settlement_terms,
+    _vertical_ferie_pay,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.working_time.types import OvertimeKind
@@ -297,3 +298,31 @@ def test_known_lots_have_a_floor_of_their_own(monkeypatch: pytest.MonkeyPatch) -
             },
         )
     ]
+
+
+@pytest.mark.parametrize(
+    ("week", "hours", "expected"),
+    [
+        (None, _D("0.6"), None),
+        (_D("0.6"), _D("0.6"), _D(1000)),
+        (_D("0.6"), _D("0.3"), _D(500)),
+        (_D("0.8"), None, _D(1250)),
+    ],
+    ids=["every-day-worked", "whole-days", "half-days", "long-days"],
+)
+@pytest.mark.parametrize("stretches", [(), ("first", "last")])
+def test_a_vertical_week_values_its_days_by_their_hours(
+    monkeypatch: pytest.MonkeyPatch,
+    week: Decimal | None,
+    hours: Decimal | None,
+    expected: Decimal | None,
+    stretches: tuple[str, ...],
+) -> None:
+    """The full-time pay of the last stretch, times the hours of a day."""
+    chains = SimpleNamespace(full_stretches=stretches, full_time="whole")
+    ctx = SimpleNamespace(request=object(), month_chains=chains)
+    read = {"last" if stretches else "whole": _D(1000)}
+    monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _: week)
+    monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: hours)
+    monkeypatch.setattr(_MODULE + "_monthly_pay", lambda _, chain: read[chain])
+    assert _vertical_ferie_pay(cast("RunContext", ctx)) == expected
