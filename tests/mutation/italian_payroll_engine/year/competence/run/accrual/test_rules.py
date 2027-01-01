@@ -65,6 +65,66 @@ def test_the_same_hours_at_full_time_are_half_a_week() -> None:
     assert unknown == _week(date(2026, 4, 13))
 
 
+def test_unknown_days_are_kept_across_runs() -> None:
+    """Both partial weeks have unknown whole absent days."""
+    february = _absent(date(2026, 2, 9), date(2026, 2, 13), 20)
+    plan = year(
+        commercio_l4(),
+        periods={
+            2: replace(RESIDENT_ALGHERO, events=(february,)),
+            4: replace(RESIDENT_ALGHERO, events=(_APRIL,)),
+        },
+    )
+    expected = _week(date(2026, 2, 9)) | _week(date(2026, 4, 13))
+
+    unpaid, unknown = plan_unpaid_days(plan, _RUNS, _COMMERCIO)
+
+    assert unpaid == frozenset()
+    assert unknown == expected
+
+
+def test_named_suspending_leave_is_not_unknown() -> None:
+    """The contract supplies the suspension of drug rehabilitation leave."""
+    leave = AbsenceEvent(
+        date(2026, 6, 1),
+        Decimal(8),
+        end_date=date(2026, 6, 5),
+        reason="drug_rehabilitation",
+    )
+    plan = year(commercio_l4(), periods={6: replace(RESIDENT_ALGHERO, events=(leave,))})
+
+    unpaid, unknown = plan_unpaid_days(
+        plan, [PayrollRun.regular(2026, 6)], load_ccnl("autoscuole-unasca")
+    )
+
+    assert unpaid == frozenset()
+    assert unknown == frozenset()
+
+
+def test_thirteenth_uses_terms_on_payment_date() -> None:
+    """A thirteenth paid before an hours change sees the earlier full-time week."""
+    run = PayrollRun.thirteenth(2026, 12)
+    absence = _absent(date(2026, 12, 14), date(2026, 12, 18), 20)
+    plan = replace(
+        year(
+            commercio_l4(),
+            changes=(
+                EmploymentChange(
+                    date(2026, 12, 20), weekly_hours=WeeklyHours(Decimal(20))
+                ),
+            ),
+            payment_dates={run.run_id: date(2026, 12, 18)},
+        ),
+        periods={run.run_id: replace(RESIDENT_ALGHERO, events=(absence,))},
+    )
+    expected = _week(date(2026, 12, 14))
+
+    unpaid, unknown = plan_unpaid_days(plan, [run], _COMMERCIO)
+
+    assert unpaid == frozenset()
+    assert unknown == expected
+
+
 def test_without_a_contract_the_suspension_is_asked() -> None:
     """No clause to read: the days of the absence are unknown."""
     plan = year(
