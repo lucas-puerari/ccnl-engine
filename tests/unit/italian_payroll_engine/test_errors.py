@@ -322,3 +322,10 @@ class TestPublicErrorCodes:
             assert err.code in PUBLIC_ERROR_CODES, (
                 f"{type(err).__name__}.code={err.code!r} not in PUBLIC_ERROR_CODES"
             )
+
+
+def test_at_most_three_suggestions_are_shown() -> None:
+    """The first three, in the order given."""
+    error = UnknownCcnlError("x", ("a", "b", "c", "d"))
+
+    assert str(error) == "Unknown CCNL: 'x' Did you mean: 'a', 'b', 'c'?"

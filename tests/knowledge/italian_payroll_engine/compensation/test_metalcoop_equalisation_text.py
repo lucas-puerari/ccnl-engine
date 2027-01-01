@@ -22,7 +22,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.run.models import RunKind
-from tests.mutation.italian_payroll_engine.compensation.equalisation import (
+from tests.unit.italian_payroll_engine.compensation.equalisation import (
     test_multiple_yearly_elements as multiple,
 )
 

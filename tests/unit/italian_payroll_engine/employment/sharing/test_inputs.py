@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from functools import partial
 
 import pytest
 
+from italian_payroll_engine.employment.sharing.inputs import SharedWeeklyHours
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.inputs import SharedWeeklyHours
+from tests.unit.italian_payroll_engine.refusals import assert_refused
 
 
 def test_the_worker_takes_part_of_the_job() -> None:
@@ -32,3 +34,14 @@ def test_both_are_valid_weekly_hours(value: Decimal, job_hours: Decimal) -> None
     """Each of the two is a number of hours a week can hold."""
     with pytest.raises(InvalidInputError):
         SharedWeeklyHours(value, job_hours=job_hours)
+
+
+def test_one_worker_cannot_work_all_the_hours_of_the_job() -> None:
+    """The error gives both figures and names the hours of the job."""
+    assert_refused(
+        partial(SharedWeeklyHours, Decimal(20), Decimal(20)),
+        "SharedWeeklyHours.value must be below job_hours, the hours of both "
+        "workers; got 20 of 20",
+        "SharedWeeklyHours.job_hours",
+        "employment_facts",
+    )

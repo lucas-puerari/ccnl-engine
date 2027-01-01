@@ -1,1 +1,0 @@
-"""Loyalty premium rule tests."""

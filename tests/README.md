@@ -2,7 +2,7 @@
 
 The layout below follows the
 [Architecture contract](../docs/engine/architecture-contract.md#test-tree):
-four categories, directories that mirror the code, test files named after the
+three categories, directories that mirror the code, test files named after the
 role of the module they test, or kept in the directory of that module.
 
 ## Categories
@@ -13,38 +13,34 @@ tests/
 ├── knowledge/
 │   └── italian_payroll_engine/   legal scenarios, normative oracles, reference and observed payslips
 ├── unit/
-│   └── italian_payroll_engine/   one pure function or object: no bundle, no I/O
-├── integration/
-│   ├── italian_payroll_engine/   public API, loaders, repositories, pipeline, state
-│   ├── demo/
-│   └── scripts/       tooling and the static rules of the repository
-└── mutation/
-    └── italian_payroll_engine/   one module with the contract data or the payroll run it needs
+│   └── italian_payroll_engine/   one module, never a whole payslip
+└── integration/
+    ├── italian_payroll_engine/   public API, loaders, repositories, pipeline, state
+    ├── demo/
+    └── scripts/       tooling and the static rules of the repository
 ```
 
-A test goes where its content says, never where the reason it was written
-would put it:
+Where a test goes depends on what it does, never on why it was written:
 
-- `unit/`: one module, values built by hand, no bundled contract and no
-  payroll run;
-- `mutation/`: one module with whatever it needs, contract data or a whole
-  payroll run, as long as it is fast enough to repeat for every mutant. The
-  tests of one pure function already there stay there;
-- `integration/`: modules working together, the public API, the scripts;
-- `knowledge/`: a result checked against an independent source.
+1. It calculates no payslip: `unit/`. It checks one module, with values built by
+   hand or with the data of a contract.
+2. It calculates a payslip and compares it with a cited text or an official
+   example: `knowledge/`.
+3. It calculates a payslip to see the modules work together, or checks the public
+   API or a script: `integration/`.
 
-The mutation campaign is a measure, not a kind of test: it changes the code of
-every module on purpose and counts the changes that the tests of `unit/` and
-`mutation/` notice. Those of `integration/` and `knowledge/` are too slow to
-run for every change.
+`tests/unit/conftest.py` makes a payroll run fail in `unit/`, so a test in the
+wrong folder does not pass.
+
+Mutation testing is a measure, not a folder: a campaign changes the code on
+purpose and counts the changes that no test notices. Until every module reaches
+its minimum score with its unit tests alone, the tests that calculate a payslip
+count too (`[tool.mutmut]` in `pyproject.toml`).
 
 A behaviour of a module is asserted once:
 `scripts/quality/test_tree/duplicate/check.py` fails on two tests that are copies.
-Look in `unit/` and in `mutation/` before adding a test, and extend the file that
-is there. Invalid inputs of one
-module are one parametrised table: the input, the field and the message of the
-error. Where a unit and a wiring or oracle test of one module would share a
-name, the second takes the suffix `_wiring` or `_oracle`.
+Extend the file that is there before adding one. Invalid inputs of one module are
+one parametrised table: the input, the field and the message of the error.
 
 A mutant meets first the tests in the folder that mirrors its module, and the
 others only when they all pass (`scripts/quality/mutation/run.py`): a test next
@@ -71,8 +67,7 @@ named after the module it tests: `src/italian_payroll_engine/x/y/z.py` is tested
 Knowledge tests, the public API tests at the root of
 `integration/italian_payroll_engine/` and the repository-rule tests of
 `integration/scripts/` keep descriptive names
-(`test_pension_fund_prevedi.py`, `test_public_exports.py`); so do the
-knowledge tests that sit in `mutation/`.
+(`test_pension_fund_prevedi.py`, `test_public_exports.py`).
 
 A knowledge test, and a public API test, imports `italian_payroll_engine` only through
 the public API: the root and `italian_payroll_engine.inputs`, `.events`, `.results`
@@ -93,7 +88,6 @@ what it alone can show.
 | Category | Owns |
 |---|---|
 | unit | formula, value object, local boundary |
-| mutation | the same, for a module that needs contract data or a payroll run |
 | integration, below a mirror root directory | wiring, loaders, pipeline, state transitions |
 | integration, root of `italian_payroll_engine/` | contract and shape visible to the consumer |
 | integration, `scripts/` | tooling and the static rules of the repository |

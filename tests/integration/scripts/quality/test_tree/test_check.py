@@ -52,7 +52,7 @@ def test_the_mutation_category_mirrors_the_code(tmp_path: Path) -> None:
     """The tests mutmut runs follow the same mirror rule as the others."""
     (tmp_path / "src" / "italian_payroll_engine" / "irpef").mkdir(parents=True)
     for folder in ("irpef", "made_up"):
-        path = tmp_path / "tests" / "mutation" / "italian_payroll_engine" / folder
+        path = tmp_path / "tests" / "unit" / "italian_payroll_engine" / folder
         path.mkdir(parents=True)
         (path / "test_x.py").touch()
-    assert misplaced(tmp_path) == ["mutation/made_up"]
+    assert misplaced(tmp_path) == ["unit/made_up"]

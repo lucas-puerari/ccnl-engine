@@ -17,7 +17,7 @@ import pytest
 
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.fipe_cases import CATERING
-from tests.mutation.italian_payroll_engine.leave.test_fipe_balneari_seasonal import (
+from tests.unit.italian_payroll_engine.leave.test_fipe_balneari_seasonal import (
     _year_balance,
 )
 

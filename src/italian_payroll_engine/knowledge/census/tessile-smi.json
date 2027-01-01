@@ -998,7 +998,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1015,7 +1015,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1193,8 +1193,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },

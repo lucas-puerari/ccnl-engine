@@ -589,7 +589,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
       ],
       "remediation": "Bundle work_rules.time_supplements.supplement_bands.U_NIGHT.rate=0.55; collected hand-oracle test verifies computed amount."
     },
@@ -1629,7 +1629,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
       ],
       "remediation": "Recheck 30% of a day of pay, a 26th of the month (a reading: the clause gives no divisor). The caller states only a trip of 150 km or more outside the comune of the firm."
     },
@@ -1646,8 +1646,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[habitual]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[habitual]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]"
       ],
       "remediation": "Recheck 10% when travel is habitual to the job."
     },
@@ -1664,8 +1664,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
       ],
       "remediation": "Recheck 20% after the first month and 10% after the second."
     },

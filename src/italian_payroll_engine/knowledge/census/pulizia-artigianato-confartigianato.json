@@ -211,11 +211,11 @@
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[kept-on]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[after-a-year]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_pulizia_artigianato_apprentices_text.py::test_the_pay_of_the_worker_kept_on[from-unemployment]",
-        "tests/mutation/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[in-training]",
-        "tests/mutation/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[ends-inside]",
-        "tests/mutation/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after]",
-        "tests/mutation/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[last-month-of-the-year]",
-        "tests/mutation/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after-the-year]"
+        "tests/knowledge/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[in-training]",
+        "tests/knowledge/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[ends-inside]",
+        "tests/knowledge/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after]",
+        "tests/knowledge/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[last-month-of-the-year]",
+        "tests/knowledge/italian_payroll_engine/period/context/request/net_cap/test_services.py::test_the_cap_lasts_as_long_as_the_lower_contributions[after-the-year]"
       ],
       "remediation": "Recheck Art. 58 punto 7 (2022, PDF p. 21) when the text changes."
     },
@@ -1966,7 +1966,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_pulizia_artigianato_end_text.py::test_the_length_of_the_notice[5-operaio-terms6]",
         "tests/knowledge/italian_payroll_engine/termination/test_pulizia_artigianato_end_text.py::test_what_an_operaio_leaves_with"
       ],
-      "remediation": "Recheck Art. 50 (2025, PDF p. 5) when the text changes. 6, 8 and 10 days for the acts to 31 January 2026: tests/mutation/italian_payroll_engine/termination/notice/test_act_dates.py."
+      "remediation": "Recheck Art. 50 (2025, PDF p. 5) when the text changes. 6, 8 and 10 days for the acts to 31 January 2026: tests/integration/italian_payroll_engine/termination/notice/test_act_dates.py."
     },
     {
       "id": "termination_notice_protected_resignation",

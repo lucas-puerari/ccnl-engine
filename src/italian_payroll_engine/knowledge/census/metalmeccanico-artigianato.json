@@ -198,9 +198,9 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
       ],
       "remediation": "Recheck Accordo economico of 21 December 2023 and Art. 29 (EBNA 2026, p. 149) when the text changes. The table of April 2024 is the start of the printed increases of 2024."
     },
@@ -253,7 +253,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]"
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]"
       ],
       "remediation": "Verificare importi e condizioni, implementare se assente, raccogliere un test specifico."
     },
@@ -270,9 +270,9 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
       ],
       "remediation": "Recheck Art. 29 (EBNA 2026, p. 149) when the text changes."
     },
@@ -1020,7 +1020,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -1094,7 +1094,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -1131,7 +1131,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_artisan_saturday_overtime_doubles_after_three_hours"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_artisan_saturday_overtime_doubles_after_three_hours"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -1888,7 +1888,7 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_artisan_scatti_amounts"
+        "tests/unit/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_artisan_scatti_amounts"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -2009,15 +2009,15 @@
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker4-3-1722.14]",
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker5-4-861.07]",
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker6-7-861.07]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_the_comporto_of_several_illnesses_is_ten_months_in_24"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_the_comporto_of_several_illnesses_is_ten_months_in_24"
       ],
       "remediation": "Recheck Art. 65 (EBNA 2026, p. 199) when the text changes."
     },
@@ -2039,14 +2039,14 @@
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker1-2-1653.70]",
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker2-3-839.35]",
         "tests/knowledge/italian_payroll_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker3-4-839.35]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]"
       ],
       "remediation": "Recheck Art. 65 (EBNA 2026, p. 199) when the text changes."
     },
@@ -2156,7 +2156,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -3485,7 +3485,7 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[metalmeccanico-artigianato-3-None-47-3-0.70]"
+        "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[metalmeccanico-artigianato-3-None-47-3-0.70]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
@@ -3545,7 +3545,7 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[metalmeccanico-artigianato-3-11-24-0-0.70]"
+        "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[metalmeccanico-artigianato-3-11-24-0-0.70]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },

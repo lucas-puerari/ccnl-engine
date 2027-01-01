@@ -13,14 +13,14 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
 _MUTANT = "italian_payroll_engine.termination.notice.handlers.x__owed__mutmut_3"
-_FOLDER = "tests/mutation/italian_payroll_engine/termination/notice"
+_FOLDER = "tests/unit/italian_payroll_engine/termination/notice"
 _NEAR = [
     f"{_FOLDER}/period/test_rules.py::test_b",
     f"{_FOLDER}/test_handlers.py::test_a",
 ]
 _FAR = [
-    "tests/mutation/italian_payroll_engine/leave/notice/test_x.py::test_d",
-    "tests/mutation/italian_payroll_engine/termination/test_tables.py::test_c",
+    "tests/unit/italian_payroll_engine/leave/notice/test_x.py::test_d",
+    "tests/unit/italian_payroll_engine/termination/test_tables.py::test_c",
 ]
 _RUNNER = cast("PytestRunner", object())
 

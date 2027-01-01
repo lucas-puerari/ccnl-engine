@@ -120,3 +120,34 @@ def test_municipal_advance_is_part_of_the_surtax_withheld() -> None:
     assert TaxYtd(surtax=Decimal(50), municipal_advance=Decimal(20))
     with pytest.raises(ValueError, match="municipal_advance"):
         TaxYtd(surtax=Decimal(10), municipal_advance=Decimal(20))
+
+
+@pytest.mark.parametrize(
+    ("build", "message"),
+    [
+        (
+            lambda: TaxYtd(irpef=Decimal("-0.01")),
+            "TaxYtd.irpef must be a non-negative amount; got -0.01",
+        ),
+        (
+            lambda: FringeYtd(value=Decimal(100), taxed=Decimal("100.01")),
+            "FringeYtd.taxed (100.01) must be <= FringeYtd.value (100)",
+        ),
+        (
+            lambda: TaxYtd(surtax=Decimal(10), municipal_advance=Decimal("10.01")),
+            "TaxYtd.municipal_advance (10.01) must be <= TaxYtd.surtax (10)",
+        ),
+    ],
+)
+def test_the_refusal_names_the_total(build: Callable[[], object], message: str) -> None:
+    """A ``ValueError`` has no field: the message names it."""
+    with pytest.raises(ValueError, match="must be") as error:
+        build()
+
+    assert str(error.value) == message
+
+
+def test_a_total_at_its_bound_is_accepted() -> None:
+    """All the value taxed, and all the surtax a municipal advance."""
+    assert FringeYtd(value=Decimal(100), taxed=Decimal(100)).taxed == 100
+    assert TaxYtd(surtax=Decimal(10), municipal_advance=Decimal(10)).surtax == 10

@@ -202,7 +202,7 @@
       "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
       ],
       "remediation": "Recheck 0.2% employer contribution."
     },
@@ -294,7 +294,7 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_cinema.py::test_the_funds_of_a_regular_month"
       ],
       "remediation": "Recheck 10 EUR monthly after probation for permanent employment."
     },

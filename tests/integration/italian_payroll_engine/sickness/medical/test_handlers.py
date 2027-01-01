@@ -1,0 +1,80 @@
+"""The medical-visit bank and the distinction between an hour and a whole day."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.events import (
+    MedicalVisitEvent,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
+
+_DAY = date(2026, 3, 2)
+
+
+def _run(
+    event: MedicalVisitEvent, *, ccnl: str = "enti-ricerca-aran", level: str = "III"
+) -> PeriodResult:
+    """Return the computed visit of the selected level.
+
+    Returns:
+        The payroll result for the visit.
+    """
+    return commercio_run(event, ccnl_id=ccnl, level_code=level)
+
+
+def test_exact_bank_limit_and_one_hour_past_it() -> None:
+    """12 + 6 = 18 is covered; 13 + 6 = 19 has no known paid leave."""
+    covered = _run(
+        MedicalVisitEvent(_DAY, used_hours=Decimal(12), daily_hours=Decimal(6))
+    )
+    exceeded = _run(
+        MedicalVisitEvent(_DAY, used_hours=Decimal(13), daily_hours=Decimal(6))
+    )
+    assert covered.unpaid_absence_deduction == Decimal("108.17")
+    assert exceeded.unpaid_absence_deduction == 0
+    assert "medical_visit_hours_exceeded" in {i.code for i in exceeded.issues}
+    assert exceeded.period_gross - exceeded.unpaid_absence_deduction == Decimal(
+        "3245.41"
+    )
+
+
+def test_unknown_bank_hours_notice_keeps_certain_pay() -> None:
+    """A protected hour has no deduction even without the historical balance."""
+    result = _run(MedicalVisitEvent(_DAY, hours=Decimal(2)))
+    assert result.unpaid_absence_deduction == 0
+    assert "medical_visit_hours_unstated" in {i.code for i in result.issues}
+    assert result.period_gross == Decimal("3245.41")
+    day = _run(MedicalVisitEvent(_DAY))
+    assert day.unpaid_absence_deduction == Decimal("108.17")
+    (issue,) = (i for i in day.issues if i.code == "medical_visit_hours_unstated")
+    assert (issue.capability, issue.blocks, issue.status) == (
+        "sickness",
+        False,
+        CalculationStatus.PROVISIONAL,
+    )
+
+
+def test_ineligible_level_and_agreement_dont_gain_visit_pay() -> None:
+    """An absent rule and a level outside its scope cannot assert paid leave."""
+    event = MedicalVisitEvent(_DAY, hours=Decimal(2), used_hours=Decimal(0))
+    for agreement, level in (
+        ("istruzione-ricerca-aran", "DOCENTE_SECONDARIA"),
+        ("afam-aran", "DOCENTE_PRIMA_FASCIA"),
+        ("commercio-confcommercio", "4"),
+    ):
+        result = _run(event, ccnl=agreement, level=level)
+        (issue,) = (
+            i for i in result.issues if i.code == "medical_visit_rule_unavailable"
+        )
+        assert (issue.capability, issue.status) == (
+            "sickness",
+            CalculationStatus.INCOMPLETE,
+        )
+        assert result.unpaid_absence_deduction == 0

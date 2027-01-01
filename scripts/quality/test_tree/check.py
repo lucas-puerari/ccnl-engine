@@ -5,8 +5,7 @@ directory that holds a test module is a directory of ``src/italian_payroll_engin
 or the directory of one module (``period/services/`` for
 ``period/services.py``), which holds the tests of that module.  The
 directories listed in :data:`EXCEPTIONS` group knowledge tests by theme
-and say why; nothing else is allowed.  ``tests/mutation/`` is a category
-like the others.
+and say why; nothing else is allowed.
 
 Usage::
 
@@ -29,7 +28,7 @@ __all__ = [
 ]
 
 ROOT: Final = Path(__file__).resolve().parents[3]
-_CATEGORIES: Final = ("unit", "integration", "knowledge", "mutation")
+_CATEGORIES: Final = ("unit", "integration", "knowledge")
 #: Test directories that mirror no code, each with its reason.
 EXCEPTIONS: Final = {
     "knowledge/boundary": "thresholds and tranches tested across concepts",
@@ -37,9 +36,10 @@ EXCEPTIONS: Final = {
     "knowledge/period/validation_packet": "validation packets and their runner",
     "integration/seniority/earned": "seniority earned across runs",
     "integration/year/change": "employment changes inside a competence year",
-    "mutation/compensation/afam": "the pay of one public CCNL, end to end",
-    "mutation/seniority/fasce": "seniority bands of the CCNL data",
-    "mutation/seniority/promotion": "promotions across CCNL levels",
+    "integration/compensation/afam": "the pay of one public CCNL, end to end",
+    "integration/seniority/fasce": "seniority bands of the CCNL data",
+    "integration/seniority/promotion": "promotions across CCNL levels",
+    "unit/seniority/promotion": "the ladders of a promotion",
 }
 
 

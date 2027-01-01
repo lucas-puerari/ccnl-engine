@@ -186,10 +186,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_agricultural_apprentices_text.py::test_the_professional_apprentice_is_paid_the_area",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-18-1458.61]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-6-1458.61]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area2-6-1330.25]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area3-6-991.85]"
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-18-1458.61]",
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area1-6-1458.61]",
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area2-6-1330.25]",
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area3-6-991.85]"
       ],
       "remediation": "Recheck Allegato n. 10 (CCNL of 23 May 2022, p. 125) when the text changes."
     },
@@ -221,7 +221,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
       ],
       "remediation": "Recheck Art. 21 (renewal of 28 May 2026, p. 13) when the text changes."
     },
@@ -238,8 +238,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2025-table]",
-        "tests/mutation/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2026-table]"
+        "tests/integration/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2025-table]",
+        "tests/integration/italian_payroll_engine/compensation/test_florovivaisti_monthly.py::test_the_monthly_pay_by_subsector[florovivaisti-2026-table]"
       ],
       "remediation": "Recheck Art. 22 (renewal of 28 May 2026, p. 15) when the text changes."
     },
@@ -309,7 +309,7 @@
       "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[otd]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[otd]"
       ],
       "remediation": "Recheck Art. 7 (CCNL of 23 May 2022, p. 11) when the text changes."
     },
@@ -327,8 +327,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_agricultural_end_text.py::test_eban[paid]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[apprentice]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[oti]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[apprentice]",
+        "tests/integration/italian_payroll_engine/fund/health/test_services_operai_agricoli.py::test_eban_on_the_pay_of_the_run[oti]"
       ],
       "remediation": "Recheck Art. 7 (CCNL of 23 May 2022, p. 11) when the text changes."
     },
@@ -423,7 +423,7 @@
       "calculation": "src/italian_payroll_engine: daily_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]",
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
@@ -513,7 +513,7 @@
       "calculation": "src/italian_payroll_engine: fixed_term",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
@@ -697,8 +697,8 @@
       "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[agricoli-25.00-28.00-32.00-28.00-29.00]",
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[florovivaisti-25.80-32.00-38.40-30.00-31.00]",
+        "tests/unit/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[agricoli-25.00-28.00-32.00-28.00-29.00]",
+        "tests/unit/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_hand_computed_hours_by_subsector[florovivaisti-25.80-32.00-38.40-30.00-31.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
@@ -761,9 +761,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 1 (accord of 27 October 2023, p. 6) when the text changes."
     },
@@ -780,9 +780,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 1 (renewal of 28 May 2026, p. 52) when the text changes."
     },
@@ -799,9 +799,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]"
       ],
       "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 30) when the text changes."
@@ -819,9 +819,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area1-1458.61-8.83]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area2-1330.25-8.09]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_2025_tables_are_the_signed_ones[Area3-991.85-7.60]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 2 (accord of 27 October 2023, p. 6) when the text changes."
     },
@@ -838,9 +838,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]",
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]",
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area3-7.9876-25.56]"
+        "tests/integration/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]",
+        "tests/integration/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]",
+        "tests/integration/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area3-7.9876-25.56]"
       ],
       "remediation": "Recheck Allegato n. 1, tabella 2 (renewal of 28 May 2026, p. 52) when the text changes."
     },
@@ -857,9 +857,9 @@
       "calculation": "src/italian_payroll_engine: national_minimum",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area1-1389.15-1458.61]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area2-1266.90-1330.25]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area3-944.62-991.85]"
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area1-1389.15-1458.61]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area2-1266.90-1330.25]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_the_five_per_cent_of_2025[Area3-944.62-991.85]"
       ],
       "remediation": "Recheck Accordo 27 ottobre 2023, punto 3 (accord of 27 October 2023, p. 4) when the text changes."
     },
@@ -910,7 +910,7 @@
       "calculation": "src/italian_payroll_engine: otd_longevity_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_additional_element.py::test_100_hours_of_2027_in_the_fourth_year"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_additional_element.py::test_100_hours_of_2027_in_the_fourth_year"
       ],
       "remediation": "Recheck Art. 54 bis (renewal of 28 May 2026, p. 34) when the text changes."
     },
@@ -1326,7 +1326,7 @@
       "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+        "tests/integration/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1343,7 +1343,7 @@
       "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
+        "tests/integration/italian_payroll_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
     },
@@ -1534,7 +1534,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[december]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[june-3-4-per-cent]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_the_wage_of_the_province[march]",
-        "tests/mutation/italian_payroll_engine/compensation/provincial_pay/test_rules.py::test_the_minimo_alone_is_not_the_pay"
+        "tests/integration/italian_payroll_engine/compensation/provincial_pay/test_rules.py::test_the_minimo_alone_is_not_the_pay"
       ],
       "remediation": "Recheck Art. 2 (renewal of 28 May 2026, p. 4) when the text changes."
     },
@@ -1551,8 +1551,8 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type0-0]",
-        "tests/mutation/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type1-23.86]"
+        "tests/unit/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type0-0]",
+        "tests/unit/italian_payroll_engine/seniority/test_agricultural_profiles.py::test_permanent_only_scatti_at_48_months[contract_type1-23.86]"
       ],
       "remediation": "Recheck Art. 54 (CCNL of 23 May 2022, p. 55) when the text changes."
     },
@@ -1574,7 +1574,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[qualified]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized-super]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_month_text.py::test_three_increments[specialized]",
-        "tests/mutation/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_operai_agricoli_scatti_are_biennial"
+        "tests/unit/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_operai_agricoli_scatti_are_biennial"
       ],
       "remediation": "Recheck Art. 54 (CCNL of 23 May 2022, p. 56) when the text changes."
     },
@@ -1609,9 +1609,9 @@
       "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[agricoli-25.19-6.30]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[None-16.43]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[periodic_shift-4.70]"
+        "tests/integration/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[agricoli-25.19-6.30]",
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[None-16.43]",
+        "tests/integration/italian_payroll_engine/compensation/test_operai_agricoli_window.py::test_holiday_hours_in_regular_shifts[periodic_shift-4.70]"
       ],
       "remediation": "Recheck Art. 43 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -1628,7 +1628,7 @@
       "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[florovivaisti-31.07-6.47]"
+        "tests/integration/italian_payroll_engine/working_time/test_agricoli_night_shift.py::test_the_shift_pays_ten_percent_instead[florovivaisti-31.07-6.47]"
       ],
       "remediation": "Recheck Art. 44 (CCNL of 23 May 2022, p. 49) when the text changes."
     },
@@ -1694,8 +1694,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/fund/test_rules.py::test_the_sickness_of_a_member_florovivaista",
-        "tests/mutation/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_injury_of_a_member_of_a_cassa"
+        "tests/integration/italian_payroll_engine/sickness/fund/test_rules.py::test_the_sickness_of_a_member_florovivaista",
+        "tests/integration/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_injury_of_a_member_of_a_cassa"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 39) when the text changes."
     },
@@ -1712,8 +1712,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
-        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
+        "tests/unit/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
+        "tests/unit/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -1731,7 +1731,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_a_florovivaista",
-        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
+        "tests/unit/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -1767,10 +1767,10 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november-2027]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-october-2026]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november-2027]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-october-2026]"
       ],
       "remediation": "Recheck Art. 41 (renewal of 28 May 2026, p. 25) when the text changes."
     },
@@ -1804,9 +1804,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-4-november-2027]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-ognissanti-and-4-november]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-4-november-2027]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-ognissanti-and-4-november]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti]",
         "tests/knowledge/italian_payroll_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]"
       ],
       "remediation": "Recheck Art. 42 (renewal of 28 May 2026, p. 27) when the text changes."
@@ -1929,7 +1929,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[ten-per-cent]",
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/tfr/test_rules.py::test_the_tfr_of_a_month_with_regular_nights"
+        "tests/knowledge/italian_payroll_engine/compensation/fixed_term/tfr/test_rules.py::test_the_tfr_of_a_month_with_regular_nights"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -2033,7 +2033,7 @@
       "calculation": "src/italian_payroll_engine: third_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_the_terzo_elemento_is_paid_on_the_overtime_hours"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_the_terzo_elemento_is_paid_on_the_overtime_hours"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
@@ -2050,7 +2050,7 @@
       "calculation": "src/italian_payroll_engine: third_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_otd_is_paid_the_hours_and_the_terzo_elemento",
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_an_otd_is_paid_the_hours_and_the_terzo_elemento",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
@@ -2341,7 +2341,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_the_element_of_the_province_is_in_the_contractual_wage",
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_the_days_inps_pays_itself",
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months",
-        "tests/mutation/italian_payroll_engine/absence/insured/weather/farm/test_pay_before.py::test_the_month_after_a_rise_is_measured_on_the_one_before"
+        "tests/integration/italian_payroll_engine/absence/insured/weather/farm/test_pay_before.py::test_the_month_after_a_rise_is_measured_on_the_one_before"
       ],
       "remediation": "Recheck Art. 64 (renewal of 28 May 2026, p. 40) when the text changes."
     },
@@ -2373,9 +2373,9 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
-        "tests/mutation/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area1-1458.61-1532.999]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area2-1330.25-1398.093]",
+        "tests/unit/italian_payroll_engine/compensation/test_operai_agricoli_minimi.py::test_the_minimo_di_area_applies_from_june_2026[Area3-991.85-1042.434]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 18) when the text changes."
     },
@@ -2392,7 +2392,7 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]"
+        "tests/integration/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area1-9.28033-29.70]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 19) when the text changes."
     },
@@ -2409,7 +2409,7 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]"
+        "tests/integration/italian_payroll_engine/working_time/test_floriculture_premiums.py::test_signed_floriculture_hourly_floor[Area2-8.50259-27.21]"
       ],
       "remediation": "Recheck Art. 31 (renewal of 28 May 2026, p. 20) when the text changes."
     },
@@ -2536,15 +2536,15 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_injury_of_a_fixed_term_florovivaista",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-after]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-before]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[just-hired]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[long-ago]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[0-86.95-codes1]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[30-66.35-codes2]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[45-None-codes3]",
-        "tests/mutation/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[None-86.95-codes0]"
+        "tests/unit/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-after]",
+        "tests/unit/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-before]",
+        "tests/unit/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[just-hired]",
+        "tests/unit/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[long-ago]",
+        "tests/unit/italian_payroll_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]",
+        "tests/integration/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[0-86.95-codes1]",
+        "tests/integration/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[30-66.35-codes2]",
+        "tests/integration/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[45-None-codes3]",
+        "tests/integration/italian_payroll_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[None-86.95-codes0]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -2562,7 +2562,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-204.90]",
-        "tests/mutation/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
+        "tests/integration/italian_payroll_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     }

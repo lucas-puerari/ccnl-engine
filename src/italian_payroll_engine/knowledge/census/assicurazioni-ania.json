@@ -15,7 +15,7 @@
       "calculation": "absence",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/test_declared_day.py::test_separate_declared_thirtieth_keeps_the_ordinary_rule"
+        "tests/unit/italian_payroll_engine/absence/test_declared_day.py::test_separate_declared_thirtieth_keeps_the_ordinary_rule"
       ],
       "remediation": "Use 1/30 of monthly pay for a whole working day of unpaid absence, a declared reading of the insurer practice rather than a national absence clause. It does not change the ordinary day quota or special settlements. The engine emits a non-blocking notice and accepts a stated rate."
     },
@@ -1899,7 +1899,7 @@
       "calculation": "solidarity_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_ania_solidarity.py::test_permanent_worker_pays_the_fund"
+        "tests/knowledge/italian_payroll_engine/fund/test_ania_solidarity.py::test_permanent_worker_pays_the_fund"
       ],
       "remediation": "Exact CCNL-specific pytest nodes collected; values match the cited provision."
     },

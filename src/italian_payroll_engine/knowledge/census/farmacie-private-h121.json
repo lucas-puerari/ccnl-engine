@@ -213,9 +213,9 @@
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired0-isq-100.00]",
-        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired1-isq_12-130.00]",
-        "tests/mutation/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_career_months_decide_the_tier"
+        "tests/knowledge/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired0-isq-100.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_isq_follows_the_twelve_years[hired1-isq_12-130.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_farmacie_isq.py::test_the_career_months_decide_the_tier"
       ],
       "remediation": "Recheck Q3 career-tenure tier and 14-month frequency."
     },
@@ -367,8 +367,8 @@
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
-        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
+        "tests/integration/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
       ],
       "remediation": "working_time/supplement; test both first-eight and beyond-eight bases (existing collected test only checks closed first eight and beyond eight with the same hourly base)."
     },
@@ -415,7 +415,7 @@
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
       ],
       "remediation": "working_time/supplement; test first eight and beyond eight hours with separate normal/factual hourly bases."
     },
@@ -977,7 +977,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
       ],
       "remediation": "Art. 69; recheck at the next renewal."
     },
@@ -994,16 +994,16 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
       ],
       "remediation": "Extend tests to Q1,Q3,3,5; sampled bands and 1st/16th start are exercised."
     },
@@ -1050,7 +1050,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
       ],
       "remediation": "Art. 75; recheck at the next renewal."
     },

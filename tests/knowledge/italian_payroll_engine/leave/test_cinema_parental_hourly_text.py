@@ -27,7 +27,7 @@ from italian_payroll_engine.events import (
     LeaveHours,
     ParentalLeaveTaken,
 )
-from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
+from tests.integration.italian_payroll_engine.absence.insured.parental.test_handlers import (  # noqa: E501
     _amounts,
     _run,
 )

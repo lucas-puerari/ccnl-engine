@@ -1528,7 +1528,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1545,7 +1545,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1562,7 +1562,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },
@@ -1579,7 +1579,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
     },

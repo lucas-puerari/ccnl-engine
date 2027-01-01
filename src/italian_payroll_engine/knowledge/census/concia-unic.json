@@ -881,7 +881,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
+        "tests/unit/italian_payroll_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
       ],
       "remediation": "Recheck Art. 35: 15% for hours 41-48, 25% 49th, 35% thereafter."
     },
@@ -1547,7 +1547,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
       ],
       "remediation": "Recheck Art. 38 and Art. 50: Sunday holiday base monthly pay /25."
     },
@@ -1699,8 +1699,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
       ],
       "remediation": "Recheck Art. 83: 6 days at 12 months; also 15 days after one year."
     },

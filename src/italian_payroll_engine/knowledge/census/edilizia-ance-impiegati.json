@@ -376,7 +376,7 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_impiegato_share"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_impiegato_share"
       ],
       "remediation": "Recheck the linked tests against the verbale of 18 July 2018, Allegato 1 when the text changes."
     },
@@ -990,7 +990,7 @@
       "calculation": "src/italian_payroll_engine: pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_prevedi_voluntary_contributions",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_prevedi_voluntary_contributions",
         "tests/knowledge/italian_payroll_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-ance-impiegati-1-8.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_prevedi_new_hires_text.py::test_table_a[edilizia-ance-impiegati-7-16.00]"
       ],
@@ -1291,18 +1291,18 @@
       "calculation": "src/italian_payroll_engine/sickness/cumulation/rules.py, src/italian_payroll_engine/sickness/owed/rules.py",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-180]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-181]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-180]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-181]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-270]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-271]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-181]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-270]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-271]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-360]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-361]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_several_illnesses_keep_the_job_nine_months_in_thirty",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-180]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[two-years-181]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-180]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-181]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-270]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-two-271]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-181]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-270]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-271]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-360]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_one_illness[from-six-361]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_ance_impiegati.py::test_several_illnesses_keep_the_job_nine_months_in_thirty",
         "tests/knowledge/italian_payroll_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_a_month_of_sickness_leaves_out_the_provincial_mensa_and_trasporto",
         "tests/knowledge/italian_payroll_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[sickness]",
         "tests/knowledge/italian_payroll_engine/sickness/test_ance_impiegati_sick_pay_text.py::test_the_indemnity_of_a_caisson_is_out[injury]"

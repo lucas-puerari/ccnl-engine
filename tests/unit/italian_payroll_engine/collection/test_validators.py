@@ -115,3 +115,16 @@ def test_items_of_type_names_the_expected_element() -> None:
         named(1.5, "x")
     with pytest.raises(InvalidInputError, match="must be an int or a str"):
         items_of_type((int, str), feature=_FEATURE)(1.5, "x")
+
+
+def _same(value: object, _path: str) -> object:
+    return value
+
+
+def test_a_list_of_pairs_is_not_a_mapping() -> None:
+    """The error carries the path of the field and the feature."""
+    with pytest.raises(InvalidInputError) as error:
+        mapping_of([("a", 1)], "Input.amounts", _same, _same, feature="amounts")
+
+    assert error.value.field == "Input.amounts"
+    assert error.value.feature == "amounts"

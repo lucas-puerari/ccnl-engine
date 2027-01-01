@@ -88,7 +88,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_a_sick_month_accrues_the_gross_less_its_real_withholdings[aniem]"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_a_sick_month_accrues_the_gross_less_its_real_withholdings[aniem]"
       ],
       "remediation": "Recheck Allegato E, points 3 and 4 (PDF pp. 193-194)."
     },
@@ -110,9 +110,9 @@
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-30-1847.99]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-36-1944.71]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[5 impiegato-contratto_ante_aprile_2024-30-2058.81]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[2-contratto_ante_aprile_2024_livello_2]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[3-contratto_ante_aprile_2024]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[7-contratto_ante_aprile_2024]"
+        "tests/unit/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[2-contratto_ante_aprile_2024_livello_2]",
+        "tests/unit/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[3-contratto_ante_aprile_2024]",
+        "tests/unit/italian_payroll_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[7-contratto_ante_aprile_2024]"
       ],
       "remediation": "Recheck Art. 94 S (PDF p. 169) and Art. 94 of the accord of 12 November 2014 (PDF pp. 26-30). The caller names the track; a hire before 1 April 2024 without it is refused. Probation and notice of those contracts are declared in the coverage note, not computed."
     },
@@ -845,9 +845,9 @@
       "calculation": "src/italian_payroll_engine: loyalty_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_rules.py::test_actual_uninterrupted_service_controls_award_month[edilizia-pmi-confapi-aniem]"
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
+        "tests/unit/italian_payroll_engine/compensation/loyalty/test_rules.py::test_actual_uninterrupted_service_controls_award_month[edilizia-pmi-confapi-aniem]"
       ],
       "remediation": "Recheck Art. 65."
     },
@@ -1284,7 +1284,7 @@
       "calculation": "src/italian_payroll_engine: pension_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_solidarity_on_the_contractual_part"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_solidarity_on_the_contractual_part"
       ],
       "remediation": "Recheck Allegato Y, par. 9 (PDF p. 245)."
     },
@@ -1301,7 +1301,7 @@
       "calculation": "src/italian_payroll_engine: pension_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_added_to_the_ordinary_contributions"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_added_to_the_ordinary_contributions"
       ],
       "remediation": "Recheck Art. 90 (PDF p. 147)."
     },
@@ -1318,13 +1318,13 @@
       "calculation": "src/italian_payroll_engine: pension_fund_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[1-10.00]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[2-11.70]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[3-13.00]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[7-20.00]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[15-13.00]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[17-13.00]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[20-0]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[1-10.00]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[2-11.70]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[3-13.00]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[7-20.00]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[15-13.00]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[17-13.00]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[20-0]"
       ],
       "remediation": "Recheck Allegato Y, par. 6 (PDF pp. 243-245)."
     },

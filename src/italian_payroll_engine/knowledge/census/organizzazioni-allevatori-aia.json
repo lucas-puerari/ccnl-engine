@@ -929,8 +929,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 36 at renewal."
     },
@@ -1112,8 +1112,8 @@
       "calculation": "travel_expenses",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 25 at renewal."
     },

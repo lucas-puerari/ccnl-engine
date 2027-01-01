@@ -1,0 +1,87 @@
+"""Leaves INPS pays the domestic worker itself, and the unpaid parental leave.
+
+D.L. 663/1979 art. 1 c. 6 and the CCNL lavoro domestico of 28 October 2025,
+art. 25 c. 7.  Level BS live-in: 1053.39 a month, a day a thirtieth.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+import pytest
+from pydantic import ValidationError
+
+from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
+from italian_payroll_engine.absence.insured.injury.models import (
+    InjuryExtraMonthBand,
+    InjuryRules,
+)
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
+
+_LIVE_IN = "lavoro-domestico-convivente"
+_DAYS = (date(2026, 3, 9), date(2026, 3, 10))
+_PARENTAL = ParentalLeaveEvent(
+    _DAYS[0], _DAYS[1], date(2025, 12, 1), ParentalLeaveTaken(0, 0, 0)
+)
+
+
+def test_the_unpaid_leave_accrues_nothing_under_its_clause_alone() -> None:
+    """The days of a parental leave count only with a contract that says so."""
+    assert unaccrued_days([_PARENTAL], load_ccnl(_LIVE_IN)) == set(_DAYS)
+    commercio = load_ccnl("commercio-confcommercio")
+    assert unaccrued_days([_PARENTAL], commercio) == frozenset()
+    assert unaccrued_days([_PARENTAL]) == frozenset()
+    bare = commercio.model_copy(update={"work_rules": None})
+    assert unaccrued_days([_PARENTAL], bare) == frozenset()
+
+
+def _insured(ccnl_id: str = _LIVE_IN) -> InsuredAbsenceRules:
+    work = load_ccnl(ccnl_id).work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    return work.insured_absence
+
+
+@pytest.mark.parametrize(
+    ("name", "ccnl_id"),
+    [
+        ("maternity", "commercio-confcommercio"),
+        ("paternity", "tessile-pmi-uniontessile"),
+        ("gender_violence", "commercio-confcommercio"),
+    ],
+)
+def test_no_top_up_goes_with_a_direct_payment(name: str, ccnl_id: str) -> None:
+    """The employer cannot top up an indemnity it does not see."""
+    clause = getattr(_insured(ccnl_id), name)
+    assert clause is not None
+
+    with pytest.raises(ValidationError, match="INPS pays directly"):
+        InsuredAbsenceRules.model_validate({**_insured().__dict__, name: clause})
+
+
+@pytest.mark.parametrize(
+    ("starts", "until"),
+    [((6,), None), ((0, 0), None), ((0, 24, 6), None), ((0, 6), 180)],
+    ids=["not-from-zero", "repeated", "unordered", "with-one-limit"],
+)
+def test_the_bands_of_the_injury_run_from_zero_up(
+    starts: tuple[int, ...], until: int | None
+) -> None:
+    """Bands with a gap, or beside a single limit, are refused."""
+    injury = _insured().injury
+    assert injury is not None
+    bands = tuple(
+        InjuryExtraMonthBand(seniority_months_from=s, days=10) for s in starts
+    )
+
+    with pytest.raises(ValidationError, match="extra-month bands"):
+        InjuryRules.model_validate({
+            **injury.__dict__,
+            "extra_month_bands": bands,
+            "extra_months_until": until,
+        })

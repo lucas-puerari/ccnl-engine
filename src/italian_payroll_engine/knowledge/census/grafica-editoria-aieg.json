@@ -1401,7 +1401,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]"
       ],
       "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:parameters.employer_funds[BYBLOS].rate=0.0190. Test covers this variant; revisit source and calculation on change."
     },
@@ -1553,7 +1553,7 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
       ],
       "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.shift_bands, 0.06. Test covers this variant; revisit source and calculation on change."
     },
@@ -1768,8 +1768,8 @@
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[erc_holder]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[without_erc]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_byblos_graphics.py::test_employer_rate_follows_the_erc[erc_holder]"
       ],
       "remediation": "Opted-in worker contributes 1% and employer 1.90% or 1.40% with ERC; these collected CCNL-specific tests assert both employee and employer contributions."
     },

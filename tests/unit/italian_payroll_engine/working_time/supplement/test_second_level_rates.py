@@ -1,0 +1,123 @@
+"""Supplement rates of the employer's agreement, stated once.
+
+Università ARAN art. 26 c. 6 leaves the night supplement to the integrative
+agreement: an employer that states 3.00 an hour has 8 night hours priced at
+24.00 without the event stating the amount.  A rate of the employer for a
+work the CCNL prices replaces the CCNL band (Commercio night at 30%).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.second_level.inputs import SecondLevelAgreement
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.supplement.employer.inputs import (
+    RateUnit,
+    SecondLevelRate,
+    check_second_level_rates,
+)
+from italian_payroll_engine.working_time.supplement.employer.rules import (
+    with_second_level_rates,
+)
+from italian_payroll_engine.working_time.supplement.models import SupplementWork
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
+
+_DAY = date(2026, 3, 11)
+
+
+def _rate(**changes: object) -> SecondLevelRate:
+    fields: dict[str, object] = {
+        "work": SupplementWork.NIGHT,
+        "rate": Decimal(3),
+        "unit": RateUnit.PER_HOUR,
+        "agreement": SecondLevelAgreement.COMPANY,
+        "valid_from": date(2026, 1, 1),
+        **changes,
+    }
+    return SecondLevelRate(**fields)  # type: ignore[arg-type]
+
+
+def test_only_the_bands_of_the_work_are_replaced() -> None:
+    """A whole month of the rate leaves one night band; the others stay as they are."""
+    before = load_ccnl("commercio-confcommercio")
+    after = with_second_level_rates(before, "4", (_rate(),), _DAY)
+
+    def bands(ccnl: CCNL, *, night: bool) -> list[SupplementBand]:
+        rules = ccnl.work_rules
+        assert rules is not None
+        assert rules.time_supplements is not None
+        return [
+            b
+            for b in rules.time_supplements.supplement_bands
+            if (b.work is SupplementWork.NIGHT) is night
+        ]
+
+    assert bands(after, night=False) == bands(before, night=False)
+    assert [b.code for b in bands(after, night=True)] == ["EMPLOYER_NIGHT"]
+
+
+def test_a_shift_rate_is_paid_by_the_turn() -> None:
+    """The unit names how the band is paid."""
+    rate = _rate(unit=RateUnit.PER_SHIFT, work=SupplementWork.NIGHT_SHIFT)
+    assert rate.unit is RateUnit.PER_SHIFT
+    assert rate.applies_to("4", _DAY)
+
+
+@pytest.mark.parametrize(
+    ("changes", "field"),
+    [
+        ({"rate": Decimal(0)}, "rate"),
+        ({"valid_until": date(2025, 12, 31)}, "valid_until"),
+        ({"levels": "4"}, "levels"),
+        ({"levels": ("",)}, "levels"),
+        ({"work": "lunch"}, "work"),
+        ({"hours_paid_apart": "no"}, "hours_paid_apart"),
+    ],
+)
+def test_invalid_rates_are_rejected(changes: dict[str, object], field: str) -> None:
+    """Each field is checked."""
+    with pytest.raises(InvalidInputError, match=field):
+        _rate(**changes)
+
+
+def test_two_rates_of_the_same_work_are_rejected() -> None:
+    """One rate for a work, its levels and its start."""
+    with pytest.raises(InvalidInputError, match="same work"):
+        check_second_level_rates((_rate(), _rate()), "rates")
+    with pytest.raises(InvalidInputError, match="SecondLevelRate"):
+        check_second_level_rates("rate", "rates")
+    with pytest.raises(InvalidInputError):
+        check_second_level_rates(("rate",), "rates")
+    assert check_second_level_rates([_rate()], "rates") == (_rate(),)
+
+
+def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
+    """A rate by the turn of a territorial agreement."""
+    rate = _rate(unit=RateUnit.PER_SHIFT, agreement=SecondLevelAgreement.TERRITORIAL)
+
+    ccnl = with_second_level_rates(
+        load_ccnl("commercio-confcommercio"), "4", (rate,), _DAY
+    )
+
+    rules = ccnl.work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    (band,) = (
+        b
+        for b in rules.time_supplements.supplement_bands
+        if b.work is SupplementWork.NIGHT
+    )
+    assert (band.per_shift, band.fixed_per_hour) == (True, False)
+    location = band.provenance.location
+    assert location is not None
+    assert location.section == "territorial agreement"
+    assert "employer" in (band.provenance.transformation or "")

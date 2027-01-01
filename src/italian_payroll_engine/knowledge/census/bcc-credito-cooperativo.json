@@ -155,7 +155,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[1AP-amounts10]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[1AP-amounts10]"
       ],
       "remediation": "Recheck /levels/10/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -172,7 +172,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP1-amounts9]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP1-amounts9]"
       ],
       "remediation": "Recheck /levels/9/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -189,7 +189,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP2-amounts8]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[2AP2-amounts8]"
       ],
       "remediation": "Recheck /levels/8/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -206,7 +206,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP1-amounts7]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP1-amounts7]"
       ],
       "remediation": "Recheck /levels/7/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -223,7 +223,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP2-amounts6]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP2-amounts6]"
       ],
       "remediation": "Recheck /levels/6/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -240,7 +240,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP3-amounts5]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP3-amounts5]"
       ],
       "remediation": "Recheck /levels/5/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -257,7 +257,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP4-amounts4]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[3AP4-amounts4]"
       ],
       "remediation": "Recheck /levels/4/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -484,7 +484,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD1-amounts3]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD1-amounts3]"
       ],
       "remediation": "Recheck /levels/3/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -501,7 +501,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD2-amounts2]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD2-amounts2]"
       ],
       "remediation": "Recheck /levels/2/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -518,7 +518,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD3-amounts1]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD3-amounts1]"
       ],
       "remediation": "Recheck /levels/1/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -535,7 +535,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD4-amounts0]"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_each_tranche_of_allegato_a[QD4-amounts0]"
       ],
       "remediation": "Recheck /levels/0/base_salary/periods/2 against cited text and test when terms change."
     },
@@ -582,7 +582,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_thirteen_monthly_payments"
+        "tests/unit/italian_payroll_engine/compensation/test_bcc_stipendio.py::test_thirteen_monthly_payments"
       ],
       "remediation": "Recheck /parameters/additional_months against cited text and test when terms change."
     },
@@ -1638,7 +1638,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_bcc_pays_the_art_114_daily_pay[ognissanti]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_bcc_pays_the_art_114_daily_pay[ognissanti]"
       ],
       "remediation": "Recheck /work_rules/sunday_holidays against cited text and test when terms change."
     },

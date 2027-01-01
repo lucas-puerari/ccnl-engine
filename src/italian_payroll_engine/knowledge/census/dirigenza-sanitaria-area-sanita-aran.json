@@ -1408,9 +1408,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Verify the eight-month initial employer band, the half-year rounding and the twelve-month ceiling."
     },

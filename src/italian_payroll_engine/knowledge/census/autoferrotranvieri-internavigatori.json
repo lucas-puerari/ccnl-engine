@@ -30,7 +30,7 @@
       "calculation": "acting_higher_grade_pay_difference",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/duties/test_rules.py::test_reggenza_excludes_substitution[reggenza]"
+        "tests/integration/italian_payroll_engine/compensation/duties/test_rules.py::test_reggenza_excludes_substitution[reggenza]"
       ],
       "remediation": "Apply the positive pay gap to the assignment days. The caller maps the grade to the current level and does not infer a promotion from the payroll run. Substitution of an absent worker is outside this allowance; any separate right to higher pay is outside this clause."
     },
@@ -752,7 +752,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr"
+        "tests/unit/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -769,7 +769,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_is_paid_whole_in_a_month_of_sickness"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_is_paid_whole_in_a_month_of_sickness"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -923,7 +923,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_a_company_week_of_37_hours_divides_by_185"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_a_company_week_of_37_hours_divides_by_185"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -940,7 +940,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[100]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[100]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -957,7 +957,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[250]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[250]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -974,7 +974,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_without_a_company_agreement_2026_pays_20[100]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_without_a_company_agreement_2026_pays_20[100]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1113,7 +1113,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1190,7 +1190,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_overtime_cumulates_on_the_hour_with_the_ratei[weekday-False-rate0]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_overtime_cumulates_on_the_hour_with_the_ratei[weekday-False-rate0]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1402,7 +1402,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_autoferro_apprentice.py::test_the_apprentice_takes_the_scatti_of_the_level[26-21.46]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_autoferro_apprentice.py::test_the_apprentice_takes_the_scatti_of_the_level[26-21.46]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1749,7 +1749,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_holiday_rest_day_and_night_holiday_work[holiday-rate0]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_holiday_rest_day_and_night_holiday_work[holiday-rate0]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2081,7 +2081,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2128,7 +2128,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_fractions_of_the_travelling_staff[15-26.55]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_fractions_of_the_travelling_staff[15-26.55]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2175,7 +2175,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },

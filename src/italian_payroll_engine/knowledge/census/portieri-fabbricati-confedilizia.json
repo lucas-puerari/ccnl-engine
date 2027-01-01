@@ -72,7 +72,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A1-values0]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A1-values0]"
       ],
       "remediation": "Recheck the linked test against Tabella A-bis when the text changes"
     },
@@ -89,7 +89,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A3-values2]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A3-values2]"
       ],
       "remediation": "Recheck the linked test against Tabella A when the text changes"
     },
@@ -106,7 +106,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A6-values5]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A6-values5]"
       ],
       "remediation": "Recheck the linked test against Tabella A-ter when the text changes"
     },
@@ -123,7 +123,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A8-values7]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_printed_monthly_minimums[A8-values7]"
       ],
       "remediation": "Recheck the linked test against Tabella A-quater when the text changes"
     },
@@ -195,7 +195,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_short_schedule.py::test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_short_schedule.py::test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent"
       ],
       "remediation": "Recheck the linked test against Art. 122, comma 2 when the text changes"
     },
@@ -212,7 +212,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_printed_monthly_stipendio[C1-values0]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_printed_monthly_stipendio[C1-values0]"
       ],
       "remediation": "Recheck the linked test against Tabella C when the text changes"
     },
@@ -248,7 +248,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c4_first_employment.py::test_first_employment_and_regular_c4_monthly_minimum[C4_PRIMO_IMPIEGO-expected0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_portieri_c4_first_employment.py::test_first_employment_and_regular_c4_monthly_minimum[C4_PRIMO_IMPIEGO-expected0]"
       ],
       "remediation": "Recheck the linked test against Tabella C, nota when the text changes"
     },
@@ -286,9 +286,9 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A2-208]",
-        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A1-195]",
-        "tests/mutation/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_b_profile_keeps_contract_divisor_with_its_sourced_base"
+        "tests/unit/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A2-208]",
+        "tests/unit/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_a_profile_hourly_base_uses_printed_coefficient[A1-195]",
+        "tests/unit/italian_payroll_engine/working_time/hourly/test_level_divisor.py::test_b_profile_keeps_contract_divisor_with_its_sourced_base"
       ],
       "remediation": "Recheck the collected A and B divisor tests against Art. 117 if the agreement changes."
     },
@@ -376,9 +376,9 @@
       "calculation": "src/italian_payroll_engine: board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_lodging_taken_mid_month_pays_the_housing_substitute_before",
-        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_non_resident_substitute_is_paid_by_room_energy_and_heating",
-        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+        "tests/integration/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_lodging_taken_mid_month_pays_the_housing_substitute_before",
+        "tests/integration/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_non_resident_substitute_is_paid_by_room_energy_and_heating",
+        "tests/integration/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
       ],
       "remediation": "Recheck the collected lodging and heating tests against Table A when its values change."
     },
@@ -922,7 +922,7 @@
       "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_c1_pays_the_function_allowance"
+        "tests/integration/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_c1_pays_the_function_allowance"
       ],
       "remediation": "Recheck the linked test against Art. 30 when the text changes"
     },
@@ -1006,7 +1006,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_night_overtime_at_forty[A1]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_night_overtime_at_forty[A1]"
       ],
       "remediation": "Recheck the linked test against Art. 53, comma 4 when the text changes"
     },
@@ -1023,7 +1023,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_rotating_shifts.py::test_a_month_of_rotation_takes_27_percent_of_the_salario[day]"
+        "tests/integration/italian_payroll_engine/compensation/test_portieri_rotating_shifts.py::test_a_month_of_rotation_takes_27_percent_of_the_salario[day]"
       ],
       "remediation": "Recheck the linked test against Art. 44, comma 9 when the text changes"
     },
@@ -1114,7 +1114,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[B1-1.20-OT_DIURNO_PROFILI_B_C]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_portieri_engine_pays_the_profile_rate[B1-1.20-OT_DIURNO_PROFILI_B_C]"
       ],
       "remediation": "Recheck the linked test against Artt. 61 e 63 when the text changes"
     },
@@ -1263,7 +1263,7 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
         "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired5-77.75]",
         "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired10-70.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired6-104.25]",
@@ -1311,7 +1311,7 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_post_2004_seniority_step[C1-23.33]"
+        "tests/unit/italian_payroll_engine/compensation/test_portieri_c_managers.py::test_post_2004_seniority_step[C1-23.33]"
       ],
       "remediation": "Recheck the linked test against Art. 127 when the text changes"
     },
@@ -1476,7 +1476,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[B5-resignation-30-None-expected3]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[B5-resignation-30-None-expected3]"
       ],
       "remediation": "Recheck the linked test against Art. 135 when the text changes"
     },
@@ -1493,7 +1493,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[C1-dismissal-30-None-expected4]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[C1-dismissal-30-None-expected4]"
       ],
       "remediation": "Recheck the linked test against Art. 137 when the text changes"
     },
@@ -1510,7 +1510,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[D3-resignation-80-None-expected6]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[D3-resignation-80-None-expected6]"
       ],
       "remediation": "Recheck the linked test against Art. 139 when the text changes"
     },
@@ -1527,7 +1527,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A2-resignation-30-None-expected0]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A2-resignation-30-None-expected0]"
       ],
       "remediation": "Recheck the linked test against Art. 132 when the text changes"
     },
@@ -1544,7 +1544,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-None-expected1]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-None-expected1]"
       ],
       "remediation": "Recheck the linked test against Art. 132 when the text changes"
     },
@@ -1599,7 +1599,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-closure-expected2]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_portieri.py::test_the_band_by_profile[A1-dismissal-30-closure-expected2]"
       ],
       "remediation": "Recheck the linked test against Art. 133 when the text changes"
     },
@@ -1634,8 +1634,8 @@
       "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_tfr_base_adds_the_conventional_values[lodging1-added1]",
-        "tests/mutation/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
+        "tests/integration/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_tfr_base_adds_the_conventional_values[lodging1-added1]",
+        "tests/integration/italian_payroll_engine/employment/lodging/test_lodging_rules.py::test_heating_substitute_is_paid_in_the_heating_months"
       ],
       "remediation": "Recheck the collected €19.34/€1.72/€1.72 conventional TFR and €33.96 heating tests when Table A changes."
     },

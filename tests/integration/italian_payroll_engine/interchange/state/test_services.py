@@ -17,13 +17,16 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from italian_payroll_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.models import (
+    StateOrigin,
+    StateProducer,
+    StoredState,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
-    StateOrigin,
-    StateProducer,
-    StoredState,
     stored_closing_state,
     stored_imported_state,
     stored_state_from_json,
@@ -271,3 +274,49 @@ def test_a_year_opened_on_imported_balances_stores_its_own_state() -> None:
     assert stored_closing_state(year).producer == StateProducer(
         StateOrigin.ENGINE, stored_closing_state(year).producer.engine_version, _REPO_B
     )
+
+
+def test_year_with_payments_stores_its_last_closing_state() -> None:
+    """A year that ran payments produces a state that can be stored."""
+    year = PayrollEngine().calculate_competence_year(competence_year())
+    assert year.period_results
+
+    stored = stored_closing_state(year)
+
+    assert stored.state == year.period_results[-1].closing_state
+    assert stored.producer.bundle_version == year.bundle_version
+
+
+@pytest.mark.parametrize(
+    ("change", "field", "message"),
+    [
+        (
+            {"bundle_version": None},
+            "result.bundle_version",
+            (
+                "the result names no knowledge repository: store the closing state "
+                "of a result computed by PayrollEngine"
+            ),
+        ),
+        (
+            {"period_results": ()},
+            "result.period_results",
+            (
+                "the result ran no payment, so it produced no state: keep the "
+                "stored state the plan was opened from, with its producer"
+            ),
+        ),
+    ],
+    ids=["no-repository", "no-payment"],
+)
+def test_a_result_without_a_producible_state_is_refused(
+    change: dict[str, object], field: str, message: str
+) -> None:
+    """A state is never stored under a version the run did not read."""
+    year = PayrollEngine().calculate_competence_year(competence_year())
+
+    with pytest.raises(InvalidInputError) as raised:
+        stored_closing_state(replace(year, **change))  # type: ignore[arg-type]
+
+    assert (raised.value.field, raised.value.feature) == (field, "period_state")
+    assert message in str(raised.value)

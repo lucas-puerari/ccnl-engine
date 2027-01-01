@@ -1,0 +1,112 @@
+"""Competence-year payment ordering and withholding schedules."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.calendar.inputs import (
+    CalendarOverride,
+    CalendarOverrideReason,
+)
+from italian_payroll_engine.calendar.models import WorkCalendar
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.year.competence import services
+from tests.integration.italian_payroll_engine.year.coverage.test_services import _plan
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+
+
+def test_unidentified_opening_totals_report_opening_field() -> None:
+    """An opening with unidentifiable earnings names the opening-state field."""
+    state = fresh_tax_year(2026)
+    earnings = replace(state.cash.earnings, gross=Decimal(100))
+    state = replace(state, cash=replace(state.cash, earnings=earnings))
+    with pytest.raises(InvalidInputError) as error:
+        services.calculate_competence_year(
+            year(commercio_l4(), opening_state=state),
+            repo=bundled_repository(),
+            resolver=bundled_policies(),
+        )
+    assert error.value.field == "CompetenceYearPlan.opening_state"
+
+
+def test_reversed_payment_order_reports_payment_dates_field() -> None:
+    """A payment sequence reversing competence months names the dates field."""
+    plan = year(commercio_l4(), payment_dates={"2026-01-regular": date(2026, 3, 1)})
+    with pytest.raises(InvalidInputError) as error:
+        services.calculate_competence_year(
+            plan, repo=bundled_repository(), resolver=bundled_policies()
+        )
+    assert error.value.field == "CompetenceYearPlan.payment_dates"
+
+
+def test_future_opening_rejects_unclosed_earlier_payments() -> None:
+    """A later opening cannot omit payments in the earlier tax year."""
+    plan = year(commercio_l4(), opening_state=fresh_tax_year(2027))
+    with pytest.raises(InvalidInputError, match="not closed"):
+        services.calculate_competence_year(
+            plan, repo=bundled_repository(), resolver=bundled_policies()
+        )
+
+
+def test_result_preserves_opening_when_no_runs_computed() -> None:
+    """An empty calculation retains the supplied opening state."""
+    opening = fresh_tax_year(2026)
+    result = services.calculate_competence_year(
+        year(commercio_l4(), opening_state=opening),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+        limit=0,
+    )
+    assert result.opening_state == opening
+    assert result.closing_state == opening
+
+
+def test_result_records_requested_year_and_calendar() -> None:
+    """The result identifies the competence year and its resolved calendar."""
+    result = services.calculate_competence_year(
+        year(commercio_l4()),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+        limit=0,
+    )
+    assert result.year == 2026
+    assert result.calendar.year == 2026
+
+
+def test_result_preserves_calendar_override() -> None:
+    """The accepted override and its reason remain visible on the year."""
+    override = CalendarOverride(
+        calendar=WorkCalendar.from_additional_months(2026, 14),
+        reason=CalendarOverrideReason.PAYMENT_MONTH,
+        note="calendar choice",
+    )
+    plan = replace(year(commercio_l4()), calendar_override=override)
+    result = services.calculate_competence_year(
+        plan,
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+        limit=0,
+    )
+    assert result.calendar_override == override
+    assert result.calendar == override.calendar
+
+
+def test_result_reports_uncovered_payments() -> None:
+    """The two months before the salary table remain uncovered on the result."""
+    result = services.calculate_competence_year(
+        _plan(),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+        limit=0,
+    )
+    assert [u.payment.competence.month for u in result.uncovered_runs] == [1, 2]
+    assert len(result.coverage.uncovered) == 2

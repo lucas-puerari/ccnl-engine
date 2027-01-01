@@ -390,7 +390,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
@@ -407,7 +407,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
@@ -544,7 +544,7 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
+        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline against Articolo 29"
     },
@@ -792,7 +792,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays against Articolo 31"
     },
@@ -1019,7 +1019,7 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands against Articolo 39 lett. d"
     },

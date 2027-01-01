@@ -585,7 +585,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_consorzi_agrari.py::test_filcoop_sanitario_charges_a_twelfth_of_each_share"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_consorzi_agrari.py::test_filcoop_sanitario_charges_a_twelfth_of_each_share"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },
@@ -1378,7 +1378,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },
@@ -1395,7 +1395,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
     },

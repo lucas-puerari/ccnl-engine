@@ -71,13 +71,11 @@ tests/
 ├── knowledge/
 │   └── italian_payroll_engine/   normative oracles, legal scenarios, reference and observed payslips
 ├── unit/
-│   └── italian_payroll_engine/   one unit, no I/O, no real bundle
-├── integration/
-│   ├── italian_payroll_engine/   public API, loaders, repositories, wiring, persistence
-│   ├── demo/
-│   └── scripts/
-└── mutation/
-    └── italian_payroll_engine/   one module, with the contract data or the payroll run it needs
+│   └── italian_payroll_engine/   one module, never a whole payslip
+└── integration/
+    ├── italian_payroll_engine/   public API, loaders, repositories, wiring, persistence
+    ├── demo/
+    └── scripts/
 ```
 
 - Ogni categoria contiene al massimo le radici specchio `italian_payroll_engine`, `demo` e `scripts`. Non creare quelle assenti.

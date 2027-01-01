@@ -283,10 +283,10 @@
       "calculation": "bilateral_welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[neither]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[salute-only]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[enfea-only]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_the_element_on_the_thirteenth_and_by_the_hours"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[neither]",
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[salute-only]",
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[enfea-only]",
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_the_element_on_the_thirteenth_and_by_the_hours"
       ],
       "remediation": "Recheck punto 11 and ENFEA Salute at the next renewal; the written renunciation of ENFEA Salute is not modelled."
     },
@@ -520,7 +520,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[past-48]"
+        "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[past-48]"
       ],
       "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
     },
@@ -558,7 +558,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[april]"
+        "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[april]"
       ],
       "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
     },
@@ -575,7 +575,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[may]"
+        "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[may]"
       ],
       "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
     },
@@ -1059,10 +1059,10 @@
         "tests/knowledge/italian_payroll_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[260-days-of-six]",
         "tests/knowledge/italian_payroll_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[260-days]",
         "tests/knowledge/italian_payroll_engine/leave/test_unionchimica_sickness_past_comporto_text.py::test_the_thirteenth[disabled]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[first-day]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninetieth]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[no-disability]"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[first-day]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninetieth]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[ninety-first]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_disability.py::test_the_ninety_working_days[no-disability]"
       ],
       "remediation": "The 90 days are unpaid, and the 13th, the permits and the ferie above the four weeks stop; the TFR and the increments go on (issue sickness_disability_accrual_not_stopped). Recheck on renewal."
     },
@@ -1122,7 +1122,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[at-home]",
         "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[in-hospital]",
         "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_a_stay_within_the_comporto_keeps_the_rate[not-stated]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_hospital_stay_past_215_keeps_the_job_at_half_pay"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_hospital_stay_past_215_keeps_the_job_at_half_pay"
       ],
       "remediation": "Within the comporto a stay has the rate of its day. Recheck the linked tests against the clause (PDF pp. 208-209) when the text changes."
     },
@@ -1157,7 +1157,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
       ],
       "remediation": "The renewal of 2013 (p. 6) has the same clause. The days are stated by the caller. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
     },
@@ -1271,7 +1271,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_the_66th_working_day_is_paid_two_thirds"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_the_66th_working_day_is_paid_two_thirds"
       ],
       "remediation": "Bundle 65/65/85 and 85/65/110 working-day bands match Art. 45 B; collected test checks day 66 at 2/3 and senior tier."
     },
@@ -1365,7 +1365,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_an_apprentice_has_one_month[during-the-training-resignation]",
         "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_an_apprentice_has_one_month[kept-on-dismissal]",
         "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_an_apprentice_has_one_month[kept-on-resignation]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_end_of_an_apprenticeship_gives_one_month"
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_end_of_an_apprenticeship_gives_one_month"
       ],
       "remediation": "Art. 62 (PDF p. 261) and art. 1 (p. 23), text of 2009: 'il termine di preavviso è di un mese', of who dismisses and of who resigns, during the training and at its end; an apprentice kept on has the days of the level. Recheck when the text changes."
     },
@@ -1400,7 +1400,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_training_adds_a_month_from_the_renewal[hours0-day0-2]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_training_adds_a_month_from_the_renewal[hours0-day0-2]"
       ],
       "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
     },
@@ -1546,7 +1546,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_unionchimica_travel.py::test_the_chimica_concia_trasferta[day-trip]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unionchimica_travel.py::test_the_chimica_concia_trasferta[day-trip]"
       ],
       "remediation": "Level A day-trip €14.98 in Art. 37 and bundle; collected exact scenario checks a 14-hour day without overnight stay."
     },
@@ -1745,12 +1745,12 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-operaio]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-impiegato]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-operaio]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-impiegato]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-operaio]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-impiegato]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-operaio]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-impiegato]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-operaio]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-impiegato]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-operaio]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-impiegato]"
       ],
       "remediation": "The bundle has no category for the qualifica speciale: it states impiegato, whose terms are the same (artt. 21 and 62). Recheck art. 11 at the next renewal."
     },

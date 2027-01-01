@@ -30,9 +30,7 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
-    _trip,
-)
+from tests.unit.italian_payroll_engine.variable_pay.travel.test_daily_share import _trip
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult

@@ -331,7 +331,7 @@
       "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
+        "tests/knowledge/italian_payroll_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_element_of_the_ente_stays_apart"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
@@ -470,7 +470,7 @@
       "calculation": "src/italian_payroll_engine: healthcare_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_autoscuole_funds.py::test_both_funds_paid_post_their_shares"
+        "tests/knowledge/italian_payroll_engine/fund/test_autoscuole_funds.py::test_both_funds_paid_post_their_shares"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -487,8 +487,8 @@
       "calculation": "src/italian_payroll_engine: healthcare_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
-        "tests/mutation/italian_payroll_engine/fund/test_autoscuole_funds.py::test_only_the_fondo_est_element_is_due_on_the_fourteenth",
+        "tests/knowledge/italian_payroll_engine/fund/test_autoscuole_funds.py::test_unpaid_funds_owe_their_elements",
+        "tests/knowledge/italian_payroll_engine/fund/test_autoscuole_funds.py::test_only_the_fondo_est_element_is_due_on_the_fourteenth",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[autoscuole-unasca-fondo_est-2-20.27]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[autoscuole-unasca-fondo_est-16.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[autoscuole-unasca-fondo_est-4.00-12.00]",
@@ -638,7 +638,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_role_bands.py::test_the_instructor_band_replaces_the_night_band[roles0-multiplier0]"
+        "tests/unit/italian_payroll_engine/working_time/overtime/test_role_bands.py::test_the_instructor_band_replaces_the_night_band[roles0-multiplier0]"
       ],
       "remediation": "Recheck the collected test against the signed clause on renewal."
     },
@@ -750,7 +750,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_role_bands.py::test_the_weekly_overtime_table"
+        "tests/unit/italian_payroll_engine/working_time/overtime/test_role_bands.py::test_the_weekly_overtime_table"
       ],
       "remediation": "Recheck the collected test against the signed clause on renewal."
     },
@@ -923,7 +923,7 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_autoscuole_apprentice.py::test_the_apprentice_takes_the_scatto_of_his_level[38-14.98]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_autoscuole_apprentice.py::test_the_apprentice_takes_the_scatto_of_his_level[38-14.98]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -1223,7 +1223,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[3-resignation-impiegato-1]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[3-resignation-impiegato-1]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -1240,7 +1240,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[1-resignation-operaio-2]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[1-resignation-operaio-2]"
       ],
       "remediation": "Recheck the collected test against the signed clause on renewal."
     },
@@ -1257,7 +1257,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[3-dismissal-impiegato-2]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[3-dismissal-impiegato-2]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },
@@ -1274,7 +1274,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[Q-dismissal-quadro-4]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[Q-dismissal-quadro-4]"
       ],
       "remediation": "Recheck the cited collected test against the signed clause on renewal."
     },

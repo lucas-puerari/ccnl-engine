@@ -1,0 +1,112 @@
+"""The blocker of an average commission a run needs and does not know."""
+
+from __future__ import annotations
+
+from datetime import date
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.commission.rules import (
+    _tfr_issue,
+    commission_issues,
+)
+from italian_payroll_engine.inputs import CommissionFacts, EmploymentPeriod
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.variable_pay import (
+    test_commercio_commission_averages_text as text,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+pytestmark = pytest.mark.census("commercio-confcommercio")
+_CCNL = load_ccnl("commercio-confcommercio")
+_NIGHT = date(2026, 3, 10)
+
+
+def test_tfr_missing_average_issue_identifies_the_blocker() -> None:
+    """The missing suspension average blocks the TFR and says how to state none."""
+    issue = _tfr_issue()
+    assert issue.code == "commission_twelve_month_average_unknown"
+    assert issue.capability == "tfr"
+    assert issue.fact == "twelve_month_average"
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.blocks
+    assert issue.message == (
+        "the worker is paid by commission and the TFR of the sickness, injury "
+        "or leave holds their average, which is not stated: the TFR base holds "
+        "the fixed part only; state CommissionFacts.twelve_month_average, zero "
+        "for none"
+    )
+
+
+def test_the_permits_past_their_deadline_ask_the_average() -> None:
+    """December pays them when the employer sets no later deadline."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            run_kind=text._MARCH.run_kind,
+            settlements=(),
+            closes_employment=False,
+            contract=SimpleNamespace(ccnl=_CCNL),
+            request=SimpleNamespace(
+                level_code="4",
+                events=(),
+                commission=CommissionFacts(),
+                roles=None,
+                period_id=PeriodId(2026, 12),
+                employer=EmployerProfile(
+                    headcount=Headcount(20), permit_carryover=False
+                ),
+            ),
+        ),
+    )
+    assert [i.fact for i in commission_issues(ctx)] == ["twelve_month_average"]
+
+
+def test_a_rateo_already_paid_asks_nothing() -> None:
+    """A window with nothing accrued reads no average."""
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            run_kind=text._MARCH.run_kind,
+            settlements=(
+                SimpleNamespace(kind=text._DECEMBER.run_kind, accrued=0),
+                SimpleNamespace(kind=text._JUNE.run_kind, accrued=1),
+            ),
+            closes_employment=True,
+            contract=SimpleNamespace(ccnl=_CCNL),
+            request=SimpleNamespace(
+                level_code="4", events=(), commission=CommissionFacts(), roles=None
+            ),
+        ),
+    )
+    assert [i.fact for i in commission_issues(ctx)] == ["twelve_month_average"]
+
+
+def test_a_sickness_that_only_the_tfr_reads_asks_the_average() -> None:
+    """A viaggiatore of Alimentaristi cooperative gets it in the 13th only."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="alimentaristi-cooperative-e016",
+        level_code="2",
+        roles=frozenset({"viaggiatore_piazzista"}),
+        events=(SicknessEpisode("s1", _NIGHT, _NIGHT),),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    (issue,) = commission_issues(ctx)
+
+    assert (issue.capability, issue.fact) == ("tfr", "twelve_month_average")
