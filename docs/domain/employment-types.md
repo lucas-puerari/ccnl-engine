@@ -1,6 +1,6 @@
 # Tipi di rapporto di lavoro
 
-Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.contract_type`. Non ha un default: determina la maggiorazione NASpI e il minimo della detrazione dell'art. 13 TUIR. I tre rapporti subordinati differiscono per durata, contributi INPS e calcolo retributivo. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
+Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.contract_type`. Non ha un valore preimpostato. Dal tipo dipendono due cose: il contributo in più per la NASpI (l'indennità di disoccupazione) e l'importo minimo della detrazione per lavoro dipendente (art. 13 del TUIR, il testo unico delle imposte sui redditi). I tre rapporti di lavoro dipendente differiscono per durata, contributi INPS e calcolo della paga. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
 
 ## Tempo indeterminato { #permanent-tempo-indeterminato }
 
@@ -12,7 +12,18 @@ Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.con
 
 ## Tempo determinato { #fixed-term-tempo-determinato }
 
-Lo disciplina il D.Lgs. 81/2015. Ha durata limitata a 36 mesi, con proroghe senza causale. A parità di livello, lordo e netto sono uguali a quelli del tempo indeterminato. Il datore di lavoro paga però una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
+È un contratto con una data di fine. Lo regolano gli artt. 19 e 21 del D.Lgs. 81/2015. La **causale** è il motivo che giustifica una durata più lunga. La **proroga** sposta la data di fine; il **rinnovo** è un nuovo contratto dopo la fine del precedente.
+
+- **Durata.** Il contratto può durare fino a 12 mesi senza causale. Può durare di più, fino a 24 mesi, solo con almeno una causale (art. 19 c. 1): a) un caso previsto dai contratti collettivi dell'art. 51; b) se mancano quei casi, nei contratti collettivi applicati in azienda, e comunque entro il 31 dicembre 2026, un'esigenza tecnica, organizzativa o produttiva individuata dalle parti; b-bis) la sostituzione di altri lavoratori.
+- **Senza causale oltre 12 mesi,** il contratto diventa a tempo indeterminato dal giorno in cui supera i 12 mesi (art. 19 c. 1-bis).
+- **Più contratti.** Tra lo stesso datore e lo stesso lavoratore, per mansioni di pari livello e categoria legale, i contratti a termine non superano in tutto 24 mesi, anche se separati da interruzioni. Contano anche le missioni a termine tramite un'agenzia di somministrazione. I contratti collettivi possono disporre diversamente, e le attività stagionali sono escluse. Oltre il limite il rapporto diventa a tempo indeterminato (art. 19 c. 2).
+- **Un contratto in più.** Fermo il limite del c. 2, le stesse parti possono stipularne un altro, di 12 mesi al massimo, presso la direzione territoriale del lavoro (art. 19 c. 3).
+- **Proroghe e rinnovi.** Nei primi 12 mesi sono liberi. Dopo serve una causale, salvo che per le attività stagionali (art. 21 c. 01).
+- **Numero di proroghe.** Serve il consenso del lavoratore e la durata iniziale deve essere sotto i 24 mesi. Sono al massimo quattro in 24 mesi, qualunque sia il numero dei contratti: dalla quinta il rapporto è a tempo indeterminato (art. 21 c. 1).
+
+Per le pubbliche amministrazioni, e per università private, enti di ricerca e gli altri casi dell'art. 19 c. 5-bis, non valgono le novità del D.L. 87/2018: causali, durata e proroghe seguono le regole precedenti.
+
+A parità di livello, lordo e netto sono uguali a quelli del tempo indeterminato. Il datore di lavoro paga però una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
 
 ### Maggiorazione NASpI { #naspi-surcharge }
 
@@ -42,12 +53,12 @@ Il motore non modella il rimborso della maggiorazione dopo trasformazione a temp
 
 ## Apprendistato { #apprenticeship-apprendistato }
 
-L'*apprendistato professionalizzante* (art. 44 D.Lgs. 81/2015) forma il lavoratore per una qualifica. Il datore di lavoro beneficia di aliquote INPS ridotte e di una retribuzione iniziale inferiore al minimo del livello di arrivo. Durata e progressione retributiva dipendono dal CCNL, non dalla legge.
+L'*apprendistato professionalizzante* (art. 44 D.Lgs. 81/2015) forma il lavoratore per una qualifica. Il datore di lavoro paga contributi INPS ridotti e di una retribuzione iniziale inferiore al minimo del livello di arrivo. Durata e progressione retributiva dipendono dal CCNL, non dalla legge.
 
 `Apprentice` gestisce due percorsi:
 
 - **Percentuale**: paga pari a una percentuale del minimo del livello di destinazione, che cambia con i mesi trascorsi. Usato da molti CCNL industriali, come Metalmeccanico, Chimica ed Edilizia.
-- **Sottoinquadramento**: un livello inferiore per ogni fase. Usato da molti CCNL del terziario, come Commercio e Turismo.
+- **Sottoinquadramento**: il lavoratore è inquadrato in un livello più basso di quello di arrivo, diverso a ogni fase. Usato da molti CCNL del terziario, come Commercio e Turismo.
 
 Il motore sceglie il percorso del livello di destinazione. Se il CCNL ne prevede più di uno per quel livello, indica il profilo del lavoratore in `Apprentice.track`, altrimenti ottieni un errore d'ingresso. Accade per i profili più lunghi di Commercio art. 68 Tabella B, Edilizia e FIPE.
 
