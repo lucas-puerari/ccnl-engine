@@ -102,9 +102,28 @@ def test_two_rates_of_the_same_work_are_rejected() -> None:
     assert check_second_level_rates([_rate()], "rates") == (_rate(),)
 
 
-def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
-    """A rate by the turn of a territorial agreement."""
-    rate = _rate(unit=RateUnit.PER_SHIFT, agreement=SecondLevelAgreement.TERRITORIAL)
+@pytest.mark.parametrize(
+    ("unit", "amount", "hours_paid_apart", "per_shift", "fixed_per_hour"),
+    [
+        (RateUnit.PER_SHIFT, Decimal(3), False, True, False),
+        (RateUnit.PER_HOUR, Decimal(3), True, False, True),
+        (RateUnit.PERCENTAGE, Decimal("0.15"), False, False, False),
+    ],
+)
+def test_the_band_of_the_employer_cites_its_agreement_and_unit(
+    unit: RateUnit,
+    amount: Decimal,
+    hours_paid_apart: bool,
+    per_shift: bool,
+    fixed_per_hour: bool,
+) -> None:
+    """A territorial agreement can pay by the turn, hour, or percentage."""
+    rate = _rate(
+        unit=unit,
+        rate=amount,
+        agreement=SecondLevelAgreement.TERRITORIAL,
+        hours_paid_apart=hours_paid_apart,
+    )
 
     ccnl = with_second_level_rates(
         load_ccnl("commercio-confcommercio"), "4", (rate,), _DAY
@@ -118,7 +137,11 @@ def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
         for b in rules.time_supplements.supplement_bands
         if b.work is SupplementWork.NIGHT
     )
-    assert (band.per_shift, band.fixed_per_hour) == (True, False)
+    if unit is RateUnit.PER_SHIFT:
+        assert (band.per_shift, band.fixed_per_hour) == (True, False)
+    else:
+        assert (band.per_shift, band.fixed_per_hour) == (per_shift, fixed_per_hour)
+    assert band.hours_paid_apart is hours_paid_apart
     location = band.provenance.location
     assert location is not None
     assert location.section == "territorial agreement"

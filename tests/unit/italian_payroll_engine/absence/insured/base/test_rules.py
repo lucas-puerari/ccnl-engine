@@ -127,6 +127,7 @@ def test_a_base_the_leave_does_not_state_names_its_field() -> None:
 
     assert base.rmgg is None
     (issue,) = base.issues
+    assert issue.status is CalculationStatus.PROVISIONAL
     assert (issue.fact, issue.capability, issue.blocks) == (
         "maternity_base_pay",
         "maternity_leave",

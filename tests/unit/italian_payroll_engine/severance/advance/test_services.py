@@ -20,9 +20,10 @@ from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
 )
-from italian_payroll_engine.events import TfrAdvanceEvent
+from italian_payroll_engine.events import TerminationTFREvent, TfrAdvanceEvent
 from italian_payroll_engine.inputs import (
     ContributableHours,
+    FixedTerm,
     NoPensionFund,
     TfrAdvancePaid,
     TfrFundBalance,
@@ -42,6 +43,7 @@ from tests.integration.italian_payroll_engine.severance.revaluation.test_service
     _with_december,
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.unit.italian_payroll_engine.severance.builders import settlement_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -109,6 +111,100 @@ def test_a_clause_may_allow_more_than_one_a_year() -> None:
     effect = pay_tfr(_context(tfr_advance=rule), _QUOTA, run_to_pension_fund=False)
 
     assert effect.issues == ()
+
+
+def test_a_second_advance_is_checked_against_the_fund_left_after_the_first() -> None:
+    """After 700 of 1100, 400 remain; the once-yearly clause caps requests at 280."""
+    first, second = _event(1, "700"), _event(1, "300")
+    ctx = build_context(
+        _request(1, first, second), bundled_repository(), bundled_policies()
+    )
+
+    effect = pay_tfr(ctx, Decimal(100), run_to_pension_fund=False)
+
+    assert effect.advances == (
+        TfrAdvancePaid(first.event_date, Decimal(700)),
+        TfrAdvancePaid(second.event_date, Decimal(300)),
+    )
+    assert [issue.code for issue in effect.issues] == [
+        "tfr_advance_above_share",
+        "tfr_advance_second_of_year",
+    ]
+    decision = effect.decisions[1]
+    assert decision.inputs == {
+        "advance": Decimal(300),
+        "advances_before": Decimal(700),
+        "accrued": Decimal(400),
+        "max_share": Decimal("0.70"),
+    }
+    assert decision.rule_version == "2026"
+    assert decision.source is not None
+    assert decision.source.section is not None
+    assert decision.source.section.startswith("Art. 41 c. 2")
+
+
+@pytest.mark.parametrize(
+    ("amount", "taxable", "tax", "rule", "notices"),
+    [
+        (None, "100", "23.00", "monthly_tfr", ["tfr_monthly_seasonal_only"]),
+        (Decimal(100), "90", "20.70", "tfr_advance", []),
+    ],
+    ids=["monthly-quota", "stated-amount"],
+)
+def test_only_a_stated_advance_includes_part_of_the_revaluation(
+    amount: Decimal | None, taxable: str, tax: str, rule: str, notices: list[str]
+) -> None:
+    """A 100 quota holds no revaluation; a 100 advance holds 100 x 100 / 1000.
+
+    Both use 23% because the reference income, 900 x 144 / 73, is in the
+    first bracket. Only a quota payment invokes the CCNL's seasonal clause.
+    """
+    day = date(2026, 1, 20)
+    ctx = settlement_context(
+        ccnl_id="operai-agricoli-florovivaisti",
+        level="Area2",
+        period=EmploymentPeriod(date(2020, 1, 1)),
+        contract_type=FixedTerm(),
+        tfr_fund=TfrFundBalance(2025, Decimal(900), Decimal(100), Decimal(0)),
+        events=(TfrAdvanceEvent(day, amount),),
+    )
+
+    effect = pay_tfr(ctx, Decimal(100), run_to_pension_fund=False)
+
+    assert effect.advances == (
+        TfrAdvancePaid(day, Decimal(100), Decimal(taxable), Decimal(tax)),
+    )
+    assert effect.decisions[0].rule == (
+        f"operai-agricoli-florovivaisti:work_rules.{rule}"
+    )
+    assert [issue.code for issue in effect.issues] == notices
+
+
+def test_a_settlement_deducts_the_advance_paid_in_the_same_run() -> None:
+    """A new hire has no opening fund: 100 of quota less 40 advanced leaves 60."""
+    ended = date(2026, 1, 28)
+    ctx = settlement_context(
+        period=EmploymentPeriod(date(2026, 1, 1), ended),
+        events=(_event(1, "40"), TerminationTFREvent(ended)),
+    )
+
+    effect = pay_tfr(ctx, Decimal(100), run_to_pension_fund=False)
+
+    (settlement,) = (i for i in effect.items if i.kind == "tfr_settlement_item")
+    assert settlement.amount == Decimal(60)
+
+
+def test_the_run_returns_the_settlement_rate_for_other_indemnities() -> None:
+    """One month of service on 100 gives a reference income of 14,400 at 23%."""
+    ended = date(2026, 1, 28)
+    ctx = settlement_context(
+        period=EmploymentPeriod(date(2026, 1, 1), ended),
+        events=(TerminationTFREvent(ended),),
+    )
+
+    effect = pay_tfr(ctx, Decimal(100), run_to_pension_fund=False)
+
+    assert effect.rate == Decimal("0.23")
 
 
 def test_a_month_of_falling_prices_is_not_computed() -> None:

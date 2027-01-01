@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
 from dataclasses import replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -10,6 +11,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.absence.month.models import MonthDeduction
 from italian_payroll_engine.absence.month.room.models import MonthRoom
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
@@ -27,7 +29,11 @@ from italian_payroll_engine.event.allocation.stretch.services import (
 from italian_payroll_engine.event.handlers import FringeThreshold
 from italian_payroll_engine.events import (
     AbsenceEvent,
+    LeaveHours,
+    NursingRestEvent,
     OvertimeEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
     SicknessEpisode,
     WorkInjuryEvent,
 )
@@ -36,11 +42,16 @@ from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.period.step.input.terms.services import (
+    availability_terms,
     event_hourly_terms,
+    standby_terms,
     stretch_terms,
+    travel_terms,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.sickness.models import SicknessHistory
 from italian_payroll_engine.sickness.services import sickness_terms
+from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
@@ -69,25 +80,28 @@ def changed() -> _EventHandlerCtx:
     return _changed()
 
 
-def _changed(end_level: str = "4") -> _EventHandlerCtx:
-    """Commercio level 4 changes from 40 to 20 hours on 16 November.
+def _changed(
+    end_level: str = "4", *, month: int = 11, end_hours: int = 20
+) -> _EventHandlerCtx:
+    """Start at Commercio level 4 and change terms on the 16th.
 
     Returns:
         The event context before any event is processed.
     """
-    full, half = WeeklyHours(Decimal(40)), WeeklyHours(Decimal(20))
+    full, closing = WeeklyHours(Decimal(40)), WeeklyHours(Decimal(end_hours))
+    payment = date(2026, month, monthrange(2026, month)[1])
     request = PeriodCalculationRequest(
-        period_id=PeriodId(2026, 11),
-        payment_date=_day(30),
+        period_id=PeriodId(2026, month),
+        payment_date=payment,
         ccnl_id="commercio-confcommercio",
         level_code=end_level,
         employer=EmployerProfile(headcount=Headcount(20)),
         opening_state=PeriodState.zero(),
         full_time_weekly_hours=full,
-        weekly_hours=half,
+        weekly_hours=closing,
         month_segments=(
-            MonthSegment(_day(1), "4", full),
-            MonthSegment(_day(16), end_level, half),
+            MonthSegment(date(2026, month, 1), "4", full),
+            MonthSegment(date(2026, month, 16), end_level, closing),
         ),
         seniority=SeniorityFact.since(
             date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
@@ -96,7 +110,7 @@ def _changed(end_level: str = "4") -> _EventHandlerCtx:
     ctx = build_context(request, bundled_repository(), bundled_policies())
     handler = event_context(
         ctx.cp,
-        _day(30),
+        payment,
         ctx.resolver,
         ctx.policy_context,
         FringeThreshold(Decimal(1000), False, Decimal(2000), 2026, "fringe", "2026"),
@@ -104,9 +118,13 @@ def _changed(end_level: str = "4") -> _EventHandlerCtx:
     return replace(
         handler,
         evt_id="evt0",
+        overtime_bands=CCNLOvertimeBands.of_run(ctx),
         hourly=event_hourly_terms(ctx),
         insured=insured_terms(ctx),
         sickness=sickness_terms(ctx),
+        standby=standby_terms(ctx),
+        availability=availability_terms(ctx),
+        ccnl_travel=travel_terms(ctx),
         stretched=stretch_terms(ctx),
     )
 
@@ -186,6 +204,24 @@ def test_last_side_of_closing_sickness_takes_the_remainder(
     assert last.insured.pay.room == Decimal("517.38")
 
 
+def test_later_sickness_part_keeps_already_counted_days(
+    changed: _EventHandlerCtx,
+) -> None:
+    """The new stretch continues the certificate and the run's deduction count."""
+    first = SicknessEpisode("s", _day(13), _day(15))
+    event = SicknessEpisode("s", _day(13), _day(16))
+    history = SicknessHistory((first,))
+    # Friday and Saturday count toward the monthly deduction; Sunday does not.
+    carried = replace(changed.sickness, history=history, counted=Decimal(2))
+    dated = on_its_days(
+        replace(changed, sickness=carried),
+        event,
+        Part(_day(16), _day(16), True, True),
+    )
+    assert dated.sickness.history == history
+    assert dated.sickness.counted == Decimal(2)
+
+
 @pytest.mark.parametrize(("day", "weekly_share"), [(15, "1"), (16, "0.5"), (17, "0.5")])
 def test_polling_duty_uses_dated_monthly_pay(
     changed: _EventHandlerCtx, day: int, weekly_share: str
@@ -228,6 +264,40 @@ def test_hourly_overtime_is_not_split_into_suspension_parts(
     """A dated overtime event stays whole even in a month of changing terms."""
     overtime = OvertimeEvent(_day(16), Decimal(2))
     assert tuple(by_stretch(((0, overtime),), changed)) == ((0, overtime, None),)
+
+
+def test_event_uses_work_rules_and_pay_in_force_on_its_date() -> None:
+    """Before the promotion and hours cut, event terms use full-time level 4."""
+    ctx = _changed("Q")
+    dated = on_its_days(ctx, OvertimeEvent(_day(13), Decimal(2)), None)
+    # Commercio art. 149: 15% for weekday hours 41 to 48; the level Q
+    # bands do not include this one.
+    assert {
+        band.code: band.rate.value_at(_day(13))
+        for band in dated.overtime_bands.bands
+        if band.code == "OT_DIURNO"
+    } == {"OT_DIURNO": Decimal("0.15")}
+    assert dated.standby is not None
+    assert dated.standby.level_code == "4"
+    assert dated.availability is not None
+    assert dated.availability.monthly_pay == sum(_COMPONENTS)
+    assert dated.ccnl_travel is not None
+    assert dated.ccnl_travel.monthly_pay == sum(_COMPONENTS)
+
+
+def test_absence_keeps_run_wide_holiday_pay_and_deduction(
+    changed: _EventHandlerCtx,
+) -> None:
+    """Dated pay does not erase the holiday or the amount allocated by the run."""
+    event = AbsenceEvent(_day(16), Decimal(4), end_date=_day(30), working_days=13)
+    # The event's share of EUR 60 left after the other suspensions.
+    hold = MonthDeduction(Decimal(30), False, Decimal("1374.92"), 1, rest=True)
+    dated = on_its_days(
+        replace(changed, hourly=replace(changed.hourly, deduction=hold)), event, None
+    )
+    # All Saints' Day falls on Sunday in November 2026.
+    assert dated.hourly.holiday_paid is True
+    assert dated.hourly.deduction == hold
 
 
 def test_absence_ignores_sunday_and_weights_its_full_time_tariff_by_hours() -> None:
@@ -293,3 +363,103 @@ def test_a_shared_partial_room_is_split_by_each_absence_at_its_date(
         1: owed / 3,
     }
     assert all(hold.rest and not hold.whole_month for hold in found.values())
+
+
+def test_month_room_reserves_the_highest_worked_day_quota(
+    changed: _EventHandlerCtx,
+) -> None:
+    """The one quota kept under the Commercio rule is a full-time day's pay."""
+    room = changed_room((SicknessEpisode("s", _day(16), _day(16)),), changed)
+    expected_pay = sum(
+        (
+            (component * units / 25).quantize(_CENT, ROUND_HALF_UP)
+            for component in _COMPONENTS
+            for units in (Decimal(12), Decimal("6.5"))
+        ),
+        Decimal(0),
+    )
+    full_day = sum(_COMPONENTS, Decimal(0)) / 26
+    assert room is not None
+    assert room.limit == (expected_pay - full_day).quantize(_CENT, ROUND_HALF_UP)
+
+
+@pytest.mark.parametrize(
+    ("event", "expected_cap"),
+    [
+        (SicknessEpisode("s", _day(16), _day(16)), Decimal("174.92")),
+        (
+            ParentalLeaveEvent(
+                _day(16), _day(16), _day(1), ParentalLeaveTaken(0, 0, 0)
+            ),
+            Decimal(100),
+        ),
+        (NursingRestEvent((LeaveHours(_day(16), Decimal(1)),), _day(1)), None),
+    ],
+)
+def test_partial_month_caps_daily_suspensions_but_not_hourly_rest(
+    changed: _EventHandlerCtx, event: WorkEvent, expected_cap: Decimal | None
+) -> None:
+    """Sickness can use cash left; unpaid leave must reserve pay for worked days."""
+    room = MonthRoom(
+        pay=Decimal("1374.92"),
+        limit=Decimal(1300),
+        days_left=1,
+        covered=False,
+        taken=Decimal(1200),
+    )
+    dated = on_its_days(
+        changed, event, Part(_day(16), _day(16), False, True), room=room
+    )
+    assert dated.insured is not None
+    assert dated.insured.pay is not None
+    assert dated.insured.pay.room == expected_cap
+
+
+@pytest.mark.parametrize("closing_hours", [24, 40])
+def test_absence_cap_without_room_dates_quotas_only_when_hours_change(
+    closing_hours: int,
+) -> None:
+    """Share the cap by dated quotas for an hours change, and run quotas otherwise."""
+    ctx = _changed("3", month=12, end_hours=closing_hours)
+    first, change, last = (date(2026, 12, day) for day in (1, 16, 31))
+    events = (
+        AbsenceEvent(first, Decimal(104), end_date=date(2026, 12, 15), working_days=13),
+        AbsenceEvent(
+            change,
+            Decimal(13 * closing_hours) / 5,
+            end_date=date(2026, 12, 30),
+            working_days=13,
+        ),
+    )
+    # Signed 28 March 2024 agreement, p. 65 and art. 205, level III.
+    ratio = Decimal(closing_hours) / 40
+    closing = tuple(
+        (value * ratio).quantize(_CENT, ROUND_HALF_UP)
+        for value in (Decimal("1494.41"), Decimal("527.90"), 2 * Decimal("21.95"))
+    )
+    # December has 27 payable days; the 31st is the only one not held.
+    pay = sum(
+        (
+            (a * 13 / 27).quantize(_CENT, ROUND_HALF_UP)
+            + (b * 14 / 27).quantize(_CENT, ROUND_HALF_UP)
+            for a, b in zip(_COMPONENTS, closing, strict=True)
+        ),
+        Decimal(0),
+    )
+    closing_pay = sum(closing, Decimal(0))
+    day = (pay if closing_hours == 40 else closing_pay) / 26
+    cap = (pay - day).quantize(_CENT, ROUND_HALF_UP)
+    if closing_hours != 40:
+        early, late = (
+            (total / 2).quantize(_CENT, ROUND_HALF_UP)
+            for total in (sum(_COMPONENTS, Decimal(0)), closing_pay)
+        )
+        later = (cap * late / (early + late)).quantize(_CENT, ROUND_HALF_UP)
+    else:
+        # Equal undated quotas: the first event takes any rounding residual.
+        later = (cap / 2).quantize(_CENT, ROUND_HALF_UP)
+    expected = {0: cap - later, 1: later}
+    assert ctx.hourly.employed == (first, last)
+    assert {
+        i: hold.amount for i, hold in changed_absences(events, ctx, None).items()
+    } == (expected)

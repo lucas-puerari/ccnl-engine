@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any
 
 import pytest
 
@@ -15,6 +14,7 @@ from italian_payroll_engine.compensation.home_work.rules import (
     home_work_clause,
     with_home_work,
 )
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
@@ -26,10 +26,10 @@ from italian_payroll_engine.events import (
     OvertimeKind,
 )
 from italian_payroll_engine.inputs import PaidHolidayDays, WeeklyHours
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.types import present
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from tests.unit.italian_payroll_engine.builders import EMPLOYER_50
 
 _CCNL = load_ccnl("comunicazione-artigianato-confartigianato")
 _ROLE = frozenset({"lavorante_a_domicilio"})
@@ -39,15 +39,16 @@ _BONUS = BonusEvent(_DAY, Decimal(100))
 
 
 def _request(**facts: object) -> PeriodCalculationRequest:
-    fields: dict[str, Any] = {
-        "contract_type": None,
-        "weekly_hours": None,
-        "full_time_weekly_hours": None,
-        "paid_holiday_days": None,
-        "individual_elements": (),
-        "events": (),
-    }
-    return cast("PeriodCalculationRequest", SimpleNamespace(**fields | facts))
+    fields: dict[str, Any] = {"category": WorkerCategory.OPERAIO, **facts}
+    return PeriodCalculationRequest(
+        employer=EMPLOYER_50,
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id=_CCNL.meta.ccnl_id,
+        level_code=_CCNL.levels[0].code,
+        roles=_ROLE,
+        **fields,
+    )
 
 
 def test_the_role_and_the_clause_make_a_home_worker() -> None:
@@ -99,14 +100,22 @@ def test_what_goes_with_the_tariffs(
     ("facts", "field", "words"),
     [
         (
-            {"contract_type": object.__new__(Apprentice)},
+            {"contract_type": Apprentice(months_elapsed=1)},
             "Employment.contract_type",
             "state Permanent or FixedTerm",
         ),
         (
+            {"category": WorkerCategory.IMPIEGATO},
+            "Employment.category",
+            "pay of the operai",
+        ),
+        (
             {"weekly_hours": _HALF, "full_time_weekly_hours": _FULL},
             "Employment.weekly_hours",
-            "leave the hours out",
+            (
+                r"^Employment\.weekly_hours: a home worker has no part time, "
+                r"the tariffs pay the work handed back: leave the hours out$"
+            ),
         ),
         ({"weekly_hours": _HALF}, "Employment.weekly_hours", "leave the hours out"),
         (
@@ -115,7 +124,7 @@ def test_what_goes_with_the_tariffs(
             "stands for the holidays",
         ),
         (
-            {"individual_elements": (object(),)},
+            {"individual_elements": (IndividualElement("superminimo", Decimal(10)),)},
             "Employment.individual_elements",
             r"HomeWorkFacts\.tariff_pay",
         ),
@@ -136,6 +145,7 @@ def test_what_goes_with_the_tariffs(
     ],
     ids=[
         "apprentice",
+        "impiegato",
         "part-time",
         "hours-without-the-full-week",
         "a-holiday",
@@ -148,15 +158,9 @@ def test_what_is_refused_says_what_to_state(
     facts: dict[str, object], field: str, words: str
 ) -> None:
     """The field, and what stands for it."""
+    request = _request(**facts)
     with pytest.raises(InvalidInputError, match=words) as raised:
-        check_home_worker(_request(**facts), WorkerCategory.OPERAIO)
+        check_home_worker(request, request.category)
     assert raised.value.field == field
     assert str(raised.value).startswith(field)
     assert raised.value.feature == "base_salary"
-
-
-def test_an_impiegato_does_not_work_at_home() -> None:
-    """Art. 54 point 5 a) names the operai."""
-    with pytest.raises(InvalidInputError, match="pay of the operai") as raised:
-        check_home_worker(_request(), WorkerCategory.IMPIEGATO)
-    assert raised.value.field == "Employment.category"

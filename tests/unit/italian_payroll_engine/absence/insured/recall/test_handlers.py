@@ -19,6 +19,7 @@ from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
 from tests.unit.italian_payroll_engine.absence.insured.builders import (
@@ -70,6 +71,7 @@ def test_only_the_later_days_offset_military_pay(
             IssueCause.FACT,
             True,
         )
+        assert issue.capability == "military_recall"
     else:
         assert not issues
 
@@ -98,9 +100,14 @@ def test_retail_recall_payer_follows_worker_category(
         "absence_deduction": lost,
         **({"maternity_item": insurer} if advance else {}),
     }
+    assert [item.item_id for item in effect.items] == (
+        ["evt0_abs", "evt0_inps"] if advance else ["evt0_abs"]
+    )
     assert (effect.tfr_delta, effect.inps_delta) == (_D(0), -lost)
     (decision,) = effect.decisions
     assert decision.amount == insurer
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.reason_code == "ccnl_treatment_applied"
     assert (decision.inputs["first_day"], decision.inputs["last_day"]) == (
         "2026-03-02",
         "2026-03-04",
@@ -118,6 +125,7 @@ def test_retail_recall_payer_follows_worker_category(
             "category",
             True,
         )
+        assert issue.capability == "military_recall"
         assert "the run advances it" in issue.message
     else:
         assert not effect.issues
@@ -136,16 +144,32 @@ def test_recall_without_daily_quota_is_not_payable() -> None:
     )
 
 
-def test_a_missing_recall_clause_never_changes_pay() -> None:
+@pytest.mark.parametrize(
+    ("slug", "level", "category"),
+    [
+        pytest.param(
+            "edilizia-ance-impiegati",
+            "5",
+            WorkerCategory.IMPIEGATO,
+            id="no_recall_clause",
+        ),
+        pytest.param(
+            "tabacco-apti", "6", WorkerCategory.OPERAIO, id="no_insured_rules"
+        ),
+    ],
+)
+def test_a_missing_recall_clause_never_changes_pay(
+    slug: str, level: str, category: WorkerCategory
+) -> None:
     """Without a CCNL accrual and TFR rule the recall blocks and posts nothing."""
     event = MilitaryRecallEvent(_FIRST, _LAST)
     ctx = event_context(
         _req(
             3,
             event,
-            slug="edilizia-ance-impiegati",
-            level="5",
-            category=WorkerCategory.IMPIEGATO,
+            slug=slug,
+            level=level,
+            category=category,
         )
     )
     effect = _handle_military_recall(event, ctx)
@@ -158,4 +182,16 @@ def test_a_missing_recall_clause_never_changes_pay() -> None:
         IssueCause.RULE,
         True,
     )
+    assert issue.capability == "military_recall"
     assert "its effect on the accruals and the TFR base" in issue.message
+
+
+@pytest.mark.parametrize("month", [2, 4], ids=["before_recall", "after_recall"])
+def test_recall_outside_the_run_month_names_its_capability(month: int) -> None:
+    """A recall that does not touch the run month is rejected as a recall error."""
+    event = MilitaryRecallEvent(_FIRST, _LAST)
+    ctx = event_context(_req(month, event, slug="commercio-confcommercio", level="4"))
+    with pytest.raises(InvalidInputError, match="month it touches") as exc:
+        _handle_military_recall(event, ctx)
+    assert exc.value.field == "MilitaryRecallEvent"
+    assert exc.value.feature == "military_recall"
