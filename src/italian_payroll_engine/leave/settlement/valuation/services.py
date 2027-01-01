@@ -104,6 +104,27 @@ def _proportional_chain(ctx: RunContext) -> MonthlyPayChain:
     )
 
 
+def _vertical_ferie_pay(ctx: RunContext) -> Decimal | None:
+    """Return the monthly pay that values a day of leave of a vertical week.
+
+    The days are already reduced to the days worked, so a day is worth the
+    full-time day times the hours the worker does on it: three whole days of
+    five give one, three half days a half, four long days of a full-time
+    week one and a quarter.
+
+    Returns:
+        The full-time monthly pay times the hours of a worked day over those
+        of a full-time day; ``None`` when every day of the week is worked.
+    """
+    week = vertical_week_ratio(ctx.request)
+    if week is None:
+        return None
+    chains = ctx.month_chains
+    full = chains.full_stretches[-1] if chains.full_stretches else chains.full_time
+    hours = part_time_ratio(ctx.request)
+    return _monthly_pay(ctx, full) * (Decimal(1) if hours is None else hours) / week
+
+
 def _settlement_terms(
     ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
 ) -> SettlementTerms:
@@ -126,16 +147,7 @@ def _settlement_terms(
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
-        vertical_ferie_pay=(
-            _monthly_pay(
-                ctx,
-                chains.full_stretches[-1]
-                if chains.full_stretches
-                else chains.full_time,
-            )
-            if vertical and vertical_week_ratio(ctx.request) is not None
-            else None
-        ),
+        vertical_ferie_pay=_vertical_ferie_pay(ctx) if vertical else None,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=part_time_ratio(ctx.request),
