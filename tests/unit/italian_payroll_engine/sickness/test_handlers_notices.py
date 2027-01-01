@@ -32,7 +32,7 @@ def _codes(
     section_unstated: bool = False,
     category_holidays: frozenset[date] = frozenset(),
     ccnl_id: str = "logistica-trasporto-confetra",
-) -> list[tuple[str, str | None]]:
+) -> list[tuple[str, str | None, bool]]:
     work = present(load_ccnl(ccnl_id).work_rules)
     clause = present(work.sickness_rules)
     terms = SicknessTerms(
@@ -60,10 +60,10 @@ def _codes(
     )
     episode = SicknessEpisode("sick", first, first.replace(day=first.day + 7))
     effect = _handle_sickness_episode(episode, ctx)
-    return [(i.code, i.fact) for i in effect.issues]
+    return [(i.code, i.fact, i.blocks) for i in effect.issues]
 
 
-_SECTION = ("missing_fact", "legacy_section_applicable")
+_SECTION = ("missing_fact", "legacy_section_applicable", True)
 
 
 def test_a_holiday_in_the_illness_asks_the_section() -> None:
@@ -91,4 +91,4 @@ def test_a_holiday_paid_by_category_asks_the_category() -> None:
         ccnl_id="commercio-confcommercio",
     )
 
-    assert ("absence_holiday_category_unknown", "category") in codes
+    assert ("absence_holiday_category_unknown", "category", True) in codes

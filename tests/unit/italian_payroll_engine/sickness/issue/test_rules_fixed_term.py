@@ -18,8 +18,10 @@ from italian_payroll_engine.types import present
 _EPISODE = SicknessEpisode("sample", date(2026, 3, 9), date(2026, 3, 13))
 
 
-def _rules(regime: str | None = None) -> SickPayRules:
-    work = present(load_ccnl("commercio-confcommercio").work_rules)
+def _rules(
+    regime: str | None = None, ccnl_id: str = "commercio-confcommercio"
+) -> SickPayRules:
+    work = present(load_ccnl(ccnl_id).work_rules)
     return SickPayRules(
         load_sick_pay_rates().for_regime(regime),
         True,
@@ -32,6 +34,22 @@ def test_a_permanent_contract_lacks_nothing() -> None:
     """Neither do the rules of a CCNL that are not there."""
     assert fixed_term_fact(_EPISODE, replace(_rules(), fixed_term=False)) is None
     assert fixed_term_fact(_EPISODE, None) is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "meanwhile"),
+    [
+        ("commercio-confcommercio", "the days are paid without that limit"),
+        # A CCNL with a minimum paid period for fixed-term contracts.
+        ("sanita-aran", "only the minimum paid days are counted meanwhile"),
+    ],
+)
+def test_the_issue_says_what_is_paid_meanwhile(ccnl_id: str, meanwhile: str) -> None:
+    """The minimum paid days, where the CCNL has them."""
+    fact = fixed_term_fact(_EPISODE, _rules(ccnl_id=ccnl_id))
+
+    assert fact is not None
+    assert fact[1].endswith(f"state prior_worked_days, {meanwhile}")
 
 
 def test_the_prior_worked_days_are_asked_until_stated() -> None:

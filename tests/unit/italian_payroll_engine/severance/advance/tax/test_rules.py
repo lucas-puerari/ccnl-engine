@@ -146,6 +146,7 @@ def test_a_year_without_rules_withholds_nothing() -> None:
     assert effect.decisions[1].source is None
     (issue,) = effect.issues
     assert "no tax is withheld on it" in issue.message
+    assert issue.blocks
 
 
 def test_a_tax_computed_has_no_issue() -> None:

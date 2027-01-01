@@ -47,17 +47,13 @@ def _terms(
     return SicknessTerms(rules=rules, cover_fact="category")
 
 
-def _codes(terms: SicknessTerms, episode: SicknessEpisode = _EPISODE) -> list[str]:
-    return [issue.code for issue in episode_issues(episode, _PAY, terms)]
-
-
 def test_a_ccnl_without_a_daily_quota_cannot_pay_the_episode() -> None:
     """The sickness rule is there, the absence rule is not."""
     (issue,) = episode_issues(_EPISODE, None, _terms())
 
     assert issue.code == "sickness_daily_quota_missing"
     assert "work_rules.absence_rules" in issue.message
-    assert issue.status is CalculationStatus.INCOMPLETE
+    assert (issue.status, issue.blocks) == (CalculationStatus.INCOMPLETE, True)
 
 
 @pytest.mark.parametrize("cover", [None, True])
@@ -65,8 +61,10 @@ def test_an_unknown_inps_cover_asks_the_category(cover: bool | None) -> None:
     """Indemnified days whose payer is not known."""
     issues = episode_issues(_EPISODE, _PAY, _terms(inps_cover=cover))
 
-    asked = [i.fact for i in issues if i.code == "sickness_inps_cover_unknown"]
-    assert asked == ([] if cover else ["category"])
+    asked = [
+        (i.fact, i.blocks) for i in issues if i.code == "sickness_inps_cover_unknown"
+    ]
+    assert asked == ([] if cover else [("category", True)])
 
 
 @pytest.mark.parametrize("stated", [None, 39])
@@ -74,9 +72,14 @@ def test_show_business_asks_the_daily_contributions(stated: int | None) -> None:
     """INPS pays with 40 daily contributions."""
     episode = replace(_EPISODE, daily_contributions=stated)
 
-    codes = _codes(_terms(regime="spettacolo"), episode)
+    issues = episode_issues(episode, _PAY, _terms(regime="spettacolo"))
 
-    assert ("sickness_daily_contributions_unknown" in codes) is (stated is None)
+    asked = [
+        (i.fact, i.blocks)
+        for i in issues
+        if i.code == "sickness_daily_contributions_unknown"
+    ]
+    assert asked == ([("daily_contributions", True)] if stated is None else [])
 
 
 @pytest.mark.parametrize("known_from", [None, date(2026, 3, 1)])
@@ -87,9 +90,10 @@ def test_a_comporto_over_the_year_asks_from_when_it_is_known(
     terms = _terms("acconciatura-estetica-confartigianato")
     rules = replace(present(terms.rules), worker=SicknessWorker(known_from=known_from))
 
-    codes = _codes(replace(terms, rules=rules))
+    issues = episode_issues(_EPISODE, _PAY, replace(terms, rules=rules))
 
-    assert ("sickness_history_unknown" in codes) is (known_from is not None)
+    asked = [(i.fact, i.blocks) for i in issues if i.code == "sickness_history_unknown"]
+    assert asked == ([("sickness_known_from", True)] if known_from else [])
 
 
 def test_the_reference_month_of_the_daily_wage_is_recorded() -> None:

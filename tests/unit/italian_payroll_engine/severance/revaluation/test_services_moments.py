@@ -58,6 +58,7 @@ def test_a_fund_not_stated_is_asked_at_the_end_of_the_year() -> None:
 
     (issue,) = tfr_revaluation_issues(ctx)
 
+    assert issue.blocks
     assert (issue.code, issue.fact, issue.status, issue.capability) == (
         "tfr_fund_unknown",
         "tfr_fund",

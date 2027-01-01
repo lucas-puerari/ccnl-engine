@@ -51,7 +51,7 @@ def test_only_subsectors_supply_notice(unknown: bool, code: str) -> None:
     )
     effect = _unstated(terms, _D)
     assert effect is not None
-    assert [issue.code for issue in effect.issues] == [code]
+    assert [(i.code, i.blocks) for i in effect.issues] == [(code, True)]
     assert not effect.decisions
 
 

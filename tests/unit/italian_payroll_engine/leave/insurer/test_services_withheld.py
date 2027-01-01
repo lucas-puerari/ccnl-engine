@@ -113,9 +113,11 @@ def test_without_ferie_taken_the_part_grows() -> None:
 def test_an_unknown_part_is_named_when_it_would_be_withheld(
     taken: str | None, closes: bool, codes: list[str]
 ) -> None:
-    """It stays unknown either way."""
+    """It stays unknown either way, and the run is not blocked."""
     found = _withheld(None, taken, closes=closes)
 
     assert found.kept is None
     assert found.withheld.items == ()
-    assert [i.code for i in found.withheld.issues] == codes
+    assert [(i.code, i.blocks) for i in found.withheld.issues] == [
+        (code, False) for code in codes
+    ]

@@ -1,7 +1,7 @@
 """The value of the monetised PAR hours (Federmeccanica art. 5, steel shifts).
 
-8 hours over the divisor 173 of the thirteenth: on 1,700 of base and 30 of
-seniority, 8 x 1,730 / 173 = 80.00.
+8 hours over the divisor 173 of the thirteenth: on 1,700 of base, 20 of
+seniority and 10 of allowance, 8 x 1,730 / 173 = 80.00.
 """
 
 from __future__ import annotations
@@ -13,7 +13,12 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import (
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
@@ -32,7 +37,24 @@ from italian_payroll_engine.run.models import RunKind
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
-_PAY = MonthlyPayChain(base=Decimal(1700), seniority=Decimal(30), allowances=())
+_ALLOWANCE = Allowance(
+    code="edr",
+    description="EDR",
+    monthly=TimeSeries(
+        periods=(
+            ValidityPeriod(
+                value=Decimal(10), valid_from=date(2024, 1, 1), valid_until=None
+            ),
+        )
+    ),
+    months_per_year=13,
+    tfr_relevant=True,
+)
+_PAY = MonthlyPayChain(
+    base=Decimal(1700),
+    seniority=Decimal(20),
+    allowances=((_ALLOWANCE, Decimal(10)),),
+)
 _DAY = date(2026, 12, 18)
 
 
@@ -41,11 +63,12 @@ def _paid(
     *,
     shifts: bool | None = True,
     accrued: str | None = None,
+    liquidated: ExtraMonthKind = ExtraMonthKind.THIRTEENTH,
 ) -> ExtraMonthSettlement:
     settlements: tuple[SimpleNamespace, ...] = ()
     if accrued is not None:
         ratei = SimpleNamespace(
-            kind=ExtraMonthKind.THIRTEENTH,
+            kind=liquidated,
             accrued=Decimal(accrued),
             fraction=Decimal("0.5"),
         )
@@ -110,6 +133,13 @@ def test_a_run_that_pays_no_thirteenth_pays_no_hours(
 ) -> None:
     """The hours go with it."""
     assert _paid(kind, accrued=accrued) == ExtraMonthSettlement()
+
+
+def test_a_liquidated_fourteenth_pays_no_hours() -> None:
+    """The hours are paid with the thirteenth alone."""
+    found = _paid(RunKind.REGULAR, accrued="6", liquidated=ExtraMonthKind.FOURTEENTH)
+
+    assert found == ExtraMonthSettlement()
 
 
 def test_a_worker_off_shifts_has_no_hours() -> None:

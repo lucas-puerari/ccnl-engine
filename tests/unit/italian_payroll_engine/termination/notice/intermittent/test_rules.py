@@ -95,8 +95,8 @@ def test_the_hours_of_the_last_year_are_asked() -> None:
 
     assert effect is not None
     assert effect.items == []
-    assert [(i.code, i.fact) for i in effect.issues] == [
-        ("notice_intermittent_hours_unknown", "hours_worked_last_year")
+    assert [(i.code, i.fact, i.blocks) for i in effect.issues] == [
+        ("notice_intermittent_hours_unknown", "hours_worked_last_year", True)
     ]
 
 

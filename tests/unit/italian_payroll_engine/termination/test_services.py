@@ -68,4 +68,4 @@ def test_the_charges_carry_the_notice_tax_and_the_contribution() -> None:
         ("termination_notice", Decimal("208.17")),
         ("naspi_dismissal", Decimal("595.58")),
     ]
-    assert [i.fact for i in charges.issues] == ["naspi_case"]
+    assert [(i.fact, i.blocks) for i in charges.issues] == [("naspi_case", True)]

@@ -136,8 +136,8 @@ def test_a_dismissal_in_scheduled_hours_needs_the_schedule() -> None:
     effect = _handled(terms)
 
     assert effect.items == []
-    assert [(i.code, i.fact) for i in effect.issues] == [
-        ("notice_work_pattern_unknown", "work_pattern")
+    assert [(i.code, i.fact, i.blocks) for i in effect.issues] == [
+        ("notice_work_pattern_unknown", "work_pattern", True)
     ]
 
 
@@ -154,8 +154,8 @@ def test_a_cause_not_stated_is_asked() -> None:
     effect = _handled(notice_terms_of(ended_by=None))
 
     assert effect.decisions == []
-    assert [(i.code, i.fact) for i in effect.issues] == [
-        ("notice_cause_unknown", "ended_by")
+    assert [(i.code, i.fact, i.blocks) for i in effect.issues] == [
+        ("notice_cause_unknown", "ended_by", True)
     ]
 
 
@@ -235,8 +235,8 @@ def test_a_resignation_for_just_cause_adds_the_award_of_the_ccnl() -> None:
     assert [(d.reason_code, d.amount) for d in award] == [
         ("resignation_indemnity_due", Decimal("8000.00"))
     ]
-    assert "resignation_retirement_conditions_unknown" in [
-        i.code for i in effect.issues
+    assert ("resignation_retirement_conditions_unknown", False) in [
+        (i.code, i.blocks) for i in effect.issues
     ]
 
 

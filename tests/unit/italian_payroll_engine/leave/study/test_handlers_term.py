@@ -61,3 +61,11 @@ def test_permits_counted_in_days_are_not_counted_in_hours() -> None:
     ]
 
     assert study_permit_errors(permits) == ()
+
+    # The permits counted in hours after them are still checked.
+    counted = [
+        StudyPermitEvent(date(2026, 3, day), StudyPermitKind.EXAM_SELECTION, Decimal(6))
+        for day in (12, 13)
+    ]
+    (error,) = study_permit_errors([*permits, *counted])
+    assert error.startswith("StudyPermitEvent of 2026-03-13: earlier exam_selection")

@@ -3,17 +3,13 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.flexibility.services import flexibility_payout
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.types import present
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from tests.unit.italian_payroll_engine.leave.settlement.test_services import _terms
 
 
 def test_no_permit_is_paid_without_the_programme_month() -> None:
@@ -23,6 +19,6 @@ def test_no_permit_is_paid_without_the_programme_month() -> None:
     account = LeaveAccount((
         LeaveBalance(LeaveBucket.FLESSIBILITA, 2026, Decimal(18), Decimal(0)),
     ))
-    terms = cast("SettlementTerms", SimpleNamespace())
+    terms = _terms(present(work.leave_rules), Decimal(170))
 
     assert flexibility_payout(account, flex, terms, None, (2027, 6)) is None

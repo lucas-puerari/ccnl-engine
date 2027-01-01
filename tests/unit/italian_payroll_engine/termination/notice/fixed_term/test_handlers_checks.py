@@ -111,8 +111,8 @@ def test_a_fact_the_pay_left_depends_on_is_asked(
 
     assert effect.decisions == []
     assert effect.items == []
-    assert [(i.code, i.fact, i.status) for i in effect.issues] == [
-        (code, fact, CalculationStatus.INCOMPLETE)
+    assert [(i.code, i.fact, i.status, i.blocks) for i in effect.issues] == [
+        (code, fact, CalculationStatus.INCOMPLETE, True)
     ]
 
 

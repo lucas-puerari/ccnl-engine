@@ -49,3 +49,6 @@ def test_the_days_are_asked_only_when_they_could_pay(
     issues = daily_share_issues(episode, _PAY, _terms())
 
     assert [issue.code for issue in issues] == codes
+    assert all(
+        (i.fact, i.blocks) == ("continuous_work_days_before", True) for i in issues
+    )

@@ -96,6 +96,6 @@ def test_a_missing_service_is_asked_by_the_clause() -> None:
 
     assert effect is not None
     assert effect.items == []
-    assert [(i.code, i.fact) for i in effect.issues] == [
-        ("notice_seniority_unknown", "seniority")
+    assert [(i.code, i.fact, i.blocks) for i in effect.issues] == [
+        ("notice_seniority_unknown", "seniority", True)
     ]
