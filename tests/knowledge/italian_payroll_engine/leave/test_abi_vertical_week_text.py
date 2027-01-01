@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.events import LeaveBucket, LeaveTakenEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     TerminationCause,
@@ -54,6 +55,28 @@ def test_a_three_day_week_matures_twelve_not_twenty_ferie_days() -> None:
     )
     assert amounts(vertical, "leave_ferie") == [Decimal("99.03")]
     assert amounts(horizontal, "leave_ferie") == [Decimal("99.03")]
+
+
+def test_a_three_day_quadro_week_reduces_days_not_the_full_day_rate() -> None:
+    """Signed ABI CCNL, arts. 38 c. 2(a) p. 93 and 60 cc. 3, 12 pp. 153, 155.
+
+    26 x 3/5 = 15.6 days/year; March earns 15.6/12 = 1.3 days.
+    After taking one day, exit pays 0.3 x (13 x EUR 3,743.21 / 360)
+    = EUR 40.55 (QD1 table p. 296).
+    """
+    day = Decimal("7.4")
+    result = commercio_run(
+        LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.FERIE, Decimal(1)),
+        ccnl_id="bancari-abi",
+        level_code="QD1",
+        employment_period=EmploymentPeriod(
+            date(2024, 3, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+        weekly_hours=WeeklyHours(Decimal("22.2")),
+        full_time_weekly_hours=WeeklyHours(Decimal(37)),
+        work_pattern=WorkPattern(weekday_hours=(day, day, day, *(Decimal(0),) * 4)),
+    )
+    assert amounts(result, "leave_ferie") == [Decimal("40.55")]
 
 
 @pytest.mark.parametrize(

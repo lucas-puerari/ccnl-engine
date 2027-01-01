@@ -128,9 +128,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_quadro_week_reduces_days_not_the_full_day_rate"
       ],
-      "remediation": "A 3/5 week matures 12 days at 3A1. One residual day in March 2026 pays full-time 2742.34 × 13/360 = EUR 99.03. Horizontal schedules keep the full day count with the reduced daily pay."
+      "remediation": "A 3/5 week matures 12 days at 3A1 and 15.6 for an established quadro. Value residual working days at their full rate for whole-day shifts; horizontal schedules keep the full day count with the reduced daily pay."
     },
     {
       "id": "annual_leave_quadri",

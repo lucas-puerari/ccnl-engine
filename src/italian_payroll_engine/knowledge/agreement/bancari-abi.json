@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "53c74d5d98ea129f9341deb4630058e4890f5ae125bdf9a33ee2fd7089af5698",
+    "source_hash": "d00cf6eda50ec3aafae73ae7337c702d0e6ac814b5c8e296a23128ac6865e456",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21673,8 +21673,9 @@
       "quadro": {
         "default_annual_days": 26,
         "entitlement_tiers": [],
+        "vertical_week_prorated": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -21684,19 +21685,16 @@
               "published_on": "2025-07-14",
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
-            "page": "153",
-            "section": "Art. 60 cc. 2-3",
-            "quote": "il periodo annuale di ferie è fissato in 26 giorni."
+            "page": "93, 153",
+            "section": "Arts. 38 c. 2(a), 60 c. 3",
+            "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell'interessato al minor numero di giornate lavorative mediamente prestate nella settimana"
           },
           "extraction": {
             "method": "manual",
-            "extraction_timestamp": "2026-12-27T17:26:27+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T17:26:27+01:00",
-            "review_id": "2026-12-27-gpt-6-sol-leave-categories"
+            "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+            "verification_status": "unverified"
           },
-          "transformation": "The annual entitlement is 26 days. State the direct_quadro_hire role for workers originally hired as quadri; in the hire year they accrue two days per month including the hiring fraction, capped at 20, or exactly 20/12 days by semester for disabled hires. Do not apply the direct-hire exception to promotions."
+          "transformation": "The annual entitlement is 26 days, scaled by the share of working days in a vertical schedule. Value whole residual working days at exit without applying the vertical fraction again. State the direct_quadro_hire role for workers originally hired as quadri; in the hire year they accrue two days per month including the hiring fraction, capped at 20, or exactly 20/12 days by semester for disabled hires. Do not apply the direct-hire exception to promotions."
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
