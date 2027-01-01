@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import Any
+
+import pytest
 
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.contribution.base.models import InpsBaseYtd
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
     IncomeEstimateQuality,
@@ -69,3 +76,38 @@ def test_a_declaration_of_another_year_leaves_the_state() -> None:
 def test_no_declaration_leaves_the_state() -> None:
     """Without current-year facts the base carried in the state counts."""
     assert _request(None).opening_state is _IMPORTED
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"full_time_week_days": 3},
+        {"regione": "bad"},
+        {"comune_belfiore": "bad"},
+        {"work_province": "bad"},
+        {
+            "level_started_on": date(2026, 1, 1),
+            "employment_period": EmploymentPeriod(started_on=date(2026, 2, 1)),
+        },
+        {
+            "weekly_hours": WeeklyHours(Decimal(30)),
+            "work_pattern": WorkPattern(
+                weekday_hours=(Decimal(8),) * 5 + (Decimal(0),) * 2
+            ),
+        },
+    ],
+)
+def test_invalid_request_facts_are_rejected(changes: dict[str, Any]) -> None:
+    """The request checks dates, hours and jurisdiction codes together."""
+    with pytest.raises(InvalidInputError):
+        replace(_request(None), **changes)
+
+
+@pytest.mark.parametrize(
+    "changes", [{"level_code": 1}, {"hourly_pay_elements": Decimal(-1)}]
+)
+def test_invalid_request_field_identifies_feature(changes: dict[str, Any]) -> None:
+    """Type and amount errors identify the period request feature."""
+    with pytest.raises(InvalidInputError) as error:
+        replace(_request(None), **changes)
+    assert error.value.feature == "period_request"
