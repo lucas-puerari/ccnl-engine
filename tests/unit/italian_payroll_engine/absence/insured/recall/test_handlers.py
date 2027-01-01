@@ -121,6 +121,19 @@ def test_retail_recall_payer_follows_worker_category(
         assert not effect.issues
 
 
+def test_recall_without_daily_quota_is_not_payable() -> None:
+    """A recall cannot replace the wages when the CCNL has no daily quota."""
+    effect = _handle_military_recall(_RECALL, event_context(_req(3), daily_quota=False))
+    assert not effect.items
+    assert not effect.decisions
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.blocks) == (
+        "insured_absence_without_daily_quota",
+        "military_recall",
+        True,
+    )
+
+
 def test_a_missing_recall_clause_never_changes_pay() -> None:
     """Without a CCNL accrual and TFR rule the recall blocks and posts nothing."""
     event = MilitaryRecallEvent(_FIRST, _LAST)
