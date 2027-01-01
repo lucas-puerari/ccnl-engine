@@ -11,6 +11,10 @@ from pydantic import ValidationError
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import LeaveBalance
 from italian_payroll_engine.leave.balance.models import LeaveAccount
@@ -144,3 +148,58 @@ def test_an_unknown_leave_history_pays_no_bank_hours() -> None:
     assert result.items == ()
     assert [i.code for i in result.issues] == ["leave_history_unknown"]
     assert result.account == account
+
+
+def _terms() -> SettlementTerms:
+    return SettlementTerms(
+        leave=LeaveTerms(_rules(), "ccnl/x", "v3"),
+        monthly_pay=Decimal(1700),
+        hourly_divisor=Decimal(170),
+        part_time_ratio=None,
+        competence_period=CompetencePeriod(year=2027, month=3),
+        payment_date=date(2027, 3, 27),
+        tag="2027-03-regular",
+        resolver=load_policy_resolver(),
+        context=PolicyContext(year=2027, as_of=date(2027, 3, 1)),
+    )
+
+
+@pytest.mark.parametrize(
+    ("hours", "fact"),
+    [
+        (None, "bank_service_lapsed_hours"),
+        (Decimal(2), "bank_overtime_hourly_amount"),
+    ],
+    ids=["hours", "amount"],
+)
+def test_a_missing_fact_is_asked_and_the_hours_stay(
+    hours: Decimal | None, fact: str
+) -> None:
+    """Without the prevented hours, or their pay, nothing is paid nor blocked."""
+    account = LeaveAccount((_LEFT,))
+    bank = present(_rules().banked_overtime)
+    source = present(bank.year_end).location
+
+    result = conditional_payout(account, _terms(), PeriodId(2027, 3), bank, hours, None)
+
+    assert result is not None
+    assert result.account == account
+    assert result.items == ()
+    assert result.decision == CalculationDecision(
+        capability="leave",
+        status=CalculationStatus.PROVISIONAL,
+        reason_code="bank_payout_fact_missing",
+        rule="ccnl/x:work_rules.leave_rules.banked_overtime",
+        rule_version="v3",
+        source=source,
+    )
+    (issue,) = result.issues
+    assert (issue.code, issue.capability, issue.fact, issue.blocks) == (
+        "bank_payout_fact_missing",
+        "leave",
+        fact,
+        False,
+    )
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.source == source
+    assert f"EmployerProfile.{fact}" in issue.message
