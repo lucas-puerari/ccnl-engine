@@ -19,6 +19,7 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.decision.models import IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.event.facade import (
     NightShiftEvent,
@@ -27,6 +28,7 @@ from italian_payroll_engine.event.facade import (
 )
 from italian_payroll_engine.inputs import PriorYearTaxFacts
 from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
@@ -113,3 +115,49 @@ def test_an_unknown_activity_or_income_is_a_missing_fact() -> None:
     assert {
         i.fact for i in no_income.issues if i.capability == "special_supplement"
     } == {"employment_income"}
+
+
+def test_the_credit_line_shows_its_base_and_its_law() -> None:
+    """One line of 10.86, 15% of the 72.41 of the night hours."""
+    paid = _run()
+
+    item = next(i for i in paid.pay_items if i.kind == "tax_credit_item")
+    night = next(d for d in paid.decisions if d.capability == "special_supplement")
+    assert (item.quantity, item.source) == (Decimal(1), "L. 199/2025 art. 1 c. 18")
+    assert set(night.inputs) == {"base", "rate"}
+    assert money(Decimal(str(night.inputs["base"]))) == Decimal("72.41")
+    assert night.inputs["rate"] == Decimal("0.15")
+
+
+def test_a_decision_not_to_pay_has_no_base() -> None:
+    """Above the cap the base is not computed."""
+    facts = PriorYearTaxFacts(Decimal(45_000), special_supplement_requested=True)
+    result = _run(replace(_REQUEST, prior_year=facts))
+
+    assert {
+        d.inputs["base"]
+        for d in result.decisions
+        if d.capability == "special_supplement"
+    } == {Decimal(0)}
+
+
+def test_a_missing_fact_and_a_missing_base_differ_in_cause() -> None:
+    """The activity is a fact to state; an amount without hours is a condition."""
+    no_activity = _run(
+        replace(_REQUEST, employer=EmployerProfile(headcount=Headcount(20)))
+    )
+    no_hours = _run(
+        replace(
+            _REQUEST,
+            events=(NightShiftEvent(date(2026, 1, 8), supplement_amount=Decimal(10)),),
+        )
+    )
+
+    assert {
+        i.cause for i in no_activity.issues if i.capability == "special_supplement"
+    } == {IssueCause.FACT}
+    assert [
+        (i.code, i.cause)
+        for i in no_hours.issues
+        if i.capability == "special_supplement"
+    ] == [("special_supplement_base_unknown", IssueCause.CONDITION)]

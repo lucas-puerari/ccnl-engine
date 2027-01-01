@@ -12,8 +12,12 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import StandbyEvent, StandbyKind
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.standby.share.models import StandbyHourShares
+from italian_payroll_engine.working_time.standby.share.rules import share_pay
 from tests.mutation.italian_payroll_engine.working_time.standby.test_handlers import (
     _run,
     _standby,
@@ -65,10 +69,45 @@ def test_days_and_calls_have_no_pay_of_their_own(event: StandbyEvent) -> None:
 
     assert raised.value.feature == "standby"
     assert raised.value.as_of == _DAY
-    assert "SeparateWorkEvent" in str(raised.value.remediation)
+    assert str(raised.value).endswith(
+        ": the CCNL pays standby by the hour, and no fee for a call"
+    )
+    assert raised.value.remediation == (
+        "state hours, and the work of a call as a SeparateWorkEvent"
+    )
 
 
 def test_a_ccnl_with_amounts_has_no_hour_of_a_holiday() -> None:
     """Federmeccanica pays the 24 hours of a day."""
     with pytest.raises(MissingRuleError, match="an hour of standby on a holiday"):
         _run(StandbyEvent(_DAY, StandbyKind.HOLIDAY_HOURS, Decimal(8)))
+
+
+def _shares(start: date) -> StandbyHourShares:
+    period = ValidityPeriod(valid_from=start, valid_until=None, value=Decimal("0.07"))
+    series = TimeSeries(periods=(period,))
+    return StandbyHourShares(workday=series, holiday=series)
+
+
+@pytest.mark.parametrize(
+    ("start", "ruleset"),
+    [
+        pytest.param(date(2027, 1, 1), "sample", id="share-not-yet-in-force"),
+        pytest.param(date(2026, 1, 1), "ccnl", id="no-hourly-base"),
+    ],
+)
+def test_what_cannot_be_read_is_a_missing_standby_rule(
+    start: date, ruleset: str
+) -> None:
+    """The error names the feature, and the CCNL when the share is missing."""
+    hourly = HourlyTerms(ruleset=ruleset)
+    event = StandbyEvent(_DAY, StandbyKind.HOURS, Decimal(8))
+
+    with pytest.raises(MissingRuleError) as raised:
+        share_pay(event, _shares(start), hourly)
+
+    assert (raised.value.feature, raised.value.as_of) == ("standby", _DAY)
+    if ruleset == "sample":
+        assert raised.value.ruleset == "sample"
+    else:
+        assert "Pass StandbyEvent.kind:" in (raised.value.remediation or "")

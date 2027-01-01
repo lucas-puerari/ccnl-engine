@@ -75,8 +75,8 @@ def _standard_event_gross(event: _CashEvent) -> Decimal:
         return -money(event.hours * event.hourly_rate)
     if isinstance(event, SickLeaveEvent):
         if event.waiting_period_days > 0:
-            daily = money(event.amount / Decimal(event.sick_days))
-            return event.amount - money(daily * event.waiting_period_days)
+            unpaid = event.amount * event.waiting_period_days / event.sick_days
+            return event.amount - money(unpaid)
         return event.amount
     return event.amount  # BonusEvent
 
