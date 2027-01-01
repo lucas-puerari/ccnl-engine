@@ -52,6 +52,7 @@ Il datore di lavoro versa le imposte trattenute e compensa i crediti pagati con 
 | `SURTAX` | addizionali del 730-4, con interessi | 3803, 3845, 3846, 3790, 3795 |
 | `CREDITS` | rimborsi del 730-4 | 1631, 3796, 3797 (colonna a credito) |
 | `CREDITS` | trattamento integrativo e somma esente pagati | 1701, 1704 (colonna a credito) |
+| `CREDITS` | trattamento integrativo speciale del turismo | 1702 (colonna a credito) |
 | `CREDIT_RECOVERIES` | somma esente recuperata | 1704 (colonna a debito) |
 | `CREDIT_RECOVERIES` | trattamento integrativo recuperato e ulteriore detrazione di anni precedenti | nessuno |
 | `CREDIT_RECOVERY_SHORTFALL` | recupero non coperto dal cedolino, restituito e riportato | nessuno |

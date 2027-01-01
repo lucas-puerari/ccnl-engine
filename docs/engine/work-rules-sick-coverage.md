@@ -37,7 +37,7 @@ sickness_inps_item 83.01
 
 ## Chi riceve l’indennità
 
-La tabella dei dati decide per settore e categoria. Vedi le fonti nella decisione.
+La tabella dei dati decide per settore, categoria, tipo di contratto o CCNL. Prima di leggerla, il motore esclude chi appartiene a un gruppo di assicurati che non versa il contributo di malattia (salvo gli apprendisti). Vedi le fonti nella decisione.
 
 | Lavoratori | INPS paga | Fonte |
 |---|---|---|
