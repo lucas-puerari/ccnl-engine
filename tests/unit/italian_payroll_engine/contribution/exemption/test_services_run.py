@@ -31,7 +31,7 @@ from italian_payroll_engine.contribution.results import (
 )
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WeeklyHours
 from italian_payroll_engine.period.step.services import run_amounts, run_events
 from italian_payroll_engine.run.types import RunKind
 from tests.unit.italian_payroll_engine.builders import run_context
@@ -152,6 +152,30 @@ def test_the_exemption_covers_its_months_within_the_employment(
         employment_period=period,
     )
 
+    run = exemption_run(ctx)
+
+    assert (run is not None) is covered
+    if run is not None and period is None:
+        # The final December includes the 31st, so it takes the full cap.
+        assert run.cap == Decimal("500.00")
+
+
+@pytest.mark.parametrize(
+    ("competence", "covered"),
+    [(date(2026, 12, 1), True), (date(2027, 1, 1), False)],
+    ids=["twelfth-month", "thirteenth-month"],
+)
+def test_the_fixed_term_mothers_exemption_lasts_twelve_months(
+    competence: date, covered: bool
+) -> None:
+    """L. 199/2025 art. 1 c. 212: 12 months from a fixed-term hire."""
+    ctx = exemption_context(
+        competence,
+        contract_type=FixedTerm(planned_months=18),
+        contribution_exemption=_exemption(ExemptionMeasure.MOTHERS),
+        employment_period=EmploymentPeriod(_HIRED),
+    )
+
     assert (exemption_run(ctx) is not None) is covered
 
 
@@ -178,6 +202,20 @@ def test_a_rate_table_without_the_excluded_part_exempts_nothing(
 
 def _commercio(**fields: Any) -> RunContext:  # noqa: ANN401
     return run_context("commercio-confcommercio", "4", **fields)
+
+
+def test_the_monthly_cap_is_proportional_to_part_time_hours() -> None:
+    """The full monthly 500.00 cap at 20 of 40 weekly hours is 250.00."""
+    ctx = _commercio(
+        contribution_exemption=_exemption(),
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+
+    run = exemption_run(ctx)
+
+    assert run is not None
+    assert run.cap == Decimal("250.00")
 
 
 @pytest.fixture(scope="module")
@@ -217,6 +255,37 @@ def test_the_run_pays_its_employer_contributions_less_the_exemption(
     )
     assert after.inps_employer == breakdown.employer == Decimal(left)
     assert after.issues == ()
+
+
+def test_the_run_uses_the_excluded_rate_for_its_worker_category(
+    amounts: _PeriodAmounts,
+) -> None:
+    """At 1% excluded, 70% of (537.22 - 17.84) is 363.57, leaving 173.65."""
+    ctx = _commercio(
+        category=WorkerCategory.IMPIEGATO,
+        contribution_exemption=_exemption(share="0.7"),
+    )
+    rules = ctx.contract.year_rules
+    assert rules.inps is not None
+    exclusion = rules.inps.relief_excluded
+    assert exclusion is not None
+    rates = rules.inps.model_copy(
+        update={
+            "relief_excluded": exclusion.model_copy(
+                update={"rate_by_category": {WorkerCategory.IMPIEGATO: Decimal("0.01")}}
+            )
+        }
+    )
+    ctx = replace(
+        ctx,
+        contract=replace(
+            ctx.contract, year_rules=rules.model_copy(update={"inps": rates})
+        ),
+    )
+
+    after, breakdown = exempted(ctx, amounts, _BREAKDOWN)
+
+    assert after.inps_employer == breakdown.employer == Decimal("173.65")
 
 
 def test_a_run_without_exemption_is_left_as_it_is(amounts: _PeriodAmounts) -> None:
