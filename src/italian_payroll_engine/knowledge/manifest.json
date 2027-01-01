@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "137022c2a5fed3888dbebc0051ea495099f5a18dddb1bc2c29faf7020512bfaa",
+      "source_hash": "31d21aca6a7bf0d01feb86a17089b6add64a589aa2b55065f3581dc102e0c496",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -4498,7 +4498,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f42b2204b8e508eec92311802761421d54e7a03787b23186638fb0dd307c8903",
+      "source_hash": "8cbe547331bf3f527c2957ec2742dbcff8bfa7fb62cb2e82ead3b2673f9749a7",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz",
