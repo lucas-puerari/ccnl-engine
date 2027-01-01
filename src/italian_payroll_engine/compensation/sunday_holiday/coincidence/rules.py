@@ -121,12 +121,16 @@ def patron_day(
         clause lists ``patron`` and the day falls on the rest day, on an
         ``unworked`` weekday, or on a
         Saturday or another national holiday under the clause's triggers;
-        ``None`` otherwise or when the patron day is not stated.
+        ``None`` otherwise, when the patron day is not stated or when
+        ``year`` has no such day.
     """
     if clause is None or PATRON not in clause.holidays or patron is None:
         return None
     month, day_of_month = (int(part) for part in patron.split("-"))
-    day = date(year, month, day_of_month)
+    try:
+        day = date(year, month, day_of_month)
+    except ValueError:  # 29 February in a non-leap year
+        return None
     if rest_day.falls_on(day) or day.weekday() in unworked:
         return day
     on_saturday = clause.on_saturday and day.weekday() == 5

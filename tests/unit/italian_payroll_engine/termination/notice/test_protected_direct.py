@@ -156,3 +156,24 @@ def test_protected_month_end_and_positive_share(
             },
         )
     ]
+
+
+@pytest.mark.parametrize("ended", [date(2026, 2, 28), date(2028, 2, 29)])
+def test_a_resignation_at_the_end_of_february_is_owed_nothing(ended: date) -> None:
+    """Art. 88(3) pays to the end of the month, which is already over."""
+    event = NoticeIndemnityEvent(ended, protected_resignation_certified=True)
+    ctx = cast("_EventHandlerCtx", SimpleNamespace())
+    inputs: dict[str, object] = {}
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(handlers, "decided", lambda *values: values[1:3])
+        settled = _protected_resignation(
+            event,
+            ctx,
+            _terms(),
+            TerminationCause.RESIGNATION,
+            ended,
+            cast("Inputs", inputs),
+        )
+    assert settled is not None
+    (decision,) = settled.decisions
+    assert cast("tuple[str, Decimal]", decision) == ("notice_worked", Decimal(0))

@@ -318,6 +318,11 @@ def _month_quota(
         ), ()
     if probation and whole:
         return MonthProration.of(DailyDivisorMethod.BY_30, paid), ()
+    if rules.part_month_thirtieths is not None:
+        clause = f"{name}:work_rules.absence_rules.part_month_thirtieths"
+        return MonthProration.of(DailyDivisorMethod.BY_30, paid), (
+            (clause, rules.part_month_thirtieths),
+        )
     divisor, hourly = _hourly_rule(ccnl, name, paid[0])
     prorated = MonthProration.of(
         rules.daily_divisor_method,

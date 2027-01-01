@@ -194,8 +194,8 @@ def _protected_resignation(
         and event.protected_resignation_certified
     ):
         return None
-    days = 30 - min(ended.day, 30)
     last = ended.replace(day=monthrange(ended.year, ended.month)[1])
+    days = 0 if ended == last else 30 - ended.day
     inputs |= {
         "notice_last_day": last.isoformat(),
         "unworked_days": str(days),
