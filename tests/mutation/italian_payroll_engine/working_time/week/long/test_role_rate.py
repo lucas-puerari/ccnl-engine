@@ -45,7 +45,10 @@ def _week(hours: int, *, role_rate: bool = True) -> tuple[set[str], list[bool]]:
 
 
 def test_the_allowance_of_a_week_of_fifty_hours() -> None:
-    """1% of minimo and contingenza, to the cycle role, from the first minimo."""
+    """1% of minimo and contingenza, to the cycle role, from the first minimo.
+
+    Laterizi art. 68 backs the allowance.
+    """
     ccnl = load_ccnl(_SLUG)
     level = next(lv for lv in ccnl.levels if lv.code == "D")
     rules = ccnl.work_rules
@@ -71,6 +74,7 @@ def test_the_allowance_of_a_week_of_fifty_hours() -> None:
     assert period.value == 0
     assert period.valid_from == min(p.valid_from for p in level.base_salary.periods)
     assert period.valid_from < date(2026, 1, 1)
+    assert allowance.provenance == rate.provenance
 
 
 def test_the_long_week_adds_it_to_every_level_out_of_the_hourly_base() -> None:
@@ -87,22 +91,3 @@ def test_a_long_week_without_the_rate_adds_none() -> None:
 
     assert LONG_WEEK_RATE not in excluded
     assert not any(held)
-
-
-def test_the_allowance_keeps_the_source_of_the_rate() -> None:
-    """Laterizi art. 68 backs the allowance."""
-    ccnl = load_ccnl(_SLUG)
-    level = next(lv for lv in ccnl.levels if lv.code == "D")
-    rules = ccnl.work_rules
-    assert rules is not None
-    assert rules.time_supplements is not None
-    rate = next(
-        d.role_rate
-        for d in rules.time_supplements.week_divisors
-        if d.role_rate is not None
-    )
-
-    held = with_role_rate(level, rate, Decimal("1.25")).fixed_allowances
-
-    (allowance,) = (a for a in held if a.code == LONG_WEEK_RATE)
-    assert allowance.provenance == rate.provenance

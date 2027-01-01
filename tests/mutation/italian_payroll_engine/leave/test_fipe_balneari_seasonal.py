@@ -204,9 +204,7 @@ def test_the_run_reads_the_cause_of_the_contract(
     assert rol.exact is exact
 
 
-@pytest.mark.parametrize(
-    ("seniority", "hours"), [(None, "0"), (10, "0"), (30, "36"), (60, "72")]
-)
+@pytest.mark.parametrize(("seniority", "hours"), [(10, "0"), (30, "36"), (60, "72")])
 def test_the_sector_seniority_counts_for_the_ramp(
     seniority: int | None, hours: str
 ) -> None:

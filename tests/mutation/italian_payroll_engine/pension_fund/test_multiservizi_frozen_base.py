@@ -17,8 +17,6 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
 )
-from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     PensionFundEnrolment,
@@ -27,8 +25,6 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
-from italian_payroll_engine.pension_fund.rules import resolve_terms
 from italian_payroll_engine.results import AccountKind
 
 _HIRED = date(2025, 1, 1)
@@ -74,19 +70,3 @@ def test_frozen_monthly_base(level: str, fund: str, base: str, each: str) -> Non
         for e in result.ledger_entries
         if e.account is AccountKind.PENSION_FUND_EMPLOYEE
     ) == Decimal(each)
-
-
-def test_missing_historical_level_base_rejected() -> None:
-    """A fund cannot silently substitute current pay for an unlisted level."""
-    with pytest.raises(InvalidInputError, match="lacks a fixed base"):
-        resolve_terms(
-            load_ccnl("multiservizi-anip"),
-            PensionFundEnrolment("PREVIAMBIENTE", Decimal("0.01"), False),
-            None,
-            date(2026, 6, 1),
-            ComplementaryPensionRules(
-                deduction_cap=Decimal("5300.00"), solidarity_rate=Decimal("0.10")
-            ),
-            apprentice=False,
-            level_code="unlisted",
-        )

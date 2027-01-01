@@ -33,11 +33,6 @@ def test_the_latest_review_dates_the_file() -> None:
     assert CCNLVerification(reviews=log).last_reviewed == date(2026, 3, 9)
 
 
-def test_a_file_never_reviewed_has_no_date() -> None:
-    """An empty log."""
-    assert CCNLVerification().last_reviewed is None
-
-
 def test_two_reviews_of_the_same_day_are_in_order() -> None:
     """Oldest first allows equal dates."""
     day = date(2026, 1, 5)

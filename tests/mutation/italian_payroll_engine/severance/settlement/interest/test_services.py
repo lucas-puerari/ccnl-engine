@@ -78,6 +78,11 @@ def test_the_decision_and_the_postings() -> None:
     ]
     assert entries[0].remittance_code is None
     assert entries[1].remittance_code is not None
+    ruleset = load_ccnl("commercio-confcommercio").ruleset
+    assert ruleset is not None
+    assert decision.rule_version == ruleset.version
+    assert item.quantity == Decimal(1)
+    assert {e.policy_decision_id for e in entries} == {"it/tfr/settlement"}
 
 
 def test_a_rate_of_zero_leaves_the_two_points() -> None:
@@ -164,16 +169,6 @@ def test_the_rate_is_a_fraction(rate: str) -> None:
     assert e.value.field == "TerminationTFREvent.official_rate"
 
 
-def test_the_interest_is_one_payment_posted_to_the_tfr_settlement() -> None:
-    """One payment of 14.79, and its entries carry the TFR settlement policy."""
-    result = settled(_LATE, "0.02")
-    (item,) = (i for i in result.pay_items if i.item_id.startswith("tfr_interest"))
-    assert item.quantity == Decimal(1)
-    entries = [e for e in result.ledger_entries if e.source_item_id == item.item_id]
-    assert entries
-    assert {e.policy_decision_id for e in entries} == {"it/tfr/settlement"}
-
-
 def test_the_interest_is_taxed_at_the_average_rate_of_the_tfr() -> None:
     """20,270.13 x 4% x 30 / 365 = 66.64; the TFR of 5,084.81 on 19,709.87 is 25.80%.
 
@@ -189,15 +184,6 @@ def test_the_interest_is_taxed_at_the_average_rate_of_the_tfr() -> None:
     (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
     assert decision.amount == Decimal("66.64")
     assert decision.inputs["separate_tax"] == Decimal("17.19")
-
-
-def test_the_decision_names_the_ruleset_of_the_ccnl() -> None:
-    """The rule version of the late interest is the ruleset of the CCNL."""
-    ruleset = load_ccnl("commercio-confcommercio").ruleset
-    assert ruleset is not None
-    result = settled(_LATE, "0.02")
-    (decision,) = (d for d in result.decisions if d.reason_code == "late_interest")
-    assert decision.rule_version == ruleset.version
 
 
 def test_the_decision_names_the_tax_year_without_a_ccnl_ruleset() -> None:

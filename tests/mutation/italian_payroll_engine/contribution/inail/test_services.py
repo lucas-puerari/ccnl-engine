@@ -68,22 +68,11 @@ def test_accrued_premium_records_the_fiscal_year_as_rule_version() -> None:
     assert decision.rule_version == "2026"
 
 
-def test_accrued_premium_item_represents_one_charge() -> None:
-    """One employer contribution item carries the run's whole premium."""
-    (item,) = _rated_premium().items
-
+def test_the_accrued_premium_is_one_employer_charge_with_its_basis() -> None:
+    """One item for the whole premium, its law and the policy of the posting."""
+    premium = _rated_premium()
+    (item,) = premium.items
     assert item.quantity == Decimal(1)
-
-
-def test_accrued_premium_entry_records_the_employer_contribution_policy() -> None:
-    """The posting identifies the bundled policy for employer contributions."""
-    (entry,) = _rated_premium().entries
-
-    assert entry.policy_decision_id == "it/contribution/employer"
-
-
-def test_accrued_premium_item_cites_the_statutory_basis() -> None:
-    """The item cites art. 29 of DPR 1124/1965 as its legal source."""
-    (item,) = _rated_premium().items
-
     assert item.source == "DPR 1124/1965 art. 29"
+    (entry,) = premium.entries
+    assert entry.policy_decision_id == "it/contribution/employer"

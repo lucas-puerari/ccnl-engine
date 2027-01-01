@@ -115,24 +115,15 @@ class TestResolveTierAmount:
         assert result == Decimal("60.00")
 
     def test_both_none_raises(self) -> None:
-        """Raises InvalidInputError when both month/count inputs are None."""
+        """Neither months nor a count: the error names the seniority feature."""
         t1 = SeniorityTier.model_validate({
             "cadence_months": 24,
             "maximum_count": 3,
             "amount_by_level": {"L1": _series("10.00")},
             "provenance": TEST_PROV,
         })
-        with pytest.raises(InvalidInputError, match="seniority_months is required"):
-            resolve_tier_amount((t1,), "L1", _AS_OF)
-
-    def test_missing_months_names_the_seniority_feature(self) -> None:
-        """The error names the seniority feature, so a caller can route it."""
-        t1 = SeniorityTier.model_validate({
-            "cadence_months": 24,
-            "maximum_count": 3,
-            "amount_by_level": {"L1": _series("10.00")},
-            "provenance": TEST_PROV,
-        })
-        with pytest.raises(InvalidInputError) as excinfo:
+        with pytest.raises(
+            InvalidInputError, match="seniority_months is required"
+        ) as excinfo:
             resolve_tier_amount((t1,), "L1", _AS_OF)
         assert excinfo.value.feature == "seniority"

@@ -38,11 +38,8 @@ def _missing_area_error() -> MissingRequiredFactError:
     return caught.value
 
 
-def test_missing_area_identifies_apprenticeship_feature() -> None:
-    """The structured error identifies the affected feature."""
-    assert _missing_area_error().feature == "apprenticeship"
-
-
-def test_missing_area_remediation_names_the_input() -> None:
-    """The suggested correction tells the caller which fact to state."""
-    assert _missing_area_error().remediation == "State Apprentice.objective_one_area."
+def test_the_missing_area_error_names_the_feature_and_the_input() -> None:
+    """The structured error identifies the feature and the fact to state."""
+    error = _missing_area_error()
+    assert error.feature == "apprenticeship"
+    assert error.remediation == "State Apprentice.objective_one_area."

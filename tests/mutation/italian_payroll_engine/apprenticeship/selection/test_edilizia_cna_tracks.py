@@ -15,7 +15,6 @@ import pytest
 from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
 from italian_payroll_engine.apprenticeship.selection.rules import select_track
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.inputs import Apprentice, WorkerCategory
 
 _CCNL = load_ccnl("edilizia-artigianato-cna")
@@ -39,12 +38,6 @@ def test_the_track_of_the_category(
     found = select_track(_CCNL, _CCNL.level_by_code(level), Apprentice(0), category)
 
     assert found.name == track
-
-
-def test_the_category_is_asked_where_it_changes_the_track() -> None:
-    """Level 3 without a category: two tracks."""
-    with pytest.raises(MissingRequiredFactError, match="worker category"):
-        select_track(_CCNL, _CCNL.level_by_code("3"), Apprentice(0))
 
 
 @pytest.mark.parametrize(

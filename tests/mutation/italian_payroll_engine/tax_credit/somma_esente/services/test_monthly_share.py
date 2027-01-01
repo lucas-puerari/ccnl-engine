@@ -72,4 +72,7 @@ def test_july_pays_the_percentage_of_its_income() -> None:
         )
     )
     assert result.contribution_breakdown.employee == Decimal("174.06")
-    assert result.closing_state.cash.somma_esente.recognized == Decimal("77.27")
+    somma = result.closing_state.cash.somma_esente
+    assert somma.due is not None
+    assert somma.due > 0
+    assert somma.recognized == Decimal("77.27")

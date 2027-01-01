@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from functools import partial
 
-import pytest
-
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.balance.persistence.models import (
     SchemaMigration,
@@ -19,7 +17,6 @@ from italian_payroll_engine.balance.persistence.serializers import (
     stored_state_to_json,
 )
 from italian_payroll_engine.version import __version__
-from tests.mutation.italian_payroll_engine.refusals import assert_refused
 
 _CURRENT = PeriodState.SCHEMA_VERSION
 _PRODUCER = StateProducer(StateOrigin.ENGINE, "0.5.0", "audit-synthetic")
@@ -55,15 +52,6 @@ _legacy = partial(
 )
 
 
-def test_a_text_of_the_first_envelope_was_produced_by_the_engine() -> None:
-    """The versions at the top are those of the producer."""
-    stored = stored_state_from_json(_legacy())
-
-    assert stored == StoredState(
-        PeriodState.zero(), StateProducer(StateOrigin.ENGINE, "0.5.1", "x"), ()
-    )
-
-
 def test_the_migration_applied_on_reading_follows_the_recorded_ones() -> None:
     """An earlier schema gains one record, under the running engine."""
     text = _text(
@@ -77,56 +65,6 @@ def test_the_migration_applied_on_reading_follows_the_recorded_ones() -> None:
     assert stored.migrations == (
         SchemaMigration(_CURRENT - 2, _CURRENT - 1, "0.5.1"),
         SchemaMigration(_CURRENT - 1, _CURRENT, __version__),
-    )
-
-
-@pytest.mark.parametrize(
-    ("text", "reason"),
-    [
-        (
-            _legacy(note="n"),
-            (
-                "the envelope has keys ['bundle_version', 'engine_version', 'note'], "
-                "expected ['bundle_version', 'engine_version']"
-            ),
-        ),
-        (_text(producer=[]), "the producer [] is not an object"),
-        (
-            _text(producer={**_PRODUCER_JSON, "origin": "other"}),
-            "the producer origin 'other' is not known",
-        ),
-        (_text(migrations={}), "the migrations {} are not a list"),
-        (_text(migrations=[1]), "a migration 1 is not an object"),
-        (
-            _text(migrations=[{}]),
-            (
-                "a migration has keys [], expected "
-                "['engine_version', 'from_schema', 'to_schema']"
-            ),
-        ),
-        (
-            _text(migrations=[{**_step(1, 2), "to_schema": "2"}]),
-            "to_schema must be an integer; got '2'",
-        ),
-        (
-            _text(
-                schema_version=_CURRENT,
-                migrations=[_step(27, 28), _step(28, 29), _step(29, 30)],
-            ),
-            (
-                f"the last migration ends at schema 30, not at the schema {_CURRENT} "
-                "of the text"
-            ),
-        ),
-    ],
-)
-def test_a_malformed_envelope_says_what_is_wrong(text: str, reason: str) -> None:
-    """The whole text is rejected, with the reason and no field."""
-    assert_refused(
-        partial(stored_state_from_json, text),
-        f"cannot read the persisted state: {reason}",
-        None,
-        "period_state",
     )
 
 

@@ -88,18 +88,6 @@ def test_back_calculation_steps_belong_to_that_method() -> None:
     assert kept.back_calculation == (_STEP,)
 
 
-def test_the_statuses_rank_from_verified_to_missing() -> None:
-    """0 for verified up to 3 for missing."""
-    statuses = (
-        ProvenanceStatus.VERIFIED,
-        ProvenanceStatus.DERIVED,
-        ProvenanceStatus.ASSUMED,
-        ProvenanceStatus.MISSING,
-    )
-
-    assert [status.rank for status in statuses] == [0, 1, 2, 3]
-
-
 def _refusal(**fields: object) -> str:
     with pytest.raises(ValidationError) as caught:
         RuleProvenance.model_validate(fields)

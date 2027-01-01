@@ -163,15 +163,6 @@ def test_excluded_sector_needs_no_fact(contract: dict[str, object]) -> None:
     assert "tfr_treasury_fund_unknown" not in _codes(result)
 
 
-@pytest.mark.parametrize("contract", [_DOMESTIC, _PUBLIC])
-def test_excluded_sector_rejects_the_fondo(contract: dict[str, object]) -> None:
-    """Routing the TFR of an excluded sector to the Fondo is an input error."""
-    with pytest.raises(InvalidInputError, match="Fondo Tesoreria") as raised:
-        _run(contract, tfr_treasury_fund=True)
-    assert raised.value.field == "Employment.tfr_treasury_fund"
-    assert raised.value.feature == "tfr"
-
-
 @pytest.mark.parametrize(
     ("contract", "whom", "why"),
     [
@@ -192,10 +183,12 @@ def test_excluded_sector_rejects_the_fondo(contract: dict[str, object]) -> None:
 def test_the_error_says_whom_the_fondo_does_not_cover(
     contract: dict[str, object], whom: str, why: str
 ) -> None:
-    """The worker or the sector, and the reason of each."""
+    """An input error naming the worker or the sector, and the reason of each."""
     with pytest.raises(InvalidInputError) as raised:
         _run(contract, tfr_treasury_fund=True)
     assert str(raised.value) == (
         "Employment.tfr_treasury_fund is True, but the Fondo Tesoreria "
         f"(L. 296/2006 art. 1 c. 756) does not cover {whom}: {why}"
     )
+    assert raised.value.field == "Employment.tfr_treasury_fund"
+    assert raised.value.feature == "tfr"

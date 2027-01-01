@@ -35,38 +35,24 @@ def test_first_invalid_value_is_raised_even_when_two_are_rejected() -> None:
     assert caught.value.field == "PeriodInput.facts.events[0].amount"
 
 
-def test_old_schema_error_identifies_feature_and_remediation() -> None:
+def test_an_old_schema_error_names_the_versions_and_the_remedy() -> None:
     """An old schema reports the request feature and how to replay it."""
     with pytest.raises(InvalidInputError) as caught:
         read_request('{"schema_version": 1}', PeriodInput)
     assert caught.value.feature == "request_json"
     assert caught.value.remediation is not None
     assert "release that wrote it" in caught.value.remediation
-
-
-def test_old_schema_error_names_versions() -> None:
-    """An old schema message identifies both the stored and current version."""
-    with pytest.raises(InvalidInputError) as caught:
-        read_request('{"schema_version": 1}', PeriodInput)
     assert (
         str(caught.value)
         == "the request: schema_version 1 is not the 2 this engine reads"
     )
 
 
-def test_wrong_kind_error_identifies_feature() -> None:
+def test_wrong_kind_error_names_the_subject_and_the_expected_kind() -> None:
     """A different request kind is rejected as a request JSON error."""
     with pytest.raises(InvalidInputError) as caught:
         read_request(
             '{"schema_version": 2, "request": {"$type": "TaxYearPlan"}}', PeriodInput
         )
     assert caught.value.feature == "request_json"
-
-
-def test_wrong_kind_error_names_subject_and_expected_kind() -> None:
-    """The rejected envelope names the request and its expected type."""
-    with pytest.raises(InvalidInputError) as caught:
-        read_request(
-            '{"schema_version": 2, "request": {"$type": "TaxYearPlan"}}', PeriodInput
-        )
     assert str(caught.value) == "cannot read the request: not a PeriodInput"

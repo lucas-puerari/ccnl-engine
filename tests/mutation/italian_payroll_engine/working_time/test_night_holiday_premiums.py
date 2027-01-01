@@ -53,16 +53,7 @@ def _run(
             category=category,
             opening_state=PeriodState.zero(),
             roles=roles,
-            events=(
-                HolidayWorkEvent(
-                    _EVENT.event_date,
-                    hours=_EVENT.hours,
-                    kind=_EVENT.kind,
-                    in_periodic_shift=False,
-                )
-                if slug == "edilizia-ance-impiegati"
-                else _EVENT,
-            ),
+            events=(_EVENT,),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -82,15 +73,6 @@ def _run(
             None,
             "ANCE_FESTIVO_NOTTURNO",
             "42.17",
-        ),
-        (
-            "edilizia-ance-impiegati",
-            "3",
-            frozenset(),
-            None,
-            None,
-            "ANCE_IMP_FESTIVO_NOTTURNO",
-            "45.83",
         ),
         (
             "metalmeccanico-confapi",

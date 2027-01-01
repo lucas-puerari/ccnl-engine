@@ -23,6 +23,7 @@ _POLICY = TaxYearPolicy()
     [
         (_DECEMBER_2026, date(2026, 12, 1), 2026, TaxYearBasis.CASH),
         (_DECEMBER_2026, date(2026, 12, 27), 2026, TaxYearBasis.CASH),
+        (_DECEMBER_2026, date(2026, 12, 28), 2026, TaxYearBasis.CASH),
         (_DECEMBER_2026, date(2027, 1, 1), 2026, TaxYearBasis.EXTENDED_CASH),
         (_DECEMBER_2026, date(2027, 1, 10), 2026, TaxYearBasis.EXTENDED_CASH),
         (_DECEMBER_2026, date(2027, 1, 12), 2026, TaxYearBasis.EXTENDED_CASH),

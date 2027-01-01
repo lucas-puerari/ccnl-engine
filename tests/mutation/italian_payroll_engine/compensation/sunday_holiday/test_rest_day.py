@@ -135,7 +135,11 @@ def _quota(result: PeriodResult) -> Decimal:
 def test_a_holiday_on_the_rest_day_pays_one_day(
     year: int, month: int, rest: Weekday, days: str
 ) -> None:
-    """One twenty-sixth of the monthly pay for each such holiday."""
+    """One twenty-sixth of the monthly pay for each such holiday.
+
+    1 November 2026 is not also 4 November: on a Sunday rest the 4th is a
+    Wednesday, so one day is paid.
+    """
     result = _run(_TURISMO, year, month, rest)
 
     assert _paid(result) == (days, _quota(result))
@@ -168,13 +172,6 @@ def test_rotating_rest_on_easter_and_fourth_november() -> None:
     assert paid[0] == "2026-04-05"
     fourth = _run(_TURISMO, 2026, 11, dates=frozenset({date(2026, 11, 4)}))
     assert _paid(fourth) == ("2026-11-04", _quota(fourth))
-
-
-def test_ognissanti_and_the_first_sunday_are_one_day() -> None:
-    """1 November 2026 is not also 4 November: the 4th is a Wednesday."""
-    result = _run(_TURISMO, 2026, 11)
-
-    assert _paid(result) == ("2026-11-01", _quota(result))
 
 
 @pytest.mark.parametrize(

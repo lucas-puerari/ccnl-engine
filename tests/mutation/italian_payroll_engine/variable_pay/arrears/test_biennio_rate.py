@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -93,22 +93,20 @@ def _decision(result: PeriodResult) -> CalculationDecision:
 
 
 @pytest.mark.parametrize(
-    ("biennio", "rate"),
+    ("biennio", "rate", "tax"),
     [
-        ((Decimal(30_000), Decimal(32_000)), Decimal(7430) / Decimal(31_000)),
-        ((Decimal(0), Decimal(20_000)), Decimal("0.23")),
-        ((Decimal(0), Decimal(0)), Decimal("0.23")),
+        ((Decimal(30_000), Decimal(32_000)), Decimal(7430) / Decimal(31_000), "433.86"),
+        ((Decimal(0), Decimal(20_000)), Decimal("0.23"), "416.35"),
+        ((Decimal(0), Decimal(0)), Decimal("0.23"), "416.35"),
     ],
 )
 def test_the_engine_rates_the_arrears_on_half_the_biennio(
-    biennio: tuple[Decimal, Decimal], rate: Decimal
+    biennio: tuple[Decimal, Decimal], rate: Decimal, tax: str
 ) -> None:
     """Half the income of the two years at the 2026 brackets."""
     result = _run(biennio)
     decision = _decision(result)
-    tax = (Decimal("1810.20") * rate).quantize(Decimal("0.01"), ROUND_HALF_UP)
-
-    assert _separate(result) == tax
+    assert _separate(result) == Decimal(tax)
     assert decision.status is CalculationStatus.PROVISIONAL
     assert (decision.inputs["separate_tax_rate"], decision.inputs["rate_source"]) == (
         rate,
@@ -122,11 +120,6 @@ def test_the_engine_rates_the_arrears_on_half_the_biennio(
     )
     assert issue.capability == "contract_renewal_arrears"
     assert "arrears_unused_deductions" not in {lim.id for lim in result.limitations}
-
-
-def test_thirty_and_thirty_two_thousand_tax_433_86() -> None:
-    """The hand figure of the module docstring."""
-    assert _separate(_run((Decimal(30_000), Decimal(32_000)))) == Decimal("433.86")
 
 
 def test_a_caller_rate_prevails() -> None:

@@ -18,14 +18,12 @@ def test_held_advancement_uses_the_previous_school_year() -> None:
     assert result.school_year == 2
 
 
-@pytest.mark.parametrize("missing_rule", [True, False])
-def test_rejected_hold_context(missing_rule: bool) -> None:
-    """Both invalid holds expose the same structured error context."""
-    slug = "edilizia-ance" if missing_rule else "metalmeccanico-artigianato"
-    name = "qualifica_altri" if missing_rule else "primo_livello"
+def test_rejected_hold_context() -> None:
+    """A hold without its rule exposes the same structured error context."""
+    slug, name = "edilizia-ance", "qualifica_altri"
     ccnl = load_ccnl(slug)
     track = next(t for t in ccnl.dual_apprenticeship if t.name == name)
-    apprentice = Apprentice(18 if missing_rule else 6, advancement_held=True)
+    apprentice = Apprentice(18, advancement_held=True)
     with pytest.raises(InvalidInputError) as exc:
         held(track, apprentice, ccnl)
     assert exc.value.field == "Apprentice.advancement_held"
@@ -42,3 +40,6 @@ def test_first_year_error_explains_why_hold_is_invalid() -> None:
     assert str(exc.value) == (
         "the first year of the apprenticeship has no previous rate to keep"
     )
+    assert exc.value.field == "Apprentice.advancement_held"
+    assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == "metalmeccanico-artigianato"

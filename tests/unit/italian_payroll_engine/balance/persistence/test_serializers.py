@@ -88,8 +88,9 @@ def test_a_text_of_the_first_envelope_is_a_state_of_the_engine() -> None:
 
     stored = stored_state_from_json(text)
 
-    assert stored.producer == StateProducer(StateOrigin.ENGINE, "0.5.1", "x")
-    assert stored.migrations == ()
+    assert stored == StoredState(
+        PeriodState.zero(), StateProducer(StateOrigin.ENGINE, "0.5.1", "x"), ()
+    )
 
 
 def _decoded_at(
@@ -161,17 +162,11 @@ _MIGRATION_JSON = {
 @pytest.mark.parametrize(
     ("text", "match"),
     [
-        pytest.param(_text(producer=[]), "not an object", id="producer-a-list"),
         pytest.param(_text(producer={}), "expected", id="producer-empty"),
         pytest.param(
             _text(producer={**_PRODUCER_JSON, "provider": "x"}),
             "expected",
             id="producer-extra-key",
-        ),
-        pytest.param(
-            _text(producer={**_PRODUCER_JSON, "origin": "other"}),
-            "origin 'other' is not known",
-            id="unknown-origin",
         ),
         pytest.param(
             _text(producer={**_PRODUCER_JSON, "origin": []}),
@@ -199,8 +194,6 @@ _MIGRATION_JSON = {
             id="import-with-bundle",
         ),
         pytest.param(_text(migrations=_DROP), "expected", id="no-migrations"),
-        pytest.param(_text(migrations={}), "not a list", id="migrations-an-object"),
-        pytest.param(_text(migrations=[1]), "not an object", id="migration-a-number"),
         pytest.param(
             _text(migrations=[{**_MIGRATION_JSON, "x": 1}]),
             "expected",
@@ -268,3 +261,70 @@ def test_the_envelope_format_is_pinned() -> None:
 
     assert stored_state_from_json(text) == stored
     assert stored_state_to_json(stored) == text
+
+
+def _step(from_schema: int, to_schema: int) -> dict[str, object]:
+    return {
+        "from_schema": from_schema,
+        "to_schema": to_schema,
+        "engine_version": "0.5.1",
+    }
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        (
+            _text(
+                producer=_DROP,
+                migrations=_DROP,
+                engine_version="0.5.1",
+                bundle_version="x",
+                note="n",
+            ),
+            (
+                "the envelope has keys ['bundle_version', 'engine_version', 'note'], "
+                "expected ['bundle_version', 'engine_version']"
+            ),
+        ),
+        (_text(producer=[]), "the producer [] is not an object"),
+        (
+            _text(producer={**_PRODUCER_JSON, "origin": "other"}),
+            "the producer origin 'other' is not known",
+        ),
+        (_text(migrations={}), "the migrations {} are not a list"),
+        (_text(migrations=[1]), "a migration 1 is not an object"),
+        (
+            _text(migrations=[{}]),
+            (
+                "a migration has keys [], expected "
+                "['engine_version', 'from_schema', 'to_schema']"
+            ),
+        ),
+        (
+            _text(migrations=[{**_step(1, 2), "to_schema": "2"}]),
+            "to_schema must be an integer; got '2'",
+        ),
+        (
+            _text(
+                schema_version=_CURRENT,
+                migrations=[_step(27, 28), _step(28, 29), _step(29, 30)],
+            ),
+            (
+                f"the last migration ends at schema 30, not at the schema {_CURRENT} "
+                "of the text"
+            ),
+        ),
+    ],
+)
+def test_a_malformed_envelope_says_what_is_wrong(text: str, reason: str) -> None:
+    """The whole text is rejected, with the reason and no field."""
+    with pytest.raises(InvalidInputError) as refused:
+        stored_state_from_json(text)
+
+    error = refused.value
+    assert (str(error), error.field, error.feature) == (
+        f"cannot read the persisted state: {reason}",
+        None,
+        "period_state",
+    )

@@ -222,6 +222,7 @@ def test_a_separate_run_takes_none() -> None:
     cut, issues = with_exemption(replace(_RUN, monthly=False), None, None, _BREAKDOWN)
     assert cut is _BREAKDOWN
     assert [i.code for i in issues] == [OTHER_RUN]
+    assert [i.capability for i in issues] == ["contribution_exemption"]
 
 
 def test_nothing_to_cut() -> None:
@@ -323,12 +324,6 @@ def test_a_rejection_names_the_feature() -> None:
     with pytest.raises(InvalidInputError) as caught:
         exemption_run(ctx)
     assert caught.value.feature == "contribution_exemption"
-
-
-def test_an_issue_names_the_capability() -> None:
-    """The issue of a separate run is filed under the exemption."""
-    _, issues = with_exemption(replace(_RUN, monthly=False), None, None, _BREAKDOWN)
-    assert [i.capability for i in issues] == ["contribution_exemption"]
 
 
 def _terziario() -> InpsRates:

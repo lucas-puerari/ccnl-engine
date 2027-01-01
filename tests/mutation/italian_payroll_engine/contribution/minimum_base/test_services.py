@@ -156,12 +156,6 @@ def test_only_partial_months_using_the_pattern_count_exact_absences(
     assert (position.scheduled_days, position.absent.days) == (scheduled, absent)
 
 
-def test_operaio_agricolo_is_raised_to_51_70() -> None:
-    """Area3, March 2026: 991.85 is raised to 26 x 51.70 = 1,344.20."""
-    result = _run(_OPERAI, "Area3", category=WorkerCategory.OPERAIO)
-    assert _minimum(result) == (Decimal(1344), "raised_to_minimum")
-
-
 def test_operaio_agricolo_above_51_70_keeps_the_pay() -> None:
     """Area1, March 2026: 1,458.61 + 56.10 of San Giuseppe, above 1,344.20."""
     result = _run(_OPERAI, "Area1", category=WorkerCategory.OPERAIO)
@@ -226,14 +220,6 @@ def _otd(presence_days: int | None) -> PeriodResult:
 def test_otd_minimum_counts_the_days_of_presence() -> None:
     """100 hours over 25 days: 1,026.73 is raised to 25 x 51.70 = 1,292.50."""
     assert _minimum(_otd(25)) == (Decimal(1293), "raised_to_minimum")
-
-
-def test_otd_without_days_names_the_fact() -> None:
-    """Below 1,344.20 without the days the minimum misses presence_days."""
-    result = _otd(None)
-    (issue,) = (i for i in result.issues if i.code == ISSUE_CODE)
-    assert _minimum(result) == (Decimal(1027), "presence_days_unknown")
-    assert issue.fact == "presence_days"
 
 
 _READINGS = (

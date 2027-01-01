@@ -36,14 +36,6 @@ def test_each_step_migrates_the_tree_the_one_before_returned() -> None:
     assert tree == "abc"
 
 
-def test_the_envelope_cannot_name_the_keys_of_the_state() -> None:
-    """A defect of the caller of the codec, named."""
-    with pytest.raises(TypeError) as refused:
-        period_state_to_json(PeriodState.zero(), envelope={"state": 1})
-
-    assert str(refused.value) == "the envelope of a state cannot name ['state']"
-
-
 @pytest.mark.parametrize(
     ("text", "reason"),
     [

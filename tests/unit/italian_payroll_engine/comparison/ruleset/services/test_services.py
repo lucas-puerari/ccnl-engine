@@ -168,15 +168,8 @@ class TestDiffCcnlValidation:
 class TestDiffCcnlNoChanges:
     """diff_ccnl returns an empty diff when nothing changed."""
 
-    def test_no_changes_same_period(self) -> None:
-        """Single-period CCNL produces no changes for any date range."""
-        ccnl = CCNL.model_validate(make_ccnl_dict())
-        result = diff_ccnl(ccnl, date(2022, 1, 1), date(2026, 1, 1))
-        assert result.changes == ()
-        assert result.affected_rules == 0
-
-    def test_metadata(self) -> None:
-        """Basic metadata fields are populated correctly."""
+    def test_a_single_period_file_without_verification(self) -> None:
+        """No change for any range, its metadata, and a draft readiness."""
         ccnl = CCNL.model_validate(make_ccnl_dict())
         from_d = date(2022, 1, 1)
         to_d = date(2026, 1, 1)
@@ -186,6 +179,9 @@ class TestDiffCcnlNoChanges:
         assert result.to_date == to_d
         assert result.affected_scenarios == 0
         assert result.regression_status == "not_run"
+        assert result.changes == ()
+        assert result.affected_rules == 0
+        assert result.readiness == "draft"
 
 
 # ---------------------------------------------------------------------------
@@ -310,12 +306,6 @@ class TestDiffCcnlEmployerFundChange:
 
 class TestDiffCcnlReadiness:
     """The diff inherits the CCNL's readiness, or defaults to draft."""
-
-    def test_no_verification_defaults_to_draft(self) -> None:
-        """A CCNL without an explicit verification block is draft."""
-        ccnl = CCNL.model_validate(make_ccnl_dict())
-        result = diff_ccnl(ccnl, date(2022, 1, 1), date(2026, 1, 1))
-        assert result.readiness == "draft"
 
     @pytest.mark.parametrize("readiness", ["ai_verified", "human_verified"])
     def test_readiness_propagated(self, readiness: str) -> None:

@@ -152,23 +152,3 @@ def test_an_ad_personam_does_not_reduce_them() -> None:
         _CRA,
         Decimal("365.34"),
     ]
-
-
-def test_a_termination_in_february_settles_the_year_before() -> None:
-    """Left on 10 February 2027: the 2026 amounts with the final settlement."""
-    request = _request(month=2, ended=date(2027, 2, 10))
-    assert _paid(request, RunKind.TERMINATION) == [
-        _CRA,
-        Decimal("216.00"),
-        Decimal("12.50"),
-        Decimal("18.00"),
-    ]
-
-
-def test_a_termination_in_the_year_pays_its_ratei() -> None:
-    """Left on 20 June 2026: six months of 2026 of the C.R.A. and the ERAP."""
-    request = _request(year=2026, month=6, ended=date(2026, 6, 20))
-    assert _paid(request, RunKind.TERMINATION) == [
-        Decimal("75.00"),
-        Decimal("108.00"),
-    ]

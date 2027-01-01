@@ -124,12 +124,6 @@ def test_an_unstated_sub_sector_is_priced_with_the_first_table() -> None:
     }
 
 
-def test_a_sub_sector_of_another_ccnl_is_refused() -> None:
-    """Only the codes the bands name are accepted."""
-    with pytest.raises(InvalidInputError, match=r"EmployerProfile\.subsector"):
-        with_subsector(_CCNL, "tessile", _OPERAIO)
-
-
 def test_a_ccnl_without_sub_sectors_is_unchanged() -> None:
     """Tabacco names none: the CCNL comes back as it is."""
     tabacco = load_ccnl("tabacco-apti")
@@ -197,9 +191,11 @@ def test_the_first_sub_sector_named_prices_an_unstated_one() -> None:
     assert [b.code for b in kept.work_rules.time_supplements.overtime_bands] == ["OT_A"]
 
 
-def test_the_error_names_its_field() -> None:
-    """The input error points at the field to state."""
-    with pytest.raises(InvalidInputError) as raised:
+def test_a_sub_sector_of_another_ccnl_is_refused_on_its_field() -> None:
+    """Only the codes the bands name are accepted; the error points at the field."""
+    with pytest.raises(
+        InvalidInputError, match=r"EmployerProfile\.subsector"
+    ) as raised:
         with_subsector(_CCNL, "tessile", _OPERAIO)
 
     assert raised.value.field == "EmployerProfile.subsector"

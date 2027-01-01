@@ -55,19 +55,14 @@ def _events(hired: date, contract: object) -> list[tuple[PeriodId | None, Decima
 def test_a_permanent_worker_in_service_at_signature_takes_it_whole(
     hired: date, vacanza: bool
 ) -> None:
-    """The 14-month anticipo is EUR 700; only first-semester service earns arrears."""
+    """The 14-month anticipo is EUR 700; only first-semester service earns arrears.
+
+    Level C, the whole semester: EUR 300 / 12 * 6 = 150, in all 850.
+    """
     expected = [(PeriodId(2024, 9), Decimal("700.00"))]
     if vacanza:
         expected.append((PeriodId(2024, 6), Decimal("150.00")))
     assert _events(hired, Permanent()) == expected
-
-
-def test_vacanza_full_semester_pays_six_twelfths() -> None:
-    """Level C: EUR 300 / 12 * 6 = 150, plus EUR 700 anticipo = 850."""
-    assert _events(date(2020, 1, 1), Permanent()) == [
-        (PeriodId(2024, 9), Decimal("700.00")),
-        (PeriodId(2024, 6), Decimal("150.00")),
-    ]
 
 
 def test_vacanza_mid_semester_hire_pays_qualifying_months() -> None:

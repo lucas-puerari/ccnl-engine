@@ -132,23 +132,11 @@ class _NoRulesetRepository(BundledKnowledgeRepository):
         return super().load_ccnl(ccnl_id).model_copy(update={"ruleset": None})
 
 
-def test_inspect_missing_ruleset_raises_integrity_error() -> None:
-    """A contract without a ruleset identity cannot be inspected."""
-    with pytest.raises(DataIntegrityError):
-        inspect_ruleset(_NoRulesetRepository(), _ID)
-
-
 def test_inspect_missing_ruleset_explains_the_contract() -> None:
-    """The integrity message names the contract lacking an identity."""
+    """A contract without an identity cannot be inspected; the error names it."""
     with pytest.raises(DataIntegrityError) as exc:
         inspect_ruleset(_NoRulesetRepository(), _ID)
     assert str(exc.value) == "CCNL 'agenzie-viaggio-fiavet' records no ruleset identity"
-
-
-def test_inspect_missing_ruleset_suggests_data_fix() -> None:
-    """The integrity error tells the caller how to restore the identity."""
-    with pytest.raises(DataIntegrityError) as exc:
-        inspect_ruleset(_NoRulesetRepository(), _ID)
     assert exc.value.remediation == "add the ruleset block to the CCNL data file"
 
 

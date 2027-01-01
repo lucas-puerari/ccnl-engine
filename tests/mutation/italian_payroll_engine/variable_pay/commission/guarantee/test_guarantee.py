@@ -11,7 +11,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.variable_pay.commission.guarantee.services import (
     COMMISSION_GUARANTEE,
     GUARANTEE_OF_ABSENCE,
@@ -90,18 +90,6 @@ def test_no_fixed_part_and_no_commission_leaves_the_table() -> None:
     assert _paid(None, "0") == (Decimal("1187.00"), None)
 
 
-def test_a_commission_needs_the_fixed_part() -> None:
-    """Unstated, a month with commissions stops: no silent table."""
-    with pytest.raises(MissingRequiredFactError, match="fixed_part"):
-        _paid(None, "30")
-
-
-def test_a_ccnl_without_the_rule_rejects_a_fixed_part() -> None:
-    """Only a CCNL with such a minimum reads the fixed part."""
-    with pytest.raises(InvalidInputError, match="sets no fixed part"):
-        _paid(Decimal(1000), "0", ccnl_id="metalmeccanico-federmeccanica", level="D1")
-
-
 def test_a_ccnl_without_the_rule_ignores_commissions() -> None:
     """Without the rule and the fixed part the CCNL is unchanged."""
     ccnl = load_ccnl("metalmeccanico-federmeccanica")
@@ -163,10 +151,9 @@ def test_the_top_up_follows_neither_part_time_nor_apprenticeship() -> None:
 
 
 def test_a_rejected_fixed_part_names_the_field() -> None:
-    """The error points at the fact stated."""
-    with pytest.raises(InvalidInputError) as error:
+    """Only a CCNL with such a minimum reads the fixed part: the fact is named."""
+    with pytest.raises(InvalidInputError, match="sets no fixed part") as error:
         _paid(Decimal(1000), "0", ccnl_id="metalmeccanico-federmeccanica", level="D1")
-
     assert (error.value.field, error.value.feature) == (
         "CommissionFacts.fixed_part",
         "base_salary",

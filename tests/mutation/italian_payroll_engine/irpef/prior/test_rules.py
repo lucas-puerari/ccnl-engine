@@ -189,10 +189,6 @@ def test_taken_in_sums_the_withholdings_of_the_decisions() -> None:
 
 
 def test_taken_in_of_no_decision_is_zero() -> None:
-    """No decision of the run takes anything in."""
+    """No decision of the run takes anything in: a Decimal zero."""
     assert taken_in((), "irpef_withheld") == _D(0)
-
-
-def test_taken_in_of_no_decision_is_decimal() -> None:
-    """With no decisions, the empty sum is still a Decimal withholding."""
     assert isinstance(taken_in((), "irpef_withheld"), Decimal)

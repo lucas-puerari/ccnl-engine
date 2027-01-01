@@ -53,16 +53,13 @@ def _cash(amount: str) -> LedgerEntry:
     )
 
 
-def test_withholding_line_has_one_unit() -> None:
-    """The single deduction line represents one unit of the withheld amount."""
-    items, _, _ = withhold_from_net(_ctx(), (_cash("10"),), Decimal(5), _DEDUCTION)
-    assert items[0].quantity == Decimal(1)
-
-
-def test_entry_records_the_resolved_policy() -> None:
-    """A posted deduction retains the policy that authorized its treatment."""
-    _, entries, _ = withhold_from_net(_ctx(), (_cash("10"),), Decimal(5), _DEDUCTION)
+def test_the_line_has_one_unit_and_its_entry_the_policy() -> None:
+    """One unit of the withheld amount, posted under the resolved policy."""
+    items, entries, _ = withhold_from_net(
+        _ctx(), (_cash("10"),), Decimal(5), _DEDUCTION
+    )
     assert entries[0].policy_decision_id == "withholding-policy"
+    assert items[0].quantity == Decimal(1)
 
 
 def test_uncovered_amount_is_provisional() -> None:

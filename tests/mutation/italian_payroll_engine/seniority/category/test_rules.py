@@ -33,19 +33,13 @@ def test_the_issue_names_the_capability_and_the_source() -> None:
     assert issue.fact == CATEGORY_FACT
 
 
-def test_the_issue_explains_that_the_ccnl_sets_increments_by_category() -> None:
-    """The message opens by explaining why the worker's category matters."""
-    issue = increments_category_issue("seniority", None)
-
-    assert issue.message.startswith(
-        "the CCNL sets the seniority increments of the level by the "
-        "category of the worker,"
-    )
-
-
 def test_the_issue_without_a_source_has_none() -> None:
-    """A CCNL without a cited article yields an issue with no source."""
+    """The message says why the category matters; no cited article, no source."""
     issue = increments_category_issue("seniority", None)
 
     assert issue.source is None
     assert issue.capability == "seniority"
+    assert issue.message.startswith(
+        "the CCNL sets the seniority increments of the level by the "
+        "category of the worker,"
+    )

@@ -230,17 +230,6 @@ def _sixth(
     )
 
 
-def test_the_months_at_the_level_count_from_the_hire_without_a_start() -> None:
-    """Hired on 16 November 2024, 23 months by 31 October 2026, inside 12 to 24.
-
-    Without a start at the level, the hire date starts the count: the step
-    by category is open, so the unknown category is asked.
-    """
-    result = _sixth(None, date(2024, 11, 16), (2026, 10))
-
-    assert _STEP_UNKNOWN in {i.code for i in result.issues}
-
-
 def test_the_months_at_the_level_count_from_its_start() -> None:
     """Hired on 1 December 2022 (46 months) but at the level since 16 November 2024.
 
@@ -261,7 +250,12 @@ def test_the_months_at_the_level_count_from_its_start() -> None:
 def test_the_step_is_asked_only_without_a_category(
     category: WorkerCategory | None, asked: bool
 ) -> None:
-    """Inside 12 to 24 months the category decides the pay: asked only if unknown."""
+    """Inside 12 to 24 months the category decides the pay: asked only if unknown.
+
+    Hired on 16 November 2024, 23 months by 31 October 2026. Without a start
+    at the level, the hire date starts the count, so the step by category is
+    open.
+    """
     result = _sixth(category, date(2024, 11, 16), (2026, 10))
 
     assert (_STEP_UNKNOWN in {i.code for i in result.issues}) is asked

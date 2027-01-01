@@ -34,10 +34,11 @@ def test_bounded_gap_error_identifies_queried_day() -> None:
     assert raised.value.resumes_on == date(2025, 1, 1)
 
 
-def test_gap_error_preserves_kind() -> None:
+def test_a_gap_error_keeps_its_kind_and_says_why() -> None:
     """A constructed gap error retains the supplied gap kind."""
     error = SeriesGapError(date(2024, 6, 1), SalaryGapKind.UNKNOWN, None)
     assert error.gap_kind == SalaryGapKind.UNKNOWN
+    assert str(error) == "the bundle declares a unknown gap until further notice"
 
 
 def test_missing_rule_preserves_gap_kind() -> None:
@@ -45,9 +46,3 @@ def test_missing_rule_preserves_gap_kind() -> None:
     error = SeriesGapError(date(2024, 6, 1), SalaryGapKind.UNKNOWN, None)
     result = error.missing_rule(ruleset=None, feature=None)
     assert result.gap_kind == "unknown"
-
-
-def test_gap_exception_string_explains_gap() -> None:
-    """The ValueError string explains why the date has no value."""
-    error = SeriesGapError(date(2024, 6, 1), SalaryGapKind.UNKNOWN, None)
-    assert str(error) == "the bundle declares a unknown gap until further notice"

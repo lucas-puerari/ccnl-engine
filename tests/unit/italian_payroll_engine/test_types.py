@@ -90,7 +90,7 @@ class TestFrozenDictRead:
     def test_repr(self) -> None:
         """Repr identifies the type."""
         fd: FrozenDict[str, int] = FrozenDict({"a": 1})
-        assert repr(fd).startswith("FrozenDict")
+        assert repr(fd) == "FrozenDict({'a': 1})"
 
     def test_empty(self) -> None:
         """Empty FrozenDict is falsy."""
@@ -171,5 +171,6 @@ class TestPresent:
 
     def test_a_missing_value_is_an_integrity_error(self) -> None:
         """``None`` raises, whatever ``python -O`` does to asserts."""
-        with pytest.raises(DataIntegrityError, match="guarantees is missing"):
+        with pytest.raises(DataIntegrityError) as error:
             present(None)
+        assert str(error.value) == "a value the bundle or the run guarantees is missing"

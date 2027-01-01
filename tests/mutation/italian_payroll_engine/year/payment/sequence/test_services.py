@@ -44,14 +44,11 @@ def test_cash_year_other_employer_base_reaches_closing_state() -> None:
     assert result.closing_state.accrual.inps_base(2026).other_employers == Decimal(100)
 
 
-def test_payment_result_records_engine_bundle_version() -> None:
-    """The payment records the version used to calculate it."""
-    assert _one_payment().bundle_version == "test-version"
-
-
-def test_payment_result_records_engine_mode() -> None:
-    """The payment records the operational payability policy."""
-    assert _one_payment().mode is EngineMode.OPERATIONAL
+def test_payment_result_records_engine_mode_and_version() -> None:
+    """The payment records the payability policy and the version that ran it."""
+    payment = _one_payment()
+    assert payment.mode is EngineMode.OPERATIONAL
+    assert payment.bundle_version == "test-version"
 
 
 def test_payment_request_uses_sequence_schedule() -> None:

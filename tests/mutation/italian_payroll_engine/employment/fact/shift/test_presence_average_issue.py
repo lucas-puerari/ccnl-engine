@@ -69,11 +69,6 @@ def test_a_regular_run_paying_ratei_of_the_thirteenth_is_asked() -> None:
     assert issue.fact == "thirteenth_presence_average"
 
 
-def test_a_worker_with_a_gpg_role_is_asked() -> None:
-    """A GPG role of the allowances and no administrative role: asked."""
-    assert presence_average_issue(_ctx(roles=frozenset({"coordinamento"}))) is not None
-
-
 @pytest.mark.parametrize(
     "roles",
     [frozenset({"amministrativo"}), frozenset({"presenza_amministrativa"})],
@@ -108,7 +103,10 @@ def test_nothing_is_asked(
     ids=["gpg-prefix", "coordinamento", "rischio-strada"],
 )
 def test_a_gpg_role_is_named_as_such(role: str) -> None:
-    """A ``gpg_`` role or one of the night and risk allowances is technical."""
+    """A ``gpg_`` role or one of the night and risk allowances is technical.
+
+    With one of them and no administrative role, the average is asked.
+    """
     issue = presence_average_issue(_ctx(roles=frozenset({role})))
 
     assert issue is not None

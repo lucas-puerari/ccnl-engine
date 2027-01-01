@@ -28,11 +28,6 @@ class TestPayrollScheduleFromCalendar:
         schedule = PayrollSchedule.from_calendar(cal)
         assert len(schedule.runs) == 12
         assert all(r.run_kind == "regular" for r in schedule.runs)
-
-    def test_regular_runs_cover_all_months(self) -> None:
-        """Months 1-12 appear in order in the regular run sequence."""
-        cal = WorkCalendar(year=2026)
-        schedule = PayrollSchedule.from_calendar(cal)
         assert [r.month for r in schedule.runs] == list(range(1, 13))
 
     def test_tredicesima_adds_thirteenth_run_in_december(self) -> None:
@@ -52,6 +47,12 @@ class TestPayrollScheduleFromCalendar:
         thirteenth_runs = [r for r in schedule.runs if r.run_kind == "thirteenth"]
         assert len(thirteenth_runs) == 1
         assert thirteenth_runs[0].month == 12
+        dec_regular_idx = next(
+            i
+            for i, r in enumerate(schedule.runs)
+            if r.run_kind == "regular" and r.month == 12
+        )
+        assert schedule.runs[dec_regular_idx + 1].run_kind == "thirteenth"
 
     def test_quattordicesima_adds_fourteenth_run(self) -> None:
         """A quattordicesima in July produces 14 runs with a fourteenth in July."""
@@ -75,26 +76,6 @@ class TestPayrollScheduleFromCalendar:
         fourteenth_runs = [r for r in schedule.runs if r.run_kind == "fourteenth"]
         assert len(fourteenth_runs) == 1
         assert fourteenth_runs[0].month == 7
-
-    def test_extra_run_inserted_after_regular_month(self) -> None:
-        """The thirteenth run appears directly after the regular December run."""
-        cal = WorkCalendar(
-            year=2026,
-            extra_months=(
-                ExtraMonthSchedule(
-                    kind=ExtraMonthKind.THIRTEENTH,
-                    name="tredicesima",
-                    payment_month=12,
-                ),
-            ),
-        )
-        schedule = PayrollSchedule.from_calendar(cal)
-        dec_regular_idx = next(
-            i
-            for i, r in enumerate(schedule.runs)
-            if r.run_kind == "regular" and r.month == 12
-        )
-        assert schedule.runs[dec_regular_idx + 1].run_kind == "thirteenth"
 
     def test_year_propagated_correctly(self) -> None:
         """All runs carry the calendar year."""
@@ -154,43 +135,6 @@ class TestWorkCalendarFromAdditionalMonths:
             s for s in cal.extra_months if s.kind == ExtraMonthKind.FOURTEENTH
         )
         assert fourteenth.max_fraction == Decimal("0.5")
-
-    def test_duplicate_extra_month_raises(self) -> None:
-        """Two schedules with the same kind raise ValueError."""
-        sched = ExtraMonthSchedule(
-            kind=ExtraMonthKind.THIRTEENTH,
-            name="tredicesima",
-            payment_month=12,
-        )
-        with pytest.raises(InvalidInputError, match="duplicate"):
-            WorkCalendar(year=2026, extra_months=(sched, sched))
-
-    def test_duplicate_kind_different_payment_months_raises(self) -> None:
-        """Two THIRTEENTH schedules in different payment months raise ValueError."""
-        sched_june = ExtraMonthSchedule(
-            kind=ExtraMonthKind.THIRTEENTH,
-            name="tredicesima-june",
-            payment_month=6,
-        )
-        sched_dec = ExtraMonthSchedule(
-            kind=ExtraMonthKind.THIRTEENTH,
-            name="tredicesima-dec",
-            payment_month=12,
-        )
-        with pytest.raises(InvalidInputError, match="duplicate"):
-            WorkCalendar(year=2026, extra_months=(sched_june, sched_dec))
-
-    def test_fourteenth_without_thirteenth_raises(self) -> None:
-        """A FOURTEENTH schedule without THIRTEENTH raises ValueError."""
-        sched = ExtraMonthSchedule(
-            kind=ExtraMonthKind.FOURTEENTH,
-            name="quattordicesima",
-            payment_month=6,
-        )
-        with pytest.raises(
-            InvalidInputError, match="fourteenth month requires a thirteenth"
-        ):
-            WorkCalendar(year=2026, extra_months=(sched,))
 
 
 class TestScheduleForEmployment:

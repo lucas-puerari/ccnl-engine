@@ -83,22 +83,10 @@ class TestDecisionTrace:
 class TestBuildTraces:
     """build_traces derives every trace from decisions and executed events."""
 
-    def test_core_stages_are_computed(self) -> None:
-        """The pipeline stages every run executes are always COMPUTED."""
-        states = _states()
-        for feature in _CORE:
-            assert states[feature] is TraceState.COMPUTED, feature
-
     def test_nothing_executed_is_never_computed(self) -> None:
         """Without decisions or event effects only the core stages are COMPUTED."""
         computed = {f for f, s in _states().items() if s is TraceState.COMPUTED}
         assert computed == set(_CORE)
-
-    def test_credits_are_not_applicable_without_decision(self) -> None:
-        """Trattamento and ulteriore detrazione are no longer always included."""
-        states = _states()
-        assert states["trattamento_integrativo"] is TraceState.NOT_APPLICABLE
-        assert states["ulteriore_detrazione_lavoro"] is TraceState.NOT_APPLICABLE
 
     @pytest.mark.parametrize("feature", _DECIDED)
     def test_decided_feature_defaults_to_not_applicable(self, feature: str) -> None:

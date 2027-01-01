@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 
 from italian_payroll_engine.bundle.validators import (
-    has_citation,
     verify_provenance_labels,
     verify_ruleset_hash,
 )
@@ -50,9 +49,3 @@ def test_labels_without_a_source_are_all_listed_with_the_way_out() -> None:
         "Label the rule 'assumed' or cite the article and the URL of the "
         "source it is read from."
     )
-
-
-@pytest.mark.parametrize("location", [None, "art. 3", []])
-def test_a_location_that_is_not_a_record_cites_nothing(location: object) -> None:
-    """A citation needs a document and a clause."""
-    assert has_citation(location) is False

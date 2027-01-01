@@ -59,14 +59,7 @@ def test_cohort_leave_sets_default_and_initial_tier() -> None:
     assert work.leave_rules.default_annual_days == Decimal(30)
     assert work.leave_rules.entitlement_tiers[0].service_months_min == 0
     assert work.leave_rules.entitlement_tiers[0].annual_days == Decimal(30)
-
-
-def test_initial_tier_serializes_service_threshold_when_unset_fields_excluded() -> None:
-    """The selected cohort explicitly records that its tier starts at month zero."""
-    ccnl = load_ccnl("commercio-confcommercio")
-    work = with_cohorts(ccnl, _request(), _PERIOD).work_rules
-    assert work is not None
-    assert work.leave_rules is not None
+    # The tier states month zero explicitly, not by the model default.
     tier = work.leave_rules.entitlement_tiers[0]
     assert tier.model_dump(exclude_unset=True) == {
         "service_months_min": 0,

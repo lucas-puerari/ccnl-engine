@@ -88,18 +88,14 @@ def test_the_message_names_the_institutes_and_the_field() -> None:
 
 
 def test_tfr_missing_average_issue_identifies_the_blocker() -> None:
-    """The missing suspension average blocks the TFR capability."""
+    """The missing suspension average blocks the TFR and says how to state none."""
     issue = _tfr_issue()
     assert issue.code == "commission_twelve_month_average_unknown"
     assert issue.capability == "tfr"
     assert issue.fact == "twelve_month_average"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.blocks
-
-
-def test_tfr_missing_average_issue_explains_the_fixed_base() -> None:
-    """The caller can see the omission and how to state no average."""
-    assert _tfr_issue().message == (
+    assert issue.message == (
         "the worker is paid by commission and the TFR of the sickness, injury "
         "or leave holds their average, which is not stated: the TFR base holds "
         "the fixed part only; state CommissionFacts.twelve_month_average, zero "

@@ -165,17 +165,11 @@ def test_the_inps_cover_stays_a_fact_of_a_denied_illness(
     assert "sickness_inps_cover_unknown" in _codes(result)
 
 
-@pytest.mark.parametrize(
-    ("category", "integration"),
-    [(None, Decimal("498.06")), (WorkerCategory.OPERAIO, Decimal("249.03"))],
-)
-def test_a_denied_illness_pays_the_target_less_the_inps_band_due(
-    category: WorkerCategory | None, integration: Decimal
-) -> None:
-    """Uncovered: the whole 100% (6/26 days); covered: 100% less the 50%."""
-    sick = _sick(_metal(False, category))
+def test_a_denied_illness_without_cover_pays_the_whole_target() -> None:
+    """Uncovered: the whole 100% (6/26 days), no INPS band to take off."""
+    sick = _sick(_metal(False, None))
     assert sick.get("inps", _ZERO) == _ZERO
-    assert sick["intg"] == integration
+    assert sick["intg"] == Decimal("498.06")
 
 
 def _cinema(recognized: bool | None) -> PeriodResult:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import starmap
+
 import pytest
 
 from italian_payroll_engine.calendar.models import WorkCalendar
@@ -22,6 +24,46 @@ class TestWorkCalendar:
         cal = WorkCalendar(year=_YEAR)
         assert cal.year == _YEAR
         assert cal.extra_months == ()
+
+    @pytest.mark.parametrize(
+        ("schedules", "message"),
+        [
+            pytest.param(
+                (
+                    (ExtraMonthKind.THIRTEENTH, "tredicesima", 12),
+                    (ExtraMonthKind.THIRTEENTH, "tredicesima", 12),
+                ),
+                "duplicate extra-month kind 'thirteenth': "
+                "each ExtraMonthKind may appear at most once",
+                id="duplicate",
+            ),
+            pytest.param(
+                (
+                    (ExtraMonthKind.THIRTEENTH, "tredicesima-june", 6),
+                    (ExtraMonthKind.THIRTEENTH, "tredicesima-dec", 12),
+                ),
+                "duplicate extra-month kind 'thirteenth': "
+                "each ExtraMonthKind may appear at most once",
+                id="duplicate_in_other_months",
+            ),
+            pytest.param(
+                ((ExtraMonthKind.FOURTEENTH, "quattordicesima", 6),),
+                "a fourteenth month requires a thirteenth month: "
+                "add ExtraMonthKind.THIRTEENTH to the calendar first",
+                id="fourteenth_alone",
+            ),
+        ],
+    )
+    def test_invalid_extra_months_are_rejected(
+        self, schedules: tuple[tuple[ExtraMonthKind, str, int], ...], message: str
+    ) -> None:
+        """Each kind appears once and a fourteenth follows a thirteenth."""
+        extra_months = tuple(starmap(ExtraMonthSchedule, schedules))
+        with pytest.raises(InvalidInputError) as raised:
+            WorkCalendar(year=_YEAR, extra_months=extra_months)
+        assert raised.value.field == "WorkCalendar.extra_months"
+        assert raised.value.feature == "calendar"
+        assert str(raised.value) == message
 
     def test_explicit_extra_months(self) -> None:
         """Explicitly supplied extra months are stored."""
@@ -70,13 +112,3 @@ class TestWorkCalendar:
         """Year < 1970 raises ValueError."""
         with pytest.raises(InvalidInputError, match="1970"):
             WorkCalendar(year=1969)
-
-    def test_duplicate_extra_month_raises(self) -> None:
-        """Two identical name+payment_month schedules raise ValueError."""
-        sched = ExtraMonthSchedule(
-            kind=ExtraMonthKind.THIRTEENTH,
-            name="tredicesima",
-            payment_month=12,
-        )
-        with pytest.raises(InvalidInputError, match="duplicate"):
-            WorkCalendar(year=_YEAR, extra_months=(sched, sched))

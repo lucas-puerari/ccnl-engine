@@ -91,18 +91,8 @@ def test_decision_omits_cap_when_no_balance() -> None:
     assert "annual_cap" not in result.decision(Decimal(0)).inputs
 
 
-def test_unknown_issue_has_provisional_status() -> None:
-    """A missing required fact produces a provisional issue."""
-    result = assess_regime(
-        _RULES.rinnovo, replace(_FACTS, prior_income=None), Decimal(10), 2026
-    )
-    issue = result.issue()
-    assert issue is not None
-    assert issue.status is CalculationStatus.PROVISIONAL
-
-
-def test_unknown_issue_identifies_capability_and_source() -> None:
-    """An issue identifies the affected capability and statutory source."""
+def test_unknown_issue_is_provisional_with_capability_and_source() -> None:
+    """A missing fact: a provisional issue of the capability, with its source."""
     result = assess_regime(
         _RULES.rinnovo, replace(_FACTS, prior_income=None), Decimal(10), 2026
     )
@@ -110,3 +100,4 @@ def test_unknown_issue_identifies_capability_and_source() -> None:
     assert issue is not None
     assert issue.capability == "rinnovo_substitute_tax"
     assert issue.source == _RULES.rinnovo.source
+    assert issue.status is CalculationStatus.PROVISIONAL

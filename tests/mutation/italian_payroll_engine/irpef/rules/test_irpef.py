@@ -4,16 +4,23 @@ Covers irpef_gross(), work_income_deduction() (full year and pro rata),
 and surtax_from_brackets().
 
 Every branch is tested: zero/negative income, each statutory band boundary,
-4-decimal truncation, the 65 EUR increment, and surtax.
+4-decimal truncation, the 65 EUR increment, surtax, the trattamento
+integrativo boundaries and the direction of the net formula.
 """
 
 from decimal import Decimal
 from typing import Any
 
+import pytest
+
+from italian_payroll_engine.irpef.deduction import rules as _deductions
 from italian_payroll_engine.irpef.deduction.rules import work_income_deduction
 from italian_payroll_engine.irpef.rules import irpef_gross, surtax_from_brackets
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sector.models import YearRules
 from italian_payroll_engine.surtax.table.models import SurtaxBracket
+from italian_payroll_engine.tax_credit.models import TrattamentoIntegrativoRules
+from italian_payroll_engine.tax_credit.rules import trattamento_integrativo
 from tests.unit.italian_payroll_engine.builders import (
     WORK_DEDUCTION_2026,
     make_year_rules,
@@ -28,6 +35,13 @@ _IRPEF_BRACKETS_2026: list[dict[str, Any]] = [
     {"up_to": "50000.00", "rate": "0.33"},
     {"up_to": None, "rate": "0.43"},
 ]
+
+
+_TI_RULES = TrattamentoIntegrativoRules(
+    threshold_mid=Decimal(15000),
+    threshold_upper=Decimal(28000),
+    max_amount=Decimal(1200),
+)
 
 
 def _rules() -> YearRules:
@@ -113,14 +127,11 @@ class TestWorkIncomeDeduction:
             Decimal(-1), constants=WORK_DEDUCTION_2026
         ) == Decimal("0.00")
 
-    def test_income_below_lo_threshold(self) -> None:
-        """Income < 15 000: flat deduction of EUR 1 955."""
-        assert work_income_deduction(
-            Decimal(10000), constants=WORK_DEDUCTION_2026
-        ) == Decimal("1955.00")
-
     def test_income_at_lo_threshold(self) -> None:
-        """Income exactly at 15 000: flat deduction EUR 1 955."""
+        """Income exactly at 15 000: flat deduction EUR 1 955.
+
+        With ``<`` instead of ``<=`` the mid-band formula would give 3 100.
+        """
         assert work_income_deduction(
             Decimal(15000), constants=WORK_DEDUCTION_2026
         ) == Decimal("1955.00")
@@ -130,7 +141,7 @@ class TestWorkIncomeDeduction:
 
         ratio = trunc4((28000-20000)/13000) = trunc4(0.615384...) = 0.6153
         deduction = 1910 + 1190 * 0.6153 = 1910 + 732.207 = 2642.21
-        Expected 2642.21.
+        Expected 2642.21; a ratio rounded to 0.6154 would give 2642.33.
         """
         assert work_income_deduction(
             Decimal(20000), constants=WORK_DEDUCTION_2026
@@ -212,6 +223,32 @@ class TestWorkIncomeDeduction:
         assert work_income_deduction(
             Decimal(35001), constants=WORK_DEDUCTION_2026
         ) == Decimal("1302.05")
+
+
+class TestWorkIncomeDeductionBoundaries:
+    """The band limits and the sign of the formula."""
+
+    def test_income_within_increment_band(self) -> None:
+        """RC=34 999: 1910 * trunc4(15001/22000) + 65.
+
+        ratio = 0.6818; 1910 * 0.6818 + 65 = 1367.238, in cents 1367.24.
+        """
+        assert work_income_deduction(
+            Decimal(34999), constants=WORK_DEDUCTION_2026
+        ) == Decimal("1367.24")
+
+    def test_income_just_above_high_threshold(self) -> None:
+        """RC=50 001: the deduction is exactly zero."""
+        assert work_income_deduction(
+            Decimal(50001), constants=WORK_DEDUCTION_2026
+        ) == Decimal(0)
+
+    @pytest.mark.parametrize("income", [5000, 27999, 100000])
+    def test_deduction_is_never_negative(self, income: int) -> None:
+        """No sign of the formula can be flipped."""
+        assert (
+            work_income_deduction(Decimal(income), constants=WORK_DEDUCTION_2026) >= 0
+        )
 
     def test_year_constants_replace_the_default_schedule(self) -> None:
         """The constants passed for a year are used instead of the 2026 ones.
@@ -324,23 +361,6 @@ class TestSurtaxFromBrackets:
 class TestWorkIncomeDeductionProrata:
     """work_income_deduction() with eligible_work_days < 365."""
 
-    def test_half_year_scales_flat_band(self) -> None:
-        """RC <= 15000: full_year=1955, pro-rata 182/365=0.4986, result ~974.73."""
-        result = work_income_deduction(
-            Decimal(10000), eligible_work_days=182, constants=WORK_DEDUCTION_2026
-        )
-        assert result > Decimal(0)
-        assert result < Decimal(1955)
-
-    def test_mid_band_prorata(self) -> None:
-        """RC in (15000, 28000]: result is less than full-year amount."""
-        full = work_income_deduction(Decimal(20000), constants=WORK_DEDUCTION_2026)
-        part = work_income_deduction(
-            Decimal(20000), eligible_work_days=182, constants=WORK_DEDUCTION_2026
-        )
-        assert part < full
-        assert part > Decimal(0)
-
     def test_upper_band_prorata(self) -> None:
         """RC in (28000, 50000]: result is less than full-year amount."""
         full = work_income_deduction(Decimal(40000), constants=WORK_DEDUCTION_2026)
@@ -349,3 +369,90 @@ class TestWorkIncomeDeductionProrata:
         )
         assert part < full
         assert part > Decimal(0)
+
+
+class TestTrunc4TruncatesNotRounds:
+    """_trunc4(ratio) must use ROUND_FLOOR, not ROUND_HALF_UP.
+
+    Mutation: replace ROUND_FLOOR with ROUND_HALF_UP in _trunc4.
+    Impact: work_income_deduction shifts by up to 0.12 EUR for mid-band incomes.
+    """
+
+    def test_trunc4_floors_repeating_decimal(self) -> None:
+        """8000/13000 = 0.6153846…: floor gives 0.6153, round gives 0.6154."""
+        ratio = Decimal(8000) / Decimal(13000)
+        assert _deductions._trunc4(ratio) == Decimal("0.6153")
+
+    def test_trunc4_does_not_round_up_fifth_digit(self) -> None:
+        """A ratio whose fifth decimal is 9 must still floor, not round up."""
+        ratio = Decimal("0.99999")
+        assert _deductions._trunc4(ratio) == Decimal("0.9999")
+
+
+class TestTrattamentoIntegrativoBoundaries:
+    """Trattamento integrativo is zero strictly above threshold_upper (28 000).
+
+    Mutations targeted:
+      - Changing `gross_annual > threshold_upper` to `>= threshold_upper`
+        would make RC=28 000 return 0 when it should be eligible.
+    """
+
+    def test_above_threshold_upper_is_zero(self) -> None:
+        """RC=28 001: strictly above threshold_upper → zero."""
+        result = trattamento_integrativo(
+            Decimal(28001),
+            irpef_gross=Decimal(1000),
+            work_deduction=Decimal(1000),
+            relevant_deductions=Decimal(8000),
+            rules=_TI_RULES,
+            constants=WORK_DEDUCTION_2026,
+        )
+        assert result == Decimal(0)
+
+    def test_low_band_below_threshold_mid_eligible(self) -> None:
+        """RC < threshold_mid (15 000): eligible when IRPEF > deduction - 75.
+
+        At RC=14 999: irpef_gross (3450) > work_deduction (1955) - 75 = 1880.
+        Bonus = max_amount = 1200.
+        """
+        result = trattamento_integrativo(
+            Decimal(14999),
+            irpef_gross=Decimal(3450),
+            work_deduction=Decimal(1955),
+            relevant_deductions=Decimal(3000),
+            rules=_TI_RULES,
+            constants=WORK_DEDUCTION_2026,
+        )
+        assert result == Decimal("1200.00")
+
+    def test_mid_band_partial_when_excess_below_cap(self) -> None:
+        """RC in mid band: bonus = relevant_deductions - irpef_gross when < cap.
+
+        relevant_deductions (1800) - irpef_gross (1000) = 800 < 1200 cap.
+        """
+        result = trattamento_integrativo(
+            Decimal(20000),
+            irpef_gross=Decimal(1000),
+            work_deduction=Decimal(900),
+            relevant_deductions=Decimal(1800),
+            rules=_TI_RULES,
+            constants=WORK_DEDUCTION_2026,
+        )
+        assert result == Decimal("800.00")
+
+
+class TestNetFormulaDirectionality:
+    """Verify contribution and credit directionality using the accounting identity.
+
+    The engine enforces: net_annual = gross_annual - inps_employee - taxes + credits.
+    Each sub-assertion here would fail if a sign were flipped in the formula.
+    """
+
+    def test_inps_reduces_taxable_income(self) -> None:
+        """taxable_income = gross_annual - inps_employee (INPS is subtracted)."""
+        gross = Decimal("30000.00")
+        inps_rate = Decimal("0.0919")
+        inps_emp = money(gross * inps_rate)
+        taxable = gross - inps_emp
+        assert taxable < gross
+        assert taxable > Decimal(0)

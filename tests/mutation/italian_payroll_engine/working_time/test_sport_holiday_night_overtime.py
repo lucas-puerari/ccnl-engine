@@ -102,7 +102,6 @@ def test_only_the_second_tier_has_a_weekly_threshold() -> None:
     ("in_shift", "before", "expected"),
     [
         (False, Decimal(24), Decimal(30)),
-        (None, Decimal(24), Decimal(30)),
         (True, Decimal(40), Decimal(23)),
         (True, Decimal(48), Decimal(24)),
     ],
@@ -112,7 +111,8 @@ def test_the_night_overtime_of_a_turnista_takes_the_general_rates(
 ) -> None:
     """Art. 83: no 50% in 'turni regolari di servizio', 15% then 20%.
 
-    2 hours at EUR 10: 30 at 50% outside shifts or with the status unstated;
+    2 hours at EUR 10: 30 at 50% outside shifts (the unstated status is the
+    night row of ``test_short_week_overtime_is_paid``);
     in regular shifts 23 at 15% from the 41st weekly hour, 24 at 20% past
     the 48th.
     """

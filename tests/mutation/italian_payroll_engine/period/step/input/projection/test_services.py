@@ -91,13 +91,14 @@ def test_zero_full_month_returns_zero() -> None:
 
 
 def test_one_euro_full_month_is_projected() -> None:
-    """A positive one-euro full month is not excluded."""
-    assert upcoming_adjustments(_context("1", gross="1")) == (Decimal(10), Decimal(0))
+    """A positive one-euro full month is not excluded: 100 / 1 x 10."""
+    assert upcoming_adjustments(_context("1")) == (Decimal(1000), Decimal(0))
 
 
 def test_one_euro_upcoming_is_projected() -> None:
-    """One euro upcoming over a one-euro month pays the full element."""
-    assert upcoming_adjustments(_context("1", gross="1")) == (Decimal(10), Decimal(0))
+    """One euro upcoming over a 100 month: 1 / 100 x 10."""
+    ctx = _context("100", gross="1")
+    assert upcoming_adjustments(ctx) == (Decimal("0.10"), Decimal(0))
 
 
 @pytest.mark.parametrize("kind", [RunKind.THIRTEENTH, RunKind.FOURTEENTH])

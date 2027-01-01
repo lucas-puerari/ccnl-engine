@@ -60,12 +60,19 @@ def _spouse_only() -> FamilyComposition:
 
 
 def test_final_decision_amount_is_the_total_deduction() -> None:
-    """Spouse at 30,000 of reddito: 710 (art. 12 c. 1 lett. a), stated facts."""
+    """Spouse at 30,000 of reddito: 710 (art. 12 c. 1 lett. a), stated facts.
+
+    The ruleset of the 2026 rules, id and version, is the rule.
+    """
     run = RunFamily(_spouse_only(), _RULES, _facts(), _D(24000), conguaglio=False)
     decision = run.decision()
     assert decision.status is CalculationStatus.FINAL
     assert decision.reason_code == "deductions_applied"
     assert decision.amount == _D(710)
+    ruleset = _RULES.ruleset
+    assert ruleset is not None
+    assert decision.rule == ruleset.id
+    assert decision.rule_version == ruleset.version
 
 
 def test_no_deduction_due_above_every_ceiling_is_final_zero() -> None:
@@ -134,16 +141,6 @@ def test_income_issue_says_no_facts_when_none_are_supplied() -> None:
     assert "no current-year facts" in issue.message
 
 
-def test_decision_rule_is_the_ruleset_of_the_rules_when_stated() -> None:
-    """The rules of 2026 carry their ruleset: its id and version are the rule."""
-    ruleset = _RULES.ruleset
-    assert ruleset is not None
-    run = RunFamily(_spouse_only(), _RULES, _facts(), _D(24000), conguaglio=False)
-    decision = run.decision()
-    assert decision.rule == ruleset.id
-    assert decision.rule_version == ruleset.version
-
-
 def test_decision_rule_falls_back_to_the_tax_year_without_ruleset() -> None:
     """No ruleset: the rule is the tax-year family deductions, version the year."""
     rules = _RULES.model_copy(update={"ruleset": None})
@@ -176,7 +173,7 @@ def test_decision_inputs_list_each_unknown_condition() -> None:
 
 
 def test_unknown_condition_issue_identifies_the_condition() -> None:
-    """Each unknown condition produces an incomplete family issue."""
+    """Each unknown condition is an incomplete issue that says what it costs."""
     issues = _unknown_spouse_run().issues()
     assert tuple(issue.fact for issue in issues) == (
         "own_income",
@@ -186,18 +183,7 @@ def test_unknown_condition_issue_identifies_the_condition() -> None:
         assert issue.code == "dependent_condition_unknown"
         assert issue.capability == "family_deductions"
         assert issue.status is CalculationStatus.INCOMPLETE
-
-
-def test_unknown_condition_issue_explains_the_deduction() -> None:
-    """The issue explains that an unknown condition excludes the deduction."""
-    issue = _unknown_spouse_run().issues()[0]
-    assert "dependant takes no deduction" in issue.message
-
-
-def test_unknown_condition_issue_gives_complete_explanation() -> None:
-    """The issue identifies the unknown condition and its deduction consequence."""
-    issue = _unknown_spouse_run().issues()[0]
-    assert issue.message == (
+    assert issues[0].message == (
         "a dependant may give right to an art. 12 TUIR deduction and "
         "leaves Dependent.own_income unknown: state it; until then the "
         "dependant takes no deduction"

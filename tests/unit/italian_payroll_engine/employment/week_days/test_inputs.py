@@ -22,6 +22,11 @@ def test_any_other_value_is_rejected(value: object) -> None:
     with pytest.raises(InvalidInputError, match="5 or 6") as error:
         check_week_days(value)
     assert error.value.field == "Employment.full_time_week_days"
+    assert error.value.feature == "employment_facts"
+    assert str(error.value) == (
+        "Employment.full_time_week_days must be 4, 5 or 6 working days, or None; "
+        f"got {value!r}"
+    )
 
 
 def test_the_employment_checks_the_week() -> None:

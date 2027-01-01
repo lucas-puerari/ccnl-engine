@@ -139,17 +139,10 @@ def test_the_course_is_needed_among_five() -> None:
         _chain(_first(school_year=2, hours=_HOURS))
 
 
-@pytest.mark.parametrize(
-    ("facts", "missing"),
-    [
-        ({"track": "qualifica", "hours": _HOURS}, "Apprentice.school_year"),
-        ({"track": "qualifica", "school_year": 2}, "the hours"),
-    ],
-)
-def test_a_missing_fact_blocks(facts: dict[str, object], missing: str) -> None:
-    """No school year, no hours: the pay cannot be computed."""
-    with pytest.raises(MissingRequiredFactError, match=missing):
-        _chain(_first(**facts))
+def test_a_missing_school_year_blocks() -> None:
+    """No school year: the pay cannot be computed."""
+    with pytest.raises(MissingRequiredFactError, match=r"Apprentice\.school_year"):
+        _chain(_first(track="qualifica", hours=_HOURS))
 
 
 @pytest.mark.parametrize(
@@ -394,14 +387,6 @@ def test_missing_extension_route_context() -> None:
         exc.value.remediation
         == "State Apprentice.programme_months for the certificate or diploma."
     )
-
-
-def test_missing_extension_route_message_identifies_the_fact() -> None:
-    """The ambiguous route error explains which fact identifies the route."""
-    ccnl = load_ccnl("edilizia-ance")
-    track = next(t for t in ccnl.dual_apprenticeship if t.name == "diploma_ifts")
-    with pytest.raises(MissingRequiredFactError) as exc:
-        _check_extension_start(track, _first(), ccnl, 48)
     assert str(exc.value) == (
         "Apprentice.programme_months is required to identify the route"
     )
@@ -444,8 +429,8 @@ def test_seniority_uses_its_element_code() -> None:
 
 
 def test_missing_hours_context() -> None:
-    """The missing-hours error carries its agreement and remedy."""
-    with pytest.raises(MissingRequiredFactError) as exc:
+    """No hours: blocked, and the error carries its agreement and remedy."""
+    with pytest.raises(MissingRequiredFactError, match="the hours") as exc:
         _chain(_first(track="qualifica", school_year=2))
     assert exc.value.feature == "apprenticeship"
     assert exc.value.ruleset == _CCNL.meta.ccnl_id

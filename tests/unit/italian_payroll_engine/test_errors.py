@@ -58,22 +58,14 @@ class TestUnknownCcnlError:
         """UnknownCcnlError is a PayrollEngineError."""
         assert issubclass(UnknownCcnlError, PayrollEngineError)
 
-    def test_stores_ccnl_id(self) -> None:
-        """ccnl_id attribute holds the rejected identifier."""
-        err = UnknownCcnlError("bad-id")
-        assert err.ccnl_id == "bad-id"
-
-    def test_code_is_unknown_ccnl(self) -> None:
-        """Code is 'unknown_ccnl'."""
-        err = UnknownCcnlError("bad-id")
-        assert err.code == "unknown_ccnl"
-
     def test_no_suggestions(self) -> None:
         """Message omits the Did-you-mean clause when no suggestions given."""
         err = UnknownCcnlError("bad-id")
         assert err.suggestions == ()
         assert "bad-id" in str(err)
         assert "Did you mean" not in str(err)
+        assert err.code == "unknown_ccnl"
+        assert err.ccnl_id == "bad-id"
 
     def test_with_suggestions(self) -> None:
         """Message includes suggestions when provided."""
@@ -98,27 +90,15 @@ class TestUnknownLevelError:
         """UnknownLevelError is a PayrollEngineError."""
         assert issubclass(UnknownLevelError, PayrollEngineError)
 
-    def test_stores_fields(self) -> None:
-        """level_code and ccnl_id attributes are stored."""
-        err = UnknownLevelError("Q1", "metalmeccanico-federmeccanica")
-        assert err.level_code == "Q1"
-        assert err.ccnl_id == "metalmeccanico-federmeccanica"
-
-    def test_code_is_unknown_level(self) -> None:
-        """Code is 'unknown_level'."""
-        err = UnknownLevelError("Q1", "metalmeccanico")
-        assert err.code == "unknown_level"
-
-    def test_ruleset_set_to_ccnl_id(self) -> None:
-        """Ruleset attribute is set to the ccnl_id for context."""
-        err = UnknownLevelError("Q1", "metalmeccanico")
-        assert err.ruleset == "metalmeccanico"
-
     def test_message(self) -> None:
         """Both level_code and ccnl_id appear in the error message."""
         err = UnknownLevelError("Q1", "metalmeccanico-federmeccanica")
         assert "Q1" in str(err)
         assert "metalmeccanico-federmeccanica" in str(err)
+        assert err.code == "unknown_level"
+        assert err.ruleset == "metalmeccanico-federmeccanica"
+        assert err.level_code == "Q1"
+        assert err.ccnl_id == "metalmeccanico-federmeccanica"
 
 
 class TestOutOfScopeError:

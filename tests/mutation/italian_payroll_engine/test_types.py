@@ -1,14 +1,12 @@
 """Tests for shared immutable mappings and validation diagnostics."""
 
 import copy
-import pickle
 from collections.abc import Callable
 from operator import itemgetter
 
 import pytest
 
-from italian_payroll_engine.errors import DataIntegrityError
-from italian_payroll_engine.types import FrozenDict, present, validate_open_sequence
+from italian_payroll_engine.types import FrozenDict, validate_open_sequence
 
 
 def test_deepcopy_preserves_mapping_contents_and_type() -> None:
@@ -27,18 +25,6 @@ def test_deepcopy_preserves_shared_values_across_container() -> None:
     cloned = copy.deepcopy(original)
     assert cloned[1]["a"] is cloned[0]
     assert cloned[0] is not shared
-
-
-def test_pickle_roundtrip_preserves_mapping_type_and_contents() -> None:
-    """Pickling reconstructs the frozen mapping from its items."""
-    restored = pickle.loads(pickle.dumps(FrozenDict({"a": 1})))
-    assert type(restored) is FrozenDict
-    assert restored == {"a": 1}
-
-
-def test_repr_identifies_mapping_and_contents() -> None:
-    """Representation includes both the type and the underlying items."""
-    assert repr(FrozenDict({"a": 1})) == "FrozenDict({'a': 1})"
 
 
 @pytest.mark.parametrize(
@@ -78,10 +64,3 @@ def test_invalid_sequence_error_explains_problem(
     with pytest.raises(ValueError, match="bands") as error:
         validate_open_sequence(items, itemgetter(0), itemgetter(1), "bands")
     assert str(error.value) == message
-
-
-def test_missing_present_value_explains_integrity_error() -> None:
-    """A missing guaranteed value reports the integrity problem."""
-    with pytest.raises(DataIntegrityError) as error:
-        present(None)
-    assert str(error.value) == "a value the bundle or the run guarantees is missing"

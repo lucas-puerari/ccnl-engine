@@ -201,6 +201,8 @@ def test_an_unstated_cause_is_a_missing_fact(
     assert (issue.code, issue.fact) == (code, fact)
     assert issue.status is CalculationStatus.INCOMPLETE
     assert _contribution(result) == []
+    if cause is None:
+        assert "EmploymentPeriod.ended_by" in issue.message
 
 
 def test_a_run_that_does_not_close_the_employment_owes_nothing() -> None:
@@ -349,11 +351,3 @@ def test_a_public_administration_owes_no_contribution_on_a_dismissal() -> None:
     assert decision.status is CalculationStatus.FINAL
     assert _contribution(result) == []
     assert not _limited(result)
-
-
-def test_an_unstated_cause_names_the_fact_to_give() -> None:
-    """Without the cause the run says which input decides the contribution."""
-    result = _run(cause=None, just=None)
-    (issue,) = (i for i in result.issues if i.code == "naspi_dismissal_cause_unknown")
-    assert (issue.capability, issue.fact) == (_CAPABILITY, "ended_by")
-    assert "EmploymentPeriod.ended_by" in issue.message
