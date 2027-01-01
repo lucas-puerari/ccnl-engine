@@ -87,6 +87,16 @@ def test_a_waiting_period_takes_off_its_share_of_the_spell(
     assert _standard_event_gross(event) == Decimal(gross)
 
 
+@pytest.mark.parametrize(("waiting", "gross"), [(2, "33.33"), (3, "0.00")])
+def test_the_waiting_days_are_rounded_once(waiting: int, gross: str) -> None:
+    """Two thirds of 100 are 66.67; a spell of waiting days only pays nothing."""
+    event = SickLeaveEvent(
+        date(2026, 7, 1), Decimal(100), sick_days=3, waiting_period_days=waiting
+    )
+
+    assert _standard_event_gross(event) == Decimal(gross)
+
+
 def test_a_supplement_the_rate_has_not_resolved_is_refused() -> None:
     """A night shift with no supplement amount has no gross to post."""
     with pytest.raises(
