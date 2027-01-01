@@ -41,18 +41,23 @@ class TestTupleOf:
             tuple_of(value, "t", _INTS, feature=_FEATURE)
         assert raised.value.field == "t"
 
-    @given(
-        before=st.lists(st.integers(), max_size=4),
-        after=st.lists(st.integers(), max_size=4),
-        bad=st.one_of(st.text(), st.floats(), st.none()),
-    )
-    def test_reports_the_position_of_an_invalid_element(
-        self, before: list[int], after: list[int], bad: object
-    ) -> None:
-        """First, middle or last: the error names the element's index."""
-        with pytest.raises(InvalidInputError) as raised:
-            tuple_of([*before, bad, *after], "t", _INTS, feature=_FEATURE)
-        assert raised.value.field == f"t[{len(before)}]"
+
+@given(
+    before=st.lists(st.integers(), max_size=4),
+    after=st.lists(st.integers(), max_size=4),
+    bad=st.one_of(st.text(), st.floats(), st.none()),
+)
+def test_reports_the_position_of_an_invalid_element(
+    before: list[int], after: list[int], bad: object
+) -> None:
+    """First, middle or last: the error names the element's index.
+
+    A function, not a method: mutmut runs it from several instances of a
+    class, which Hypothesis refuses.
+    """
+    with pytest.raises(InvalidInputError) as raised:
+        tuple_of([*before, bad, *after], "t", _INTS, feature=_FEATURE)
+    assert raised.value.field == f"t[{len(before)}]"
 
 
 class TestFrozensetOf:
