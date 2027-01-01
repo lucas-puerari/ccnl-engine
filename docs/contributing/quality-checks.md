@@ -22,7 +22,7 @@ Risultato:
 
 I test verificano che il motore applichi la regola modellata. Anche un calcolo manuale può ripetere la stessa lettura sbagliata. Per distinguere prove sui totali, sulle componenti e sulle aliquote, usa la [matrice di validazione](../trust/validation-matrix.md). Solo il confronto di un totale conta per lo stato di verifica.
 
-La suite copre il 100% dei rami. `mypy --strict` controlla i tipi. La CI richiede il 93% di mutazioni per ogni modulo con una modifica possibile, senza eccezioni, e rifiuta una riga che nessun test di mutazione esegue (`scripts/quality/mutation/lines.py`). I punteggi sono in `scripts/quality/mutation/record.json`.
+La suite copre il 100% dei rami. `mypy --strict` controlla i tipi. La CI richiede il 93% di mutazioni per ogni modulo che muove denaro, salvo eccezioni in `scripts/quality/mutation/baseline.json`. Punteggi e minimi sono in `scripts/quality/mutation/record.json`.
 
 | Prova | Che cosa controlla |
 | --- | --- |
