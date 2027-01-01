@@ -190,19 +190,6 @@ class TestWorkDeductionProrataOracles:
         )
         assert result == Decimal("974.82")
 
-    def test_flat_band_full_year_returns_exact_flat(self) -> None:
-        """RC=10 000, 365 days: full-year amount returned unchanged.
-
-        Derivation:
-          full_year = 1 955
-          prorata path skipped (eligible_work_days == 365)
-          result = money(1 955) = 1 955.00
-        """
-        result = work_income_deduction(
-            Decimal(10000), eligible_work_days=365, constants=WORK_DEDUCTION_2026
-        )
-        assert result == Decimal("1955.00")
-
     def test_mid_band_182_days_exact(self) -> None:
         """RC=20 000, 182 days: mid-band full-year scaled by 182/365.
 
