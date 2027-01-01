@@ -6,6 +6,7 @@ The minimo of July 2026 is 1,695.69 and 145.00 of it is the renewal of 5 July
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -60,6 +61,7 @@ def _taxed(
     *,
     ended: date | None = None,
     income: Decimal = _INCOME,
+    hired: date = _HIRED,
 ) -> Decimal:
     """Return what a run taxes with a tenth of its 1,695.69 deducted.
 
@@ -75,8 +77,8 @@ def _taxed(
             ccnl_id="turismo-federalberghi",
             level_code="4",
             category=WorkerCategory.IMPIEGATO,
-            employment_period=EmploymentPeriod(_HIRED, ended),
-            seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+            employment_period=EmploymentPeriod(hired, ended),
+            seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
             sector=EmploymentSector.PRIVATE,
             opening_state=PeriodState.zero(),
             prior_year=PriorYearTaxFacts(employment_income=income),
@@ -110,6 +112,13 @@ def test_a_worker_out_of_the_tax_regime_has_no_taxed_increment() -> None:
     assert _taxed(july, income=_D(32999)) == _D("130.50")
     assert _taxed(july, income=_D(33000)) == _D("130.50")
     assert _taxed(july, income=_D(33001)) == 0
+
+
+def test_seniority_counts_in_the_pay_an_absence_reduces() -> None:
+    """Three years earn one level 4 scatto of 33.05 (Turismo art. 158)."""
+    pay = _D("1695.69") + _D("33.05")
+    expected = (_D(145) * (pay - _D("169.57")) / pay).quantize(_D("0.01"))
+    assert _taxed(PayrollRun.regular(2026, 7), hired=date(2023, 1, 1)) == expected
 
 
 def test_only_an_hourly_top_up_creates_an_assessment_without_hours() -> None:
@@ -151,3 +160,61 @@ def test_only_an_hourly_top_up_creates_an_assessment_without_hours() -> None:
     assert assessment.taxed_increment == 0
     expected = (_D(110) * _D("109.73") / _D("1620.21")).quantize(_D("0.01"))
     assert borne_by_employer(ctx, assessment, (top_up,)) == expected
+
+
+def _edilizia_request() -> PeriodCalculationRequest:
+    return PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 7),
+        payment_date=date(2026, 7, 28),
+        ccnl_id="edilizia-artigianato-cna",
+        level_code="1",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(_HIRED),
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        sector=EmploymentSector.PRIVATE,
+        prior_year=PriorYearTaxFacts(employment_income=_INCOME),
+    )
+
+
+def _employer_top_up() -> AbsenceIntegrationItem:
+    return AbsenceIntegrationItem(
+        item_id="employer_top_up",
+        competence_period=CompetencePeriod(year=2026, month=7),
+        payment_date=date(2026, 7, 28),
+        quantity=_D(1),
+        amount=_D(10),
+        absence_days=_D(1),
+    )
+
+
+def test_hourly_deduction_reduces_the_worked_increment_not_the_top_up() -> None:
+    """Deduct from the increment on 17.3 of 173 hours; add the top-up separately."""
+    month_pay = _D("1097.30") + _D("512.58") + _D("10.33")
+    worked_pay = (month_pay / 10).quantize(_D("0.01"))
+    deduction = _deducted("insurer_ferie_x").model_copy(update={"amount": _D("16.20")})
+    top_up = _employer_top_up()
+    kept = (_D(11) * (worked_pay - deduction.amount) / worked_pay).quantize(_D("0.01"))
+    added = (_D(110) * top_up.amount / month_pay).quantize(_D("0.01"))
+    request = replace(
+        _edilizia_request(), ordinary_hours_worked=ContributableHours(_D("17.3"))
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    assessment = ctx.renewal
+
+    assert assessment is not None
+    assert borne_by_employer(ctx, assessment, (deduction, top_up)) == kept + added
+
+
+def test_a_monthly_paid_adjustment_top_up_does_not_create_an_assessment() -> None:
+    """An adjustment posts no minimum, and only hourly top-ups create a regime."""
+    request = replace(
+        _edilizia_request(),
+        run=PayrollRun.adjustment(2026, 7),
+        category=WorkerCategory.IMPIEGATO,
+        level_code="4",
+        ordinary_hours_worked=None,
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert assessed(ctx, (_employer_top_up(),)) is None
