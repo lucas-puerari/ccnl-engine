@@ -10,6 +10,7 @@ import pytest
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from tests.mutation.italian_payroll_engine.refusals import assert_refused
 
 _FIELDS: dict[str, object] = {
     "kind": "fourteenth",
@@ -90,3 +91,14 @@ def test_the_insurer_part_is_unknown_until_stated() -> None:
     assert _ratei().window().insurer_ratei is None
     assert _ratei(insurer_ratei=Decimal(0)).window().insurer_ratei == Decimal(0)
     assert _ratei(insurer_ratei=Decimal(64)).window().insurer_ratei == Decimal(64)
+
+
+def test_matured_ratei_at_no_hours_say_what_to_state() -> None:
+    """A rateo matures at hours above zero; unknown hours are ``None``."""
+    assert_refused(
+        lambda: _ratei(weighted=Decimal(0)),
+        "weighted is 0 for 9 matured ratei: a rateo matures at hours above zero; "
+        "state their weight or None for unknown",
+        "ImportedRatei.weighted",
+        "opening_balances",
+    )

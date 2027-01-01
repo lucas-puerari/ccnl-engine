@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from functools import partial
 
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
+from italian_payroll_engine.severance.provision.models import checked_quotas
+from tests.mutation.italian_payroll_engine.refusals import assert_refused
 
 
 def test_valid_balance_keeps_its_values() -> None:
@@ -137,3 +140,15 @@ def test_the_tax_of_an_advance_is_within_it(name: str, value: object) -> None:
     assert raised.value.feature == "employment_facts"
     whole = TfrAdvancePaid(day, Decimal(50), Decimal(50), Decimal(50))
     assert (whole.taxable, whole.tax) == (Decimal(50), Decimal(50))
+
+
+def test_quotas_out_of_year_order_list_their_years() -> None:
+    """One quota a year, the earlier first."""
+    quotas = (TfrQuotaYtd(2026, Decimal(1)), TfrQuotaYtd(2025, Decimal(1)))
+
+    assert_refused(
+        partial(checked_quotas, quotas, "State.tfr_quotas", None),
+        "tfr_quotas must hold one quota per year, in year order; got [2026, 2025]",
+        "State.tfr_quotas",
+        "employment_facts",
+    )

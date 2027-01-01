@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
@@ -81,3 +84,14 @@ class TestExtraMonthScheduleValidation:
             ExtraMonthSchedule(
                 kind=ExtraMonthKind.THIRTEENTH, name="", payment_month=12
             )
+
+
+def test_a_window_out_of_order_gives_its_three_dates() -> None:
+    """The first day counted is not before the nominal start."""
+    with pytest.raises(ValueError, match="nominal_start") as refused:
+        AccrualWindow(date(2026, 2, 1), date(2026, 1, 1), date(2026, 12, 31))
+
+    assert str(refused.value) == (
+        "accrual window dates must satisfy nominal_start <= start <= end; got "
+        "2026-02-01, 2026-01-01, 2026-12-31"
+    )
