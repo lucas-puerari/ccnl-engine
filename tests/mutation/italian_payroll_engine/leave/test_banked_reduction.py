@@ -7,6 +7,7 @@ from datetime import date
 from decimal import Decimal
 from unittest.mock import Mock, patch
 
+from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
 from italian_payroll_engine.leave.balance.models import LeaveAccount
@@ -112,3 +113,59 @@ def test_the_unused_hours_are_declared_at_exit() -> None:
         "settle this balance"
     )
     assert not notice.blocks
+
+
+def _mandatory_rule() -> BankedReduction:
+    return BankedReduction(
+        provenance=RuleProvenance.model_validate({"status": "missing"}),
+        annual_hours=Decimal(24),
+        mandatory_from=2025,
+        mandatory_through=2026,
+        mandatory_hours=Decimal(18),
+        weekly_role="weekly_rest",
+        bank_role="bank_rest",
+    )
+
+
+def _april(year: int = 2026) -> PeriodCalculationRequest:
+    day = date(year, 4, 30)
+    return PeriodCalculationRequest(PeriodId(year, 4), day, "sample", "1", EMPLOYER)
+
+
+def test_the_first_mandatory_year_is_mandatory() -> None:
+    """The period of 2025-2026 includes 2025."""
+    assert reduction_rate(_mandatory_rule(), _april(2025)) == (Decimal(18), ())
+
+
+def test_an_unstated_election_is_a_notice() -> None:
+    """The hours are credited and the run stays payable."""
+    _, (issue,) = reduction_rate(_mandatory_rule(), _april(2027))
+    assert issue.code == "working_time_reduction_election_not_stated"
+    assert issue.blocks is False
+
+
+def test_a_change_of_hours_in_the_month_weighs_the_credit() -> None:
+    """Half time to 15 April, then full: 18 twelfths x 0.75, an exact balance."""
+    half, full = WeeklyHours(Decimal(18)), WeeklyHours(Decimal(36))
+    request = replace(
+        _april(),
+        weekly_hours=full,
+        full_time_weekly_hours=full,
+        month_segments=(
+            MonthSegment(date(2026, 4, 1), "1", half),
+            MonthSegment(date(2026, 4, 16), "1", full),
+        ),
+    )
+    account, _ = accrue_reduction(
+        LeaveAccount(), _mandatory_rule(), Mock(request=request)
+    )
+    balance = account.balance(LeaveBucket.WORKING_TIME_REDUCTION, 2026)
+    assert balance.accrued_twelfths == Decimal("13.5")
+    assert balance.exact is True
+
+
+def test_half_a_cent_of_an_hour_is_declared_upwards() -> None:
+    """1.5 twelfths are 0.125 hours, 0.13."""
+    (notice,) = reduction_cashout_notice(Decimal("1.5"))
+    assert notice.message.startswith("0.13 unused working-time reduction hours")
+    assert notice.blocks is False
