@@ -2,7 +2,7 @@
   "schema_version": "0.6",
   "meta": {
     "ccnl_id": "funzioni-locali-aran",
-    "name": "CCNL Comparto Funzioni Locali 2022-2024 — ARAN",
+    "name": "CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN",
     "cnel_code": "S105",
     "sector": "Pubblica Amministrazione",
     "family": {
@@ -17,10 +17,10 @@
       "UIL FPL",
       "CSA RAL"
     ],
-    "agreement_date": "2026-02-23",
+    "agreement_date": "2026-10-28",
     "validity": {
-      "valid_from": "2022-01-01",
-      "valid_until": "2024-12-31"
+      "valid_from": "2025-01-01",
+      "valid_until": "2027-12-31"
     },
     "sources": [
       {
@@ -1715,7 +1715,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "73910a7017c3165620c565fb9455c648057e2374562c701044e34fd9e47640d6",
+    "source_hash": "cf11fc2f98648efc00d1e742b0b2758136847c991a1ecffffbcd1e85dba5f9dc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

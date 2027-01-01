@@ -1,4 +1,4 @@
-# CCNL Comparto Funzioni Locali 2022-2024 — ARAN
+# CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN
 
 !!! warning "Bozza"
     Gli importi non hanno ancora superato un secondo controllo.
@@ -6,7 +6,7 @@
 | Lavoratori | 382.820 |
 |---|---|
 | **Codice CNEL** | S105 |
-| **Ultimo rinnovo** | 23 febbraio 2026 |
+| **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 109 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
@@ -17,10 +17,10 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Errore? |
 |---|---:|---:|---:|---|
-| **FUNZIONARI EQ** | 2.192,02 € | 2.231,36 € | +39,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=FUNZIONARI_EQ&shown=2192.02+from+2026-01-01%3B+2231.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **ISTRUTTORI** | 2.019,63 € | 2.055,86 € | +36,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=ISTRUTTORI&shown=2019.63+from+2026-01-01%3B+2055.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **OPERATORI ESPERTI** | 1.796,60 € | 1.828,80 € | +32,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI_ESPERTI&shown=1796.60+from+2026-01-01%3B+1828.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
-| **OPERATORI** | 1.724,21 € | 1.755,04 € | +30,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1724.21+from+2026-01-01%3B+1755.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **FUNZIONARI EQ** | 2.192,02 € | 2.231,36 € | +39,34 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=FUNZIONARI_EQ&shown=2192.02+from+2026-01-01%3B+2231.36+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **ISTRUTTORI** | 2.019,63 € | 2.055,86 € | +36,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=ISTRUTTORI&shown=2019.63+from+2026-01-01%3B+2055.86+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORI ESPERTI** | 1.796,60 € | 1.828,80 € | +32,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=OPERATORI_ESPERTI&shown=1796.60+from+2026-01-01%3B+1828.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OPERATORI** | 1.724,21 € | 1.755,04 € | +30,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+e+2025-2027+%E2%80%94+ARAN&level=OPERATORI&shown=1724.21+from+2026-01-01%3B+1755.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -57,7 +57,7 @@ In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
-Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei dati questa data era già passata: verifica se il contratto è stato rinnovato.
+Il contratto indica come scadenza il 31 dicembre 2027.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
