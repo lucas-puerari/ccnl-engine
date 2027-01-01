@@ -59,8 +59,15 @@ def test_a_cited_and_unreviewed_status_is_accepted(status: ProvenanceStatus) -> 
 )
 def test_any_other_status_is_refused(status: ProvenanceStatus) -> None:
     """A missing source or a review is not a regime status."""
-    with pytest.raises(ValidationError, match=r"source_status .* is not allowed"):
+    with pytest.raises(ValidationError) as refused:
         _regime(source_status=status)
+
+    assert [e["msg"] for e in refused.value.errors()] == [
+        (
+            f"Value error, source_status {status.value!r} is not allowed: a regime "
+            "cites its source and records no reviewer, so it is 'derived' or 'assumed'"
+        )
+    ]
 
 
 def test_validity_cannot_end_before_it_starts() -> None:
