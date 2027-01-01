@@ -29,7 +29,9 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import SupplementBand
+from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -138,3 +140,49 @@ def test_the_shift_of_a_paid_day_off_has_no_turn() -> None:
         ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=-1)
     with pytest.raises(InvalidInputError, match=">= 1"):
         NightShiftEvent(_DAY, hours=Decimal(8), shifts=0)
+
+
+def _turn_band(**extra: object) -> SupplementBand:
+    return SupplementBand.model_validate({
+        "code": "TURN",
+        "description": "by the turn",
+        "work": "night",
+        "rate": {
+            "periods": [{"valid_from": "2024-01-01", "valid_until": None, "value": "5"}]
+        },
+        "per_shift": True,
+        "hours_paid_apart": False,
+        "provenance": {"status": "missing"},
+        **extra,
+    })
+
+
+_WHERE = ("NightShiftEvent.supplement_amount", "night_work")
+
+
+@pytest.mark.parametrize(
+    ("event", "extra", "field"),
+    [
+        pytest.param(
+            NightShiftEvent(_DAY, hours=Decimal(8)),
+            {},
+            "NightShiftEvent.shifts",
+            id="no-turns",
+        ),
+        pytest.param(
+            NightShiftEvent(_DAY, hours=Decimal(9), shifts=1),
+            {"maximum_shift_hours": "8"},
+            "NightShiftEvent.hours",
+            id="too-many-hours",
+        ),
+    ],
+)
+def test_a_rejection_of_the_turn_names_the_fact(
+    event: NightShiftEvent, extra: dict[str, object], field: str
+) -> None:
+    """The caller learns which input to state and for what."""
+    with pytest.raises(InvalidInputError) as raised:
+        shift_pay(event, _turn_band(**extra), Decimal(5), HourlyTerms(), _WHERE)
+
+    assert raised.value.field == field
+    assert raised.value.feature == "night_work"
