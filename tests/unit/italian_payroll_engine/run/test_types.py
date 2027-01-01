@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.run.types import PeriodId, RunKind
+
+
+def test_period_id_accepts_first_calendar_year() -> None:
+    """The period identifier accepts year one, the calendar lower bound."""
+    assert PeriodId(year=1, month=1).year == 1
 
 
 def test_only_an_adjustment_repeats_in_a_month() -> None:
