@@ -70,9 +70,9 @@ def test_accrued_premium_records_the_fiscal_year_as_rule_version() -> None:
 
 def test_the_accrued_premium_is_one_employer_charge_with_its_basis() -> None:
     """One item for the whole premium, its law and the policy of the posting."""
-    (item,) = _rated_premium().items
-
+    premium = _rated_premium()
+    (item,) = premium.items
     assert item.quantity == Decimal(1)
     assert item.source == "DPR 1124/1965 art. 29"
-    (entry,) = _rated_premium().entries
+    (entry,) = premium.entries
     assert entry.policy_decision_id == "it/contribution/employer"

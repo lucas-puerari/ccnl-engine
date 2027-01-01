@@ -68,18 +68,16 @@ def test_nurse_coverage_preserves_overtime_event() -> None:
     assert coverage.event is _EXTRA
 
 
-def test_unknown_private_nurse_notice_cites_source_and_does_not_block() -> None:
-    """An undeclared private eligibility produces a sourced nonblocking notice."""
+def test_an_unknown_private_nurse_gets_a_sourced_notice_and_decision() -> None:
+    """An undeclared private eligibility produces a sourced nonblocking notice.
+
+    The decision exposes the gross amount and the nursing F24 code.
+    """
     regime = _regime()
     outcome = _nurse_outcome(regime, _ctx(), D(100), "overtime_earning", "policy")
     assert outcome.issue is not None
     assert outcome.issue.source == regime.source
     assert outcome.issue.blocks is False
-
-
-def test_nurse_decision_records_gross_and_f24_code() -> None:
-    """The decision exposes the gross amount and the nursing F24 code."""
-    outcome = _nurse_outcome(_regime(), _ctx(), D(100), "overtime_earning", "policy")
     assert outcome.decision.inputs["gross"] == D(100)
     assert outcome.decision.inputs["f24_code"] == "1069"
 

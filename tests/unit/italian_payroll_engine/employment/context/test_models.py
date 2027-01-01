@@ -14,16 +14,13 @@ from italian_payroll_engine.errors import InvalidInputError
 class TestTemporalContextFromPeriod:
     """TemporalContext.from_period builds the correct axis references."""
 
-    def test_competence_is_first_day_of_period(self) -> None:
-        """Competence axis is the first calendar day of the competence month."""
+    def test_the_three_axes_of_a_run(self) -> None:
+        """First day of the competence month, cash tax year, the payment date given."""
         tctx = TemporalContext.from_period(2026, 6, date(2026, 6, 28))
         assert tctx.competence == date(2026, 6, 1)
-
-    def test_fiscal_year_equals_period_year(self) -> None:
-        """A run paid in its competence year belongs to that year."""
-        tctx = TemporalContext.from_period(2026, 6, date(2026, 6, 28))
         assert tctx.fiscal_year == 2026
         assert tctx.fiscal_year_basis is TaxYearBasis.CASH
+        assert tctx.payment == date(2026, 6, 28)
 
     def test_fiscal_year_extended_cash(self) -> None:
         """December paid on 10 January stays in the competence year."""
@@ -48,12 +45,6 @@ class TestTemporalContextFromPeriod:
         """A payment before the competence period is rejected."""
         with pytest.raises(InvalidInputError):
             TemporalContext.from_period(2026, 6, date(2026, 5, 31))
-
-    def test_payment_equals_supplied_payment_date(self) -> None:
-        """Payment axis equals the supplied payment_date unchanged."""
-        payment = date(2026, 6, 28)
-        tctx = TemporalContext.from_period(2026, 6, payment)
-        assert tctx.payment == payment
 
     def test_january_competence_date(self) -> None:
         """January period produces competence = first of January."""

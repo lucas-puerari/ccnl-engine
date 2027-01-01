@@ -315,6 +315,12 @@ class TestBilateralFundEventAccounting:
                 Decimal("50.00"),
             ),
         ]
+        # No fund of the CCNL adds a worker share beside the event's.
+        assert sum(
+            e.amount
+            for e in result.ledger_entries
+            if e.account == AccountKind.BILATERAL_FUND_EMPLOYEE
+        ) == Decimal("30.00")
 
     def test_two_pay_items_produced(self) -> None:
         """BilateralFundEvent produces two pay items (employee + employer)."""
@@ -428,6 +434,11 @@ class TestTerminationTFREventAccounting:
                 Decimal("1000.00"),
             ),
         ]
+        assert sum(
+            e.amount
+            for e in result.ledger_entries
+            if e.account == AccountKind.TFR_SETTLEMENT
+        ) == Decimal("5000.00")
 
     def test_reconcile_passes(self) -> None:
         """All reconciliation invariants hold for a termination TFR period."""

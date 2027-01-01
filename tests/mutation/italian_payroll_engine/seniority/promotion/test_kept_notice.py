@@ -129,13 +129,12 @@ def test_the_notice_names_both_amounts() -> None:
 
     The notice is about seniority and cites the CCNL rule of the increments.
     """
-    noticed = _noticed(_year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4")))
-
+    year = _year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4"))
+    noticed = _noticed(year)
     assert set(noticed) == set(range(1, 13))
     assert "left level 3 on 2026-01-20" in noticed[2]
     assert "43.90 a month full time and not 41.32" in noticed[2]
     rules = load_ccnl(_COMMERCIO).parameters.seniority_increments
-    year = _year(_COMMERCIO, "3", _since(date(2019, 9, 1)), _down("4"))
     issue = _notices(year)[2]
     assert issue.capability == "seniority"
     assert rules.provenance is not None

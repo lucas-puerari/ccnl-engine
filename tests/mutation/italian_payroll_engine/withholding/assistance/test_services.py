@@ -222,14 +222,21 @@ def _installment(amount: str, interest: str = "0") -> Form730Installment:
     )
 
 
-def test_debt_line_has_withholding_type_and_principal_identifier() -> None:
-    """A debt produces a principal withholding with its resolved policy."""
+def test_a_debt_paid_whole_is_one_line_and_one_decision() -> None:
+    """A principal withholding under its policy, nothing carried.
+
+    The decision records the DM 164/1999 article and the run year.
+    """
     result = settle_form730(_settlement_context(_installment("10")), Decimal(10))
     (item,) = result.items
     (entry,) = result.entries
     assert isinstance(item, EmployeeWithholdingItem)
     assert entry.entry_id == "form730_irpef_balance_principal_july"
     assert entry.policy_decision_id == "policy-employee_withholding_item"
+    assert result.carried == ()
+    (decision,) = result.decisions
+    assert decision.rule == "dm-164-1999-art19"
+    assert decision.rule_version == "2026"
 
 
 def test_refund_line_has_refund_identifier_and_policy() -> None:
@@ -257,17 +264,3 @@ def test_unpaid_interest_is_included_in_the_carried_residual() -> None:
     (carried,) = result.carried
     assert carried.amount == Decimal(11)
     assert carried.interest == Decimal("0.04")
-
-
-def test_exactly_paid_installment_is_not_carried() -> None:
-    """A zero residual does not create another installment."""
-    result = settle_form730(_settlement_context(_installment("10")), Decimal(10))
-    assert result.carried == ()
-
-
-def test_settlement_decision_identifies_the_rule_and_year() -> None:
-    """The decision records the DM 164/1999 article and the run year."""
-    result = settle_form730(_settlement_context(_installment("10")), Decimal(10))
-    (decision,) = result.decisions
-    assert decision.rule == "dm-164-1999-art19"
-    assert decision.rule_version == "2026"

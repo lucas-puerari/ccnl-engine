@@ -55,9 +55,10 @@ def _cash(amount: str) -> LedgerEntry:
 
 def test_the_line_has_one_unit_and_its_entry_the_policy() -> None:
     """One unit of the withheld amount, posted under the resolved policy."""
-    _, entries, _ = withhold_from_net(_ctx(), (_cash("10"),), Decimal(5), _DEDUCTION)
+    items, entries, _ = withhold_from_net(
+        _ctx(), (_cash("10"),), Decimal(5), _DEDUCTION
+    )
     assert entries[0].policy_decision_id == "withholding-policy"
-    items, _, _ = withhold_from_net(_ctx(), (_cash("10"),), Decimal(5), _DEDUCTION)
     assert items[0].quantity == Decimal(1)
 
 
