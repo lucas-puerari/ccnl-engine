@@ -1,0 +1,45 @@
+"""What the engine facade hands to the catalog and to the tax year."""
+
+from __future__ import annotations
+
+from italian_payroll_engine import PayrollEngine
+from italian_payroll_engine.run.types import PeriodId
+
+_ENGINE = PayrollEngine.bundled()
+
+
+def test_the_contracts_of_a_family_are_listed_alone() -> None:
+    """Sport has one contract in the bundle."""
+    contracts = _ENGINE.list_contracts("sport")
+
+    assert [c.ccnl_id for c in contracts] == ["impianti-sportivi-sport"]
+
+
+def test_the_levels_are_those_of_the_subsector_asked_for() -> None:
+    """Lubrificanti classifies its workers from F to Q1."""
+    levels = _ENGINE.list_levels(
+        "chimica-farmaceutica-federchimica", subsector="lubrificanti"
+    )
+
+    assert [lv.code for lv in levels] == [
+        *("F", "I", "H", "G", "E", "D", "C", "B", "A", "Q2", "Q1")
+    ]
+
+
+def test_a_level_ceased_before_the_period_is_left_out() -> None:
+    """Pelletteria industria has no level 1 left in March 2026."""
+    ccnl = "pelli-cuoio-industria-assopellettieri"
+
+    every = _ENGINE.list_levels(ccnl)
+    march = _ENGINE.list_levels(ccnl, period=PeriodId(2026, 3))
+
+    assert [lv.code for lv in march] == [lv.code for lv in every if lv.code != "1"]
+    assert len(march) == len(every) - 1
+
+
+def test_the_ruleset_of_the_contract_asked_for_is_inspected() -> None:
+    """A CNEL code names the ruleset of its contract."""
+    assurance = _ENGINE.inspect_ruleset("H077")
+
+    assert assurance == _ENGINE.inspect_ruleset("impianti-sportivi-sport")
+    assert assurance != _ENGINE.inspect_ruleset("acconciatura-estetica-confartigianato")

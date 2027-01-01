@@ -1130,7 +1130,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
+        "tests/unit/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
       ],
       "remediation": "1% employee and 1% employer on TFR base match Art. 22. Exact CCNL pytest node collected (not run)."
     },
@@ -1162,7 +1162,7 @@
       "calculation": "performance_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_locally_determined_top_rating_increment"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_legacy_components_text.py::test_fundamental_salary_and_accessory_are_separate_items"
       ],
       "remediation": "2019-2021 art. 19 cc. 1-4, p. 27: the local top-rating award of at least 30% of the average is paid from the body-supplied bonus."
     },

@@ -492,7 +492,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
     },
@@ -731,7 +731,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_bilateral_body_is_paid_half_each",
         "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[full-time]",
         "tests/knowledge/italian_payroll_engine/fund/test_ristorazione_collettiva_funds_text.py::test_the_month_of_hiring_adds_the_enrolment_quota[part-time]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]"
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]"
       ],
       "remediation": "Recheck the fund fondo_est against art. 186 of the 2024 renewal (pp. 17-18) at the next renewal"
     },
@@ -748,14 +748,14 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_fifteen_euro_start_again_in_2029",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time-by-day]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[horizontal]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[months-off]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[other-canteen]",
-        "tests/mutation/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[vertical]"
+        "tests/unit/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_fifteen_euro_start_again_in_2029",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[before-the-rise]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time-by-day]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[horizontal]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[months-off]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[other-canteen]",
+        "tests/knowledge/italian_payroll_engine/fund/health/reduced/test_rules.py::test_the_school_canteens_keep_twelve_euro[vertical]"
       ],
       "remediation": "Recheck against art. 186 c. 5 (renewal p. 17) and par. 4.1.2 of the regulation of Fondo Est: 15 euro from 2027, 12 until the end of 2028 for the vertical and mixed part time of the school canteens (EmployerProfile.subsector ristorazione_scolastica)"
     },
@@ -1572,7 +1572,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Review a contract-specific test of sunday_holiday:november_fourth and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
     },

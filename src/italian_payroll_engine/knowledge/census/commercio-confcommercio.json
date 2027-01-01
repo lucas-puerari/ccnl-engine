@@ -18,12 +18,12 @@
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_absence_deduction_text.py::test_a_late_arrival_deducts_the_hourly_quota",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_the_fine_comes_off_the_net_only",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_four_hours_of_pay_cap_the_fine[a_cent_above]",
-        "tests/mutation/italian_payroll_engine/absence/insured/recall/test_recall.py::test_an_impiegato_recall_is_an_unpaid_absence_that_keeps_the_tfr",
-        "tests/mutation/italian_payroll_engine/absence/insured/recall/test_recall.py::test_a_whole_month_of_recall_still_accrues_the_tfr",
-        "tests/mutation/italian_payroll_engine/absence/insured/recall/test_recall.py::test_an_operaio_is_advanced_the_whole_pay_with_the_extra_months",
-        "tests/mutation/italian_payroll_engine/absence/insured/recall/test_recall.py::test_after_two_months_the_indemnity_tops_up_the_military_pay"
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_the_fine_comes_off_the_net_only",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_four_hours_of_pay_cap_the_fine[a_cent_above]",
+        "tests/integration/italian_payroll_engine/absence/insured/recall/test_recall.py::test_an_impiegato_recall_is_an_unpaid_absence_that_keeps_the_tfr",
+        "tests/integration/italian_payroll_engine/absence/insured/recall/test_recall.py::test_a_whole_month_of_recall_still_accrues_the_tfr",
+        "tests/integration/italian_payroll_engine/absence/insured/recall/test_recall.py::test_an_operaio_is_advanced_the_whole_pay_with_the_extra_months",
+        "tests/integration/italian_payroll_engine/absence/insured/recall/test_recall.py::test_after_two_months_the_indemnity_tops_up_the_military_pay"
       ],
       "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. The fine of art. 242 point 3 is a DisciplinaryFineEvent withheld from the net pay, taxable income and INPS base unchanged (maintainer decision of 22 December 2026), up to four hours of pay (art. 7 c. 4 L. 300/1970, the cap art. 242 repeats on the pay of art. 210). The military recall of art. 182 is a MilitaryRecallEvent (maintainer decision of 22 December 2026): the days are deducted and kept in the TFR base, the ferie and the extra months stop, INPS pays the impiegati and the quadri directly and the employer advances the L. 653/1940 indemnity to the operai (two months at the pay with 1/12 of the extra months, then the part above the military treatment), out of the INPS base (art. 12 c. 4 lett. d L. 153/1969)."
     },
@@ -66,13 +66,13 @@
       "calculation": "assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_named_without_a_rate_it_is_a_notice",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_contribution_on_the_thirteenth",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[employer-alone]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[gross-pay]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[minimum]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_unnamed_it_is_a_notice"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_named_without_a_rate_it_is_a_notice",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_contribution_on_the_thirteenth",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[employer-alone]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[gross-pay]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[minimum]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_unnamed_it_is_a_notice"
       ],
       "remediation": "Art. 259 leaves the measure to separate agreements, not found signed. The fund ascom_covelco is posted only when the employer names it in EmployerProfile.contractual_funds (maintainer decision of 22 December 2026), at the rate and on the base it states in EmployerProfile.fund_rates, with a notice when either is missing. Encode a rate when a signed agreement or an INPS document prints it."
     },
@@ -303,7 +303,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/fund/test_commercio_omitted_fund_text.py::test_the_element_is_paid_as_pay_of_the_month[ebt]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements"
       ],
       "remediation": "Recheck the linked test against art. 24 when the text changes"
     },
@@ -335,13 +335,13 @@
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_free_board_and_lodging_is_half_the_pay_in_the_tfr_base",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_board_the_worker_pays_comes_off_the_net_only",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_pay_counts_seniority_allowances_and_individual_elements",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_part_timer_values_the_lodging_on_the_part_time_pay",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_local_value_stands_in_for_the_share",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[board_and_lodging-891.875]",
-        "tests/mutation/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[lodging-356.75]"
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_free_board_and_lodging_is_half_the_pay_in_the_tfr_base",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_board_the_worker_pays_comes_off_the_net_only",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_pay_counts_seniority_allowances_and_individual_elements",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_part_timer_values_the_lodging_on_the_part_time_pay",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_local_value_stands_in_for_the_share",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[board_and_lodging-891.875]",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[lodging-356.75]"
       ],
       "remediation": "Art. 233 (PDF p. 237) is a BoardTakenEvent with live_in: half, a third, a quarter or a fifth of the retribuzione di fatto of art. 212 of the run (work_rules.live_in_board divisors 2, 3, 4, 5), or the value of a provincial rule (live_in_value), else a notice. Paid by the worker (live_in_charged) it is withheld from the net pay; free, it enters the TFR base (art. 253, PDF p. 247, excludes in-kind benefits only when charged); no tax, INPS or extra-month base moves, and a lodging notes its art. 51 c. 4 lett. c TUIR fringe benefit as a FringeEvent. The article does not say what the value is for: the engine reads it as the amount withheld when the worker pays the board and as the TFR value in kind when free (art. 253). Recheck the shares at the next renewal. A free one is in the notice indemnity too (art. 2121 c. 3 c.c.)."
     },
@@ -423,9 +423,9 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/run/test_run.py::test_one_calculation_feeds_every_step",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
+        "tests/integration/italian_payroll_engine/fund/health/run/test_run.py::test_one_calculation_feeds_every_step",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
       ],
       "remediation": "Read against the text: art. 110 names For.Te. as the interprofessional fund the firm may join for the statutory 0.30% (L. 388/2000 art. 118), with no contractual amount; art. 178 favours training of the executive staff, with no amount. Neither posts to the pay; the linked tests cover the contractual funds that do (EBT, Fondo Est). Recheck when the text changes"
     },
@@ -459,8 +459,8 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month",
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_without_quas_owes_37_eur"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_without_quas_owes_37_eur"
       ],
       "remediation": "Recheck the linked fund tests against art. 111 when the text changes"
     },
@@ -516,16 +516,16 @@
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_gender_violence_text.py::test_a_day_past_the_hundred_and_eightieth_is_refused",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_gender_violence_text.py::test_the_further_ninety_days_are_paid_by_the_employer[first-90]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_gender_violence_text.py::test_the_further_ninety_days_are_paid_by_the_employer[further-90]",
-        "tests/mutation/italian_payroll_engine/absence/insured/violence/test_leave.py::test_the_ccnl_days_after_the_ninety_are_the_employers",
-        "tests/mutation/italian_payroll_engine/absence/insured/violence/test_leave.py::test_the_leave_keeps_the_accruals_and_leaves_the_inps_base",
-        "tests/mutation/italian_payroll_engine/absence/insured/violence/test_leave.py::test_whole_and_hourly_days_are_paid_by_inps_through_the_employer",
-        "tests/mutation/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_a_compensatory_rest_pays_and_deducts_nothing",
-        "tests/mutation/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_a_holiday_on_a_sunday_keeps_its_own_quota",
-        "tests/mutation/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_an_unstated_choice_blocks_and_pays_nothing",
-        "tests/mutation/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_the_quota_is_ordinary_pay_in_the_inps_irpef_and_tfr_bases",
-        "tests/mutation/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_two_days_are_paid_two_daily_quotas_on_top_of_the_month",
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_the_whole_allowance_keeps_the_month_whole[exam_preparation-40]",
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_the_whole_allowance_keeps_the_month_whole[right_to_study-150]"
+        "tests/integration/italian_payroll_engine/absence/insured/violence/test_leave.py::test_the_ccnl_days_after_the_ninety_are_the_employers",
+        "tests/integration/italian_payroll_engine/absence/insured/violence/test_leave.py::test_the_leave_keeps_the_accruals_and_leaves_the_inps_base",
+        "tests/integration/italian_payroll_engine/absence/insured/violence/test_leave.py::test_whole_and_hourly_days_are_paid_by_inps_through_the_employer",
+        "tests/integration/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_a_compensatory_rest_pays_and_deducts_nothing",
+        "tests/integration/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_a_holiday_on_a_sunday_keeps_its_own_quota",
+        "tests/integration/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_an_unstated_choice_blocks_and_pays_nothing",
+        "tests/integration/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_the_quota_is_ordinary_pay_in_the_inps_irpef_and_tfr_bases",
+        "tests/integration/italian_payroll_engine/compensation/polling_duty/test_polling_duty.py::test_two_days_are_paid_two_daily_quotas_on_top_of_the_month",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_the_whole_allowance_keeps_the_month_whole[exam_preparation-40]",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_the_whole_allowance_keeps_the_month_whole[right_to_study-150]"
       ],
       "remediation": "Tested: an unpaid aspettativa (arts. 170 c. 3, 172, 176, 179, 205), stated as an AbsenceEvent with no_pay_due and suspends_accrual, deducts its working days at one 26th (art. 214) and, past half a month, takes a twelfth of the 13th and the 14th (arts. 208, 224, 225); a congedo of art. 169 taken from the permits of art. 161 is a LeaveTakenEvent on the ROL and deducts nothing. The paid permits of arts. 171 and 173 keep the month whole and need no event; those of arts. 169 c. 2 (40 hours a year) and 174 (150 hours in three years) keep it whole too, and a StudyPermitEvent checks their hours against the allowance, past which they are refused; the seniority arts. 172 and 176 leave out is the caller's SeniorityFact; art. 177 owes no amount. Art. 17, the leave of the women victims of gender violence, is a GenderViolenceLeaveEvent (maintainer decision of 22 December 2026): the 90 statutory days, whole or by the hour, at 100% of the daily base of the month before, advanced by the employer and offset as maternity (art. 24 D.Lgs. 80/2015, INPS circ. 65/2016), then the 90 days art. 17 adds on request at 100% of the current pay, the employer's; the days keep ferie, the permits of art. 161, the 13th, the 14th and the TFR. Art. 170 c. 2: the days at a polling station on a working day stay in the monthly pay; those on a rest day, a day not worked or a holiday are a PollingDutyEvent (art. 119 D.P.R. 361/1957, art. 1 L. 69/1992), one 26th of the monthly pay each (art. 214) on top of it, in the IRPEF, INPS and TFR bases, or a compensatory rest that changes nothing; a choice not stated is a missing_fact blocker."
     },
@@ -542,10 +542,10 @@
       "calculation": "extraordinary_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-exam_preparation-20-1]",
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-exam_preparation-30-1]",
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-right_to_study-75-3]",
-        "tests/mutation/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-right_to_study-112.5-3]"
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-exam_preparation-20-1]",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-exam_preparation-30-1]",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-right_to_study-75-3]",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-right_to_study-112.5-3]"
       ],
       "remediation": "Art. 95: for a part-time worker the hours of the paid permits of arts. 169 and 174 follow art. 88, the reduced over the full weekly hours: at 20 of 40 hours, 20 a year for the exams and 75 in three years for the right to study, not rounded. The proportion sizes the allowance (work_rules.study_permits), not the pay: the hours taken within it, stated as a StudyPermitEvent, keep the month whole, and hours past it are refused."
     },
@@ -727,9 +727,9 @@
         "tests/knowledge/italian_payroll_engine/leave/test_commercio_motorway_fuel_text.py::test_the_week_absorbs_24_hours_of_permits[other-15]",
         "tests/knowledge/italian_payroll_engine/leave/test_commercio_motorway_fuel_text.py::test_the_week_absorbs_24_hours_of_permits[other-16]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[ferie]",
-        "tests/mutation/italian_payroll_engine/leave/test_week_absorption.py::test_a_supermarket_absorbs_72_hours_of_rol[commercio-confcommercio]",
-        "tests/mutation/italian_payroll_engine/leave/test_week_absorption.py::test_another_shop_of_a_firm_of_20_follows_art_133",
-        "tests/mutation/italian_payroll_engine/leave/test_week_absorption.py::test_the_week_absorbs_its_permits[38-0-16-commercio-confcommercio]"
+        "tests/integration/italian_payroll_engine/leave/test_week_absorption.py::test_a_supermarket_absorbs_72_hours_of_rol[commercio-confcommercio]",
+        "tests/integration/italian_payroll_engine/leave/test_week_absorption.py::test_another_shop_of_a_firm_of_20_follows_art_133",
+        "tests/integration/italian_payroll_engine/leave/test_week_absorption.py::test_the_week_absorbs_its_permits[38-0-16-commercio-confcommercio]"
       ],
       "remediation": "Recheck the linked test against arts. 161 and 162 when the text changes. The paid union permits (arts. 26 to 31 and 33, and the RSU agreement, arts. 7-bis, 8 and 20-bis) take no line: the monthly pay 'è in misura fissa e cioè non variabile in relazione alle festività, ai permessi retribuiti' (art. 213, PDF p. 226). A month of 15 days or more counts whole (art. 208); at a motorway fuel station the week absorbs 24 hours (art. 133)"
     },
@@ -809,7 +809,7 @@
       "calculation": "leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_services.py::test_part_time_and_suspended_days_in_the_accrual",
+        "tests/knowledge/italian_payroll_engine/leave/test_services.py::test_part_time_and_suspended_days_in_the_accrual",
         "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[full-time-days-at-half-time]",
         "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[half-time-days-at-30-hours]",
         "tests/knowledge/italian_payroll_engine/leave/test_part_time_hours_of_accrual_text.py::test_ten_days_of_commercio[half-time-days-at-full-time]",
@@ -1027,7 +1027,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[4-sunday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
         "tests/knowledge/italian_payroll_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]",
-        "tests/mutation/italian_payroll_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
+        "tests/integration/italian_payroll_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
       ],
       "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
@@ -1168,9 +1168,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_parental_text.py::test_the_parental_leave_reduces_neither_extra_month_nor_leave",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+        "tests/integration/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
+        "tests/integration/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
+        "tests/integration/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
       ],
       "remediation": "Recheck the linked test against art. 202 when the text changes"
     },
@@ -1260,9 +1260,9 @@
         "tests/knowledge/italian_payroll_engine/pension_fund/test_commercio_fonte_text.py::test_the_rates_of_art_109",
         "tests/knowledge/italian_payroll_engine/pension_fund/test_commercio_fonte_text.py::test_the_support_contract_of_art_81[no]",
         "tests/knowledge/italian_payroll_engine/pension_fund/test_commercio_fonte_text.py::test_the_support_contract_of_art_81[support]",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_enrolment.py::TestNotEnrolled::test_ccnl_without_fund_data_still_needs_the_enrolment",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_enrolment.py::TestNotEnrolled::test_ccnl_without_fund_data_still_needs_the_enrolment",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid"
       ],
       "remediation": "Recheck the linked Fon.Te. test against art. 109 when the text changes. Art. 81: 1.05% on a contratto di sostegno all'occupazione, stated in the enrolment"
     },
@@ -1320,7 +1320,7 @@
         "tests/knowledge/italian_payroll_engine/seniority/test_commercio_seniority_text.py::test_ten_triennial_scatti",
         "tests/knowledge/italian_payroll_engine/seniority/test_commercio_seniority_text.py::test_the_amount_of_each_level[1-24.84]",
         "tests/knowledge/italian_payroll_engine/seniority/test_commercio_seniority_text.py::test_the_amount_of_each_level[2-22.83]",
-        "tests/mutation/italian_payroll_engine/seniority/promotion/test_pilots.py::test_the_earlier_increments_keep_the_old_level_until_the_next[commercio-confcommercio-4-3-kept2]"
+        "tests/integration/italian_payroll_engine/seniority/promotion/test_pilots.py::test_the_earlier_increments_keep_the_old_level_until_the_next[commercio-confcommercio-4-3-kept2]"
       ],
       "remediation": "Recheck the linked seniority test against art. 209 when the text changes"
     },
@@ -1631,7 +1631,7 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_commercio_minimi.py::test_the_other_elements_of_quadro_and_level_seven"
+        "tests/unit/italian_payroll_engine/compensation/test_commercio_minimi.py::test_the_other_elements_of_quadro_and_level_seven"
       ],
       "remediation": "Recheck the linked test against art. 132 when the text changes"
     },
@@ -1710,7 +1710,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_quotas_of_autumn_2026[4-october]",
         "tests/knowledge/italian_payroll_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_quotas_of_autumn_2026[november]",
         "tests/knowledge/italian_payroll_engine/compensation/test_commercio_sunday_text.py::test_the_sunday_work_of_arts_156_and_160[TDS_DOMENICA-0.30]",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_a_sunday_clause_ignores_the_rest_day"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_a_sunday_clause_ignores_the_rest_day"
       ],
       "remediation": "Recheck the linked test against arts. 156, 157 and 160 when the text changes. 4 October (a Sunday in 2026) is in the list of art. 157"
     },
@@ -1824,9 +1824,9 @@
         "tests/knowledge/italian_payroll_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
         "tests/knowledge/italian_payroll_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-7-121-15]",
         "tests/knowledge/italian_payroll_engine/termination/test_commercio_notice_text.py::test_the_terms_run_from_the_first_or_the_sixteenth",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr",
-        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr",
+        "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
+        "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
       "remediation": "Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
@@ -1910,7 +1910,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_commercio_leave_text.py::test_the_ferie_of_art_162",
         "tests/knowledge/italian_payroll_engine/leave/test_commercio_month_fraction_text.py::test_the_residual_leave_of_a_worker_who_leaves_on_the_twentieth",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_ratei_at_the_end_hold_the_averages[level-4]",
-        "tests/mutation/italian_payroll_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
+        "tests/unit/italian_payroll_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr"
       ],
       "remediation": "Recheck the linked test against arts. 162 and 165 when the text changes. A month of 15 days or more counts whole (art. 208)"
     },
@@ -1928,10 +1928,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_commercio_end_of_employment_text.py::test_the_interest_of_a_tfr_paid_late",
-        "tests/mutation/italian_payroll_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
+        "tests/unit/italian_payroll_engine/leave/settlement/test_services.py::test_commercio_leaves_the_ferie_out_of_the_tfr",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
       ],
       "remediation": "Recheck the exclusions of art. 253 against the pay item treatments when the text changes. The official rate of the interest of art. 255 is stated by the caller: the act that names the rate after 2003 (D.Lgs. 213/1998 art. 2) was not read; the interest on the return of an advance (Allegato 5, point 8) is outside the run"
     },
@@ -2047,9 +2047,9 @@
         "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-commercio-confcommercio]",
         "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-commercio-confcommercio]",
         "tests/knowledge/italian_payroll_engine/severance/test_suspension_variable_pay_text.py::test_the_waiting_days_the_ccnl_does_not_pay_count_too",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
       ],
       "remediation": "Recheck the linked test against art. 253 when the text changes"
     },
@@ -2320,7 +2320,7 @@
       "calculation": "welfare",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
       ],
       "remediation": "Appendice 9 art. 9 gives the agile worker the same welfare and bilateral benefits: the engine has no rule of its own for the mode. Recheck the linked test when the text changes"
     },
@@ -2551,8 +2551,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
-        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
-        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
+        "tests/unit/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
+        "tests/unit/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[whole-year]"

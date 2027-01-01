@@ -1,0 +1,191 @@
+"""The separate tax an employer withholds on an advance on the TFR.
+
+Metalmeccanico C3 hired on 1 January 2022, January 2026: 49 months of service and
+a fund of 10,000 of which 1,000 are revaluations already taxed.  The expected tax
+comes from the formula of art. 19 cc. 1 and 4 TUIR on the TFR the run accrues.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance, TfrQuotaYtd
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
+from italian_payroll_engine.severance.advance.posting.services import (
+    ADVANCE_TAXED,
+)
+from tests.integration.italian_payroll_engine.severance.advance.test_services import (
+    _closed,
+    _event,
+    _run,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.results import PeriodResult
+
+_FUND = TfrFundBalance(2025, Decimal(10000), Decimal(1000), Decimal(0))
+_HIRED = EmploymentPeriod(date(2022, 1, 1))
+_AGENT: dict[str, Any] = {
+    "ccnl_id": "metalmeccanico-federmeccanica",
+    "level_code": "C3",
+    "contributable_hours": None,
+    "weekly_hours": None,
+    "tfr_fund": _FUND,
+    "employment_period": _HIRED,
+}
+
+
+def _cents(value: Decimal) -> Decimal:
+    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _irpef(income: Decimal) -> Decimal:
+    first = min(income, Decimal(28000)) * Decimal("0.23")
+    second = max(min(income, Decimal(50000)) - Decimal(28000), Decimal(0))
+    return first + second * Decimal("0.33")
+
+
+def _taxed(result: PeriodResult) -> list[CalculationDecision]:
+    return [d for d in result.decisions if d.reason_code == ADVANCE_TAXED]
+
+
+def _tax_entries(result: PeriodResult) -> list[Decimal]:
+    return [
+        e.amount for e in result.ledger_entries if e.account is AccountKind.SEPARATE_TAX
+    ]
+
+
+def test_the_average_rate_taxes_the_advance_net_of_its_revaluations() -> None:
+    """A tenth of the fund is taxed already: so is a share of the advance."""
+    result = _run(1, _event(1, "700"), **_AGENT)
+    (decision,) = _taxed(result)
+    (paid,) = (d for d in result.decisions if "advance" in d.inputs)
+    gross = paid.inputs["accrued"]
+    assert isinstance(gross, Decimal)
+    taxable = 700 - _cents(700 * 1000 / gross)
+    whole = gross - 1000
+    reference = whole * 144 / 49
+    rate = _irpef(reference) / reference
+    tax = _cents(taxable * rate)
+
+    assert (decision.status, decision.amount) == (CalculationStatus.FINAL, tax)
+    assert decision.capability == "termination_tfr"
+    assert decision.rule == "tax/2026/tfr-settlement:reference_income"
+    assert decision.rule_version != "2026"
+    assert decision.source is not None
+    shown = {k: v for k, v in decision.inputs.items() if k != "average_rate"}
+    assert shown == {
+        "taxable": taxable,
+        "tfr_taxable": whole,
+        "months_of_service": "49",
+        "reference_income": _cents(reference),
+        "brackets_year": "2026",
+        "advances_taxable": taxable,
+        "advances_tax": Decimal(0),
+    }
+    assert abs(Decimal(decision.inputs["average_rate"]) - rate) < Decimal("1e-20")
+    (entry,) = (
+        e for e in result.ledger_entries if e.account is AccountKind.SEPARATE_TAX
+    )
+    assert (entry.amount, entry.remittance_code) == (tax, SEVERANCE_WITHHOLDING)
+    assert entry.pay_item_kind == "tfr_advance_item"
+    assert entry.entry_id == f"sep_tax_{entry.pay_item_id}"
+    assert result.closing_state.accrual.tfr_quotas[0].advances == (
+        TfrAdvancePaid(date(2026, 1, 20), Decimal(700), taxable, tax),
+    )
+
+
+def test_a_second_advance_is_taxed_with_the_first() -> None:
+    """The rate on both, less what the first bore: the cents add up."""
+    result = _run(1, _event(1, "700"), _event(1, "333.33"), **_AGENT)
+    first, second = _taxed(result)
+    parts = [Decimal(d.inputs["taxable"]) for d in (first, second)]
+    both = sum(parts, Decimal(0))
+    rate = second.inputs["average_rate"]
+    assert isinstance(rate, Decimal)
+    assert first.amount is not None
+    assert second.amount == _cents(both * rate) - first.amount
+    assert second.inputs["advances_taxable"] == both
+    assert second.inputs["advances_tax"] == first.amount
+    assert _tax_entries(result) == [first.amount, second.amount]
+
+
+@pytest.mark.parametrize(
+    ("changes", "code", "fact"),
+    [
+        (
+            {"tfr_fund": replace(_FUND, revaluations=None)},
+            "required_fact_missing",
+            "revaluations",
+        ),
+        (
+            {"tfr_fund": replace(_FUND, advances=None)},
+            "required_fact_missing",
+            "advances",
+        ),
+        (
+            {"tfr_fund": replace(_FUND, advances=Decimal(10))},
+            "required_fact_missing",
+            "advances_taxable",
+        ),
+        (
+            {"employment_period": EmploymentPeriod(date(2000, 12, 1))},
+            "tfr_before_2001_not_modelled",
+            None,
+        ),
+        (
+            {
+                "opening_state": _closed(
+                    TfrQuotaYtd(
+                        2026,
+                        Decimal(100),
+                        (TfrAdvancePaid(date(2026, 1, 2), Decimal(1)),),
+                    ),
+                    range(0),
+                )
+            },
+            "advances_of_year_untaxed",
+            "advances",
+        ),
+    ],
+    ids=["revaluations", "advances", "their-tax", "before-2001", "of-the-year"],
+)
+def test_an_advance_whose_tax_is_not_known_is_paid_and_blocks(
+    changes: dict[str, Any], code: str, fact: str | None
+) -> None:
+    """The advance is paid, no tax is withheld and the run is not payable."""
+    result = _run(1, _event(1, "700"), **{**_AGENT, **changes})
+    (issue,) = (i for i in result.issues if i.code.startswith("tfr_advance_tax"))
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.reason_code == code and "advance" not in d.inputs
+    )
+
+    assert issue.code == f"tfr_advance_tax_{code}"
+    assert issue.message.startswith("the advance is paid without its tax: ")
+    assert (issue.fact, issue.capability) == (fact, "termination_tfr")
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.blocks
+    assert (decision.status, decision.amount) == (CalculationStatus.INCOMPLETE, None)
+    assert _tax_entries(result) == []
+    kept = result.closing_state.accrual.tfr_quotas[-1].advances[-1]
+    assert (kept.amount, kept.taxable, kept.tax) == (Decimal(700), None, None)
+
+
+def test_an_advance_not_checked_has_one_issue() -> None:
+    """Without the fund neither the TFR nor the tax is known: one missing fact."""
+    result = _run(1, _event(1, "700"), **{**_AGENT, "tfr_fund": None})
+    codes = [i.code for i in result.issues if i.code.startswith("tfr_advance")]
+
+    assert codes == ["tfr_advance_required_fact_missing"]
+    assert _tax_entries(result) == []

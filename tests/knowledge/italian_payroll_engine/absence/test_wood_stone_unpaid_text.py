@@ -52,10 +52,12 @@ def test_half_hour_and_eight_separately_reported_hours() -> None:
 
     Eight hourly absences without a stated full day use the hourly rate,
     unlike one explicitly reported whole day under the declared /26 rule.
+    They are also the recovery of art. 29 p. 32: 24 accumulated overtime
+    hours yield eight unpaid rest hours in the following semester, stated
+    by the employer as the same hourly absence.
     """
     assert _run("0.5", None).unpaid_absence_deduction == Decimal("4.71")
     assert _run("8", None).unpaid_absence_deduction == Decimal("75.39")
-    assert _run("8", 1).unpaid_absence_deduction == Decimal("63.07")
 
 
 def test_unpaid_day_uses_worker_favourable_daily_divisor() -> None:

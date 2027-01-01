@@ -255,7 +255,7 @@
       "calculation": "cash_handling",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
       ],
       "remediation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base."
     },
@@ -272,7 +272,7 @@
       "calculation": "cash_handling",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
       ],
       "remediation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base."
     },
@@ -1140,7 +1140,7 @@
       "calculation": "risk_allowance",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
       ],
       "remediation": "Historical rate, with no later amount found. Convert ITL 2400 at 1936.27 ITL/EUR and round to EUR 1.24 per day. The continuing risk duty role excludes occasional work. The caller counts days of presence, work injury, and illness from injury or occupational disease once each under PeriodFacts.allowance_eligible_days. A missing count is reported, not inferred from ordinary attendance."
     },
@@ -1157,7 +1157,7 @@
       "calculation": "risk_allowance",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
       ],
       "remediation": "Historical rate, with no later amount found. Convert ITL 2400 at 1936.27 ITL/EUR and round to EUR 1.24 per day. The continuing risk duty role excludes occasional work. The caller counts days of presence, work injury, and illness from injury or occupational disease once each under PeriodFacts.allowance_eligible_days. A missing count is reported, not inferred from ordinary attendance."
     },

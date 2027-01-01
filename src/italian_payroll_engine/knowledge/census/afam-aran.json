@@ -614,7 +614,7 @@
       "calculation": "individual_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente"
       ],
       "remediation": "Recheck the collected scenario against the signed text after renewal."
     },
@@ -948,7 +948,7 @@
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/parameters/employer_funds/0/enrolment_fee",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[afam-aran]"
+        "tests/unit/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[afam-aran]"
       ],
       "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
     },
@@ -1109,7 +1109,7 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]"
       ],
       "remediation": "Recheck the collected scenario against the signed text after renewal."
     },

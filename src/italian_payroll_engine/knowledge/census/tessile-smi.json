@@ -998,7 +998,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1015,7 +1015,7 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1193,8 +1193,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -2866,8 +2866,8 @@
       "calculation": "transfer_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[alone]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_return_after_transfer_within_five_years[family]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[alone]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[family]"
       ],
       "remediation": "Art. 49 p. 69: caller must verify termination within five years and return within six months; other destinations are capped but untested."
     },

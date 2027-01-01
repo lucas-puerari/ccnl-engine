@@ -1053,7 +1053,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
+        "tests/unit/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
       ],
       "remediation": "Signed 2020 Art. 12 cc. 4, 8-11, PDF pp. 37-39: c. 8 says 'quote orarie degli elementi retributivi', not 'computivi' as printed in the reader statement. Art. 19 c. 1 includes the quadro function allowance in this base; c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company rule. Part-time Art. 10 instead references Art. 19 c. 2. Level Q eight hours at 28% include EUR 0.65 from the EUR 50 function allowance (50 / 173 * 8 * .28); no payable number changes because the stored clause and band were already right. Re-read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
@@ -1070,7 +1070,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-47-3-37.80-codes0]"
+        "tests/unit/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-47-3-37.80-codes0]"
       ],
       "remediation": "Retest when art. 12 changes."
     },
@@ -1592,7 +1592,7 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
       ],
       "remediation": "Art. 22 cc. 30-31 p. 50 grant the minimum piecework percentage in addition to base pay to workers paced by pieceworkers and extend the same provisions to work at a predetermined rhythm. Caller records their paced hours as PieceworkEvent with no independent piece earnings; apprentices cannot be paid by piecework. DECLARED READING: c. 2 adds EUR 0.52 to this minimum, giving EUR 28.95 for 40 hours at I; the percentage-only alternative gives EUR 28.83, a EUR 0.12 difference. The transitory clause re-proportions the minimum at the 2021 and 2022 pay steps without cost or gain, using the level-specific final share and the existing EUR 6.50 negative deduction."
     },
@@ -2314,7 +2314,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[gomma-plastica-federazione-gomma-plastica-E-2-0-2026-03-16-2026-05-15]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[gomma-plastica-federazione-gomma-plastica-E-2-0-2026-03-16-2026-05-15]"
       ],
       "remediation": "Only E, over 10 years, dismissal has a specific test; other bands remain unverified."
     },

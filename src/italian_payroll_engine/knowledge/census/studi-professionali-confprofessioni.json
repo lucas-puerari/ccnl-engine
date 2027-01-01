@@ -17,7 +17,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_studi_leave_text.py::test_the_leave_of_a_year[five-days]",
         "tests/knowledge/italian_payroll_engine/leave/test_studi_leave_text.py::test_the_leave_left_at_the_end[full]",
-        "tests/mutation/italian_payroll_engine/leave/test_permit_deadline.py::test_studi_pays_the_ex_festivita_with_the_rol"
+        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_studi_pays_the_ex_festivita_with_the_rol"
       ],
       "remediation": "Recheck art. 98 (PDF pp. 94-95) when the text changes. The hours not taken are paid at the pay of the end; at the deadline they follow art. 91 c. 5."
     },
@@ -75,7 +75,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[twelfth]",
         "tests/knowledge/italian_payroll_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[twenty-fourth]",
         "tests/knowledge/italian_payroll_engine/leave/test_studi_leave_text.py::test_the_ramp_of_the_new_hired[hired-before-the-contract]",
-        "tests/mutation/italian_payroll_engine/leave/test_studi_reimpiego.py::test_the_reimpiego_accrues_half_from_the_sixth_month[True-20]"
+        "tests/integration/italian_payroll_engine/leave/test_studi_reimpiego.py::test_the_reimpiego_accrues_half_from_the_sixth_month[True-20]"
       ],
       "remediation": "Recheck art. 91 c. 3 and 4 (PDF p. 90) when the text changes. The ramp is of the permits of c. 2 alone: the 32 hours of art. 98 are whole."
     },
@@ -907,8 +907,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_studi_funds.py::test_a_part_timer_owes_the_shares_in_full",
-        "tests/mutation/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]"
+        "tests/knowledge/italian_payroll_engine/fund/test_studi_funds.py::test_a_part_timer_owes_the_shares_in_full",
+        "tests/knowledge/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]"
       ],
       "remediation": "Recheck art. 13 (PDF pp. 30-31) when the text changes. A worker with two part-time employers: each run is of one employer, which states the bodies it is in."
     },
@@ -925,7 +925,7 @@
       "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_in_the_bilateral_system_pays_both_funds",
+        "tests/knowledge/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_in_the_bilateral_system_pays_both_funds",
         "tests/knowledge/italian_payroll_engine/fund/test_studi_bilateral_text.py::test_the_enrolment_at_cadiprof[month-after]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[studi-professionali-confprofessioni-cadiprof-43.00-43.00]",
@@ -947,8 +947,8 @@
       "calculation": "src/italian_payroll_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]",
-        "tests/mutation/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_studi_funds.py::test_an_employer_outside_the_system_owes_one_element[funds1]",
         "tests/knowledge/italian_payroll_engine/fund/test_studi_bilateral_text.py::test_the_element_of_an_employer_outside_is_in_the_tfr"
       ],
       "remediation": "Recheck art. 13 (PDF p. 31) when the text changes. DECLARED: out of the quotas of the hour and of the day. The benefits equal to those of the bodies are a cost of the employer outside the payslip."
@@ -1055,12 +1055,12 @@
       "calculation": "entry_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of0-4]",
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of1-4S]",
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of3-3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[4-as_of5-5]",
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_an_entry_pay_that_cannot_apply_raises[studi-professionali-confprofessioni-5-hired0-excludes level 5]",
-        "tests/mutation/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_a_run_pays_the_lower_level"
+        "tests/unit/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of0-4]",
+        "tests/unit/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of1-4S]",
+        "tests/unit/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[3-as_of3-3]",
+        "tests/unit/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_two_levels_below_then_one[4-as_of5-5]",
+        "tests/unit/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_an_entry_pay_that_cannot_apply_raises[studi-professionali-confprofessioni-5-hired0-excludes level 5]",
+        "tests/integration/italian_payroll_engine/compensation/test_studi_entry_pay.py::test_a_run_pays_the_lower_level"
       ],
       "remediation": "Recheck art. 56 (PDF p. 79) when the text changes."
     },
@@ -1149,8 +1149,8 @@
       "calculation": "intermittent_availability",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/availability/test_handlers.py::test_half_a_month_of_availability_pays_thirty_percent",
-        "tests/mutation/italian_payroll_engine/working_time/availability/test_handlers.py::test_the_allowance_is_taxed_but_stays_out_of_the_tfr_base"
+        "tests/integration/italian_payroll_engine/working_time/availability/test_handlers.py::test_half_a_month_of_availability_pays_thirty_percent",
+        "tests/integration/italian_payroll_engine/working_time/availability/test_handlers.py::test_the_allowance_is_taxed_but_stays_out_of_the_tfr_base"
       ],
       "remediation": "Recheck art. 58 (PDF p. 81) when the text changes."
     },
@@ -1186,8 +1186,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]",
-        "tests/mutation/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
-        "tests/mutation/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
+        "tests/unit/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
+        "tests/unit/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
       ],
       "remediation": "Recheck art. 110 c. 8 (PDF p. 102) when the text changes."
     },
@@ -1328,8 +1328,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/flexibility/test_services.py::test_the_hours_left_are_paid_in_the_sixth_month_after",
-        "tests/mutation/italian_payroll_engine/leave/flexibility/test_services.py::test_the_end_of_the_employment_pays_them_with_the_premium"
+        "tests/integration/italian_payroll_engine/leave/flexibility/test_services.py::test_the_hours_left_are_paid_in_the_sixth_month_after",
+        "tests/integration/italian_payroll_engine/leave/flexibility/test_services.py::test_the_end_of_the_employment_pays_them_with_the_premium"
       ],
       "remediation": "Recheck art. 92 (PDF p. 91) when the text changes."
     },
@@ -2149,7 +2149,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/holiday/test_models.py::test_the_holiday_of_studi_reaches_one_hundred_percent"
+        "tests/integration/italian_payroll_engine/sickness/holiday/test_models.py::test_the_holiday_of_studi_reaches_one_hundred_percent"
       ],
       "remediation": "Recheck art. 124 (PDF p. 118) when the text changes."
     },
@@ -2182,7 +2182,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[studi-professionali-confprofessioni-12-180]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/year/test_serious_illness.py::test_an_abi_diagnosis_does_not_extend_the_studi_comporto"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/year/test_serious_illness.py::test_an_abi_diagnosis_does_not_extend_the_studi_comporto"
       ],
       "remediation": "Recheck art. 120 (PDF p. 116) when the text changes."
     },
@@ -2201,7 +2201,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_studi_leaves_text.py::test_the_serious_illness_past_day_180[seventh-and-eighth-month]",
         "tests/knowledge/italian_payroll_engine/absence/test_studi_leaves_text.py::test_the_serious_illness_past_day_180[into-the-ninth]",
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/year/test_serious_illness.py::test_studi_serious_month_nine_vs_ordinary"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/year/test_serious_illness.py::test_studi_serious_month_nine_vs_ordinary"
       ],
       "remediation": "Recheck art. 121 (PDF p. 117) when the text changes."
     },
@@ -2356,7 +2356,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_studi_pay_text.py::test_the_holidays_on_a_sunday[full]",
         "tests/knowledge/italian_payroll_engine/compensation/test_studi_pay_text.py::test_the_holiday_on_a_sunday_takes_the_superminimo",
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_studi.py::test_ognissanti_and_4_november_on_the_first_sunday",
+        "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_studi.py::test_ognissanti_and_4_november_on_the_first_sunday",
         "tests/knowledge/italian_payroll_engine/absence/test_studi_leaves_text.py::test_no_holiday_in_a_suspension_for_a_fault[disciplinary_suspension-holidays0]"
       ],
       "remediation": "Recheck art. 97 (PDF pp. 93-94) when the text changes."
@@ -2639,12 +2639,12 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[7-1-False-False-0.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[8.5-1-False-False-15.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[24-1-False-False-15.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[25-2-False-False-60.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-True-False-54.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-False-True-54.00]"
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[7-1-False-False-0.00]",
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[8.5-1-False-False-15.00]",
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[24-1-False-False-15.00]",
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[25-2-False-False-60.00]",
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-True-False-54.00]",
+        "tests/unit/italian_payroll_engine/variable_pay/travel/test_handlers.py::test_studi_mission_duration_and_reduction[48-2-False-True-54.00]"
       ],
       "remediation": "Recheck art. 115 (PDF p. 113) when the text changes."
     },
@@ -2676,7 +2676,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_studi_ordinary_integration_is_netted_on_each_holiday"
+        "tests/unit/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_studi_ordinary_integration_is_netted_on_each_holiday"
       ],
       "remediation": "Recheck art. 124 (PDF p. 118) when the text changes."
     },

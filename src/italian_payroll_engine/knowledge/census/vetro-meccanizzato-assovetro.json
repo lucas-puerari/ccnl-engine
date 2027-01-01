@@ -204,7 +204,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_vetro_subsector_levels.py::test_the_minimum_of_the_subsector_table[F-None-1683.88]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_vetro_subsector_levels.py::test_the_minimum_of_the_subsector_table[F-None-1683.88]"
       ],
       "remediation": "Retest upon change to the signed table."
     },

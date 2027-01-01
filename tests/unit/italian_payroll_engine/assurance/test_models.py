@@ -119,8 +119,10 @@ class TestCombine:
 
     def test_no_run_cannot_be_combined(self) -> None:
         """A year without a run has no assurance."""
-        with pytest.raises(ValueError, match="no run"):
+        with pytest.raises(ValueError, match="no run") as refused:
             ResultAssurance.combine(())
+
+        assert str(refused.value) == "cannot combine the assurance of no run"
 
 
 class TestWithBlockers:

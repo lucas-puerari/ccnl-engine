@@ -1,0 +1,68 @@
+"""Net deductions and their ledger provenance."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.personal_withholding.net.services import (
+    NetDeduction,
+    withhold_from_net,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+_CP = CompetencePeriod(year=2026, month=7)
+_DAY = date(2026, 7, 27)
+_DEDUCTION = NetDeduction("board", "board", "board_residual", "board")
+
+
+class _Resolver:
+    def resolve(self, kind: str, context: object) -> SimpleNamespace:
+        return SimpleNamespace(policy_id="withholding-policy")
+
+
+def _ctx() -> RunContext:
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            run_id="run",
+            cp=_CP,
+            request=SimpleNamespace(payment_date=_DAY),
+            resolver=_Resolver(),
+            policy_context=object(),
+        ),
+    )
+
+
+def _cash(amount: str) -> LedgerEntry:
+    return LedgerEntry(
+        entry_id="cash",
+        competence_period=_CP,
+        payment_date=_DAY,
+        pay_item_id="salary",
+        pay_item_kind="salary",
+        account=AccountKind.CASH_EARNINGS,
+        amount=Decimal(amount),
+    )
+
+
+def test_the_line_has_one_unit_and_its_entry_the_policy() -> None:
+    """One unit of the withheld amount, posted under the resolved policy."""
+    items, entries, _ = withhold_from_net(
+        _ctx(), (_cash("10"),), Decimal(5), _DEDUCTION
+    )
+    assert entries[0].policy_decision_id == "withholding-policy"
+    assert items[0].quantity == Decimal(1)
+
+
+def test_uncovered_amount_is_provisional() -> None:
+    """A shortfall is reported provisionally when net pay cannot cover it."""
+    _, _, issues = withhold_from_net(_ctx(), (), Decimal(5), _DEDUCTION)
+    assert issues[0].status is CalculationStatus.PROVISIONAL

@@ -65,3 +65,15 @@ def test_inconsistent_classification_is_rejected(
     """Capability, fact and enforcement go together with ``requires_fact``."""
     with pytest.raises(ValueError, match="a reason is required"):
         FieldDefault(*default)
+
+
+def test_targets_on_a_default_that_states_the_fact_are_refused() -> None:
+    """The message says when capability, fact and enforcement are set."""
+    with pytest.raises(ValueError, match="requires_fact") as refused:
+        FieldDefault(DefaultPolicy.ABSENCE_IS_FACT, "none", capability="surtax")
+
+    assert str(refused.value) == (
+        f"{DefaultPolicy.ABSENCE_IS_FACT} default: a reason is required, and "
+        "capability, fact and enforcement are set exactly for requires_fact; got "
+        "('surtax', None, None)"
+    )

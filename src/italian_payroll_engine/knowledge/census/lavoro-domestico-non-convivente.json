@@ -895,7 +895,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2025-699.47]",
         "tests/knowledge/italian_payroll_engine/termination/test_domestic_termination_text.py::test_the_notice_indemnity_from_25_weekly_hours[lavoro-domestico-non-convivente-2020-1566.80]",
-        "tests/mutation/italian_payroll_engine/termination/notice/band/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-non-convivente]"
+        "tests/integration/italian_payroll_engine/termination/notice/band/test_domestic.py::test_the_resignation_is_halved_from_25_hours[lavoro-domestico-non-convivente]"
       ],
       "remediation": "Recheck the linked tests against art. 40 c. 1 when the text changes"
     },

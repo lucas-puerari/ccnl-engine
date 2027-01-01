@@ -1142,7 +1142,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
     },
@@ -1159,7 +1159,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
     },

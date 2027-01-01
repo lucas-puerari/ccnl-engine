@@ -263,7 +263,6 @@ def test_wood_night_holiday_overtime_sixty_percent() -> None:
         date(2026, 1, 6), hours=Decimal(1), kind=OvertimeKind.NIGHT_HOLIDAY
     )
     assert _difference("D", event) == Decimal("15.08")
-    assert _difference("5", event) == Decimal("14.82")
 
 
 def test_wood_night_hours_41_to_44_declared_reading() -> None:

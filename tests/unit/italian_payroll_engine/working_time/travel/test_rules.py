@@ -1,0 +1,197 @@
+"""The daily trasferta by meals and lodging, in kind, by bands or by a share.
+
+A rule asked before it starts names the ruleset and the feature; a fact the
+event leaves out is named with its date, so the caller can supply it.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.models import (
+    CcnlTravelAllowance,
+    TravelMealDay,
+)
+from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
+from italian_payroll_engine.working_time.travel.rules import (
+    _second_day_amount,
+    band_series,
+    fixed_amount,
+    quota_amount,
+    share_amount,
+)
+from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
+
+_DAY = date(2026, 3, 10)
+_LATER = date(2027, 1, 1)
+_RULESET = "ccnl-of-the-test"
+
+
+def _series(amount: str, start: date = date(2020, 1, 1)) -> TimeSeries:
+    period = ValidityPeriod(valid_from=start, valid_until=None, value=Decimal(amount))
+    return TimeSeries(periods=(period,))
+
+
+def _event(**facts: object) -> TravelAllowanceEvent:
+    return TravelAllowanceEvent(
+        event_date=_DAY,
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        **facts,  # type: ignore[arg-type]
+    )
+
+
+def _quotas(start: date = date(2020, 1, 1), **rules: object) -> TravelQuotas:
+    return TravelQuotas(
+        meal=_series("12", start),
+        overnight=_series("40", start),
+        **rules,  # type: ignore[arg-type]
+    )
+
+
+def _in_kind_quotas(start: date = date(2020, 1, 1)) -> TravelQuotas:
+    band = TravelAllowanceBand(hours_from=Decimal(0), italy=_series("9", start))
+    return _quotas(start, in_kind_bands=(band,))
+
+
+def _second_day_share() -> TravelDailyShare:
+    return TravelDailyShare(
+        base="pay",
+        rate=Decimal("0.4"),
+        day_trip_hour_rate=Decimal("0.1"),
+        day_trip_hour_divisor=Decimal(100),
+        second_day_hour_rate=Decimal("0.2"),
+    )
+
+
+def test_second_day_hourly_share_multiplies_worked_hours() -> None:
+    """The extra is 0.2 x 2000 x 3 / 100 = 12 euros."""
+    event = _event(
+        overnight=True, mission_days=2, mission_day=2, worked_hours=Decimal(3)
+    )
+
+    assert _second_day_amount(event, _second_day_share(), Decimal(2000)) == Decimal(12)
+
+
+def test_second_day_requires_worked_hours() -> None:
+    """The second day's extra cannot be calculated without the hours worked."""
+    event = _event(overnight=True, mission_days=2, mission_day=2)
+
+    with pytest.raises(MissingRuleError) as raised:
+        _second_day_amount(event, _second_day_share(), Decimal(2000))
+
+    assert raised.value.as_of == _DAY
+    assert raised.value.remediation == "Pass TravelAllowanceEvent.worked_hours."
+    assert "depends on the hours worked on the second day, and" in str(raised.value)
+
+
+def test_abroad_two_meals_and_a_night_take_the_quotas_abroad() -> None:
+    """2 x 20 + 60 = 100: the whole trasferta of 70 is the one in Italy."""
+    quotas = _quotas(
+        whole=_series("70"),
+        abroad_meal=_series("20"),
+        abroad_overnight=_series("60"),
+    )
+    event = _event(abroad=True, meals=2, overnight=True)
+
+    assert quota_amount(event, quotas, _RULESET) == Decimal("100.00")
+
+
+@pytest.mark.parametrize(
+    ("rules", "event"),
+    [
+        (
+            CcnlTravelAllowance(quotas=_quotas(_LATER)),
+            _event(meals=1, overnight=False),
+        ),
+        (
+            CcnlTravelAllowance(quotas=_in_kind_quotas(_LATER)),
+            _event(board_in_kind=True, hours_away=Decimal(10)),
+        ),
+        (
+            CcnlTravelAllowance(
+                bands=(
+                    TravelAllowanceBand(hours_from=Decimal(0), italy=_series("10")),
+                ),
+                overnight=_series("30", _LATER),
+            ),
+            _event(overnight=True),
+        ),
+        (
+            CcnlTravelAllowance(
+                meal_day=TravelMealDay(
+                    half_day=_series("1.50", _LATER),
+                    whole_day=_series("2", _LATER),
+                )
+            ),
+            _event(overnight=False, meals=1),
+        ),
+    ],
+    ids=["quotas", "in-kind-band", "overnight", "meal-day"],
+)
+def test_an_amount_read_before_it_starts_names_the_ccnl(
+    rules: CcnlTravelAllowance, event: TravelAllowanceEvent
+) -> None:
+    """Every table of the trasferta reports the ruleset, feature and date."""
+    with pytest.raises(MissingRuleError) as raised:
+        fixed_amount(event, rules, _RULESET)
+
+    error = raised.value
+    assert (error.ruleset, error.feature, error.as_of) == (
+        _RULESET,
+        "travel_allowance",
+        _DAY,
+    )
+
+
+def test_a_missing_fact_of_the_diaria_says_which_and_when() -> None:
+    """The overnight discount needs the overnight stay of that day."""
+    share = TravelDailyShare(
+        rate=Decimal(2), base="pay", no_overnight_discount=Decimal("0.5")
+    )
+
+    with pytest.raises(MissingRuleError) as raised:
+        share_amount(_event(), share, Decimal(2600))
+
+    error = raised.value
+    assert error.as_of == _DAY
+    assert error.feature == "travel_allowance"
+    assert error.remediation == "Pass TravelAllowanceEvent.overnight."
+
+
+def test_quotas_without_meals_and_lodging_are_missing_facts() -> None:
+    """A CCNL that pays by meals and lodging cannot price an unstated day."""
+    with pytest.raises(MissingRuleError, match="by meals and lodging") as raised:
+        quota_amount(_event(), _quotas(), _RULESET)
+
+    assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")
+
+
+def test_abroad_without_quotas_abroad_is_not_priced() -> None:
+    """No quotas abroad: the caller states the daily amount."""
+    event = _event(abroad=True, meals=1, overnight=False)
+
+    with pytest.raises(
+        MissingRuleError, match="no quotas for a trasferta abroad"
+    ) as raised:
+        quota_amount(event, _quotas(), _RULESET)
+
+    assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")
+
+
+def test_abroad_without_a_band_abroad_is_not_priced() -> None:
+    """A band with an amount in Italy only has none abroad."""
+    band = TravelAllowanceBand(hours_from=Decimal(0), italy=_series("10"))
+
+    with pytest.raises(MissingRuleError, match="no amount for a trasferta") as raised:
+        band_series(band, _event(abroad=True))
+
+    assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")

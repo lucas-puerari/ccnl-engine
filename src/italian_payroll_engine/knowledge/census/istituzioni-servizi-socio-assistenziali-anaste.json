@@ -215,7 +215,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[7-1752.93-1797.82]",
         "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_allowance_of_the_nurses[8-1769.59-1814.90]",
         "tests/knowledge/italian_payroll_engine/compensation/test_anaste_pay_text.py::test_the_nurse_allowance_is_out_of_the_hour_and_in_the_tfr",
-        "tests/mutation/italian_payroll_engine/compensation/test_anaste_nurse_allowance.py::test_nurse_allowance_absorbs_individual_excess[60.00-95.00]"
+        "tests/integration/italian_payroll_engine/compensation/test_anaste_nurse_allowance.py::test_nurse_allowance_absorbs_individual_excess[60.00-95.00]"
       ],
       "remediation": "Recheck art. 70 (PDF p. 64): levels 6, 7 and 8, twelve months, out of the hour."
     },

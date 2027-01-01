@@ -1167,7 +1167,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ex_festivita_are_due_from_the_hire"
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ex_festivita_are_due_from_the_hire"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1284,11 +1284,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[stabilimenti_balneari-rol1]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[stabilimenti_balneari-76]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on3-stabilimenti_balneari-0]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on4-stabilimenti_balneari-38]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on6-stabilimenti_balneari-76]"
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[stabilimenti_balneari-76]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on3-stabilimenti_balneari-0]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on4-stabilimenti_balneari-38]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on6-stabilimenti_balneari-76]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1306,10 +1306,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[None-72]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on0-None-0]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on1-None-36]",
-        "tests/mutation/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[None-72]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on0-None-0]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on1-None-36]",
+        "tests/unit/italian_payroll_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1416,7 +1416,7 @@
       "calculation": "meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
       ],
       "remediation": "Recheck work_rules.board_prices.meal against Allegato C c. 2 (p. 201: 0.85 plus four increases of 0.20, 1.65 from 2021) at the next renewal"
     },
@@ -1914,7 +1914,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[alberghi_diurni]",
         "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
         "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
-        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
+        "tests/integration/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -1935,8 +1935,8 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[stabilimenti_balneari]",
         "tests/knowledge/italian_payroll_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
         "tests/knowledge/italian_payroll_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
-        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
-        "tests/mutation/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
+        "tests/integration/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
+        "tests/integration/italian_payroll_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2659,7 +2659,7 @@
       "calculation": "src/italian_payroll_engine: working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+        "tests/unit/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     },
@@ -2696,7 +2696,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160",
-        "tests/mutation/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+        "tests/unit/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
     }

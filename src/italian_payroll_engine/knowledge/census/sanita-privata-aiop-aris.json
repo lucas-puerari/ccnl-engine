@@ -248,7 +248,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
+        "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
       ],
       "remediation": "Text 104 column D EUR 1467.45 matches bundle; test exercises both 2020 and 2026."
     },
@@ -418,7 +418,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
+        "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
       ],
       "remediation": "Text EUR 1803.61 matches bundle and test."
     },
@@ -503,7 +503,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
+        "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
       ],
       "remediation": "Text EUR 1953.87 matches bundle and test."
     },
@@ -588,7 +588,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
+        "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
       ],
       "remediation": "Text EUR 2101.08 matches bundle and test."
     },
@@ -707,7 +707,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
+        "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
       ],
       "remediation": "Text EUR 3554.39 matches bundle and test."
     },
@@ -1110,7 +1110,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
       ],
       "remediation": "2.74 EUR/hour 22:00-06:00 matches article 61 and test."
     },
@@ -1127,7 +1127,7 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
       ],
       "remediation": "6 hours = 21.69/12*6*1.10 = 11.93."
     },
@@ -1144,7 +1144,7 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
       ],
       "remediation": "21.69 per 12-hour standby matches test."
     },
@@ -1161,7 +1161,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
       ],
       "remediation": "50% equals text."
     },
@@ -1178,8 +1178,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
       ],
       "remediation": "30% both variants equal text."
     },
@@ -1196,7 +1196,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
       ],
       "remediation": "20% equals art. 59."
     },
@@ -1835,7 +1835,7 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
       ],
       "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
     },
@@ -2079,8 +2079,8 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
       ],
       "remediation": "4.50 x 20 days=90 for both eligible role groups."
     },
@@ -2097,7 +2097,7 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
       ],
       "remediation": "2.06 x 20 days=41.20."
     },
@@ -2263,7 +2263,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
       ],
       "remediation": "8.91 EUR for half shift or less and at least 2 hours."
     },
@@ -2280,7 +2280,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
       ],
       "remediation": "17.82 EUR for >half shift as in art. 61(b); test for holiday with compensatory rest."
     },
@@ -2312,8 +2312,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
       ],
       "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
     },

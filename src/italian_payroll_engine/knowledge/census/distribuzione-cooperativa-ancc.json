@@ -195,7 +195,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_ancc.py::test_the_quadro_takes_the_quadri_cover_not_coopersalute"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_the_quadro_takes_the_quadri_cover_not_coopersalute"
       ],
       "remediation": "Collected ANCC test confirms quadro excluded from Coopersalute; add further tests for all eligible worker categories."
     },
@@ -212,7 +212,7 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
       ],
       "remediation": "2026 level IV employer €14 and €1.40 solidarity asserted by collected ANCC test; add separate part-time/apprentice coverage tests."
     },

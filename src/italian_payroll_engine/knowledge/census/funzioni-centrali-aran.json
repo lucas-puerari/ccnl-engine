@@ -403,12 +403,12 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]"
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]"
       ],
       "remediation": "Assert the 12-pay annual conversion at each effective date for all six ENAC, ANSFISA and ANSV profiles."
     },
@@ -425,12 +425,12 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
       ],
       "remediation": "Reconcile each agency increase to the 2024 annual base; the specialist inspector takes the former C3 baseline."
     },
@@ -462,10 +462,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]"
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]"
       ],
       "remediation": "Verified dated values 2025–27 in bundle and exact archive test for each of four areas."
     },
@@ -482,10 +482,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]"
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]"
       ],
       "remediation": "Check each cumulative Table 1 increase against the monthly equivalent of the 2024 salary without interim rounding."
     },
@@ -502,26 +502,26 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
-        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
+        "tests/unit/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
       ],
       "remediation": "Exercise Art. 35 through both annual tables and both cumulative increase tables at all three dates."
     },
@@ -1211,7 +1211,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
       ],
       "remediation": "Confirm that ordinary night work outside rotating shifts gains only 20% of the monthly hourly base."
     },
@@ -1294,7 +1294,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
       "remediation": "Check the ordinary daytime overtime premium of 15% above the thirteenth-inclusive hourly base."
     },
@@ -1363,7 +1363,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
       "remediation": "Test overtime on the monthly salary plus one twelfth for the thirteenth, before the overtime uplift."
     },
@@ -1982,7 +1982,7 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
       ],
       "remediation": "Check that a normal rotating day shift adds 10% of the base hour and does not add a second base hour."
     },

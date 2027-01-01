@@ -1439,7 +1439,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_unionalimentari_premiums.py::test_the_sub_sector_table_pays_the_premium[bread-sunday]"
+        "tests/integration/italian_payroll_engine/working_time/test_unionalimentari_premiums.py::test_the_sub_sector_table_pays_the_premium[bread-sunday]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

@@ -90,7 +90,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
+        "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -107,7 +107,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
+        "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
       ],
       "remediation": "Check Art. 24 permanent_operai_and_level_6 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -124,7 +124,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
+        "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
       ],
       "remediation": "Check Art. 24 seasonal_impiegati against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -141,7 +141,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
+        "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -173,7 +173,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+        "tests/unit/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Check All. n. 1 eight_levels_2024_2025 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -190,7 +190,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
+        "tests/unit/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -537,7 +537,7 @@
       "calculation": "fixed_term_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
       ],
       "remediation": "Check Art. 60 terzo_elemento_agricoli_30_44 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1204,7 +1204,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
+        "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -1236,7 +1236,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
+        "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
       ],
       "remediation": "Check Art. 49 impiegati_twelve_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1253,7 +1253,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
+        "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -1270,7 +1270,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
+        "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
       ],
       "remediation": "Check Art. 61 operai_five_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -1487,7 +1487,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]",
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]",
         "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[three-months]",
         "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[five-months]",
         "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[six-months]"
@@ -1858,7 +1858,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
       ],
       "remediation": "The collected test checks 8.63% of the minimum and excludes terzo elemento; separate tests of overtime/integrativo are collected in the same suite."
     },
@@ -1875,7 +1875,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
+        "tests/unit/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
       ],
       "remediation": "Check Art. 66 otd_continuous_overtime against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },

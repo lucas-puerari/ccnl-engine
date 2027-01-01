@@ -15,7 +15,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
+        "tests/integration/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -125,7 +125,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_the_closing_run_pays_ferie_rounded_days_and_hours"
+        "tests/integration/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_the_closing_run_pays_ferie_rounded_days_and_hours"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -817,7 +817,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_logistica_night_overlap.py::test_the_night_allowance_on_the_night_hours[night-overlap]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_logistica_night_overlap.py::test_the_night_allowance_on_the_night_hours[night-overlap]"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -834,7 +834,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_no_night_maggiorazione"
+        "tests/integration/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_no_night_maggiorazione"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -1067,7 +1067,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_december_pays_the_days_and_hours_left_of_the_year"
+        "tests/integration/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_december_pays_the_days_and_hours_left_of_the_year"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -1149,7 +1149,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
+        "tests/integration/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -1252,7 +1252,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_the_patron_day_accrues_the_ten_hours_at_once"
+        "tests/integration/italian_payroll_engine/leave/test_logistica_travel_permits.py::test_the_patron_day_accrues_the_ten_hours_at_once"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -1958,7 +1958,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-viaggiante-C3-monthly1-sunday-2027-12-25,2027-12-26-quota1]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-viaggiante-C3-monthly1-sunday-2027-12-25,2027-12-26-quota1]",
         "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_owes_nothing_for_a_saturday[april-logistica-trasporto-confetra-viaggiante]",
         "tests/knowledge/italian_payroll_engine/compensation/test_logistica_section_holidays_text.py::test_section_two_pays_a_sunday_at_a_26th[logistica-trasporto-confetra-viaggiante]"
       ],
@@ -1977,7 +1977,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_half_on_sunday_and_holidays[sunday]"
+        "tests/integration/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_half_on_sunday_and_holidays[sunday]"
       ],
       "remediation": "Recheck the linked test against the signed text after a renewal."
     },
@@ -2582,7 +2582,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_logistica_sickness_injury_text.py::test_the_travelling_injury_takes_the_treatment_of_the_sickness",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_viaggiante_injury_section.py::test_section_one_tops_up_to_the_gross_section_two_to_the_net"
+        "tests/knowledge/italian_payroll_engine/absence/insured/test_viaggiante_injury_section.py::test_section_one_tops_up_to_the_gross_section_two_to_the_net"
       ],
       "remediation": "Recheck art. 63 B cc. 5 bis, 8 and 9 at the next renewal."
     }

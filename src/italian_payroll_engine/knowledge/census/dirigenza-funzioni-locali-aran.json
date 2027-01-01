@@ -943,7 +943,7 @@
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
+        "tests/integration/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
       ],
       "remediation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings."
     },
@@ -960,7 +960,7 @@
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
+        "tests/integration/italian_payroll_engine/compensation/test_pta_reduced_hours.py::test_reduced_hours_keep_exclusivity_whole"
       ],
       "remediation": "For PTA managers grandfathered by Art. 96 c. 3 of the 2016-2018 agreement, state the reduced and full-time weekly hours; ordinary pay is proportional. State the actual exclusivity amount as individual element pta_exclusivity: it stays whole. State the vested additional variable position amount, if any, separately as pta_protected_position_addition. The protected addition is not subject to the reductions in Art. 4 c. 7; the agreed remaining position pay and any old floor are employer facts. The 30% to 50% reduction and grandfathering are confirmed by the employer. Later Art. 96 c. 4 excludes separate supplementary and overtime earnings."
     },
@@ -1592,7 +1592,7 @@
       "calculation": "secretary_fees",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/project/test_rules.py::test_secretary_fee_cap"
+        "tests/unit/italian_payroll_engine/variable_pay/project/test_rules.py::test_secretary_fee_cap"
       ],
       "remediation": "Employer certifies eligibility, the allocated fee as a designated capped bonus, the amount already paid in the calendar year, and the annual salary in enjoyment excluding the result award and the fees. Pay up to the remaining one-fifth ceiling without calculating any share of proceeds."
     },
@@ -1821,7 +1821,7 @@
       "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },
@@ -1853,7 +1853,7 @@
       "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },

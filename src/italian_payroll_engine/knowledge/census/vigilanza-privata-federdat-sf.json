@@ -225,7 +225,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/period/services/test_level_validity.py::test_last_valid_month"
+        "tests/integration/italian_payroll_engine/period/services/test_level_validity.py::test_last_valid_month"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -377,7 +377,7 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -394,7 +394,7 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
       ],
       "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
@@ -411,7 +411,7 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -428,7 +428,7 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
       ],
       "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
@@ -625,7 +625,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[saturday_sixth_day-5.93]"
+        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[saturday_sixth_day-5.93]"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -1002,7 +1002,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_ordinary_sunday_and_holiday_premiums"
+        "tests/unit/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_ordinary_sunday_and_holiday_premiums"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -1019,7 +1019,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[night_sunday-29.63]"
+        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[night_sunday-29.63]"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },

@@ -272,8 +272,8 @@
       "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_from_the_19th_month_the_share_gives_the_qualified_net",
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_the_first_18_months_pay_the_level_below_whole"
+        "tests/unit/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_from_the_19th_month_the_share_gives_the_qualified_net",
+        "tests/unit/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_the_first_18_months_pay_the_level_below_whole"
       ],
       "remediation": "Recheck target-net percentage and collected scenarios at renewal."
     },
@@ -1924,9 +1924,9 @@
       "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion",
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[12-2026]",
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[13-2027]"
+        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion",
+        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[12-2026]",
+        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[13-2027]"
       ],
       "remediation": "In a separate adjustment, use the historical employment terms and the overtime work month as competence. The caller schedules the next-month cash date and submits the hours once; mixed competence in one run and UniEmens variable reporting are not implemented."
     },
@@ -2036,7 +2036,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[saturday-OT_SABATO-0.30]"
+        "tests/unit/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[saturday-OT_SABATO-0.30]"
       ],
       "remediation": "Recheck rate and collected scenario after renewal."
     },
@@ -2053,7 +2053,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[weekday-OT_DIURNO-0.25]"
+        "tests/unit/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[weekday-OT_DIURNO-0.25]"
       ],
       "remediation": "Recheck rate and collected scenario after renewal."
     },
@@ -2134,7 +2134,7 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_a_half_time_worker_receives_half_the_table"
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_exam_notice_text.py::test_part_time_study_hours_keep_the_part_time_month"
       ],
       "remediation": "Art. 38 c. 12: tested on a half-time month; a change of hours inside the month is not tested here."
     },
@@ -3135,7 +3135,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months",
-        "tests/mutation/italian_payroll_engine/sickness/counting/test_rules.py::test_apprentice_keeps_their_own_eight_month_alternative"
+        "tests/unit/italian_payroll_engine/sickness/counting/test_rules.py::test_apprentice_keeps_their_own_eight_month_alternative"
       ],
       "remediation": "Art. 36(6), p. 86: six convention months per illness, or eight by sum under the 48-month election; treatment begins after probation. Injury aggregation is not computed."
     },

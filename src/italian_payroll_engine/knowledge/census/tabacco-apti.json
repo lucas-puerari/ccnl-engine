@@ -803,7 +803,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -820,7 +820,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -837,7 +837,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -854,7 +854,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
+        "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -1023,7 +1023,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
       ],
       "remediation": "Recheck the one-week operai notice on source or test change."
     },
@@ -1160,7 +1160,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
       ],
       "remediation": "Recheck when signed text or test changes."
     },

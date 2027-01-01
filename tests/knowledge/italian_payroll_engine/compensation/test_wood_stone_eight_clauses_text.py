@@ -23,14 +23,14 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from tests.integration.italian_payroll_engine.variable_pay.travel.test_handlers import (
+    _run,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
-    _trip,
-)
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
+from tests.unit.italian_payroll_engine.variable_pay.travel.test_daily_share import _trip
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult

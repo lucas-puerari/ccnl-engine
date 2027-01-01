@@ -90,9 +90,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -124,9 +124,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -674,7 +674,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -691,7 +691,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -708,8 +708,8 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -741,8 +741,8 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1132,7 +1132,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1194,7 +1194,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/day/episode_extension/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
+        "tests/unit/italian_payroll_engine/sickness/day/episode_extension/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from functools import partial
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -16,6 +17,7 @@ from pydantic import BaseModel
 from italian_payroll_engine.codec.serializers import encode, loads, reject
 from italian_payroll_engine.codec.tree.serializers import read_tree
 from italian_payroll_engine.errors import InvalidInputError
+from tests.unit.italian_payroll_engine.refusals import assert_refused
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -157,17 +159,14 @@ def test_independent_errors_are_all_reported_at_their_paths() -> None:
 
 
 def test_a_constructor_error_keeps_its_message_at_the_node_path() -> None:
-    """The field of a constructor moves under the path of its node."""
+    """The field of a constructor moves under the path of its node.
+
+    The parent of a rejected value is not built: it adds no consequential error.
+    """
     _, (error,) = _read(_tree(_leaf({"$decimal": "-1"})))
     assert error.field == "Node.leaves[0].amount"
     assert str(error) == "Leaf.amount must be >= 0"
     assert error.remediation == "Fix it."
-
-
-def test_a_node_with_a_rejected_child_is_not_built() -> None:
-    """The parent of a rejected value adds no consequential error."""
-    _, errors = _read(_tree(_leaf({"$decimal": "-1"})))
-    assert len(errors) == 1
 
 
 @pytest.mark.parametrize(
@@ -251,3 +250,53 @@ def test_rejecting_a_text_names_no_field() -> None:
         reject("the test", "too old", feature="test")
     assert caught.value.field is None
     assert str(caught.value) == "cannot read the test: too old"
+
+
+class _Rate(BaseModel):
+    code: str
+    value: Decimal
+
+
+_RATE = _Rate(code="a", value=Decimal("1.50"))
+
+
+@pytest.mark.parametrize(("names", "tag"), [(None, "_Rate"), ({_Rate: "Rate"}, "Rate")])
+def test_a_model_is_written_by_its_fields_under_its_tag(
+    names: dict[type, str] | None, tag: str
+) -> None:
+    """Every field, each with the tag of its type."""
+    assert encode(_RATE, names) == {
+        "$type": tag,
+        "fields": {"code": "a", "value": {"$decimal": "1.50"}},
+    }
+
+
+def test_a_type_outside_the_registry_is_a_defect() -> None:
+    """The error names the type that was not registered."""
+    with pytest.raises(TypeError) as refused:
+        encode(_RATE, {})
+
+    assert str(refused.value) == "_Rate is not a registered type of the tree"
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        (
+            "{",
+            (
+                "not JSON: Expecting property name enclosed in double quotes: "
+                "line 1 column 2 (char 1)"
+            ),
+        ),
+        ("[]", "not a JSON object"),
+    ],
+)
+def test_a_text_that_is_not_an_object_is_rejected_whole(text: str, reason: str) -> None:
+    """The message names what was being read; no field."""
+    assert_refused(
+        partial(loads, text, subject="the request", feature="interchange"),
+        f"cannot read the request: {reason}",
+        None,
+        "interchange",
+    )

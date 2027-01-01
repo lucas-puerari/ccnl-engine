@@ -570,7 +570,7 @@
       "calculation": "src/italian_payroll_engine: holiday_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
       ],
       "remediation": "Recheck the linked test against Art. 44 on renewal"
     },
@@ -587,10 +587,10 @@
       "calculation": "src/italian_payroll_engine/compensation/sunday_holiday/services.py",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-15-ceramica-sanitaria-stoviglieria-confindustria]",
-        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-16-ceramica-sanitaria-stoviglieria-confindustria]",
-        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-15-ceramica-sanitaria-stoviglieria-confindustria]",
-        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-16-ceramica-sanitaria-stoviglieria-confindustria]"
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-15-ceramica-sanitaria-stoviglieria-confindustria]",
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-16-ceramica-sanitaria-stoviglieria-confindustria]",
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-15-ceramica-sanitaria-stoviglieria-confindustria]",
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-16-ceramica-sanitaria-stoviglieria-confindustria]"
       ],
       "remediation": "Independent reading of PDF pp. 102 and 64: retain full quota and the non-blocking notice for August pay. NOT FOUND: a separate signed rule resolving proration or settlement for someone with no August pay."
     },

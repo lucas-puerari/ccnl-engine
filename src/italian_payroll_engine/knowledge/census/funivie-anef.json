@@ -525,7 +525,7 @@
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
+        "tests/integration/italian_payroll_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
       ],
       "remediation": "Verified 118.79 against signed 2025 Art. 5 and levels[1S,1].fixed_allowances[IND_FUNZIONE_QUADRO] (EUR 118.79)."
     },

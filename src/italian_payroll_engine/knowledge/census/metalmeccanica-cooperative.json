@@ -2592,15 +2592,15 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
       ],
       "remediation": "Add the quotas of the next verbale."
     },
@@ -2617,15 +2617,15 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day0-2-True-50.67]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day1-1-False-13.15]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day2-1-True-37.53]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day3-0-True-24.38]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day4-2-True-50.67]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
       ],
       "remediation": "Add the quotas of the next verbale."
     },

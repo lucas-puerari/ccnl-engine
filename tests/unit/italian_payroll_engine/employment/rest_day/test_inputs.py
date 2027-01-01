@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from functools import partial
 
 import pytest
 
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.employment.inputs import Employment, Permanent
-from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from italian_payroll_engine.errors import InvalidInputError
+from tests.unit.italian_payroll_engine.refusals import assert_refused
 
 _D = Decimal
 
@@ -84,3 +86,17 @@ def test_a_pattern_of_months_only_takes_any_rest_day() -> None:
     pattern = WorkPattern(months=frozenset({1, 2}))
 
     assert _employment(work_pattern=pattern, weekly_rest_day="friday").weekly_rest_day
+
+
+_MONDAY_TO_SATURDAY = WorkPattern(weekday_hours=(*(Decimal(6),) * 6, Decimal(0)))
+
+
+def test_a_rest_day_with_hours_worked_is_refused() -> None:
+    """The error gives the day and its hours."""
+    assert_refused(
+        partial(check_rest_day, "saturday", _MONDAY_TO_SATURDAY),
+        "Employment.weekly_rest_day is saturday, a day the work_pattern states "
+        "6 hours worked on",
+        "Employment.weekly_rest_day",
+        "employment_facts",
+    )

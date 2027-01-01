@@ -44,8 +44,14 @@ class TestProvenanceStatus:
 
     def test_rank_orders_statuses(self) -> None:
         """Verified is the strongest, missing the weakest."""
-        ranks = [status.rank for status in ProvenanceStatus]
-        assert ranks == [0, 1, 2, 3]
+        statuses = (
+            ProvenanceStatus.VERIFIED,
+            ProvenanceStatus.DERIVED,
+            ProvenanceStatus.ASSUMED,
+            ProvenanceStatus.MISSING,
+        )
+        assert tuple(ProvenanceStatus) == statuses
+        assert [status.rank for status in statuses] == [0, 1, 2, 3]
 
     def test_weakest_picks_the_highest_rank(self) -> None:
         """Combining derived and assumed gives assumed."""

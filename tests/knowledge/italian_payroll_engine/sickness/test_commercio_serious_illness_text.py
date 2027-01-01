@@ -17,7 +17,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.sickness.models import SicknessEpisode
-from tests.mutation.italian_payroll_engine.sickness.cumulation.year.test_serious_illness import (  # noqa: E501
+from tests.unit.italian_payroll_engine.sickness.cumulation.year.test_serious_illness import (  # noqa: E501
     _day,
     _rules,
 )

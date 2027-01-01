@@ -27,7 +27,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
-from tests.mutation.italian_payroll_engine.sickness.cumulation.year.test_serious_illness import (  # noqa: E501
+from tests.unit.italian_payroll_engine.sickness.cumulation.year.test_serious_illness import (  # noqa: E501
     _day,
     _rules,
 )

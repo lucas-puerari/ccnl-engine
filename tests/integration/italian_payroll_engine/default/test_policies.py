@@ -75,19 +75,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_the_run_asks_when_a_notice_may_run"
     ),
     "DamageClaim.thing": (
-        "honoured by the non-blocking damage_facts_unknown notice; "
-        "tests/mutation/italian_payroll_engine/personal_withholding/damage/"
-        "test_services.py shows it"
+        "honoured by the non-blocking damage_facts_unknown notice; tests/integration/"
+        "italian_payroll_engine/personal_withholding/damage/test_services.py shows it"
     ),
     "DamageClaim.gross_fault": (
-        "honoured by the non-blocking damage_facts_unknown notice; "
-        "tests/mutation/italian_payroll_engine/personal_withholding/damage/"
-        "test_services.py shows it"
+        "honoured by the non-blocking damage_facts_unknown notice; tests/integration/"
+        "italian_payroll_engine/personal_withholding/damage/test_services.py shows it"
     ),
     "DamageClaim.event_in_year": (
-        "honoured by the non-blocking damage_facts_unknown notice; "
-        "tests/mutation/italian_payroll_engine/personal_withholding/damage/"
-        "test_services.py shows it"
+        "honoured by the non-blocking damage_facts_unknown notice; tests/integration/"
+        "italian_payroll_engine/personal_withholding/damage/test_services.py shows it"
     ),
     "Employment.paid_into_fund_before": (
         "honoured by the non-blocking fund_contributions_before_unknown notice; "
@@ -105,59 +102,55 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_logistica_craft_drivers_text.py shows it"
     ),
     "WorkInjuryEvent.inail_extra_months_pay": (
-        "derived when not stated; tests/mutation/italian_payroll_engine/"
-        "absence/insured/"
-        "ratei/test_handlers.py shows it"
+        "derived when not stated; tests/integration/italian_payroll_engine/absence/"
+        "insured/ratei/test_handlers.py shows it"
     ),
     "WorkInjuryEvent.inail_ferie_pay": (
-        "honoured by a non-blocking missing_fact notice; tests/mutation/"
+        "honoured by a non-blocking missing_fact notice; tests/integration/"
         "italian_payroll_engine/absence/insured/ratei/test_handlers.py shows it"
     ),
     "TfrAdvancePaid.taxable": (
         "read only when the TFR of the year of an advance is settled, which no "
-        "registry pair reaches; tests/mutation/italian_payroll_engine/"
-        "severance/settlement/"
-        "test_partial_fund.py exercises the stated and the missing fact"
+        "registry pair reaches; tests/integration/italian_payroll_engine/severance/"
+        "settlement/test_partial_fund.py exercises the stated and the missing fact"
     ),
     "TfrAdvancePaid.tax": (
         "read only when the TFR of the year of an advance is settled, which no "
-        "registry pair reaches; tests/mutation/italian_payroll_engine/"
-        "severance/settlement/"
-        "test_partial_fund.py exercises the stated and the missing fact"
+        "registry pair reaches; tests/integration/italian_payroll_engine/severance/"
+        "settlement/test_partial_fund.py exercises the stated and the missing fact"
     ),
     "WeatherStopEvent.days_in_year": (
         "read only for the CISOA of a farm worker, which no registry pair states; "
-        "tests/mutation/italian_payroll_engine/absence/insured/weather/farm/"
+        "tests/integration/italian_payroll_engine/absence/insured/weather/farm/"
         "test_handlers.py exercises the stated and the missing fact"
     ),
     "WeatherStopEvent.daily_pay_before": (
         "read only for the CISOA of a farm worker, which no registry pair states; "
-        "tests/mutation/italian_payroll_engine/absence/insured/weather/farm/"
+        "tests/integration/italian_payroll_engine/absence/insured/weather/farm/"
         "test_pay_before.py exercises the stated and the missing fact"
     ),
     "WorkInjuryEvent.contractual_wage_by_year": (
         "read only for the injury of a florovivaista, which no registry pair states; "
-        "tests/mutation/italian_payroll_engine/absence/insured/reference/test_rules.py "
-        "exercises the stated and the missing fact"
+        "tests/integration/italian_payroll_engine/absence/insured/reference/"
+        "test_rules.py exercises the stated and the missing fact"
     ),
     "WorkInjuryEvent.top_up_days_in_year": (
         "read only for the injury of a fixed-term florovivaista, which no registry "
-        "pair states; tests/mutation/italian_payroll_engine/absence/insured/term/"
+        "pair states; tests/integration/italian_payroll_engine/absence/insured/term/"
         "test_policies.py exercises the stated and the missing fact"
     ),
     "WorkInjuryEvent.disease_days_before": (
-        "honoured by the non-blocking occupational_disease_unstated notice; "
-        "tests/mutation/italian_payroll_engine/absence/insured/disease/"
-        "test_rules.py shows it"
+        "honoured by the non-blocking occupational_disease_unstated notice; tests/"
+        "unit/italian_payroll_engine/absence/insured/disease/test_rules.py shows it"
     ),
     "ImportedRatei.insurer_ratei": (
-        "honoured by the non-blocking insurer_ratei_unknown notice; "
-        "tests/mutation/italian_payroll_engine/extra_month/insurer/"
-        "test_services.py shows it"
+        "honoured by the non-blocking insurer_ratei_unknown notice; tests/"
+        "integration/italian_payroll_engine/extra_month/insurer/test_services.py "
+        "shows it"
     ),
     "OpeningBalances.insurer_ferie": (
-        "honoured by the non-blocking insurer_ferie_unknown notice; "
-        "tests/mutation/italian_payroll_engine/leave/insurer/test_services.py shows it"
+        "honoured by the non-blocking insurer_ferie_unknown notice; tests/"
+        "integration/italian_payroll_engine/leave/insurer/test_services.py shows it"
     ),
     "ImportedRatei.weighted": (
         "honoured by its default alone (pending): no blocker to compare; a "
@@ -166,45 +159,43 @@ _NOT_EXERCISED: dict[str, str] = {
     ),
     "ImpatriatiRegime.minor_child": (
         "read only for a worker who requested the impatriati regime, which no "
-        "registry pair states; tests/mutation/italian_payroll_engine/regime/impatriati/"
-        "test_rules.py exercises the stated and the unknown fact"
+        "registry pair states; tests/integration/italian_payroll_engine/regime/"
+        "impatriati/test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only in the month of an una tantum whose clause reduces for the "
-        "months lost, which no registry pair reaches; "
-        "tests/mutation/italian_payroll_engine/compensation/"
-        "test_terziario_una_tantum.py "
-        "exercises the stated and the missing fact"
+        "read only in the month of an una tantum whose clause reduces for the months "
+        "lost, which no registry pair reaches; tests/unit/italian_payroll_engine/"
+        "compensation/test_terziario_una_tantum.py exercises the stated and the "
+        "missing fact"
     ),
     "Employment.weekly_shifts": (
-        "read only by the Federmeccanica PAR hours of 18 and 21 weekly shifts, "
-        "from 2027, which no registry pair reaches; tests/mutation/"
-        "italian_payroll_engine/leave/permit/supplements/"
-        "test_weekly_shifts.py exercises the stated and unknown fact"
+        "read only by the Federmeccanica PAR hours of 18 and 21 weekly shifts, from "
+        "2027, which no registry pair reaches; tests/unit/italian_payroll_engine/"
+        "leave/permit/supplements/test_weekly_shifts.py exercises the stated and "
+        "unknown fact"
     ),
     "PensionFundEnrolment.extra_deduction": (
-        "read only when the contributions of a run exceed the deduction cap "
-        "left, which no registry pair reaches; tests/mutation/italian_payroll_engine/"
+        "read only when the contributions of a run exceed the deduction cap left, "
+        "which no registry pair reaches; tests/unit/italian_payroll_engine/"
         "pension_fund/test_extra_deduction.py exercises the missing fact"
     ),
     "PriorYearTaxFacts.pay_above_ccnl": (
         "read only in the month of the elemento perequativo of a firm without "
-        "second-level bargaining, which no registry pair reaches; "
-        "tests/mutation/italian_payroll_engine/compensation/equalisation/"
-        "test_pay_above.py "
+        "second-level bargaining, which no registry pair reaches; tests/integration/"
+        "italian_payroll_engine/compensation/equalisation/test_pay_above.py "
         "exercises the missing fact and the stated pay"
     ),
     "PriorYearTaxFacts.unpaid_absence_days": (
         "read only in November 2027 by the Turismo guarantee element of a firm "
-        "without second-level bargaining, which no registry pair reaches; "
-        "tests/mutation/italian_payroll_engine/compensation/"
-        "test_turismo_guarantee_issues.py "
-        "exercises the missing fact and the stated days"
+        "without second-level bargaining, which no registry pair reaches; tests/"
+        "integration/italian_payroll_engine/compensation/"
+        "test_turismo_guarantee_issues.py exercises the missing fact and the stated "
+        "days"
     ),
     "OvertimeEvent.in_periodic_shift": (
-        "read only by an overtime event in the Federmeccanica regime of the "
-        "quote esenti in a firm up to 200 employees, which no registry pair "
-        "states; tests/mutation/italian_payroll_engine/working_time/overtime/"
+        "read only by an overtime event in the Federmeccanica regime of the quote "
+        "esenti in a firm up to 200 employees, which no registry pair states; "
+        "tests/integration/italian_payroll_engine/working_time/overtime/quota/"
         "test_quota.py "
         "exercises the missing fact and the stated status"
     ),
@@ -214,36 +205,37 @@ _NOT_EXERCISED: dict[str, str] = {
             "HolidayWorkEvent.third_shift_week",
             "NightShiftEvent.third_shift_week",
         ),
-        "read only by a CCNL with another hour in the week of the third shift; "
-        "tests/mutation/italian_payroll_engine/working_time/week/shift/test_rules.py "
+        "read only by a CCNL with another hour in the week of the third shift; tests/"
+        "integration/italian_payroll_engine/working_time/week/shift/test_rules.py "
         "exercises the notice and the stated week",
     ),
     "OvertimeEvent.supplementary_hours_before": (
-        "read only by part-time supplementary hours of a CCNL whose rate rises "
-        "past a yearly share; tests/mutation/italian_payroll_engine/"
-        "working_time/overtime/"
+        "read only by part-time supplementary hours of a CCNL whose rate rises past "
+        "a yearly share; tests/integration/"
+        "italian_payroll_engine/working_time/overtime/supplementary/"
         "test_supplementary.py exercises the missing fact and the stated hours"
     ),
     "OvertimeEvent.agreed_annual_hours": (
-        "read with supplementary_hours_before; tests/mutation/italian_payroll_engine/"
-        "working_time/overtime/test_supplementary.py exercises it"
+        "read with supplementary_hours_before; tests/integration/"
+        "italian_payroll_engine/working_time/overtime/supplementary/"
+        "test_supplementary.py exercises it"
     ),
     "OvertimeEvent.weekly_supplementary_hours_before": (
-        "read only by part-time supplementary hours of a CCNL whose premium "
-        "starts at a later hour of the week, which no registry pair reaches; "
-        "tests/mutation/italian_payroll_engine/working_time/overtime/tier/"
-        "test_policies.py "
-        "exercises the notice and the stated hours"
+        "read only by part-time supplementary hours of a CCNL whose premium starts "
+        "at a later hour of the week, which no registry pair reaches; tests/"
+        "integration/italian_payroll_engine/working_time/overtime/tier/"
+        "test_policies.py exercises the notice and the stated hours"
     ),
     "OvertimeEvent.multiweek_hours_before": (
         "read only by a multi-week event of a CCNL whose premiums rise past a "
-        "threshold of hours; tests/mutation/italian_payroll_engine/"
-        "working_time/overtime/"
-        "test_multiweek_excess.py exercises the missing fact and the stated hours"
+        "threshold of hours; tests/integration/"
+        "italian_payroll_engine/working_time/overtime/multiweek/"
+        "test_multiweek_excess.py exercises the missing fact and the stated "
+        "hours"
     ),
     "ParentalLeaveEvent.individual_income": (
-        "read only past the indemnified months, which no registry pair "
-        "reaches; tests/mutation/italian_payroll_engine/absence/insured/parental/"
+        "read only past the indemnified months, which no registry pair reaches; "
+        "tests/integration/italian_payroll_engine/absence/insured/parental/"
         "test_handlers.py exercises the missing fact and both sides of the income"
     ),
     "ParentalLeaveEvent.prolonged": (
@@ -251,74 +243,70 @@ _NOT_EXERCISED: dict[str, str] = {
         "the indemnified months, not a blocker; test_prolongation shows it"
     ),
     "HourlyParentalLeaveEvent.individual_income": (
-        "read only past the indemnified months; tests/mutation/italian_payroll_engine/"
-        "absence/insured/parental/hourly/test_handlers.py exercises the missing fact"
+        "read only past the indemnified months; tests/integration/"
+        "italian_payroll_engine/absence/insured/parental/hourly/test_handlers.py "
+        "exercises the missing fact"
     ),
     "PriorYearTaxFacts.arrears_unused_deductions": (
-        "read only by the una tantum share of earlier years, which no registry "
-        "pair pays; tests/mutation/italian_payroll_engine/compensation/una_tantum/"
+        "read only by the una tantum share of earlier years, which no registry pair "
+        "pays; tests/unit/italian_payroll_engine/compensation/una_tantum/"
         "test_rules.py carries it into the arrears event"
     ),
     "EmployerProfile.inail_rate": (
-        "pending: without the rate no premium is accrued and no blocker "
-        "raised; tests/mutation/italian_payroll_engine/contribution/test_inail.py "
+        "pending: without the rate no premium is accrued and no blocker raised; "
+        "tests/integration/italian_payroll_engine/contribution/test_inail.py "
         "exercises both sides"
     ),
     "PersonalWithholding.installment": (
-        "only two garnishments of one kind read it as a fact, which no "
-        "registry pair states; tests/mutation/italian_payroll_engine/"
-        "personal_withholding/"
+        "only two garnishments of one kind read it as a fact, which no registry pair "
+        "states; tests/integration/italian_payroll_engine/personal_withholding/"
         "test_services.py exercises the missing-fact issue and the stated amounts"
     ),
     "PersonalWithholding.whole_at_end": (
-        "read only for an advance of the employer left at the end of the "
-        "employment, which no registry pair states; tests/mutation/"
-        "italian_payroll_engine/"
+        "read only for an advance of the employer left at the end of the employment, "
+        "which no registry pair states; tests/integration/italian_payroll_engine/"
         "personal_withholding/advance/test_rules.py exercises the three values"
     ),
     "AbsenceEvent.reason": (
         "read only for a rest-day holiday under a CCNL that pays none in a "
-        "disciplinary suspension, which no registry pair states; tests/mutation/"
+        "disciplinary suspension, which no registry pair states; tests/unit/"
         "italian_payroll_engine/compensation/sunday_holiday/suspension/test_rules.py "
         "exercises the notice and the stated reasons"
     ),
     "HolidayWorkEvent.in_periodic_shift": (
-        "read only by the ANCE bands that exclude shift workers (operai "
-        "art. 19 Sunday rest, impiegati art. 54 night-holiday); the registry's "
-        "pairs run Concia, whose holiday bands never read it; "
-        "tests/mutation/italian_payroll_engine/working_time/"
-        "test_ance_ordinary_premiums.py "
-        "and test_ance_impiegati_premiums.py exercise the stated and unknown fact"
+        "read only by the ANCE bands that exclude shift workers (operai art. 19 "
+        "Sunday rest, impiegati art. 54 night-holiday); the registry's pairs run "
+        "Concia, whose holiday bands never read it; tests/integration/"
+        "italian_payroll_engine/working_time/test_ance_ordinary_premiums.py and "
+        "test_ance_impiegati_premiums.py exercise the stated and unknown fact"
     ),
     "Employment.level_started_on": (
-        "only the Confetra 6J level before 2026 reads this date, but this "
-        "registry's period pairs run in 2026 (the bundle has no 2025 tax "
-        "tables); tests/mutation/italian_payroll_engine/compensation/element/"
-        "test_level_transition.py exercises the missing-fact issue and "
-        "its absence after the mandatory cutoff"
+        "only the Confetra 6J level before 2026 reads this date, but this registry's "
+        "period pairs run in 2026 (the bundle has no 2025 tax tables); tests/"
+        "integration/italian_payroll_engine/compensation/element/"
+        "test_level_transition.py exercises the missing-fact issue and its absence "
+        "after the mandatory cutoff"
     ),
     "InpsSicknessBase.full_month_pay": (
-        "read only for an impiegato whose month before the illness was not "
-        "worked in full; the cases run an operaio of industria, and INPS does "
-        "not cover the impiegati of industria; "
-        "tests/mutation/italian_payroll_engine/sickness/base/test_rules.py "
-        "shows the fallback"
+        "read only for an impiegato whose month before the illness was not worked in "
+        "full; the cases run an operaio of industria, and INPS does not cover the "
+        "impiegati of industria; tests/unit/italian_payroll_engine/sickness/base/"
+        "test_rules.py shows the fallback"
     ),
     "EmployerProfile.legacy_section_applicable": (
         "read only when a listed holiday overlaps sickness or injury under a "
-        "legacy-section CCNL rule; tests/mutation/italian_payroll_engine/"
-        "sickness/holiday/"
-        "test_legacy_section.py compares stated and unknown employer facts"
+        "legacy-section CCNL rule; tests/integration/italian_payroll_engine/sickness/"
+        "holiday/test_legacy_section.py compares stated and unknown employer facts"
     ),
     "EmployerProfile.flexibility_programme_month": (
-        "read only with flexibility weeks of a CCNL that sets their permits "
-        "(Studi art. 92), which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/leave/flexibility/test_services.py "
-        "compares the stated and the unknown month"
+        "read only with flexibility weeks of a CCNL that sets their permits (Studi "
+        "art. 92), which the cases do not run; tests/integration/"
+        "italian_payroll_engine/leave/flexibility/test_services.py compares the "
+        "stated and the unknown month"
     ),
     "EmployerProfile.patron_saint_day": (
-        "local patron saint dates are specific to each CCNL and employer; "
-        "tests/mutation/italian_payroll_engine/sickness/holiday/test_patron_day.py and "
+        "local patron saint dates are specific to each CCNL and employer; tests/unit/"
+        "italian_payroll_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
     "EmployerProfile.funds_joined_on": (
@@ -329,36 +317,36 @@ _NOT_EXERCISED: dict[str, str] = {
     ),
     "EmployerProfile.fund_rates": (
         "read only for a fund the employer names and the CCNL prints no rate of "
-        "(Commercio art. 259), which the cases do not run; tests/mutation/"
-        "italian_payroll_engine/fund/health/default/test_on_statement.py compares both"
+        "(Commercio art. 259), which the cases do not run; tests/integration/"
+        "italian_payroll_engine/fund/health/default/test_on_statement.py compares "
+        "both"
     ),
     "EmployerProfile.building_reduction": (
-        "read only on a full-time operaio of a building firm, which the cases do "
-        "not run; tests/mutation/italian_payroll_engine/contribution/building/"
+        "read only on a full-time operaio of a building firm, which the cases do not "
+        "run; tests/integration/italian_payroll_engine/contribution/building/"
         "test_services.py shows the notice of the default and the stated cut"
     ),
     "EmployerProfile.territorial_shares": (
-        "read only on a run of an edilizia-industria province whose CCNL "
-        "declares territorial_conditions, which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/territorial/test_conditions.py "
-        "exercises "
-        "the notice of the default and the stated shares"
+        "read only on a run of an edilizia-industria province whose CCNL declares "
+        "territorial_conditions, which the cases do not run; tests/integration/"
+        "italian_payroll_engine/territorial/test_conditions.py exercises the notice "
+        "of the default and the stated shares"
     ),
     "EmployerProfile.options": (
-        "no bundled CCNL declares an option without a default, and the cases "
-        "run the Concia D2, which declares none; tests/mutation/italian_payroll_engine/"
-        "compensation/sunday_holiday/test_patron_option.py exercises the "
-        "missing choice and the stated one"
+        "no bundled CCNL declares an option without a default, and the cases run the "
+        "Concia D2, which declares none; tests/integration/italian_payroll_engine/"
+        "compensation/sunday_holiday/test_patron_option.py exercises the missing "
+        "choice and the stated one"
     ),
     "EmployerProfile.contractual_funds": (
-        "read only by a CCNL with health_funds, which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/fund/health/test_services.py shows its "
+        "read only by a CCNL with health_funds, which the cases do not run; tests/"
+        "integration/italian_payroll_engine/fund/health/test_services.py shows its "
         "blocker"
     ),
     "EmployerProfile.permit_carryover": (
-        "read only by a CCNL with a permit_deadline (Commercio art. 158) on "
-        "the runs of December and of the deadline, which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/leave/test_permit_deadline.py shows its "
+        "read only by a CCNL with a permit_deadline (Commercio art. 158) on the runs "
+        "of December and of the deadline, which the cases do not run; tests/"
+        "integration/italian_payroll_engine/leave/test_permit_deadline.py shows its "
         "blocker"
     ),
     "EmployerProfile.agricultural_zone": (
@@ -367,13 +355,10 @@ _NOT_EXERCISED: dict[str, str] = {
     ),
     "FixedTerm.peak_period": (
         "an unknown cause takes the new-hire ramp and marks the leave balance "
-        "inexact, without an issue to compare; "
-        "tests/mutation/italian_payroll_engine/leave/"
-        "test_fipe_balneari_seasonal.py shows it; "
-        "the notice on who pays an INPS indemnity does not block; "
-        "tests/knowledge/italian_payroll_engine/sickness/"
-        "test_turismo_inps_indemnity_text.py "
-        "shows it"
+        "inexact, without an issue to compare; tests/integration/"
+        "italian_payroll_engine/leave/test_fipe_balneari_seasonal.py shows it; the "
+        "notice on who pays an INPS indemnity does not block; tests/knowledge/"
+        "italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py shows it"
     ),
     "SicknessEpisode.has_dependants": (
         "the notice of a hospital stay does not block, so no fact is required; "
@@ -393,18 +378,14 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_fipe_seasonal_supplement_text.py its MissingRequiredFactError"
     ),
     "FixedTerm.qualifying_years": (
-        "an OTD run from 2027 raises MissingRequiredFactError without it: no "
-        "result to compare; "
-        "tests/mutation/italian_payroll_engine/compensation/fixed_term/"
-        "test_additional_element.py "
-        "shows it"
+        "an OTD run from 2027 raises MissingRequiredFactError without it: no result "
+        "to compare; tests/integration/italian_payroll_engine/compensation/"
+        "fixed_term/test_additional_element.py shows it"
     ),
     "CommissionFacts.fixed_part": (
         "a month with commissions of Commercio raises MissingRequiredFactError "
-        "without it: no result to compare; "
-        "tests/mutation/italian_payroll_engine/variable_pay/commission/"
-        "guarantee/test_guarantee.py "
-        "shows it"
+        "without it: no result to compare; tests/unit/italian_payroll_engine/"
+        "variable_pay/commission/guarantee/test_guarantee.py shows it"
     ),
     "PeriodFacts.contributable_hours": (
         "a domestic CCNL raises MissingRequiredFactError without it: the "
@@ -423,12 +404,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "MissingRequiredFactError without it: no result to compare"
     ),
     "Apprentice.hired_on_unemployment_benefit": (
-        "read only in the twelve months after a dated training track "
-        "(Assofarm), which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/apprenticeship/"
-        "completion/test_benefit.py "
-        "shows its "
-        "blocker and both stated hires"
+        "read only in the twelve months after a dated training track (Assofarm), "
+        "which the cases do not run; tests/integration/italian_payroll_engine/"
+        "apprenticeship/completion/test_benefit.py shows its blocker and both stated "
+        "hires"
     ),
     "Apprentice.valuation_passed": (
         "read only by a track with a valuation (Lavanderie industriali to A2), "
@@ -439,9 +418,9 @@ _NOT_EXERCISED: dict[str, str] = {
     ),
     "Apprentice.objective_one_area": (
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
-        "MissingRequiredFactError without it: no result to compare; "
-        "tests/mutation/italian_payroll_engine/apprenticeship/"
-        "area/test_calzaturiero_objective_one.py shows it"
+        "MissingRequiredFactError without it: no result to compare; tests/knowledge/"
+        "italian_payroll_engine/apprenticeship/area/"
+        "test_calzaturiero_objective_one.py shows it"
     ),
     "Apprentice.hours": (
         "a first- or third-level apprentice raises MissingRequiredFactError "
@@ -453,10 +432,9 @@ _NOT_EXERCISED: dict[str, str] = {
         "it; no other run reads it: no result to compare"
     ),
     "Employment.fund_opt_ins": (
-        "read only from 1 June 2029 (Alimentari FASA), a tax year the bundle "
-        "has no tables for: no run to compare; "
-        "tests/mutation/italian_payroll_engine/fund/health/test_opt_in.py shows its "
-        "missing_fact"
+        "read only from 1 June 2029 (Alimentari FASA), a tax year the bundle has no "
+        "tables for: no run to compare; tests/unit/italian_payroll_engine/fund/"
+        "health/test_opt_in.py shows its missing_fact"
     ),
     "Employment.union_dues_amount": (
         "read only under a signed delegation of a CCNL that sets no share "
@@ -466,10 +444,9 @@ _NOT_EXERCISED: dict[str, str] = {
     ),
     "Employment.funds_joined_before": (
         "read only for a fee owed at the first enrolment in a fund, by a worker "
-        "hired in the month of the run, which no registry pair states; "
-        "tests/mutation/italian_payroll_engine/fund/health/"
-        "test_enrolment_rules.py shows "
-        "the notice and the stated values"
+        "hired in the month of the run, which no registry pair states; tests/unit/"
+        "italian_payroll_engine/fund/health/test_enrolment_rules.py shows the notice "
+        "and the stated values"
     ),
     "Employment.funds_paid_this_year": (
         "read only for a quadro of QuAS in the month of the hiring, which no "
@@ -481,10 +458,9 @@ _NOT_EXERCISED: dict[str, str] = {
         "reads it: no result to compare"
     ),
     "OpeningBalances.leave_balances": (
-        "read only by the run that closes an employment of a CCNL with a "
-        "sourced basis for the residual leave (Commercio), not the Concia D2 "
-        "of the cases; tests/mutation/italian_payroll_engine/leave/settlement shows "
-        "its missing_fact"
+        "read only by the run that closes an employment of a CCNL with a sourced "
+        "basis for the residual leave (Commercio), not the Concia D2 of the cases; "
+        "tests/unit/italian_payroll_engine/leave/settlement shows its missing_fact"
     ),
     "EmploymentPeriod.recover_excess_ferie": (
         "read only by the run that closes an employment with ferie taken "
@@ -509,9 +485,9 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     ),
     "Employment.weekly_hours": (
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
-        "domestic run without them raises MissingRequiredFactError before the "
-        "notice asks; tests/mutation/italian_payroll_engine/termination/notice/"
-        "band/test_domestic.py exercises the notice question"
+        "domestic run without them raises MissingRequiredFactError before the notice "
+        "asks; tests/integration/italian_payroll_engine/termination/notice/band/"
+        "test_domestic.py exercises the notice question"
     ),
     **dict.fromkeys(
         (

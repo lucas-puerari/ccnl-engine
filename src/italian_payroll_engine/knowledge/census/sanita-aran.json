@@ -829,7 +829,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[night]"
+        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[night]"
       ],
       "remediation": "Check the night-work supplement against the signed amount per hour, not the overtime multiplier."
     },
@@ -1025,7 +1025,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_overtime_hour_holds_the_rateo_of_the_tredicesima"
+        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_overtime_hour_holds_the_rateo_of_the_tredicesima"
       ],
       "remediation": "Compare weekday overtime to the signed 15% factor on the hourly base with its rateo."
     },
@@ -2153,7 +2153,7 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
       ],
       "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
     },
@@ -2385,7 +2385,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
+        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[holiday]"
       ],
       "remediation": "Compare the holiday-work supplement to the signed hourly allowance independently of the rest-day rule."
     },

@@ -2099,7 +2099,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_espero.py::test_one_percent_each_with_the_tfr_notional[istruzione-ricerca-aran-espero]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_espero.py::test_one_percent_each_with_the_tfr_notional[istruzione-ricerca-aran-espero]"
       ],
       "remediation": "Pay one percent each on the covered ordinary pay for a contributing member; the later public fund schedule confirms both rates. Keep notional public TFR out of cash transfers. The rate match does not establish a match for every remuneration base."
     },
@@ -2131,7 +2131,7 @@
       "calculation": "pension_fund",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[istruzione-ricerca-aran]"
+        "tests/unit/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[istruzione-ricerca-aran]"
       ],
       "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
     },

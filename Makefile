@@ -38,11 +38,12 @@ complexity:  ## Check the cognitive complexity
 architecture:  ## Check the dependency tiers and the test tree
 	$(PYTHON) scripts/architecture/check.py
 	$(PYTHON) scripts/quality/test_tree/check.py
+	$(PYTHON) scripts/quality/test_tree/duplicate/check.py
 
 test:  ## Run the tests (PYTEST_WORKERS=2)
 	COVERAGE_CORE=sysmon uv run pytest -n $(PYTEST_WORKERS) --dist worksteal
 
-# mutmut runs tests/mutation against [tool.mutmut] source_paths, in the
+# mutmut changes [tool.mutmut] source_paths and runs the tests against them, in the
 # background and at the lowest priority.  MODULE narrows the run to a glob of
 # mutant names (MODULE='italian_payroll_engine.fund.health.rules.*'): only those modules
 # are scored, and scripts/quality/mutation/record.json is left alone.

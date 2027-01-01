@@ -941,8 +941,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-17.18-18.25]",
-        "tests/mutation/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year"
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-17.18-18.25]",
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year"
       ],
       "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026."
     },
@@ -1201,7 +1201,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
+        "tests/unit/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1954,11 +1954,11 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
-        "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

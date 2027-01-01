@@ -398,9 +398,9 @@
       "calculation": "src/italian_payroll_engine: cadre_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1A-120.00]",
-        "tests/mutation/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1-90.00]",
-        "tests/mutation/italian_payroll_engine/compensation/test_e016_quadri.py::test_the_level_alone_does_not_pay_it"
+        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1A-120.00]",
+        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1-90.00]",
+        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_the_level_alone_does_not_pay_it"
       ],
       "remediation": "None: collected E016 payroll nodes cover both quoted amounts and absence of quadro qualification."
     },
@@ -462,9 +462,9 @@
       "calculation": "src/italian_payroll_engine: commissions",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]"
+        "tests/unit/italian_payroll_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]"
       ],
-      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/italian_payroll_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.commission_levels is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/unit/italian_payroll_engine/variable_pay/commission/window/test_rules.py::test_the_viaggiatore_reads_the_average_in_the_tredicesima_only[vp]."
     },
     {
       "id": "contract_vacancy_annex_1993_30_50_percent",
@@ -509,11 +509,11 @@
       "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2026]",
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2026]",
         "tests/knowledge/italian_payroll_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentaristi-cooperative-e016-2026]",
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]",
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_an_unstated_premium_blocks_the_month[alimentaristi-cooperative-e016]",
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_thirteenth_does_not_pay_it[alimentaristi-cooperative-e016]"
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]",
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_an_unstated_premium_blocks_the_month[alimentaristi-cooperative-e016]",
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_thirteenth_does_not_pay_it[alimentaristi-cooperative-e016]"
       ],
       "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
@@ -530,9 +530,9 @@
       "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2027]",
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_a_firm_without_the_premium_pays_the_element[alimentaristi-cooperative-e016-2027]",
         "tests/knowledge/italian_payroll_engine/compensation/test_food_guarantee_element_text.py::test_the_eight_amounts[alimentaristi-cooperative-e016-2027]",
-        "tests/mutation/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]"
+        "tests/integration/italian_payroll_engine/compensation/test_food_guarantee_element.py::test_the_premium_replaces_the_element[alimentaristi-cooperative-e016]"
       ],
       "remediation": "None: the eight amounts, the start, the 12 months, the TFR exclusion and the condition on the premio per obiettivi are tested. A payment with the same function absorbs the element only through the caller, who then states second_level_premium true."
     },
@@ -594,9 +594,9 @@
       "calculation": "src/italian_payroll_engine: fourteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out"
+        "tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out"
       ],
-      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/mutation/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out."
+      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.additional_months is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant). Existing collected nodes cover only part of the variant: tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_run_of_a_vp_leaves_the_iar_out."
     },
     {
       "id": "fourteenth_month_sugar_226_hours",

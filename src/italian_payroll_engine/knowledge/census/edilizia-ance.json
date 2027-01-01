@@ -507,7 +507,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_b_pays_208ths_and_96_holiday_hours"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_b_pays_208ths_and_96_holiday_hours"
       ],
       "remediation": "Recheck the linked tests against Art. 6 operai discontinui tabella b when the text changes",
       "origin": "text",
@@ -529,7 +529,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_c_pays_its_own_minimum_and_edr"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_c_pays_its_own_minimum_and_edr"
       ],
       "remediation": "Recheck the linked tests against Art. 6 operai discontinui tabella c when the text changes",
       "origin": "text",
@@ -775,7 +775,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[1-monthly0-hourly0]"
+        "tests/unit/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[1-monthly0-hourly0]"
       ],
       "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 1 when the text changes",
       "origin": "text",
@@ -797,7 +797,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[2-monthly1-hourly1]"
+        "tests/unit/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[2-monthly1-hourly1]"
       ],
       "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 2 when the text changes",
       "origin": "text",
@@ -819,7 +819,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[3-monthly2-hourly2]"
+        "tests/unit/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[3-monthly2-hourly2]"
       ],
       "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 3 when the text changes",
       "origin": "text",
@@ -841,7 +841,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[4-monthly3-hourly3]"
+        "tests/unit/italian_payroll_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[4-monthly3-hourly3]"
       ],
       "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 4 when the text changes",
       "origin": "text",
@@ -2293,13 +2293,13 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_highest_share_absorbs_the_lower_and_the_rain_adds",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_a_province_in_situazione_extra_takes_the_extra_column",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_a_gallery_takes_the_local_rate_up_to_its_cap",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_further_gallery_allowance_adds_to_the_gallery",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_group_a_is_out_of_the_tfr_and_group_c_in",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_percentages_have_no_incidence_on_the_cassa_edile",
-        "tests/mutation/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_caposquadra_maggiorazione_is_out_of_the_base"
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_highest_share_absorbs_the_lower_and_the_rain_adds",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_a_province_in_situazione_extra_takes_the_extra_column",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_a_gallery_takes_the_local_rate_up_to_its_cap",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_further_gallery_allowance_adds_to_the_gallery",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_group_a_is_out_of_the_tfr_and_group_c_in",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_percentages_have_no_incidence_on_the_cassa_edile",
+        "tests/integration/italian_payroll_engine/compensation/hardship/test_ance_hardship.py::test_the_caposquadra_maggiorazione_is_out_of_the_base"
       ],
       "remediation": "Recheck the linked tests against art. 20 (PDF pp. 21-24) when the text changes. The caller states the hours and the conditions of each block; the rate a province leaves to a local agreement is asked for.",
       "origin": "text",
@@ -2361,8 +2361,8 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
       ],
       "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",
@@ -2464,8 +2464,8 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
       ],
       "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",
@@ -3056,7 +3056,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/test_night_holiday_premiums.py::test_the_night_holiday_premium[edilizia-ance-2-roles0-None-None-ANCE_FESTIVO_NOTTURNO-42.17]"
+        "tests/integration/italian_payroll_engine/working_time/test_night_holiday_premiums.py::test_the_night_holiday_premium[edilizia-ance-2-roles0-None-None-ANCE_FESTIVO_NOTTURNO-42.17]"
       ],
       "remediation": "Recheck the linked tests against Art. 19 lavoro notturno festivo when the text changes",
       "origin": "text",
@@ -4576,10 +4576,10 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_worker_is_paid_15_percent_of_the_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_overtime_hours_are_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_paid_holidays_are_not_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_allowance_absorbs_the_diaria"
+        "tests/integration/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_worker_is_paid_15_percent_of_the_hours_worked",
+        "tests/integration/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_overtime_hours_are_hours_worked",
+        "tests/integration/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_paid_holidays_are_not_hours_worked",
+        "tests/integration/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_allowance_absorbs_the_diaria"
       ],
       "remediation": "Recheck the linked tests against art. 21 B (PDF p. 28) when the text changes.",
       "origin": "text",
@@ -5021,9 +5021,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[3-waiting0-integration0]",
-        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[10-waiting1-integration1]",
-        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[30-waiting2-integration2]",
+        "tests/integration/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[3-waiting0-integration0]",
+        "tests/integration/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[10-waiting1-integration1]",
+        "tests/integration/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[30-waiting2-integration2]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[level_3]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[row_b]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[level_3_absent]",
@@ -5216,7 +5216,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/limit/test_rules.py::test_the_ance_limits_come_from_the_2025_text"
+        "tests/unit/italian_payroll_engine/working_time/overtime/limit/test_rules.py::test_the_ance_limits_come_from_the_2025_text"
       ],
       "remediation": "Recheck the linked tests against art. 19 (PDF p. 20) when the text changes. A limit of hours and of consent: a notice past 250 hours, no amount changes.",
       "origin": "text",
@@ -5600,7 +5600,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_handlers.py::test_an_edilizia_operaio_has_ten_working_days",
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_an_edilizia_operaio_has_ten_working_days",
         "tests/knowledge/italian_payroll_engine/termination/test_ance_operai_notice_text.py::test_the_notice_not_given[2-2025-7-583.57]",
         "tests/knowledge/italian_payroll_engine/termination/test_ance_operai_notice_text.py::test_the_notice_not_given[D1-2020-10-787.13]",
         "tests/knowledge/italian_payroll_engine/termination/test_ance_operai_notice_text.py::test_the_notice_not_given[D2-2025-7-507.97]",

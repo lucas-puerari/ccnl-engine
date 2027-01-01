@@ -11,10 +11,10 @@ import pytest
 
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.results import PeriodResult
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
-    _trip,
+from tests.integration.italian_payroll_engine.variable_pay.travel.test_handlers import (
+    _run,
 )
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
+from tests.unit.italian_payroll_engine.variable_pay.travel.test_daily_share import _trip
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"
@@ -46,10 +46,9 @@ def test_wood_day_trip_worked_hours() -> None:
 def test_wood_installation_firm_has_no_day_trip_work_premium() -> None:
     """Art. 48(A) p. 46: caller excludes external-installation work hours.
 
-    At EUR 1,639.71 / 174 x 15% for eight hours an ordinary firm
-    pays EUR 11.31; an installation firm supplies zero eligible hours.
+    An ordinary firm's eight hours pay EUR 11.31, as the test above shows;
+    an installation firm supplies zero eligible hours.
     """
-    assert _daily("D", overnight=False, worked_hours=Decimal(8)) == Decimal("11.31")
     assert _daily(
         "D", overnight=False, worked_hours=Decimal(0), travel_hours=Decimal(0)
     ) == Decimal(0)

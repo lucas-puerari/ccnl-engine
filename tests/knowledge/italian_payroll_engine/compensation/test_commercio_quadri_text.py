@@ -18,7 +18,9 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
+from tests.integration.italian_payroll_engine.variable_pay.travel.test_handlers import (
+    _run,
+)
 
 
 @pytest.mark.census("commercio-confcommercio")

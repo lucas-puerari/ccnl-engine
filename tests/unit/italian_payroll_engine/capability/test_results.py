@@ -215,3 +215,20 @@ class TestReport:
             "seniority": ProvenanceStatus.DERIVED,
             "somma_esente": ProvenanceStatus.ASSUMED,
         }
+
+
+def test_wrong_year_gap_identifies_catalog_and_run_year() -> None:
+    """A different catalog year produces a catalog-wide wrong-year gap."""
+    expected = (
+        CapabilityGap(
+            "__catalog__",
+            CapabilityImplementation.NATIVE,
+            "2025",
+            CapabilityGapKind.WRONG_YEAR,
+        ),
+    )
+    gaps, scope = compare_with_catalog(
+        CapabilityCatalog(2026, ()), {}, CaseFacts(), 2025
+    )
+    assert gaps == expected
+    assert scope == {}

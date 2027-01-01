@@ -23,6 +23,7 @@ _POLICY = TaxYearPolicy()
     [
         (_DECEMBER_2026, date(2026, 12, 1), 2026, TaxYearBasis.CASH),
         (_DECEMBER_2026, date(2026, 12, 27), 2026, TaxYearBasis.CASH),
+        (_DECEMBER_2026, date(2026, 12, 28), 2026, TaxYearBasis.CASH),
         (_DECEMBER_2026, date(2027, 1, 1), 2026, TaxYearBasis.EXTENDED_CASH),
         (_DECEMBER_2026, date(2027, 1, 10), 2026, TaxYearBasis.EXTENDED_CASH),
         (_DECEMBER_2026, date(2027, 1, 12), 2026, TaxYearBasis.EXTENDED_CASH),
@@ -70,3 +71,12 @@ class TestMonthlyPaymentDate:
         with pytest.raises(InvalidInputError, match="payment day") as info:
             monthly_payment_date(2026, 1, day)
         assert info.value.feature == "payment_date"
+
+
+@pytest.mark.parametrize("day", [0, 29])
+def test_a_day_not_every_month_has_is_refused_as_a_payment_date(day: int) -> None:
+    """Only 1 to 28 are days of every month."""
+    with pytest.raises(InvalidInputError) as raised:
+        monthly_payment_date(2026, 2, day)
+
+    assert raised.value.feature == "payment_date"

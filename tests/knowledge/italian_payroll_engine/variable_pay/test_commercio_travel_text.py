@@ -25,10 +25,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
-    _trip,
+from tests.integration.italian_payroll_engine.variable_pay.travel.test_handlers import (
+    _run,
 )
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
+from tests.unit.italian_payroll_engine.variable_pay.travel.test_daily_share import _trip
 
 _SLUG = "commercio-confcommercio"
 

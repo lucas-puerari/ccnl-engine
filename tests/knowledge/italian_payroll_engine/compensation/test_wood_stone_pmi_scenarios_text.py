@@ -20,9 +20,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
-from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import (
-    _trip,
-)
+from tests.unit.italian_payroll_engine.variable_pay.travel.test_handlers import _trip
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.types import WorkEvent

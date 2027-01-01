@@ -153,7 +153,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_tessile_pmi_calzature.py::test_the_calzature_table_of_level_8[calzature-2507.94]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_tessile_pmi_calzature.py::test_the_calzature_table_of_level_8[calzature-2507.94]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -755,7 +755,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -772,7 +772,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
+        "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1725,7 +1725,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[tessile]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_ccnl_rates.py::test_fondapi_on_the_minimum[tessile]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1877,7 +1877,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -1894,7 +1894,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
       ],
       "remediation": "Five biennial increments; tested at level 7."
     },
@@ -1926,7 +1926,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
       ],
       "remediation": "Five biennial increments; tested at level 4S."
     },
@@ -1943,7 +1943,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
       ],
       "remediation": "Four biennial increments; tested at level 4S."
     },
@@ -1975,7 +1975,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
     },
@@ -2022,7 +2022,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
+        "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
       ],
       "remediation": "Four biennial increments; tested at level 8."
     },

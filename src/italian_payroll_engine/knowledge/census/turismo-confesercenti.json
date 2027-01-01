@@ -114,7 +114,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[None-1412.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[None-1412.60]"
       ],
       "remediation": "Collected test exercises level 7 in June 2026 only; add collected scenarios covering the other levels and tranches before claiming this entire variant implemented."
     },
@@ -590,7 +590,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[pubblici_esercizi-1390.20]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_confesercenti_subsectors.py::test_each_section_pays_its_table[pubblici_esercizi-1390.20]"
       ],
       "remediation": "Collected test exercises level 7 in June 2026 only; add collected scenarios covering the other levels and tranches before claiming this entire variant implemented."
     },
@@ -3254,7 +3254,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_staff_of_1990_keep_eight[in-service-1990]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_staff_of_1990_keep_eight[in-service-1990]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },
@@ -3513,7 +3513,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.50-0.40-0.40]"
+        "tests/unit/italian_payroll_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.50-0.40-0.40]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
     },

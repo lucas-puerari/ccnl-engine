@@ -758,10 +758,14 @@ source_paths = [
     "src/italian_payroll_engine/sickness/short/rules.py",
     "src/italian_payroll_engine/sickness/validators.py",
 ]
-# The tests mutmut runs are those of tests/mutation/, the tier that mirrors
-# the mutated payroll modules; also_copy brings the full src so imports
-# resolve.
-pytest_add_cli_args_test_selection = ["tests/mutation"]
+# The tests mutmut runs: the unit tests, and the tests that calculate a payslip
+# until every module reaches its minimum score with its unit tests alone.
+# also_copy brings the full src so imports resolve.
+pytest_add_cli_args_test_selection = [
+    "tests/unit",
+    "tests/integration/italian_payroll_engine",
+    "tests/knowledge",
+]
 pytest_add_cli_args = ["--no-cov"]
 mutate_only_covered_lines = true
 # Copy the full source tree, and the provenance scripts the test conftest

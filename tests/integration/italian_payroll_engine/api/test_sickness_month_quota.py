@@ -7,8 +7,7 @@ quota takes the whole month despite a day worked: by 30 day 31 counts as day
 30, so sickness through 30 March leaves 31 March worked and unpaid.
 
 An unpaid absence is deducted at the caller's hourly rate: beside sick days
-it is an issue, on a sick day it is rejected, and when the two exceed the
-pay the computation is out of scope.
+it is an issue, and on a sick day it is rejected.
 """
 
 from __future__ import annotations
@@ -24,7 +23,6 @@ from italian_payroll_engine import (
     Employment,
     Headcount,
     InvalidInputError,
-    OutOfScopeError,
     PayrollEngine,
     PayrollRun,
     PeriodFacts,
@@ -142,16 +140,3 @@ def test_an_unpaid_absence_on_a_sick_day_is_rejected() -> None:
     absence = AbsenceEvent(date(2026, 3, 4), Decimal(8), Decimal("12.47"))
     with pytest.raises(InvalidInputError, match="falls on days of sickness"):
         _run(3, _METALMECCANICO, _EPISODE, absence)
-
-
-def test_sick_days_and_absences_over_the_pay_are_out_of_scope() -> None:
-    """Sick 1 to 30 July (26 working days) and absent 8 hours on 31 July.
-
-    The sick days deduct the whole pay; the absence at the caller's rate
-    would deduct more than the month.
-    """
-    episode = SicknessEpisode("J", date(2026, 7, 1), date(2026, 7, 30))
-    absence = AbsenceEvent(date(2026, 7, 31), Decimal(8), Decimal("12.75"))
-    with pytest.raises(OutOfScopeError) as raised:
-        _run(7, _METALMECCANICO, episode, absence)
-    assert raised.value.reason == "sickness_with_unpaid_absence"

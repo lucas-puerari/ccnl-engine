@@ -27,7 +27,7 @@ figure returned here.
 Sources (formulas transcribed on 26 September 2026; the employment
 deduction cross-checked against the practitioner worked example CNDL of
 19 December 2025, 2,550.70 at 21,000 EUR, in
-``tests/mutation/italian_payroll_engine/irpef/deduction/rules/test_cndl_conguaglio_example.py``;
+``tests/unit/italian_payroll_engine/irpef/deduction/rules/test_cndl_conguaglio_example.py``;
 not yet against an official one):
 
 - Brackets: art. 11 c. 1 TUIR as replaced by D.Lgs. 216/2023 art. 1 and

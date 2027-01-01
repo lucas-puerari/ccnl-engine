@@ -612,7 +612,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
       ],
       "remediation": "work_rules.notice; impiegato level-four test; remaining bands untested."
     },
@@ -629,7 +629,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
       ],
       "remediation": "work_rules.notice; operaio level-four collected test."
     },
@@ -766,10 +766,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
-        "tests/mutation/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
       ],
       "remediation": "work_rules.travel_allowance: 16/28/38/44; collected band boundary tests."
     },

@@ -639,10 +639,10 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[april]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[hired-in-the-year]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[march]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[may]"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[april]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[hired-in-the-year]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[march]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_quota_of_metapprendo[may]"
       ],
       "remediation": "Recheck 1.50 in April, from 2026, for who was in force on 31 December before. The 1.50 of who left before April is not computed."
     },
@@ -1781,12 +1781,12 @@
       "calculation": "net_deductions",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[july]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[june-stated]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[june]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[may]",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_union_quota_is_not_withheld_in_july",
-        "tests/mutation/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_union_quota_is_off_the_net_pay"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[july]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[june-stated]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[june]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_notice_of_june[may]",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_union_quota_is_not_withheld_in_july",
+        "tests/integration/italian_payroll_engine/fund/health/default/test_yearly_quotas.py::test_the_union_quota_is_off_the_net_pay"
       ],
       "remediation": "Recheck 30.00 off the net pay of June of 2026, 2027 and 2028, only when the employer names the fund; without the statement the run of June says so."
     },

@@ -204,7 +204,7 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
+        "tests/knowledge/italian_payroll_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
       ],
       "remediation": "Recheck the linked text and test when the agreement changes."
     },
@@ -289,13 +289,13 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-full-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-part-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-full-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-part-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-full-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-part-time]",
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_lowers_the_net_alone"
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-full-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-part-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-full-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-part-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-full-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-part-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_lowers_the_net_alone"
       ],
       "remediation": "Recheck art. 62 II b (PDF p. 61) at the next renewal: a net deduction of up to three hours of the hourly base"
     },
@@ -364,7 +364,7 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_terme_funds.py::test_unpaid_health_fund_element_also_applies_to_fourteenth",
+        "tests/knowledge/italian_payroll_engine/fund/test_terme_funds.py::test_unpaid_health_fund_element_also_applies_to_fourteenth",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[aziende-termali-federterme-fontur_terme-10-131.60]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[aziende-termali-federterme-fontur_terme-16.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[aziende-termali-federterme-fontur_terme-4.00-12.00]"
@@ -384,7 +384,7 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
+        "tests/knowledge/italian_payroll_engine/fund/test_terme_funds.py::test_ordinary_month_accrues_both_employer_and_worker_shares"
       ],
       "remediation": "Art. 77 V hands the periodicity to the fund regulation (120 and 24 EUR a year, 10 and 2 a month): checked 2026-12-19; recheck at the next renewal."
     },
@@ -401,9 +401,9 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[end]",
-        "tests/mutation/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[before-end]",
-        "tests/mutation/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_a_term_of_three_months_is_not_enrolled"
+        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[end]",
+        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[before-end]",
+        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_a_term_of_three_months_is_not_enrolled"
       ],
       "remediation": "Recheck art. 77 VI at the next renewal."
     },
@@ -1242,7 +1242,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/hourly/test_contingenza_base.py::test_the_base_of_each_premium[sunday]"
+        "tests/integration/italian_payroll_engine/working_time/hourly/test_contingenza_base.py::test_the_base_of_each_premium[sunday]"
       ],
       "remediation": "Recheck art. 24 X (PDF p. 40) at the next renewal: 10% of paga base and contingenza for each hour"
     },
