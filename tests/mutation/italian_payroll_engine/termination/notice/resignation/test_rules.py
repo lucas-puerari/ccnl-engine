@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -15,7 +18,9 @@ from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 from italian_payroll_engine.termination.notice.resignation.rules import (
     resignation_period,
+    resignation_unworked_days,
 )
+from italian_payroll_engine.termination.notice.types import NoticeStart
 from tests.mutation.italian_payroll_engine.termination.notice.test_worker import (
     _terms,
 )
@@ -108,3 +113,54 @@ def test_working_days_are_counted_on_the_week_of_the_worker() -> None:
         week_days=5,
         holidays=load_national_holidays(),
     ) == (date(2026, 1, 3), date(2026, 1, 19))
+
+
+def test_an_act_before_the_new_start_rule_opens_notice_the_day_after() -> None:
+    """The act on 3 January predates the switch to the 1st or 16th."""
+    rules = _poste(
+        _band(), starts=NoticeStart.FIRST_OR_SIXTEENTH, starts_from=date(2026, 1, 4)
+    )
+
+    assert _days(date(2026, 1, 3), rules=rules) == (
+        date(2026, 1, 4),
+        date(2026, 2, 3),
+    )
+
+
+def test_notice_starts_on_the_first_scheduled_day_of_the_next_week() -> None:
+    """After Friday 6 March, a Tuesday-Friday schedule starts on the 10th."""
+    rules = _poste(
+        _band(
+            months=0,
+            days=14,
+            scheduled_hours=True,
+            starts=NoticeStart.NEXT_WORKING_WEEK,
+        )
+    )
+    pattern = WorkPattern(weekday_hours=tuple(map(Decimal, (0, 10, 10, 10, 10, 0, 0))))
+
+    assert _days(date(2026, 3, 6), rules=rules, work_pattern=pattern) == (
+        date(2026, 3, 10),
+        date(2026, 3, 23),
+    )
+
+
+def test_unworked_resignation_days_stop_at_the_agreed_term() -> None:
+    """Art. 58: 15 days from 2 April, but only 8 to 10 April are owed."""
+    work = load_ccnl("alimentari-pmi-unionalimentari").work_rules
+    assert work is not None
+    assert work.notice is not None
+    ended = date(2026, 4, 7)
+    terms = _terms(
+        rules=work.notice,
+        level="5",
+        category=WorkerCategory.IMPIEGATO,
+        ended_on=ended,
+        permanent=False,
+        fixed_term=FixedTerm(term_ends_on=date(2026, 4, 10)),
+    )
+
+    assert (
+        resignation_unworked_days(NoticeIndemnityEvent(date(2026, 4, 1)), terms, ended)
+        == 3
+    )
