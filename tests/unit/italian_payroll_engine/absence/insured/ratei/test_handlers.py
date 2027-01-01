@@ -95,19 +95,24 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     assert (effect.insurer_ratei, effect.insurer_ferie) == (Decimal(ratei), Decimal(0))
 
 
-@pytest.mark.parametrize("missing", ["indemnified_days", "contractual_treatment"])
+@pytest.mark.parametrize(
+    "missing", ["indemnified_days", "contractual_treatment", "injury_rule", "month_pay"]
+)
 def test_no_separate_parts_without_covered_days_or_a_clause(missing: str) -> None:
     """The extra parts are neither advanced nor recorded without those prerequisites."""
     span = (date(2026, 3, 5), date(2026, 3, 5))
     event = WorkInjuryEvent(date(2026, 3, 1), span[1], Decimal(12), Decimal(8))
     slug, level = (
         ("autoscuole-unasca", "4")
-        if missing == "indemnified_days"
+        if missing != "contractual_treatment"
         else ("metalmeccanico-federmeccanica", "C3")
     )
-    ctx = event_context(_req(3, slug=slug, level=level, category=None))
+    ctx = event_context(
+        _req(3, slug=slug, level=level, category=None),
+        daily_quota=missing != "month_pay",
+    )
     terms = present(ctx.insured)
-    rule = present(present(terms.rules).injury)
+    rule = None if missing == "injury_rule" else present(present(terms.rules).injury)
     pay = InsuredPay(
         Decimal(1), Decimal(80), Decimal(40), int(missing != "indemnified_days")
     )
@@ -171,5 +176,32 @@ def test_logistica_advances_the_parts_only_after_inail_exceeds_the_ccnl(
             False,
         )
         assert "on the days it is above the treatment" in issue.message
+        assert issue.capability == "workplace_injury"
     else:
         assert not effect.issues
+
+
+def test_derived_ratei_are_advanced_on_both_bands_but_kept_only_on_top_up() -> None:
+    """Autoscuole art. 23 D cc. 5-6: the half-pay day is not withheld."""
+    span = (date(2026, 4, 9), date(2026, 4, 10))
+    event = WorkInjuryEvent(date(2026, 1, 9), span[1], inail_ferie_pay=Decimal(0))
+    req = replace(
+        _req(4, slug="autoscuole-unasca", level="4", category=None),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    ctx = event_context(req)
+    terms = present(ctx.insured)
+    rule = worker_rules(present(present(terms.rules).injury), terms, event.injury_on, 0)
+    pay = InsuredPay(
+        Decimal(0), Decimal(0), Decimal(100), 2, topped_up=frozenset({span[0]})
+    )
+    effect = EventEffect(irpef_delta=Decimal(100))
+
+    with_injury_ratei(effect, event, span, terms, rule, pay, ctx, advanced=True)
+
+    # Level 4: (1,057.07 + 442.41 + 10.33) / 170 * 40 / 6 * 2 / 12
+    # gives 9.8680 daily. Advance 60% + 75%; retain only the 60% day.
+    (item,) = effect.items
+    assert (item.item_id, item.amount) == ("evt0_inail_ratei", Decimal("13.32"))
+    assert effect.insurer_ratei == Decimal("5.92")
+    assert effect.irpef_delta == Decimal("113.32")
