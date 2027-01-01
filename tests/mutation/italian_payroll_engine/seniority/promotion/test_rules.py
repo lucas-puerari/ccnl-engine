@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import SeniorityPromotion
+from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
 from italian_payroll_engine.seniority.promotion.policies import promotion_months
 from italian_payroll_engine.seniority.promotion.rules import (
     before_promotion,
@@ -18,6 +20,9 @@ from italian_payroll_engine.seniority.promotion.rules import (
     with_promotion,
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 _MARCH, _MAY, _JULY = date(2026, 3, 10), date(2026, 5, 1), date(2026, 7, 1)
 _FROM_4 = SeniorityPromotion(_MARCH, "4")
@@ -120,3 +125,91 @@ def test_restart_clock_only_on_a_qualifying_nomination() -> None:
         )
         == 48
     )
+
+
+def _restart_rules(**update: object) -> SeniorityIncrements:
+    """Return the bancari rules of the restart clock, without the CCNL freezes.
+
+    Args:
+        **update: Fields replacing the ones of the CCNL.
+
+    Returns:
+        The rules with no freeze, and the restart open to every hire date.
+    """
+    rules = load_ccnl("bancari-abi").parameters.seniority_increments
+    return rules.model_copy(
+        update={"freezes": (), "promotion_restart_hired_after": None, **update}
+    )
+
+
+def test_the_clock_is_zero_in_the_month_of_the_nomination() -> None:
+    """Nominated 15 March 2022, the clock of 1 March 2022 has no month yet."""
+    rules = load_ccnl("bancari-abi").parameters.seniority_increments
+    promoted = replace(
+        new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 15), "QD3")
+    )
+
+    assert (
+        promotion_months(rules, "QD4", promoted, date(2000, 1, 1), date(2022, 3, 1))
+        == 0
+    )
+    assert (
+        promotion_months(rules, "QD4", promoted, date(2000, 1, 1), date(2022, 2, 1))
+        is None
+    )
+
+
+def test_a_frozen_period_takes_its_months_off_the_clock() -> None:
+    """The CCNL counts QD4 from 1 January 2024: the clock loses Mar 2022 to Dec 2023.
+
+    Nominated 15 March 2022, on 1 March 2026 the clock is 48 months; the 22
+    months from 1 March 2022 to 1 January 2024 are not counted for QD4: 26.
+    """
+    rules = _restart_rules(counted_from_by_level={"QD4": date(2024, 1, 1)})
+    promoted = replace(
+        new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 15), "QD3")
+    )
+
+    assert (
+        promotion_months(rules, "QD4", promoted, date(2000, 1, 1), date(2026, 3, 1))
+        == 26
+    )
+
+
+def test_a_freeze_of_earlier_hires_does_not_reach_a_later_hire() -> None:
+    """Freeze to 1 Jan 2024 for staff hired by 10 March 2022 only.
+
+    Hired 20 March 2022, nominated 25 March 2022: on 15 April 2022 the clock is
+    one month and the freeze does not apply, so it stays at 1.
+    """
+    freeze = SeniorityFreeze(
+        valid_from=date.min, valid_until=date(2024, 1, 1), hired_until=date(2022, 3, 10)
+    )
+    rules = _restart_rules(freezes=(freeze,))
+    promoted = replace(
+        new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 25), "QD3")
+    )
+
+    assert (
+        promotion_months(rules, "QD4", promoted, date(2022, 3, 20), date(2022, 4, 15))
+        == 1
+    )
+
+
+def test_an_unknown_hire_date_is_aged_by_the_months_served() -> None:
+    """Without a hire date the freeze for staff hired by 31 Dec 2021 is left out.
+
+    48 months served on 1 March 2026 put the hire in March 2022, after the
+    freeze cohort: the clock keeps its 48 months.
+    """
+    freeze = SeniorityFreeze(
+        valid_from=date.min,
+        valid_until=date(2024, 1, 1),
+        hired_until=date(2021, 12, 31),
+    )
+    rules = _restart_rules(freezes=(freeze,))
+    promoted = replace(
+        new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 15), "QD3")
+    )
+
+    assert promotion_months(rules, "QD4", promoted, None, date(2026, 3, 1)) == 48
