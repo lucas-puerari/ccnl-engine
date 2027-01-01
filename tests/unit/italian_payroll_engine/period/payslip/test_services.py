@@ -114,7 +114,15 @@ def test_mixed_sickness_deductions_over_pay_have_the_sickness_reason(
         )
 
 
-def test_run_facts_preserve_inputs_and_applicable_ceiling() -> None:
+@pytest.mark.parametrize(
+    ("ceiling_applies", "expected_ceiling"), [(True, Decimal(100000)), (False, None)]
+)
+@pytest.mark.parametrize("withholding_agent", [True, False])
+def test_run_facts_preserve_inputs_and_applicable_ceiling(
+    ceiling_applies: bool,
+    expected_ceiling: Decimal | None,
+    withholding_agent: bool,
+) -> None:
     """Reconciliation receives each supplied fact and the applicable massimale."""
     employment = EmploymentPeriod(date(2026, 1, 1))
     request = period(commercio_l4(employment), 5).calculation_request()
@@ -129,14 +137,15 @@ def test_run_facts_preserve_inputs_and_applicable_ceiling() -> None:
     facts = run_facts(
         request,
         rules,
-        ivs_ceiling_applies=True,
+        ivs_ceiling_applies=ceiling_applies,
         pdr_cap=Decimal(5000),
         accruals=(accrual,),
         projected_taxable=Decimal(30000),
-        withholding_agent=True,
+        withholding_agent=withholding_agent,
     )
     assert facts.employment_period == employment
-    assert facts.ivs_ceiling == Decimal(100000)
+    assert facts.ivs_ceiling == expected_ceiling
     assert facts.pdr_cap == Decimal(5000)
     assert facts.accruals == (accrual,)
     assert facts.projected_taxable == Decimal(30000)
+    assert facts.withholding_agent is withholding_agent
