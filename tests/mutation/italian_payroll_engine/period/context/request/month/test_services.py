@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -208,6 +208,59 @@ def _postal_request() -> tuple[PeriodCalculationRequest, RunContract]:
     return request, build_context(
         request, bundled_repository(), bundled_policies()
     ).contract
+
+
+def test_training_split_uses_category_for_agricultural_ladder() -> None:
+    """An impiegato training for level 4 starts on the level 7 ladder."""
+    request, _ = _date_context()
+    request = replace(
+        request,
+        ccnl_id="cooperative-consorzi-agricoli",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=Apprentice(
+            0,
+            training_ends_on=date(2026, 1, 14),
+            track="professionalizzante (livelli 1-5)",
+        ),
+    )
+    contract = build_context(request, bundled_repository(), bundled_policies()).contract
+    expected = contract.ccnl.level_by_code("7").base_salary.value_at(date(2026, 1, 1))
+    chains = services.training_stretch(
+        request, contract, WorkerCategory.IMPIEGATO, RunKind.REGULAR
+    )
+    assert chains is not None
+    assert chains.stretches[0][1].base == expected
+
+
+def test_training_net_cap_uses_clerk_age_seniority_rule() -> None:
+    """The clerk under 20 has no increment in the qualified net ceiling."""
+    request, _ = _date_context()
+    request = replace(
+        request,
+        ccnl_id="comunicazione-artigianato-confartigianato",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=Apprentice(
+            36, track="impiegati_amministrativi", training_ends_on=date(2026, 1, 14)
+        ),
+        seniority=SeniorityFact(
+            36, date(2026, 1, 1), SenioritySource.PAYSLIP, birth_date=date(2007, 1, 1)
+        ),
+    )
+    contract = build_context(request, bundled_repository(), bundled_policies()).contract
+    assert contract.year_rules.inps is not None
+    assert contract.year_rules.apprentice is not None
+    # Level 4 minimum is 1763.56; gross up the ordinary net at apprentice rates.
+    minimum = Decimal("1763.56")
+    ordinary = contract.year_rules.inps.employee_rate
+    apprentice = contract.year_rules.apprentice.employee_rate
+    reduction = (minimum - minimum * (1 - ordinary) / (1 - apprentice)).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    chains = services.training_stretch(
+        request, contract, WorkerCategory.IMPIEGATO, RunKind.REGULAR
+    )
+    assert chains is not None
+    assert chains.stretches[1][1].base == minimum - reduction
 
 
 def test_training_qualified_stretch_retains_worker_category() -> None:
