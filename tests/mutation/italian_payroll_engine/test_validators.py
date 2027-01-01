@@ -33,6 +33,15 @@ def test_oversized_decimal_error_identifies_feature() -> None:
     assert raised.value.feature == "payroll"
 
 
+def test_oversized_decimal_error_remediation_includes_magnitude_limit() -> None:
+    """The correction explains the exclusive magnitude limit for the field."""
+    with pytest.raises(InvalidInputError) as raised:
+        require_decimal(Decimal("1E+9"), "Input.amount", feature="payroll")
+    assert raised.value.remediation == (
+        "Supply Input.amount as a finite Decimal below 1E+9 in magnitude."
+    )
+
+
 def test_oversized_decimal_error_describes_bound_and_value() -> None:
     """The diagnostic states the exclusive magnitude bound and rejected value."""
     with pytest.raises(InvalidInputError) as raised:
