@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.absence.month.room.models import MonthRoom
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyEvent
@@ -270,3 +271,25 @@ def test_unpaid_absences_share_the_full_month_remainder(
         1: expected_month_pay / 2,
     }
     assert all(hold.rest for hold in deductions.values())
+
+
+def test_a_shared_partial_room_is_split_by_each_absence_at_its_date(
+    changed: _EventHandlerCtx,
+) -> None:
+    """The two one-day claims on EUR 60 remaining have quotas in a 2:1 ratio."""
+    before = AbsenceEvent(_day(12), Decimal(8), working_days=1)
+    after = AbsenceEvent(_day(19), Decimal(4), working_days=1)
+    room = MonthRoom(
+        pay=Decimal("1374.92"),
+        limit=Decimal(1200),
+        days_left=1,
+        covered=False,
+        taken=Decimal(1140),
+    )
+    found = changed_absences((before, after), changed, room)
+    owed = Decimal(1200 - 1140)
+    assert {index: hold.amount for index, hold in found.items()} == {
+        0: owed * 2 / 3,
+        1: owed / 3,
+    }
+    assert all(hold.rest and not hold.whole_month for hold in found.values())
