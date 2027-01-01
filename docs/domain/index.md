@@ -32,7 +32,7 @@ Un CCNL dura di norma un **triennio contrattuale**. Alla scadenza entra in *vaca
 
 1. **CCNL nazionale**: fissa il minimo.
 2. **Accordo integrativo territoriale**: integra a livello provinciale o regionale, spesso in edilizia o agricoltura.
-3. **Contratto aziendale**: può migliorare il CCNL nazionale, non peggiorarlo (principio del *favor prestatoris*).
+3. **Contratto aziendale**: può migliorare il CCNL nazionale e di norma non può peggiorarlo (principio del *favor prestatoris*). L'art. 8 del D.L. 138/2011 permette però intese aziendali o territoriali in deroga, nelle materie elencate dalla legge e a certe condizioni.
 
 Il motore carica il CCNL nazionale. Passa le integrazioni territoriali e aziendali con `EmployerProfile.second_level_elements`; vedi [Contrattazione di secondo livello](../engine/second-level.md).
 

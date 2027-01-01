@@ -4,7 +4,7 @@ Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.con
 
 ## Tempo indeterminato { #permanent-tempo-indeterminato }
 
-È il rapporto ordinario senza limite di durata, previsto dall'art. 2094 c.c. Si applicano le aliquote INPS piene. Gli altri tipi si confrontano con questo.
+È il rapporto senza data di fine: per la legge è la forma comune di rapporto di lavoro (D.Lgs. 81/2015 art. 1). Si applicano le aliquote INPS piene. Gli altri tipi si confrontano con questo.
 
 ```python
 --8<-- "docs/examples/period/example.py"
@@ -23,7 +23,7 @@ Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.con
 
 Il comma 1 (limiti di 12 e 24 mesi e causali) non si applica ai contratti delle pubbliche amministrazioni. Non si applica neppure a quelli di università private, istituti ed enti di ricerca e società pubbliche di ricerca con lavoratori chiamati a insegnare, fare ricerca o svolgere le attività collegate elencate nella legge. Per questi contratti restano le regole precedenti al D.L. 87/2018 (art. 19 c. 5-bis).
 
-A parità di livello, lordo e netto sono uguali a quelli del tempo indeterminato. Il datore di lavoro paga però una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
+A parità di livello, il lordo è uguale a quello del tempo indeterminato. Il netto può cambiare per i redditi fino a 15.000 euro: il motore usa un minimo della detrazione dell'art. 13 TUIR di 690 euro l'anno, che sale a 1.380 se almeno un rapporto considerato è a termine ([regole fiscali](../engine/fiscal.md)). Il datore di lavoro paga inoltre una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
 
 ### Maggiorazione NASpI { #naspi-surcharge }
 
@@ -53,7 +53,7 @@ Il motore non modella il rimborso della maggiorazione dopo trasformazione a temp
 
 ## Apprendistato { #apprenticeship-apprendistato }
 
-L'*apprendistato professionalizzante* (art. 44 D.Lgs. 81/2015) forma il lavoratore per una qualifica. Il datore di lavoro paga contributi INPS ridotti e di una retribuzione iniziale inferiore al minimo del livello di arrivo. Durata e progressione retributiva dipendono dal CCNL, non dalla legge.
+L'*apprendistato professionalizzante* (art. 44 D.Lgs. 81/2015) forma il lavoratore per una qualifica. Il datore di lavoro paga contributi INPS ridotti. La retribuzione iniziale è inferiore al minimo del livello di arrivo. Durata e progressione retributiva dipendono dal CCNL, non dalla legge.
 
 `Apprentice` gestisce due percorsi:
 

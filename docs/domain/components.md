@@ -40,7 +40,7 @@ Il contratto individuale non può ridurre il minimo fissato dal CCNL. Il motore 
 
 ## Indennità storiche { #3-historical-allowances-indennità-storiche }
 
-La contingenza è un adeguamento al costo della vita congelato nel 1993. L’EDR (Elemento Distinto della Retribuzione) è una somma storica di 10,33 € mensili. Il terzo elemento dipende dal contratto. Se il CCNL ha incluso contingenza ed EDR nel minimo, il motore non le aggiunge di nuovo.
+La contingenza adeguava la paga al costo della vita. L’adeguamento automatico è stato prorogato l’ultima volta fino al 31 dicembre 1991 (L. 191/1990 art. 1): da allora la voce non cresce più con i prezzi. L’EDR (Elemento Distinto della Retribuzione) è una somma storica di 10,33 € mensili. Il terzo elemento dipende dal contratto. Se il CCNL ha incluso contingenza ed EDR nel minimo, il motore non le aggiunge di nuovo.
 
 ## Scatti di anzianità { #4-seniority-increments-scatti-di-anzianità }
 
