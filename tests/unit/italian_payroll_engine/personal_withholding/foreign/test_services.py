@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.period.step.services import run_events
@@ -78,8 +78,10 @@ def test_declared_amount_is_not_reversed() -> None:
 _FOREIGN = "personal monthly amount"
 
 
-def _abroad(**fields: Any) -> RunContext:
-    return run_context("universita-aran", "CEL", foreign_service=True, **fields)
+def _abroad(monthly: Decimal | None = None) -> RunContext:
+    return run_context(
+        "universita-aran", "CEL", foreign_service=True, foreign_iis_monthly=monthly
+    )
 
 
 def test_an_unstated_amount_abroad_is_asked_for() -> None:
@@ -93,13 +95,13 @@ def test_an_unstated_amount_abroad_is_asked_for() -> None:
         CalculationStatus.INCOMPLETE,
     )
     assert _FOREIGN in issue.message
-    assert foreign_salary_issue(_abroad(foreign_iis_monthly=Decimal(120))) is None
+    assert foreign_salary_issue(_abroad(Decimal(120))) is None
     assert foreign_salary_issue(run_context("universita-aran", "CEL")) is None
 
 
 def test_the_amount_leaves_cash_and_stays_in_pension_and_severance_bases() -> None:
     """120 off the base salary, 120 back into the INPS and TFR bases."""
-    ctx = _abroad(foreign_iis_monthly=Decimal(120))
+    ctx = _abroad(Decimal(120))
     totals = run_events(ctx).totals
 
     reduced, adjusted = reduce_foreign_salary(ctx, totals)
