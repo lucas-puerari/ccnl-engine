@@ -21,6 +21,7 @@ from italian_payroll_engine.absence.named.rules import (
     with_named_leaves,
 )
 from italian_payroll_engine.absence.paid.models import AbsenceReason
+from italian_payroll_engine.absence.policies import FIELD
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
@@ -411,6 +412,4 @@ def test_the_base_of_a_share_is_asked_for_the_absence(
     share = paid_share_of(_LEAVE, cast("HourlyTerms", SimpleNamespace(base=base)))
 
     assert share == Decimal("0.4")
-    base.assert_called_once_with(
-        date(2026, 6, 1), named_rules.FIELD, "absence", "minimo"
-    )
+    base.assert_called_once_with(date(2026, 6, 1), FIELD, "absence", "minimo")
