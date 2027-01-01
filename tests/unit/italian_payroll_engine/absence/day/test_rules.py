@@ -205,9 +205,9 @@ def test_annual_pay_uses_listed_earnings_and_completed_half_days(
         update={"multiplier": Decimal("0.9066")}
     )
     terms = replace(_terms(clause), full_time_week_days=week_days)
-    missing = day_units(_EVENT, terms, clause, _BASE)
-    assert isinstance(missing, Unstated)
-    assert missing.field == "AbsenceEvent.listed_annual_pay"
+    assert day_units(_EVENT, terms, clause, _BASE) == Unstated(
+        "AbsenceEvent.listed_annual_pay", "listed annual pay is unknown"
+    )
     event = replace(_EVENT, listed_annual_pay=Decimal(26000))
     with localcontext(rounding=ROUND_UP):
         quota = resolve_absence(event, terms)
