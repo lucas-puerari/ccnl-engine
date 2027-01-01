@@ -88,6 +88,8 @@ def test_stepped_level_needs_the_start_once_hire_could_allow_promotion(
     assert issue is not None
     assert issue.code == "entry_level_start_unknown"
     assert issue.fact == "level_started_on"
+    assert issue.capability == "base_salary"
+    assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.blocks
     assert "the junior minimum shown is provisional" in issue.message
 
@@ -118,6 +120,7 @@ def test_maritime_tenure_allowance_depends_on_possible_96_months_at_level(
     assert issue is not None
     assert issue.code == "level_service_unknown"
     assert issue.fact == "level_started_on"
+    assert issue.capability == "base_salary"
     assert issue.blocks
     assert issue.status is CalculationStatus.INCOMPLETE
     assert "state Employment.level_started_on" in issue.message
@@ -148,20 +151,34 @@ def test_deduction_days_need_no_pay_fact_only_for_a_withholding_employer(
     assert issue.code == "deduction_days_unknown"
     assert issue.fact == "no_pay_due"
     assert issue.capability == "irpef"
+    assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.blocks
     assert "state AbsenceEvent.no_pay_due" in issue.message
 
 
 @pytest.mark.parametrize(
-    ("hours", "full", "asked"), [(20, None, True), (20, 40, False), (None, None, False)]
+    ("ccnl", "level", "hours", "full", "asked"),
+    [
+        (_SHOP, "4", 20, None, True),
+        (_SHOP, "4", 20, 40, False),
+        (_SHOP, "4", None, None, False),
+        ("lavoro-domestico-convivente-orario-ridotto", "B", 20, None, False),
+    ],
+    ids=["missing-full-time", "known-full-time", "no-contracted-hours", "flat-pay"],
 )
 def test_part_time_fraction_requires_the_full_time_denominator(
+    ccnl: str,
+    level: str,
     hours: int | None,
     full: int | None,
     asked: bool,
 ) -> None:
-    """D.Lgs. 81/2015 art. 7: 20 hours alone do not define a proportional salary."""
-    issue = full_time_issue(_context(_SHOP, "4", hours=hours, full=full))
+    """D.Lgs. 81/2015 art. 7: 20 hours alone do not define a proportional salary.
+
+    Domestic work art. 14: the reduced live-in regime instead pays a flat minimum
+    through 30 weekly hours, without a full-time denominator.
+    """
+    issue = full_time_issue(_context(ccnl, level, hours=hours, full=full))
     if not asked:
         assert issue is None
         return
@@ -169,6 +186,7 @@ def test_part_time_fraction_requires_the_full_time_denominator(
     assert issue.code == "full_time_hours_unknown"
     assert issue.fact == "full_time_weekly_hours"
     assert issue.capability == "base_salary"
+    assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.blocks
     assert "20 weekly hours but not the full time of the contract" in issue.message
 
