@@ -1904,6 +1904,21 @@
       "remediation": "Art. 114(2-3), p. 269: first 50 weekday hours banked without cash; worker states yearly preceding hours, EUR 669.12 base for 50 at 3A1."
     },
     {
+      "id": "overtime_claim_deadline",
+      "institute": "overtime",
+      "variant": "claim_deadline",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 17, signed PDF p. 271"
+      },
+      "discriminant": "claim_deadline",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 114 c. 17, signed PDF p. 271: “entro 12 mesi dalla data in cui avrebbe dovuto effettuarsi l’erogazione”. This is the worker’s claim window measured from when payment was due, not a rate or deduction. Resolve timeliness and entitlement before submitting historical overtime for pricing; payroll does not reject or zero an agreed amount based on claim age."
+    },
+    {
       "id": "overtime_final_50_paid",
       "institute": "overtime",
       "variant": "final_50_paid",

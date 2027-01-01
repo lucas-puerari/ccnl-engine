@@ -3066,6 +3066,17 @@
       ]
     },
     {
+      "id": "overtime",
+      "variant": "claim_deadline",
+      "clause": "Art. 114 c. 17",
+      "text": 5,
+      "page": 271,
+      "quote": "entro 12 mesi dalla data in cui avrebbe dovuto effettuarsi l’erogazione",
+      "requirement_ids": [
+        "overtime_claim_deadline"
+      ]
+    },
+    {
       "id": "shift_work",
       "variant": "individual_flexibility_exclusion",
       "clause": "Art. 116 c. 2",

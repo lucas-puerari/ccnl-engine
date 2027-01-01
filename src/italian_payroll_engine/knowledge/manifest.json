@@ -2758,7 +2758,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c3174d6ffc78b6a130bcbe848e8dd57be8b3f69d36359ac9a907889777e05cf5",
+      "source_hash": "fc74a7b918f5cbfa00db607eb10968637cc3b77e19ce8843f5124a3aee83b0a2",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/bancari-abi.json.gz",
