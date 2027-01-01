@@ -164,6 +164,7 @@ class TestPosition:
         position = self._SCHEDULE.position(
             adjustment, _ids("2026-01-regular", "2026-02-regular")
         )
+        assert position.slots == 12
         assert (position.remaining, len(position.upcoming)) == (10, 9)
         assert not position.settles
         everything = frozenset(s.payment.run_id for s in self._SCHEDULE.slots)
