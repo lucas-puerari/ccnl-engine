@@ -2451,6 +2451,17 @@
     },
     {
       "id": "worker_category",
+      "variant": "permanent_higher_substitution",
+      "clause": "Art. 106 cc. 1–2",
+      "text": 5,
+      "page": 252,
+      "quote": "al livello retributivo corrispondente ai compiti",
+      "requirement_ids": [
+        "worker_category_permanent_higher_substitution"
+      ]
+    },
+    {
+      "id": "worker_category",
       "variant": "quadri_branch_staffing",
       "clause": "Art. 91 comma 4",
       "text": 0,

@@ -4645,6 +4645,21 @@
       "remediation": "Art. 38 c. 11, signed PDF p. 97: \"superiore alla metà dell'orario mensile\". The firm counts the hours of the month in each duty and states the level that prevails, as for full-time staff under art. 99(7); the engine pays that level and does not check the count."
     },
     {
+      "id": "worker_category_permanent_higher_substitution",
+      "institute": "worker_category",
+      "variant": "permanent_higher_substitution",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 106 cc. 1–2, signed PDF p. 252"
+      },
+      "discriminant": "permanent_higher_substitution",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 106 cc. 1–2, signed PDF p. 252: “al livello retributivo corrispondente ai compiti”. This vests the classification, not a second payment. The employer records the resulting Employment.level_code or a dated MonthSegment. Check five months within six with 30 consecutive working days; for a protected absence, check cessation and at least six months, or nine months without cessation for the specified higher-level substitution outside intra-third-area moves. The separate c. 3 row pays the temporary difference."
+    },
+    {
       "id": "worker_category_quadri_branch_staffing",
       "institute": "worker_category",
       "variant": "quadri_branch_staffing",
