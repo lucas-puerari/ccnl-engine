@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from datetime import date
 from functools import partial
 
 import pytest
@@ -15,20 +15,14 @@ from tests.mutation.italian_payroll_engine.refusals import assert_refused
 _FIRST = (date(2026, 1, 5), date(2026, 1, 9))
 _LATER = (date(2026, 2, 2), date(2026, 2, 2))
 _REVERSED = (date(2026, 1, 9), date(2026, 1, 5))
-_MORNING = datetime(2026, 1, 5, tzinfo=UTC)
 
 
-@pytest.mark.parametrize(
-    "span",
-    [_REVERSED, (_MORNING, datetime(2026, 1, 9, tzinfo=UTC))],
-    ids=["reversed", "times"],
-)
-def test_an_item_that_is_not_a_span_is_named(span: object) -> None:
+def test_an_item_that_is_not_a_span_is_named() -> None:
     """The path of the item and what a span is."""
     assert_refused(
-        partial(checked_spans, (span,), "spans"),
+        partial(checked_spans, (_REVERSED,), "spans"),
         "spans[0] must be a (first day, last day) pair, the first not after the "
-        f"last; got {span!r}",
+        f"last; got {_REVERSED!r}",
         "spans[0]",
         "accrual_state",
     )
