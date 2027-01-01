@@ -1,5 +1,6 @@
 """Tests for the shared ruleset provenance model (metadata/domain/rules.py)."""
 
+import hashlib
 from datetime import date
 
 import pytest
@@ -54,10 +55,9 @@ class TestSourceHash:
         assert source_hash(raw) == source_hash(shuffled)
 
     def test_non_ascii_is_stable(self) -> None:
-        """Non-ASCII chars hash deterministically (ensure_ascii=False)."""
-        a = source_hash({"nome": "Piemonte"})
-        b = source_hash({"nome": "Piemonte"})
-        assert a == b
+        """Non-ASCII characters are encoded as UTF-8 rather than JSON escapes."""
+        expected = hashlib.sha256(b'{"nome":"citt\xc3\xa0"}').hexdigest()
+        assert source_hash({"nome": "città"}) == expected
 
     def test_digest_shape(self) -> None:
         """Digest is a 64-char lowercase hex string."""
