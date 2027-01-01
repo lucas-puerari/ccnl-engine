@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -15,6 +15,7 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.period.amount.services import _compute_amounts
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -207,3 +208,35 @@ def test_impatriati_needs_child_status_only_in_the_five_year_window(
         for issue in amounts.issues
         if issue.code == "impatriati_minor_child_unknown"
     ] == ([True] if blocks else [])
+
+
+@pytest.mark.parametrize(
+    ("young", "rate"), [(None, "0.02"), (False, "0.02"), (True, "0.022")]
+)
+def test_cometa_carries_the_open_young_member_issue(
+    young: bool | None, rate: str
+) -> None:
+    """Cometa uses the C3 minimum; absent young status defaults to 2% and blocks."""
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+        employer=EmployerProfile(headcount=Headcount(50)),
+        opening_state=PeriodState.zero(),
+        pension_fund=PensionFundEnrolment(
+            "COMETA", Decimal("0.012"), tfr_to_fund=True, young_member=young
+        ),
+    )
+    amounts, _, _, _ = _compute_amounts(_amounts_input(request))
+    assert amounts.pension is not None
+    # C3 table effective 1 June 2025, times the employer rate in the Cometa clause.
+    assert amounts.pension.employer == (Decimal("2158.26") * Decimal(rate)).quantize(
+        Decimal("0.01"), ROUND_HALF_UP
+    )
+    found = [
+        i.blocks
+        for i in amounts.issues
+        if i.code == "pension_fund_young_member_unknown"
+    ]
+    assert found == ([True] if young is None else [])
