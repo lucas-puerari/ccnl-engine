@@ -73,3 +73,19 @@ def test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary() -> 
     assert [
         item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
     ] == [Decimal("8912.60")]
+
+
+def test_quadro_death_counts_only_completed_years_above_six() -> None:
+    """Annex 6(4), p. 305: six years and a month earn five monthly pays.
+
+    QD3 March 2026: 5 x (4396.88 + 109.61) x 13/12 = 24410.15,
+    not the 5.5-month amount (26851.17) for a seventh completed year.
+    """
+    result = terminate(
+        Leaver("bancari-abi", "QD3", date(2020, 2, 1), WorkerCategory.QUADRO),
+        date(2026, 3, 31),
+        TerminationCause.DEATH,
+    )
+    assert [
+        item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
+    ] == [Decimal("24410.15")]

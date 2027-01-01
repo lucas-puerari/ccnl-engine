@@ -257,6 +257,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     provenance = _provenance(event, rules)
     travel = travel_pay(event, rules, ctx.hourly)
     gross = standby + call_pay + travel
+    in_tfr = rules.tfr_applies(terms.level_code, ctx.hourly.roles)
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = StandbyEarning(
         item_id=ctx.evt_id,
@@ -279,7 +280,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
             "calls": str(event.calls),
             "call_fee": fee,
             "travel_pay": travel,
-            "in_tfr_base": str(rules.in_tfr_base).lower(),
+            "in_tfr_base": str(in_tfr).lower(),
         },
         source=None if provenance is None else provenance.location,
         amount=gross,
@@ -298,7 +299,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         ],
         inps_delta=gross,
         irpef_delta=gross,
-        tfr_delta=gross if rules.in_tfr_base else _ZERO,
+        tfr_delta=gross if in_tfr else _ZERO,
         decisions=[decision],
         issues=standby_issues(event, rules, ctx.hourly),
     )

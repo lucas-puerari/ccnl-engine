@@ -16,6 +16,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (
+    DismissalGround,
     LodgingHeating,
     ServiceLodging,
     TerminationCause,
@@ -86,6 +87,27 @@ def test_only_a_configured_and_stated_dismissal_excludes_notice(
     )
     terms = _terms(rules=rules, roles=roles)
     expected = "notice_excluded_on_dismissal" if excluded else None
+    assert nil_reason(_ACT, terms, cause) == expected
+
+
+@pytest.mark.parametrize(
+    ("enabled", "cause", "ground", "exempt"),
+    [
+        (True, _R, DismissalGround.INCAPACITY, True),
+        (True, _R, None, False),
+        (True, _D, DismissalGround.INCAPACITY, False),
+        (False, _R, DismissalGround.INCAPACITY, False),
+    ],
+)
+def test_no_notice_for_incapacity_only_on_the_stated_resignation(
+    enabled: bool, cause: TerminationCause, ground: DismissalGround | None, exempt: bool
+) -> None:
+    """The rule is opt-in and does not change dismissals or ordinary resignations."""
+    rules = _rules().model_copy(
+        update={"incapacity_resignation_without_notice": enabled}
+    )
+    terms = _terms(rules=rules, ground=ground)
+    expected = "notice_excluded_on_incapacity_resignation" if exempt else None
     assert nil_reason(_ACT, terms, cause) == expected
 
 

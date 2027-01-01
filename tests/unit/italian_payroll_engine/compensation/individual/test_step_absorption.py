@@ -16,6 +16,7 @@ from italian_payroll_engine.compensation.individual import rules
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.compensation.individual.rules import (
     _absorbed,
+    _amount_on,
     _offset_allowance,
     individual_element_decisions,
     monthly_on,
@@ -213,3 +214,43 @@ def test_absorbed_splits_regular_and_extra_pay(has_element: bool) -> None:
 def test_offset_allowance_at_zero_keeps_the_original_series() -> None:
     """Zero excess leaves the allowance itself in place, not a reconstruction."""
     assert _offset_allowance(_ALLOWANCE, Decimal(0), _DAY) is _ALLOWANCE
+
+
+@pytest.mark.parametrize(
+    ("monthly", "level", "code", "expected"),
+    [
+        ("100", "QD3", "ex_intesa_2007", "97.93"),
+        ("1", "QD3", "ex_intesa_2007", "0"),
+    ],
+    ids=["reduced", "never-negative"],
+)
+def test_a_guarantee_loses_only_the_rise_beyond_the_grade_it_is_compared_to(
+    monthly: str, level: str, code: str, expected: str
+) -> None:
+    """ABI: from March 2026 the QD3 minimum exceeds the QD2 one by 2.07 more."""
+    ccnl = load_ccnl("bancari-abi")
+    element = IndividualElement(
+        code, Decimal(monthly), absorbable=True, as_of=date(2026, 2, 1)
+    )
+    amount, clause = _amount_on(
+        ccnl, element, ccnl.level_by_code(level), date(2026, 3, 1), None
+    )
+    assert amount == Decimal(expected)
+    assert clause is ccnl.parameters.relative_individual_absorption
+    assert clause is not None
+
+
+@pytest.mark.parametrize(
+    ("level", "code"), [("QD3", "merit"), ("QD2", "ex_intesa_2007")]
+)
+def test_other_pay_and_other_grades_follow_the_ordinary_absorption(
+    level: str, code: str
+) -> None:
+    """The whole rise of the minimum of the level is taken off 1,000 euro."""
+    ccnl = load_ccnl("bancari-abi")
+    granted, day = date(2026, 2, 1), date(2026, 3, 1)
+    grade = ccnl.level_by_code(level)
+    element = IndividualElement(code, Decimal(1000), absorbable=True, as_of=granted)
+    rise = grade.base_salary.value_at(day) - grade.base_salary.value_at(granted)
+    assert rise > 0
+    assert _amount_on(ccnl, element, grade, day, None) == (Decimal(1000) - rise, None)

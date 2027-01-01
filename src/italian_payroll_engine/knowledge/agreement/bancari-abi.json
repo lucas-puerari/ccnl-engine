@@ -81,15 +81,15 @@
     "notes": [
       {
         "kind": "source",
-        "text": "Signed coordinated CCNL, CNEL 221747, PDF p. 227, art. 94 c. 3: 'Qualora in caso di passaggio al 3° livello della categoria dei quadri direttivi, che avvenga successivamente al 31 dicembre 2007, emerga che l'interessato viene a beneficiare di un incremento annuo inferiore a € 3.000, l'impresa provvede a erogare la differenza necessaria a garantire comunque detto incremento minimo sotto forma di “assegno ex intesa 8 dicembre 2007”.' 'L'assegno in parola è riassorbibile per effetto di futuri incrementi retributivi.' 'L'assorbimento per effetto degli scatti di anzianità avviene in ragione della differenza tra la misura dello scatto prevista per il 3° livello retributivo e quella prevista per il 2° livello retributivo.' Art. 107 c. 1, PDF p. 253: 'lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare maturati all'atto del passaggio, nelle misure previste per il nuovo inquadramento.' C. 2: 'un numero di scatti di anzianità e di importi ex ristrutturazione tabellare - nelle misure previste per il nuovo inquadramento - per un importo che risulti complessivamente il più vicino alla cifra che l'interessato ha maturato globalmente allo stesso titolo nell'inquadramento precedente.' C. 5, PDF p. 254: 'L'eventuale maggiore retribuzione già percepita dalla lavoratrice/lavoratore, rispetto al trattamento determinato secondo le norme di cui ai comma precedenti, viene mantenuta come assegno “ad personam” assorbibile con successivi scatti di anzianità e/o passaggi di livello retributivo.' Employer states the prior pay, the post-promotion scatti via SeniorityFact and any absorbable IndividualElement; there is no inference of prior pay. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Signed coordinated CCNL, CNEL 221747, PDF p. 227, art. 94 c. 3: 'Qualora in caso di passaggio al 3° livello della categoria dei quadri direttivi, che avvenga successivamente al 31 dicembre 2007, emerga che l'interessato viene a beneficiare di un incremento annuo inferiore a € 3.000, l'impresa provvede a erogare la differenza necessaria a garantire comunque detto incremento minimo sotto forma di “assegno ex intesa 8 dicembre 2007”.' 'L'assegno in parola è riassorbibile per effetto di futuri incrementi retributivi.' 'L'assorbimento per effetto degli scatti di anzianità avviene in ragione della differenza tra la misura dello scatto prevista per il 3° livello retributivo e quella prevista per il 2° livello retributivo.' Art. 107 c. 1, PDF p. 253: 'lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare maturati all'atto del passaggio, nelle misure previste per il nuovo inquadramento.' C. 2: 'un numero di scatti di anzianità e di importi ex ristrutturazione tabellare - nelle misure previste per il nuovo inquadramento - per un importo che risulti complessivamente il più vicino alla cifra che l'interessato ha maturato globalmente allo stesso titolo nell'inquadramento precedente.' C. 5, PDF p. 254: 'L'eventuale maggiore retribuzione già percepita dalla lavoratrice/lavoratore, rispetto al trattamento determinato secondo le norme di cui ai comma precedenti, viene mantenuta come assegno “ad personam” assorbibile con successivi scatti di anzianità e/o passaggi di livello retributivo.' Employer states the prior pay, the post-promotion scatti via SeniorityFact and any absorbable IndividualElement; there is no inference of prior pay. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). Art. 94 c. 4, p. 227: \"Tale differenza va mantenuta inalterata tempo\nper tempo rispetto alla retribuzione del quadro direttivo\". DECLARED READING: preserve the wage differential versus QD2, so only 40.86 - 38.79 = EUR 2.07 of the March 2026 minimum increase absorbs the guarantee; a new step absorbs 95.31 - 41.55 = EUR 53.76, excluding restructuring pay. Alternatively, read c. 3 as full absorption by increases of the QD3 minimum and apply the comparison only to steps."
       },
       {
         "kind": "info",
-        "text": "Hourly divisor 207,69 for the 37.5h/week period (2023-11-23 to 2024-06-30) and 204,92 from 2024-07-01 (37h/week): 360 x daily hours / 13 (Art. 114 c. 15, Art. 108)."
+        "text": "Hourly divisor 207,69 for the 37.5h/week period (2023-11-23 to 2024-06-30) and 204,92 from 2024-07-01 (37h/week): 360 x daily hours / 13 (Art. 114 c. 15, Art. 108). Signed coordinated art. 114 c. 15, p. 271: \"1/360 della retribu-\nzione annua per ogni giornata diviso 7,4\". https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "info",
-        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. Passage to QD3 or QD4 restarts the 48-month first interval; the stated nomination resets the clock for known hires after 1 July 1995. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2). DECLARED READING: use the post-cohort caps as provisional defaults when historical earned scatti are not supplied, not as the historical contractual caps. Limit automatic restart to known post-cohort hires because the historical increment schedule is not quantified here; art. 94(1) itself does not impose that hire-date condition."
+        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. Passage to QD3 or QD4 restarts the 48-month first interval; the stated nomination resets the clock for known hires after 1 July 1995. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2). DECLARED READING: use the post-cohort caps as provisional defaults when historical earned scatti are not supplied, not as the historical contractual caps. Limit automatic restart to known post-cohort hires because the historical increment schedule is not quantified here; art. 94(1) itself does not impose that hire-date condition. The 1 July 1995 cutoff is a declared implementation boundary, not a promotion-restart date printed in the clause. Art. 94 c. 2, p. 227: \"e decorrono dalla data di assunzione o nomina\". Signed coordinated CCNL: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "simplification",
@@ -113,7 +113,7 @@
       },
       {
         "kind": "source",
-        "text": "SCATTI: the freeze of 1 January 2013 - 31 July 2014 (Art. 103 c. 3, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF p. 142) is modelled (seniority_increments.freezes). The aree professionali in service on 19 December 1994 keep 'il numero massimo complessivo di 12 scatti' (Art. 103 c. 2, PDF p. 142): seniority_increments.in_service_cohort, read from the stated employment period. The quadri direttivi in service on 19 December 1994 (1 July 1995 for ACRI) keep 'il numero degli scatti ivi stabilito' by the CCNL of 1994 (Art. 94 c. 2, PDF p. 131), which no text at hand prints: a closed historical cohort, whose scatti beyond the caps of the later hires the caller states through SeniorityFact.earned (maintainer criterion of 2026-12-06 on rare and historical cases).",
+        "text": "SCATTI: the freeze of 1 January 2013 - 31 July 2014 (Art. 103 c. 3, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF p. 142) is modelled (seniority_increments.freezes). The aree professionali in service on 19 December 1994 keep 'il numero massimo complessivo di 12 scatti' (Art. 103 c. 2, PDF p. 142): seniority_increments.in_service_cohort, read from the stated employment period. The quadri direttivi in service on 19 December 1994 (or on 1 July 1995 under the 22 June 1995 CCNL, dated 16 June 1995 for ACRI) keep 'il numero degli scatti ivi stabilito' by their predecessor agreements (signed Art. 94 c. 2, PDF p. 227), which no text at hand prints: a closed historical cohort, whose scatti beyond the caps of the later hires the caller states through SeniorityFact.earned (maintainer criterion of 2026-12-06 on rare and historical cases). \"22 giugno 1995 (per ACRI 16 giugno\n1995), in servizio rispettivamente al 19 dicembre 1994\ne 1° luglio 1995\". Signed coordinated CCNL: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). Annex 2 p. 297, \"ASSEGNI MENSILI DI ANZIANITÀ\n(13 mensilità)\": from 1 January 2020, EUR 23.71 for third area levels 2 and 3 and EUR 22.35 for the unified area. Earlier recipients retain their legacy table. The employer states entitlement and amount under art. 118, p. 279, \"continuano a trovare\napplicazione le normative contenute nei cenl del 19 di-\ncembre 1994\".",
         "capability": "seniority"
       },
       {
@@ -132,7 +132,7 @@
       },
       {
         "kind": "info",
-        "text": "Importo ex ristrutturazione tabellare (artt. 93, 102; Allegato 2 p. 165): owed for each scatto matured, 14.30 (QD3, QD4), 7.99 (QD1, QD2, 3a Area), 5.59 (Area Unificata) a month on 13 payments, in the TFR base (art. 90), frozen with the scatti from 1 January 2013 to 31 July 2014 (art. 103): it is part of the amount of each scatto (parameters.seniority_increments). Art. 68 c. 7 (PDF p. 104) leaves it out in the case of that article ('con l'esclusione pertanto dell'importo ex ristrutturazione tabellare'). The staff in service on 19 December 1994 keep up to 12 scatti (art. 103 c. 2) and the former 1a and 2a areas keep the 'Integrazione stipendio ex ccnl 2019' (art. 100): see the limitations on the scatti.",
+        "text": "Importo ex ristrutturazione tabellare (artt. 93, 102; Allegato 2 p. 165): owed for each scatto matured, 14.30 (QD3, QD4), 7.99 (QD1, QD2, 3a Area), 5.59 (Area Unificata) a month on 13 payments, in the TFR base (art. 90), frozen with the scatti from 1 January 2013 to 31 July 2014 (art. 103): it is part of the amount of each scatto (parameters.seniority_increments). Art. 68 c. 7 (signed PDF p. 179) leaves it out in the case of that article ('con l'esclusione pertanto dell'importo ex ristrutturazione tabellare'). The staff in service on 19 December 1994 keep up to 12 scatti (art. 103 c. 2) and only former second-area level-three workers retain the non-absorbable 'Integrazione stipendio ex ccnl 2019' (art. 100 transition c. 3, signed p. 243). The c. 4 step residual applies to former first-area and second-area level-one workers; it is absorbed at the next step (pp. 243-244). \"conservano sotto forma di\n“Integrazione stipendio ex ccnl 2019”, non riassorbibile\"; \"conservato a titolo di “integrazione scatti di anzianità” ed\nassorbito a seguito della maturazione del successivo\nscatto.\" Signed coordinated CCNL: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).",
         "capability": "seniority"
       },
       {
@@ -159,7 +159,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). The dependent must be a \"persona con disabilità ai fini dell'apprendimento\"."
       },
       {
         "kind": "source",
@@ -171,11 +171,11 @@
       },
       {
         "kind": "source",
-        "text": "Art. 38 c. 2(a), signed coordinated CCNL PDF p. 93, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". Transformation: with a stated three-day WorkPattern of a five-day full-time week, scale the 20-day annual bracket to 12 days; a horizontal schedule keeps 20 days."
+        "text": "Art. 38 c. 2(a), signed coordinated CCNL PDF p. 93, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". Transformation: with a stated three-day WorkPattern of a five-day full-time week, scale the 20-day annual bracket to 12 days; a horizontal schedule keeps 20 days. At termination, price each residual day at full-time daily pay because the days already carry the vertical fraction. Art. 38 c. 12, p. 97: \"alla minore durata della presta-\nzione lavorativa.\" No change to horizontal part time."
       },
       {
         "kind": "source",
-        "text": "Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum."
+        "text": "Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum. The signature date is 23 November 2023; the amount also counts for company pension and retirement benefits: \"tranne che per il trattamento di fine rapporto e per i trattamenti di quiescenza e/o di previdenza aziendale.\""
       },
       {
         "kind": "source",
@@ -191,7 +191,7 @@
       },
       {
         "kind": "info",
-        "text": "WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement."
+        "text": "WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement. The notice and TFR grandfathering in arts. 87(6) and 90(5) applies only to former ACRI staff (art. 90(5) further limits this to the professional areas): \"Per il personale già destinatario dei contratti\ncollettivi ACRI\"."
       },
       {
         "kind": "info",
@@ -624,7 +624,7 @@
         "exclusive_group": "blind_switchboard_week",
         "uncommon_role": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -634,20 +634,18 @@
               "published_on": "2025-07-14",
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
-            "page": "190",
-            "section": "Art. 76, Indennità per centralinisti non vedenti",
-            "quote": "L'indennità giornaliera per i centralinisti non vedenti prevista dalla legge n. 113 del 29 marzo 1985 è fissata in € 6, elevata ad € 7 in caso di settimana lavorativa distribuita su cinque giorni."
+            "page": "190, 219",
+            "section": "Arts. 76 and 90 cc. 2-4",
+            "quote": "Da tale computo restano esclusi soltanto gli\nemolumenti di carattere eccezionale"
           },
-          "transformation": "Pay EUR 7 per employer-stated qualifying presence day for a blind switchboard worker on a 5-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 70.00.",
+          "transformation": "Pay EUR 7 per employer-stated qualifying presence day for a blind switchboard worker on a 5-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 70.00. DECLARED READING: the regularly earned allowance enters TFR because art. 90 c. 4 excludes only exceptional payments and specified reimbursements or transfers. The alternative reading treats the professional-area list in art. 90 c. 2 as exhaustive and excludes this allowance.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T15:27:12.718981+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T15:27:12.718981+01:00",
-            "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "tfr_relevant": true
       },
       {
         "code": "BLIND_SIX",
@@ -666,7 +664,7 @@
         "exclusive_group": "blind_switchboard_week",
         "uncommon_role": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -676,20 +674,18 @@
               "published_on": "2025-07-14",
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
-            "page": "190",
-            "section": "Art. 76, Indennità per centralinisti non vedenti",
-            "quote": "L'indennità giornaliera per i centralinisti non vedenti prevista dalla legge n. 113 del 29 marzo 1985 è fissata in € 6, elevata ad € 7 in caso di settimana lavorativa distribuita su cinque giorni."
+            "page": "190, 219",
+            "section": "Arts. 76 and 90 cc. 2-4",
+            "quote": "Da tale computo restano esclusi soltanto gli\nemolumenti di carattere eccezionale"
           },
-          "transformation": "Pay EUR 6 per employer-stated qualifying presence day for a blind switchboard worker on a 6-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 60.00.",
+          "transformation": "Pay EUR 6 per employer-stated qualifying presence day for a blind switchboard worker on a 6-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 60.00. DECLARED READING: the regularly earned allowance enters TFR because art. 90 c. 4 excludes only exceptional payments and specified reimbursements or transfers. The alternative reading treats the professional-area list in art. 90 c. 2 as exhaustive and excludes this allowance.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T15:27:12.718981+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T15:27:12.718981+01:00",
-            "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "tfr_relevant": true
       },
       {
         "code": "CASH_A_BUSY_DUTY",
@@ -2348,7 +2344,7 @@
           "1e2A"
         ],
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -2362,14 +2358,11 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. Annex 5 p. 301: this specific profile certifies non-manual unified-area duties under 2015 art. 92 cc. 3 and 6; the long-shift uplift does not apply.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For the profile h amount EUR 36.38 monthly, a full desk day pays 1.21 and the two-fifths floor pays 0.49. Distinct short-duty roles avoid duplicating a continuing monthly cash role. Signed Annex 5 p. 301 (\"36,38 27,23\"): non-manual unified-area duties from 2015 art. 92 cc. 3 and 6; the long-shift uplift does not apply.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T22:22:45.752220+01:00",
-            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+            "verification_status": "unverified"
           }
         }
       },
@@ -2394,7 +2387,7 @@
           "1e2A"
         ],
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -2408,14 +2401,11 @@
             "section": "Art. 38 c. 13",
             "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
           },
-          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role. Annex 5 p. 301: this specific profile certifies non-manual unified-area duties under 2015 art. 92 cc. 3 and 6; the long-shift uplift does not apply.",
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For the profile h amount EUR 27.23 monthly, a full desk day pays 0.91 and the two-fifths floor pays 0.36. Distinct short-duty roles avoid duplicating a continuing monthly cash role. Signed Annex 5 p. 301 (\"36,38 27,23\"): non-manual unified-area duties from 2015 art. 92 cc. 3 and 6; the long-shift uplift does not apply.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T22:22:45.752220+01:00",
-            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+            "verification_status": "unverified"
           }
         }
       }
@@ -2624,7 +2614,35 @@
           "transformation": "Post the EUR 100 annual employer CASDIC long-term care contribution in January. Apply the 10% INPS solidarity contribution to the employer share, as on other health fund contributions; neither amount enters pay or TFR. Separate agreements for entry after January or a different payment calendar are not inferred. Solidarity follows art. 12 L. 153/1969 as amended by D.Lgs. 314/1997 and art. 9-bis D.L. 103/1991 converted by L. 166/1991."
         }
       }
-    ]
+    ],
+    "relative_individual_absorption": {
+      "code": "ex_intesa_2007",
+      "level": "QD3",
+      "comparison_level": "QD2",
+      "bare_step_difference": "53.76",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "227, 296",
+          "section": "Art. 94 cc. 3-4; Annex 2, March 2026 table",
+          "quote": "Tale differenza va mantenuta inalterata tempo\nper tempo rispetto alla retribuzione del quadro direttivo"
+        },
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "DECLARED READING: only the increase beyond the QD2 minimum and the difference between bare QD3 and QD2 steps absorb the employer-stated guarantee. Do not count restructuring pay. Alternatively, apply full minimum absorption under c. 3 and retain only the comparative step rule. Annex 2, p. 296: \"QD 3° Livello 4.396,88 95,31 14,30\" and \"QD 2° Livello 3.965,48 41,55 7,99\"."
+      }
+    }
   },
   "levels": [
     {
@@ -2800,7 +2818,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -2810,20 +2828,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "CASH_A_BUSY",
@@ -3800,7 +3816,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -3810,20 +3826,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "CASH_A_BUSY",
@@ -4800,7 +4814,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -4810,20 +4824,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -6900,7 +6912,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -6910,20 +6922,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -9000,7 +9010,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -9010,20 +9020,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -11100,7 +11108,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -11110,20 +11118,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -13200,7 +13206,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -13210,20 +13216,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -15300,7 +15304,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -15310,20 +15314,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -17400,7 +17402,7 @@
           },
           "role": "sottosuolo",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -17410,20 +17412,18 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "298",
-              "section": "Allegato n. 3, Aree professionali e quadri direttivi",
-              "quote": "- lavori in locali sotterranei 45,99"
+              "page": "98, 129, 133, 298",
+              "section": "Arts. 38 c. 14, 51 c. 1, 53 c. 4 and Annex 3",
+              "quote": "per le quali sia prevista l'erogazione per tredici mensilità."
             },
-            "transformation": "Art. 53 c. 4 p. 133 requires continuous predominant work below street level. The employer supplies role sottosuolo for those staff; annex 3 p. 298 pays EUR 45.99 monthly on that role, all levels.",
+            "transformation": "Pay EUR 45.99 monthly on certified continuous predominant underground assignment (art. 53 c. 4 and Annex 3). For part time the employer certifies with the same role that the assignment on weekly average exceeds half the normal full-time daily hours (art. 38 c. 14). Annex 3 does not provide a thirteenth instalment; art. 51 c. 1 includes only components stipulated for thirteen payments.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:12:40.029056+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:12:40.029056+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-underground"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "months_per_year": 12
         },
         {
           "code": "TRANSIT_VERONA",
@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "8dd393aa8de8012b5c61d066417ff6e8e532a4ef92437b9add4928a6bdbacd46",
+    "source_hash": "53c74d5d98ea129f9341deb4630058e4890f5ae125bdf9a33ee2fd7089af5698",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20180,7 +20180,7 @@
             "holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -20194,22 +20194,16 @@
               "section": "Art. 115 c. 6",
               "quote": "Le prestazioni com-\npiute oltre le 5 ore dal personale di custodia addetto alla\nguardiania diurna, dai guardiani notturni e dal personale\nadibito ai turni nei giorni semifestivi, vengono compen-\nsate con una indennità pari, per ciascuna ora prestata,\nalla paga oraria maggiorata del 30%."
             },
-            "transformation": "Apply 130% of the hourly wage only after five attended hours on an employer-certified semiholiday guardian or shift-worker assignment.",
+            "transformation": "Apply 130% of the hourly wage after five attended hours on a certified semiholiday guardian or shift-worker assignment. The shift-worker clause is not limited to the unified area.",
             "extraction": {
               "method": "manual",
-              "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-28T17:35:37+01:00",
               "effective_from": "2023-11-23",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T17:35:37+01:00",
-              "verification_status": "verified",
-              "review_id": "2026-12-28-gpt-6-sol-guard-hours"
+              "verification_status": "unverified"
             }
           },
-          "levels": [
-            "1e2A"
-          ],
           "role": "abi_semiholiday_guard",
+          "certified_role_only": true,
           "hour_paid": true,
           "hour_threshold_per_day": 5,
           "daily_count": "worked"
@@ -20365,7 +20359,7 @@
         },
         {
           "code": "U_DAY_SHIFT_3",
-          "description": "Indennità giornaliera di turno diurno delle aree professionali, ove dovuta; non è una percentuale oraria.",
+          "description": "Professional-area daytime shift allowance",
           "work": "day_shift",
           "rate": {
             "periods": [
@@ -20378,32 +20372,37 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "258",
-              "section": "Allegato n. 3, indennità e compensi vari",
-              "quote": "— turno diurno 4,30"
+              "page": "298",
+              "section": "Annex 3, professional areas",
+              "quote": "- turno diurno 4,30"
             },
-            "transformation": "Indennità giornaliera di turno diurno delle aree professionali, ove dovuta; non è una percentuale oraria.",
+            "transformation": "Pay EUR 4.30 per eligible daytime shift in the professional areas, not to quadri.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "verification_status": "unverified",
+              "model": "gpt-6-sol"
             }
           },
-          "per_shift": true
+          "per_shift": true,
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ]
         },
         {
           "code": "U_NIGHT_SHIFT_4",
@@ -21059,7 +21058,7 @@
         },
         {
           "code": "ABI_TOURIST_SATURDAY",
-          "description": "ABI annex 3: tourist-branch Saturday consultancy",
+          "description": "Certified Saturday consultancy or qualifying branch duty",
           "work": "day_shift",
           "rate": {
             "periods": [
@@ -21073,6 +21072,17 @@
           "per_shift": true,
           "hours_paid_apart": false,
           "service": "abi_tourist_saturday",
+          "weekdays": [
+            6
+          ],
+          "exclusive_with": [
+            "ABI_DAY_SHIFT",
+            "ABI_LATE_EXIT",
+            "ABI_NIGHT_FULL",
+            "ABI_NIGHT_SHORT",
+            "U_DAY_SHIFT_3",
+            "U_NIGHT_SHIFT_4"
+          ],
           "levels": [
             "1e2A",
             "3A1",
@@ -21085,7 +21095,7 @@
             "QD4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -21096,17 +21106,14 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "256, 298",
-              "section": "Art. 108 c. 8; annex 3",
-              "quote": "indennità agli addetti al sabato alla consulenza 18,42"
+              "section": "Art. 108 c. 8 and Annex 3",
+              "quote": "AI personale che svolge attività di promozione\ne consulenza, ovvero è addetto ad una succursale situata\nin località turistica 0 presso centri commerciali, ipermer-\ncati e grandi magazzini"
             },
-            "transformation": "For a certified Saturday consultancy assignment in a tourist branch or shopping centre, pay EUR 18.42 per actual Saturday; the caller must not submit an overlapping shift allowance.",
+            "transformation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a tourist, shopping-centre, hypermarket or department-store branch, on a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Pay EUR 18.42 only for actual duty, not in addition to shift or art. 109 c. 3 pay. Annex 3 tables the rate for both areas and quadri; art. 108 is in the professional-area chapter.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T17:15:30+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T17:15:30+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-tourist-saturday"
+              "verification_status": "unverified"
             }
           }
         }
@@ -21491,7 +21498,7 @@
           "bucket": "ex_festivita",
           "annual_hours": [
             {
-              "hours": "29.6"
+              "hours": "37"
             }
           ],
           "abolished_festivities": true,
@@ -21510,18 +21517,25 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156-157, 379-380",
-              "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
-              "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
+              "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+              "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             },
-            "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027. Also waive the first qualifying day for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
+            "transformation": "The five abolished dates include 4 November. Each qualifying date earns 37 / 5 = 7.4 hours at full time; exclude the local patron holiday and days outside the ordinary schedule or without full pay. Through 2026 omit the first eligible date for quadri, and for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
           },
           "abolished_reduction_weeks": [
             "36"
+          ],
+          "abolished_days": [
+            "03-19",
+            "ascension",
+            "corpus_domini",
+            "06-29",
+            "11-04"
           ]
         }
       ],
@@ -21532,7 +21546,7 @@
           "ex_festivita"
         ],
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -21543,18 +21557,15 @@
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
             "page": "156",
-            "section": "Art. 61 c. 3",
-            "quote": "entro la fine di febbraio dell'anno successivo."
+            "section": "Art. 81 c. 3",
+            "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
           },
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T18:30:46+01:00",
-            "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+            "verification_status": "unverified"
           },
-          "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
+          "transformation": "In February settle unused prior-year ex-holiday permits for all levels at the final monthly salary of the year of competence times 13/360 for each 7.4-hour day."
         },
         "year_end_pay": true
       },
@@ -21820,7 +21831,7 @@
             "bucket": "ex_festivita",
             "annual_hours": [
               {
-                "hours": "29.6"
+                "hours": "37"
               }
             ],
             "abolished_festivities": true,
@@ -21828,7 +21839,7 @@
             "abolished_quadro_reduction_through": 2026,
             "day_hours": "7.4",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
                   "document_id": "cnel-221747",
@@ -21838,20 +21849,24 @@
                   "published_on": "2025-07-14",
                   "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
                 },
-                "page": "156-157",
-                "section": "Art. 61 cc. 1, 4-5",
-                "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
+                "page": "156-157, 379-380",
+                "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+                "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
               },
               "extraction": {
                 "method": "manual",
                 "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-                "verification_status": "verified",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-12-28T18:30:46+01:00",
-                "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+                "verification_status": "unverified"
               },
-              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
-            }
+              "transformation": "The five abolished dates include 4 November. Each qualifying date earns 37 / 5 = 7.4 hours at full time; exclude the local patron holiday and days outside the ordinary schedule or without full pay. Through 2026 omit the first eligible date for quadri, and for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "06-29",
+              "11-04"
+            ]
           }
         ],
         "permit_deadline": {
@@ -21861,7 +21876,7 @@
             "ex_festivita"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -21872,19 +21887,17 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156",
-              "section": "Art. 61 c. 3",
-              "quote": "entro la fine di febbraio dell'anno successivo."
+              "section": "Art. 81 c. 3",
+              "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T18:30:46+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+              "verification_status": "unverified"
             },
-            "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
-          }
+            "transformation": "In February settle unused prior-year ex-holiday permits for all levels at the final monthly salary of the year of competence times 13/360 for each 7.4-hour day."
+          },
+          "year_end_pay": true
         },
         "first_year_disabled_minimum": [
           "20",
@@ -24869,7 +24882,7 @@
           ],
           "months": 5,
           "indemnity_months": "5",
-          "up_to_months": 72
+          "up_to_months": 83
         },
         {
           "levels": [
@@ -24883,7 +24896,7 @@
           ],
           "months": 5,
           "indemnity_months": "5.5",
-          "up_to_months": 84
+          "up_to_months": 95
         },
         {
           "levels": [
@@ -24897,7 +24910,7 @@
           ],
           "months": 6,
           "indemnity_months": "6",
-          "up_to_months": 96
+          "up_to_months": 107
         },
         {
           "levels": [
@@ -24911,7 +24924,7 @@
           ],
           "months": 6,
           "indemnity_months": "6.5",
-          "up_to_months": 108
+          "up_to_months": 119
         },
         {
           "levels": [
@@ -24925,7 +24938,7 @@
           ],
           "months": 7,
           "indemnity_months": "7",
-          "up_to_months": 120
+          "up_to_months": 131
         },
         {
           "levels": [
@@ -24939,7 +24952,7 @@
           ],
           "months": 7,
           "indemnity_months": "7.5",
-          "up_to_months": 132
+          "up_to_months": 143
         },
         {
           "levels": [
@@ -24953,7 +24966,7 @@
           ],
           "months": 8,
           "indemnity_months": "8",
-          "up_to_months": 144
+          "up_to_months": 155
         },
         {
           "levels": [
@@ -24967,7 +24980,7 @@
           ],
           "months": 8,
           "indemnity_months": "8.5",
-          "up_to_months": 156
+          "up_to_months": 167
         },
         {
           "levels": [
@@ -24981,7 +24994,7 @@
           ],
           "months": 9,
           "indemnity_months": "9",
-          "up_to_months": 168
+          "up_to_months": 179
         },
         {
           "levels": [
@@ -24995,7 +25008,7 @@
           ],
           "months": 9,
           "indemnity_months": "9.5",
-          "up_to_months": 180
+          "up_to_months": 191
         },
         {
           "levels": [
@@ -25293,7 +25306,7 @@
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "cnel-221747",
@@ -25303,19 +25316,16 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "216-217, 302-305",
-          "section": "Art. 87 cc. 4-5; annex 6 points 1-4",
+          "page": "216-217, 302-305, 305",
+          "section": "Art. 87 cc. 4-5; annex 6 points 1-4; Annex 6(4)",
           "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo].\n1. In caso di risoluzione del rapporto di lavoro ai sensi della lett. a) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 4 mesi; trattamento sub c) ridotto del 25%; 5 mensilità con anzianità non superiore a 6 anni ed un ulteriore 1/2 mese per ogni successivo anno di anzianità, con un massimo di altri 5 mesi. [3a area] 2 mesi; trattamento sub c) ridotto del 25%; 1/2 mensilità per ogni anno, con il minimo di 2 e con il massimo di 8 mensilità. [area unificata] 45 giorni; trattamento sub c) ridotto del 25%; 1/3 di mensilità per ogni anno, con il minimo di 1 e 1/2 e con il massimo di 6."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. Annex 6 point 1 uses “per ogni anno” (p. 302; 2015 annex 6 p. 137). Keep each year’s rate until the next anniversary: 48 through 59 months in the third area give two monthly pays; 60 months give two and a half. Retain the unified-area 45 calendar days in annex 6(1)(a) and (2)(a), with 45/30 monthly pays in lieu. The quarter fraction in annex 6(3) is legible in the parallel typeset annex, printed p. 170.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month; months 72 through 83 still pay five months. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. Annex 6 point 1 uses “per ogni anno” (p. 302; 2015 annex 6 p. 137). Keep each year’s rate until the next anniversary: 48 through 59 months in the third area give two monthly pays; 60 months give two and a half. Retain the unified-area 45 calendar days in annex 6(1)(a) and (2)(a), with 45/30 monthly pays in lieu. The quarter fraction in annex 6(3) is legible in the parallel typeset annex, printed p. 170. Annex 6(1), p. 302, exempts a worker resigning on the certified incapacity ground of art. 86(1)(a), p. 214 (protected sickness period and any applicable unpaid extension exceeded, or recognized permanent invalidity), from notice.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-11T21:08:12Z",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T17:38:36+01:00",
-          "verification_status": "verified",
-          "review_id": "2026-12-27-gpt-6-sol-resignation"
+          "verification_status": "unverified",
+          "model": "gpt-6-sol"
         }
       },
       "early_end_indemnity": true,
@@ -25342,7 +25352,8 @@
           },
           "transformation": "On a just-cause resignation, select the retirement treatment when its conditions are certified; otherwise pay justified dismissal notice plus four monthly pays through the exact tenth anniversary or six beyond it. Use ordinary gross monthly remuneration, without annualising. The exceptional termination amount is outside TFR and INPS and taxed separately at the TFR rate."
         }
-      }
+      },
+      "incapacity_resignation_without_notice": true
     },
     "insured_absence": {
       "wage_support": {
@@ -25917,7 +25928,7 @@
             "bucket": "ex_festivita",
             "annual_hours": [
               {
-                "hours": "29.6"
+                "hours": "37"
               }
             ],
             "abolished_festivities": true,
@@ -25936,18 +25947,25 @@
                   "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
                 },
                 "page": "156-157, 379-380",
-                "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
-                "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
+                "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+                "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
               },
               "extraction": {
                 "method": "manual",
                 "extraction_timestamp": "2026-12-31T08:52:36+01:00",
                 "verification_status": "unverified"
               },
-              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027. Also waive the first qualifying day for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
+              "transformation": "The five abolished dates include 4 November. Each qualifying date earns 37 / 5 = 7.4 hours at full time; exclude the local patron holiday and days outside the ordinary schedule or without full pay. Through 2026 omit the first eligible date for quadri, and for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
             },
             "abolished_reduction_weeks": [
               "36"
+            ],
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "06-29",
+              "11-04"
             ]
           }
         ],
@@ -25958,7 +25976,7 @@
             "ex_festivita"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -25969,19 +25987,17 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156",
-              "section": "Art. 61 c. 3",
-              "quote": "entro la fine di febbraio dell'anno successivo."
+              "section": "Art. 81 c. 3",
+              "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T18:30:46+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+              "verification_status": "unverified"
             },
-            "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
-          }
+            "transformation": "In February settle unused prior-year ex-holiday permits for all levels at the final monthly salary of the year of competence times 13/360 for each 7.4-hour day."
+          },
+          "year_end_pay": true
         },
         "first_year_disabled_minimum": [
           "12",
@@ -26098,7 +26114,7 @@
       "minimum_turn_hours": "1",
       "in_tfr_base": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "cnel-221747",
@@ -26108,21 +26124,25 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "116",
-          "section": "Art. 44 c. 2 - Reperibilità e intervento",
-          "quote": "€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95"
+          "page": "116, 219",
+          "section": "Arts. 44 c. 2 and 90 cc. 2-3",
+          "quote": "tutti gli emolumenti costitutivi del trattamento eco-\nnomico aventi carattere continuativo anche se con\ncorresponsione periodica"
         },
-        "transformation": "A full 24 hours pays EUR 30.68; shorter turns pay EUR 30.68 times hours / 24 with a floor of EUR 13.95. Interventions have separate overtime and minimum pay.",
+        "transformation": "A full 24 hours pays EUR 30.68; shorter turns prorate with the EUR 13.95 floor. Include standby in TFR only for quadri whose employer certifies continuative duty with the continuous_standby role. Art. 90 c. 2 does not include standby for professional areas.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-28T16:25:25+01:00",
-          "verification_status": "verified",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-28T16:25:25+01:00",
-          "review_id": "2026-12-28-gpt-6-sol-standby"
+          "verification_status": "unverified"
         }
       },
-      "minimum_turn_pay": "13.95"
+      "minimum_turn_pay": "13.95",
+      "continuous_tfr_role": "continuous_standby",
+      "continuous_tfr_levels": [
+        "QD1",
+        "QD2",
+        "QD3",
+        "QD4"
+      ]
     },
     "apprentice_sickness_rules": {
       "carenza_integration_rate": "1",
@@ -26191,7 +26211,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26201,19 +26221,16 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 271",
-              "section": "Arts. 44 c. 2 and 114 c. 15",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 25% nei giorni feriali"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         },
         {
@@ -26237,7 +26254,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26247,19 +26264,16 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 271",
-              "section": "Arts. 44 c. 2 and 114 c. 15",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 30% nel giorno di sabato"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         },
         {
@@ -26283,7 +26297,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26293,19 +26307,16 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 271",
-              "section": "Arts. 44 c. 2 and 114 c. 15",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 55% di notte (fra le 22 e le ore 6)"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         },
         {
@@ -26329,7 +26340,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26339,19 +26350,16 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 271",
-              "section": "Arts. 44 c. 2 and 114 c. 15",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 65% di notte nei giorni destinati a riposo settimanale e nelle festività infrasettimanali"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         },
         {
@@ -26375,7 +26383,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26385,19 +26393,16 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 273",
-              "section": "Arts. 44 c. 2 and 115 c. 5",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; alla paga oraria, calcolato come all’art. 114, maggiorata del 30%"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         },
         {
@@ -26421,7 +26426,7 @@
             "3A4"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -26431,19 +26436,274 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "116, 273",
-              "section": "Arts. 44 c. 2 and 115 c. 3",
-              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T19:54:37+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T19:54:37+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+              "verification_status": "unverified"
             },
-            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "saturday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_remote",
+          "time": "rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116",
+              "section": "Art. 44 cc. 1-2",
+              "quote": "per la durata dell'intervento medesima, con un mi-\nnimo di € 18,42;"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay each separately reported intervention, whether remote or on site, at the relevant overtime tier with a floor of EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
           }
         }
       ]

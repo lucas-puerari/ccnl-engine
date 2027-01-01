@@ -1,8 +1,8 @@
-"""ABI art. 61, signed coordinated PDF pp. 156-157, ex-holiday permits.
+"""ABI art. 81, signed coordinated PDF pp. 156-157, ex-holiday permits.
 
-In 2026 the abolished dates are 19 March, 14 May, 4 and 29 June.
+The 2026 dates are 19 March, 14 May, 4 and 29 June and 4 November.
 For an area worker on a five-day week each qualifying date earns 7.4
-hours. Art. 61(3) pays an unused day by February of the next year at
+hours. Art. 81(3) pays an unused day by February of the next year at
 13 monthly instalments times the last monthly pay divided by 360.
 """
 
@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import Employment
+from italian_payroll_engine import EmployerProfile, Employment, Headcount
 from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -22,6 +22,8 @@ from italian_payroll_engine.inputs import (
     LeaveBalance,
     NoPensionFund,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
     WeeklyHours,
     WorkPattern,
 )
@@ -68,7 +70,7 @@ def _credit(result: PeriodResult) -> Decimal:
 
 
 def test_a_quadro_loses_the_first_qualifying_day_through_2026() -> None:
-    """Art. 61(5) pp. 156-157: four 7.4h dates less one = 22.2h.
+    """Art. 81(5) pp. 156-157: through June four 7.4h dates less one = 22.2h.
 
     19 March is the first eligible day and is not credited; 14 May is
     the second. Each remaining day is credited at seven hours and 24 min.
@@ -221,3 +223,48 @@ def test_unused_ex_holiday_is_paid_in_february() -> None:
         opening=fresh_tax_year(2026, leave_balances=left),
     )
     assert amounts(result, "leave_") == [Decimal("99.84")]
+
+
+@pytest.mark.parametrize(
+    ("level", "patron", "expected"),
+    [("3A4", None, "37"), ("QD3", None, "29.6"), ("3A4", "06-29", "29.6")],
+)
+def test_annual_ex_holiday_credit_includes_november_unless_a_patron_day(
+    level: str, patron: str | None, expected: str
+) -> None:
+    """Art. 81(1,4,5), pp. 156-157: five dates x 7.4 = 37 hours.
+
+    One date is waived by a quadro through 2026 (4 x 7.4 = 29.6).
+    The 29 June patron holiday is not abolished: four dates also give 29.6.
+    """
+    opening = None
+    for month in (3, 5, 6, 11):
+        result = commercio_run(
+            ccnl_id="bancari-abi",
+            level_code=level,
+            month=month,
+            employer=EmployerProfile(headcount=Headcount(20), patron_saint_day=patron),
+            opening=opening,
+        )
+        opening = result.closing_state
+    assert _credit(result) == Decimal(expected)
+
+
+@pytest.mark.parametrize(("level", "expected"), [("3A4", "119.42"), ("QD3", "157.30")])
+def test_level_and_quadro_deadlines_use_pay_before_the_new_step(
+    level: str, expected: str
+) -> None:
+    """Art. 81(3), p. 156: value one day at December salary x 13/360.
+
+    3A4: 3306.90 x 13/360 = 119.42 (not February's 121.20 with a new
+    49.54 step). QD3: 4356.02 x 13/360 = 157.30 (not 161.26 after 109.61).
+    """
+    left = (LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal("88.8"), Decimal(0)),)
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code=level,
+        month=2,
+        opening=fresh_tax_year(2026, leave_balances=left),
+        seniority=SeniorityFact(49, date(2026, 2, 1), SenioritySource.EMPLOYER_RECORDS),
+    )
+    assert amounts(result, "leave_") == [Decimal(expected)]

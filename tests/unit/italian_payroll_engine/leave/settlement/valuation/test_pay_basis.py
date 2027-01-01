@@ -21,6 +21,7 @@ from italian_payroll_engine.leave.settlement.valuation.services import (
     _exit_hours_shares,
     _proportional_chain,
     _settlement_terms,
+    _vertical_ferie_pay,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 
@@ -162,7 +163,11 @@ def test_the_terms_keep_the_facts_of_the_run(
     monkeypatch.setattr(_MODULE + "run_pay_share", lambda _: _D(0))
     monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: _D("0.5"))
     divisor = SimpleNamespace(value=_D(173)) if stated else None
-    clause = SimpleNamespace(banked_overtime="banked clause") if stated else None
+    clause = (
+        SimpleNamespace(banked_overtime="banked clause", vertical_week_prorated=False)
+        if stated
+        else None
+    )
     period = SimpleNamespace(recover_excess_ferie=True, leave_cashout_eligible=False)
     ctx = SimpleNamespace(
         month_chains=MonthChains(
@@ -193,3 +198,31 @@ def test_the_terms_keep_the_facts_of_the_run(
     assert terms.full_time_hours_pay == _D(2020)
     assert terms.full_time_hours_outside_tfr == _D(20)
     assert banked == [(LeaveAccount(), "banked clause" if stated else None)]
+
+
+@pytest.mark.parametrize(
+    ("week", "hours", "expected"),
+    [
+        (None, _D("0.6"), None),
+        (_D("0.6"), _D("0.6"), _D(1000)),
+        (_D("0.6"), _D("0.3"), _D(500)),
+        (_D("0.8"), None, _D(1250)),
+    ],
+    ids=["every-day-worked", "whole-days", "half-days", "long-days"],
+)
+@pytest.mark.parametrize("stretches", [(), ("first", "last")])
+def test_a_vertical_week_values_its_days_by_their_hours(
+    monkeypatch: pytest.MonkeyPatch,
+    week: Decimal | None,
+    hours: Decimal | None,
+    expected: Decimal | None,
+    stretches: tuple[str, ...],
+) -> None:
+    """The full-time pay of the last stretch, times the hours of a day."""
+    chains = SimpleNamespace(full_stretches=stretches, full_time="whole")
+    ctx = SimpleNamespace(request=object(), month_chains=chains)
+    read = {"last" if stretches else "whole": _D(1000)}
+    monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _: week)
+    monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: hours)
+    monkeypatch.setattr(_MODULE + "_monthly_pay", lambda _, chain: read[chain])
+    assert _vertical_ferie_pay(cast("RunContext", ctx)) == expected

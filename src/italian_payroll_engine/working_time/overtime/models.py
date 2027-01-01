@@ -293,14 +293,16 @@ def for_roles(
         same kinds and thresholds), with the bands of the held roles; and,
         when ``roles`` is not stated, the work kinds the bands of a role pay,
         whose events are then blocked.  A band that does not pay the role
-        the hour blocks none (:func:`role_exclusions`).
+        the hour blocks none (:func:`role_exclusions`), nor does a band only
+        used for a certified special assignment alongside ordinary work.
     """
     named = [b for b in bands if b.role is not None]
     general = tuple(b for b in bands if b.role is None)
     if not named:
         return bands, frozenset()
     if roles is None:
-        paid = [b for b in named if b not in role_exclusions(bands)]
+        excluded = role_exclusions(bands)
+        paid = [b for b in named if not b.certified_role_only and b not in excluded]
         return general, frozenset(k.value for b in paid for k in b.applies_to_kinds)
     held = tuple(b for b in named if b.role in roles)
     replaced = {_key(b) for b in held}

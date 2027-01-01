@@ -71,6 +71,8 @@ class SettlementTerms:
         outside_tfr: The elements of ``monthly_pay`` the TFR leaves out.
         full_time_hours_pay: Hours-proportional monthly pay at full time.
         full_time_hours_outside_tfr: Its elements excluded from the TFR.
+        vertical_ferie_pay: Full-time monthly basis for residual ferie whose
+            days were prorated by the vertical schedule.
     """
 
     leave: LeaveTerms
@@ -92,6 +94,7 @@ class SettlementTerms:
     outside_tfr: Decimal = Decimal(0)
     full_time_hours_pay: Decimal = Decimal(0)
     full_time_hours_outside_tfr: Decimal = Decimal(0)
+    vertical_ferie_pay: Decimal | None = None
 
 
 @dataclass(frozen=True)

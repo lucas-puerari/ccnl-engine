@@ -63,3 +63,30 @@ def test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent() -> None:
         (item.amount for item in result.pay_items if item.item_id.endswith("_evt0")),
         Decimal(0),
     ) == Decimal("31.90")
+
+
+@pytest.mark.parametrize(("level", "expected"), [("3A1", "35.42"), ("QD3", "57.18")])
+def test_a_shift_worker_earns_the_semiholiday_premium_outside_the_unified_area(
+    level: str, expected: str
+) -> None:
+    """Art. 115(6), pp. 273-274: two hours beyond five pay at 130%.
+
+    At 3A1 with two steps, 2 x (2742.34 + 49.54) / 204.92 x 1.30 = 35.42.
+    At QD3, 2 x (4396.88 + 109.61) / 204.92 x 1.30 = 57.18, not the
+    general free-day EUR 43.98 (without the 30% required for this work).
+    """
+    result = commercio_run(
+        OvertimeEvent(
+            date(2026, 12, 24),
+            Decimal(2),
+            kind=OvertimeKind.HOLIDAY,
+            daily_hours_before=Decimal(5),
+        ),
+        month=12,
+        ccnl_id="bancari-abi",
+        level_code=level,
+        roles=frozenset({"abi_semiholiday_guard"}),
+    )
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
+    ] == [Decimal(expected)]

@@ -120,7 +120,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Minimo tabellare | Art. 50 c. 3, PDF p. 125 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 50 transition cc. 1-3, Allegato 2 e Appendice 10, PDF pp. 126-127, 293 e 389 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Minimo tabellare | Art. 91 nota, PDF p. 224 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Minimo tabellare | Art. 92 c. 3, PDF p. 225 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Minimo tabellare | Art. 92 cc. 2-3, PDF p. 225 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 99 comma 5 | calcolata |
     | Minimo tabellare | Rinnovo art. 20, PDF p. 41 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022) | calcolata |
     | Retribuzione di secondo livello | Art. 32 c. 1, PDF p. 66 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
@@ -132,7 +132,6 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Progressione di anzianità | Art. 82, PDF p. 209 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Scatti di anzianità | 1994 ABI art. 117 | calcolata |
     | Scatti di anzianità | 1994 ABI art. 117(A) | calcolata |
     | Scatti di anzianità | 1994 ABI art. 117(C) | calcolata |
     | Scatti di anzianità | 1994 ABI art. 119 | calcolata |
@@ -148,6 +147,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Scatti di anzianità | Art. 103 c. 1, PDF p. 249 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 103 c. 2, PDF p. 249 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 107 cc. 1-5, PDF pp. 253-254 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Scatti di anzianità | Art. 118 p. 279; Allegato 2 p. 297 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 36 c. 5, PDF p. 86 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 38 c. 2(c), PDF p. 94 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 94 cc. 1-2, PDF p. 227 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -169,7 +169,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Formazione professionale | Art. 35 cc. 30-31, PDF p. 78 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Formazione professionale | Art. 79 cc. 1-2, PDF p. 199 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Formazione professionale | Art. 80 c. 3, PDF p. 201 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Mansioni superiori temporanee | Art. 106 cc. 1-3, PDF p. 252 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Mansioni superiori temporanee | Art. 92 cc. 2-3, PDF p. 225 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo retributivo per promozione | Art. 94 c. 3, PDF p. 227 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 15 clausole, 14 calcolate"
@@ -210,7 +210,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Lavoro notturno | Art. 117 cc. 13-16, PDF p. 277; Allegato 3, p. 298 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Lavoro notturno | Art. 96 comma 6 | calcolata |
     | Maggiorazione per il sabato | 2019 Allegato 3 | calcolata |
-    | Maggiorazione per il sabato | Art. 108 comma 8 | calcolata |
+    | Maggiorazione per il sabato | Art. 108 c. 8 e Allegato 3, PDF pp. 256, 298 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Orario di lavoro | 2019 Art. 37(2)(a) | non cambia la busta paga |
     | Orario di lavoro | Art. 108 c. 3, PDF p. 255 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Orario di lavoro | Art. 108 comma 5 | calcolata |
@@ -251,7 +251,8 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Aspettativa non retribuita | Art. 64 c. 3, PDF p. 168 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Assenze non retribuite | Art. 114 c. 15; Art. 60 c. 12, PDF pp. 271 e 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Congedo per violenza domestica | Appendice n. 13, PDF p. 411 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Ferie (2 clausole) | Art. 38 c. 2(a), PDF p. 93 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Ferie | Art. 38 c. 2(a), PDF p. 93 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Ferie | Art. 38 cc. 2(a), 12, PDF pp. 93, 97 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Ferie | Art. 60 c. 12, PDF p. 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Ferie | Art. 60 c. 13, PDF p. 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Ferie | Art. 60 c. 2, PDF p. 153 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -262,8 +263,6 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Permessi e congedi | Art. 110 c. 3, PDF p. 260 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 35 cc. 5-6 e Appendice 10 art. 4 cc. 1, 3, PDF pp. 70 e 379-380 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 60 c. 13, PDF p. 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Permessi e congedi | Art. 61 | calcolata |
-    | Permessi e congedi | Art. 61 c. 3, PDF p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 63 e Appendice 13, PDF pp. 166 e 410 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 c. 6, PDF p. 168 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 c. 9 p. 169; Appendice 4 art. 5 pp. 358-359 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -272,7 +271,9 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Permessi e congedi | Art. 65 cc. 3-10, PDF pp. 170-171 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Permessi e congedi | Art. 66 c. 14, PDF p. 174 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 67 c. 5, PDF p. 176 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Permessi e congedi | Art. 69 comma 3 | calcolata |
+    | Permessi e congedi | Art. 69 c. 3, PDF p. 180 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 81 c. 3, PDF p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 81 cc. 1, 4-5, PDF pp. 156-157 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Artt. 38, 108 e 114, PDF pp. 99, 255-256 e 270-271 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi per studio | 2019 Art. 37(2)(d) | calcolata |
     | Permessi per studio (3 clausole) | 2019 Art. 65 | calcolata |
@@ -335,7 +336,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Indennità di trasporto | Allegato 4 | calcolata |
     | Indennità di trasporto | Art. 53 comma 5 | calcolata |
     | Indennità per centralinisti non vedenti | Art. 76, PDF p. 190 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Indennità per disabilità | Art. 77 comma 9 | calcolata |
+    | Indennità per disabilità | Art. 77 cc. 9-10, PDF p. 193 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità per incarichi particolari | Art. 38 c. 14, PDF p. 98 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità per lavori in sottosuolo | Allegato 3 | calcolata |
     | Indennità per lavori in sottosuolo | Art. 53 comma 4 | calcolata |
@@ -389,7 +390,6 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     |---|---|---|
     | Cessazione del rapporto | Art. 89 c. 1, PDF p. 218 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Cessazione del rapporto | Art. 98, PDF p. 239 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Preavviso | 2015 ABI allegato 6 | non cambia la busta paga |
     | Preavviso | 2019 Art. 83 | calcolata |
     | Preavviso (2 clausole) | Allegato 10 art. 10 cc. 12-14, PDF pp. 330-331 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 36 c. 8, PDF p. 90 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -397,7 +397,7 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Preavviso | Art. 86 c. 1 lett. c, p. 214; art. 87 c. 4, p. 216; Allegato 6 punto 3, p. 304 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 86(a) p. 215; Allegato 6(1) p. 302 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 86(b) p. 215; Allegato 6(2) p. 303 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Preavviso (2 clausole) | Art. 87 c. 6, PDF p. 216 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Preavviso (3 clausole) | Art. 87 c. 6, PDF p. 216 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Preavviso (2 clausole) | Art. 87(5) p. 216; Allegato 6(4) p. 305 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 88 c. 3, PDF p. 217 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 88 cc. 1-2, PDF p. 217 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |

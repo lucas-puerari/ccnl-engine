@@ -16,7 +16,10 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.employment.period.inputs import (
+    DismissalGround,
+    TerminationCause,
+)
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.rules import notice_period
 from italian_payroll_engine.termination.notice.types import NoticeStart
@@ -122,8 +125,16 @@ def nil_reason(
     """
     if in_probation(event, terms) and not _probation_notice(terms, cause):
         return PROBATION
-    if cause is TerminationCause.DISMISSAL and terms.rules is not None:
-        role = terms.rules.dismissal_without_notice_role
+    rules = terms.rules
+    if (
+        rules is not None
+        and rules.incapacity_resignation_without_notice
+        and cause is TerminationCause.RESIGNATION
+        and terms.ground is DismissalGround.INCAPACITY
+    ):
+        return "notice_excluded_on_incapacity_resignation"
+    if cause is TerminationCause.DISMISSAL and rules is not None:
+        role = rules.dismissal_without_notice_role
         if role in (terms.roles or ()):
             return "notice_excluded_on_dismissal"
     return None

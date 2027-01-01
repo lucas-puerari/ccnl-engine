@@ -9,6 +9,7 @@ import pytest
 
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.accrual.abolished.rules import (
+    AbolishedDay,
     abolished_festivities,
     festivities_served,
     festivity_twelfths,
@@ -80,6 +81,25 @@ def test_a_day_without_pay_accrues_nothing() -> None:
     """Corpus Domini on unpaid leave: Santi Pietro e Paolo alone in June."""
     absent = frozenset({date(2026, 6, 4)})
     assert festivities_served(date(2026, 6, 1), None, absent) == 1
+
+
+def test_a_local_patron_holiday_is_not_an_abolished_day() -> None:
+    """An agreement can name November and exclude a coincident patron date."""
+    days = (AbolishedDay.SAINTS_PETER_AND_PAUL, AbolishedDay.NATIONAL_UNITY)
+    week = (Decimal(1),) * 5 + (Decimal(0),) * 2
+    assert (
+        festivities_served(
+            date(2026, 6, 1), None, _NONE, week, days=days, patron="06-29"
+        )
+        == 0
+    )
+    assert (
+        festivities_served(
+            date(2026, 11, 1), None, _NONE, week, days=days, patron="06-29"
+        )
+        == 1
+    )
+    assert festivity_twelfths(1, 5) == Decimal("2.4")
 
 
 @pytest.mark.parametrize(("served", "twelfths"), [(0, 0), (1, 3), (2, 6)])

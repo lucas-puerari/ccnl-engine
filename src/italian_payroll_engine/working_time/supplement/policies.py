@@ -53,6 +53,7 @@ from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
 if TYPE_CHECKING:
     import datetime as dt
 
+    from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.working_time.hourly.policies import (
         HourlyBase,
         HourlyTerms,
@@ -102,6 +103,42 @@ def work_of(event: SupplementEvent) -> SupplementWork | None:
     if isinstance(event, HolidayWorkEvent):
         return SupplementWork(event.kind.value)
     return None if event.kind is None else _SHIFTS[event.kind]
+
+
+def check_shift_exclusivity(events: tuple[WorkEvent, ...], terms: HourlyTerms) -> int:
+    """Reject simultaneous claims for shift allowances declared incompatible.
+
+    Returns:
+        The number of dates with resolved claims checked for conflicts.
+
+    Raises:
+        InvalidInputError: When both named allowances are claimed on one day.
+    """
+    supplements = terms.supplements
+    if supplements is None or not any(
+        b.exclusive_with for b in supplements.supplement_bands
+    ):
+        return 0
+    claims: dict[dt.date, dict[str, SupplementBand]] = {}
+    for event in events:
+        if not isinstance(event, ShiftWorkEvent | NightShiftEvent):
+            continue
+        work = work_of(event)
+        if work is None:
+            continue
+        found = band_for(terms, work, event.event_date, event.service)
+        if isinstance(found, tuple):
+            band, _ = found
+            claims.setdefault(event.event_date, {})[band.code] = band
+    for day, by_code in claims.items():
+        for band in by_code.values():
+            if conflict := sorted(band.exclusive_with.intersection(by_code)):
+                names = ", ".join(conflict)
+                msg = f"{band.code} cannot be combined with {names} on {day}"
+                raise InvalidInputError(
+                    msg, field="ShiftWorkEvent.service", feature="shift_work"
+                )
+    return len(claims)
 
 
 def supplement_rule(terms: HourlyTerms, band: SupplementBand) -> str:

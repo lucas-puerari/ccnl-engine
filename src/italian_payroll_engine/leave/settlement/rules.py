@@ -120,7 +120,11 @@ def _fault(
 
 
 def quota_of(
-    bucket: LeaveBucket, rules: LeaveRules, terms: SettlementTerms
+    bucket: LeaveBucket,
+    rules: LeaveRules,
+    terms: SettlementTerms,
+    *,
+    residual: bool = True,
 ) -> tuple[Decimal, Decimal]:
     """Return the divisor of one day or hour of ``bucket``, and the pay divided.
 
@@ -136,7 +140,14 @@ def quota_of(
     divisor = None if basis is None else basis.ferie_divisor
     if bucket.unit == "days":
         extra = terms.ferie_day_extra if bucket is LeaveBucket.FERIE else _ZERO
-        return divisor, terms.monthly_pay + extra * (divisor or _ZERO)  # type: ignore[return-value]
+        pay = terms.monthly_pay
+        if (
+            residual
+            and bucket is LeaveBucket.FERIE
+            and terms.vertical_ferie_pay is not None
+        ):
+            pay = terms.vertical_ferie_pay
+        return divisor, pay + extra * (divisor or _ZERO)  # type: ignore[return-value]
     ratio = terms.part_time_ratio
     pay = terms.monthly_pay if ratio is None else terms.monthly_pay / ratio
     day = next((p.day_hours for p in rules.permits if p.bucket is bucket), None)
