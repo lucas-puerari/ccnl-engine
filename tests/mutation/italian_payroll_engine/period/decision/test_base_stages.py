@@ -174,7 +174,11 @@ def test_the_irpef_lists_its_components_and_the_credits_netted_with_it() -> None
 def _irpef(
     ordinary: str, *, projected: Decimal | None = Decimal(20_000)
 ) -> CalculationDecision:
-    """Return the IRPEF decision of January with ``ordinary`` tax on the run."""
+    """Return the IRPEF decision of January with ``ordinary`` tax on the run.
+
+    Returns:
+        The decision.
+    """
     ctx = build_context(
         period(commercio_l4(), 1).calculation_request(), _REPO, bundled_policies()
     )
