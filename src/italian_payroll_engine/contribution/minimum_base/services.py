@@ -155,7 +155,7 @@ def _scheduled_days(ctx: RunContext, span: tuple[date, date]) -> int | None:
 
 
 def _position(
-    ctx: RunContext, totals: _EventTotals, *, use_schedule: bool = False
+    ctx: RunContext, totals: _EventTotals, *, use_schedule: bool
 ) -> MonthPosition:
     """Return what the run of ``ctx`` pays of its month.
 

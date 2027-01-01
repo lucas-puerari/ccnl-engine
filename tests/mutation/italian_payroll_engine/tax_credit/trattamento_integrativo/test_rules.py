@@ -26,6 +26,10 @@ from typing import Any
 
 import pytest
 
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 from italian_payroll_engine.irpef.net.rules import CapacityTest, NetIrpef
 from italian_payroll_engine.tax_credit.models import TrattamentoIntegrativoRules
 from italian_payroll_engine.tax_credit.recovery.models import (
@@ -230,16 +234,19 @@ def test_an_overpayment_up_to_60_eur_is_recovered_at_once(
 ) -> None:
     """D.L. 3/2020 art. 1 c. 3: eight installments only above 60 EUR."""
     amount, _, next_plan, decisions = resolve_trattamento(
-        _INCOME, _annual(_D(0), _D(0)), _RULES, paid, 12, run=InstallmentRun()
+        _INCOME,
+        _annual(_D(0), _D(0)),
+        _RULES.model_copy(update={"ruleset": None}),
+        paid,
+        12,
+        run=InstallmentRun(),
     )
     recovery = decisions[1]
 
     assert amount == period
     assert (next_plan is not None) is plan
     assert recovery.inputs["net_paid_before"] == paid
-    assert recovery.rule_version == (
-        str(_RULES.year) if _RULES.ruleset is None else _RULES.ruleset.version
-    )
+    assert recovery.rule_version == str(_RULES.year)
     if next_plan is not None:
         assert next_plan.installments_total == 8
 
@@ -329,6 +336,56 @@ def test_the_65_eur_increment_is_an_open_reading_only_when_it_decides(
         income, _annual(family, _D(0)), _RULES, _D(0), 12, run=InstallmentRun()
     )
     assert increment_reading_open(decisions[0], _RULES) is open_reading
+
+
+@pytest.mark.parametrize(
+    ("tratt_mid", "tratt_upper", "increment_lo", "increment_hi", "expected"),
+    [
+        (26_000, 28_000, 25_000, 35_000, False),
+        (15_000, 26_000, 25_000, 35_000, True),
+        (15_000, 28_000, 26_000, 35_000, False),
+        (15_000, 28_000, 25_000, 26_000, True),
+    ],
+)
+def test_only_the_upper_ends_of_the_two_bands_are_included(
+    tratt_mid: int,
+    tratt_upper: int,
+    increment_lo: int,
+    increment_hi: int,
+    *,
+    expected: bool,
+) -> None:
+    """The increment accounts for the credit: €4,622.21 - €4,600 = €22.21."""
+    rules = _RULES.model_copy(
+        update={
+            "trattamento_integrativo": TrattamentoIntegrativoRules(
+                threshold_mid=_D(tratt_mid),
+                threshold_upper=_D(tratt_upper),
+                max_amount=_D(1200),
+            ),
+            "work_deduction": _RULES.work_deduction.model_copy(
+                update={
+                    "increment_lo": _D(increment_lo),
+                    "increment_hi": _D(increment_hi),
+                    "detr_increment": _D(65),
+                }
+            ),
+        }
+    )
+    decision = CalculationDecision(
+        capability="trattamento_integrativo",
+        status=CalculationStatus.FINAL,
+        rule="trattamento_integrativo",
+        rule_version=str(rules.year),
+        reason_code="credit_due",
+        inputs={
+            "taxable_income": _D(26_000),
+            "relevant_deductions": _D("4622.21"),
+            "irpef_gross": _GROSS,
+        },
+        amount=_D("22.21"),
+    )
+    assert increment_reading_open(decision, rules) is expected
 
 
 def test_without_the_credit_in_force_no_reading_is_open() -> None:

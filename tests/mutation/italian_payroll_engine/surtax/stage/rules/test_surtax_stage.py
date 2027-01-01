@@ -7,6 +7,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.surtax.jurisdiction.types import REGION_CODES
 from italian_payroll_engine.surtax.loaders import load_surtax_rules
 from italian_payroll_engine.surtax.models import SurtaxRules
@@ -84,7 +85,7 @@ def test_known_tables_are_applied_and_final() -> None:
     )
     assert regional.status is CalculationStatus.FINAL
     assert regional.amount == _D("369.00")
-    assert regional.inputs["table"] == "Lombardia"
+    assert (regional.inputs["code"], regional.inputs["table"]) == ("IT-25", "Lombardia")
     assert regional.rule == "surtax/2026/addizionale_regionale"
     assert regional.rule_version == "2026"
     assert (municipal.capability, municipal.reason_code) == (
@@ -92,9 +93,22 @@ def test_known_tables_are_applied_and_final() -> None:
         "table_applied",
     )
     assert municipal.amount == _D("240.00")
-    assert municipal.inputs["table"] == "Roma"
+    assert (municipal.inputs["code"], municipal.inputs["table"]) == ("H501", "Roma")
     assert outcome.regional + outcome.municipal == _D("609.00")
     assert outcome.issues == ()
+
+
+def test_domicile_uses_both_codes_when_the_province_is_known() -> None:
+    """Roma in province RM belongs to Lazio, not Lombardia."""
+    rules = _rules()
+    commune = rules.comunale["H501"].model_copy(update={"provincia": "RM"})
+    rules = rules.model_copy(update={"comunale": {"H501": commune}})
+    with pytest.raises(InvalidInputError) as error:
+        _compute("IT-25", "H501", rules=rules)
+    assert (error.value.feature, error.value.field) == (
+        "addizionale_regionale",
+        "PeriodFacts.regione",
+    )
 
 
 def test_ruleset_identity_is_recorded_as_rule() -> None:
