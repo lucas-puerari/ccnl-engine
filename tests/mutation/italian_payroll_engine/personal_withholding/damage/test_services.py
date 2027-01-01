@@ -65,6 +65,9 @@ def _june(
     *stated: PersonalWithholding,
     ccnl_id: str = "logistica-trasporto-confetra",
     ended: date | None = None,
+    level_code: str | None = None,
+    subsector: str | None = None,
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -72,8 +75,8 @@ def _june(
             payment_date=date(2026, 6, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
-                level_code="I" if ccnl_id.startswith("gomma-") else "3",
-                category=WorkerCategory.IMPIEGATO,
+                level_code=level_code or ("I" if ccnl_id.startswith("gomma-") else "3"),
+                category=category,
                 roles=frozenset(),
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED, ended),
@@ -82,7 +85,7 @@ def _june(
                 tfr_treasury_fund=False,
                 personal_withholdings=stated,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
         )
     )
 
@@ -211,6 +214,18 @@ def test_a_ccnl_without_the_clause_refuses_the_facts() -> None:
     assert error.value.remediation == (
         "State the sum charged as total_due, without damage."
     )
+
+
+def test_outside_instalment_subsectors_without_charge_is_missing_rule() -> None:
+    """The wood cap does not supply a damage rule for the stone subsector."""
+    with pytest.raises(MissingRuleError, match="no sourced measure"):
+        _june(
+            _one("a", 2000),
+            ccnl_id="legno-lapidei-artigianato-confartigianato",
+            level_code="5",
+            subsector="lapidei",
+            category=WorkerCategory.OPERAIO,
+        )
 
 
 def test_a_ccnl_without_work_rules_refuses_them_too() -> None:

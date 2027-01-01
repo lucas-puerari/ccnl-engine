@@ -7,11 +7,16 @@ with no last day is open-ended.  The fields of the resolution are the rule's.
 from __future__ import annotations
 
 from datetime import date
+from typing import Literal
+
+import pytest
 
 from italian_payroll_engine.pay_item.policies import (
     PolicyContext,
     PolicyResolver,
+    UnresolvablePolicyError,
     _Rule,
+    require,
 )
 
 
@@ -95,3 +100,58 @@ def test_the_resolution_carries_the_fields_of_its_rule() -> None:
     assert resolution.effective_from == date(2025, 1, 1)
     assert resolution.effective_until == date(2026, 6, 30)
     assert resolution.legal_basis == "fixture"
+
+
+@pytest.mark.parametrize("axis", ["tax", "contribution", "tfr", "cost"])
+def test_require_unknown_axis_reports_policy_and_resolution(
+    axis: Literal["tax", "contribution", "tfr", "cost"],
+) -> None:
+    """An unknown axis blocks computation and identifies its source rule."""
+    resolver = PolicyResolver([_rule(**{axis: "unknown"})])
+    resolution = resolver.resolve(
+        "base_salary_earning", PolicyContext(2025, date(2025, 6, 1))
+    )
+    assert resolution is not None
+
+    with pytest.raises(UnresolvablePolicyError) as caught:
+        require(resolution, axis)
+
+    assert caught.value.policy_id == "p-base"
+    assert caught.value.axis == axis
+    assert caught.value.resolution is resolution
+
+
+def test_unknown_axis_error_message_identifies_axis_and_policy() -> None:
+    """The error message identifies the unresolved axis and its policy."""
+    resolver = PolicyResolver([_rule(tax="unknown")])
+    resolution = resolver.resolve(
+        "base_salary_earning", PolicyContext(2025, date(2025, 6, 1))
+    )
+    assert resolution is not None
+
+    with pytest.raises(UnresolvablePolicyError) as caught:
+        require(resolution, "tax")
+
+    assert str(caught.value) == "Policy axis 'tax' is UNKNOWN for policy 'p-base'"
+
+
+def test_require_returns_resolution_when_selected_axis_is_concrete() -> None:
+    """An unknown on another axis does not block a concrete tax treatment."""
+    resolver = PolicyResolver([_rule(contribution="unknown")])
+    resolution = resolver.resolve(
+        "base_salary_earning", PolicyContext(2025, date(2025, 6, 1))
+    )
+    assert resolution is not None
+
+    assert require(resolution, "tax") is resolution
+
+
+def test_require_accepts_not_applicable() -> None:
+    """Not applicable is a resolved outcome, unlike unknown."""
+    resolver = PolicyResolver([_rule(tax="not_applicable")])
+    resolution = resolver.resolve(
+        "base_salary_earning", PolicyContext(2025, date(2025, 6, 1))
+    )
+    assert resolution is not None
+
+    assert require(resolution, "tax") is resolution

@@ -102,6 +102,39 @@ def test_a_list_of_each_collection_is_kept_as_a_tuple() -> None:
     assert balances.entry_absence_hours == ((date(2026, 2, 2), Decimal("4.00")),)
 
 
+def test_duplicate_bases_preserve_the_underlying_error_field() -> None:
+    """The accrual state requires one INPS base per competence year."""
+    with pytest.raises(InvalidInputError) as info:
+        _balances(inps_bases=(_BASES[0], _BASES[0]))
+
+    assert info.value.field == "EmploymentAccrualState.inps_bases"
+    assert info.value.feature == "opening_balances"
+
+
+def test_recovery_above_recognized_is_wrapped_without_a_field() -> None:
+    """A credit cannot be recovered before it was recognized."""
+    with pytest.raises(InvalidInputError) as info:
+        _balances(trattamento_recovered=Decimal(1))
+
+    assert info.value.field is None
+    assert info.value.feature == "opening_balances"
+    assert isinstance(info.value.__cause__, ValueError)
+    assert str(info.value) == str(info.value.__cause__)
+
+
+def test_totals_without_payments_identify_the_missing_payments() -> None:
+    """A positive gross total needs the payments that produced it."""
+    with pytest.raises(InvalidInputError) as info:
+        _balances(gross=Decimal(1))
+
+    assert info.value.field == "OpeningBalances.payments"
+    assert info.value.feature == "opening_balances"
+    assert str(info.value) == (
+        "OpeningBalances totals need the payments that produced them: "
+        "list them in payments"
+    )
+
+
 def test_absent_tfr_quotas_stay_unknown() -> None:
     """Without the TFR quotas the balances say None, not an empty tuple."""
     assert _balances().tfr_quotas is None

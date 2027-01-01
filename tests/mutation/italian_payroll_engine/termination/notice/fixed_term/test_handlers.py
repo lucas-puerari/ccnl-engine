@@ -55,7 +55,7 @@ def _run(
     *,
     received: date = _ENDED,
     month: int = 8,
-    term: date = _TERM,
+    term: date | None = _TERM,
     tfr: tuple[TerminationTFREvent, ...] = (),
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
@@ -145,6 +145,20 @@ def test_the_act_is_checked_against_the_end(
 
     assert (raised.value.field, raised.value.feature) == (field, "termination_notice")
     assert str(raised.value).startswith(message)
+
+
+def test_an_unstated_term_is_a_missing_fact() -> None:
+    """The pay left cannot be determined without the agreed term."""
+    result = _run(_dismissal(), term=None)
+
+    assert _issue(result, "fixed_term_end_term_unknown") == (
+        "term_ends_on",
+        (
+            "the pay left to the term of a fixed-term contract ended early "
+            "runs to the agreed term (FixedTerm.term_ends_on), which is not "
+            "stated"
+        ),
+    )
 
 
 def test_an_unstated_cause_is_a_missing_fact() -> None:

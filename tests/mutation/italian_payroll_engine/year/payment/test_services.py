@@ -75,6 +75,39 @@ def test_nonmatching_payment_does_not_hide_later_payment() -> None:
     )
 
 
+def test_closed_payment_does_not_hide_later_payment() -> None:
+    """An already paid run is skipped without stopping the remaining plan."""
+    prepared = services.prepare_year(year(commercio_l4()), bundled_repository())
+    first, later = prepared.payments[:2]
+    state = fresh_tax_year(2026)
+    state = replace(
+        state,
+        cash=replace(state.cash, payments=(first.payment,)),
+        accrual=replace(state.accrual, competence_runs=(first.payment.run_id,)),
+    )
+    limited = replace(prepared, payments=(first, later))
+    assert services.tax_year_payments((limited,), 2026, state) == (later,)
+
+
+def test_conflicting_closed_run_reports_accrual_feature() -> None:
+    """A run already paid on another date is rejected as an accrual conflict."""
+    prepared = services.prepare_year(year(commercio_l4()), bundled_repository())
+    planned = prepared.payments[0]
+    previous = replace(planned.payment, payment_date=date(2026, 1, 1))
+    state = fresh_tax_year(2026)
+    state = replace(
+        state,
+        cash=replace(state.cash, payments=(previous,)),
+        accrual=replace(state.accrual, competence_runs=(planned.payment.run_id,)),
+    )
+    with pytest.raises(InvalidInputError) as error:
+        services.tax_year_payments(
+            (replace(prepared, payments=(planned,)),), 2026, state
+        )
+    assert error.value.feature == "accrual_state"
+    assert "a run is paid once" in str(error.value)
+
+
 def test_preparation_preserves_uncovered_runs() -> None:
     """The two months before the salary table are reported on the year and payments."""
     prepared = services.prepare_year(_plan(), bundled_repository())
