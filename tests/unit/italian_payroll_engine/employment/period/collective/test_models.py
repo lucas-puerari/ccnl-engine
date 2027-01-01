@@ -2,7 +2,9 @@
 
 import pytest
 
-from italian_payroll_engine.employment.period.collective.models import CollectiveDismissal
+from italian_payroll_engine.employment.period.collective.models import (
+    CollectiveDismissal,
+)
 from italian_payroll_engine.errors import InvalidInputError
 
 
