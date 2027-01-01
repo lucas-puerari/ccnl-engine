@@ -2386,7 +2386,7 @@
     {
       "id": "travel_allowance",
       "variant": "foreign",
-      "clause": "Art. 78 comma 8",
+      "clause": "Art. 78 cc. 1(a)–(c), 8–9; Annex 7",
       "text": 0,
       "page": 114,
       "quote": "una diaria non\n              inferiore alla metà di quella prevista dal presente contratto.",
@@ -2397,10 +2397,10 @@
     {
       "id": "travel_allowance",
       "variant": "italy",
-      "clause": "Art. 78 commi 2-4",
-      "text": 0,
-      "page": 113,
-      "quote": "può optare per il trat-\n              tamento di diaria di cui all’allegato n. 7",
+      "clause": "Art. 78 cc. 1(a)–(c), 2–5, 9 and clarification",
+      "text": 5,
+      "page": 197,
+      "quote": "non superi i 25 Km (c.d. missioni a corto raggio)",
       "requirement_ids": [
         "travel_allowance_italy"
       ]
