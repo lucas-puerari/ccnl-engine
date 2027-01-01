@@ -102,7 +102,7 @@ def test_patron_choice(
     *,
     expected: bool,
 ) -> None:
-    """Only an open choice affecting this month's employment needs an issue."""
+    """Explain the omitted quota when the open choice affects this month."""
     request = _req(month, slug=patron_cases._SLUG, level="C3")
     ctx = build_context(
         replace(
@@ -118,6 +118,7 @@ def test_patron_choice(
         patron_cases._RestDayClause(),
         bundled_policies(),
     )
+    omitted_quota = "the coincidence quota of the patron saint holiday is left out"
     issue = validators.patron_option_issue(ctx)
     if expected:
         _assert_issue(
@@ -128,6 +129,8 @@ def test_patron_choice(
             IssueCause.FACT,
             blocks=True,
         )
+        assert issue is not None
+        assert f": {omitted_quota};" in issue.message
     else:
         assert issue is None
 
