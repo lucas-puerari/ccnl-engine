@@ -6,13 +6,28 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
+from italian_payroll_engine.fund.health.default.policies import BY_DEFAULT
 from italian_payroll_engine.fund.health.event.rules import UNNAMED_FUND
 from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
-from italian_payroll_engine.fund.health.services import _covers, contractual_funds
-from italian_payroll_engine.inputs import NoPensionFund
+from italian_payroll_engine.fund.health.services import (
+    _covers,
+    _element,
+    contractual_funds,
+)
+from italian_payroll_engine.fund.health.suspension.rules import SUSPENDED
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    WeeklyHours,
+    WorkPattern,
+)
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -40,6 +55,7 @@ from italian_payroll_engine.variable_pay.inputs import BilateralFundEvent
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.models import CCNL
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.fund.health.services import FundOutcome
     from italian_payroll_engine.period.context.services import RunContext
 
@@ -122,6 +138,11 @@ def _context(
     run: PayrollRun | None = None,
     event: bool = False,
     with_ruleset: bool = False,
+    category: WorkerCategory | None = None,
+    employment_period: EmploymentPeriod | None = None,
+    weekly_hours: WeeklyHours | None = None,
+    work_pattern: WorkPattern | None = None,
+    settlements: tuple[ExtraMonthAccrual, ...] | None = None,
 ) -> RunContext:
     """Build a June 2026 level-four Turismo context for the stated clauses.
 
@@ -139,6 +160,12 @@ def _context(
         employer=EmployerProfile(headcount=Headcount(60), contractual_funds=stated),
         pension_fund=NoPensionFund(),
         run=run or PayrollRun.regular(2026, 6),
+        category=category,
+        employment_period=employment_period,
+        weekly_hours=weekly_hours,
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        work_pattern=work_pattern,
+        extra_month_settlements=settlements,
         events=(
             BilateralFundEvent(
                 event_date=date(2026, 6, 12),
@@ -160,6 +187,62 @@ def test_regular_only_fund_cannot_post_on_an_earlier_adjustment() -> None:
     assert _covers(adjustment, BASE)
     assert not _covers(adjustment, annual)
     assert _covers(_context(), annual)
+
+
+@pytest.mark.parametrize(
+    ("probation_until", "covered"),
+    [(date(2026, 5, 31), True), (date(2026, 6, 30), False)],
+    ids=["probation-ended", "still-in-probation"],
+)
+def test_fund_covers_its_level_and_category_after_probation(
+    probation_until: date, covered: bool
+) -> None:
+    """The level-four operaio is covered from the day after the prova."""
+    fund = BASE.model_copy(
+        update={
+            "levels": frozenset({"4"}),
+            "categories": frozenset({WorkerCategory.OPERAIO}),
+            "excludes_probation": True,
+        }
+    )
+    ctx = _context(
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), probation_until=probation_until
+        ),
+    )
+    assert _covers(ctx, fund) is covered
+
+
+@pytest.mark.parametrize(
+    ("months", "extra", "separate_thirteenth", "covered"),
+    [
+        (frozenset({1, 6}), False, False, True),
+        (frozenset({1, 7}), False, False, False),
+        (frozenset({1, 6}), True, False, False),
+        (frozenset({6}), True, True, True),
+    ],
+    ids=[
+        "half-due",
+        "not-due",
+        "regular-instalment-not-due-on-extra",
+        "due-on-thirteenth",
+    ],
+)
+def test_yearly_fund_covers_only_runs_charged(
+    months: frozenset[int], extra: bool, separate_thirteenth: bool, covered: bool
+) -> None:
+    """A positive instalment covers the regular run unless reserved for the 13th."""
+    fund = BASE.model_copy(
+        update={
+            "charged_in_months": months,
+            "charged_on_thirteenth": separate_thirteenth,
+            "extra_months": separate_thirteenth,
+            "employer": FundAmount(annual=_series("120")),
+        }
+    )
+    run = PayrollRun.thirteenth(2026, 6) if extra else PayrollRun.regular(2026, 6)
+    assert _covers(_context(run=run), fund) is covered
 
 
 def _check_records(
@@ -232,25 +315,34 @@ def test_paid_fund_posts_every_field() -> None:
     _check_records(ctx, outcome, BASE.description, "fund_paid", Decimal(13))
 
 
-def test_alternative_element_posts_every_field() -> None:
-    """Without the fund 16 EUR are paid, taxable and in the INPS base.
+@pytest.mark.parametrize(
+    ("hours", "extra_payments", "due"),
+    [(40, 0, "16"), (20, 1, "8.67")],
+    ids=["full-month", "half-time-with-extra-twelfth"],
+)
+def test_alternative_element_posts_every_field(
+    hours: int, extra_payments: int, due: str
+) -> None:
+    """The taxable element is €16, or €16 * 20/40 * 13/12 rounded to cents.
 
-    They are not in the TFR base unless the clause says so.
+    It is not in the TFR base unless the clause says so.
     """
-    ctx = _context(stated=frozenset())
+    amount = Decimal(due)
+    fund = BASE.model_copy(update={"alternative_extra_payments": extra_payments})
+    ctx = _context((fund,), weekly_hours=WeeklyHours(Decimal(hours)))
     outcome = contractual_funds(ctx)
     settlement = outcome.settlement
-    assert outcome.elements == Decimal(16)
+    assert outcome.elements == amount
     assert (settlement.inps_base, settlement.tfr_base, settlement.irpef_base) == (
-        Decimal(16),
+        amount,
         Decimal(0),
-        Decimal(16),
+        amount,
     )
     (item,) = settlement.items
     assert isinstance(item, FixedAllowanceEarning)
     assert (item.item_id, item.amount, item.allowance_code) == (
         f"health_test_element_{ctx.run_id}",
-        Decimal(16),
+        amount,
         "health_test_element",
     )
     assert [(e.pay_item_kind, e.account) for e in settlement.entries] == [
@@ -261,29 +353,43 @@ def test_alternative_element_posts_every_field() -> None:
         outcome,
         "elemento distinto in place of Health contribution",
         "alternative_element_paid",
-        Decimal(16),
+        amount,
     )
 
 
-def test_absent_ruleset_and_mixed_annual_monthly_share() -> None:
-    """The clause's 10 EUR monthly plus 120/12 yearly is 20 EUR in June.
+@pytest.mark.parametrize(
+    ("months", "employer", "solidarity", "employee", "total"),
+    [
+        (frozenset(), 20, 2, 4, 26),
+        (frozenset({1, 6}), 70, 7, 14, 91),
+    ],
+    ids=["monthly-twelfths", "two-annual-instalments"],
+)
+def test_annual_shares_follow_the_instalment_calendar(
+    months: frozenset[int], employer: int, solidarity: int, employee: int, total: int
+) -> None:
+    """June adds 120/12 and 24/12, or 120/2 and 24/2, to €10 and €2.
 
-    Without a ruleset identity the decision cites the CCNL and competence year.
+    The employer pays 10% solidarity; the decision cites the CCNL and year.
     """
     annual = BASE.model_copy(
-        update={"employer": FundAmount(monthly=_series("10"), annual=_series("120"))}
+        update={
+            "charged_in_months": months,
+            "employer": FundAmount(monthly=_series("10"), annual=_series("120")),
+            "employee": FundAmount(monthly=_series("2"), annual=_series("24")),
+        }
     )
     outcome = contractual_funds(_context((annual,), stated=frozenset({BASE.code})))
     assert [i.amount for i in outcome.settlement.items] == [
-        Decimal(20),
-        Decimal(2),
-        Decimal(2),
+        Decimal(employer),
+        Decimal(solidarity),
+        Decimal(employee),
     ]
     (decision,) = outcome.decisions
     assert (decision.rule, decision.rule_version, decision.amount) == (
         "ccnl/turismo-federalberghi",
         "2026",
-        Decimal(24),
+        Decimal(total),
     )
 
 
@@ -301,30 +407,46 @@ def test_named_ruleset_identifies_the_clause() -> None:
     )
 
 
-def test_extra_run_and_suspended_leave_fund() -> None:
-    """A monthly-only 10 EUR contribution is absent on the thirteenth.
+@pytest.mark.parametrize(
+    ("shares_on_extra", "element_on_extra", "amounts", "covered"),
+    [
+        (False, False, [], False),
+        (False, True, [], True),
+        (True, False, [10, 1, 2], True),
+    ],
+    ids=["monthly-only", "only-element-on-thirteenth", "shares-on-thirteenth"],
+)
+def test_extra_run_posts_only_shares_owed_on_it(
+    shares_on_extra: bool, element_on_extra: bool, amounts: list[int], covered: bool
+) -> None:
+    """The €10 + €1 + €2 shares need their own clause for the thirteenth."""
+    fund = BASE.model_copy(
+        update={
+            "extra_months": shares_on_extra,
+            "alternative_extra_months": element_on_extra,
+        }
+    )
+    ctx = _context(
+        (fund,), stated=frozenset({fund.code}), run=PayrollRun.thirteenth(2026, 6)
+    )
+    outcome = contractual_funds(ctx)
+    assert [i.amount for i in outcome.settlement.items] == list(map(Decimal, amounts))
+    assert bool(outcome.decisions) is covered
+    assert not outcome.issues
 
-    Unpaid leave does not suspend a contribution by default: only a clause
-    expressly marked as suspended makes it vanish on that kind of month.
-    """
-    monthly = BASE.model_copy(
-        update={"alternative": None, "alternative_extra_months": False}
+
+@pytest.mark.parametrize(
+    "unpaid_leave", [False, True], ids=["paid-month", "unpaid-leave"]
+)
+def test_unpaid_leave_suspends_the_shares_of_a_marked_fund(unpaid_leave: bool) -> None:
+    """A marked fund charges €10 + €1 + €2 only outside unpaid leave."""
+    held = BASE.model_copy(update={"suspended_in_unpaid_leave": True})
+    ctx = _context((held,), stated=frozenset({held.code}))
+    outcome = contractual_funds(ctx, unpaid_leave=unpaid_leave)
+    assert [i.amount for i in outcome.settlement.items] == (
+        [] if unpaid_leave else [Decimal(10), Decimal(1), Decimal(2)]
     )
-    extra = contractual_funds(
-        _context(
-            (monthly,),
-            stated=frozenset({BASE.code}),
-            run=PayrollRun.thirteenth(2026, 6),
-        )
-    )
-    assert (extra.settlement.items, extra.decisions, extra.issues) == ((), (), ())
-    held = monthly.model_copy(update={"suspended_in_unpaid_leave": True})
-    outcome = contractual_funds(_context((held,), stated=frozenset({BASE.code})))
-    assert [i.amount for i in outcome.settlement.items] == [
-        Decimal(10),
-        Decimal(1),
-        Decimal(2),
-    ]
+    assert [i.code for i in outcome.issues] == ([SUSPENDED] if unpaid_leave else [])
 
 
 def test_tfr_and_welfare_postings() -> None:
@@ -362,6 +484,86 @@ def test_tfr_and_welfare_postings() -> None:
     assert benefit.decisions[0].amount == Decimal(10)
 
 
+def test_idle_month_posts_no_alternative_element() -> None:
+    """An element paid whole still does not accrue in an idle vertical month."""
+    fund = BASE.model_copy(update={"alternative_scaled": False})
+    ctx = _context((fund,), work_pattern=WorkPattern(months=frozenset({5})))
+    assert ctx.proration.idle
+    assert _element(ctx, fund) == ExtraMonthSettlement()
+
+
+def test_named_group_member_replaces_the_first_option() -> None:
+    """Naming the second option posts its €7 share, not the first's element."""
+    first = BASE.model_copy(update={"group": "group_test"})
+    second = first.model_copy(
+        update={
+            "code": "second_option",
+            "employer": FundAmount(monthly=_series("7")),
+            "employee": None,
+            "solidarity_rate": Decimal(0),
+        }
+    )
+    outcome = contractual_funds(
+        _context((first, second), stated=frozenset({second.code}))
+    )
+    (decision,) = outcome.decisions
+    assert (decision.inputs, decision.amount) == ({"fund": second.code}, Decimal(7))
+    assert [i.amount for i in outcome.settlement.items] == [Decimal(7)]
+
+
+@pytest.mark.parametrize(
+    ("stated", "amounts", "issues"),
+    [
+        (None, [10], [BY_DEFAULT]),
+        (frozenset(), [], []),
+        (frozenset({BASE.code}), [10], []),
+    ],
+    ids=["unstated", "expressly-omitted", "expressly-named"],
+)
+def test_explicit_statement_overrides_the_default_fund(
+    stated: frozenset[str] | None, amounts: list[int], issues: list[str]
+) -> None:
+    """The €10 default share posts unless omitted, and only the default is noticed."""
+    fund = BASE.model_copy(
+        update={
+            "default_paid": True,
+            "alternative": None,
+            "employee": None,
+            "solidarity_rate": Decimal(0),
+        }
+    )
+    outcome = contractual_funds(_context((fund,), stated=stated))
+    assert [i.amount for i in outcome.settlement.items] == list(map(Decimal, amounts))
+    assert [i.code for i in outcome.issues] == issues
+
+
+def test_decision_adds_the_element_in_pay_to_the_paid_fund_shares() -> None:
+    """The paid fund records €10 + €1 + €2 in postings, plus the €16 in pay.
+
+    The same element covers the separately omitted fund and is not posted twice.
+    """
+    holder = BASE.model_copy(update={"alternative_in_pay": True})
+    dependent = BASE.model_copy(
+        update={
+            "code": "dependent_test",
+            "alternative": None,
+            "alternative_in": holder.code,
+        }
+    )
+    ctx = _context((holder, dependent), stated=frozenset({holder.code}))
+    outcome = contractual_funds(ctx)
+    assert outcome.elements == Decimal(0)
+    assert [i.amount for i in outcome.settlement.items] == [
+        Decimal(10),
+        Decimal(1),
+        Decimal(2),
+    ]
+    assert [(d.inputs, d.amount) for d in outcome.decisions] == [
+        ({"fund": holder.code}, Decimal(29)),
+        ({"fund": dependent.code}, Decimal(0)),
+    ]
+
+
 def test_missing_choice_has_decimal_zero_bases() -> None:
     """An unstated 16 EUR alternative posts no cash or taxable amount."""
     outcome = contractual_funds(_context(stated=None))
@@ -373,6 +575,12 @@ def test_missing_choice_has_decimal_zero_bases() -> None:
     assert outcome.settlement.tfr_base == Decimal(0)
     assert outcome.settlement.irpef_base == Decimal(0)
     assert outcome.decisions[0].status is CalculationStatus.INCOMPLETE
+    (issue,) = outcome.issues
+    assert (issue.code, issue.fact, issue.status) == (
+        "contractual_funds_unknown",
+        "contractual_funds",
+        CalculationStatus.INCOMPLETE,
+    )
 
 
 def test_missing_choice_preserves_owed_shares_and_warns_on_unnamed_event() -> None:

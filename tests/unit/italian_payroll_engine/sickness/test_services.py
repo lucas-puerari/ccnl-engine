@@ -13,19 +13,27 @@ import pytest
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.weekly.rules import weekly_divisor
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
-from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness import services
 from italian_payroll_engine.sickness.event.rules import on_event_base
 from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
 from italian_payroll_engine.sickness.services import _method
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.types import present
@@ -33,6 +41,7 @@ from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _MARCH = date(2026, 3, 1)
 _FEB = SicknessEpisode("feb", date(2026, 2, 20), date(2026, 2, 21))
@@ -66,9 +75,15 @@ def test_a_sickness_quota_beside_a_fixed_one_holds_in_a_partial_month() -> None:
     assert _method(ccnl, partial=True) is DailyDivisorMethod.BY_30
 
 
-def test_without_a_sickness_quota_the_absence_rule_sets_it() -> None:
-    """Multiservizi: 1/22 for both."""
+@pytest.mark.parametrize("omit_sickness", [False, True])
+def test_without_a_sickness_quota_the_absence_rule_sets_it(
+    *, omit_sickness: bool
+) -> None:
+    """Multiservizi uses 1/22 even without a sickness clause at all."""
     ccnl = load_ccnl("multiservizi-anip")
+    if omit_sickness:
+        work = present(ccnl.work_rules).model_copy(update={"sickness_rules": None})
+        ccnl = ccnl.model_copy(update={"work_rules": work})
     assert _method(ccnl) is DailyDivisorMethod.BY_22
 
 
@@ -212,26 +227,35 @@ def test_holidays_include_sundays_worked_under_the_sickness_clause(
     worked.assert_called_once_with(context, present(rules.holiday))
 
 
-@pytest.mark.parametrize("with_work", [True, False])
+@pytest.mark.parametrize(
+    ("slug", "level", "with_work", "inps_slot"),
+    [
+        ("metalmeccanico-federmeccanica", "C3", True, "bands"),
+        ("metalmeccanico-federmeccanica", "C3", False, "bands"),
+        ("pubblici-esercizi-fipe-angem", "4", True, "regimes[pubblici_esercizi]"),
+    ],
+)
 def test_sickness_rules_cite_the_dated_provenance(
-    context: RunContext, with_work: bool
+    context: RunContext, slug: str, level: str, inps_slot: str, *, with_work: bool
 ) -> None:
-    """The two CCNL rule slots are stable whether or not work rules exist."""
-    ccnl = context.contract.ccnl
+    """Keep both CCNL slots and cite the named INPS regime rather than general bands."""
+    req = replace(context.request, ccnl_id=slug, level_code=level)
+    ctx = build_context(req, context.repo, bundled_policies())
+    ccnl = ctx.contract.ccnl
     work = present(ccnl.work_rules)
     if not with_work:
         ccnl = ccnl.model_copy(update={"work_rules": None})
-        context = replace(context, contract=replace(context.contract, ccnl=ccnl))
-    sickness, absence, inps = services.sickness_rules(context)
+        ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    sickness, absence, inps = services.sickness_rules(ctx)
     assert sickness == (
-        "ccnl/metalmeccanico-federmeccanica:work_rules.sickness_rules",
+        f"ccnl/{slug}:work_rules.sickness_rules",
         present(work.sickness_rules).provenance if with_work else None,
     )
     assert absence == (
-        "ccnl/metalmeccanico-federmeccanica:work_rules.absence_rules",
+        f"ccnl/{slug}:work_rules.absence_rules",
         present(work.absence_rules).provenance if with_work else None,
     )
-    assert inps[0] == "inps/sick-pay-rates:bands"
+    assert inps[0] == f"inps/sick-pay-rates:{inps_slot}"
 
 
 def _seasonal_context(context: RunContext) -> RunContext:
@@ -305,6 +329,7 @@ def test_terms_preserve_inputs_and_assembled_pay_facts(
     assert result.employed == (_MARCH, date(2026, 3, 31))
     assert result.history.episodes == (_FEB,)
     assert result.rule == "ccnl/alias:work_rules.sickness_rules.no_fund_additions"
+    assert result.rule_version == present(ccnl.ruleset).version
     assert result.source == additions.provenance.location
     assert result.quota == DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
     assert (result.cover_fact, result.short_unstated) == ("category", short)
@@ -385,3 +410,339 @@ def test_terms_without_work_rules_have_no_sickness_rules(context: RunContext) ->
     )
     assert (result.rules, result.quota, result.daily_base) == (None, None, None)
     assert result.rule == "ccnl/metalmeccanico-federmeccanica:work_rules.sickness_rules"
+    assert result.rule_version == "2026"
+    assert result.cover_fact is None
+
+
+def _with_clause(context: RunContext, rules: SicknessRules) -> RunContext:
+    """Install a synthetic sickness clause on the ordinary test agreement.
+
+    Returns:
+        The run context with the supplied clause.
+    """
+    ccnl = context.contract.ccnl
+    work = present(ccnl.work_rules).model_copy(update={"sickness_rules": rules})
+    return replace(
+        context,
+        contract=replace(
+            context.contract, ccnl=ccnl.model_copy(update={"work_rules": work})
+        ),
+    )
+
+
+def test_terms_use_stated_full_time_hours_and_days_for_the_weekly_quota(
+    context: RunContext,
+) -> None:
+    """Gas-Acqua: 167 monthly hours / 41.75 weekly hours * five days = 20."""
+    req = replace(
+        context.request,
+        ccnl_id="gas-acqua-utilitalia",
+        level_code="5",
+        full_time_weekly_hours=WeeklyHours(Decimal("41.75")),
+        full_time_week_days=5,
+    )
+    ctx = build_context(req, context.repo, bundled_policies())
+    assert services.sickness_terms(ctx).quota == DailyQuota(
+        DailyDivisorMethod.BY_22, Decimal(20)
+    )
+
+
+def test_terms_allocate_all_divisor_dates_of_a_missed_vertical_week(
+    context: RunContext,
+) -> None:
+    """Missing Monday through Wednesday misses the whole six-quota workweek."""
+    monday, tuesday, wednesday = (date(2026, 3, n) for n in (9, 10, 11))
+    req = replace(
+        context.request,
+        weekly_hours=WeeklyHours(Decimal(24)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        work_pattern=WorkPattern((Decimal(8),) * 3 + (Decimal(0),) * 4),
+        events=(SicknessEpisode("week", monday, wednesday),),
+    )
+    ctx = build_context(req, context.repo, bundled_policies())
+    assert present(services.sickness_terms(ctx).quota).ordinary_days == {
+        monday: (monday,),
+        tuesday: (tuesday,),
+        wednesday: (wednesday, date(2026, 3, 12), date(2026, 3, 13), date(2026, 3, 14)),
+    }
+
+
+def test_terms_leave_no_employed_span_in_a_regular_month_off(
+    context: RunContext,
+) -> None:
+    """A regular vertical part-time run outside the worked months posts no pay."""
+    req = replace(context.request, work_pattern=WorkPattern(months=frozenset({1, 2})))
+    ctx = build_context(req, context.repo, bundled_policies())
+    assert services.sickness_terms(ctx).employed is None
+
+
+@pytest.mark.parametrize("fixed_term", [False, True], ids=["permanent", "fixed-term"])
+def test_terms_apply_the_fixed_term_limit_only_to_fixed_term_workers(
+    context: RunContext, *, fixed_term: bool
+) -> None:
+    """Both terms and the daily pay rules carry the statutory distinction."""
+    req = replace(
+        context.request, contract_type=FixedTerm() if fixed_term else Permanent()
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.fixed_term is fixed_term
+    assert present(terms.rules).fixed_term is fixed_term
+
+
+def test_terms_preserve_the_sickness_workers_hire_date(context: RunContext) -> None:
+    """Service-dependent limits read the worker's hire date, not the empty default."""
+    hired = date(2025, 1, 1)
+    req = replace(context.request, employment_period=EmploymentPeriod(hired))
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert present(terms.rules).worker.hired_on == hired
+
+
+def test_terms_use_the_named_inps_rate(context: RunContext) -> None:
+    """Public premises use 80% from the fourth day in place of the general 50%."""
+    req = replace(
+        context.request, ccnl_id="pubblici-esercizi-fipe-angem", level_code="4"
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert present(terms.rules).inps.band_rate(4) == Decimal("0.80")
+
+
+def test_terms_assign_the_seasonal_indemnity_to_inps(context: RunContext) -> None:
+    """Public premises do not advance the insurer's share on a peak-period contract."""
+    req = replace(
+        context.request,
+        ccnl_id="pubblici-esercizi-fipe-angem",
+        level_code="4",
+        contract_type=FixedTerm(peak_period=True),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert present(terms.rules).seasonal_direct is True
+
+
+@pytest.mark.parametrize(
+    ("category", "apprentice", "insured", "missing_fact"),
+    [
+        (WorkerCategory.OPERAIO, False, True, None),
+        (None, False, None, "category"),
+        (None, True, True, None),
+    ],
+    ids=["covered-industrial-worker", "unknown-category", "covered-apprentice"],
+)
+def test_terms_ask_for_category_only_when_it_is_needed_for_inps_cover(
+    context: RunContext,
+    category: WorkerCategory | None,
+    insured: bool | None,
+    missing_fact: str | None,
+    *,
+    apprentice: bool,
+) -> None:
+    """Industry covers operai and apprentices without asking for more facts."""
+    req = replace(
+        context.request,
+        category=category,
+        contract_type=(
+            Apprentice(months_elapsed=6, track="professionalizzante_36")
+            if apprentice
+            else Permanent()
+        ),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert present(terms.rules).inps_cover is insured
+    assert terms.cover_fact == missing_fact
+    assert terms.category is category
+
+
+def test_terms_exclude_the_disallowed_monthly_element_from_sick_pay(
+    context: RunContext,
+) -> None:
+    """Exclude the EUR 2158.26 bonus equal to C3's minimum: half the pay remains."""
+    req = replace(
+        context.request,
+        individual_elements=(IndividualElement("bonus", Decimal("2158.26")),),
+    )
+    ctx = build_context(req, context.repo, bundled_policies())
+    rules = present(present(ctx.contract.ccnl.work_rules).sickness_rules)
+    amended = rules.model_copy(update={"owed": OwedSickPay(excluded=("bonus",))})
+    terms = services.sickness_terms(_with_clause(ctx, amended))
+    assert present(terms.rules).pay_share == Decimal("0.5")
+
+
+@pytest.mark.parametrize(
+    ("member", "waiting_rate", "unstated"),
+    [(True, "0", False), (False, "0.80", False), (None, "0", True)],
+    ids=["fund-pays", "employer-pays", "membership-unknown"],
+)
+def test_terms_choose_the_payer_of_the_agricultural_fund_integration(
+    context: RunContext, member: bool | None, waiting_rate: str, *, unstated: bool
+) -> None:
+    """Art. 12(c): only a confirmed non-member employer owes the 80% waiting target."""
+    req = replace(
+        context.request,
+        ccnl_id="cooperative-consorzi-agricoli",
+        level_code="4",
+        employer=replace(context.request.employer, extra_legem_fund_member=member),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert present(terms.rules).ccnl.carenza_integration_rate == Decimal(waiting_rate)
+    assert terms.fund_unstated is unstated
+
+
+@pytest.mark.parametrize("fixed_term", [False, True], ids=["permanent", "fixed-term"])
+def test_terms_derive_the_february_daily_wage_only_for_permanent_agricultural_workers(
+    context: RunContext, *, fixed_term: bool
+) -> None:
+    """Level 4 on 1 February: EUR 1719.73 / 26 = EUR 66.14, for OTI only."""
+    req = replace(
+        context.request,
+        ccnl_id="cooperative-consorzi-agricoli",
+        level_code="4",
+        employer=replace(context.request.employer, extra_legem_fund_member=False),
+        contract_type=FixedTerm() if fixed_term else Permanent(),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.reference_wages == ({} if fixed_term else {2026: Decimal("66.14")})
+
+
+def test_terms_keep_the_contract_hours_and_full_time_wage_for_hourly_sick_pay(
+    context: RunContext,
+) -> None:
+    """The 24-hour contract keeps the full-time C3 minimum to avoid scaling twice."""
+    req = replace(
+        context.request,
+        weekly_hours=WeeklyHours(Decimal(24)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.weekly_hours == Decimal(24)
+    assert present(terms.hourly_chain).base == Decimal("2158.26")
+
+
+def test_terms_supply_the_annual_monthly_payments_for_the_inps_base(
+    context: RunContext,
+) -> None:
+    """Federmeccanica has twelve ordinary payments and a thirteenth."""
+    terms = services.sickness_terms(context)
+    assert present(present(terms.monthly_payments).period_at(_MARCH)).value == Decimal(
+        13
+    )
+
+
+def test_terms_cite_the_ordinary_sickness_clause_without_fund_additions(
+    context: RunContext,
+) -> None:
+    """The ordinary clause supplies its source when no fund addition replaces it."""
+    rules = present(present(context.contract.ccnl.work_rules).sickness_rules)
+    assert services.sickness_terms(context).source == present(rules.provenance).location
+
+
+def test_holidays_include_the_employers_weekday_patron_saint(
+    context: RunContext,
+) -> None:
+    """Federmeccanica tops up the local patron saint on a weekday under Art. 9(c)."""
+    req = replace(
+        context.request,
+        employer=replace(context.request.employer, patron_saint_day="03-09"),
+    )
+    ctx = build_context(req, context.repo, bundled_policies())
+    rules = present(present(ctx.contract.ccnl.work_rules).sickness_rules)
+    assert date(2026, 3, 9) in services._holidays(ctx, rules)
+
+
+@pytest.mark.parametrize(
+    "category", [None, WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO]
+)
+def test_terms_report_category_specific_holidays_only_for_an_unknown_category(
+    context: RunContext,
+    category: WorkerCategory | None,
+) -> None:
+    """Terme's operaio clause, not its general clause, covers the patron saint."""
+    req = replace(
+        context.request,
+        ccnl_id="aziende-termali-federterme",
+        level_code="4",
+        category=category,
+        employer=replace(context.request.employer, patron_saint_day="03-09"),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.category_holidays == (
+        frozenset({date(year, 3, 9) for year in (2024, 2026)})
+        if category is None
+        else frozenset()
+    )
+
+
+@pytest.mark.parametrize("legacy_section", [None, False, True])
+def test_terms_report_only_an_unstated_legacy_section(
+    context: RunContext, legacy_section: bool | None
+) -> None:
+    """Logistica pays carried-forward employers differently, so silence matters."""
+    req = replace(
+        context.request,
+        ccnl_id="logistica-trasporto-confetra",
+        level_code="3",
+        employer=replace(
+            context.request.employer, legacy_section_applicable=legacy_section
+        ),
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.section_unstated is (legacy_section is None)
+
+
+def test_terms_preserve_the_thermal_cure_rule(context: RunContext) -> None:
+    """Logistica covers at most 14 cure days at 90%."""
+    req = replace(
+        context.request, ccnl_id="logistica-trasporto-confetra", level_code="3"
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    clause = present(terms.thermal_cure)
+    assert (clause.max_days, clause.rate) == (14, Decimal("0.90"))
+
+
+def test_terms_recognise_notice_on_resignation_without_just_cause(
+    context: RunContext,
+) -> None:
+    """A resignation not for just cause opens notice, whose sickness can suspend it."""
+    period = EmploymentPeriod(
+        date(2025, 1, 1), date(2026, 3, 27), TerminationCause.RESIGNATION
+    )
+    req = replace(
+        context.request,
+        run=PayrollRun(RunKind.TERMINATION, month=3, year=2026),
+        employment_period=period,
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.notice_due is True
+
+
+def test_terms_keep_the_workers_stated_roles(context: RunContext) -> None:
+    """Sickness clause selection can read a nonempty role set from the terms."""
+    req = replace(
+        context.request, roles=frozenset({"certified_disability"}), category=None
+    )
+    terms = services.sickness_terms(
+        build_context(req, context.repo, bundled_policies())
+    )
+    assert terms.roles == frozenset({"certified_disability"})
