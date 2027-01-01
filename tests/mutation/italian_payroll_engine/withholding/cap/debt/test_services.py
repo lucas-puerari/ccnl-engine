@@ -13,6 +13,7 @@ from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.balance.obligation.models import EmploymentObligations
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
@@ -93,6 +94,11 @@ def test_settle_net_pay_debt(
     if _D(adjustment):
         (entry,) = debt.entries
         (decision,) = debt.decisions
+        assert entry.pay_item_kind == "employee_withholding_item"
+        assert decision.inputs == {
+            "opening_debt": _D(opening),
+            "net_before_debt": _D(net),
+        }
         assert entry.remittance_code is None
         assert entry.account is (
             AccountKind.NET_PAY_SHORTFALL
@@ -105,7 +111,11 @@ def test_settle_net_pay_debt(
         assert debt.entries == ()
         assert debt.decisions == ()
     assert tuple(issue.code for issue in debt.issues) == ((code,) if code else ())
+    if code:
+        (issue,) = debt.issues
+        assert issue.capability == "net_pay_debt"
+        assert issue.status is CalculationStatus.PROVISIONAL
     if code == "net_pay_debt_carried":
         (notice,) = debt.issues
-        assert not notice.blocks
+        assert notice.blocks is False
         assert notice.message.startswith(f"this pay leaves {_D(adjustment)} ")
