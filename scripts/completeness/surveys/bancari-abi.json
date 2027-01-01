@@ -1186,6 +1186,17 @@
     },
     {
       "id": "relocation_allowance",
+      "variant": "actual_transfer_expenses",
+      "clause": "Arts. 97 c. 4(1–2)(a)–(c) and 119 c. 5(1–2)(a)–(c)",
+      "text": 5,
+      "page": 234,
+      "quote": "il rimborso delle spese effettive per il trasporto del mobilio e dei bagagli e relativa assicurazione",
+      "requirement_ids": [
+        "relocation_allowance_actual_transfer_expenses"
+      ]
+    },
+    {
+      "id": "relocation_allowance",
       "variant": "quadri_family",
       "clause": "Art. 97 comma 9",
       "text": 0,

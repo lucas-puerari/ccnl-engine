@@ -2218,6 +2218,21 @@
       "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. At a QD3 scatto absorb only EUR 109.61 - EUR 49.54 = EUR 60.07, the difference from QD2, not the whole QD3 step; employer states the updated balance. Future minimo increases absorb the balance automatically."
     },
     {
+      "id": "relocation_allowance_actual_transfer_expenses",
+      "institute": "relocation_allowance",
+      "variant": "actual_transfer_expenses",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Arts. 97 c. 4(1–2)(a)–(c) and 119 c. 5(1–2)(a)–(c), signed PDF pp. 233–234, 280–281"
+      },
+      "discriminant": "actual_transfer_expenses",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 97 c. 4(1–2)(a)–(c) and 119 c. 5(1–2)(a)–(c), signed PDF pp. 233–234, 280–281: “il rimborso delle spese effettive per il trasporto del mobilio e dei bagagli e relativa assicurazione”. The employer settles approved receipts for travel (including eligible cohabitants and household help), removal and insurance, and actual irrecoverable old rent (at most one year). These are actual costs, not the settlement diaria, lump sum, or new-rent differential that payroll prices. Do not send them as those allowances."
+    },
+    {
       "id": "relocation_allowance_area_family",
       "institute": "relocation_allowance",
       "variant": "area_family",
