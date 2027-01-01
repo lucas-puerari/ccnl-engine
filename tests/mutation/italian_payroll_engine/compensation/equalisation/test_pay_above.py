@@ -26,7 +26,7 @@ from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.support import regular_period
-from tests.unit.italian_payroll_engine.compensation.equalisation.test_rules import (
+from tests.mutation.italian_payroll_engine.compensation.equalisation.test_rules import (
     _CONFAPI,
     _request,
 )

@@ -173,8 +173,8 @@ def _extension(treatment: CumulativeTreatment, day: date) -> bool:
 
     The comporto was passed on the first day counted past it: ``day`` less
     the days counted past it since, and less the days not counted in between
-    (those of rest of a count of working days).  The days added are those of
-    that day.
+    (those of rest of a count of working days); a later day where a short
+    absence counts twice.  The days added are those of that day.
 
     Returns:
         ``True`` when the comporto count passes the comporto by at most the
@@ -189,6 +189,8 @@ def _extension(treatment: CumulativeTreatment, day: date) -> bool:
     passed = day - timedelta(days=count - limit - 1)
     while treatment.comporto_count(passed - timedelta(days=1)) > limit:
         passed -= timedelta(days=1)
+    while treatment.comporto_count(passed) <= limit:
+        passed += timedelta(days=1)
     extra = rule.extra_days(_months(treatment, passed), passed)
     return count <= limit + extra
 
