@@ -32,6 +32,10 @@ if TYPE_CHECKING:
 
 D = Decimal
 _DAYS = "WeatherStopEvent.days"
+_REQUIREMENT = (
+    "INPS pays the CISOA subject to more than 180 days of work a year at the "
+    "same firm (L. 457/1972 art. 8 c. 3) and takes it back otherwise"
+)
 
 
 def _effect(
@@ -39,7 +43,8 @@ def _effect(
     *,
     fixed: bool = False,
     part_time: bool = False,
-    hired: date = date(2026, 1, 1),
+    hired: date | None = date(2026, 1, 1),
+    has_chain: bool = True,
 ) -> EventEffect:
     """Use a real Area 2 agricultural request.
 
@@ -55,7 +60,7 @@ def _effect(
     req = replace(
         req,
         employer=EmployerProfile(headcount=Headcount(10), subsector="agricoli"),
-        employment_period=EmploymentPeriod(hired),
+        employment_period=EmploymentPeriod(hired) if hired is not None else None,
         weekly_hours=WeeklyHours(D(24)) if part_time else None,
         full_time_weekly_hours=WeeklyHours(D(39)) if part_time else None,
     )
@@ -67,6 +72,8 @@ def _effect(
         )
     ctx = event_context(req)
     terms = present(ctx.insured)
+    if not has_chain:
+        terms = replace(terms, hourly_chain=None)
     return farm_stop(event, terms, present(present(terms.rules).farm_stop), ctx)
 
 
@@ -168,6 +175,11 @@ def test_advance_and_ccnl_top_up(hours: str, used: int) -> None:
         ("maternity_item", advance, D(1)),
         ("absence_integration_item", top_up, D(1)),
     ]
+    assert [i.item_id for i in effect.items] == [
+        "evt0_days",
+        "evt0_inps",
+        "evt0_top_up",
+    ]
     assert (effect.tfr_delta, effect.cover) == (D(0), DayCover.INSURER)
     (decision,) = effect.decisions
     assert (decision.capability, decision.status, decision.reason_code) == (
@@ -195,6 +207,7 @@ def test_advance_and_ccnl_top_up(hours: str, used: int) -> None:
     )
     assert "more than 180 days of work a year at the same firm" in issue.message
     assert "six months" not in issue.message
+    assert (issue.capability, issue.message) == ("weather_stop", _REQUIREMENT)
 
 
 @pytest.mark.parametrize("hours", ["3.25", "3.26"])
@@ -238,10 +251,11 @@ def test_part_time_schedule_and_contractual_wage() -> None:
         (15, date(2026, 1, 1), False),
         (16, date(2026, 1, 1), True),
         (16, date(2026, 4, 1), False),
+        (16, None, True),
     ],
 )
 def test_unstated_days_only_block_if_ninety_could_be_exceeded(
-    day: int, hired: date, *, blocks: bool
+    day: int, hired: date | None, *, blocks: bool
 ) -> None:
     """April 14-16 are possible days 89-91 since January, excluding Sundays."""
     effect = _effect(_stop(4, day, used=None), hired=hired)
@@ -256,6 +270,7 @@ def test_unstated_days_only_block_if_ninety_could_be_exceeded(
             "days_in_year",
         )
         assert "90 days a year" in issue.message
+        assert issue.capability == "weather_stop"
 
 
 @pytest.mark.parametrize("before", [None, D(50)])
@@ -278,6 +293,11 @@ def test_advance_after_minimum_changes(before: Decimal | None) -> None:
             IssueCause.FACT,
         )
         assert "the pay of this month is used" in issue.message
+        assert issue.capability == "weather_stop"
+        assert issue.message.startswith(
+            "INPS measures the CISOA on the pay of the month before, "
+            "when the minimo was another:"
+        )
 
 
 def test_other_cause_still_advanced_in_july() -> None:
@@ -285,8 +305,34 @@ def test_other_cause_still_advanced_in_july() -> None:
     effect = _effect(_stop(7, 20, other=True))
     (issue,) = effect.issues
     assert (issue.code, issue.blocks) == ("farm_stop_requirement", False)
-    assert "past six months in a row a ceiling applies" in issue.message
+    assert issue.message == (
+        _REQUIREMENT
+        + "; past six months in a row a ceiling applies, which the run does not read"
+    )
     (decision,) = effect.decisions
     assert decision.inputs["advance"] == (
         D("1398.09") / 26 * 14 / 12 * D(".80") * D(".9416")
     ).quantize(D(".01"))
+
+
+def test_two_direct_stops_add_a_half_day_and_a_whole_day() -> None:
+    """3.25 + 6.50 hours give 1.5 days, 1398.09 x 1.5/26 = 80.66 of TFR pay."""
+    event = _stop(7, 1, "3.25")
+    event = replace(
+        event, days=(*event.days, WeatherStopDay(date(2026, 7, 2), D("6.50")))
+    )
+    effect = _effect(event, fixed=True)
+    (decision,) = effect.decisions
+    assert decision.inputs["days"] == D("1.5")
+    assert (effect.tfr_delta, decision.amount) == (D("80.66"), D("8.07"))
+
+
+def test_advance_can_use_monthly_pay_without_a_contractual_wage_chain() -> None:
+    """1330.25/26 is still deducted; CISOA is 51.163... x 14/12 x 80% x 94.16%."""
+    effect = _effect(_stop(3, 10), has_chain=False)
+    assert [(i.kind, i.amount) for i in effect.items] == [
+        ("absence_deduction", D("51.16")),
+        ("maternity_item", D("44.96")),
+    ]
+    (decision,) = effect.decisions
+    assert decision.inputs["top_up"] == 0

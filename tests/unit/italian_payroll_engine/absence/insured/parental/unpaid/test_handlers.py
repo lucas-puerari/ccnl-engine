@@ -86,3 +86,34 @@ def test_only_the_deducted_share_loses_cash_and_board_for_tfr(
         "2026-03-10",
     )
     assert not effect.issues
+    if D(cash):
+        assert effect.items[0].item_id == "evt0_abs"
+
+
+def test_unpaid_leave_deducts_the_equivalent_week() -> None:
+    """Two roster days carry six 1/30 quotas: 1053.39 x 6/30 = 210.68 cash."""
+    req = replace(
+        _req(3, slug="lavoro-domestico-convivente", level="BS", category=None),
+        employer=EmployerProfile(headcount=Headcount(1)),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        weekly_hours=WeeklyHours(D(54)),
+        contributable_hours=ContributableHours(D(234)),
+    )
+    ctx = event_context(req)
+    terms = present(ctx.insured)
+    pay = present(terms.pay)
+    mon, tue, wed, thu, fri, sat = (date(2026, 3, n) for n in range(9, 15))
+    pay = replace(
+        pay,
+        quota=replace(
+            pay.quota, ordinary_days={mon: (mon, tue, wed), thu: (thu, fri, sat)}
+        ),
+    )
+    terms = replace(terms, pay=pay)
+    effect = post_unpaid_leave(
+        "parental_leave", terms, pay, (mon, thu), replace(ctx, insured=terms)
+    )
+    (item,) = effect.items
+    assert (item.quantity, item.amount) == (D(6), D("210.68"))
+    (decision,) = effect.decisions
+    assert decision.inputs["deduction"] == D("210.68")

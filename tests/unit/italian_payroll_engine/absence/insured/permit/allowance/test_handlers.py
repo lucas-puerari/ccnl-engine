@@ -26,7 +26,7 @@ from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     InpsSicknessBase,
@@ -88,7 +88,11 @@ def _medical(*days: int, hours: str = "2") -> DisabilityPermitEvent:
 
 
 def _med_effect(
-    event: DisabilityPermitEvent, *, modelled: bool = True, hourly: bool = True
+    event: DisabilityPermitEvent,
+    *,
+    modelled: bool = True,
+    hourly: bool = True,
+    has_rules: bool = True,
 ) -> EventEffect:
     """Use the Confapi clause effective on 4 June 2026.
 
@@ -100,6 +104,8 @@ def _med_effect(
     rules = present(terms.rules)
     if not modelled:
         terms = replace(terms, rules=rules.model_copy(update={"medical_permit": None}))
+    if not has_rules:
+        terms = replace(terms, rules=None)
     if not hourly:
         ctx = replace(ctx, hourly=HourlyTerms())
     return handle_medical_permit(
@@ -133,9 +139,12 @@ def test_only_hours_from_the_renewal_are_topped_up(
     assert effect.issues == []
 
 
-def test_a_missing_medical_clause_does_not_remove_the_statutory_pay() -> None:
+@pytest.mark.parametrize("has_rules", [True, False])
+def test_a_missing_medical_clause_does_not_remove_the_statutory_pay(
+    *, has_rules: bool
+) -> None:
     """Without a CCNL clause the employer advances only the statutory 66.66%."""
-    effect = _med_effect(_medical(4), modelled=False)
+    effect = _med_effect(_medical(4), modelled=False, has_rules=has_rules)
     advance = ((D(2600) / 26 + D(2600) / 300) / 8 * 2 * D(".6666")).quantize(D(".01"))
     assert {i.kind: i.amount for i in effect.items} == {
         "absence_deduction": (_CONFAPI_HOUR * 2).quantize(D(".01")),
@@ -143,6 +152,7 @@ def test_a_missing_medical_clause_does_not_remove_the_statutory_pay() -> None:
     }
     assert [(i.code, i.blocks) for i in effect.issues] == [(_CLAUSE_MISSING, True)]
     assert effect.decisions[0].reason_code == "statutory_only"
+    assert effect.issues[0].capability == "disability_permits"
 
 
 def test_unsourced_medical_hour_posts_nothing() -> None:
@@ -156,6 +166,19 @@ def test_unsourced_medical_hour_posts_nothing() -> None:
         CalculationStatus.INCOMPLETE,
         True,
     )
+    assert issue.capability == "disability_permits"
+
+
+def test_one_medical_hour_posts_a_deduction_and_top_up() -> None:
+    """One whole hour costs 2256.20/173 = 13.04; INPS pays 9.05, Confapi 3.99."""
+    effect = _med_effect(_medical(4, hours="1"))
+    assert [(i.item_id, i.amount, i.quantity) for i in effect.items] == [
+        ("evt0_abshours", D("13.04"), D(1)),
+        ("evt0_inpshours", D("9.05"), D(1)),
+        ("evt0_intg", D("3.99"), D(1)),
+    ]
+    (decision,) = effect.decisions
+    assert decision.inputs["deduction"] == D("13.04")
 
 
 @pytest.mark.parametrize("hours", ["1.99", "2.01"])
@@ -176,6 +199,8 @@ def _wedding(
     category: WorkerCategory | None = WorkerCategory.OPERAIO,
     sector: TaxSector | None = None,
     hourly: bool = False,
+    has_rules: bool = True,
+    derived_hourly: bool = True,
 ) -> EventEffect:
     """Build 15 days of leave and pass only the March span to the handler.
 
@@ -193,6 +218,10 @@ def _wedding(
     )
     ctx = event_context(req)
     terms = present(ctx.insured)
+    if not has_rules:
+        terms = replace(terms, rules=None)
+    if not derived_hourly:
+        ctx = replace(ctx, hourly=HourlyTerms())
     return handle_marriage_leave(event, ctx, terms, present(terms.pay), _MARCH)
 
 
@@ -207,6 +236,7 @@ def test_marriage_allowance_offsets_seven_days_on_a_net_basis(start: date) -> No
         "absence_deduction": replaced,
         "maternity_item": allowance,
     }
+    assert effect.items[0].item_id == "evt0_abs"
     assert effect.decisions[0].amount == allowance
     assert effect.cover is DayCover.INSURER
     assert effect.issues == []
@@ -263,19 +293,31 @@ def test_allowance_requires_the_first_month_of_an_eligible_worker(
     assert [(i.code, i.fact, i.blocks) for i in effect.issues] == (
         [] if code is None else [(code, "category", True)]
     )
+    if code is not None:
+        (issue,) = effect.issues
+        assert (issue.status, issue.capability) == (
+            CalculationStatus.INCOMPLETE,
+            "disability_permits",
+        )
+        assert issue.message.startswith(
+            "INPS pays seven days of the marriage leave of an operaio and the category"
+        )
 
 
-def test_marriage_without_a_ccnl_clause_records_the_gap() -> None:
+@pytest.mark.parametrize("has_rules", [True, False])
+def test_marriage_without_a_ccnl_clause_records_the_gap(*, has_rules: bool) -> None:
     """ANCE clerks have no clause for the allowance: nothing is offset."""
     effect = _wedding(
         _MARCH[0],
         slug="edilizia-ance-impiegati",
         level="5",
         category=WorkerCategory.IMPIEGATO,
+        has_rules=has_rules,
     )
     assert effect.items == []
     assert [(i.code, i.blocks) for i in effect.issues] == [(_CLAUSE_MISSING, True)]
     assert effect.decisions[0].reason_code == "statutory_only"
+    assert effect.issues[0].capability == "disability_permits"
 
 
 def test_hourly_marriage_is_paid_beside_hours_worked_and_counts_for_tfr() -> None:
@@ -289,8 +331,19 @@ def test_hourly_marriage_is_paid_beside_hours_worked_and_counts_for_tfr() -> Non
         "maternity_item": advance,
         "absence_integration_item": whole - advance,
     }
+    assert effect.items[1].item_id == "evt0_intg"
     assert effect.tfr_delta == whole
     assert effect.decisions[0].amount == whole
+
+
+def test_hourly_marriage_reports_an_underived_rate_on_the_first_day() -> None:
+    """The date to verify the hourly rate on is the start, not the next leave day."""
+    start = date(2026, 3, 10)
+    with pytest.raises(MissingRuleError) as error:
+        _wedding(
+            start, slug="edilizia-ance", level="3", hourly=True, derived_hourly=False
+        )
+    assert error.value.as_of == start
 
 
 def test_marriage_deducts_the_offset_when_hours_are_already_paid() -> None:

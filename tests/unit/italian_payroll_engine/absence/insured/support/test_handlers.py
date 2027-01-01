@@ -56,6 +56,7 @@ def test_advance_deducts_ordinary_pay_but_preserves_tfr(day: int) -> None:
         "absence_deduction": D(400),
         "maternity_item": allowance,
     }
+    assert [i.item_id for i in effect.items] == ["evt0_deduction", "evt0_inps"]
     assert (effect.tfr_delta, effect.inps_delta, effect.irpef_delta, effect.cover) == (
         D(0),
         D(-400),
@@ -90,10 +91,13 @@ def test_wage_support_must_fall_within_employment(day: int) -> None:
     )
 
 
-@pytest.mark.parametrize("missing", ["clause", "limits"])
+@pytest.mark.parametrize("missing", ["rules", "clause", "limits"])
 def test_no_advance_without_a_rule_and_a_current_ceiling(missing: str) -> None:
     """A missing or not-yet-effective ceiling prevents posting and blocks the result."""
-    if missing == "clause":
+    if missing == "rules":
+        ctx = _context(_CLAIM)
+        ctx = replace(ctx, insured=replace(present(ctx.insured), rules=None))
+    elif missing == "clause":
         ctx = event_context(_req(3, _CLAIM))
     else:
         ctx = _context(_CLAIM)
@@ -120,3 +124,31 @@ def test_no_advance_without_a_rule_and_a_current_ceiling(missing: str) -> None:
         True,
     )
     assert issue.message == "no wage-support rule or published ceiling on 2026-03-10"
+    assert issue.capability == "wage_support"
+
+
+def test_hourly_run_deducts_hours_included_in_ordinary_pay() -> None:
+    """When the 20 hours are in ordinary pay, deduct 400 and advance 1622.62/8."""
+    ctx = _context(_CLAIM)
+    ctx = replace(ctx, insured=replace(present(ctx.insured), paid_by_the_hour=True))
+    effect = handle_wage_support(_CLAIM, ctx)
+    assert [(i.kind, i.amount) for i in effect.items] == [
+        ("absence_deduction", D(400)),
+        ("maternity_item", D("202.83")),
+    ]
+    assert effect.tfr_delta == 0
+
+
+@pytest.mark.parametrize("has_terms", [True, False])
+def test_wage_support_without_an_employed_span_is_outside_the_run(
+    *, has_terms: bool
+) -> None:
+    """Without a span, no date can qualify for payment in this run."""
+    ctx = _context(_CLAIM)
+    terms = replace(present(ctx.insured), employed=None) if has_terms else None
+    with pytest.raises(InvalidInputError) as error:
+        handle_wage_support(_CLAIM, replace(ctx, insured=terms))
+    assert (error.value.feature, error.value.field) == (
+        "wage_support",
+        "WageSupportEvent.event_date",
+    )
