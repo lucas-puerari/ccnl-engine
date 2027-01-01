@@ -19,6 +19,7 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
@@ -125,6 +126,10 @@ def test_research_administrator_is_not_inferred(
     assert request.public_end_of_service is stated
     assert issue is not None
     assert issue.code == "public_tfr_administrator_varies"
+    assert issue.capability == "inps_employee"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.CONDITION
+    assert issue.blocks is False
 
 
 @pytest.mark.parametrize(
