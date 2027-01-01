@@ -95,7 +95,9 @@ def period_coordinator(request: pytest.FixtureRequest) -> Callable[..., PeriodRe
 def _no_payslip() -> Generator[None, None, None]:
     """Refuse every payroll run, also through names imported before."""
     code = calculate_period.__code__
-    calculate_period.__code__ = _refuse.__code__
+    # Mutmut's dispatcher can have a closure. The refusal ignores its cells,
+    # but Python still requires the replacement code to declare the same ones.
+    calculate_period.__code__ = _refuse.__code__.replace(co_freevars=code.co_freevars)
     try:
         yield
     finally:
