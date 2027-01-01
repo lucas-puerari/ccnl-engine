@@ -1,6 +1,7 @@
 """Validate period hours and rotating weekly rest inputs."""
 
 from datetime import date
+from decimal import Decimal
 from typing import cast
 
 import pytest
@@ -9,13 +10,47 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.facts.inputs import PeriodFacts, _hours
 
 
-def test_hours_rejects_non_decimal_with_details() -> None:
-    """Invalid hours identify the value, field, expected type and feature."""
-    with pytest.raises(InvalidInputError) as caught:
-        _hours("bad", "hours")
-    assert caught.value.field == "hours"
+@pytest.mark.parametrize(
+    ("name", "value", "field", "words"),
+    [
+        ("hours", "bad", "hours", "hours must be a Decimal of at least 0; got 'bad'"),
+        (
+            "weekly_rest_days",
+            42,
+            "PeriodFacts.weekly_rest_days",
+            "PeriodFacts.weekly_rest_days must be a collection of dates; got 42",
+        ),
+        ("weekly_rest_days", ["bad"], "PeriodFacts.weekly_rest_days", "must be a date"),
+        (
+            "earlier_ordinary_hours",
+            (Decimal(0), 4.5),
+            "PeriodFacts.earlier_ordinary_hours[1]",
+            "must be a Decimal of at least 0; got 4.5",
+        ),
+        (
+            "earlier_ordinary_hours",
+            (Decimal("-0.01"),),
+            "PeriodFacts.earlier_ordinary_hours[0]",
+            "must be a finite Decimal >= 0",
+        ),
+    ],
+)
+def test_invalid_facts_report_the_offending_field_and_value(
+    name: str, value: object, field: str, words: str
+) -> None:
+    """Report the offending element's index for the historical hours."""
+    if name == "hours":
+        with pytest.raises(InvalidInputError) as caught:
+            _hours(value, name)
+    else:
+        with pytest.raises(InvalidInputError) as caught:
+            PeriodFacts(**{name: value})  # type: ignore[arg-type]
+    assert caught.value.field == field
     assert caught.value.feature == "period_facts"
-    assert str(caught.value) == "hours must be a Decimal of at least 0; got 'bad'"
+    if name == "hours" or value == 42:
+        assert str(caught.value) == words
+    else:
+        assert words in str(caught.value)
 
 
 def test_weekly_rest_days_normalizes_dates() -> None:
@@ -26,20 +61,12 @@ def test_weekly_rest_days_normalizes_dates() -> None:
     assert isinstance(facts.weekly_rest_days, frozenset)
 
 
-def test_weekly_rest_days_rejects_non_collection() -> None:
-    """A non-collection is rejected with its validation details."""
-    with pytest.raises(InvalidInputError) as caught:
-        PeriodFacts(weekly_rest_days=cast("frozenset[date]", 42))
-    assert caught.value.field == "PeriodFacts.weekly_rest_days"
-    assert caught.value.feature == "period_facts"
-    assert str(caught.value) == (
-        "PeriodFacts.weekly_rest_days must be a collection of dates; got 42"
+def test_previous_hours_preserve_month_order_and_accept_zero() -> None:
+    """A month without work can still occur between months with fractional hours."""
+    hours = [Decimal("152.5"), Decimal(0), Decimal("120.75")]
+    facts = PeriodFacts(earlier_ordinary_hours=cast("tuple[Decimal, ...]", hours))
+    assert facts.earlier_ordinary_hours == (
+        Decimal("152.5"),
+        Decimal(0),
+        Decimal("120.75"),
     )
-
-
-def test_weekly_rest_days_rejects_non_date() -> None:
-    """Each rest day must be a date, with the field and feature reported."""
-    with pytest.raises(InvalidInputError) as caught:
-        PeriodFacts(weekly_rest_days=cast("frozenset[date]", ["bad"]))
-    assert caught.value.field == "PeriodFacts.weekly_rest_days"
-    assert caught.value.feature == "period_facts"
