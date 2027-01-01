@@ -12,6 +12,9 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine import CompetenceYearPlan, Employment, InvalidInputError
+from italian_payroll_engine.extra_month.settlement.services import (
+    ExtraMonthSettlement,
+)
 from italian_payroll_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
@@ -259,3 +262,43 @@ def test_inadel_tredicesima_reduces_the_gross() -> None:
     )
     (item,) = (i for i in extra.pay_items if i.kind == "public_tfr_reduction")
     assert item.amount == Decimal("-40.39")
+
+
+@pytest.mark.parametrize(
+    ("regime", "irpef_base"),
+    [(PublicEndOfService.TFS, 0), (PublicEndOfService.TFR_INPS, -100)],
+    ids=["another-regime", "no-wages-left"],
+)
+def test_nothing_is_reduced_outside_the_tfr_or_without_wages(
+    regime: PublicEndOfService, irpef_base: int
+) -> None:
+    """Only the TFR at INPS reduces the gross, and only out of wages paid.
+
+    The base is 2,600 x 80% = 2,080; the wages of the month are 100, less 100.
+    """
+    rates = SimpleNamespace(
+        base_share=Decimal("0.80"), tfs_employee_rate=Decimal("0.025")
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(public_end_of_service=regime),
+            contract=SimpleNamespace(
+                year_rules=SimpleNamespace(inps=SimpleNamespace(end_of_service=rates))
+            ),
+            tfr_only_pay=Decimal(0),
+            tfr_pay=Decimal(2600),
+            monthly_gross=Decimal(100),
+            run_kind=RunKind.REGULAR,
+        ),
+    )
+    totals = cast(
+        "_EventTotals",
+        SimpleNamespace(
+            tfr_only_lost=Decimal(0),
+            tfr_base=Decimal(0),
+            irpef_base=Decimal(irpef_base),
+        ),
+    )
+
+    assert public_tfr_reduction(ctx, totals) == ExtraMonthSettlement()

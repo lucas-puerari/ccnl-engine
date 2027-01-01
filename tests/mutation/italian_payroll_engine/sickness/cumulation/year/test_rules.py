@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -9,6 +10,8 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.sickness.comporto.models import ComportoBand, ComportoWindow
 from italian_payroll_engine.sickness.cumulation.handlers import UNSUMMED, year_issues
@@ -509,3 +512,95 @@ def test_one_number_over_days_counted_back_is_the_only_test(
     year = _year(_episode("now", day, 1), rules=rules, offset=180)
 
     assert year.day(181, day).beyond_comporto is beyond
+
+
+def _vertical(
+    share: str,
+    *,
+    window_days: int | None = 360,
+    rules: SicknessRules = _RULES,
+) -> YearTreatment:
+    """Treat a January episode of a worker of some months of the year.
+
+    Returns:
+        The treatment under a proportional comporto of 180 days, one window.
+    """
+    window = ComportoWindow(
+        seniority_months_from=0,
+        window_months=12,
+        comporto_days=180,
+        window_days=window_days,
+    )
+    rules = rules.model_copy(
+        update={"vertical_window_proportional": True, "comporto_windows": (window,)}
+    )
+    treatment = _year(_episode("now", date(2026, 1, 5), 2), rules=rules)
+    pattern = WorkPattern(months=frozenset(range(1, 13)))
+    worker = replace(treatment.worker, work_pattern=pattern, hours_share=Decimal(share))
+    return replace(treatment, worker=worker)
+
+
+@pytest.mark.parametrize("share", ["0", "1.2"])
+def test_vertical_hours_outside_the_full_time_range_are_refused(share: str) -> None:
+    """No hours, or more than full time, are not a share of a full time."""
+    with pytest.raises(InvalidInputError, match="between zero and full-time") as found:
+        _ = _vertical(share).vertical_ratio
+
+    assert found.value.field == "Employment.weekly_hours"
+
+
+def test_vertical_hours_equal_to_full_time_are_accepted() -> None:
+    """Twelve months of twelve at a share of 1 is the whole of a full time."""
+    assert _vertical("1").vertical_ratio == Decimal(1)
+
+
+def test_the_window_and_its_limit_follow_the_vertical_share() -> None:
+    """Three fifths: 180 x 0.6 = 108 sick days over 360 x 0.6 = 216 days."""
+    window = _vertical("0.6").window
+
+    assert window is not None
+    assert (window.comporto_days, window.window_days) == (108, 216)
+
+
+def test_the_comporto_of_one_illness_follows_the_vertical_share() -> None:
+    """The 180 days of art. 186 become 180 x 0.6 = 108."""
+    assert _vertical("0.6").limit == 108
+
+
+def test_a_window_in_months_cannot_follow_a_vertical_share() -> None:
+    """Without days to count back there is nothing to scale."""
+    with pytest.raises(InvalidInputError, match="day-based window") as found:
+        _ = _vertical("0.6", window_days=None).window
+
+    assert found.value.field == "SicknessRules.comporto_windows"
+
+
+@pytest.mark.parametrize(
+    ("start", "days"), [(date(2026, 6, 15), 183), (date(2026, 6, 16), 394)]
+)
+def test_the_longer_window_starts_the_day_after_the_anniversary(
+    start: date, days: int
+) -> None:
+    """Textile retail protocol: 183 days up to five years, 394 above them.
+
+    58 months on 15 April 2026 are 60 on 15 June: an illness that starts that
+    day is still within five years, one that starts the next day is above.
+    """
+    windows = (
+        ComportoWindow(seniority_months_from=0, window_months=18, comporto_days=183),
+        ComportoWindow(
+            seniority_months_from=61,
+            window_months=30,
+            comporto_days=394,
+            seniority_after_months=60,
+        ),
+    )
+    seniority = SeniorityFact(58, date(2026, 4, 15), SenioritySource.EMPLOYER_RECORDS)
+    year = _year(
+        _episode("now", start, 2),
+        rules=_RULES.model_copy(update={"comporto_windows": windows}),
+        seniority=seniority,
+    )
+
+    assert year.window is not None
+    assert year.window.comporto_days == days

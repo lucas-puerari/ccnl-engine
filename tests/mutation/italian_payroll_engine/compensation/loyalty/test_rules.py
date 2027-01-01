@@ -488,3 +488,13 @@ def test_ance_impiegato_twentieth_anniversary_amount_and_timing() -> None:
     assert len(award) == 1
     assert award[0].amount == Decimal("2143.99")
     assert not [i for i in march.pay_items if i.kind == "loyalty_premium_earning"]
+
+
+@pytest.mark.parametrize(("level", "amount"), [("3", Decimal(2000)), ("4", Decimal(0))])
+def test_the_award_of_a_clause_by_level(level: str, amount: Decimal) -> None:
+    """A clause that lists level 3 pays 1,800 + 200 to it and nothing to 4."""
+    ctx = cast("SimpleNamespace", _context())
+    ctx.contract.ccnl.parameters.loyalty_premium.levels = ("3",)
+    ctx.request.level_code = level
+
+    assert loyalty_premium(cast("RunContext", ctx)).amount == amount
