@@ -54,9 +54,12 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     TfrFundBalance,
+    WorkPattern,
 )
 from italian_payroll_engine.pay_item.facade import NoticeIndemnityItem
 from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -1195,3 +1198,40 @@ def test_an_exit_with_or_without_a_resignation_band(
         date(2026, 3, 20),
     )
     assert found == expected
+
+
+def test_a_notice_counted_in_scheduled_hours_states_them() -> None:
+    """Footwear: two weeks of 40 hours, less the four of Monday 9 March."""
+    hours = tuple(map(Decimal, (4, 10, 8, 10, 8, 0, 0)))
+    result = commercio_run(
+        NoticeIndemnityEvent(date(2026, 3, 8)),
+        ccnl_id="calzaturiero-assocalzaturifici",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2025, 9, 1), date(2026, 3, 9), _D, False
+        ),
+        full_time_week_days=5,
+        work_pattern=WorkPattern(weekday_hours=hours),
+    )
+
+    assert decision(result, "notice_indemnity_due").inputs["unworked_hours"] == 76
+
+
+def test_a_resignation_for_just_cause_adds_its_award() -> None:
+    """ABI art. 88 c. 4: ten years, four months of 2,841.42 besides the notice."""
+    ended = date(2026, 3, 15)
+    result = commercio_run(
+        NoticeIndemnityEvent(ended),
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2016, 3, 15), ended, _R, True),
+    )
+
+    awards = [
+        i.amount for i in result.pay_items if i.kind == "resignation_indemnity_item"
+    ]
+    assert awards == [Decimal("11365.68")]
+    assert "resignation_retirement_conditions_unknown" in {
+        issue.code for issue in result.issues
+    }

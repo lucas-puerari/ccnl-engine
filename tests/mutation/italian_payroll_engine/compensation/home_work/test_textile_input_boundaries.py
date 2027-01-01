@@ -54,3 +54,16 @@ def test_optional_home_work_amounts_are_absent_by_default() -> None:
         facts.holiday_hours,
         facts.night_holiday_hours,
     ) == (None, None, None, Decimal(0), Decimal(0), Decimal(0))
+
+
+def test_the_ern_part_cannot_exceed_the_whole_tariff() -> None:
+    """The contribution of the fund is on a part of the tariff."""
+    assert HomeWorkFacts(Decimal(10), ern_tariff_pay=Decimal(10)).tariff_pay == 10
+    with pytest.raises(InvalidInputError) as error:
+        HomeWorkFacts(Decimal(10), ern_tariff_pay=Decimal("10.01"))
+
+    assert str(error.value) == "ERN-only tariff cannot exceed the full tariff"
+    assert (error.value.field, error.value.feature) == (
+        "HomeWorkFacts.ern_tariff_pay",
+        "base_salary",
+    )

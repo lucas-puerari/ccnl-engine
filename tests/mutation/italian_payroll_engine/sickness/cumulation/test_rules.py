@@ -263,3 +263,17 @@ def test_a_fixed_term_worker_may_have_a_shorter_comporto(
 
     assert not treatment.day(120, date(2026, 4, 30)).beyond_comporto
     assert treatment.day(121, date(2026, 5, 1)).beyond_comporto is beyond_on_121
+
+
+def test_the_annual_full_pay_days_count_the_days_of_the_sickness() -> None:
+    """Ten days by 10 January; a day before the sickness has none."""
+    bands = tuple(
+        band.model_copy(update={"annual_full_pay_days": 100})
+        for band in _CUMULATION.bands
+    )
+    cumulation = _CUMULATION.model_copy(update={"bands": bands})
+    rules = _RULES.model_copy(update={"cumulation": cumulation})
+    treatment = CumulativeTreatment(rules, cumulation, _SPRING, (), SicknessWorker())
+
+    assert treatment.chain_days(date(2026, 1, 10)) == 10
+    assert treatment.chain_days(date(2025, 12, 31)) == 0

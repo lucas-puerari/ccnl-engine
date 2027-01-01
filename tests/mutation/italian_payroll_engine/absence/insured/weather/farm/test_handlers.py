@@ -178,3 +178,33 @@ def test_a_building_site_refuses_the_facts_of_a_farm(
         )
     assert error.value.field == f"WeatherStopEvent.{name}"
     assert error.value.feature == "weather_stop"
+
+
+@pytest.mark.parametrize(
+    ("month", "day", "reason"),
+    [
+        (3, 8, "no CISOA is due on a Sunday (2026-03-08)"),
+        (6, 2, "no CISOA is due on a paid holiday (2026-06-02)"),
+    ],
+    ids=["sunday", "republic_day"],
+)
+def test_a_day_the_employer_pays_anyway(month: int, day: int, reason: str) -> None:
+    """A Sunday and a holiday are no day of CISOA."""
+    with pytest.raises(InvalidInputError) as error:
+        agri_run(_stop(month, day, used=0), month=month)
+
+    assert str(error.value) == f"{_FIELD}: {reason}"
+    assert (error.value.field, error.value.feature) == (_FIELD, "weather_stop")
+
+
+def test_a_fixed_term_worker_outside_the_months_inps_pays() -> None:
+    """In March a fixed term has no CISOA."""
+    with pytest.raises(InvalidInputError) as error:
+        otd_run("100", _stop(3, 10, used=0))
+
+    assert str(error.value) == (
+        f"{_FIELD}: a fixed-term worker has the CISOA only for the weather stops "
+        "from 2026-07-01 to the eve of 2027-01-01: leave the hours out of those "
+        "worked"
+    )
+    assert (error.value.field, error.value.feature) == (_FIELD, "weather_stop")

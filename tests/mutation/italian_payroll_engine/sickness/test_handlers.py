@@ -58,6 +58,7 @@ from tests.integration.italian_payroll_engine.sickness.builders import (
 from tests.knowledge.italian_payroll_engine.contribution.oracles import (
     contribution_base,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
@@ -911,3 +912,26 @@ def test_the_agricultural_comporto_left_to_equity_counts_one_episode() -> None:
     found = {lim.id for lim in result.limitations}
     assert "sickness_cumulation_equity" not in found
     assert "sickness_cumulation_window" not in found
+
+
+def test_a_holiday_that_goes_by_the_category_asks_for_it() -> None:
+    """Terme art. 30: the patron saint of an operaio tops up a waiting day."""
+    spells = (("a", 2, 3), ("b", 9, 10), ("c", 23, 27))
+    episodes = tuple(
+        SicknessEpisode(
+            name,
+            date(2026, 3, first),
+            date(2026, 3, last),
+            short_absence_exempt=False,
+        )
+        for name, first, last in spells
+    )
+    result = commercio_run(
+        *episodes,
+        ccnl_id="aziende-termali-federterme",
+        level_code="5",
+        employer=EmployerProfile(headcount=Headcount(20), patron_saint_day="03-24"),
+        full_time_week_days=5,
+    )
+
+    assert "absence_holiday_category_unknown" in {i.code for i in result.issues}

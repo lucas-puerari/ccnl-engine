@@ -268,3 +268,25 @@ def test_contractual_rules_name_apprentice_and_supplement_sources() -> None:
         ("agreement:contractual_fund_contribution[apprentice][2026-03-01]", _OVERRIDE),
         ("agreement:contractual_fund_contribution[not_enrolled][2026-01-01]", _OWNER),
     )
+
+
+def test_a_new_hire_catches_up_the_hours_of_the_earlier_months() -> None:
+    """Each month at 0.50 an hour, to the euro: 51 + 40 + 45 + 50 = 186."""
+    deferral = ContributionDeferral(
+        hired_from=date(2025, 12, 1), months=3, month_minimum_days=15, provenance=_OWNER
+    )
+    spec = _spec(
+        deferral=deferral, hourly_categories=frozenset({WorkerCategory.OPERAIO})
+    )
+    ctx = _ctx(
+        spec,
+        category=WorkerCategory.OPERAIO,
+        hours=Decimal(101),
+        hired=date(2025, 12, 17),
+    )
+    earlier = (Decimal(80), Decimal(90), Decimal(100))
+    cast("SimpleNamespace", ctx).request.earlier_ordinary_hours = earlier
+
+    assert contractual_run(ctx) == ContractualRun(
+        Decimal(186), _HOURLY, key="hourly[4]"
+    )

@@ -144,3 +144,21 @@ def test_wrong_hours_are_rejected(
         "DisabilityPermitEvent.hours",
         "disability_permits",
     )
+
+
+def test_a_marriage_leave_is_not_taken_in_hours() -> None:
+    """The leave of a marriage is counted in days."""
+    with pytest.raises(InvalidInputError) as error:
+        DisabilityPermitEvent(
+            (),
+            hours=(LeaveHours(date(2026, 3, 9), Decimal(4)),),
+            kind=InsuredPermitKind.MARRIAGE,
+        )
+
+    assert str(error.value) == (
+        "DisabilityPermitEvent.kind: a marriage leave is taken in days, not in hours"
+    )
+    assert (error.value.field, error.value.feature) == (
+        "DisabilityPermitEvent.kind",
+        "disability_permits",
+    )

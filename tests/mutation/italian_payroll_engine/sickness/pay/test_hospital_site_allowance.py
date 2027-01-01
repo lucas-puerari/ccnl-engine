@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
@@ -17,6 +19,7 @@ from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (
+    _share,
     hospital_daily_allowance,
 )
 from italian_payroll_engine.sickness.pay.site_allowance.models import (
@@ -54,3 +57,42 @@ def test_site_allowance_skips_days_off_and_the_day_after_the_segment() -> None:
     )
     pay = EpisodePay((segment,), (Decimal(2),))
     assert hospital_daily_allowance(episode, pay, terms) == Decimal(20)
+
+
+@pytest.mark.parametrize(
+    ("stay_day", "day", "share"),
+    [
+        (1, 3, "1"),
+        (3, 4, "0"),
+        (3, 5, "1"),
+        (3, 8, "1"),
+        (3, 9, "0.5"),
+    ],
+    ids=[
+        "first_day_of_the_stay",
+        "before_the_day_of_the_stay",
+        "from_the_day_of_the_stay",
+        "last_day_of_the_stay",
+        "after_the_discharge",
+    ],
+)
+def test_the_share_of_a_day_of_a_hospital_stay(
+    stay_day: int, day: int, share: str
+) -> None:
+    """A stay from 3 to 8 March, paid whole from its ``stay_day``, half after."""
+    rule = HospitalDailyAllowance(
+        role="site",
+        amount=Decimal(20),
+        stay_day=stay_day,
+        ordinary_day=100,
+        continuation_share=Decimal("0.5"),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+    )
+    episode = SicknessEpisode(
+        "sample",
+        date(2026, 3, 1),
+        date(2026, 3, 31),
+        hospital_stays=((date(2026, 3, 3), date(2026, 3, 8)),),
+    )
+
+    assert _share(episode, date(2026, 3, day), rule) == Decimal(share)

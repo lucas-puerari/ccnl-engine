@@ -358,3 +358,20 @@ def test_the_run_cites_the_clause() -> None:
     assert paid.rules[0][0].endswith(f"{_CCNL.meta.ccnl_id}:home_work")
     assert paid.rules[0][1] == _RULES.provenance
     assert run_proration(request, _CCNL, RunKind.THIRTEENTH).hourly is None
+
+
+def test_measured_minutes_are_paid_on_top_of_the_tariffs() -> None:
+    """An hour of 1,038 / 173 is 6.00, a minute 0.10, with 4% of piecework 0.104.
+
+    An ancillary of 4.80 a day adds 0.01 a minute: 50 + 1,000 x 0.114 = 164.00.
+    """
+    facts = HomeWorkFacts(
+        Decimal(50),
+        tariff_minutes=Decimal(1000),
+        piecework_share=Decimal("0.04"),
+        daily_ancillary=Decimal("4.80"),
+    )
+    basis = replace(_basis("0"), facts=facts)
+    chain = MonthlyPayChain(base=Decimal(1038), seniority=Decimal(0), allowances=())
+
+    assert _paid(basis, chain)["base"] == Decimal("164.00")

@@ -16,6 +16,12 @@ import pytest
 
 from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WorkerCategory,
+)
 from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
 from italian_payroll_engine.severance.settlement.models import (
@@ -31,6 +37,7 @@ from italian_payroll_engine.severance.settlement.services import (
 )
 from italian_payroll_engine.severance.settlement.tax.rules import fixed_term_deduction
 from italian_payroll_engine.types import Bracket
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -156,3 +163,22 @@ def test_the_deduction_of_a_short_fixed_term(
     ctx = cast("RunContext", SimpleNamespace(request=request))
 
     assert fixed_term_deduction(ctx, _RULES, months) == Decimal(deduction)
+
+
+def test_a_death_before_five_years_states_the_deemed_service() -> None:
+    """Tessile SMI art. 79, one month served: 59 more at 1,853.17 x 13 / 12 / 13.5."""
+    ended = date(2026, 1, 31)
+    result = commercio_run(
+        TerminationTFREvent(ended, eligible_death_survivor=True),
+        month=1,
+        ccnl_id="tessile-smi",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), ended, TerminationCause.DEATH
+        ),
+    )
+
+    (due,) = (d for d in result.decisions if d.reason_code == "tfr_due")
+    assert due.inputs["eligible_death_survivor"] == "true"
+    assert due.inputs["conventional_tfr"] == Decimal("8773.96")

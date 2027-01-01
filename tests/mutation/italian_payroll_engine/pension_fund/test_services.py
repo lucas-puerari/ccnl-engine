@@ -104,3 +104,23 @@ def test_current_deduction_consumes_the_projected_headroom(
     assert result is not None
     assert result.deductible == Decimal(20)
     assert projected_adjustment(inp, result) == Decimal(15)
+
+
+def test_the_home_worker_substitute_takes_its_own_base_and_rate(
+    terms: PensionFundTerms,
+) -> None:
+    """1.74% of the 800 of ERN tariff is 13.92, with the 10 of the fund: 23.92."""
+    on_minimum = replace(
+        terms,
+        fund=terms.fund.model_copy(
+            update={"contribution_base": FundContributionBase.CONTRACTUAL_MINIMUM}
+        ),
+    )
+    inp = cast("SimpleNamespace", _input(on_minimum, Decimal(1000)))
+    inp.home_pension_ern_base = Decimal(800)
+    inp.home_pension_employer_rate = Decimal("0.0174")
+
+    result = run_pension(cast("_AmountsInput", inp))
+
+    assert result is not None
+    assert (result.base, result.employer) == (Decimal(800), Decimal("23.92"))

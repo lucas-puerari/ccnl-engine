@@ -588,3 +588,24 @@ def test_the_days_topped_up_hold_a_holiday_only_when_it_is(
         frozenset(date(2026, 12, d) for d in holidays),
     )
     assert reached == {date(2026, 12, d) for d in days}
+
+
+def test_a_daily_reference_wage_is_the_comparator_of_each_paid_day() -> None:
+    """100 a day from the 4th of the injury: 40 over the 60 of INAIL, not over 120."""
+    rules = _whole_day_rules(bands=True).model_copy(
+        update={"reference_daily_wage": Decimal(100)}
+    )
+    sixth, seventh = date(2026, 12, 6), date(2026, 12, 7)
+    shares = {sixth: Decimal(60), seventh: Decimal(120)}
+
+    found = part_integration(
+        rules,
+        _PAY,
+        date(2026, 12, 2),
+        (sixth, seventh),
+        Decimal(0),
+        shares,
+        frozenset(),
+    )
+
+    assert found == (Decimal("40.00"), frozenset({sixth}))

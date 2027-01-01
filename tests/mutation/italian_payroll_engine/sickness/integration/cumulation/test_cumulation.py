@@ -5,6 +5,7 @@ Autoscuole art. 41 c. 14: a third of the contract, at least 60 days.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
@@ -86,3 +87,40 @@ def test_a_part_and_a_minimum_are_at_least_one(field: str) -> None:
     assert ContractShareComporto.model_validate(values | {field: 1})
     with pytest.raises(ValidationError):
         ContractShareComporto.model_validate(values | {field: 0})
+
+
+def test_the_tiers_of_an_appointment_follow_its_paid_days() -> None:
+    """Sanità: 180 paid days of an agreed 270, half of the 540 of the clause.
+
+    Half of the 270 full-pay days are 135; the job is kept as for anyone.
+    """
+    sanita = _cumulation("sanita-aran")
+
+    scaled = sanita.for_paid_period(
+        200, date(2026, 1, 1), date(2026, 6, 30), contract_days=270
+    )
+
+    (band,) = scaled.bands
+    assert (band.full_pay_days, band.comporto_days) == (135, 540)
+
+
+def test_the_paid_days_and_the_certificate_set_the_tiers() -> None:
+    """Università: 90 days worked before give 270 x 90 / 540 = 45 at full pay.
+
+    A certificate that ends within two months of the start is paid whole for
+    all the 90 days.
+    """
+    universita = _cumulation("universita-aran")
+    start = date(2026, 1, 1)
+
+    (long,) = universita.for_paid_period(90, start, date(2026, 6, 30)).bands
+    (short,) = universita.for_paid_period(90, start, date(2026, 2, 28)).bands
+
+    assert (long.full_pay_days, short.full_pay_days) == (45, 90)
+
+
+def test_a_ccnl_without_a_paid_period_keeps_its_bands() -> None:
+    """Autoscuole sets no such proportion."""
+    assert _AUTOSCUOLE.for_paid_period(90, date(2026, 1, 1), date(2026, 1, 9)) is (
+        _AUTOSCUOLE
+    )

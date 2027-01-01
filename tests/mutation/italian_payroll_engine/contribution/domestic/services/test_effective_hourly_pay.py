@@ -213,3 +213,17 @@ def test_domestic_hourly_rate_only_reads_additional_months_for_positive_pay(
         "inps_employee",
         day,
     )
+
+
+def test_the_hours_to_contribute_on_are_needed() -> None:
+    """The weekly hours pick the band, the hours paid are what it multiplies."""
+    rules = load_year_rules(2026, TaxSector.LAVORO_DOMESTICO, 1)
+
+    with pytest.raises(MissingRequiredFactError) as error:
+        compute_domestic_breakdown(rules, Decimal(30), None, Decimal(10), Permanent())
+
+    assert str(error.value) == (
+        "domestic CCNL requires PeriodFacts.contributable_hours "
+        "to compute INPS contributions"
+    )
+    assert error.value.feature == "domestic_contributions"
