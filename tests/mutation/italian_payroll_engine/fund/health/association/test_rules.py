@@ -70,6 +70,13 @@ def test_an_unstated_membership_has_a_notice() -> None:
     assert not notice.blocks
 
 
+def test_unstated_membership_notice_does_not_block() -> None:
+    """The notice explicitly leaves the result payable."""
+    (notice,) = association_notice((_FASC,), {})
+
+    assert notice.blocks is False
+
+
 def test_a_stated_membership_has_none() -> None:
     """Either choice answers the notice."""
     assert association_notice((_FASC,), _MEMBER) == ()
