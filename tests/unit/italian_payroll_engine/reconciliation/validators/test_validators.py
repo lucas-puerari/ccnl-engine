@@ -7,10 +7,16 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.contribution.results import (
+    ContributionBreakdown,
+    ContributionComponent,
+)
 from italian_payroll_engine.errors import DataIntegrityError
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
-from italian_payroll_engine.reconciliation.types import RunFacts
+from italian_payroll_engine.reconciliation.types import InvariantCode, RunFacts
 from italian_payroll_engine.reconciliation.validators import (
     ReconciliationResult,
     ReconciliationViolation,
@@ -21,6 +27,7 @@ from tests.unit.italian_payroll_engine.reconciliation.builders import (
     COMPETENCE,
     OPENING,
     PAYMENT_DATE,
+    YEAR,
     ResultBuilder,
     ledger_entry,
     salary_item,
@@ -40,6 +47,25 @@ def test_check_period_reports_multiple_violations_in_one_engine_error() -> None:
         in report
     )
     assert "[gross_identity] period_gross != CASH_EARNINGS ledger total" in report
+
+
+def test_check_period_rejects_an_ordinary_tax_posting_by_a_non_agent() -> None:
+    """A 10 euro tax debit is forbidden even when it balances the ledger."""
+    result = ResultBuilder(
+        period_gross=Decimal(100),
+        period_net=Decimal(90),
+        period_employer_cost=Decimal(100),
+        closing_irpef=Decimal(10),
+        closing_inps=Decimal(0),
+        closing_gross=Decimal(100),
+        ledger_entries=(
+            ledger_entry("earnings", AccountKind.CASH_EARNINGS, Decimal(100)),
+            ledger_entry("tax", AccountKind.ORDINARY_TAX, Decimal(10)),
+        ),
+    ).build()
+
+    with pytest.raises(DataIntegrityError, match=r"\[non_agent_untaxed\]"):
+        check_period(result, OPENING, RunFacts(withholding_agent=False))
 
 
 class TestReconciliationViolation:
@@ -321,3 +347,50 @@ class TestReconcileIntegration:
         assert "pay_item_posted" in ids
         assert "gross_identity" in ids
         assert not r.ok
+
+    def test_ivs_violation_uses_the_opening_headroom_of_the_run(self) -> None:
+        """The opening base of 122,195 leaves 100; the reported 101 exceeds it."""
+        opening = replace(
+            OPENING,
+            accrual=EmploymentAccrualState(
+                inps_bases=(InpsBaseYtd(YEAR, Decimal(122195)),)
+            ),
+        )
+        ivs = ContributionComponent(
+            "ivs_employee", Decimal(101), Decimal("0.0919"), Decimal("9.28")
+        )
+        result = replace(
+            ResultBuilder().build(),
+            contribution_breakdown=ContributionBreakdown(
+                ivs.amount, Decimal(0), (ivs,)
+            ),
+        )
+
+        findings = reconcile(result, opening, RunFacts(ivs_ceiling=Decimal(122295)))
+
+        assert [
+            (v.expected, v.actual)
+            for v in findings.violations
+            if v.invariant_id == InvariantCode.CONTRIBUTION_CEILING
+        ] == [(Decimal(100), Decimal(101))]
+
+    def test_annual_irpef_violation_uses_the_runs_projected_taxable_income(
+        self,
+    ) -> None:
+        """On the closing payment, the projection of 100 exceeds final taxable 90."""
+        result = ResultBuilder(closing_irpef=Decimal(0)).build()
+        cash = result.closing_state.cash
+        cash = replace(
+            cash,
+            conguaglio=cash.payments[0],
+            earnings=replace(cash.earnings, taxable=Decimal(90)),
+        )
+        result = replace(result, closing_state=replace(result.closing_state, cash=cash))
+
+        findings = reconcile(result, OPENING, RunFacts(projected_taxable=Decimal(100)))
+
+        assert [
+            (v.expected, v.actual)
+            for v in findings.violations
+            if v.invariant_id == InvariantCode.IRPEF_ANNUAL_RECONCILIATION
+        ] == [(Decimal(90), Decimal(100))]
