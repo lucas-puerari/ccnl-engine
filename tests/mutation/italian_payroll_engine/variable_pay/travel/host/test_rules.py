@@ -11,6 +11,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
@@ -115,3 +116,28 @@ def test_a_ccnl_without_provincial_tables() -> None:
     other = replace(terms.hourly, ccnl=load_ccnl("commercio-confcommercio"))
     with pytest.raises(MissingRuleError, match="no amount of 'its'"):
         host_supplement(_AWAY, replace(terms, hourly=other), Decimal(0))
+
+
+def test_a_missing_category_names_the_day_of_the_event() -> None:
+    """A diaria of the operai alone needs the category stated."""
+    terms = _terms()
+    rules = present(terms.rules).model_copy(
+        update={"by_category": {}, "host_element": "its"}
+    )
+
+    with pytest.raises(MissingRuleError, match="categories") as error:
+        host_supplement(_AWAY, replace(terms, rules=rules, category=None), Decimal(0))
+
+    assert error.value.as_of == _AWAY.event_date
+
+
+def test_an_element_listed_after_others_is_still_read() -> None:
+    """EVR: 0.32 at Milano less 0.22 at Lecce, 8 hours for 3 days."""
+    terms = _terms()
+    rules = present(terms.rules).model_copy(
+        update={"host_element": "evr", "by_category": {}}
+    )
+
+    assert host_supplement(_AWAY, replace(terms, rules=rules), Decimal(0)) == Decimal(
+        "2.40"
+    )

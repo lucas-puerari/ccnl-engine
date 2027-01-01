@@ -1,5 +1,6 @@
 """Sign, period boundaries and missing-fact regression cases for past pay."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, cast
@@ -7,14 +8,20 @@ from unittest.mock import Mock
 
 import pytest
 
-from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.period.request.events.validators import (
     reinstatement_overlap_errors,
 )
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.repository.ports import BundledKnowledgeRepository
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
     _handle_reinstatement,
@@ -26,6 +33,7 @@ from italian_payroll_engine.variable_pay.reinstatement.inputs import (
     ReinstatementBackpayEvent,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
@@ -297,3 +305,118 @@ def test_reversed_span() -> None:
     """First and last dates must be ordered."""
     with pytest.raises(InvalidInputError):
         ReinstatementBackpayEvent(date(2026, 3, 1), date(2026, 2, 1), date(2026, 1, 31))
+
+
+def _terms_context(level_pay: str, ratio: str = "1") -> "_EventHandlerCtx":
+    """Build a real handler context restoring a level paid ``level_pay``.
+
+    Returns:
+        The context of the March 2026 run.
+    """
+    contract = BundledKnowledgeRepository().load_ccnl("universita-aran")
+    period = ValidityPeriod(
+        valid_from=date(2020, 1, 1), valid_until=None, value=Decimal(level_pay)
+    )
+    level = contract.level_by_code("COLLABORATORE").model_copy(
+        update={
+            "base_salary": TimeSeries(periods=(period,)),
+            "fixed_allowances": (),
+        }
+    )
+    opening = event_context(
+        CompetencePeriod(year=2026, month=3),
+        date(2026, 3, 27),
+        load_policy_resolver(),
+        PolicyContext(year=2026, as_of=date(2026, 3, 1)),
+        fringe_threshold_of(
+            load_variable_pay_rules(2026).fringe_benefit, 2026, with_children=False
+        ),
+    )
+    terms = ReinstatementTerms(contract, level, Decimal(ratio))
+    return replace(opening, evt_id="back", backpay=terms)
+
+
+def _span(first: date, last: date, paid: str = "0") -> ReinstatementBackpayEvent:
+    return ReinstatementBackpayEvent(date(2026, 3, 10), first, last, Decimal(paid))
+
+
+def _restored(effect: EventEffect) -> list[Decimal]:
+    return [i.amount for i in effect.items]
+
+
+def test_the_cent_left_by_one_month_is_carried_to_the_next() -> None:
+    """Three months of 100.005 add up to 300.02, not to 300.03."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 3, 31)), _terms_context("100.005")
+    )
+
+    assert _restored(effect) == [
+        Decimal("100.01"),
+        Decimal("100.00"),
+        Decimal("100.01"),
+    ]
+
+
+def test_a_part_timer_is_restored_the_share_of_the_hours() -> None:
+    """Half of 2,000 for a whole month."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31)), _terms_context("2000", "0.5")
+    )
+
+    assert _restored(effect) == [Decimal("1000.00")]
+
+
+def test_what_was_paid_is_taken_off_the_month() -> None:
+    """400 paid of a month of 1,000: 600 left, of January."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31), "400"), _terms_context("1000")
+    )
+
+    assert _restored(effect) == [Decimal("600.00")]
+    assert [a.decision.inputs["reference_period"] for a in effect.apart_arrears] == [
+        "2025-01"
+    ]
+
+
+def test_the_accounting_of_each_month_adds_up() -> None:
+    """Two months of 2025 are taxed apart, two of 2026 with the pay of the year."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 11, 1), date(2026, 2, 28)), _terms_context("1000")
+    )
+
+    assert (effect.tfr_delta, effect.irpef_delta, effect.apart_inps_delta) == (
+        Decimal(4000),
+        Decimal(2000),
+        Decimal(2000),
+    )
+
+
+def test_a_span_past_the_payment_month_names_its_last_day() -> None:
+    """April is not over when March is paid."""
+    with pytest.raises(InvalidInputError) as error:
+        _handle_reinstatement(
+            _span(date(2026, 3, 1), date(2026, 4, 1)), _terms_context("1000")
+        )
+
+    assert error.value.field == "last_day"
+
+
+def test_a_contract_without_the_rule_says_so_without_blocking() -> None:
+    """The notice is about the arrears and leaves the run payable."""
+    ctx = replace(_terms_context("1000"), backpay=None)
+    (issue,) = _handle_reinstatement(
+        _span(date(2026, 1, 1), date(2026, 1, 31)), ctx
+    ).issues
+
+    assert issue.capability == "contract_renewal_arrears"
+    assert issue.blocks is False
+
+
+def test_a_notice_of_the_rule_is_about_the_arrears() -> None:
+    """1,500 paid of a month of 1,000 is noticed on the same capability."""
+    (issue,) = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31), "1500"), _terms_context("1000")
+    ).issues
+
+    assert issue.code == "reinstatement_overpaid"
+    assert issue.capability == "contract_renewal_arrears"

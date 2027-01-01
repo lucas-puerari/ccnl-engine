@@ -79,6 +79,7 @@ def run_month_pay(
     request: PeriodCalculationRequest,
     kind: RunKind,
     fraction: Decimal,
+    competence: date,
 ) -> MonthlyPayChain:
     """Return the chain of the run with the variable elements of an extra month.
 
@@ -88,6 +89,7 @@ def run_month_pay(
         request: The request of the run.
         kind: Kind of the run.
         fraction: Part of the extra month matured, 1 on a regular month.
+        competence: Competence date of the run.
 
     Returns:
         ``chain`` itself on a regular month, which pays the elements as such.
@@ -109,7 +111,7 @@ def run_month_pay(
         tfr=False,
     )
     paid = extra_month_average(paid, ccnl, request, kind.value, fraction)
-    paid = extra_month_chain(paid, ccnl, request, kind.value)
+    paid = extra_month_chain(paid, ccnl, request, kind.value, competence)
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 

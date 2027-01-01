@@ -22,6 +22,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
+    has_annual_floor,
     reads_average_only,
     role_leave_average,
     window_amount,
@@ -109,7 +110,7 @@ def extra_month_commission(
         twelfths of the other elements; zero for another run.
     """
     window = _WINDOWS.get(kind)
-    if window is None or annual_floor(ccnl, request) is not None:
+    if window is None or _holds_floor(ccnl, request):
         return _ZERO
     average = monthly_commission(ccnl, request, window)
     rules = ccnl.work_rules
@@ -130,31 +131,49 @@ def extra_month_commission(
     return average
 
 
-def annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal | None:
+def _holds_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Whether the worker has the role of the annual floor and states the average.
+
+    Returns:
+        False without the clause, the role or the yearly average.
+    """
+    facts = request.commission
+    stated = facts is not None and facts.year_average is not None
+    return stated and has_annual_floor(ccnl, request)
+
+
+def annual_floor(
+    ccnl: CCNL, request: PeriodCalculationRequest, competence: date
+) -> Decimal | None:
     """Return the annual commission base for a producer's extra months and ferie.
+
+    The minimum is that of the table in force on ``competence``, whenever the
+    run is paid.
 
     Returns:
         The greater of the level table minimum and the caller's annual
         average; None for workers outside the clause or without that average.
     """
-    work = ccnl.work_rules
+    work, facts = ccnl.work_rules, request.commission
     guarantee = None if work is None else work.commission_guarantee
-    role = None if guarantee is None else guarantee.annual_floor_role
-    if guarantee is None or role is None or role not in (request.roles or frozenset()):
+    if not has_annual_floor(ccnl, request) or guarantee is None:
         return None
-    facts = request.commission
     if facts is None or facts.year_average is None:
         return None
     minimum = guarantee.annual_floor_minimum
     if minimum is None:
         minimum = ccnl.level_by_code(request.level_code).base_salary.value_at(
-            request.payment_date
+            competence
         )
     return max(facts.year_average, minimum * guarantee.share)
 
 
 def extra_month_chain(
-    chain: MonthlyPayChain, ccnl: CCNL, request: PeriodCalculationRequest, kind: str
+    chain: MonthlyPayChain,
+    ccnl: CCNL,
+    request: PeriodCalculationRequest,
+    kind: str,
+    competence: date,
 ) -> MonthlyPayChain:
     """Replace producer fixed pay with the annual floor for an extra month.
 
@@ -162,7 +181,7 @@ def extra_month_chain(
         An unchanged chain when this clause does not apply; otherwise only
         the larger of commissions and minimum, without adding the fixed part.
     """
-    floor = annual_floor(ccnl, request)
+    floor = annual_floor(ccnl, request, competence)
     if floor is None or kind not in _WINDOWS:
         return chain
     return replace(chain, base=floor, seniority=_ZERO, allowances=())
@@ -182,7 +201,7 @@ def leave_commission(
         not read the average only are the amount stated for them, and those of a
         role of ``commission_levels`` the average alone.  Rounded.
     """
-    floor = annual_floor(ccnl, request)
+    floor = annual_floor(ccnl, request, competence)
     if floor is not None:
         facts = request.commission
         fixed = None if facts is None else facts.fixed_part
