@@ -180,9 +180,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ferie_text.py::test_ferie_credits_the_whole_hiring_month_at_termination"
       ],
-      "remediation": "Art. 60 c. 12: the case tests one whole month at 3A1; a leaver who took more ferie than accrued is not tested."
+      "remediation": "Art. 60 cc. 2 and 12 pp. 153, 155: the hiring month counts in full, even for a 20 March start. A leaver who took more ferie than accrued is not tested here."
     },
     {
       "id": "apprenticeship_training_extension",

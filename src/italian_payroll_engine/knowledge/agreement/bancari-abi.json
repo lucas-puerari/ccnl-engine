@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "623706ce86e87a12ebea6406c785aad83c2849082722185c6d301e9ec76421b1",
+    "source_hash": "675e661955700541b9dbc34fa278a5e2362bc7acf211f6d3ee6499c61fd08cfa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21465,7 +21465,7 @@
             "section": "Art. 60 c. 12",
             "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
           },
-          "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+          "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-27T17:07:50+01:00",
@@ -21860,7 +21860,7 @@
               "section": "Art. 60 c. 12",
               "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
             },
-            "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+            "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-27T17:07:50+01:00",
@@ -25893,7 +25893,7 @@
               "section": "Art. 60 c. 12",
               "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
             },
-            "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+            "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-27T17:07:50+01:00",
