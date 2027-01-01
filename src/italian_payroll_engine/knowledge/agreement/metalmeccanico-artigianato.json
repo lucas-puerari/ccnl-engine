@@ -8501,7 +8501,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-    "source_hash": "78677e663306a24f5f1bfc5c625129985c6676a404f8bfec8f6af4ffdd6c5f16",
+    "source_hash": "524d2334ef32e4760eda6444c3509a7c0dedde5d374b8f6c84037c6f0b6ffc61",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18085,7 +18085,7 @@
         "date": "2026-11-08",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Art. 26 of the CCNL 17 December 2021 and the interconfederal agreement of 1 February 2018 it reproduces (pp. 89-93), not changed by the 2024 renewal. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).",
+        "scope": "Art. 26 of the CCNL 17 December 2021 and the interconfederal agreement of 1 February 2018 it reproduces (pp. 89-93), not changed by the 2024 renewal. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.",
         "outcome": "flagged",
         "sources": [
           {

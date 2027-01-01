@@ -2856,7 +2856,7 @@
     "effective_from": "2025-09-01",
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-    "source_hash": "c5ce67e114a3e0ce4ce26ba1f6843534b6a9bbcc87792a0a6aeec3469cf1a732",
+    "source_hash": "ab0f7d9c8be4d0b3a0bbe83f1f2d814a60f5990d5e95ca663bafba47d15a8b6c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3400,7 +3400,7 @@
         "location": {
           "source_document": {
             "document_id": "ced-assoced-quota-ccnl-ced-2022",
-            "title": "ced-assoced: ccnl-ced-2022.txt",
+            "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
             "kind": "altro",
             "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
             "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
@@ -3418,8 +3418,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "Monthly pay divided by 26; Art. 199 expressly deducts one daily share of actual pay per day of unjustified absence. Art. 148 is a sickness and injury exception.",
-        "note": "Local text: supplements/ccnl-ced-2022.txt. Text SHA-256: 1eed305b76fab9f54a048d9b4cfe14d35c74c6bd9f139a94ef3b0c59a67983a2."
+        "transformation": "Monthly pay divided by 26; Art. 199 expressly deducts one daily share of actual pay per day of unjustified absence. Art. 148 is a sickness and injury exception."
       },
       "unpaid_day": [
         {
@@ -3430,7 +3429,7 @@
             "location": {
               "source_document": {
                 "document_id": "ced-assoced-quota-ccnl-ced-2022",
-                "title": "ced-assoced: ccnl-ced-2022.txt",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
                 "kind": "altro",
                 "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
                 "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
@@ -3448,8 +3447,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Deduct one Art. 170 share of actual monthly remuneration per day of unjustified absence.",
-            "note": "Local text: supplements/ccnl-ced-2022.txt. Text SHA-256: 1eed305b76fab9f54a048d9b4cfe14d35c74c6bd9f139a94ef3b0c59a67983a2."
+            "transformation": "Deduct one Art. 170 share of actual monthly remuneration per day of unjustified absence."
           },
           "reason": "unjustified_absence",
           "base_excluded": []
@@ -3752,7 +3750,7 @@
           "section": "Art. 144 - Periodo di comporto; Art. 145 - Trattamento economico di malattia",
           "quote": "in modo da raggiungere complessivamente le seguenti misure: 1) 100% (cento per cento) per i primi tre giorni (periodo di carenza); 2) 75% (settantacinque per cento) per i giorni dal 4° al 20°; 3) 100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. [...] l'integrazione di cui al punto 1) della lettera b) del comma precedente viene corrisposta al 100% per i primi tre eventi di malattia ed al 50% per il quarto e quinto evento, mentre cesserà di essere corrisposta a partire dal sesto evento."
         },
-        "transformation": "Art. 145 b): the employer brings the pay to 100% on the three waiting days, 75% on days 4 to 20 and 100% from day 21 (day_bands). The measures are of the net daily pay (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the employer tops it up. The CCNL does not say how the net pay is computed; the gross-up is the payroll practice the maintainer decision of 2026-12-05 adopts, as for the same words of Commercio. The waiting days are paid at 100% for the first three sicknesses of the calendar year, 50% for the fourth and the fifth, nothing from the sixth (carenza_by_event). The count leaves out an initial prognosis of 12 days or more, a hospital stay, day hospital or dialysis, multiple sclerosis and the grave illnesses with life-saving therapies, and the illnesses of a pregnancy (SicknessEpisode.short_absence_exempt). An injury has its own article (147) and is no 'evento di malattia': it takes no rank. Art. 144: 180 days 'in un anno solare', every episode of the calendar year summed (comporto_calendar_year); the article sums the days of injury too, which the engine does not. The agreement of 28 July 2025 prints only the titles it changes ('riportare all'interno dell'accordo di rinnovo soltanto i Titoli interessati da modifiche', p. 7) and Titolo XVI, sickness and injury, is not among them; the text of 13 December 2018 has the same article. No integration of an INPS-denied indemnity from day 4; the insurer's reduction is not made up (integration_follows_indemnity). This addition is derived/unverified, read 2026-12-31T09:21:56Z in supplements/ccnl-ced-2022.txt, Art. 145 p. 96: 'il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall’Istituto'.",
+        "transformation": "Art. 145 b): the employer brings the pay to 100% on the three waiting days, 75% on days 4 to 20 and 100% from day 21 (day_bands). The measures are of the net daily pay (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the employer tops it up. The CCNL does not say how the net pay is computed; the gross-up is the payroll practice the maintainer decision of 2026-12-05 adopts, as for the same words of Commercio. The waiting days are paid at 100% for the first three sicknesses of the calendar year, 50% for the fourth and the fifth, nothing from the sixth (carenza_by_event). The count leaves out an initial prognosis of 12 days or more, a hospital stay, day hospital or dialysis, multiple sclerosis and the grave illnesses with life-saving therapies, and the illnesses of a pregnancy (SicknessEpisode.short_absence_exempt). An injury has its own article (147) and is no 'evento di malattia': it takes no rank. Art. 144: 180 days 'in un anno solare', every episode of the calendar year summed (comporto_calendar_year); the article sums the days of injury too, which the engine does not. The agreement of 28 July 2025 prints only the titles it changes ('riportare all'interno dell'accordo di rinnovo soltanto i Titoli interessati da modifiche', p. 7) and Titolo XVI, sickness and injury, is not among them; the text of 13 December 2018 has the same article. No integration of an INPS-denied indemnity from day 4; the insurer's reduction is not made up (integration_follows_indemnity). This addition is derived/unverified, read 2026-12-31T09:21:56Z, Art. 145 p. 96: 'il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall’Istituto'.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

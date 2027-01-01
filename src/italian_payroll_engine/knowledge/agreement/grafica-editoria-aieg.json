@@ -5506,7 +5506,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "9a52ad552438a4b72725ac928e933c3a9efbae930269b0e85df9ad62ebcb0625",
+    "source_hash": "4ddf3b4a34644ee1e8e84330bfebd644ce9fd613fc3066753e90fb1896d4e031",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6026,7 +6026,7 @@
             "location": {
               "source_document": {
                 "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
-                "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
                 "kind": "altro",
                 "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
                 "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
@@ -6044,8 +6044,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading for operai: deduct missed hours at the ordinary monthly pay divided by 173. Part III separately prices clerks at 170 or 156 for the night shift.",
-            "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+            "transformation": "Our reading for operai: deduct missed hours at the ordinary monthly pay divided by 173. Part III separately prices clerks at 170 or 156 for the night shift."
           }
         }
       ]
@@ -6748,7 +6747,7 @@
               "location": {
                 "source_document": {
                   "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
-                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
                   "kind": "altro",
                   "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
                   "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
@@ -6766,8 +6765,7 @@
                 "verified_at": "2026-12-31T08:40:20+01:00",
                 "review_id": "2026-12-31-ai-opus-unpaid-day"
               },
-              "transformation": "Our reading: when the missed clerical day is tied to the night shift, deduct each scheduled hour at monthly pay divided by 156.",
-              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+              "transformation": "Our reading: when the missed clerical day is tied to the night shift, deduct each scheduled hour at monthly pay divided by 156."
             }
           },
           {
@@ -6781,7 +6779,7 @@
               "location": {
                 "source_document": {
                   "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
-                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "title": "CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)",
                   "kind": "altro",
                   "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
                   "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
@@ -6799,8 +6797,7 @@
                 "verified_at": "2026-12-31T08:40:20+01:00",
                 "review_id": "2026-12-31-ai-opus-unpaid-day"
               },
-              "transformation": "Our reading: deduct missed clerical hours at 170 when they are not tied to a night shift. Do not select this clause when the role is not stated.",
-              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+              "transformation": "Our reading: deduct missed clerical hours at 170 when they are not tied to a night shift. Do not select this clause when the role is not stated."
             }
           }
         ]

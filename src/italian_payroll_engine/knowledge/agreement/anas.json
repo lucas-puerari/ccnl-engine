@@ -2750,7 +2750,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-    "source_hash": "0b4221c5239d9c216e7edc0ad3ffc4d65f6768044c878dc58af9d4bf8c149a62",
+    "source_hash": "f7ae8afea0186b39fe1891c43002eb0c6ed26760d744fe06c9aec1b3b861fea8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3327,7 +3327,7 @@
             "location": {
               "source_document": {
                 "document_id": "anas-quota-p146",
-                "title": "anas: p146.txt",
+                "title": "Gruppo ANAS Contratto collettivo nazionale di lavoro 2025-2027, stipulato in data 18 dicembre 2025",
                 "kind": "altro",
                 "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
                 "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
@@ -3345,8 +3345,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Divide the six listed monthly pay elements by 156 and multiply by the scheduled hours of the missed day.",
-            "note": "Local text: quote-search/verified/p146.txt. Text SHA-256: d11ab547774ab39b61ea869ac52d894fe10cadb7e0f78198f600baf3ecc28eb5."
+            "transformation": "Divide the six listed monthly pay elements by 156 and multiply by the scheduled hours of the missed day."
           }
         }
       ]

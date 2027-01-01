@@ -523,7 +523,7 @@
           "quote": "A decorrere dal 1.1.2010, l'art.17 - Scatti di anzianità del CCNL 10 maggio 2006 è abrogato."
         },
         "transformation": "No scatti from 1 January 2010 (maximum_count 0); the amounts accrued by 31 December 2009 are a frozen personal element, passed as Employment.individual_elements (not absorbable).",
-        "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/091218_p37.txt.",
+        "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -567,7 +567,7 @@
                   "quote": "Fonchim (art.61 punto 3): da 1/1/2027 aliquota contributiva a carico [...] impresa 2,3 % della retribuzione utile per il calcolo del TFR."
                 },
                 "transformation": "Employer 2.30% of the TFR base from 1 January 2027 (in place of the 2.10% of the fund's table) plus the 0.25% insurance contribution the employer pays to the fund = 2.55%.",
-                "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p47.txt. Derived: the 0.25% insurance share and the 2.10% it replaces are read in the Fonchim opuscolo informativo 2026, the fund's own document, not in a signed text.",
+                "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. Derived: the 0.25% insurance share and the 2.10% it replaces are read in the Fonchim opuscolo informativo 2026, the fund's own document, not in a signed text.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
@@ -970,7 +970,7 @@
                 "quote": "1.767,46 0,00"
               },
               "transformation": "Minimo + IPO = 1767.46, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1003,7 +1003,7 @@
                 "quote": "1.781,46 0,00"
               },
               "transformation": "Minimo + IPO = 1781.46, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1036,7 +1036,7 @@
                 "quote": "1.821,46 0,00"
               },
               "transformation": "Minimo + IPO = 1821.46, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1069,7 +1069,7 @@
                 "quote": "1.861,46 0,00"
               },
               "transformation": "Minimo + IPO = 1861.46, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1102,7 +1102,7 @@
                 "quote": "1.873,46 0,00"
               },
               "transformation": "Minimo + IPO = 1873.46, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1540,7 +1540,7 @@
               "quote": "F 18,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1713,7 +1713,7 @@
                 "quote": "1.801,87 47,17"
               },
               "transformation": "Minimo + IPO = 1849.04, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1746,7 +1746,7 @@
                 "quote": "1.815,87 4747"
               },
               "transformation": "Minimo + IPO = 1863.04, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1779,7 +1779,7 @@
                 "quote": "1.856,87 48,17"
               },
               "transformation": "Minimo + IPO = 1905.04, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1812,7 +1812,7 @@
                 "quote": "1.897,87 49,17"
               },
               "transformation": "Minimo + IPO = 1947.04, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1845,7 +1845,7 @@
                 "quote": "1.909,87 49,17."
               },
               "transformation": "Minimo + IPO = 1959.04, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2027,7 +2027,7 @@
               "quote": "E4 19,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2273,7 +2273,7 @@
                 "quote": "1.801,87 95,42"
               },
               "transformation": "Minimo + IPO = 1897.29, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2306,7 +2306,7 @@
                 "quote": "1.815,87 95,42"
               },
               "transformation": "Minimo + IPO = 1911.29, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2339,7 +2339,7 @@
                 "quote": "1.856,87 97,42"
               },
               "transformation": "Minimo + IPO = 1954.29, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2372,7 +2372,7 @@
                 "quote": "1.897,87 99,42"
               },
               "transformation": "Minimo + IPO = 1997.29, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2405,7 +2405,7 @@
                 "quote": "1.909,87 100,42"
               },
               "transformation": "Minimo + IPO = 2010.29, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2715,7 +2715,7 @@
               "quote": "E3 19,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2960,7 +2960,7 @@
                 "quote": "1.801,87 164,27"
               },
               "transformation": "Minimo + IPO = 1966.14, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2993,7 +2993,7 @@
                 "quote": "1.815,87 165,27"
               },
               "transformation": "Minimo + IPO = 1981.14, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3026,7 +3026,7 @@
                 "quote": "1.856,87 169,27"
               },
               "transformation": "Minimo + IPO = 2026.14, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3059,7 +3059,7 @@
                 "quote": "1.897,87 173,27"
               },
               "transformation": "Minimo + IPO = 2071.14, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3092,7 +3092,7 @@
                 "quote": "1.909,87 175,27"
               },
               "transformation": "Minimo + IPO = 2085.14, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3402,7 +3402,7 @@
               "quote": "E2 20,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3647,7 +3647,7 @@
                 "quote": "1.801,87 269,41"
               },
               "transformation": "Minimo + IPO = 2071.28, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3680,7 +3680,7 @@
                 "quote": "1.815,87 272,41"
               },
               "transformation": "Minimo + IPO = 2088.28, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3713,7 +3713,7 @@
                 "quote": "1.856,87 282,41"
               },
               "transformation": "Minimo + IPO = 2139.28, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3746,7 +3746,7 @@
                 "quote": "1.897,87 292,41"
               },
               "transformation": "Minimo + IPO = 2190.28, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3779,7 +3779,7 @@
                 "quote": "1.909,87 294,41"
               },
               "transformation": "Minimo + IPO = 2204.28, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4089,7 +4089,7 @@
               "quote": "EI 22,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4334,7 +4334,7 @@
                 "quote": "1.993,03 185,73"
               },
               "transformation": "Minimo + IPO = 2178.76, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4367,7 +4367,7 @@
                 "quote": "2.008,03 188,73"
               },
               "transformation": "Minimo + IPO = 2196.76, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4400,7 +4400,7 @@
                 "quote": "2.05303 197,73"
               },
               "transformation": "Minimo + IPO = 2250.76, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4433,7 +4433,7 @@
                 "quote": "2.098,03 205,73"
               },
               "transformation": "Minimo + IPO = 2303.76, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4466,7 +4466,7 @@
                 "quote": "2.111,03 207,73"
               },
               "transformation": "Minimo + IPO = 2318.76, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -4776,7 +4776,7 @@
               "quote": "D3 24,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5021,7 +5021,7 @@
                 "quote": "1.993,03 242,74"
               },
               "transformation": "Minimo + IPO = 2235.77, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5054,7 +5054,7 @@
                 "quote": "2.008,03 246,74"
               },
               "transformation": "Minimo + IPO = 2254.77, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5087,7 +5087,7 @@
                 "quote": "2.053,03 258,74"
               },
               "transformation": "Minimo + IPO = 2311.77, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5120,7 +5120,7 @@
                 "quote": "2.098,03 270,74"
               },
               "transformation": "Minimo + IPO = 2368.77, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5153,7 +5153,7 @@
                 "quote": "2.111,03 273,74"
               },
               "transformation": "Minimo + IPO = 2384.77, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5463,7 +5463,7 @@
               "quote": "D2 25,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5708,7 +5708,7 @@
                 "quote": "1.993,03 347,23"
               },
               "transformation": "Minimo + IPO = 2340.26, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5741,7 +5741,7 @@
                 "quote": "2.008,03 352,23"
               },
               "transformation": "Minimo + IPO = 2360.26, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5774,7 +5774,7 @@
                 "quote": "2.053,03 367,23"
               },
               "transformation": "Minimo + IPO = 2420.26, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5807,7 +5807,7 @@
                 "quote": "2.098,03 382,23"
               },
               "transformation": "Minimo + IPO = 2480.26, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -5840,7 +5840,7 @@
                 "quote": "2.111,03 385,23"
               },
               "transformation": "Minimo + IPO = 2496.26, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6150,7 +6150,7 @@
               "quote": "DI 26,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -6395,7 +6395,7 @@
                 "quote": "2.153,25 263,61"
               },
               "transformation": "Minimo + IPO = 2416.86, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6428,7 +6428,7 @@
                 "quote": "2.169,25 268,61"
               },
               "transformation": "Minimo + IPO = 2437.86, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6461,7 +6461,7 @@
                 "quote": "2.217,25 281,61"
               },
               "transformation": "Minimo + IPO = 2498.86, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6494,7 +6494,7 @@
                 "quote": "2.265,25 294,61"
               },
               "transformation": "Minimo + IPO = 2559.86, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6527,7 +6527,7 @@
                 "quote": "2.278,25 298,61"
               },
               "transformation": "Minimo + IPO = 2576.86, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6837,7 +6837,7 @@
               "quote": "c2 27,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -7082,7 +7082,7 @@
                 "quote": "2:153,25 357,40"
               },
               "transformation": "Minimo + IPO = 2510.65, column 01/07/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7115,7 +7115,7 @@
                 "quote": "2.169,25 363,40"
               },
               "transformation": "Minimo + IPO = 2532.65, column 01/12/2025.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7148,7 +7148,7 @@
                 "quote": "2.217,25 — 380,40"
               },
               "transformation": "Minimo + IPO = 2597.65, column 01/07/2026.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7181,7 +7181,7 @@
                 "quote": "2.265,25 397,40"
               },
               "transformation": "Minimo + IPO = 2662.65, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7214,7 +7214,7 @@
                 "quote": "2.278,25 402,40"
               },
               "transformation": "Minimo + IPO = 2680.65, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7524,7 +7524,7 @@
               "quote": "ci 28,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -7769,7 +7769,7 @@
                 "quote": "2.425,22 232,39"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2757.61, column 01/07/2025. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7802,7 +7802,7 @@
                 "quote": "2.444,22, 236,39"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2780.61, column 01/12/2025. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7835,7 +7835,7 @@
                 "quote": "2.504,22 | 245,39"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2849.61, column 01/07/2026. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7868,7 +7868,7 @@
                 "quote": "2.564,22, 254,39"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2918.61, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -7901,7 +7901,7 @@
                 "quote": "2.581,22. 257,39"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2938.61, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8211,7 +8211,7 @@
               "quote": "B2 30,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8501,7 +8501,7 @@
                 "quote": "2.425,22 332,76"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2857.98, column 01/07/2025. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8534,7 +8534,7 @@
                 "quote": "2.444,22 337,76"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2881.98, column 01/12/2025. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8567,7 +8567,7 @@
                 "quote": "2.504,22 350,76"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 2954.98, column 01/07/2026. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8600,7 +8600,7 @@
                 "quote": "2.56422 362,76"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3026.98, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8633,7 +8633,7 @@
                 "quote": "2.581,22 367,76"
               },
               "transformation": "Minimo + IPO + EAR 100.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3048.98, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 100.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -8943,7 +8943,7 @@
               "quote": "BI 32,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9233,7 +9233,7 @@
                 "quote": "2.627,52 274,70"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3092.22, column 01/07/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9266,7 +9266,7 @@
                 "quote": "2.648,52 278,70"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3117.22, column 01/12/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9299,7 +9299,7 @@
                 "quote": "2.711,52 291,70"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3193.22, column 01/07/2026. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9332,7 +9332,7 @@
                 "quote": "2.774,52 304,70"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3269.22, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9365,7 +9365,7 @@
                 "quote": "2.793,52 308,70"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3292.22, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9547,7 +9547,7 @@
               "quote": "AZ 33,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9770,7 +9770,7 @@
                 "quote": "2.627,52 340,07"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3157.59, column 01/07/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9803,7 +9803,7 @@
                 "quote": "2.648,52 345,07"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3183.59, column 01/12/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9836,7 +9836,7 @@
                 "quote": "2.711,52 360,07"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3261.59, column 01/07/2026. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9869,7 +9869,7 @@
                 "quote": "2.774,52 375,07"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3339.59, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -9902,7 +9902,7 @@
                 "quote": "2.793,52 379,07"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3362.59, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10084,7 +10084,7 @@
               "quote": "A2 34,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -10307,7 +10307,7 @@
                 "quote": "2.627,52 590,96"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3408.48, column 01/07/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10340,7 +10340,7 @@
                 "quote": "2.648,52 599,96"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3438.48, column 01/12/2025. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10373,7 +10373,7 @@
                 "quote": "2.711,52 626,96"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3528.48, column 01/07/2026. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10406,7 +10406,7 @@
                 "quote": "2.774,52 653,96"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3618.48, column 01/07/2027. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10439,7 +10439,7 @@
                 "quote": "2.793,52 659,96"
               },
               "transformation": "Minimo + IPO + EAR 190.00 (art. 15 B 3, renewal 19/7/2018 p. 14) = 3643.48, column 01/06/2028. The EDR of art. 15 B 2 is the allowance EDR, not part of it. The EAR of 190.00 is the allowance EAR, outside the base salary since 2026-11-08.",
-              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p48.txt.",
+              "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -10749,7 +10749,7 @@
               "quote": "AI 39,00"
             },
             "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness. The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
-            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
+            "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. The row label is as the OCR read it; TFR clause: agreement of 19 July 2018, p. 14.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -16008,7 +16008,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "b4007c5d39dd28cf3dc2b80a70ff9862ae1d3240a3272223691bce74e57dbf07",
+    "source_hash": "6d4fcfe4b79421383491cdd324cb227068a4b963767062c7f787ad00160909ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

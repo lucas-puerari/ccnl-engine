@@ -2343,7 +2343,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "3af113f4e253e17849439d9fe6772bf482c1ecf1892376ebaa73333b0a9d70fe",
+    "source_hash": "1a08d5aade04fab3c0779baac7a2b31f51dcb83b11c7dd37f46b146b2ba9c75d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3575,8 +3575,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "The daily quota uses 26. Paragraph 2 distinguishes the monthly items divided by 173 from the separately defined hourly items.",
-        "note": "Local text: pay-tables-check/sources/2026-coordinato.txt."
+        "transformation": "The daily quota uses 26. Paragraph 2 distinguishes the monthly items divided by 173 from the separately defined hourly items."
       }
     },
     "leave_rules": {

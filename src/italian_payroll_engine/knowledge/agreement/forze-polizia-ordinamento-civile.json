@@ -7052,7 +7052,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "17cecfbc3123d12bfa9d0254e9ca26931249c5b7134bb8bf56202866e180f537",
+    "source_hash": "9a4603a22fca836888c0b4328c783d79da26a5268c5b25da2b5437fb7ccf1107",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16318,7 +16318,7 @@
           "section": "Art. 68 cc. 3 and 5 (D.P.R. 395/1995 art. 16 c. 1 applies it to the Polizia di Stato and the Polizia penitenziaria from 1 January 1996)",
           "quote": "Durante l'aspettativa l'impiegato ha diritto all'intero stipendio per i primi dodici mesi ed alla metà, di esso per il restante periodo, conservando integralmente gli assegni per carichi di famiglia."
         },
-        "transformation": "The aspettativa per infermità 'non può protrarsi per più di diciotto mesi' (art. 68 c. 3): the comporto of 549 days over the chain; full pay for the first twelve months of each aspettativa (366 days), half pay after it (0.5). Art. 70 c. 1 (sha256 fc3375cf8785421eedd824cc483ddf3581ff9ae26584caac2c6ffce224f4c4ac): two periods 'si sommano, agli effetti della determinazione del limite massimo di durata [...] quando tra essi non interceda un periodo di servizio attivo superiore a tre mesi', so the chain sums the periods for the comporto only and the pay starts anew with each one (pay_per_episode). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): twelve and eighteen months as their longest calendar span (366 and 549 days), and three months of service as 90 days, the first length that can exceed three calendar months.",
+        "transformation": "The aspettativa per infermità 'non può protrarsi per più di diciotto mesi' (art. 68 c. 3): the comporto of 549 days over the chain; full pay for the first twelve months of each aspettativa (366 days), half pay after it (0.5). Art. 70 c. 1 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1957-01-10;3~art70, sha256 fc3375cf8785421eedd824cc483ddf3581ff9ae26584caac2c6ffce224f4c4ac): two periods 'si sommano, agli effetti della determinazione del limite massimo di durata [...] quando tra essi non interceda un periodo di servizio attivo superiore a tre mesi', so the chain sums the periods for the comporto only and the pay starts anew with each one (pay_per_episode). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): twelve and eighteen months as their longest calendar span (366 and 549 days), and three months of service as 90 days, the first length that can exceed three calendar months.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -16352,7 +16352,7 @@
           "extraction_timestamp": "2026-12-31T22:03:25+00:00",
           "verification_status": "unverified"
         },
-        "transformation": "DPR 57/2022 art. 29 and DPR 51/2009 art. 16(4) (gu51.txt, PDF p. 20: “continuativo in misura intera.”): preserve fixed and continuing pay for recognised service injury entered as sickness with service_cause true. Ordinary sickness and duty-dependent allowances are unchanged. Pending recognition, the separate health-availability history, and recovery after a denied decision require the administration’s decision, procedure and dates; they are not inferred from the sickness flag."
+        "transformation": "DPR 57/2022 art. 29 and DPR 51/2009 art. 16(4) (PDF p. 20: “continuativo in misura intera.”): preserve fixed and continuing pay for recognised service injury entered as sickness with service_cause true. Ordinary sickness and duty-dependent allowances are unchanged. Pending recognition, the separate health-availability history, and recovery after a denied decision require the administration’s decision, procedure and dates; they are not inferred from the sickness flag."
       }
     },
     "parental_hourly": {

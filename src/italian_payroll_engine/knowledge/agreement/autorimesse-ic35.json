@@ -4441,7 +4441,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "88d0c4d006d54f610e13d5a983c0b989a1b83ba00c20fe82f9e897258ac7ad2d",
+    "source_hash": "ea52bc6850282145e6a0a75c9ebdf5da2a3885c5cbca5e748702ad4b76a93728",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5116,7 +5116,7 @@
             "extraction_timestamp": "2026-12-31T10:49:31Z",
             "verification_status": "unverified"
           },
-          "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2025.txt, printed p. 61: multiply the calendar comporto by weekly hours over full-time hours and the share of scheduled months, if stated. Keep the 36-month lookback, ordinary pay bands and statutory indemnity unchanged. Count whole days of the reduced protection period."
+          "transformation": "Printed p. 61: multiply the calendar comporto by weekly hours over full-time hours and the share of scheduled months, if stated. Keep the 36-month lookback, ordinary pay bands and statutory indemnity unchanged. Count whole days of the reduced protection period."
         },
         "bands": [
           {
@@ -5224,7 +5224,7 @@
           "extraction_timestamp": "2026-12-31T10:49:31Z",
           "verification_status": "unverified"
         },
-        "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2025.txt, printed p. 65: use reported elapsed training months, not total programme length, for the first-year waiting reduction. Separately use planned programme months to choose three or six calendar months of protection paid at 100%, net of any statutory indemnity on the gross target. Retain the general rolling window for separated episodes, using conventional day equivalents there."
+        "transformation": "Printed p. 65: use reported elapsed training months, not total programme length, for the first-year waiting reduction. Separately use planned programme months to choose three or six calendar months of protection paid at 100%, net of any statutory indemnity on the gross target. Retain the general rolling window for separated episodes, using conventional day equivalents there."
       }
     },
     "insured_absence": {
@@ -5685,7 +5685,7 @@
               "extraction_timestamp": "2026-12-31T10:49:31Z",
               "verification_status": "unverified"
             },
-            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2025.txt, printed p. 61: multiply the calendar comporto by weekly hours over full-time hours and the share of scheduled months, if stated. Keep the 36-month lookback, ordinary pay bands and statutory indemnity unchanged. Count whole days of the reduced protection period."
+            "transformation": "Printed p. 61: multiply the calendar comporto by weekly hours over full-time hours and the share of scheduled months, if stated. Keep the 36-month lookback, ordinary pay bands and statutory indemnity unchanged. Count whole days of the reduced protection period."
           },
           "bands": [
             {

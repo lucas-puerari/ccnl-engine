@@ -1710,7 +1710,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "8feee7682971cd6bcbf7c15e11727ac39b4c585f70297611eea74dd4c55b6a16",
+    "source_hash": "d684698a2bd62000eb113b3d52b66501ddcefc9b753828cc91099bfc77ab60b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2204,7 +2204,7 @@
             "location": {
               "source_document": {
                 "document_id": "agenzie-marittime-i481-quota-ccnl",
-                "title": "agenzie-marittime-i481: ccnl.txt",
+                "title": "CCNL Agenzie marittime e aeree 2021-2023 (FILT CGIL)",
                 "kind": "altro",
                 "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
                 "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
@@ -2222,8 +2222,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Use the general global daily quota, monthly pay divided by 22.",
-            "note": "Local text: supplements/ccnl.txt. Text SHA-256: 5ac071f26f84d5b72ef92f33029c77a38b7360740e4916ee3c7790c97c957663."
+            "transformation": "Use the general global daily quota, monthly pay divided by 22."
           },
           "base_excluded": []
         }

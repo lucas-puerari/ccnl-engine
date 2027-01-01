@@ -74,7 +74,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Malattia e infortunio: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 61, p. 92, PDF p. 93 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 61, p. 92, PDF p. 93 [↗](https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf) | calcolata, lettura da confermare |
     | Malattia | Articolo 62, PDF p. 22 | calcolata, lettura da confermare |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

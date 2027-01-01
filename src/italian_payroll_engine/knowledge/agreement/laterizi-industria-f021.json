@@ -4721,7 +4721,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "54ee55223a96ec11c907706943a22339f34ba94b6d3cccd90ff0bbba3c643f7c",
+    "source_hash": "a9e4cd464262af1a06bcda95fca35a4d478faa3830fbd79347d0077ae7182203",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6904,7 +6904,7 @@
             "location": {
               "source_document": {
                 "document_id": "laterizi-industria-f021-quota-ccnl12.2.2020laterizi-manufatti-industria",
-                "title": "laterizi-industria-f021: CCNL12.2.2020laterizi-manufatti-industria.txt",
+                "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
                 "kind": "altro",
                 "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
                 "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
@@ -6922,8 +6922,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading outside the specific Art. 78(b) rule for operai: price the missed hours at the ordinary hourly quota. Art. 23 uses 217.5 at 50 hours for discontinuous workers, proportionately reduced below 50. The existing weekly divisor and pay scale handle that schedule.",
-            "note": "Local text: supplements/CCNL12.2.2020laterizi-manufatti-industria.txt. Text SHA-256: 1e33ff6b3d49e5a80f740579f453e26374d834ab5e8031528de5b40c24b55a31."
+            "transformation": "Our reading outside the specific Art. 78(b) rule for operai: price the missed hours at the ordinary hourly quota. Art. 23 uses 217.5 at 50 hours for discontinuous workers, proportionately reduced below 50. The existing weekly divisor and pay scale handle that schedule."
           }
         }
       ]

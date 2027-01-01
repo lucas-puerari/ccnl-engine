@@ -6386,7 +6386,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "67767a132005b5f45d017eb1a0277057c6e97975cf16daa7459c8c1ad0d6e352",
+    "source_hash": "e478bc5ad1c0746c5b32a1b3f4490cc917df8339d5f310fdc6622b26735ae178",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6970,7 +6970,7 @@
           "page": "68, 127",
           "quote": "quota giornaliera pari a 1/26"
         },
-        "note": "The quota in limits/sources/text-2022.txt p. 68 is for holidays. Art. 96 p. 127 divides monthly pay of intermedi by 174 for the hourly quota. Neither is evidence for a general unpaid-day posting; retain the derived fallback.",
+        "note": "The quota in the text of 2022, p. 68, is for holidays. Art. 96 p. 127 divides monthly pay of intermedi by 174 for the hourly quota. Neither is evidence for a general unpaid-day posting; retain the derived fallback.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
@@ -7742,7 +7742,7 @@
             "page": "68, 127",
             "quote": "quota giornaliera pari a 1/26"
           },
-          "note": "The quota in limits/sources/text-2022.txt p. 68 is for holidays. Art. 96 p. 127 divides monthly pay of intermedi by 174 for the hourly quota. Neither is evidence for a general unpaid-day posting; retain the derived fallback.",
+          "note": "The quota in the text of 2022, p. 68, is for holidays. Art. 96 p. 127 divides monthly pay of intermedi by 174 for the hourly quota. Neither is evidence for a general unpaid-day posting; retain the derived fallback.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-09-08T00:00:00",

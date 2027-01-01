@@ -276,7 +276,7 @@
           }
         ],
         "findings": [
-          "The file paid 3.07 from a secondary table; art. 186 c. 4 prints 3,10 and no later renewal amends it (research .private/research/work/r-distr-coop). Corrected on all levels."
+          "The file paid 3.07 from a secondary table; art. 186 c. 4 prints 3,10 and no later renewal amends it. Corrected on all levels."
         ],
         "independence": "separate_model",
         "checked": [
@@ -3686,7 +3686,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "3bbd0965d1460565ca46e7847276f13496e109e9984620f339ddc0a5c00595a6",
+    "source_hash": "c83f8140674a1118925eb6f06a2c612e9b8c4cf3ba2b69ffb1d7580de990671f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

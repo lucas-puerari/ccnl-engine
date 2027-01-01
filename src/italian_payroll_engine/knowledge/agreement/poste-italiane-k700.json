@@ -2722,7 +2722,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "7b0a6682479b24a1a70e61d28491a068e79aea92da8e3ba9e7ea531ce384cb01",
+    "source_hash": "aa1decb547d9339162687eca7f88ca7bbdb8e1635fb8e9709e6b8c0b383d7670",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3654,8 +3654,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General daily fixed base, monthly base divided by 26; hourly base divided by 156.",
-        "note": "Local text: supplements/CCNL-Posteitaliane-Uilposte2024.txt."
+        "transformation": "General daily fixed base, monthly base divided by 26; hourly base divided by 156."
       }
     },
     "leave_rules": {

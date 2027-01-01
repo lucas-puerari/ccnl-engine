@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "702f147bfee8179a91cb7f3fd99c727106f54bc0a155fb8f9c15228b529eb058",
+    "source_hash": "8dd393aa8de8012b5c61d066417ff6e8e532a4ef92437b9add4928a6bdbacd46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -27423,7 +27423,7 @@
           }
         ],
         "findings": [
-          "Apprentice half-seniority, 25-hour floor and one-month ending indemnity remain uncomputed. On-call pay is EUR 30.68 per day with EUR 13.95 floor; precautionary suspension keeps full wages. Other missing clauses are listed in audit.md."
+          "Apprentice half-seniority, 25-hour floor and one-month ending indemnity remain uncomputed. On-call pay is EUR 30.68 per day with EUR 13.95 floor; precautionary suspension keeps full wages."
         ],
         "outcome": "flagged"
       },
@@ -27553,7 +27553,7 @@
           "census.leave_paternity_seven_days",
           "census.long_term_care_all"
         ],
-        "scope": "Audited signed coordinated pages 161-200 at 2026-12-27T17:22:51+01:00; remaining missing clauses are in audit.md.",
+        "scope": "Audited signed coordinated pages 161-200 at 2026-12-27T17:22:51+01:00.",
         "sources": [
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
@@ -27620,7 +27620,7 @@
           "census.training_unpaid_hours",
           "census.termination_bonus_justified_employee"
         ],
-        "scope": "Audited signed coordinated PDF pp. 201-240 at 2026-12-27T17:29:34+01:00; remaining clauses are marked MISSING in audit.md.",
+        "scope": "Audited signed coordinated PDF pp. 201-240 at 2026-12-27T17:29:34+01:00.",
         "sources": [
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
@@ -27711,7 +27711,7 @@
           "census.working_time_multiperiod",
           "census.base_salary_multiperiod_exit_balance"
         ],
-        "scope": "Audited signed coordinated PDF pp. 241-280 clause by clause at 2026-12-27T17:41:25+01:00; MISSING clauses retained in audit.md.",
+        "scope": "Audited signed coordinated PDF pp. 241-280 clause by clause at 2026-12-27T17:41:25+01:00.",
         "sources": [
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
@@ -27719,7 +27719,7 @@
           }
         ],
         "findings": [
-          "Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent. Other uncovered pay clauses are listed by page in audit.md."
+          "Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent."
         ],
         "outcome": "flagged"
       },

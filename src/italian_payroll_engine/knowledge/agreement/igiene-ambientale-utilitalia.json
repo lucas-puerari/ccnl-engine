@@ -6200,7 +6200,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "fd372dea5386dd7f97f5811ec2f6ba00e74b14235ae533aaff1848656c05f128",
+    "source_hash": "880cd8dfefc91ea095f8db5e9799f95a8b4a155f5632abff09554e11db9b518e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7200,8 +7200,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "The ordinary monthly base divided by 169, times 39 and divided by 6 equals the monthly base divided by 26. Art. 28 expressly covers unpaid deductions.",
-        "note": "Local text: clause--fund_paid_month-3/sources/ocr/p-085.txt."
+        "transformation": "The ordinary monthly base divided by 169, times 39 and divided by 6 equals the monthly base divided by 26. Art. 28 expressly covers unpaid deductions."
       }
     },
     "leave_rules": {
@@ -7376,7 +7375,7 @@
             "section": "Art. 44(3)",
             "quote": "3. Per tutta la durata del periodo di conservazione del posto, l'azienda corrisponde al lavoratore la retribuzione globale netta mediante integrazione di quanto lo stesso percepisce, in forza di disposizioni legislative e/o di atti assicurativi, di previdenza o assistenziali, dall'istituto assicuratore, salvo quanto previsto dall'art.11, comma 16 e fatto salvo il trattamento economico per i primi tre giorni a carico dell'azienda stessa, pari al 100% della retribuzione globale mensile netta del lavoratore."
           },
-          "note": "Signed 2022 text, survey/pages/f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31/122.txt. Art. 44 is retained in the 2026 consolidation.",
+          "note": "Signed 2022 text, p. 122. Art. 44 is retained in the 2026 consolidation.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -7387,7 +7386,7 @@
             "verification_status": "verified",
             "review_id": "2026-11-08-gpt-igiene-ambientale-utilitalia-injury-top-up"
           },
-          "transformation": "Full net pay during the first three waiting days, then top-up to the net target while protected. Signed 2022 Art. 44 c. 2 (maternity-and-injury/sources/ocr/p117.txt) says 'il lavoratore non in prova ha diritto'; the supplement applies after probation. The same page requires 'specifica delega di riscossione' and p. 118 provides for recovery. Read together, use the worker-favourable advance on valid delegation, excluding that cash from employer cost. Suspension and recovery for noncompliance are not automated."
+          "transformation": "Full net pay during the first three waiting days, then top-up to the net target while protected. Signed 2022 Art. 44 c. 2, p. 117, says 'il lavoratore non in prova ha diritto'; the supplement applies after probation. The same page requires 'specifica delega di riscossione' and p. 118 provides for recovery. Read together, use the worker-favourable advance on valid delegation, excluding that cash from employer cost. Suspension and recovery for noncompliance are not automated."
         },
         "integration_rate": "1",
         "net_basis": true

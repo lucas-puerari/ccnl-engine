@@ -3985,7 +3985,7 @@
     "version": "2026.2",
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
-    "source_hash": "b9b7827c400c14b1d0cefa27d8e05fde415ae90a65b9c683bdc4de711737aace",
+    "source_hash": "3cb7bd5ec03b17a6031d8f644bde9c5e1f8771aa8a6ad2573729c26309439ea5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4556,7 +4556,7 @@
         "location": {
           "source_document": {
             "document_id": "farmacie-municipalizzate-assofarm-quota-scan-old",
-            "title": "farmacie-municipalizzate-assofarm: scan-old.txt",
+            "title": "Contratto collettivo nazionale di lavoro per i dipendenti delle Imprese gestite o partecipate dagli Enti Locali, Esercenti Farmacie, Parafarmacie, Magazzini Farmaceutici all'ingrosso, Laboratori Farmaceutici, Roma, 7 luglio 2022 - 31 dicembre 2024",
             "kind": "altro",
             "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
             "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
@@ -4574,8 +4574,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General daily and hourly amounts are monthly divided by 26 and 173 respectively.",
-        "note": "Local text: sunday-holidays/h/scan-old.txt. Text SHA-256: 494db43b4755ea8aad2d8f7ce46fab5f52ff093568ca4a0c2221d49ec1e2c8d7."
+        "transformation": "General daily and hourly amounts are monthly divided by 26 and 173 respectively."
       }
     },
     "leave_rules": {
