@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "d00cf6eda50ec3aafae73ae7337c702d0e6ac814b5c8e296a23128ac6865e456",
+    "source_hash": "dda26f3445a3339e54173753ac89e32307a7f8700fa13d4d6a3d7779dac599b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20210,6 +20210,47 @@
         }
       ],
       "supplement_bands": [
+        {
+          "code": "ABI_REST_DAY_GUARD",
+          "description": "Day guard on weekly rest with compensatory rest",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-23",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "levels": [
+            "1e2A"
+          ],
+          "role": "abi_day_guard",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "273, 277",
+              "section": "Arts. 115 c. 3 and 117 c. 12",
+              "quote": "ha diritto al riposo compensativo in altro giorno lavorativo della settimana successiva, con diritto ad un compenso pari al 30% della paga oraria"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "For certified day guarding on weekly rest, pay 30% only; the employer grants compensatory rest. Submit either HolidayWorkEvent or OvertimeEvent, not both for the same hours."
+          }
+        },
         {
           "code": "U_REST_DAY_0",
           "description": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 117, c. 12.",

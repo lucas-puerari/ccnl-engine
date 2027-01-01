@@ -3529,9 +3529,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest"
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest",
+        "tests/knowledge/italian_payroll_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_stated_as_holiday_work_pays_only_the_premium"
       ],
-      "remediation": "Art. 117(12): the employer certifies daytime-guardian duty and actually granted compensatory rest; these facts are not checked."
+      "remediation": "Signed arts. 115 c. 3 p. 273 and 117 c. 12 p. 277: certify day guarding and grant compensatory rest separately. Both HolidayWorkEvent and OvertimeEvent can pay the 30% if submitted for the same hours; submit only one."
     },
     {
       "id": "sunday_holiday_holiday_30",

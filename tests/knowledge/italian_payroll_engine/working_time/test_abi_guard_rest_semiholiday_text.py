@@ -7,13 +7,18 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
 
 
-def _addition(event: OvertimeEvent, role: str) -> Decimal:
+def _addition(event: OvertimeEvent | HolidayWorkEvent, role: str) -> Decimal:
     result = commercio_run(
         event,
         ccnl_id="bancari-abi",
@@ -21,7 +26,7 @@ def _addition(event: OvertimeEvent, role: str) -> Decimal:
         roles=frozenset({role}),
     )
     return sum(
-        (item.amount for item in result.pay_items if item.item_id.endswith("_evt0")),
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
         Decimal(0),
     )
 
@@ -35,6 +40,19 @@ def test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest() -> N
     event = OvertimeEvent(date(2026, 3, 8), Decimal(8), kind=OvertimeKind.REST_DAY)
     assert _addition(event, "abi_day_guard") == Decimal("29.44")
     # Other unified-area work earns 8 x 2514.11 / 204.92 x 1.25 = 122.69.
+    assert _addition(event, "other_unified_area") == Decimal("122.69")
+
+
+def test_day_guard_rest_day_stated_as_holiday_work_pays_only_the_premium() -> None:
+    """Signed ABI CCNL, arts. 115 c. 3 p. 273 and 117 c. 12 p. 277.
+
+    Eight hours x (EUR 2,479.45 + 34.66) / 204.92 x 30% = EUR 29.44.
+    The ordinary hour is recovered with compensatory rest, not paid again.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 3, 8), hours=Decimal(8), kind=HolidayWorkKind.REST_DAY
+    )
+    assert _addition(event, "abi_day_guard") == Decimal("29.44")
     assert _addition(event, "other_unified_area") == Decimal("122.69")
 
 
