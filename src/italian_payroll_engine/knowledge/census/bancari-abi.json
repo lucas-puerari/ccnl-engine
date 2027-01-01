@@ -2352,9 +2352,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-child-and-household-help]"
       ],
-      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; separate moving days from settlement days. Art. 97(4), signed PDF p. 234, applies 60% of the worker’s daily rate to each eligible family member on the moving days. State children as dependent_children and other eligible family members as dependants."
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; separate moving days from settlement days. Signed art. 97 c. 4 p. 234 applies 60% of the worker's daily rate to each eligible family member and to household help who move, for the moving days. State children as dependent_children and other qualifying people, including household help, as dependants."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",

@@ -53,6 +53,22 @@ def test_abi_cash_risk_census_declares_the_alternative_denominator() -> None:
     assert "EUR 2.28" in row.remediation
 
 
+def test_abi_quadro_relocation_census_counts_household_help() -> None:
+    """Signed ABI CCNL art. 97 c. 4 p. 234 and annex 7 p. 306.
+
+    One moving day with a child and household help adds two shares of
+    EUR 133.67 x 60% = EUR 80.20 each, yielding EUR 294.07 with the base.
+    """
+    census = loaders.load_census("bancari-abi")
+    assert census is not None
+    row = next(
+        r
+        for r in census.requirements
+        if r.id == "relocation_allowance_quadri_settlement_diaria"
+    )
+    assert "household help" in row.remediation
+
+
 @pytest.mark.parametrize(
     ("text", "match"),
     [
