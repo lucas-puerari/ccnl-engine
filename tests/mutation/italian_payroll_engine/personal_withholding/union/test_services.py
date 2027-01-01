@@ -23,6 +23,7 @@ from italian_payroll_engine.personal_withholding.union.models import (
     UnionDuesReference,
 )
 from italian_payroll_engine.personal_withholding.union.services import (
+    _paid_components,
     post_union_dues,
     union_dues_due,
 )
@@ -136,6 +137,14 @@ def _dues(
         payments=payments,  # type: ignore[arg-type]
         allowances=allowances,
     )
+
+
+def test_no_paid_components_are_a_decimal_zero() -> None:
+    """The sum of no eligible components is a Decimal amount."""
+    result = _paid_components(_ctx(_dues()), _dues(), ())
+
+    assert isinstance(result, Decimal)
+    assert result == Decimal(0)
 
 
 def test_the_month_base_salary_bears_the_rate() -> None:
