@@ -11,7 +11,11 @@ Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/itali
 | Dataset | Contenuto |
 |---|---|
 | `agreement/<slug>.json` | Un file per CCNL, per esempio `metalmeccanico-federmeccanica.json` |
-| `sector/<year>/<sector>.json` | Scaglioni IRPEF, detrazioni da lavoro, TFR, trattamento integrativo |
+| `sector/<year>/<sector>.json` | Scaglioni IRPEF, TFR, trattamento integrativo, ulteriore detrazione |
+| `irpef/work_deduction/<year>.json` | Detrazione per lavoro dipendente |
+| `severance/settlement/<year>.json`, `termination/naspi/<year>.json` | Tassazione del TFR a fine rapporto, contributo NASpI sul licenziamento |
+| `absence/insured/rates.json` | Assenze indennizzate, per esempio maternità e infortunio |
+| `calendar/holiday/national.json`, `territorial/<settore>/<zona>.json` | Festività nazionali, paghe territoriali di edilizia e panificazione |
 | `family/<year>.json`, `tax_credit/somma_esente/<year>.json`, `variable_pay/<year>.json`, `severance/revaluation/<year>.json` | Detrazioni familiari, somma esente, retribuzione variabile, rivalutazione TFR |
 | `contribution/<year>/<sector>.json` | Aliquote INPS e apprendistato, oppure contributi fissi domestici |
 | `sickness/indemnity/rates.json` | Indennità INPS di malattia |
