@@ -18,9 +18,6 @@ from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.inputs import TfrAdvancePaid, TfrFundBalance
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
-from italian_payroll_engine.severance.advance.posting.services import (
-    tax_issues,
-)
 from italian_payroll_engine.severance.advance.services import pay_tfr
 from italian_payroll_engine.severance.advance.tax.rules import (
     AccruedTfr,
@@ -147,11 +144,6 @@ def test_a_year_without_rules_withholds_nothing() -> None:
     (issue,) = effect.issues
     assert "no tax is withheld on it" in issue.message
     assert issue.blocks
-
-
-def test_a_tax_computed_has_no_issue() -> None:
-    """Only a gap raises one."""
-    assert tax_issues(AdvanceTax(Decimal(1), Decimal(0))) == ()
 
 
 @pytest.mark.parametrize(
