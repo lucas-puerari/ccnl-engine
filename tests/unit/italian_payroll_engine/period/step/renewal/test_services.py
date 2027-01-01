@@ -1,0 +1,123 @@
+"""Final substitute tax postings after allocating the worker contributions."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.inputs import (
+    EmploymentSector,
+    PriorYearTaxFacts,
+    PublicEndOfService,
+)
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.period.step.input.services import variable_events
+from italian_payroll_engine.period.step.renewal.services import run_renewal
+from italian_payroll_engine.period.step.services import RunEvents
+from italian_payroll_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+_CENT = Decimal("0.01")
+
+
+def _context(request: PeriodCalculationRequest) -> RunContext:
+    return build_context(request, bundled_repository(), bundled_policies())
+
+
+@pytest.mark.parametrize(
+    ("income", "eligible"), [("32999.99", True), ("33000", True), ("33000.01", False)]
+)
+def test_only_eligible_income_moves_the_minimo_increment_to_substitute_tax(
+    income: str, *, eligible: bool
+) -> None:
+    """L. 199/2025 art. 1 c. 7 taxes the renewal at 5% up to EUR 33,000 inclusive."""
+    ctx = _context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(2026, 6),
+            payment_date=date(2026, 6, 26),
+            ccnl_id="metalmeccanico-federmeccanica",
+            level_code="C3",
+            employer=EmployerProfile(headcount=Headcount(50)),
+            opening_state=PeriodState.zero(),
+            sector=EmploymentSector.PRIVATE,
+            prior_year=PriorYearTaxFacts(employment_income=Decimal(income)),
+        )
+    )
+    original = RunEvents(*variable_events(ctx))
+    final = run_renewal(ctx, original)
+    # Signed 22 November 2025 renewal: June 2026 C3 less the June 2025 table.
+    increment = Decimal("2211.43") - Decimal("2158.26") if eligible else Decimal(0)
+    assert final.totals.renewal_taxed == increment
+    assert final.totals.irpef_base == -increment
+    assert final.totals.renewal is not None
+    assert final.totals.renewal.reason_code == (
+        "renewal_increment_in_minimum_taxed"
+        if eligible
+        else "prior_income_above_ceiling"
+    )
+    expected_tax = (
+        [("1075", (increment * Decimal("0.05")).quantize(_CENT, ROUND_HALF_UP))]
+        if eligible
+        else []
+    )
+    assert [
+        (entry.remittance_code, entry.amount)
+        for entry in final.entries
+        if entry.account is AccountKind.SUBSTITUTE_TAX
+    ] == expected_tax
+    assert final.items == original.items
+
+
+def test_nurse_overtime_is_reposted_net_of_worker_contributions() -> None:
+    """L. 207/2024 art. 1 c. 354: 5% of eligible overtime after employee INPS."""
+    ctx = _context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(2026, 3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="sanita-aran",
+            level_code="PROFESSIONISTI",
+            employer=EmployerProfile(headcount=Headcount(50)),
+            opening_state=PeriodState.zero(),
+            roles=frozenset({"infermiere"}),
+            public_end_of_service=PublicEndOfService.TFR_INPS,
+            events=(
+                OvertimeEvent(
+                    date(2026, 3, 10),
+                    Decimal(8),
+                    hourly_rate=Decimal(20),
+                    multiplier=Decimal("1.25"),
+                ),
+            ),
+        )
+    )
+    original = RunEvents(*variable_events(ctx))
+    final = run_renewal(ctx, original)
+    gross = Decimal(8) * 20 * Decimal("1.25")
+    # CPDEL 8.85% and Fondo Credito 0.35%, each rounded separately. The
+    # annual additional IVS threshold is not reached on this opening state.
+    base = (ctx.monthly_gross + gross).quantize(Decimal(1), ROUND_HALF_UP)
+    worker = sum(
+        (base * Decimal(rate)).quantize(_CENT, ROUND_HALF_UP)
+        for rate in ("0.0885", "0.0035")
+    )
+    net = gross - (gross * worker / base).quantize(_CENT, ROUND_HALF_UP)
+    assert final.totals.nurse_overtime_gross == gross
+    assert final.totals.nurse_overtime_taxed == net
+    assert [
+        (entry.remittance_code, entry.amount)
+        for entry in final.entries
+        if entry.account is AccountKind.SUBSTITUTE_TAX
+    ] == [
+        ("1069", (net * Decimal("0.05")).quantize(_CENT, ROUND_HALF_UP)),
+    ]
