@@ -19,7 +19,7 @@ source_linked base_salary
 
 ## Stato di verifica dei casi di riferimento { #reference-case-verification-status }
 
-Per ogni nuova funzione aggiungi `provenance` alla regola JSON e attesi indipendenti dal motore: una tabella firmata, un esempio ufficiale o un calcolo manuale formulato diversamente. Gli attesi copiati dal motore scoprono solo regressioni. `test_reference_cases.py` esegue i casi con `PayrollEngine`. I casi tabellari verificano al centesimo solo minimo, indennità fisse e lordo citati nella tabella. Gli oracoli manuali del cedolino intero sono fixture separate: vedi [prove di correttezza](quality-checks.md#software-correctness-evidence).
+Per ogni nuova funzione aggiungi `provenance` alla regola JSON e attesi indipendenti dal motore: una tabella firmata, un esempio ufficiale o un calcolo manuale formulato diversamente. Gli attesi copiati dal motore scoprono solo regressioni. `test_reference_cases.py` esegue i casi con `PayrollEngine`. I casi tabellari verificano al centesimo solo minimo, indennità fisse e lordo citati nella tabella. I calcoli a mano di un cedolino intero (oracoli) stanno a parte: vedi [prove di correttezza](quality-checks.md#software-correctness-evidence).
 
 Ogni caso dichiara `verification`:
 
