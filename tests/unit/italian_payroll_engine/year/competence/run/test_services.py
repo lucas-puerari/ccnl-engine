@@ -17,30 +17,26 @@ from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent, MonthlyRateiEvent
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
-from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
 from italian_payroll_engine.extra_month.models import MonthAccrualRule
-from italian_payroll_engine.extra_month.qualification.services import (
-    non_accruing_days,
-    termination_settlements,
-)
+from italian_payroll_engine.extra_month.qualification.services import non_accruing_days
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod
-from italian_payroll_engine.period.request.opening_state.services import (
-    with_other_employers,
+from italian_payroll_engine.inputs import (
+    EmploymentChange,
+    EmploymentPeriod,
+    WeeklyHours,
+    WorkPattern,
 )
+from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule
 from italian_payroll_engine.year.competence.run import services
-from italian_payroll_engine.year.competence.run.accrual.services import PlanRatei
-from italian_payroll_engine.year.competence.run.validators import (
-    reject_facts_of_unpaid_runs,
-)
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
@@ -48,6 +44,8 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
 )
 
 _CALENDAR = WorkCalendar(year=2026)
+_THIRTEENTH = ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "thirteenth", 12)
+_EXTRA_CALENDAR = WorkCalendar(year=2026, extra_months=(_THIRTEENTH,))
 _MODULE = "italian_payroll_engine.year.competence.run.services."
 
 
@@ -81,19 +79,37 @@ def test_year_passes_absence_inputs_to_qualification() -> None:
     assert args[3] == ()
 
 
-def test_year_passes_rule_and_pattern_to_settlements() -> None:
-    """Termination settlements use the year rule, unknown days and work pattern."""
-    plan = year(commercio_l4())
-    rule = MonthAccrualRule(min_days=20)
-    with patch(
-        _MODULE + "termination_settlements", wraps=termination_settlements
-    ) as settlements:
-        result = services.plan_year(plan, _CALENDAR, accrual_rule=rule)
+@pytest.mark.parametrize(
+    ("minimum", "pattern", "expected"),
+    [(15, None, 2), (20, None, 1), (15, WorkPattern(months=frozenset({2})), 1)],
+    ids=["both-months", "19-days-below-threshold", "january-not-worked"],
+)
+def test_termination_settlement_respects_threshold_and_worked_months(
+    minimum: int, pattern: WorkPattern | None, expected: int
+) -> None:
+    """January has 31 days unless idle; February has only 19 employed days."""
+    period = EmploymentPeriod(date(2026, 1, 1), date(2026, 2, 19))
+    plan = year(replace(commercio_l4(period), work_pattern=pattern))
+    rule = MonthAccrualRule(min_days=minimum)
+
+    result = services.plan_year(plan, _EXTRA_CALENDAR, accrual_rule=rule)
+
     assert result.accrual_rule == rule
-    args, kwargs = settlements.call_args
-    assert args[3] == result.accrual_rule
-    assert args[4] == result.unknown_accrual
-    assert kwargs["pattern"] == plan.employment.work_pattern
+    (settlement,) = result.settlements[PayrollRun.regular(2026, 2).run_id]
+    assert settlement.accrued == expected
+
+
+def test_termination_settlement_marks_an_unknown_day_at_the_threshold() -> None:
+    """An unstated absence could drop January from 15 qualifying days to 14."""
+    day = date(2026, 1, 5)
+    period = EmploymentPeriod(date(2026, 1, 1), date(2026, 1, 15))
+    plan = year(commercio_l4(period)).with_events(1, AbsenceEvent(day, Decimal(8)))
+
+    result = services.plan_year(plan, _EXTRA_CALENDAR)
+
+    (settlement,) = result.settlements[PayrollRun.regular(2026, 1).run_id]
+    assert settlement.accrued == 1
+    assert settlement.undetermined
 
 
 def test_year_without_contract_has_empty_reduced_pay_days() -> None:
@@ -101,34 +117,87 @@ def test_year_without_contract_has_empty_reduced_pay_days() -> None:
     assert services.plan_year(year(commercio_l4()), _CALENDAR).reduced_pay_days == {}
 
 
-def test_regular_run_carries_planned_payments_and_accrual_days() -> None:
-    """The request retains the future payments and the year accrual context."""
+def test_regular_run_carries_the_payment_plan() -> None:
+    """Keep the explicit tax-year schedule, future payment and uncovered run."""
     plan = year(commercio_l4())
     year_plan = services.plan_year(plan, _CALENDAR)
     run = PayrollRun.regular(2026, 1)
-    payment = PaymentId(run.identifier, date(2026, 1, 28))
-    future = (PaymentId(PayrollRun.regular(2026, 2).identifier, date(2026, 2, 28)),)
+    payment = plan.payment_for(run)
+    future = (plan.payment_for(PayrollRun.regular(2026, 2)),)
+    uncovered = (PayrollRun.regular(2026, 3).identifier,)
+    schedule = WithholdingSchedule.of_payments(2026, (payment, *future), {})
+
     request = services.run_request(
-        plan, year_plan, run, payment, PeriodState.zero(), None, planned_payments=future
+        plan,
+        year_plan,
+        run,
+        payment,
+        PeriodState.zero(),
+        schedule,
+        planned_payments=future,
+        uncovered=uncovered,
     )
+
     assert request.planned_payments == future
-    assert request.plan_accrual_days is not None
-    assert request.month_segments is not None
+    assert request.withholding_schedule == schedule
+    assert request.uncovered_runs == uncovered
     assert request.extra_month_settlements == ()
+    assert request.extra_month_accrual is None
+
+
+def test_regular_run_keeps_its_events_and_prior_year_income() -> None:
+    """Specific run facts and the declared prior income override input defaults."""
+    event = AbsenceEvent(date(2026, 1, 5), Decimal(8), suspends_accrual=False)
+    plan = year(commercio_l4()).with_events(1, event)
+    year_plan = services.plan_year(plan, _CALENDAR)
+    run = PayrollRun.regular(2026, 1)
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), PeriodState.zero(), None
+    )
+
+    assert request.events == (event,)
+    assert request.prior_year.employment_income == Decimal(40_000)
+
+
+def test_run_carries_checked_hours_for_each_employment_stretch() -> None:
+    """The change from 40 to 20 hours splits January and halves its later ratio."""
+    change = date(2026, 1, 16)
+    half_time = WeeklyHours(Decimal(20))
+    plan = year(
+        commercio_l4(), changes=(EmploymentChange(change, weekly_hours=half_time),)
+    )
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR)
+    run = PayrollRun.regular(2026, 1)
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), PeriodState.zero(), None
+    )
+
+    assert request.plan_accrual_days is not None
+    assert request.plan_accrual_days.extra_months == (_THIRTEENTH,)
+    assert request.plan_accrual_days.hours == (
+        (date.min, Decimal(1)),
+        (change, Decimal("0.5")),
+    )
+    assert [(s.starts_on, s.weekly_hours) for s in request.month_segments] == [
+        (date(2026, 1, 1), WeeklyHours(Decimal(40))),
+        (change, half_time),
+    ]
 
 
 def test_extra_month_run_receives_its_year_accrual() -> None:
     """A December thirteenth is counted over the employment year."""
-    schedule = ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "thirteenth", 12)
-    calendar = WorkCalendar(year=2026, extra_months=(schedule,))
     plan = year(commercio_l4())
-    year_plan = services.plan_year(plan, calendar)
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR)
     run = next(r for r in year_plan.schedule.runs if r.run_kind == "thirteenth")
     payment = PaymentId(run.identifier, date(2026, 12, 28))
     request = services.run_request(
         plan, year_plan, run, payment, PeriodState.zero(), None
     )
     assert request.extra_month_accrual is not None
+    assert request.extra_month_accrual.kind is ExtraMonthKind.THIRTEENTH
+    assert request.extra_month_accrual.accrued == 12
 
 
 def test_opening_window_days_are_included_in_year_and_run() -> None:
@@ -160,65 +229,113 @@ def test_maternity_share_is_carried_to_year_plan() -> None:
     assert result.leave_share.share == Decimal("0.2")
 
 
-def test_run_uses_opening_history_for_balancing() -> None:
-    """An opened plan balances ratei against the run's current state."""
-    schedule = ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "thirteenth", 12)
-    calendar = WorkCalendar(year=2026, extra_months=(schedule,))
-    state = PeriodState.zero()
-    plan = year(commercio_l4(), opening_state=state)
-    year_plan = services.plan_year(plan, calendar)
+@pytest.mark.parametrize(("resumed", "scale"), [(True, "0.8"), (False, "1")])
+def test_run_uses_recorded_weights_only_for_a_resumed_plan(
+    *, resumed: bool, scale: str
+) -> None:
+    """Resuming keeps 2 weighted ratei, adds 6 * 0.5 and deducts 1 paid.
+
+    This leaves a weight of 4 across 10 unpaid twelfths at half time:
+    4 / (10 * 0.5) = 0.8. A fresh plan uses its own constant hours.
+    """
+    initial = PeriodState.zero()
+    employment = replace(commercio_l4(), weekly_hours=WeeklyHours(Decimal(20)))
+    plan = year(employment, opening_state=initial if resumed else None)
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR)
     run = next(r for r in year_plan.schedule.runs if r.run_kind == "thirteenth")
-    payment = PaymentId(run.identifier, date(2026, 12, 28))
-    with (
-        patch(_MODULE + "PlanRatei", wraps=PlanRatei) as ratei,
-        patch(
-            _MODULE + "with_weighted_balance", wraps=with_weighted_balance
-        ) as balance,
-    ):
-        services.run_request(plan, year_plan, run, payment, state, None)
-    assert ratei.call_args.args[3] is state
-    assert balance.call_args.args[2] is state
-    assert balance.call_args.args[3] == Decimal(1)
+    window = ExtraMonthWindow(
+        ExtraMonthKind.THIRTEENTH,
+        2026,
+        date(2026, 6, 30),
+        Decimal(6),
+        weighted=Decimal(2),
+        liquidated=Decimal(2),
+        liquidated_weighted=Decimal(1),
+    )
+    state = replace(
+        initial, accrual=replace(initial.accrual, extra_month_windows=(window,))
+    )
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), state, None
+    )
+
+    assert request.extra_month_accrual is not None
+    assert request.extra_month_accrual.accrued == 10
+    assert request.extra_month_accrual.scale == Decimal(scale)
 
 
-def test_run_uses_cash_year_facts_for_same_tax_year() -> None:
-    """A cash-year override supplies the current year and other-employer facts."""
-    plan = year(commercio_l4())
+@pytest.mark.parametrize(
+    ("paid_on", "cash_year", "expected_base"),
+    [
+        (date(2026, 12, 28), 2026, 100),
+        (date(2027, 1, 13), 2027, 75),
+        (date(2026, 12, 28), None, 75),
+    ],
+    ids=["same-year-override", "late-payment", "no-override"],
+)
+def test_run_separates_cash_year_facts_from_competence_inps_base(
+    paid_on: date, cash_year: int | None, expected_base: int
+) -> None:
+    """Only a same-year override replaces the competence year's INPS base."""
+    run = PayrollRun.regular(2026, 12)
+    plan = year(commercio_l4(), payment_dates={run.run_id: paid_on})
     assert plan.current_year is not None
-    cash = replace(plan.current_year, other_employment_inps_base=Decimal(100))
-    year_plan = services.plan_year(plan, _CALENDAR)
-    run = PayrollRun.regular(2026, 1)
-    payment = PaymentId(run.identifier, date(2026, 1, 28))
-    state = PeriodState.zero()
-    with patch(_MODULE + "with_other_employers", wraps=with_other_employers) as other:
-        request = services.run_request(
-            plan, year_plan, run, payment, state, None, cash_year_facts=cash
+    declared = replace(plan.current_year, other_employment_inps_base=Decimal(75))
+    plan = replace(plan, current_year=declared)
+    cash = (
+        None
+        if cash_year is None
+        else replace(
+            CurrentYearTaxFacts.employment_only(cash_year, date(2026, 1, 1)),
+            other_employment_inps_base=Decimal(100),
         )
-    assert request.current_year == cash
-    other.assert_called_once_with(state, cash, 2026)
+    )
+    year_plan = services.plan_year(plan, _CALENDAR)
+
+    request = services.run_request(
+        plan,
+        year_plan,
+        run,
+        plan.payment_for(run),
+        PeriodState.zero(),
+        None,
+        cash_year_facts=cash,
+    )
+
+    assert request.current_year == (declared if cash is None else cash)
+    base = request.opening_state.accrual.inps_base(2026)
+    assert base.other_employers == Decimal(expected_base)
 
 
 def test_year_includes_unpaid_days_even_without_other_suspensions() -> None:
     """Unpaid days are unioned with, not intersected with, other absences."""
     day = date(2026, 2, 9)
-    plan = year(commercio_l4())
-    with (
-        patch(
-            _MODULE + "plan_unpaid_days", return_value=(frozenset({day}), frozenset())
-        ),
-        patch(_MODULE + "non_accruing_days", return_value=frozenset()),
-    ):
-        result = services.plan_year(plan, _CALENDAR)
+    contract = load_ccnl("turismo-federalberghi")
+    employment = replace(commercio_l4(), ccnl_id=contract.meta.ccnl_id)
+    plan = year(employment).with_events(2, AbsenceEvent(day, Decimal(8)))
+
+    result = services.plan_year(plan, _CALENDAR, ccnl=contract)
+
     assert result.non_accruing == frozenset({day})
 
 
 def test_run_adds_days_recorded_after_year_was_planned() -> None:
-    """Days in the run's later state also suspend its year accrual."""
+    """Suspended and unknown days in the run state supplement the plan's days."""
     day = date(2026, 1, 5)
-    plan = year(commercio_l4())
+    carried_unknown = date(2026, 1, 6)
+    planned_unknown = date(2026, 2, 9)
+    plan = year(commercio_l4()).with_events(
+        2, AbsenceEvent(planned_unknown, Decimal(8))
+    )
     year_plan = services.plan_year(plan, _CALENDAR)
     window = ExtraMonthWindow(
-        ExtraMonthKind.THIRTEENTH, 2026, day, Decimal(0), non_accruing_days=(day,)
+        ExtraMonthKind.THIRTEENTH,
+        2026,
+        date(2026, 1, 31),
+        Decimal(1),
+        non_accruing_days=(day,),
+        unknown_days=(carried_unknown,),
     )
     state = PeriodState.zero()
     state = replace(
@@ -228,21 +345,124 @@ def test_run_adds_days_recorded_after_year_was_planned() -> None:
     payment = PaymentId(run.identifier, date(2026, 2, 28))
     request = services.run_request(plan, year_plan, run, payment, state, None)
     assert request.plan_accrual_days is not None
-    assert day in request.plan_accrual_days.non_accruing
+    assert request.plan_accrual_days.non_accruing == frozenset({day})
+    assert request.plan_accrual_days.unknown == frozenset({
+        planned_unknown,
+        carried_unknown,
+    })
 
 
-def test_termination_validation_receives_the_end_date() -> None:
-    """Unpaid extra runs are checked against the actual termination date."""
-    end = date(2026, 6, 30)
+@pytest.mark.parametrize(
+    ("payment_day", "with_facts", "has_extra_run"),
+    [(20, True, True), (21, False, False), (21, True, False)],
+    ids=["paid-on-last-day", "settled-at-termination", "unpaid-run-has-facts"],
+)
+def test_extra_run_is_paid_through_the_last_employed_day(
+    payment_day: int, *, with_facts: bool, has_extra_run: bool
+) -> None:
+    """An extra run paid after termination is removed and cannot carry facts."""
+    end = date(2026, 12, 20)
     plan = year(commercio_l4(EmploymentPeriod(date(2026, 1, 1), end)))
-    with patch(
-        _MODULE + "reject_facts_of_unpaid_runs",
-        wraps=reject_facts_of_unpaid_runs,
-    ) as reject:
-        services.plan_year(
-            plan, _CALENDAR, extra_payment_dates={"thirteenth": date(2026, 12, 20)}
-        )
-    assert reject.call_args.args[3] == end
+    dates = {"thirteenth": date(2026, 12, payment_day)}
+    if with_facts:
+        event = AbsenceEvent(end, Decimal(8), suspends_accrual=False)
+        plan = plan.with_events("2026-12-thirteenth", event)
+    if with_facts and not has_extra_run:
+        with pytest.raises(
+            InvalidInputError, match=r"termination on 2026-12-20"
+        ) as raised:
+            services.plan_year(plan, _EXTRA_CALENDAR, extra_payment_dates=dates)
+        assert raised.value.field == "CompetenceYearPlan.periods"
+        return
+
+    result = services.plan_year(plan, _EXTRA_CALENDAR, extra_payment_dates=dates)
+
+    extra_runs = [r for r in result.schedule.runs if r.run_kind == "thirteenth"]
+    assert bool(extra_runs) is has_extra_run
+    run = PayrollRun.regular(2026, 12)
+    expected = [] if has_extra_run else [12]
+    assert [a.accrued for a in result.settlements[run.run_id]] == expected
+
+
+def test_termination_run_receives_the_unpaid_thirteenth() -> None:
+    """Two full months are paid on the termination run instead of December."""
+    period = EmploymentPeriod(date(2026, 1, 1), date(2026, 2, 28))
+    plan = year(commercio_l4(period))
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR)
+    run = PayrollRun.regular(2026, 2)
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), PeriodState.zero(), None
+    )
+
+    assert request.extra_month_settlements is not None
+    (settlement,) = request.extra_month_settlements
+    assert settlement.kind is ExtraMonthKind.THIRTEENTH
+    assert settlement.accrued == 2
+
+
+@pytest.mark.parametrize(("hire_day", "expected"), [(12, 1), (13, 0)])
+def test_monthly_rateo_uses_the_year_threshold(hire_day: int, expected: int) -> None:
+    """January pays its own rateo with 20 employed days, not with 19."""
+    period = EmploymentPeriod(date(2026, 1, hire_day))
+    plan = year(commercio_l4(period)).with_events(
+        1, MonthlyRateiEvent(date(2026, 1, 15))
+    )
+    rule = MonthAccrualRule(min_days=20)
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR, accrual_rule=rule)
+    run = PayrollRun.regular(2026, 1)
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), PeriodState.zero(), None
+    )
+
+    assert request.extra_month_settlements is not None
+    (rateo,) = request.extra_month_settlements
+    assert rateo.kind is ExtraMonthKind.THIRTEENTH
+    assert rateo.accrued == expected
+
+
+def test_monthly_rateo_is_excluded_from_termination_settlement() -> None:
+    """January pays its own rateo, so only February is left to settle."""
+    period = EmploymentPeriod(date(2026, 1, 1), date(2026, 2, 28))
+    plan = year(commercio_l4(period)).with_events(
+        1, MonthlyRateiEvent(date(2026, 1, 15))
+    )
+
+    result = services.plan_year(plan, _EXTRA_CALENDAR)
+
+    assert result.without(ExtraMonthKind.THIRTEENTH) == frozenset(
+        date(2026, 1, day) for day in range(1, 32)
+    )
+    (settlement,) = result.settlements[PayrollRun.regular(2026, 2).run_id]
+    assert settlement.accrued == 1
+
+
+def test_extra_month_without_kind_specific_days_still_excludes_common_days() -> None:
+    """The default empty kind map must not drop a day common to all extras."""
+    day = date(2026, 1, 5)
+    result = services.YearPlan(
+        schedule=services.select_runs(_EXTRA_CALENDAR, None),
+        non_accruing=frozenset({day}),
+        extra_months={},
+        settlements={},
+    )
+
+    assert result.without(ExtraMonthKind.THIRTEENTH) == frozenset({day})
+
+
+def test_contract_named_leave_suspends_year_accrual_without_explicit_flag() -> None:
+    """Autoscuole drug rehabilitation leave does not accrue seniority or ratei."""
+    day = date(2026, 6, 1)
+    contract = load_ccnl("autoscuole-unasca")
+    employment = replace(commercio_l4(), ccnl_id=contract.meta.ccnl_id)
+    plan = year(employment).with_events(
+        6, AbsenceEvent(day, Decimal(8), reason="drug_rehabilitation")
+    )
+
+    result = services.plan_year(plan, _CALENDAR, ccnl=contract)
+
+    assert result.non_accruing == frozenset({day})
 
 
 def test_year_carries_contractual_reduced_pay_shares() -> None:
