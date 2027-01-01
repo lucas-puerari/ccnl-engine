@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.family.inputs import (
+    Dependent,
     DependentRelationship,
     FamilyComposition,
 )
@@ -150,6 +151,47 @@ def test_decision_rule_falls_back_to_the_tax_year_without_ruleset() -> None:
     decision = run.decision()
     assert decision.rule == "tax/2026/family-deductions"
     assert decision.rule_version == "2026"
+
+
+def _unknown_spouse_run() -> RunFamily:
+    """Return a run with both spouse conditions unknown.
+
+    Returns:
+        The run with known external income.
+    """
+    spouse = Dependent(_SPOUSE, dependent_from=None, dependent_until=None)
+    return RunFamily(
+        FamilyComposition(dependents=(spouse,)),
+        _RULES,
+        _facts(),
+        _D(24000),
+        conguaglio=False,
+    )
+
+
+def test_decision_inputs_list_each_unknown_condition() -> None:
+    """Unknown income and residency are listed in order, comma-separated."""
+    inputs = _unknown_spouse_run().decision().inputs
+    assert inputs["missing_facts"] == "own_income,residency_eligibility"
+
+
+def test_unknown_condition_issue_identifies_the_condition() -> None:
+    """Each unknown condition produces an incomplete family issue."""
+    issues = _unknown_spouse_run().issues()
+    assert tuple(issue.fact for issue in issues) == (
+        "own_income",
+        "residency_eligibility",
+    )
+    for issue in issues:
+        assert issue.code == "dependent_condition_unknown"
+        assert issue.capability == "family_deductions"
+        assert issue.status is CalculationStatus.INCOMPLETE
+
+
+def test_unknown_condition_issue_explains_the_deduction() -> None:
+    """The issue explains that an unknown condition excludes the deduction."""
+    issue = _unknown_spouse_run().issues()[0]
+    assert "dependant takes no deduction" in issue.message
 
 
 def test_resolve_family_without_rules_computes_nothing() -> None:
