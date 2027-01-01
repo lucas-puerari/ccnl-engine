@@ -33,7 +33,14 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.apprenticeship.dual.models import DualPeriod, DualTrack
-from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
+from italian_payroll_engine.apprenticeship.dual.rules import (
+    _check_extension_start,
+    _holds,
+    _period,
+    _required,
+    _track,
+    dual_chain,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
@@ -310,6 +317,157 @@ def test_the_months_of_the_contract_select_the_period(elapsed: int, rate: str) -
         seniority_months=None,
     )
     assert chain.base == (Decimal("1746.84") * Decimal(rate)).quantize(Decimal("0.01"))
+
+
+@pytest.mark.parametrize("length", [12, 48, 13, 49])
+def test_extension_route_lengths(length: int) -> None:
+    """The diploma route accepts only 12 or 48 months."""
+    ccnl = load_ccnl("edilizia-ance")
+    track = next(t for t in ccnl.dual_apprenticeship if t.name == "diploma_ifts")
+    apprentice = _first(programme_months=length)
+    if length in {12, 48}:
+        _check_extension_start(track, apprentice, ccnl, length)
+    else:
+        with pytest.raises(InvalidInputError):
+            _check_extension_start(track, apprentice, ccnl, length)
+
+
+@pytest.mark.parametrize("length", [24, 25])
+def test_qualifica_integrative_route_length(length: int) -> None:
+    """The integrative route lasts exactly 24 months."""
+    ccnl = load_ccnl("edilizia-ance")
+    track = next(t for t in ccnl.dual_apprenticeship if t.name == "qualifica_altri")
+    if length == 24:
+        _check_extension_start(track, _first(programme_months=length), ccnl, length)
+    else:
+        with pytest.raises(InvalidInputError):
+            _check_extension_start(track, _first(programme_months=length), ccnl, length)
+
+
+def test_programme_over_threshold_is_exclusive() -> None:
+    """A selector requiring more than 12 months excludes exactly 12."""
+    period = DualPeriod(programme_months_over=12, work_rate=Decimal("0.5"))
+    assert not _holds(period, _first(programme_months=12), _CCNL)
+    assert _holds(period, _first(programme_months=13), _CCNL)
+
+
+@pytest.mark.parametrize("ambiguous", [False, True])
+def test_track_error_identifies_selection_failure(ambiguous: bool) -> None:
+    """An absent track and several matching tracks have distinct reasons."""
+    ccnl = _CCNL if ambiguous else load_ccnl("tabacco-apti")
+    with pytest.raises(OutOfScopeError) as exc:
+        _track(ccnl, ccnl.levels[0], _first())
+    assert exc.value.reason == ("ambiguous_track" if ambiguous else "no_track")
+    assert exc.value.ruleset == ccnl.meta.ccnl_id
+    assert exc.value.remediation == (
+        "Set Apprentice.track to one of the tracks listed."
+        if ambiguous
+        else "The CCNL sets no pay for this apprenticeship and level."
+    )
+
+
+def test_missing_required_fact_context() -> None:
+    """A missing selector carries the agreement and feature."""
+    with pytest.raises(MissingRequiredFactError) as exc:
+        _required(None, "Apprentice.school_year", _CCNL)
+    assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == _CCNL.meta.ccnl_id
+    assert exc.value.remediation == "State Apprentice.school_year."
+
+
+def test_missing_school_year_names_the_fact() -> None:
+    """The school-year selector identifies the missing field."""
+    with pytest.raises(MissingRequiredFactError) as exc:
+        _holds(DualPeriod(school_year=2, work_rate=Decimal("0.5")), _first(), _CCNL)
+    assert exc.value.remediation == "State Apprentice.school_year."
+
+
+def test_missing_extension_route_context() -> None:
+    """An ambiguous extension route names its missing length."""
+    ccnl = load_ccnl("edilizia-ance")
+    track = next(t for t in ccnl.dual_apprenticeship if t.name == "diploma_ifts")
+    with pytest.raises(MissingRequiredFactError) as exc:
+        _check_extension_start(track, _first(), ccnl, 48)
+    assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == ccnl.meta.ccnl_id
+    assert (
+        exc.value.remediation
+        == "State Apprentice.programme_months for the certificate or diploma."
+    )
+
+
+def test_invalid_extension_context() -> None:
+    """An early extension identifies the feature and agreement."""
+    ccnl = load_ccnl("edilizia-ance")
+    track = next(t for t in ccnl.dual_apprenticeship if t.name == "diploma_ifts")
+    with pytest.raises(InvalidInputError) as exc:
+        _check_extension_start(track, _first(programme_months=48), ccnl, 36)
+    assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == ccnl.meta.ccnl_id
+
+
+def test_seniority_uses_its_element_code() -> None:
+    """One 1,746.84 increment at the 55% work rate pays 960.76."""
+    track = next(t for t in _CCNL.dual_apprenticeship if t.name == "qualifica")
+    track = track.model_copy(update={"work_elements": frozenset({"seniority"})})
+    increments = _CCNL.parameters.seniority_increments.model_copy(
+        update={"apprentice_amount": _CCNL.level_by_code("3A").base_salary}
+    )
+    parameters = _CCNL.parameters.model_copy(
+        update={"seniority_increments": increments}
+    )
+    ccnl = _CCNL.model_copy(
+        update={"dual_apprenticeship": (track,), "parameters": parameters}
+    )
+    chain = dual_chain(
+        ccnl,
+        ccnl.level_by_code("3"),
+        _first(school_year=2, hours=DualHours(Decimal(0), Decimal(0), Decimal(100))),
+        1,
+        frozenset(),
+        _JUNE,
+        worker_category=None,
+        seniority_months=None,
+    )
+    assert chain.seniority == Decimal("960.76")
+
+
+def test_missing_hours_context() -> None:
+    """The missing-hours error carries its agreement and remedy."""
+    with pytest.raises(MissingRequiredFactError) as exc:
+        _chain(_first(track="qualifica", school_year=2))
+    assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == _CCNL.meta.ccnl_id
+    assert (
+        exc.value.remediation
+        == "State Apprentice.hours: school, company training, work."
+    )
+
+
+@pytest.mark.parametrize("extension", [False, True])
+def test_no_period_context(extension: bool) -> None:
+    """A missing period carries its reason and agreement in both branches."""
+    track = next(t for t in _CCNL.dual_apprenticeship if t.name == "qualifica")
+    apprentice = Apprentice(
+        48 if extension else 9,
+        programme=_FIRST,
+        school_year=1,
+        failed_title_extension_start_month=36 if extension else None,
+    )
+    with pytest.raises(OutOfScopeError) as exc:
+        _period(track, apprentice, _CCNL)
+    assert exc.value.reason == "no_period"
+    if extension:
+        assert (
+            str(exc.value)
+            == "No failed-title extension pay rule covers this month and track."
+        )
+    assert exc.value.ruleset == _CCNL.meta.ccnl_id
+    assert exc.value.remediation == (
+        "State a supported first-level extension of at most one year."
+        if extension
+        else "The CCNL pays no apprentice in this stretch of the track."
+    )
 
 
 def test_a_regular_run_records_no_dual_limitation() -> None:
