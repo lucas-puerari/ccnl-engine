@@ -87,19 +87,24 @@ def _insured(method: DailyDivisorMethod, divisor: int) -> InsuredTerms:
 
 
 @pytest.mark.parametrize(
-    ("week", "left", "limit", "covered"),
-    [(None, 5, "2009.09", False), (6, 6, "1890.91", False)],
+    ("week", "left", "limit", "covered", "last"),
+    [
+        (None, 5, "2009.09", False, 24),
+        (6, 6, "1890.91", False, 24),
+        (6, 14, "1536.36", False, 15),
+    ],
 )
 def test_the_room_counts_the_days_of_the_week_stated(
-    week: int | None, left: int, limit: str, *, covered: bool
+    week: int | None, left: int, limit: str, last: int, *, covered: bool
 ) -> None:
     """On leave to Friday the 24th at a twenty-second, 118.18 a day.
 
-    Saturday the 25th is a sixth day to pay in a week of six.
+    Saturday the 25th is a sixth day to pay in a week of six. With leave
+    to the 15th, a 27-day month gives a floor of 13 x (2,600 / 22).
     """
     terms = replace(month_terms(_BY_22), full_time_week_days=week)
 
-    room = month_room((_parental(1, 24),), terms, _insured(_BY_22, 22))
+    room = month_room((_parental(1, last),), terms, _insured(_BY_22, 22))
 
     assert room == MonthRoom(_D(2600), _D(limit), left, covered, 0)
 
