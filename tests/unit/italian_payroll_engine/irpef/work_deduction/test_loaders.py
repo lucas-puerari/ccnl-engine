@@ -47,15 +47,18 @@ class TestChecks:
 
     def test_unbundled_year_raises(self) -> None:
         """No file for 2028: the year is not supported."""
-        with pytest.raises(UnsupportedTaxYearError):
+        with pytest.raises(UnsupportedTaxYearError) as exc_info:
             load_work_deduction_rules(2028)
+        assert exc_info.value.year == 2028
 
     def test_year_mismatch_raises(self) -> None:
         """A file of another year under the 2026 name is rejected."""
         raw = {"year": 2025, "work_deduction": {}}
         with (
             patch(_READER, return_value=raw),
-            pytest.raises(DataIntegrityError, match="does not match requested year"),
+            pytest.raises(
+                DataIntegrityError, match="year=2025 does not match requested year=2026"
+            ),
         ):
             load_work_deduction_rules(2026)
 
