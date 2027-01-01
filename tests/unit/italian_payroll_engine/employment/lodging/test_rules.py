@@ -30,6 +30,19 @@ def test_lodging_fringe_is_dated_on_the_first_of_the_month() -> None:
     assert event.event_date == date(2026, 3, 1)
 
 
+def test_missing_lodging_valuation_does_not_add_a_fringe_event() -> None:
+    """A service lodging without its rendita and expenses adds no fringe event."""
+    ctx = _context(test_lodging_rules._CCNL, "A2")
+    request = replace(
+        ctx.request, service_lodging=ServiceLodging(heating=LodgingHeating.CENTRAL)
+    )
+
+    found = lodging_fringe(request, ctx.regular_chain, "regular")
+
+    assert found is request
+    assert not any(isinstance(event, FringeEvent) for event in found.events)
+
+
 def test_stated_central_lodging_needs_no_notices() -> None:
     """A complete lodging has no fringe or amount notice to include."""
     ctx = _context(

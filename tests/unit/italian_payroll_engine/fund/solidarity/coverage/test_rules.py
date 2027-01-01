@@ -13,7 +13,10 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.fund.solidarity.coverage.rules import (
     covered_fund,
@@ -21,7 +24,10 @@ from italian_payroll_engine.fund.solidarity.coverage.rules import (
     solidarity_coverage_issue,
 )
 from italian_payroll_engine.inputs import FixedTerm, Permanent
-from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId, RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.fund.solidarity.models import SolidarityFund
@@ -108,3 +114,48 @@ def test_a_confirmed_employer_keeps_the_fund_and_no_issue_is_raised() -> None:
     ctx = _ctx()
     assert covered_fund(ctx) is _FUND
     assert solidarity_coverage_issue(ctx) is None
+
+
+@pytest.mark.parametrize(
+    ("covered", "contract", "blocked"),
+    [
+        (True, Permanent(), False),
+        (False, Permanent(), False),
+        (None, Permanent(), True),
+        (None, FixedTerm(), False),
+    ],
+)
+def test_rail_ordinary_contributions_require_confirmed_employer_coverage(
+    covered: bool | None, contract: Permanent | FixedTerm, *, blocked: bool
+) -> None:
+    """D.I. 99296/2017: unknown coverage blocks only potentially liable workers."""
+    request = PeriodCalculationRequest(
+        ccnl_id="trasporto-ferroviario-agens",
+        level_code="D1",
+        employer=EmployerProfile(
+            headcount=Headcount(100), solidarity_fund_covered=covered
+        ),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        contract_type=contract,
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    fund = covered_fund(ctx)
+    issue = solidarity_coverage_issue(ctx)
+
+    if covered:
+        assert fund is not None
+        assert fund is ctx.contract.ccnl.parameters.solidarity_fund
+    else:
+        assert fund is None
+    if blocked:
+        assert issue is not None
+        assert (issue.code, issue.fact, issue.blocks) == (
+            "missing_fact",
+            "solidarity_fund_covered",
+            True,
+        )
+        assert "its ordinary contribution is withheld" in issue.message
+    else:
+        assert issue is None

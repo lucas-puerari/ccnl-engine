@@ -13,6 +13,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
@@ -91,6 +93,34 @@ def test_the_extra_month_holds_the_deferred_averages() -> None:
         "supplementary_average": (Decimal(100), True),
         "thirteenth_presence_average": (Decimal(40), False),
     }
+
+
+@pytest.mark.parametrize(
+    ("bucket", "average", "amount"),
+    [
+        (LeaveBucket.FERIE, "216.25", 50),
+        (LeaveBucket.ROL, "173", 5),
+        (LeaveBucket.FERIE, "0", 0),
+    ],
+)
+def test_rubber_shift_average_pays_the_stated_ferie_or_rol(
+    bucket: LeaveBucket, average: str, amount: int
+) -> None:
+    """Art. 14: five ferie days use /21.625; five ROL hours use /173."""
+    slug = "gomma-plastica-federazione-gomma-plastica"
+    ccnl = load_ccnl(slug)
+    request = _request(
+        slug,
+        "I",
+        shift_premium_average=Decimal(average),
+        events=(LeaveTakenEvent(_DAY, bucket, Decimal(5)),),
+    )
+
+    found = absence_pay(_CHAIN, ccnl, request, _END, _CHAIN, bundled_repository())
+
+    assert {a.code: value for a, value in found.allowances} == (
+        {"shift_premium_average": Decimal(amount)} if amount else {}
+    )
 
 
 def test_the_ferie_hold_the_deferred_supplementary_work() -> None:

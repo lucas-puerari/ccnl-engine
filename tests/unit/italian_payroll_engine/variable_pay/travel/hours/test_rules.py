@@ -190,6 +190,82 @@ def test_the_whole_pay_span_requires_travel_hours_within_work() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("at_work", "expected"), [(4, 30), (5, 30), (6, 25), (7, 20), (8, 15), (9, 15)]
+)
+def test_the_first_eight_hours_are_used_up_inside_work_first(
+    at_work: int, expected: int
+) -> None:
+    """Art. 35: 1,733.30 / 173.33 = 10; half after the first eight travel hours."""
+    ccnl = load_ccnl("aziende-termali-federterme")
+    terms = TravelTerms(
+        present(ccnl.work_rules).travel_allowance,
+        "ccnl/aziende-termali-federterme",
+        hourly=HourlyTerms(
+            ccnl=ccnl,
+            chain=MonthlyPayChain(Decimal("1733.30"), _NONE, ()),
+            level_code="5",
+        ),
+    )
+    trip = _event(
+        days=2, travel_hours=Decimal(3), travel_hours_at_work=Decimal(at_work)
+    )
+
+    daily = travel_hours_pay(trip, terms, _NONE)
+
+    assert daily == Decimal(expected)
+    assert travel_wage(trip, terms, daily) == Decimal(2 * expected)
+    assert (
+        travel_hours_pay(
+            _event(
+                outside_municipality=False,
+                travel_hours=Decimal(3),
+                travel_hours_at_work=Decimal(at_work),
+            ),
+            terms,
+            _NONE,
+        )
+        == 0
+    )
+
+
+@pytest.mark.parametrize(("daily", "pay"), [("0", "10"), ("0.01", "0")])
+def test_a_daily_allowance_absorbs_travel_only_when_positive(
+    daily: str, pay: str
+) -> None:
+    """Where the clause absorbs hours, two hours at 50% of 10 pay only on their own."""
+    rules = CcnlTravelAllowance(
+        travel_hours_share=Decimal("0.5"), travel_hours_absorbed=True
+    )
+    terms = TravelTerms(
+        rules,
+        "x",
+        hourly=HourlyTerms(
+            ccnl=_CCNL, chain=MonthlyPayChain(Decimal(1730), _NONE, ()), level_code="C3"
+        ),
+    )
+
+    assert travel_hours_pay(
+        _event(travel_hours=Decimal(2)), terms, Decimal(daily)
+    ) == Decimal(pay)
+    assert travel_wage(_event(), terms, Decimal(pay)) == 0
+
+
+def test_an_untiered_allowance_does_not_hide_unstated_hours() -> None:
+    """Without an exclusion tier, the notice asks even a quadro for the hours."""
+    terms = TravelTerms(
+        CcnlTravelAllowance(travel_hours_share=Decimal("0.5")),
+        "x",
+        category=WorkerCategory.QUADRO,
+    )
+
+    (issue,) = unstated_hours(_event(), terms, Decimal(40))
+
+    assert (issue.code, issue.blocks) == (TRAVEL_HOURS_UNSTATED, False)
+    assert "50%" in issue.message
+    assert "TravelAllowanceEvent.travel_hours, 0 for none" in issue.message
+
+
 def test_the_notice_of_unstated_hours_is_about_the_allowance() -> None:
     """The allowance is paid, the hours may be missing."""
     (issue,) = unstated_hours(_event(), _terms(), Decimal(40))

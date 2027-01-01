@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.context.models import EffectiveDateContext
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.allocation.services import _process_events
@@ -25,10 +26,12 @@ from italian_payroll_engine.event.facade import TravelAllowanceEvent
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.travel.handlers import (
     TravelAllowanceAssessment,
+    _daily_amount,
 )
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import discounted_daily
@@ -86,6 +89,56 @@ def test_exempt_part(changes: dict[str, object], exempt: str, reason: str) -> No
     assert assessment.exempt == Decimal(exempt)
     assert assessment.taxable == Decimal("180.00") - Decimal(exempt)
     assert assessment.reason_code == reason
+
+
+def test_idle_days_keep_their_own_decision_reason() -> None:
+    """Two idle days at 25 are taxable in full, with their own reason."""
+    event = _trip(
+        days=2, outside_municipality=False, not_travelled=True, daily_amount=Decimal(25)
+    )
+
+    decision = TravelAllowanceAssessment(event, _RULES, 2026).decision()
+
+    assert (decision.reason_code, decision.amount) == ("not_travelled", Decimal(50))
+    assert decision.inputs["exempt_amount"] == 0
+
+
+@pytest.mark.parametrize(
+    ("hours", "amount"),
+    [("5.99", 0), ("6", 0), ("6.01", 10), ("23.99", 10), ("24", 15)],
+)
+def test_fiavet_prices_the_daily_share_at_its_two_limits(
+    hours: str, amount: int
+) -> None:
+    """Art. 184: zero through 6h, 10% of 2,600 / 26 below 24h, then 15%."""
+    rules = present(load_ccnl("agenzie-viaggio-fiavet").work_rules).travel_allowance
+    terms = TravelTerms(rules, "ccnl/agenzie-viaggio-fiavet", monthly_pay=Decimal(2600))
+    trip = _trip(daily_amount=None, hours_away=Decimal(hours))
+
+    assert _daily_amount(trip, terms) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("hours", "share"),
+    [
+        ("5.99", "0"),
+        ("6", "0.20"),
+        ("6.01", "0.20"),
+        ("11.99", "0.20"),
+        ("12", "0.20"),
+        ("12.01", "0.40"),
+        ("23.99", "0.40"),
+        ("24", "0.40"),
+        ("24.01", "0.60"),
+    ],
+)
+def test_fiori_bands_multiply_the_monthly_pay_over_26(hours: str, share: str) -> None:
+    """Art. 39(d): the percentage changes at 6h and only after 12h and 24h."""
+    rules = present(load_ccnl("fiori-recisi-ancef").work_rules).travel_allowance
+    terms = TravelTerms(rules, "ccnl/fiori-recisi-ancef", monthly_pay=Decimal(1950))
+    trip = _trip(daily_amount=None, mission_hours=Decimal(hours))
+
+    assert _daily_amount(trip, terms) == Decimal(75) * Decimal(share)
 
 
 def test_caps_come_from_the_lire_amounts() -> None:

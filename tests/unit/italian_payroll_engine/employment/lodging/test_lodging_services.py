@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.lodging.inputs import (
@@ -60,16 +62,19 @@ def test_a_lodging_taken_on_the_last_day_is_one_day_of_the_month() -> None:
     assert lodged_share(lodging, date(2026, 3, 15), None) == Decimal(1) / Decimal(31)
 
 
-def test_the_days_after_the_exit_are_not_days_in_the_lodging() -> None:
-    """Employed from 10 to 20 March, lodged from the 17th: 4 days of 11."""
+@pytest.mark.parametrize(("start", "days"), [(17, 4), (19, 2), (20, 1), (21, 0)])
+def test_the_days_after_the_exit_are_not_days_in_the_lodging(
+    start: int, days: int
+) -> None:
+    """Employed 10-20 March: lodging after the 20th covers none of the 11 days."""
     lodging = ServiceLodging(
-        heating=LodgingHeating.CENTRAL, lodging_from=date(2026, 3, 17)
+        heating=LodgingHeating.CENTRAL, lodging_from=date(2026, 3, start)
     )
     employment = EmploymentPeriod(date(2026, 3, 10), date(2026, 3, 20))
 
     share = lodged_share(lodging, date(2026, 3, 1), employment)
 
-    assert share == Decimal(4) / Decimal(11)
+    assert share == Decimal(days) / Decimal(11)
 
 
 def test_a_central_heating_is_never_a_heating_substitute() -> None:

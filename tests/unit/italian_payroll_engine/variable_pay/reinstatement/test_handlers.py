@@ -256,6 +256,57 @@ def test_what_was_paid_is_taken_off_the_month() -> None:
     ]
 
 
+def test_an_unpriced_month_is_omitted_but_a_later_month_is_paid() -> None:
+    """The controlled table starts in January 2020; only January earns 1,000."""
+    effect = _handle_reinstatement(
+        _span(date(2019, 12, 1), date(2020, 1, 31)), _terms_context("1000")
+    )
+
+    assert _restored(effect) == [Decimal(1000)]
+    (arrear,) = effect.apart_arrears
+    assert arrear.decision.inputs["reference_period"] == "2020-01"
+    (issue,) = (i for i in effect.issues if i.code == "reinstatement_table_unknown")
+    assert issue.blocks is False
+    assert issue.message.endswith(
+        "no salary table for 2019-12; this month is not priced"
+    )
+
+
+def test_an_unknown_offset_withholds_an_otherwise_priced_month() -> None:
+    """January has a known 1,000 salary, but the prior payment must be stated."""
+    event = replace(_span(date(2026, 1, 1), date(2026, 1, 31)), already_paid=None)
+
+    effect = _handle_reinstatement(event, _terms_context("1000"))
+
+    assert _restored(effect) == []
+    assert not effect.apart_arrears
+    (issue,) = effect.issues
+    assert (issue.code, issue.blocks) == ("reinstatement_paid_unknown", False)
+    assert issue.message.endswith(
+        "state already_paid for the span before backpay can be settled"
+    )
+
+
+def test_prior_months_carry_the_same_deduction_group() -> None:
+    """Two prior months at 1,000 each share one pool of 120 in unused deductions."""
+    event = replace(
+        _span(date(2025, 11, 1), date(2025, 12, 31)),
+        separate_tax_rate=Decimal("0.23"),
+        unused_deductions=Decimal(120),
+    )
+
+    effect = _handle_reinstatement(event, _terms_context("1000"))
+
+    assert _restored(effect) == [Decimal(1000), Decimal(1000)]
+    assert [
+        (a.decision.inputs["reference_period"], a.deduction_group, a.unused_deductions)
+        for a in effect.apart_arrears
+    ] == [
+        ("2025-11", "back", Decimal(120)),
+        ("2025-12", "back", Decimal(120)),
+    ]
+
+
 def test_the_accounting_of_each_month_adds_up() -> None:
     """Two months of 2025 are taxed apart, two of 2026 with the pay of the year."""
     effect = _handle_reinstatement(

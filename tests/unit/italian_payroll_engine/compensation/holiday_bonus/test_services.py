@@ -29,6 +29,7 @@ from italian_payroll_engine.compensation.holiday_bonus.services import (
     pays_month,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -38,12 +39,14 @@ from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
 from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 
@@ -222,6 +225,25 @@ def test_which_run_pays_the_month(
 ) -> None:
     """The termination run pays only if regular payroll has not closed it."""
     assert pays_month(_context(7, None, None, kind, closed=closed)) is expected
+
+
+def test_the_payment_months_extra_run_does_not_pay_the_holiday_bonus() -> None:
+    """Ceramica's July gratifica belongs to the ordinary run, not the extra month."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 7),
+        payment_date=date(2026, 7, 27),
+        run=PayrollRun.thirteenth(2026, 7),
+        ccnl_id="ceramica-industria-confindustria",
+        level_code="C1",
+        employment_period=EmploymentPeriod(date(2000, 1, 1)),
+        category=WorkerCategory.OPERAIO,
+    )
+    ctx = build_context(request, BundledKnowledgeRepository(), bundled_policies())
+
+    found = holiday_bonus(ctx)
+
+    assert found == HolidayBonusSettlement()
 
 
 @pytest.mark.parametrize(

@@ -7,7 +7,8 @@ L. 260/1949 art. 5 pays it for 25 April, 1 May and 2 June; a CCNL clause
 
 from __future__ import annotations
 
-from decimal import Decimal
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
@@ -17,8 +18,16 @@ from italian_payroll_engine.compensation.sunday_holiday.rules import divisor as 
 from italian_payroll_engine.compensation.sunday_holiday.services import (
     _QUOTA_NOTICE,
     SundayHoliday,
+    sunday_holiday,
 )
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 
 @pytest.mark.parametrize(
@@ -123,3 +132,123 @@ def test_the_clause_divisor_prevails() -> None:
         update={"sunday_holidays": clause.model_copy(update={"divisor": None})}
     )
     assert _divisor(without, without.sunday_holidays) is None
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "owed"),
+    [
+        (3, None, True),
+        (4, None, True),
+        (5, None, False),
+        (1, 3, False),
+        (1, 4, True),
+        (1, 5, True),
+    ],
+)
+def test_funivie_requires_service_on_november_fourth(
+    start: int, end: int | None, *, owed: bool
+) -> None:
+    """The November quota is 1/26 of 1,504.59 + 517.73 if employed on day 4."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 11),
+        payment_date=date(2026, 11, 27),
+        ccnl_id="funivie-anef",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(
+            date(2026, 11, start), None if end is None else date(2026, 11, end)
+        ),
+    )
+
+    found = sunday_holiday(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+
+    quota = (Decimal("2022.32") / 26).quantize(Decimal("0.01"))
+    assert [
+        i.amount for i in found.items if i.item_id.startswith("ex_november_fourth_")
+    ] == ([quota] if owed else [])
+    assert found.issues == ()
+
+
+def test_a_part_year_without_a_service_clause_keeps_the_full_november_quota() -> None:
+    """Ceramica pays 8/173 of 1,919.29 + 160.46 in August and flags uncertainty."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 8),
+        payment_date=date(2026, 8, 27),
+        ccnl_id="ceramica-industria-confindustria",
+        level_code="D1",
+        employment_period=EmploymentPeriod(date(2026, 7, 1)),
+    )
+
+    found = sunday_holiday(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+
+    (item,) = (i for i in found.items if i.item_id.startswith("ex_november_fourth_"))
+    assert item.amount == (Decimal("2079.75") * 8 / 173).quantize(Decimal("0.01"))
+    (issue,) = found.issues
+    assert (issue.code, issue.blocks) == ("ex_november_fourth_full_quota", False)
+    assert "Check whether the quota should be prorated" in issue.message
+
+
+def test_bcc_pays_the_daily_quota_from_annual_pay() -> None:
+    """Art. 114: one day at 90.66% of 13/12 of level 3AP1 pay over 21.5."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2027, 4),
+        payment_date=date(2027, 4, 27),
+        ccnl_id="bcc-credito-cooperativo",
+        level_code="3AP1",
+    )
+
+    found = sunday_holiday(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+
+    (item,) = found.items
+    (decision,) = found.decisions
+    assert item.amount == (
+        Decimal("2742.34") * 13 / 12 * Decimal("0.9066") / Decimal("21.5")
+    ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    assert decision.inputs["days"] == "2027-04-25"
+    assert decision.inputs["yearly_payments"] == 13
+    assert decision.inputs["annual_share"] == Decimal("0.9066")
+    assert found.issues == ()
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, None])
+def test_the_category_selects_an_hourly_quota_or_an_unresolved_notice(
+    category: WorkerCategory | None,
+) -> None:
+    """Metalmeccanico artigiano: each November holiday pays 40/6 hours to operai."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(10)),
+        period_id=PeriodId(2026, 11),
+        payment_date=date(2026, 11, 27),
+        ccnl_id="metalmeccanico-artigianato",
+        level_code="4",
+        category=category,
+    )
+
+    found = sunday_holiday(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+
+    (decision,) = found.decisions
+    assert decision.inputs["days"] == "2026-11-01,2026-11-01"
+    if category is None:
+        assert found.items == ()
+        assert (decision.reason_code, decision.amount) == ("not_paid", Decimal(0))
+        (issue,) = found.issues
+        assert (issue.code, issue.blocks) == ("sunday_holiday_quota_unresolved", False)
+    else:
+        (item,) = found.items
+        assert item.quantity == 2
+        assert item.amount == (Decimal("1676.98") * 2 * 40 / 6 / 173).quantize(
+            Decimal("0.01")
+        )
+        assert decision.reason_code == "ccnl_clause"
+        assert found.issues == ()

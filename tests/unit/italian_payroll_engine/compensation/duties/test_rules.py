@@ -23,11 +23,13 @@ from italian_payroll_engine.compensation.duties.rules import (
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
 from italian_payroll_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     HigherDuties,
     SeniorityFact,
+    SeniorityPromotion,
     SenioritySource,
     WeeklyHours,
 )
@@ -387,3 +389,118 @@ def test_a_worker_since_promoted_to_the_replaced_level_retains_nothing(
     paid = MonthlyPayChain(Decimal(2000), Decimal(0), ())
 
     assert with_duties(paid, request, retention_agreement, date(2026, 3, 1)) is paid
+
+
+def test_a_promotion_and_a_later_assignment_share_the_month() -> None:
+    """The dated promotion survives the insertion of the assignment stretch."""
+    seniority = SeniorityFact(
+        0,
+        date(2026, 3, 1),
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2026, 3, 12), "6"),
+    )
+    request = _request(
+        HigherDuties("4", date(2026, 3, 20)), level_code="5", seniority=seniority
+    )
+
+    split, change = split_month(request, _CCNL, RunKind.REGULAR)
+
+    assert [(s.starts_on, s.level_code) for s in split.month_segments] == [
+        (date(2026, 3, 1), "6"),
+        (date(2026, 3, 12), "5"),
+        (date(2026, 3, 20), "5"),
+    ]
+    assert change is None
+
+
+@pytest.mark.parametrize(
+    ("paid", "gap"), [("2065.17", "0.01"), ("2065.18", "0"), ("2065.19", "0")]
+)
+def test_only_a_positive_shortfall_below_the_full_time_minimum_is_added(
+    paid: str, gap: str
+) -> None:
+    """At full time the March level 5 minimum is 2,065.18, not half of it."""
+    day = date(2026, 3, 1)
+    request = _request(
+        HigherDuties("5", day),
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    full = MonthlyPayChain(Decimal(paid), Decimal(0), ())
+
+    found = with_duties(full, request, _CCNL, day, part_time=False)
+
+    if Decimal(gap):
+        ((line, amount),) = found.allowances
+        assert (line.code, amount) == ("HIGHER_DUTIES", Decimal(gap))
+    else:
+        assert found is full
+
+
+@pytest.mark.parametrize(
+    ("agreement", "own", "higher", "facts", "error", "field", "words"),
+    [
+        (
+            _ID,
+            "6",
+            "5",
+            {
+                "contract_type": Apprentice(
+                    months_elapsed=5, track="professionalizzante_36"
+                )
+            },
+            InvalidInputError,
+            "Employment.higher_duties",
+            "an apprentice is paid by the level of the training",
+        ),
+        (_ID, "6", "ZZ", {}, UnknownLevelError, "ZZ", _ID),
+    ],
+)
+def test_an_assignment_without_an_eligible_worker_or_level_is_refused(
+    agreement: str,
+    own: str,
+    higher: str,
+    facts: dict[str, object],
+    error: type[InvalidInputError | UnknownLevelError],
+    field: str,
+    words: str,
+) -> None:
+    """Training pay is separate, and an unknown higher minimum cannot be priced."""
+    day = date(2026, 3, 1)
+    request = _request(
+        HigherDuties(higher, day), ccnl_id=agreement, level_code=own, **facts
+    )
+    paid = MonthlyPayChain(Decimal(900), Decimal(0), ())
+
+    with pytest.raises(error) as caught:
+        with_duties(paid, request, _CCNL, day)
+
+    found = caught.value
+    if isinstance(found, UnknownLevelError):
+        assert (found.level_code, found.ccnl_id) == (field, words)
+        assert field in str(found)
+        assert words in str(found)
+    else:
+        assert isinstance(found, InvalidInputError)
+        assert found.field == field
+        assert str(found) == f"{field}: {words}"
+
+
+@pytest.mark.parametrize(("replacement", "gap"), [(True, "0"), (False, "35.32")])
+def test_reggenza_does_not_pay_a_replacement(*, replacement: bool, gap: str) -> None:
+    """Level 110 pays 1,367.15 against 1,288.97 plus 42.86, only for reggenza."""
+    agreement = "autoferrotranvieri-internavigatori"
+    day = date(2026, 3, 1)
+    request = _request(
+        HigherDuties("110", day, replaces_absent=replacement),
+        ccnl_id=agreement,
+        level_code="100",
+        category=WorkerCategory.OPERAIO,
+    )
+    paid = MonthlyPayChain(Decimal("1331.83"), Decimal(0), ())
+    ccnl = bundled_repository().load_ccnl(agreement)
+
+    found = with_duties(paid, request, ccnl, day)
+
+    assert found.allowances_total == Decimal(gap)
+    assert (found is paid) is replacement

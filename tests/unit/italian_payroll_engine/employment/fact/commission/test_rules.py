@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
@@ -12,15 +13,25 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.commission.rules import (
+    _of_event,
     _tfr_issue,
+    _windows,
     commission_issues,
 )
+from italian_payroll_engine.events import (
+    LeaveTakenEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
 from italian_payroll_engine.inputs import CommissionFacts, EmploymentPeriod
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
+from italian_payroll_engine.variable_pay.commission.window.rules import Window
 from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commercio_commission_averages_text as text,
 )
@@ -110,3 +121,38 @@ def test_a_sickness_that_only_the_tfr_reads_asks_the_average() -> None:
     (issue,) = commission_issues(ctx)
 
     assert (issue.capability, issue.fact) == ("tfr", "twelve_month_average")
+
+
+@pytest.mark.parametrize(
+    ("event", "window"),
+    [
+        (LeaveTakenEvent(_NIGHT, LeaveBucket.FERIE, Decimal(1)), Window.LEAVE),
+        (LeaveTakenEvent(_NIGHT, LeaveBucket.ROL, Decimal(1)), Window.OTHER),
+        (NoticeIndemnityEvent(_NIGHT), Window.NOTICE),
+        (OvertimeEvent(_NIGHT, Decimal(1)), Window.OVERTIME),
+        (OvertimeEvent(_NIGHT, Decimal(1), hourly_rate=Decimal(12)), None),
+        (NightShiftEvent(_NIGHT, hours=Decimal(1)), Window.OVERTIME),
+        (NightShiftEvent(_NIGHT, supplement_amount=Decimal(12)), None),
+    ],
+)
+def test_only_the_unpriced_institute_selects_its_commission_window(
+    event: object, window: Window | None
+) -> None:
+    """Ferie, residual leave, notice and unpriced premiums use distinct windows."""
+    assert _of_event(event) is window
+
+
+def test_termination_also_checks_leave_for_an_ordinary_worker() -> None:
+    """Termination reads leave but requires no fact of a non-commissioned worker."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 31),
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        employment_period=EmploymentPeriod(date(2026, 3, 1), date(2026, 3, 31)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert tuple(_windows(ctx))[-2:] == (Window.LEAVE, Window.OTHER)
+    assert commission_issues(ctx) == ()

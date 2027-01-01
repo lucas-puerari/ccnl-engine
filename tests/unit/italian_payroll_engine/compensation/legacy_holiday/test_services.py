@@ -44,9 +44,10 @@ from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
 from italian_payroll_engine.pay_item.treatment.models import EventTreatment
+from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.period.services import bundled_policies
-from italian_payroll_engine.run.types import RunKind
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId, RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.legacy_holiday.models import (
@@ -311,3 +312,112 @@ def test_no_monthly_legacy_settlement_without_rules_or_on_an_extra_run(
     else:
         raw.contract.ccnl = ctx.contract.ccnl.model_copy(update={"work_rules": None})
     assert legacy_holiday_payment(ctx) == ()
+
+
+def _confapi(
+    month: int,
+    roles: frozenset[str] | None,
+    *,
+    patron: str | None = None,
+    offset: Decimal | None = Decimal(0),
+    hourly_extra: Decimal | None = None,
+) -> RunContext:
+    """Use a level 5 Confapi worker eligible by hire date for both old clauses.
+
+    Returns:
+        The run context supplying the real pay chain and holiday information.
+    """
+    return build_context(
+        PeriodCalculationRequest(
+            ccnl_id="metalmeccanico-confapi",
+            level_code="5",
+            period_id=PeriodId(2026, month),
+            payment_date=date(2026, month, 27),
+            employment_period=EmploymentPeriod(date(2008, 12, 31)),
+            roles=roles,
+            employer=EmployerProfile(headcount=Headcount(20), patron_saint_day=patron),
+            holiday_company_offset=offset,
+            hourly_pay_elements=hourly_extra,
+        ),
+        bundled_repository(),
+        bundled_policies(),
+    )
+
+
+@pytest.mark.parametrize(
+    ("month", "patron", "expected"),
+    [
+        (2, "02-28", 0),
+        (1, "01-06", 2),
+        (1, "01-07", 3),
+    ],
+)
+def test_a_patron_counts_only_on_a_distinct_calendar_workday(
+    month: int,
+    patron: str,
+    expected: int,
+) -> None:
+    """A Saturday patron adds nothing; one on Epiphany does not count twice."""
+    ctx = _confapi(month, frozenset({"former_legal_operaio"}), patron=patron)
+    assert _holiday_count(ctx) == expected
+
+
+@pytest.mark.parametrize(
+    ("offset", "amount"),
+    [
+        (None, "21.00"),
+        (Decimal(0), "21.00"),
+        (Decimal(20), "1.00"),
+        (Decimal(21), "0"),
+        (Decimal(22), "0"),
+    ],
+)
+def test_the_company_offset_absorbs_only_the_actual_holiday_amount(
+    offset: Decimal | None,
+    amount: str,
+) -> None:
+    """Art. 32: the May 1 quota of €17.00 gains €4 from €3/hour x 80 min."""
+    ctx = _confapi(
+        5, frozenset({"former_legal_operaio"}), offset=offset, hourly_extra=Decimal(3)
+    )
+    holiday, annual = legacy_holiday_payment(ctx)
+    assert not annual.items
+    assert holiday.inps_base == Decimal(amount)
+    assert holiday.irpef_base == Decimal(amount)
+    if Decimal(amount):
+        (item,) = holiday.items
+        assert (item.quantity, item.amount) == (Decimal(1), Decimal(amount))
+    else:
+        assert not holiday.items
+        assert not holiday.entries
+    if offset is None:
+        (notice,) = holiday.issues
+        assert notice.code == "legacy_holiday_company_offset_unstated"
+        assert notice.fact == "holiday_company_offset"
+        assert not notice.blocks
+    else:
+        assert not holiday.issues
+
+
+def test_the_december_annual_payment_has_its_own_role_question() -> None:
+    """Art. 38 asks whether the worker belongs to the old cohort."""
+    ctx = _confapi(12, None)
+    _, annual = legacy_holiday_payment(ctx)
+    assert not annual.items
+    (issue,) = annual.issues
+    assert issue.code == "legacy_holiday_roles_unknown"
+    assert issue.fact == "roles"
+    assert issue.blocks
+    assert "the amount is left out" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("month", "role"), [(2, "former_legal_operaio"), (5, "former_part_one_2008")]
+)
+def test_art_32_needs_both_an_eligible_day_and_its_own_role(
+    month: int, role: str
+) -> None:
+    """A holiday-free month and the different Part One cohort both pay zero."""
+    holiday, _ = legacy_holiday_payment(_confapi(month, frozenset({role})))
+    assert not holiday.items
+    assert not holiday.issues

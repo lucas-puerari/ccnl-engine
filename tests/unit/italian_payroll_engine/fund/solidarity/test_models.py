@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.contribution.rate.models import ApprenticeRates, InpsRates
 from italian_payroll_engine.fund.solidarity.models import (
     SolidarityFund,
@@ -28,6 +29,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.sector.loaders import load_year_rules
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sector.models import YearRules
@@ -148,6 +150,32 @@ def test_the_tier_replaces_the_wage_integration_shares() -> None:
     assert swapped.apprentice is not None
     assert swapped.apprentice.employer_rate_after == Decimal("0.1227667")
     assert swapped.apprentice.employee_rate == Decimal("0.0617333")
+
+
+def test_an_uncovered_worker_pays_neither_the_old_shares_nor_the_new_tier() -> None:
+    """Employer leaves FIS/CIGS for the fund, but an excluded worker pays neither."""
+    rules = load_year_rules(2026, TaxSector.TERZIARIO, 60)
+    before = rules.inps
+    assert before is not None
+    assert before.wage_integration_employer_rate > 0
+    assert before.wage_integration_employee_rate > 0
+
+    after = with_solidarity_tiers(rules, _FUND, 60, covered=False).inps
+
+    assert after is not None
+    assert (
+        after.wage_integration_employer_rate
+        == after.wage_integration_employee_rate
+        == 0
+    )
+    assert (
+        after.employer_rate
+        == before.employer_rate - before.wage_integration_employer_rate
+    )
+    assert (
+        after.employee_rate
+        == before.employee_rate - before.wage_integration_employee_rate
+    )
 
 
 def test_rules_without_apprentice_rates_keep_none() -> None:
