@@ -7,6 +7,7 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.employment.category.models import (
     QUADRO_ROLE,
+    parse_worker_category,
     roles_with_category,
     stated_category,
 )
@@ -82,3 +83,16 @@ def test_the_employment_checks_it() -> None:
             category="impiegato",  # type: ignore[arg-type]
             roles=frozenset({QUADRO_ROLE}),
         )
+
+
+def test_an_unknown_category_is_refused_with_the_accepted_ones() -> None:
+    """The four categories of art. 2095 c.c. are what a caller may state."""
+    with pytest.raises(InvalidInputError) as error:
+        parse_worker_category("apprendista")
+
+    assert error.value.field == "Employment.category"
+    assert error.value.feature == "worker_category"
+    assert str(error.value).startswith(
+        "unknown worker category 'apprendista'; expected one of "
+        "'operaio', 'impiegato', 'quadro', 'dirigente'"
+    )
