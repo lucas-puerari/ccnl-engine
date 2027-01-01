@@ -63,18 +63,18 @@ jobs:
         run: uv run python scripts/quality/mutation/lines.py coverage.json
 
   # The whole campaign takes longer than the six hours a job may run: the
-  # mutants are dealt in turn among forty shards, then one job puts their
+  # mutants are dealt in turn among sixty shards, then one job puts their
   # results together, refuses a mutant that did not run exactly once, and
   # scores every module.
   mutation:
-    name: Mutation campaign (shard ${{ matrix.shard }}/40)
+    name: Mutation campaign (shard ${{ matrix.shard }}/60)
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -97,7 +97,7 @@ jobs:
 
       - name: Run the mutants of the shard
         env:
-          SHARD: ${{ matrix.shard }}/40
+          SHARD: ${{ matrix.shard }}/60
         run: |
           GLOBS=$(uv run python scripts/quality/mutation/check.py \
             --shard "$SHARD" --print-globs)
@@ -108,7 +108,7 @@ jobs:
 
       - name: Gather the results of its modules
         env:
-          SHARD: ${{ matrix.shard }}/40
+          SHARD: ${{ matrix.shard }}/60
         run: |
           META=$(uv run python scripts/quality/mutation/check.py \
             --shard "$SHARD" --print-meta)
