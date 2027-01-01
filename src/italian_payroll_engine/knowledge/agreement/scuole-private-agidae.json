@@ -2379,7 +2379,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "ba7665d4ef4460f4a462e1d62a90c1e495e7d600a7d14fb27a4b9760233a12e5",
+    "source_hash": "08fdb3343309f26a101e803bbc6bd08a17701a5e7c33158b7d06ec0e248e55bf",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3084,7 +3084,29 @@
           "seniority_months_from": 0,
           "comporto_months": 6
         }
-      ]
+      ],
+      "prior_net_pay_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "agidae-ccnl-2024-07-03",
+            "title": "CCNL 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+            "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+          },
+          "page": "37",
+          "section": "Art. 62(B)(1)",
+          "quote": "il periodo di malattia o infortunio il 100% della normale retribuzione mensile netta del mese precedente la"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:38:01+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "Use the certified normal net salary of the month before illness as the employer comparator, prior to income tax, prorated on the payable units. Keep the current earnings deduction and INPS basis independent. When unstated retain the ordinary current-pay calculation with a notice. The standard calendar-year bank and the existing INPS statutory restart still run. Declared: Art. 62(B)(1) delegates rare linked or cross-year attribution to INPS; a distinct authoritative instruction mapping these statutory outcomes to the employer bank was NOT FOUND. Do not shift employer days across years without that instruction."
+      }
     },
     "parental_hourly": {
       "provenance": {

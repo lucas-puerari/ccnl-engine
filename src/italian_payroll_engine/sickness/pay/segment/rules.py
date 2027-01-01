@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -88,6 +89,7 @@ def _segment_pay(
     )
     if excluded or segment.kind is SickDayKind.BEYOND_COMPORTO:
         return advanced, _ZERO, _ZERO
+    rules = _inpatient_basis(rules, segment)
     # The integration is measured before a reduction it does not make up.
     offset = _ZERO if segment.lost else rounding
     segment = before_reduction(segment)
@@ -113,6 +115,21 @@ def _segment_pay(
         offset = share if gross else share * counted / factor
         integration = limited_top_up(integration, worker, offset, factor)
     return advanced, integration, _ZERO
+
+
+def _inpatient_basis(
+    rules: tuple[SickPayRules, SicknessTerms], segment: SickDaySegment
+) -> tuple[SickPayRules, SicknessTerms]:
+    """Use the net wage rules only on an inpatient segment that selects them.
+
+    Returns:
+        The segment's pricing rules and the unchanged run terms.
+    """
+    if not segment.inpatient_net:
+        return rules
+    pay, terms = rules
+    net = pay.ccnl.model_copy(update={"net_basis": True})
+    return replace(pay, ccnl=net), terms
 
 
 def _gross_target(segment: SickDaySegment, rules: SickPayRules) -> bool:

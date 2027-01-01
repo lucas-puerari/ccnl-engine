@@ -127,7 +127,8 @@ def advance_line(
     paid = (last - timedelta(days=n) for n in range(pay.days))
     days = sum(rules is None or _reached(rules, injury_on, day) for day in paid)
     amount = advanced_amount(pay, advanced=advanced)
-    return "inail", amount, "work_injury_item", Decimal(days)
+    code = "inail" if rules is None else rules.insurer_code
+    return code, amount, "work_injury_item", Decimal(days)
 
 
 def payer_inputs(pay: InsuredPay, *, advanced: bool) -> dict[str, str | Decimal]:

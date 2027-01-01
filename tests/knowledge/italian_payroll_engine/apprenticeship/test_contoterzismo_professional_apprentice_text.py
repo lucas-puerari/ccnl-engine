@@ -64,3 +64,7 @@ def test_the_national_pay_schedule(level: str, months: int, gross: str) -> None:
         )
     )
     assert result.period_gross == Decimal(gross)
+    destination = Decimal(
+        {"2": "2150.35", "3": "1974.03", "4": "1793.53", "5": "1689.28"}[level]
+    )
+    assert result.period_gross >= destination * Decimal("0.70")

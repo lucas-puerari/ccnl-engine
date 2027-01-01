@@ -151,7 +151,10 @@ class InjuryRules(BaseModel):
             months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
         direct_fund_offset: Limits when a fund pays part of the top-up directly.
-        advanced: Whether the employer advances the INAIL indemnity on the
+        insurer_code: Insurer whose advance is identified on the payslip.
+        insurer_net_basis: Whether to deduct employee contributions from the
+            insurer's ordinary basis and gross up the employer's average top-up.
+        advanced: Whether the employer advances the injury indemnity on the
             payslip (and claims it back from INAIL).
         advanced_from: First day of an injury it advances (Portieri art. 112 c. 2:
             "Dagli infortuni verificatisi a partire dal 1° gennaio 2026").
@@ -167,6 +170,10 @@ class InjuryRules(BaseModel):
             (Telecomunicazioni art. 37: "contratto a tempo indeterminato").
         fixed_term: The days a fixed-term worker has the first band for.
         february_wage: Whether the bands are of the contractual wage of 1 February.
+        conventional_wage: Whether to use only the stated ministerial daily wage.
+        reference_wage_per_insured_day: Whether to compare the reference wage
+            with the indemnity on each insured calendar day.
+        reference_daily_wage: Resolved daily reference used for this run.
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -202,6 +209,8 @@ class InjuryRules(BaseModel):
     insurer_waiting_days: int | None = Field(default=None, ge=0)
     insurer_bands: tuple[InsurerBand, ...] = ()
     insurer_daily_divisor: int | None = Field(default=None, ge=1)
+    insurer_code: Literal["inail", "enpaia"] = "inail"
+    insurer_net_basis: bool = False
     insurer_until_months: int | None = Field(default=None, ge=1)
     extra_months_withheld: bool = False
     whole_indemnity_kept: bool = False
@@ -233,6 +242,9 @@ class InjuryRules(BaseModel):
     not_fixed_term: bool = False
     fixed_term: FixedTermInjury | None = None
     february_wage: bool = False
+    conventional_wage: bool = False
+    reference_wage_per_insured_day: bool = False
+    reference_daily_wage: Decimal | None = Field(default=None, gt=0)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

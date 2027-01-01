@@ -10,7 +10,7 @@
 | **Lavoratori** | 19.712 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 20 su 101 |
+| **Clausole con risposta** | 21 su 101 |
 
 [← Scheda del contratto](../ced-assoced.md)
 

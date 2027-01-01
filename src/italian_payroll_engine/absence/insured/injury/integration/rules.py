@@ -111,6 +111,24 @@ def tops_up(rules: InjuryRules, injury_on: date, day: date) -> bool:
     return not held or held[-1].rate > 0
 
 
+def daily_reference_top_up(
+    rules: InjuryRules, wage: Decimal, injury_on: date, shares: dict[date, Decimal]
+) -> tuple[Decimal, frozenset[date]]:
+    """Use a daily wage comparator on the calendar days the insurer pays.
+
+    Returns:
+        The sum of the positive shortfalls and the days that get a top-up.
+    """
+    bands = [(band.starts_on(injury_on), band.rate) for band in rules.integration_bands]
+    gaps: dict[date, Decimal] = {}
+    for day, share in shares.items():
+        rate = next((rate for start, rate in reversed(bands) if start <= day), _ZERO)
+        gap = rate * wage - share
+        if gap > _ZERO:
+            gaps[day] = gap
+    return money(sum(gaps.values(), _ZERO)), frozenset(gaps)
+
+
 def part_integration(
     rules: InjuryRules,
     pay: MonthPay,
@@ -131,6 +149,10 @@ def part_integration(
     Returns:
         The employer's top-up, rounded to cents, and the days it tops up.
     """
+    if rules.reference_daily_wage is not None:
+        return daily_reference_top_up(
+            rules, rules.reference_daily_wage, injury_on, shares
+        )
     target = integration_target(
         rules, pay, injury_on, *span, indemnified_pay, adjustment=adjustment
     )

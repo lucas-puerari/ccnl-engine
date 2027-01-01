@@ -15,9 +15,8 @@ oracle, 2026:
 - 12 days at home in February, a stay of days 1-5 in May: the stay is still
   integrated past the cap, day 6 at home is not.
 
-The ordinary treatment of a stay is 75% of the net pay on days 4 to 20 (art.
-145): the engine pays 100% on them, more than the clause, and the census keeps
-that row open.
+The yearly bank tests isolate counting. Payroll additionally substitutes the
+ordinary 75% net rate on hospital days 4 to 20 (Art. 145).
 """
 
 from __future__ import annotations
@@ -29,11 +28,18 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import Apprentice, Permanent
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    Permanent,
+    WorkerCategory,
+)
 from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.integration.models import SicknessRules
@@ -88,6 +94,27 @@ def test_the_apprentices_take_the_cap_the_others_do_not() -> None:
     )
     assert rules.full_pay_integration_rate == rules.carenza_integration_rate == _ONE
     assert work.sickness_rules.integration_year_days is None
+
+
+def test_inpatient_pay_uses_the_ordinary_net_band() -> None:
+    """Day four: EUR 53.57 x .75 less EUR 26.79 grossed up at apprentice IVS."""
+    first, last = date(2026, 3, 2), date(2026, 3, 5)
+    for stays, expected in (((), "26.78"), (((last, last),), "11.56")):
+        event = SicknessEpisode(
+            "episode", first, last, hospital_stays=stays, has_dependants=True
+        )
+        result = commercio_run(
+            event,
+            ccnl_id="ced-assoced",
+            level_code="4",
+            category=WorkerCategory.IMPIEGATO,
+            employment_period=EmploymentPeriod(date(2025, 9, 1)),
+            contract_type=Apprentice(
+                6, suspension_days=(), hired_on_unemployment_benefit=False
+            ),
+        )
+        assert amount(result, "_inps") == Decimal("26.79")
+        assert amount(result, "_intg") == Decimal(expected)
 
 
 def test_twelve_days_at_home_then_nothing() -> None:

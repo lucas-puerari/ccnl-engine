@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 24 marzo 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 67 |
+| **Clausole con risposta** | 19 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -116,12 +116,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
     | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 3 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Malattia | Art. 16 | non ancora calcolata |
+    | Malattia | Art. 16 | calcolata |
     | Malattia | Art. 17 | calcolata, lettura da confermare |
-    | Malattia | Art. 29 | non ancora calcolata |
+    | Malattia | Art. 29 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

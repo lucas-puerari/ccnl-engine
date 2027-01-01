@@ -605,11 +605,13 @@
         "section": "Art. 45 ter"
       },
       "discriminant": "hospital_suspends_ferie",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.absence_rules.hospital_suspends_vacation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Restore overlapping vacation for documented hospital stays; separately handle the prognosis and vacation-length conditions of Art. 45 ter."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_assipan_dated_ferie_suspends"
+      ],
+      "remediation": "Remove a dated single-day ferie debit when a reported certified inpatient stay covers that date; leave sick pay unchanged. Submit multi-day ferie as dated single-day charges for exact overlap. Declared: an aggregate LeaveTakenEvent supplies a start and quantity, not the dates charged; a non-hospital prognosis over ten days in continuous leave of at least two weeks and local improvements require the employer to confirm eligibility and report the corrected ferie dates."
     },
     {
       "id": "sickness_impiegati_over_10_years",
@@ -620,11 +622,13 @@
         "section": "Art. 45"
       },
       "discriminant": "impiegati_over_10_years",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 45",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules_by_role.mutual_sickness_uncovered",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use two calendar months full and four half only for a clerk beyond ten years without mutual-insurer economic coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_assipan_uncovered_clerk[higher]"
+      ],
+      "remediation": "Without mutual-insurer economic coverage, clerical pay is one full month then two half months up to ten years, or two full months then four half months above ten. Use the existing roles input with confirmed no coverage (mutual_sickness_uncovered). The month completing ten years takes the more favourable band. Use cumulative month equivalents of 30, 61, 91 and 183 days for pay, from each episode, with Art. 46 job protection counted separately and no ordinary supplement after these bands. Do not select this role merely because one claim was denied."
     },
     {
       "id": "sickness_impiegati_upto_10_years",
@@ -635,11 +639,13 @@
         "section": "Art. 45"
       },
       "discriminant": "impiegati_upto_10_years",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 45",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules_by_role.mutual_sickness_uncovered",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For a clerk with at most ten completed years and no mutual-insurer economic coverage, select one full calendar month then two at half."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_assipan_uncovered_clerk[lower]"
+      ],
+      "remediation": "Without mutual-insurer economic coverage, clerical pay is one full month then two half months up to ten years, or two full months then four half months above ten. Use the existing roles input with confirmed no coverage (mutual_sickness_uncovered). The month completing ten years takes the more favourable band. Use cumulative month equivalents of 30, 61, 91 and 183 days for pay, from each episode, with Art. 46 job protection counted separately and no ordinary supplement after these bands. Do not select this role merely because one claim was denied."
     },
     {
       "id": "sickness_regional_cassa_nonmember_100_percent",
@@ -650,11 +656,13 @@
         "section": "Art. 47"
       },
       "discriminant": "regional_cassa_nonmember_100_percent",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#parameters.employer_options.regional_sickness_fund",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Identify regions with a fund before applying the 100% direct target to nonmembers or assigning the member’s supplement outside payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_established_fund_nonmember"
+      ],
+      "remediation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, recheck/source.txt PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms."
     },
     {
       "id": "sickness_requested_unpaid_extension",
@@ -665,11 +673,14 @@
         "section": "Art. 46"
       },
       "discriminant": "requested_unpaid_extension",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.absence_rules.reasons",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track timely documented requests by permanent staff and preserve the job without pay for up to four artisan or six industrial months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_assipan_approved_extension[artisan]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_assipan_approved_extension[industrial]"
+      ],
+      "remediation": "Approved artisan and industrial extensions are separate named leaves with respective 4- and 6-month caps and no pay or accrual. Documented timely request and eligibility remain with the approver."
     },
     {
       "id": "sickness_waiting_days_100_percent",
@@ -680,13 +691,13 @@
         "section": "Art. 45"
       },
       "discriminant": "waiting_days_100_percent",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.normal_waiting_until_days",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_waiting_rate_for_short_and_long_illnesses"
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_assipan_waiting_pay_comparators"
       ],
-      "remediation": "The common 100% rate is tested; distinguish normal pay through day five from global pay above five and allow the applicable fund as payer."
+      "remediation": "On a waiting day for a certificate lasting up to five days keep fixed normal pay; above five include the eligible agreed pay and earned-average earnings already computed by the run, as if worked. Worker-favourable: fixed recurring allowances remain in both comparators. Art. 45 permits a cassa to pay; an actual fund agreement that assumes waiting pay is not inferred from region or membership."
     },
     {
       "id": "sickness_without_cassa_days_4_to_20",

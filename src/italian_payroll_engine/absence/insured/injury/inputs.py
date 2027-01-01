@@ -83,11 +83,11 @@ class WorkInjuryEvent:
         disease_days_before: For an occupational disease (its first
             day is ``injury_on``), the days of the earlier ones in the same
             twelve months, 0 for none; ``None`` for an injury.
-        contractual_wage_by_year: Contractual daily wage of 1 February of each
-            year of the inability, for a CCNL whose top-up is measured on it
-            (operai florovivaisti art. 62), the increments in, a part-time
-            worker's in proportion;
-            ``None`` takes the tables of that day.
+        contractual_wage_by_year: Reference daily wage for each year of the
+            inability. This is the February contractual wage where applicable,
+            or the ministerial conventional wage where required by the clause.
+        continuous_work_days_before: Certified consecutive days worked with
+            the same employer before the injury.
         top_up_days_in_year: Days of the year of the injury the CCNL has already
             topped up for earlier injuries, read for a fixed-term worker it tops
             up for some days a year (art. 62: 45); ``None`` when not stated.
@@ -97,6 +97,8 @@ class WorkInjuryEvent:
             measures its top-up on that period. Omit for current ordinary pay.
         serious_illness_kind: Certified diagnosis for a contractual comporto
             extension. This does not change the INAIL indemnity.
+        insurer_net_daily_pay: Certified event-month net daily insurer basis,
+            including daily twelfths of the additional months.
         direct_fund_payment: Confirmed direct payment with the ordinary or
             surgical limit, explicit non-payment, or unstated.
         direct_fund_days_by_year: Days already paid by the fund for other
@@ -119,6 +121,8 @@ class WorkInjuryEvent:
     prior_average_net_monthly_pay: Decimal | None = None
     direct_fund_payment: Literal["ordinary", "surgery", "none"] | None = None
     direct_fund_days_by_year: dict[int, int] | None = None
+    insurer_net_daily_pay: Decimal | None = None
+    continuous_work_days_before: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
@@ -126,10 +130,15 @@ class WorkInjuryEvent:
             "inail_ferie_pay",
             "unjustified_absence_hours_before",
             "prior_average_net_monthly_pay",
+            "insurer_net_daily_pay",
         ):
             path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
-        for name in ("disease_days_before", "top_up_days_in_year"):
+        for name in (
+            "disease_days_before",
+            "top_up_days_in_year",
+            "continuous_work_days_before",
+        ):
             path, count = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_int(count, path, feature=_INJURY, minimum=0, optional=True)
         _check_wages(self.contractual_wage_by_year)

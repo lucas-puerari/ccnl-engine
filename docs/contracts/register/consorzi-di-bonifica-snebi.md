@@ -10,7 +10,7 @@
 | **Lavoratori** | circa 4.000 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 9 su 217 |
+| **Clausole con risposta** | 12 su 217 |
 
 [← Scheda del contratto](../consorzi-di-bonifica-snebi.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 61 verified / 9 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 65 verified / 9 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -160,6 +160,8 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `B132_clerk` | B132 clerical profile | € 2,025.10 | 2026-01-01 |
+| `B128_clerk` | B128 clerical profile | € 1,963.73 | 2026-01-01 |
 | `AQ187` | AQ187 — quadro | € 2,868.89 | 2026-01-01 |
 | `AQ185` | AQ185 — quadro | € 2,838.21 | 2026-01-01 |
 | `A184` | A184 | € 2,822.87 | 2026-01-01 |
@@ -239,7 +241,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     B128 and B132 each hold two ex-classification sub-levels with the same base salary and different scatti (art. 72, CCNL 2023-2026 PDF p. 72: '4^ f.f. 1° liv. Euro 47,73 2° liv. Euro 44,44 ... 5^ f.f. 1° liv. Euro 50,05 2° liv. Euro 47,92'): B128 (ex 4ª f.f. 2° liv.) 44.44, B128_ex52 (ex 5ª f.f. 2° liv.) 47.92, B132 (ex 4ª f.f. 1° liv.) 47.73, B132_ex51 (ex 5ª f.f. 1° liv.) 50.05; the caller picks the code of the worker's former class. Source https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf sha256 558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097.
     
-    Art. 40 pays the specialized Area D worker qualifying at D116 at the rate of the D107 profile for the 12-month training term. Destinations in Areas A, B and C remain out of scope until the lower pay profiles are established.
+    Art. 40 pays the specialized Area D worker qualifying at D116 at the rate of the D107 profile for the 12-month training term. Arts. 2 and 41 support the separate Area A, B and C training profiles.
     
     SICKNESS (Art. 98, CCNL 2023-2026, PDF pp. 93-94): 'l'intera retribuzione per i primi dieci mesi di assenza e la metà di essa per i successivi cinque mesi'; 'Qualora entro tre mesi dalla fine di un periodo di malattia se ne verifichi un'altra, l'assenza relativa a quest'ultima malattia viene considerata come prosieguo della prima a tutti gli effetti.' Modelled as sickness_rules.cumulation over the chain; the 12 further unpaid months on request and the 70 days of the apprenticeship form are not modelled. Source: https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a.
     

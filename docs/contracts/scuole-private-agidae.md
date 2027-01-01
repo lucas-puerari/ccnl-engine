@@ -8,7 +8,7 @@
 | **Codice CNEL** | T241 |
 | **Ultimo rinnovo** | 19 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 14 su 98 |
+| **Clausole con risposta** | 15 su 98 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,7 +141,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Infortunio sul lavoro | Art. 63.5 | calcolata, lettura da confermare |
     | Malattia | Art. 62 A | calcolata |
-    | Malattia | Art. 62 B | calcolata, lettura da confermare |
+    | Malattia | Art. 62 B | calcolata |
     | Malattia | Art. 62 B.5 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 1 calcolata"

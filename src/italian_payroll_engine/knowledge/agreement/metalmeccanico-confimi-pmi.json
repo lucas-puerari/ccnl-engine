@@ -2773,7 +2773,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "f85efba54c45d5e4037880d4c9eea55b233ae937615de87bae36647d879e0916",
+    "source_hash": "98791e337bdc3d55025d844485d4240eb932bae3586756599a08ed8bb3f7d3e1",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3851,6 +3851,29 @@
           ],
           "long_illness_days": 91,
           "single_return_days": 61
+        },
+        "episode_window_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-confimi-meccanica-2021",
+              "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+              "kind": "associazione",
+              "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+              "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+            },
+            "page": "173",
+            "section": "Art. 48, Conservazione del posto di lavoro",
+            "quote": "precedenti ogni nuovo ultimo episodio morboso."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2021-06-07"
+          },
+          "transformation": "Anchor the three-year ordinary and prolonged job-protection window to the onset of the latest spell; its earlier episodes do not age out during that spell. The existing three routes to prolonged protection still apply."
         }
       },
       "changes": [
@@ -3961,6 +3984,29 @@
                     "effective_from": "2025-10-28"
                   }
                 }
+              },
+              "episode_window_provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-confimi-meccanica-2021",
+                    "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                    "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                  },
+                  "page": "173",
+                  "section": "Art. 48, Conservazione del posto di lavoro",
+                  "quote": "precedenti ogni nuovo ultimo episodio morboso."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2021-06-07"
+                },
+                "transformation": "Anchor the three-year ordinary and prolonged job-protection window to the onset of the latest spell; its earlier episodes do not age out during that spell. The existing three routes to prolonged protection still apply."
               }
             },
             "provenance": {
@@ -4569,6 +4615,33 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-metalmeccanico-confimi-pmi-work-injury-pay"
           }
+        }
+      },
+      "medical_permit": {
+        "integration_rate": "1",
+        "from_day": "2026-08-06",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "metalmeccanico-confimi-pmi-src-535d20c7",
+              "title": "metalmeccanico-confimi-pmi: rinnovo-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf",
+              "sha256": "535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6"
+            },
+            "page": "19",
+            "section": "Art. 48 bis",
+            "quote": "a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-08-06"
+          },
+          "transformation": "Top up the ten statutory exam and treatment hours to normal pay, including approved visits for an eligible minor child. Use the existing medical permit event and per-person hours. Art. 83 gives 6 August 2026 as the effective date; earlier hours have statutory pay alone."
         }
       }
     },

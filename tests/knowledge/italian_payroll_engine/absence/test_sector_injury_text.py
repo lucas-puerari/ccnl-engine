@@ -155,6 +155,35 @@ def test_manual_contractor_injury_stops_after_180_absence_days() -> None:
         )
 
 
+@pytest.mark.census("consorzi-di-bonifica-snebi")
+def test_bonifica_full_salary_during_injury() -> None:
+    """The insurer advance and employer share together replace the deduction."""
+    injury = _injury(
+        "consorzi-di-bonifica-snebi", WorkerCategory.OPERAIO, _MARCH, level="D116"
+    )
+    assert injury.inputs["indemnity_advanced"] == "yes"
+    amounts = [
+        injury.inputs[key]
+        for key in ("carenza", "deduction", "indemnity", "integration")
+    ]
+    waiting, deduction, insurer, top_up = amounts
+    assert isinstance(waiting, Decimal)
+    assert isinstance(insurer, Decimal)
+    assert isinstance(top_up, Decimal)
+    assert waiting + insurer + top_up == deduction
+
+
+@pytest.mark.census("contoterzismo-caiagromec")
+def test_clerical_contractor_injury() -> None:
+    """With short tenure, full pay lasts three months, followed by half pay."""
+    contract = "contoterzismo-caiagromec"
+    category = WorkerCategory.IMPIEGATO
+    first = _injury(contract, category, _MARCH)
+    assert first.inputs["carenza"] == Decimal("206.95")
+    assert first.inputs["integration"] == Decimal("19.45")
+    assert _injury(contract, category, _DAY_91).inputs["integration"] == Decimal(0)
+
+
 @pytest.mark.census(
     "servizi-postali-appalto-fise",
     "noleggio-autobus-conducente-anav",

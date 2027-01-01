@@ -2528,11 +2528,16 @@
         "section": "Art. 48"
       },
       "discriminant": "comporto_short_long",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.prolonged",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 48 printed p. 171: test all three routes to prolonged protection; the clause anchors the three-year window to onset, not each paid day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_confimi_prolonged_routes[short]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_confimi_prolonged_routes[single-return]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_confimi_prolonged_routes[two-long]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_confimi_prolonged_routes[prognosis]"
+      ],
+      "remediation": "Anchor the three-year ordinary and prolonged job-protection window to the onset of the latest spell; its earlier episodes do not age out during that spell. The existing three routes to prolonged protection still apply."
     },
     {
       "id": "sickness_disabled_extended_2027",
@@ -2599,11 +2604,13 @@
         "section": "Art. 48 bis"
       },
       "discriminant": "oncology_exam_hours",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.insured_absence.medical_permit",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 48 bis p. 19: distinguish the contractual employer normal-pay top-up and qualifying dependent-child visits from statutory hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_confimi_medical_permit_text.py::test_confimi_medical_permit[after]"
+      ],
+      "remediation": "Top up the ten statutory exam and treatment hours to normal pay, including approved visits for an eligible minor child. Use the existing medical permit event and per-person hours. Art. 83 gives 6 August 2026 as the effective date; earlier hours have statutory pay alone."
     },
     {
       "id": "sickness_paid_122_153_214_then_80",

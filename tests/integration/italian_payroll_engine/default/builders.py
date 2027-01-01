@@ -82,6 +82,9 @@ from tests.integration.italian_payroll_engine.default.event.builders import (
     exam_day_cases,
     monthly_supplementary_cases,
 )
+from tests.integration.italian_payroll_engine.default.event.comparators import (
+    comparator_cases,
+)
 from tests.integration.italian_payroll_engine.default.fact.builders import (
     employer_cases,
     fixed_term_cases,
@@ -1562,6 +1565,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     "SeniorityFact.career_months": tuple(
         DefaultCase(_pharmacist(career), _pharmacist(None)) for career in (0, 200)
     ),
+    **comparator_cases(_january(), DefaultCase),
     **absence_cases(_event_pair),
     **child_sickness_cases(_nurse_pair),
     **exam_day_cases(_nurse_pair),

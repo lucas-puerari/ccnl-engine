@@ -105,6 +105,20 @@ def validate_episode(episode: SicknessEpisode) -> None:
         optional=True,
     )
     require_decimal(
+        episode.prior_normal_net_monthly_pay,
+        f"{_OWNER}.prior_normal_net_monthly_pay",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        optional=True,
+    )
+    require_decimal(
+        episode.waiting_monthly_global_addition,
+        f"{_OWNER}.waiting_monthly_global_addition",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        optional=True,
+    )
+    require_decimal(
         episode.wage_guarantee_net,
         f"{_OWNER}.wage_guarantee_net",
         feature=_FEATURE,
