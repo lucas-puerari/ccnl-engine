@@ -76,6 +76,30 @@ def test_inferred_material_warns_about_the_craft_table() -> None:
     assert "legno_pmi or lapidei_pmi" in issue.message
 
 
+def test_inferred_material_names_each_sub_sector_in_order() -> None:
+    """Lapidei at 1711 and legno at 1690, both against the general 1700.
+
+    Both sub-sectors differ from the general table, so both are named, in
+    alphabetical order, in the craft-table notice.
+    """
+    issue = pay_table_issue(
+        _ctx(
+            "lapidei",
+            defaulted_subsector=True,
+            lapidei_pmi=_series("1711"),
+            legno_pmi=_series("1690"),
+        )
+    )
+
+    assert issue is not None
+    assert issue.message == (
+        "the CCNL has another pay table for some sub-sectors "
+        "(lapidei_pmi, legno_pmi) and the employer states none: the level is "
+        "paid the craft table for its material; a small or medium firm must "
+        "state legno_pmi or lapidei_pmi in EmployerProfile.subsector"
+    )
+
+
 @pytest.mark.parametrize(
     "ctx",
     [

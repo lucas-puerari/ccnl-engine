@@ -19,6 +19,11 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from italian_payroll_engine.provenance.source.models import (
+    SourceDocument,
+    SourceKind,
+    SourceLocation,
+)
 from italian_payroll_engine.seniority.cohort.rules import (
     frozen_increments_issue,
     frozen_unstated,
@@ -29,6 +34,12 @@ if TYPE_CHECKING:
 
 _FISM, _LOGISTICA = "scuole-materne-fism", "logistica-trasporto-confetra"
 _OLD, _LATE = date(2015, 12, 31), date(2016, 1, 1)
+_LOCATION = SourceLocation(
+    source_document=SourceDocument(
+        document_id="ccnl-fism", title="CCNL FISM", kind=SourceKind.CNEL
+    ),
+    section="art. 17",
+)
 
 
 def _unstated(
@@ -90,3 +101,22 @@ def test_the_question() -> None:
         "amount shown is the one of the later staff; state the increments and "
         "their amount as the payslip prints them (SeniorityFact.earned)"
     )
+
+
+def test_the_question_names_the_category_only_when_unknown() -> None:
+    """A known category is left out of the question, an unknown one is asked."""
+    known = frozen_increments_issue("seniority", None, WorkerCategory.IMPIEGATO)
+    unknown = frozen_increments_issue("seniority", None, None)
+
+    assert known.message.endswith("(SeniorityFact.earned)")
+    assert unknown.message.endswith(
+        "(SeniorityFact.earned), and the category (Employment.category)"
+    )
+
+
+def test_the_question_keeps_the_capability_and_the_source() -> None:
+    """The issue concerns the capability asked and cites the source given."""
+    issue = frozen_increments_issue("seniority", _LOCATION, WorkerCategory.IMPIEGATO)
+
+    assert issue.capability == "seniority"
+    assert issue.source is _LOCATION

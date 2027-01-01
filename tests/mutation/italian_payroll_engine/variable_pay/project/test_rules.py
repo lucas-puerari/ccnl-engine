@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.variable_pay.inputs import BonusEvent
 from italian_payroll_engine.variable_pay.project.rules import (
     capped_project_events,
@@ -136,3 +137,65 @@ def test_secretary_fee_cap() -> None:
     (payable,) = capped_project_events(ctx)
     assert isinstance(payable, BonusEvent)
     assert payable.amount == Decimal(7500)
+
+
+def _project(*amounts: str) -> tuple[BonusEvent, ...]:
+    return tuple(
+        BonusEvent(date(2026, 3, 5), Decimal(a), project_pay=True) for a in amounts
+    )
+
+
+def test_the_room_left_is_shared_by_the_events_in_order() -> None:
+    """500 left: the first 300 are paid whole, the second only 200."""
+    ctx = _ctx(paid=Decimal("3338.05"))
+    cast("SimpleNamespace", ctx.request).events = _project("300", "300", "1")
+
+    assert [e.amount for e in capped_project_events(ctx)] == [  # type: ignore[union-attr]
+        Decimal(300),
+        Decimal(200),
+    ]
+
+
+def test_project_pay_that_exactly_fills_the_room_has_no_notice() -> None:
+    """500 asked against 500 left."""
+    ctx = _ctx(paid=Decimal("3338.05"))
+    cast("SimpleNamespace", ctx.request).events = _project("500")
+
+    assert project_issue(ctx) is None
+
+
+def test_a_missing_fact_is_an_incomplete_blocker_of_the_pay() -> None:
+    """Without a sourced section the notice cites the contract."""
+    issue = project_issue(_ctx(paid=None))
+
+    assert issue is not None
+    assert issue.capability == "base_salary"
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.message == "state project_paid_ytd for the annual cap (contract)"
+
+
+def test_the_excess_notice_cites_the_section_of_the_clause() -> None:
+    """801 asked against 500 left: 301.00 are not paid."""
+    ctx = _ctx(paid=Decimal("3338.05"))
+    cap = cast("SimpleNamespace", ctx.contract.ccnl.parameters).project_pay_cap
+    cap.provenance = SimpleNamespace(location=SimpleNamespace(section="Art. 9"))
+    issue = project_issue(ctx)
+
+    assert issue is not None
+    assert issue.capability == "base_salary"
+    assert issue.message == (
+        "301.00 of the proposed project pay exceeds the annual cap and is not "
+        "paid (Art. 9)"
+    )
+
+
+def test_the_table_is_read_on_the_competence_date() -> None:
+    """100 a month in March, nothing any other day: 15% of 1,200 is 180."""
+    ctx = _ctx(paid=Decimal(0))
+    table = {date(2026, 3, 1): Decimal(100)}
+    level = cast("SimpleNamespace", ctx.contract.level)
+    level.base_salary = SimpleNamespace(value_at=lambda day: table.get(day, 0))
+    (payable,) = capped_project_events(ctx)
+
+    assert isinstance(payable, BonusEvent)
+    assert payable.amount == Decimal("180.00")

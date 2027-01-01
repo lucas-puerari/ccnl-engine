@@ -23,6 +23,7 @@ __all__ = [
     "check_commission",
     "commission_worker",
     "field_of",
+    "has_annual_floor",
     "month_commissions",
     "reads_average_only",
     "role_leave_average",
@@ -139,7 +140,7 @@ def suspension_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal
     return None if facts is None else facts.twelve_month_average
 
 
-def _has_annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+def has_annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
     """Whether the yearly average of the worker has the floor of its level.
 
     Returns:
@@ -160,7 +161,7 @@ def field_of(
         The name of a field of ``CommissionFacts``, ``None`` when the
         institute holds no commissions.
     """
-    if window in _FLOOR_WINDOWS and _has_annual_floor(ccnl, request):
+    if window in _FLOOR_WINDOWS and has_annual_floor(ccnl, request):
         return "year_average"
     if commission_worker(ccnl, request):
         own = window not in {Window.FOURTEENTH, Window.OTHER}
@@ -243,7 +244,7 @@ def _read_commission_fields(ccnl: CCNL, request: PeriodCalculationRequest) -> se
     else:
         extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
-    if _has_annual_floor(ccnl, request):
+    if has_annual_floor(ccnl, request):
         read.add("year_average")
     own = _levels(ccnl, request)
     if own is not None and own.flat_mission_share is not None:
