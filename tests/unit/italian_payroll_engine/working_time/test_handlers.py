@@ -5,10 +5,14 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
 
 import pytest
 
+from italian_payroll_engine.absence.decision.rules import left_out_decision
+from italian_payroll_engine.absence.month.models import MonthDeduction
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
@@ -39,6 +43,7 @@ from italian_payroll_engine.period.services import (
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
 from italian_payroll_engine.working_time import handlers
 from italian_payroll_engine.working_time.handlers import (
+    _handle_absence,
     _handle_standard,
     _hours_apart,
     _pdr_ceiling_exceeded,
@@ -46,6 +51,9 @@ from italian_payroll_engine.working_time.handlers import (
 )
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.results import WorkResolution
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _YEAR = 2026
 _CAP = Decimal(1_500)
@@ -227,3 +235,46 @@ def test_pdr_ceiling_only_applies_to_substitute_pdr(
         inps=True, tfr=False, irpef=not substitute, substitute=substitute
     )
     assert _pdr_ceiling_exceeded(_bonus(kind), treatment, ctx) is expected
+
+
+@pytest.mark.parametrize(
+    ("income", "substitute", "ordinary"),
+    [(30_000, "1000.00", "0"), (None, "0", "1000.00"), (80_001, "0", "1000.00")],
+)
+def test_the_pdr_goes_to_the_substitute_tax_only_within_the_income_ceiling(
+    income: int | None, substitute: str, ordinary: str
+) -> None:
+    """Above it, or unknown, the premium is ordinary income; INPS is unchanged."""
+    facts = RegimeFacts(prior_income=None if income is None else Decimal(income))
+    ctx = replace(_ctx(), pdr_income_ceiling=Decimal(80_000), worker_facts=facts)
+
+    effect = _handle_standard(_bonus("productivity_bonus"), ctx)
+
+    assert effect.substitute_delta == Decimal(substitute)
+    assert effect.irpef_delta == Decimal(ordinary)
+    assert effect.inps_delta == Decimal("1000.00")
+
+
+def test_an_absence_in_a_week_of_insured_leave_is_left_out() -> None:
+    """The week is settled by the insured leave: only the decision remains."""
+    event = AbsenceEvent(date(_YEAR, 3, 10), Decimal(8))
+    insured = cast("InsuredTerms", SimpleNamespace(week=object()))
+    ctx = replace(_ctx(), insured=insured)
+
+    effect = _handle_absence(event, ctx)
+
+    assert effect.decisions == [left_out_decision(event, ctx.hourly)]
+    assert effect.items == []
+    assert effect.inps_delta == Decimal(0)
+
+
+def test_an_absence_of_a_month_already_deducted_takes_nothing() -> None:
+    """The other suspensions left no pay: one decision at zero."""
+    found = MonthDeduction(Decimal(0), True, Decimal(2400), 0)
+    ctx = replace(_ctx(), hourly=HourlyTerms(deduction=found))
+
+    effect = _handle_absence(AbsenceEvent(date(_YEAR, 3, 10), Decimal(8)), ctx)
+
+    (decision,) = effect.decisions
+    assert (decision.capability, decision.amount) == ("absence", Decimal(0))
+    assert effect.items == []
