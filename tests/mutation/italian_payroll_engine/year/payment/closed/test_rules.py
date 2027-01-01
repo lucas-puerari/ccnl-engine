@@ -46,16 +46,19 @@ def test_changed_payment_date_of_closed_run_is_rejected() -> None:
         check_closed_payments((moved,), opening)
 
 
-def test_a_run_still_open_does_not_end_the_check() -> None:
-    """January is open, February is closed and moved: refused."""
+def test_an_unchanged_closed_run_does_not_end_the_check() -> None:
+    """Both closed: January as paid, February moved, which is refused."""
     january, february = prepare_year(
         year(commercio_l4()), bundled_repository()
     ).payments[:2]
     opening = fresh_tax_year(2026)
     opening = replace(
         opening,
-        cash=replace(opening.cash, payments=(february.payment,)),
-        accrual=replace(opening.accrual, competence_runs=(february.payment.run_id,)),
+        cash=replace(opening.cash, payments=(january.payment, february.payment)),
+        accrual=replace(
+            opening.accrual,
+            competence_runs=(january.payment.run_id, february.payment.run_id),
+        ),
     )
     moved = replace(
         february,
