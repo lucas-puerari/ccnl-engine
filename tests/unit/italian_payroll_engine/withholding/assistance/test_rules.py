@@ -84,7 +84,10 @@ def test_installments_end_in_november_and_keep_the_cents() -> None:
 
 
 def test_the_second_acconto_in_november_never_in_installments() -> None:
-    """The second acconto waits until November without delaying the refund."""
+    """The second acconto waits until November without delaying the refund.
+
+    It is withheld whole in November whatever the installments asked.
+    """
     plan = schedule(
         _statement(
             date(2026, 6, 20),

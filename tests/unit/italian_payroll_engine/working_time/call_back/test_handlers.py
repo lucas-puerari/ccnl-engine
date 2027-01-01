@@ -84,7 +84,10 @@ def test_a_ccnl_without_the_clause_refuses_the_call(
     error: type[InvalidInputError | MissingRuleError],
     message: str,
 ) -> None:
-    """Refuse the call if either the clause or its hourly base is missing."""
+    """Refuse the call if either the clause or its hourly base is missing.
+
+    Nothing is paid in silence for a clause the CCNL does not have.
+    """
     if ccnl_id == "edilizia-ance-impiegati":
         hourly = event_hourly_terms(run_context(ccnl_id, "3"))
         contract = present(hourly.ccnl)
