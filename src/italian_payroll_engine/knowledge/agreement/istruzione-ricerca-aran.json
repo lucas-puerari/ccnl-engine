@@ -13723,7 +13723,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "d13f56b1cba0be61111cfeb5155d70b2e0c151b899f85e2f1ad1b4284ed4ec23",
+    "source_hash": "3df0503efc06ce2368cc42daec080929013b1b911ff62db6b1fec1a61e0ec237",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14975,7 +14975,7 @@
             "section": "Art. 20, c. 1",
             "quote": "In caso di assenza dovuta ad infortunio sul lavoro, non si computa ai fini del limite massimo del diritto alla conservazione del posto il periodo di malattia necessario affinchè il dipendente giunga a completa guarigione clinica. In tale periodo al dipendente spetta l'intera retribuzione di cui all’art. 17, comma 8, let. a)."
           },
-          "transformation": "The whole pay for every day of the injury, the waiting days included (carenza and integration at 1). The staff of the State schools is insured by INAIL in the gestione per conto dello Stato, which pays no daily indemnity of temporary inability (D.M. 10 ottobre 1985, art. 2, c. 1: 'esclusa l'indennità giornaliera per inabilità temporanea'; INAIL PDF sha256 b0b7d1327a2a892886a94ab871cd5416e9d8cf55804f6a97c32f1e3b4b31b82a): inail_indemnity false, the school pays it all."
+          "transformation": "The whole pay for every day of the injury, the waiting days included (carenza and integration at 1). The staff of the State schools is insured by INAIL in the gestione per conto dello Stato, which pays no daily indemnity of temporary inability (D.M. 10 ottobre 1985, art. 2, c. 1: 'esclusa l'indennità giornaliera per inabilità temporanea'; https://www.inail.it/content/dam/assicurazione/documenti/2025/11/DM-1985-10-10-Reg%20GCS%20dell%27assicurazione%20contro%20gli%20infortuni%20dei%20dipendenti%20statali%20attuata%20dall%27INAIL.pdf, INAIL PDF sha256 b0b7d1327a2a892886a94ab871cd5416e9d8cf55804f6a97c32f1e3b4b31b82a): inail_indemnity false, the school pays it all."
         }
       },
       "employer_paid": [

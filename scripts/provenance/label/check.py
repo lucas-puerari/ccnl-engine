@@ -1,6 +1,6 @@
 """Labels that must agree with their evidence: rule statuses and readiness.
 
-Two checks back the schema gate of :mod:`scripts.provenance.check`:
+Three checks back the schema gate of :mod:`scripts.provenance.check`:
 
 - :func:`label_errors`: a ``derived`` or ``verified`` record claims a
   located source.  It is rejected when the ruleset of its file declares
@@ -14,6 +14,9 @@ Two checks back the schema gate of :mod:`scripts.provenance.check`:
 - :func:`readiness_errors`: an ``ai_verified`` or ``human_verified`` CCNL
   claims a review, so its log holds one and none of the payable rules of its
   own file is ``assumed`` or ``missing``.
+- :func:`local_reference_errors`: no text of the data names a file on the
+  machine of its author.  A source is cited by its public URL, next to the
+  sha256, and by its page or article.
 
 ``extraction.verification_status: unverified`` is not a reason: it is what
 ``derived`` means, a value read from a cited location without a recorded
@@ -40,6 +43,12 @@ if TYPE_CHECKING:
 SOURCED: Final = ("verified", "derived")
 _WEAK: Final = ("assumed", "missing")
 _ESTIMATE: Final = re.compile(r"\bestimat(?:e|ed|es|ion)\b", re.IGNORECASE)
+#: A file outside the repository: research notes, extracted texts, file URLs.
+_LOCAL: Final = re.compile(
+    r"\bLocal text:|(?<!\w)\.private(?![\w])|\bfile:(?=\S)|/Users/|\bclause--"
+    r"|[\w.%-]+\.(?:txt|ocr)\b|\b(?:audit|notes|GOAL)\.md\b"
+)
+_URL: Final = re.compile(r"https?://\S+")
 
 type Json = dict[str, object]
 
@@ -195,3 +204,48 @@ def readiness_errors(
                 "payable rule(s)"
             )
     return errors
+
+
+def _texts(node: object, path: str = "") -> Iterator[tuple[str, str]]:
+    """Yield every text under ``node`` with its path, labels left out.
+
+    Yields:
+        ``(path, text)``; a ``document_id`` is a label, not a citation.
+    """
+    if isinstance(node, str):
+        yield path, node
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            yield from _texts(item, f"{path}[{index}]")
+    elif isinstance(node, dict):
+        for key in node.keys() - {"document_id"}:
+            yield from _texts(node[key], f"{path}.{key}" if path else key)
+
+
+def local_references(node: object) -> list[str]:
+    """Return every text under ``node`` that names a local file.
+
+    A public URL may end in ``.txt``: it does not count.
+
+    Returns:
+        ``<path>: <local reference>`` messages, sorted.
+    """
+    return sorted(
+        f"{path}: {found[0]}"
+        for path, text in _texts(node)
+        if (found := _LOCAL.search(_URL.sub("", text)))
+    )
+
+
+def local_reference_errors(*roots: Path) -> list[str]:
+    """Return every local file the JSON data under ``roots`` cites.
+
+    Returns:
+        ``<file>: <path>: <local reference>`` messages, in file order.
+    """
+    return [
+        f"{file.relative_to(root).as_posix()}: {found}; cite the public URL"
+        for root in roots
+        for file in sorted(root.rglob("*.json"))
+        for found in local_references(json.loads(file.read_text("utf-8")))
+    ]

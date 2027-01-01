@@ -408,7 +408,7 @@ Il contratto indica come scadenza il 30 settembre 2028.
         | 54 | 60 | 96% del livello finale |
         | 60 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 4, 5: specialistico 1sp"
+    ??? note "Per i livelli 4, 5: specialistico gruppo 1, operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |
@@ -422,7 +422,7 @@ Il contratto indica come scadenza il 30 settembre 2028.
         | 48 | 54 | 96% del livello finale |
         | 54 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 4: specialistico 2sp"
+    ??? note "Per i livelli 3, 4: specialistico gruppo 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |
@@ -435,7 +435,7 @@ Il contratto indica come scadenza il 30 settembre 2028.
         | 42 | 45 | 96% del livello finale |
         | 45 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 3: specialistico 3sp"
+    ??? note "Per il livello 3: specialistico gruppo 3, operai"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 78% del livello finale |

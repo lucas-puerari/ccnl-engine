@@ -303,7 +303,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
     - The injury rule had no top-up of the INAIL indemnity; added: {"integration_bands": [{"day_from": 4, "rate": "0.90"}, {"day_from": 20, "rate": "1"}], "net_basis": true}
 
 ??? note "Controllo 2026-11-08: gpt-6-sol"
-    **Ambito:** Art. 69 of the testo unico 30 luglio 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).
+    **Ambito:** Art. 69 of the testo unico 30 luglio 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.
 
     - The percentages, the qualified-worker reference and the halves of the third level match; the year of art. 69 ('primo e secondo anno') is read as the contract year, which the text does not define.
     - Ambiguous in the text, kept as read: the base of the 10% training share ('di quella che gli sarebbe dovuta').

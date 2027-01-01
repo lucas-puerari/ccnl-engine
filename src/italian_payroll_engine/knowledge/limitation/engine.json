@@ -3148,7 +3148,7 @@
           "fixed_term"
         ]
       },
-      "source": "italian_payroll_engine.sickness.issue.rules.fixed_term_fact; tests/unit/italian_payroll_engine/sickness/day/test_agricultural.py; INPS, Indennità di malattia e visite mediche di controllo (scheda informativa, aggiornata al 21/09/2026, page sha256 2c123881b7667eed21bc6971e82ea1106f53eb759d5943e7e964227fe7c67a06), Lavoratori dipendenti: quanto spetta; INPS, Guida alla tutela previdenziale della malattia, settembre 2024, p. 4 (sha256 a1e151fbffb42a87a9d93b748dc70ceeeffea1a4f246932d44259aa573144c7b)",
+      "source": "italian_payroll_engine.sickness.issue.rules.fixed_term_fact; tests/unit/italian_payroll_engine/sickness/day/test_agricultural.py; INPS, Indennità di malattia e visite mediche di controllo (scheda informativa, aggiornata al 21/09/2026, page sha256 2c123881b7667eed21bc6971e82ea1106f53eb759d5943e7e964227fe7c67a06), Lavoratori dipendenti: quanto spetta; INPS, Guida alla tutela previdenziale della malattia, settembre 2024, p. 4 (https://www.inps.it/content/dam/inps-site/pdf/inpscomunica/documents/30sett2024_INPS_Guida_sostegni_RGB_tutelaprevidenzialedellamalattia_settembre2024.pdf, sha256 a1e151fbffb42a87a9d93b748dc70ceeeffea1a4f246932d44259aa573144c7b)",
       "remediation": "Resolved: SicknessEpisode.agricultural_days limits the days INPS pays (italian_payroll_engine.sickness.agricultural.rules); an episode that does not state them is paid up to 180 days a year with the provisional issue sickness_agricultural_days_unknown, which names the fact."
     },
     {

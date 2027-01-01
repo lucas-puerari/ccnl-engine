@@ -239,8 +239,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità in caso di decesso | Art. 68 | non ancora calcolata |
+    | Preavviso | Appendice 1, PDF p. 88 | non ancora calcolata |
     | Preavviso (2 clausole) | Art. 66 | calcolata, lettura da confermare |
-    | Preavviso | nel testo | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 67 | calcolata, lettura da confermare |
 
 ??? note "Altro: 1 clausola, 1 calcolata"
@@ -251,13 +251,13 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli A, B, C, D1, D2, D3: professionalizzante - livelli A-D"
+    ??? note "Per i livelli A, B, C, D1, D2, D3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 80% del livello finale |
         | 18 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli E1, E2, E3, F: professionalizzante - livelli E-F"
+    ??? note "Per i livelli E1, E2, E3, F"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 80% del livello finale |

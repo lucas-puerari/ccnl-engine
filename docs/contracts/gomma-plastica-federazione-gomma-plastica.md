@@ -182,8 +182,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 64, PDF p. 94 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012) | calcolata |
+    | Congedo per violenza domestica | Art. 34 c. 10, PDF pp. 9-10 | non cambia la busta paga |
     | Congedo per violenza domestica | Art. 34 c. 5-quater | non cambia la busta paga |
-    | Congedo per violenza domestica | nel testo | non cambia la busta paga |
     | Ferie | Art. 16 c. 1 | calcolata |
     | Ferie | Art. 16 c. 2 | calcolata |
     | Ferie | Art. 16 c. 3 | calcolata |
@@ -289,18 +289,18 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli Q, A, B, C, D, E, F: professionalizzante"
+    ??? note "Per i livelli Q, A, B, C, D, E, F"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
 
-    ??? note "Per il livello G: professionalizzante g"
+    ??? note "Per il livello G"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per il livello H: professionalizzante h"
+    ??? note "Per il livello H"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |

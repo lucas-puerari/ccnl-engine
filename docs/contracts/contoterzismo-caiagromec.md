@@ -187,7 +187,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 10 | 20 | un livello sotto |
         | 20 | fine | come il livello finale |
 
-    ??? note "Per i livelli 4, 5: professional levels four and five"
+    ??? note "Per i livelli 4, 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |

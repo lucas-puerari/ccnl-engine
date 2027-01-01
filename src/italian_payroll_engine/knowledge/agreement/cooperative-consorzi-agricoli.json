@@ -1823,7 +1823,7 @@
           "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
           "quote": "Impiegati e quadri 6% 4% 1% 11%"
         },
-        "transformation": "Art. 51, PDF p. 70 of stesura-2022.txt mandates ENPAIA for clerks. This setting covers clerks, not manual workers. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
+        "transformation": "Art. 51, PDF p. 70 of the text of 2022 mandates ENPAIA for clerks. This setting covers clerks, not manual workers. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -2106,7 +2106,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "5db0144dbdb97438ee85a8405fad32370a623ba71ae32d6bcd362431d3ad2f8d",
+    "source_hash": "c33caf6ac5509bac453025998245362fbf763a82e3d95c75cd41e6009366fb21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3253,7 +3253,7 @@
               "extraction_timestamp": "2026-12-31T10:55:41Z",
               "verification_status": "unverified"
             },
-            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: retain the ordinary nursery rate and recognition rules; fixed-term payroll needs a certified 30-day work streak in the same firm independently of the 31st day from hiring. Limit the supplement to 45 days of the calendar year, the worker-favourable reading of an unspecified year. This does not change injury."
+            "transformation": "Text of 2024: retain the ordinary nursery rate and recognition rules; fixed-term payroll needs a certified 30-day work streak in the same firm independently of the 31st day from hiring. Limit the supplement to 45 days of the calendar year, the worker-favourable reading of an unspecified year. This does not change injury."
           }
         },
         "diagnosis_protection": {
@@ -3277,7 +3277,7 @@
               "extraction_timestamp": "2026-12-31T10:55:41Z",
               "verification_status": "unverified"
             },
-            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: on certified serious oncology for a permanent worker, extend protection to 12 months in the last 18 without enlarging the paid bank. The stated diagnosis attests the qualifying seriousness and certification."
+            "transformation": "Text of 2024: on certified serious oncology for a permanent worker, extend protection to 12 months in the last 18 without enlarging the paid bank. The stated diagnosis attests the qualifying seriousness and certification."
           },
           "protected_months": 12,
           "lookback_months": 18
@@ -3342,7 +3342,7 @@
               "extraction_timestamp": "2026-12-31T10:55:41Z",
               "verification_status": "unverified"
             },
-            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: permanent agricultural workers have 12 months of diagnosis-specific job protection in the last 18. Stated oncology attests the severe documented condition. Keep the existing Art. 63 pay rule and statutory indemnity; additional protection does not extend employer pay."
+            "transformation": "Text of 2024: permanent agricultural workers have 12 months of diagnosis-specific job protection in the last 18. Stated oncology attests the severe documented condition. Keep the existing Art. 63 pay rule and statutory indemnity; additional protection does not extend employer pay."
           },
           "protected_months": 12,
           "lookback_months": 18

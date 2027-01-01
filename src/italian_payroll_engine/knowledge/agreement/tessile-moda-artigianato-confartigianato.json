@@ -9908,7 +9908,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "02088dc75c0a21c09a17551d6b085323eab3773f51a8f2ec664e213e31cde4e0",
+    "source_hash": "6cfdac1f0d9d63250e222b49f58f417c064f4893c923465c04148dfee2fab126",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11230,8 +11230,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading: use the hourly quota of 156 only on the Art. 46 team schedule of 36 hours over six days (ocr2024/080.txt, p. 80).",
-            "note": "Local text: clause--sunday_holiday_ccnl_clause/ocr2024/074.txt. Text SHA-256: 227c03b6d36e90d2d4f22a80799c02135cdc048c6013c9dac270e0a00e633f66."
+            "transformation": "Our reading: use the hourly quota of 156 only on the Art. 46 team schedule of 36 hours over six days (p. 80)."
           }
         },
         {
@@ -11261,8 +11260,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "Our reading: deduct the hours missed at the general hourly quota of 173. The 36-hour team schedule under Art. 46 uses 156 instead.",
-            "note": "Local text: clause--sunday_holiday_ccnl_clause/ocr2024/074.txt."
+            "transformation": "Our reading: deduct the hours missed at the general hourly quota of 173. The 36-hour team schedule under Art. 46 uses 156 instead."
           },
           "excluded_roles": [
             "team_36_hours"

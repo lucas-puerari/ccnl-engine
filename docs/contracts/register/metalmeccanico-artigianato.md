@@ -196,7 +196,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - Added OT_SABATO (25%, first 3 hours) and OT_SABATO_OLTRE_3_ORE (50% beyond 3 hours a day) on the new OvertimeKind.SATURDAY; closed artisan_saturday_overtime.
 
 ??? note "Controllo 2026-11-08: gpt-6-sol"
-    **Ambito:** Art. 26 of the CCNL 17 December 2021 and the interconfederal agreement of 1 February 2018 it reproduces (pp. 89-93), not changed by the 2024 renewal. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).
+    **Ambito:** Art. 26 of the CCNL 17 December 2021 and the interconfederal agreement of 1 February 2018 it reproduces (pp. 89-93), not changed by the 2024 renewal. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.
 
     - The first-level percentages and the third-level halves on the tabellare match.
     - Point 9 (p. 95): when the school objectives are not met, the next year keeps the previous year's percentage; not expressible, recorded as dual_apprenticeship_prorogation.

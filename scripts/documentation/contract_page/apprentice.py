@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from decimal import Decimal
-from typing import Any, Final
+from typing import Any
 
 from scripts.documentation.contract_page.italian import collapsed
-
-#: ``_18m``, ``-36m``, ``_48_mesi`` or `` 36mesi`` ending a track name.
-_MONTHS_SUFFIX: Final = re.compile(r"[_-](\d+)(?:m|_mesi)$| (\d+)mesi$")
+from scripts.documentation.contract_page.tracks import track_names
 
 
 def _apprentice_pay(period: dict[str, Any]) -> str:
@@ -39,24 +36,6 @@ def _phase(period: dict[str, Any]) -> str:
     )
 
 
-def _track_name(name: str, periods: list[dict[str, Any]]) -> str:
-    """Return the name of an apprenticeship track in words a reader knows.
-
-    A number is read as months only when it says so or when it equals the
-    length of the track.  Names that add nothing to the levels go away.
-
-    Returns:
-        ``professionalizzante, 18 mesi``; empty for ``standard``.
-    """
-    if name == "standard" or name.startswith("professional_level_"):
-        return ""
-    ends = [period.get("months_until") or 0 for period in periods]
-    text = _MONTHS_SUFFIX.sub(r", \1\2 mesi", name)
-    if length := max(ends, default=0):
-        text = re.sub(rf"_{length}$", f", {length} mesi", text)
-    return text.replace("_", " ")
-
-
 def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
     """Return the phases of each apprenticeship track, closed.
 
@@ -72,7 +51,7 @@ def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
         ),
         "",
     ]
-    for track in tracks:
+    for track, name in zip(tracks, track_names(tracks), strict=True):
         levels = track.get("destination_levels", [])
         final = "Per il livello" if len(levels) == 1 else "Per i livelli"
         periods = track.get("periods", [])
@@ -86,9 +65,7 @@ def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
             else ["Le fasi non sono nei dati."]
         )
         title = f"{final} {', '.join(levels) or '-'}"
-        if name := _track_name(
-            str(track.get("name") or track.get("type", "")), periods
-        ):
+        if name:
             title += f": {name}"
         lines.extend(collapsed(title, phases))
     return collapsed("Apprendistato: la paga di chi impara il lavoro", lines)

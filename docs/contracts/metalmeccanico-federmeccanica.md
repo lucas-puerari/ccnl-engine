@@ -242,7 +242,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 36 mesi"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
@@ -250,7 +250,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
         | 24 | 36 | 95% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 30 mesi"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 85% del livello finale |
@@ -258,7 +258,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
         | 20 | 30 | 95% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per il livello D2: professionalizzante, 24 mesi"
+    ??? note "Per il livello D2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 85% del livello finale |

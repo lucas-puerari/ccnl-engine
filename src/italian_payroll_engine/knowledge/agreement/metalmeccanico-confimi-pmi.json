@@ -2773,7 +2773,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "98791e337bdc3d55025d844485d4240eb932bae3586756599a08ed8bb3f7d3e1",
+    "source_hash": "b28d2c630ba29e4a68b8ae4a0046482d22021f58c0c7f3ba12a3693bab5c254e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4029,8 +4029,8 @@
                 "verification_status": "unverified",
                 "effective_from": "2025-10-28"
               },
-              "transformation": "Read in clause--overtime_shift_column/sources/renewal-2021.txt, printed pp. 72, 127 and 170-174. Art. 9 refers non-probationary apprentices to Art. 48. Art. 23 uses the comparable net CIG or solidarity pay during reduced hours. Art. 48 reaches the corresponding net pay, including full waiting days unless the short-event reductions apply, with insurer offset. For the ambiguous month-36 and month-72 buckets retain the more favourable next tier (EUR 20 more per EUR 100 gross day until the later full-pay limit). Hospital days are paid full up to 61 when the stay exceeds ten continuous days; the separate pay count reserves the ordinary full-rate days after discharge. Count protection in a rolling three-year window; onset anchoring and requested unpaid leave are not priced.",
-              "note": "Signed renewal hypothesis of 6 August 2026, survey/pages/535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6/18.txt, PDF p. 18, Art. 48: 'ulteriori 30 giorni di conservazione del posto' and '80% della retribuzione globale'. From 2027 a certified disability adds 30, 45 or 60 protected days at the 80% target. The two higher bands start at 36 and 72 completed months in the worker's favour, allowing 15 additional days, or EUR 1,200 before offsets on 15 payable days at EUR 100 gross/day."
+              "transformation": "Read in the renewal of 2021, printed pp. 72, 127 and 170-174. Art. 9 refers non-probationary apprentices to Art. 48. Art. 23 uses the comparable net CIG or solidarity pay during reduced hours. Art. 48 reaches the corresponding net pay, including full waiting days unless the short-event reductions apply, with insurer offset. For the ambiguous month-36 and month-72 buckets retain the more favourable next tier (EUR 20 more per EUR 100 gross day until the later full-pay limit). Hospital days are paid full up to 61 when the stay exceeds ten continuous days; the separate pay count reserves the ordinary full-rate days after discharge. Count protection in a rolling three-year window; onset anchoring and requested unpaid leave are not priced.",
+              "note": "Signed renewal hypothesis of 6 August 2026, PDF p. 18, Art. 48: 'ulteriori 30 giorni di conservazione del posto' and '80% della retribuzione globale'. From 2027 a certified disability adds 30, 45 or 60 protected days at the 80% target. The two higher bands start at 36 and 72 completed months in the worker's favour, allowing 15 additional days, or EUR 1,200 before offsets on 15 payable days at EUR 100 gross/day."
             }
           }
         }

@@ -305,7 +305,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 6: standard livello 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -313,7 +313,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 2: artigiano 2"
+    ??? note "Per il livello 2: artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -321,7 +321,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 3: artigiano 3"
+    ??? note "Per il livello 3: artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -329,7 +329,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 4: artigiano 4"
+    ??? note "Per il livello 4: artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -337,7 +337,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 2, 3: professionalizzante 14bis 2 3"
+    ??? note "Per i livelli 2, 3: art. 14 bis"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -345,7 +345,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 4, 5, 6s: professionalizzante 14bis 4 5 6s"
+    ??? note "Per i livelli 4, 5, 6s: art. 14 bis"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -353,7 +353,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 6: professionalizzante 14bis 6"
+    ??? note "Per il livello 6: art. 14 bis"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -361,7 +361,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 2: professionalizzante 14bis artigiano 2"
+    ??? note "Per il livello 2: art. 14 bis artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -369,7 +369,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 3: professionalizzante 14bis artigiano 3"
+    ??? note "Per il livello 3: art. 14 bis artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -377,7 +377,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 95% del livello finale |
 
-    ??? note "Per il livello 4: professionalizzante 14bis artigiano 4"
+    ??? note "Per il livello 4: art. 14 bis artigiano"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

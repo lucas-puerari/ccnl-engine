@@ -278,42 +278,42 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello 6: dest 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 15 | 2 livelli sotto |
         | 15 | 26 | un livello sotto |
         | 26 | fine | come il livello finale |
 
-    ??? note "Per il livello 5: dest 5"
+    ??? note "Per il livello 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 14 | 2 livelli sotto |
         | 14 | 25 | un livello sotto |
         | 25 | fine | come il livello finale |
 
-    ??? note "Per il livello 4S: dest 4S"
+    ??? note "Per il livello 4S"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 13 | 2 livelli sotto |
         | 13 | 25 | un livello sotto |
         | 25 | fine | come il livello finale |
 
-    ??? note "Per il livello 4: dest 4"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | 24 | un livello sotto |
         | 24 | fine | come il livello finale |
 
-    ??? note "Per il livello 3: dest 3"
+    ??? note "Per il livello 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 11 | 2 livelli sotto |
         | 11 | 23 | un livello sotto |
         | 23 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: dest 2"
+    ??? note "Per il livello 2"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |

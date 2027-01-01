@@ -183,7 +183,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
     - The apprentice is classified two then one level below with 'il conseguente trattamento economico'; 'il personale ha diritto a dieci scatti triennali' of fixed amounts per level, counting seniority 'dal giorno in cui il lavoratore è entrato a far parte dell'azienda, quali che siano le mansioni': the increments of the level the apprentice is paid at.
 
 ??? note "Controllo 2026-11-08: gpt-6-sol"
-    **Ambito:** Art. 69 of the testo unico 12 dicembre 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session (.private flv2).
+    **Ambito:** Art. 69 of the testo unico 12 dicembre 2019 and the agreement of 2016 it incorporates. Final encoding (dual_apprenticeship JSON) checked against the PDFs by a separate model session.
 
     - The percentages and the halves of the third level match; the year is read as the contract year and the 10% training share on the qualified-worker pay, which art. 69 and the 2016 agreement do not define.
     - Ambiguous in the text, kept as read: the base of the 10% training share ('di quella che gli sarebbe dovuta').

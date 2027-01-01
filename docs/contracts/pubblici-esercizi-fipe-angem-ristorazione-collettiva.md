@@ -252,7 +252,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6s: professionalizzante"
+    ??? note "Per i livelli 2, 3, 4, 5, 6s"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -260,14 +260,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 6: professionalizzante, 24 mesi"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3: professionalizzante, 48 mesi"
+    ??? note "Per i livelli 2, 3"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -276,7 +276,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 4: professionalizzante, 42 mesi"
+    ??? note "Per il livello 4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -285,7 +285,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 42 | 95% del livello finale |
         | 42 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6s, 6: professionalizzante stagionale"
+    ??? note "Per i livelli 2, 3, 4, 5, 6s, 6: stagionale"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

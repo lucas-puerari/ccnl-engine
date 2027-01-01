@@ -662,7 +662,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_established_fund_nonmember"
       ],
-      "remediation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, recheck/source.txt PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms."
+      "remediation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms."
     },
     {
       "id": "sickness_requested_unpaid_extension",

@@ -4527,7 +4527,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "70e0d390cd2ccd7178c0b1b731c491183cc701df8aed8b4733ce327c021a892b",
+    "source_hash": "86458bb5eae24b95cecf9f341a3fc59c98bd395e9eb5106d385e8b851f766576",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16578,7 +16578,7 @@
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "sickness/sources/flai.txt: price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent."
+          "transformation": "Price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent."
         }
       },
       "oil_industry": {
@@ -16625,7 +16625,7 @@
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "sickness/sources/flai.txt: pay the positive general wage gap to the higher minimum, from calendar day 21 for a protected replacement, with no passage credit. Use the section's destination limits for passage notices on ordinary duties. The text links ordinary compensation to passage; retain wage entitlement from day one by the worker-favourable general-rule reading rather than delaying ordinary pay until recognition. No separate fixed oil premium is stated in this clause."
+          "transformation": "Pay the positive general wage gap to the higher minimum, from calendar day 21 for a protected replacement, with no passage credit. Use the section's destination limits for passage notices on ordinary duties. The text links ordinary compensation to passage; retain wage entitlement from day one by the worker-favourable general-rule reading rather than delaying ordinary pay until recognition. No separate fixed oil premium is stated in this clause."
         }
       }
     },

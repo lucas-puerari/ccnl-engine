@@ -269,25 +269,25 @@ Il contratto indica come scadenza il 31 marzo 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5: livelli 2 5"
+    ??? note "Per i livelli 2, 3, 4, 5"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello 6: livello 6"
+    ??? note "Per il livello 6"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli 2, 3: tabella b, 48 mesi"
+    ??? note "Per i livelli 2, 3: tabella B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello 4: tabella b, 42 mesi"
+    ??? note "Per il livello 4: tabella B"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
@@ -298,13 +298,13 @@ Il contratto indica come scadenza il 31 marzo 2027.
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello OV1: operatori vendita 1"
+    ??? note "Per il livello OV1: operatori vendita"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | un livello sotto |
         | 18 | fine | come il livello finale |
 
-    ??? note "Per il livello OV2: operatori vendita 2"
+    ??? note "Per il livello OV2: operatori vendita"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | come il livello finale |
@@ -320,7 +320,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello 2: consulenza, 24 mesi"
+    ??? note "Per il livello 2: consulenza"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |

@@ -338,7 +338,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 100, 110, 116, 121, 123, 129, 130, 135, 138, 139, 140, 143, 145, 151, 153, 154, 155, 158, 160, 165, 170, 175, 178, 180, 183, 188, 190, 193, 202, 205, 210, 230, 250: professionalizzante"
+    ??? note "Per i livelli 100, 110, 116, 121, 123, 129, 130, 135, 138, 139, 140, 143, 145, 151, 153, 154, 155, 158, 160, 165, 170, 175, 178, 180, 183, 188, 190, 193, 202, 205, 210, 230, 250"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 100% del livello finale |

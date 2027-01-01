@@ -1356,7 +1356,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "8c09283fd9e5cb68405a178e0447bca1fd9434b1a1e1ea817d16411346f13163",
+    "source_hash": "e06f2f375597b4097cefa7b0a8cce6f44bd8eced96cf99357ee64c2f0a3f96ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1883,7 +1883,7 @@
         "location": {
           "source_document": {
             "document_id": "vigilanza-privata-federdat-gpg-quota-accordo-245848",
-            "title": "vigilanza-privata-federdat-gpg: accordo-245848.txt",
+            "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
             "kind": "altro",
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
             "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
@@ -1901,8 +1901,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General daily quota for the GPG section; not the distinct Servizi fiduciari clause.",
-        "note": "Local text: supplements/accordo-245848.txt. Text SHA-256: d0033ac057247d7867b90056e8ff46daac10ee96d08a8a2f04e1ee942dd0867e."
+        "transformation": "General daily quota for the GPG section; not the distinct Servizi fiduciari clause."
       }
     },
     "leave_rules": {

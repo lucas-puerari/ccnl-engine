@@ -266,28 +266,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli P1, P2, P3A, P3B: bakery 36"
+    ??? note "Per i livelli P1, P2, P3A, P3B: panificazione, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
         | 21 | 32 | un livello sotto |
         | 32 | fine | come il livello finale |
 
-    ??? note "Per i livelli P1, P2, P3A, P3B: bakery 34"
+    ??? note "Per i livelli P1, P2, P3A, P3B: panificazione, 34 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 20 | 2 livelli sotto |
         | 20 | 30 | un livello sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello P4: bakery 28"
+    ??? note "Per il livello P4: panificazione"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 17 | 2 livelli sotto |
         | 17 | 25 | un livello sotto |
         | 25 | fine | come il livello finale |
 
-    ??? note "Per il livello P5: bakery 28 floor"
+    ??? note "Per il livello P5: panificazione"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 17 | un livello sotto |

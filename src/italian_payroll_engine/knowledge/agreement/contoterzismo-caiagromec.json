@@ -2799,7 +2799,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "b92c9182146e261b807f825da36b66c0e510407ec4392594a793c356bee8ee3e",
+    "source_hash": "b83967d92f71681e5282d5f0724b8fbca062f136cfe2273b550e24f804f6fef2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3196,7 +3196,7 @@
         "location": {
           "source_document": {
             "document_id": "contoterzismo-caiagromec-quota-ccnl-a051-ocr",
-            "title": "contoterzismo-caiagromec: CCNL-A051-ocr.txt",
+            "title": "CCNL Contoterzismo A051 (Redigo)",
             "kind": "altro",
             "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
             "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
@@ -3214,8 +3214,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General monthly daily quota divided by 26; the same paragraph excludes voluntarily missed days from monthly pay.",
-        "note": "Local text: supplements/CCNL-A051-ocr.txt. Text SHA-256: 135295e61876adf7201bdcf62473117106bb8a7197db74d617775ddcc205a9b2."
+        "transformation": "General monthly daily quota divided by 26; the same paragraph excludes voluntarily missed days from monthly pay."
       }
     },
     "leave_rules": {

@@ -2096,7 +2096,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "a13c495f7410ff0930dea14d31df682fc6ad011ea9938fc48bb888b9c13d0acb",
+    "source_hash": "d9e8d1aecfa741c19f61778be9a23ee6767cbd8bc87f3f726caa2c954c7ced41",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2470,7 +2470,7 @@
         "location": {
           "source_document": {
             "document_id": "funivie-anef-quota-ccnl-coordinato",
-            "title": "funivie-anef: CCNL-coordinato.txt",
+            "title": "CCNL Impianti a fune, testo unico coordinato (Fit-Cisl, 2025)",
             "kind": "altro",
             "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
             "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
@@ -2488,8 +2488,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "Ordinary monthly pay divided by 26 for a day; divided by 173 for an hour on a normal 40-hour week.",
-        "note": "Local text: supplements/CCNL-coordinato.txt. Text SHA-256: 47e2030105f2e226800c7a53be166beef5b10cd6e55fc7c2cc7286db488d67c7."
+        "transformation": "Ordinary monthly pay divided by 26 for a day; divided by 173 for an hour on a normal 40-hour week."
       }
     },
     "leave_rules": {

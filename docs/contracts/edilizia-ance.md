@@ -313,7 +313,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
     | Fondo per la formazione | Allegato 39, art. 2(a) | non cambia la busta paga |
     | Fondo per la formazione | Allegato 39, art. 2(b) | non cambia la busta paga |
     | Fondo per la formazione | Allegato 39, art. 2(c) | non cambia la busta paga |
-    | Fondo per lavori usuranti (2 clausole) | nel testo | non cambia la busta paga |
+    | Fondo per lavori usuranti (2 clausole) | Protocollo sul Prevedi, PDF p. 300 | non cambia la busta paga |
     | Fondo prepensionamento (2 clausole) | Allegato 42 | non cambia la busta paga |
     | Fondo sanitario | Art. 110-bis Sanedil | calcolata |
     | Incentivo Cassa Edile per qualifiche | Allegato 39 | non cambia la busta paga |
@@ -330,7 +330,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
     | Prestazioni non riscosse Cassa Edile | 2022 Allegato 8 | non cambia la busta paga |
     | Quota associativa Prevedi | Artt. 10 | non cambia la busta paga |
     | Quota di iscrizione Prevedi | Art. 7(5) | non cambia la busta paga |
-    | Quota iniziale Prevedi | nel testo | non cambia la busta paga |
+    | Quota iniziale Prevedi | Accordo nazionale 3 ottobre 2001, punti 1 e 2, PDF p. 264 | non cambia la busta paga |
     | Riduzione contributi Cassa Edile (2 clausole) | Art. 108 | non cambia la busta paga |
     | Rimborso formazione preassuntiva Scuola Edile | Art. 91 | non cambia la busta paga |
     | Rimborso visite mediche Formedil | 2025 Allegato 3 | non cambia la busta paga |
@@ -338,7 +338,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
     | Sostegno per malattie gravi | Allegato 49, patologie gravi | non cambia la busta paga |
     | Trasferimenti tra Casse Edili | 2025 Allegato 5 | non cambia la busta paga |
     | Trattenuta Prevedi Cassa Edile | Art. 22(1) | non cambia la busta paga |
-    | Trattenuta Prevedi Cassa Edile | nel testo | non cambia la busta paga |
+    | Trattenuta Prevedi Cassa Edile | Protocollo sul Prevedi, punto 1 a), PDF p. 299 | non cambia la busta paga |
 
 ??? note "Trattenute, sindacato e sanzioni: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -372,8 +372,8 @@ Il contratto indica come scadenza il 30 giugno 2028.
     |---|---|---|
     | Contributo APE alla Cassa Edile | Allegato C §5 | non cambia la busta paga |
     | Contributo formazione lavoratori somministrati | Allegato I | non cambia la busta paga |
+    | Imponibile convenzionale Cassa Edile | Accordo nazionale 19 luglio 2012, PDF p. 320 | non cambia la busta paga |
     | Imponibile convenzionale Cassa Edile | Allegato 3 | non cambia la busta paga |
-    | Imponibile convenzionale Cassa Edile | nel testo | non cambia la busta paga |
     | Riduzione contributi aziendali (2 clausole) | 2025 Allegato 9 | non cambia la busta paga |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

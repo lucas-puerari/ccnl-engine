@@ -39,10 +39,10 @@
         "published_on": "2025-12-04"
       },
       {
-        "document_id": "file-ccnl-idraulico-forestali-2021-txt",
+        "document_id": "ccnl-idraulico-forestale-2021-2024",
         "title": "CCNL previgente 2021: Art. 49 parametri operai, Art. 7 apprendistato sotto-inquadramento, Art. 52 modello conglobato div=169. Structural rules carried forward to 2025 rinnovo (2025 PDF image-only; full text unavailable).",
         "kind": "altro",
-        "url": "file:ccnl-idraulico-forestali-2021.txt",
+        "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
         "pages": [],
         "published_on": "2021-01-01"
       },
@@ -1389,7 +1389,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "855a9a2bc99ecc2d686b39f756bcdec1857e4b06a090e10a9a16d3b72ab859f8",
+    "source_hash": "2338696760db099766879e2c3f781de055a3d5e914cd1eae2cdb7ce5cdbcb007",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1905,7 +1905,7 @@
         "location": {
           "source_document": {
             "document_id": "sistemazioni-idraulico-forestali-operai-quota-flai2023",
-            "title": "sistemazioni-idraulico-forestali-operai: flai2023.txt",
+            "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
             "kind": "altro",
             "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
             "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
@@ -1923,8 +1923,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "The daily quota for permanent operai is monthly pay divided by 26. The same article excludes unpaid days of voluntary absence from monthly pay.",
-        "note": "Local text: clause--apprenticeship_duration_mappin/text/flai2023.txt. Text SHA-256: aeef841dde40456500c1022eb9e954634aaff4fd52f1c93808a0d1d0272150ad."
+        "transformation": "The daily quota for permanent operai is monthly pay divided by 26. The same article excludes unpaid days of voluntary absence from monthly pay."
       }
     },
     "leave_rules": {

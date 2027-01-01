@@ -1204,7 +1204,7 @@
       "variant": "cig_hospital_and_rotation",
       "source": {
         "document_id": "ccnl-2024.pdf",
-        "section": "Protocollo n. 16 Note applicative"
+        "section": "Protocollo n. 16, PDF p. 171"
       },
       "discriminant": "cig hospital and rotation; Nei casi in cui la Cassa integrazione è effettuata a rotazione, ed i turni sono già stati predisposti,",
       "rule": "No executable bundle value for cig_hospital_and_rotation (Nei casi in cui la Cassa integrazione è effettuata a rotazione, ed i turni sono già stati predisposti,)",

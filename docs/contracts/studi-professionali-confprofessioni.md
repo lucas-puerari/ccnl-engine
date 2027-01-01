@@ -250,28 +250,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli Q, 1, 2: professionalizzante 30"
+    ??? note "Per i livelli Q, 1, 2: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 93% del livello finale |
 
-    ??? note "Per i livelli 3S, 3, 4S, 4: professionalizzante 36"
+    ??? note "Per i livelli 3S, 3, 4S, 4: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 93% del livello finale |
 
-    ??? note "Per i livelli Q, 1, 2, 3S, 3, 4S, 4, 5: qualifica diploma"
+    ??? note "Per i livelli Q, 1, 2, 3S, 3, 4S, 4, 5: qualifica e diploma"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 45% del livello finale |
         | 12 | 24 | 55% del livello finale |
         | 24 | fine | 65% del livello finale |
 
-    ??? note "Per i livelli Q, 1, 2, 3S: alta formazione ricerca"
+    ??? note "Per i livelli Q, 1, 2, 3S: alta formazione e ricerca"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 40% del livello finale |

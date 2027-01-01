@@ -1529,7 +1529,7 @@
       "variant": "apprentice_15_days",
       "source": {
         "document_id": "aiop-rsa-ccnl-integrated-2013",
-        "section": "appendix 1 clauses 5-7"
+        "section": "Appendice 1, PDF p. 88"
       },
       "discriminant": "apprentice_15_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/rsa-aiop.json#(no clause parameter)",

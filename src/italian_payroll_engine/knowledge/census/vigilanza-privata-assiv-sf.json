@@ -93,7 +93,7 @@
       "variant": "gpg_levels",
       "source": {
         "document_id": "uiltucs-it-wp-content-uploads-2024-07-tabelle-ccnl-16-2-2024_firmato-2023-2026-p",
-        "section": "GPG pay table"
+        "section": "Tabella retributiva guardie giurate, PDF p. 1"
       },
       "discriminant": "gpg_levels",
       "rule": "",
@@ -138,7 +138,7 @@
       "variant": "level_b_2026_2027",
       "source": {
         "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
-        "section": "SF signed pay table"
+        "section": "Tabella retributiva servizi fiduciari, PDF p. 2"
       },
       "discriminant": "level_b_2026_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
@@ -168,7 +168,7 @@
       "variant": "level_d_2026_2027",
       "source": {
         "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
-        "section": "SF signed pay table"
+        "section": "Tabella retributiva servizi fiduciari, PDF p. 2"
       },
       "discriminant": "level_d_2026_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
@@ -183,7 +183,7 @@
       "variant": "level_e_2026_2027",
       "source": {
         "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
-        "section": "SF signed pay table"
+        "section": "Tabella retributiva servizi fiduciari, PDF p. 2"
       },
       "discriminant": "level_e_2026_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
@@ -213,7 +213,7 @@
       "variant": "sf_levels",
       "source": {
         "document_id": "vigilanza-sf-tabelle-2023-2026-8299597c",
-        "section": "SF signed pay tables"
+        "section": "Tabella retributiva servizi fiduciari, PDF p. 2"
       },
       "discriminant": "sf_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*].base_salary",
@@ -1450,7 +1450,7 @@
       "variant": "authorized_one_percent",
       "source": {
         "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "Contributi Associativi Sindacali (replacement of Art. 22)"
+        "section": "Art. 22 (testo del 30 maggio 2023), PDF p. 6"
       },
       "discriminant": "authorized_one_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.union_dues",
@@ -1469,7 +1469,7 @@
       "variant": "apprentice",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General title VI, apprenticeship annex reference"
+        "section": "Titolo VI, Capo 1, Apprendistato, PDF p. 46"
       },
       "discriminant": "apprentice",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#apprenticeship",
@@ -1529,7 +1529,7 @@
       "variant": "level_e_entry",
       "source": {
         "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
-        "section": "SF renewed level E"
+        "section": "Tabelle retributive, addetti ai servizi di sicurezza, PDF p. 2"
       },
       "discriminant": "level_e_entry",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels[*]",
@@ -1544,7 +1544,7 @@
       "variant": "level_f_abolished_from_june_2023",
       "source": {
         "document_id": "assiv-accordo-vigilanza-2023-eee0861e",
-        "section": "2023 agreement, Servizi di Sicurezza"
+        "section": "Servizi di Sicurezza, PDF p. 2"
       },
       "discriminant": "level_f_abolished_from_june_2023",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#levels",

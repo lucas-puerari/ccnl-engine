@@ -282,13 +282,13 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli AQ2, AS1: professionalizzante, 24 mesi"
+    ??? note "Per i livelli AQ2, AS1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
         | 12 | fine | un livello sotto |
 
-    ??? note "Per i livelli AS2, AS3, AC1, AC2, AC3, AD1, AD2: professionalizzante tre periodi"
+    ??? note "Per i livelli AS2, AS3, AC1, AC2, AC3, AD1, AD2: tre periodi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |

@@ -419,7 +419,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 ??? note "Controllo 2026-12-28: gpt-6-sol"
     **Ambito:** Checked 14:45:56 CET. 2022 PDF pp. 41-80 page-by-page against the census; inspected art. 64 canteen rate.
 
-    - Art. 64 p. 80: "L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro". The EUR 0.34 monthly substitution remains absent; this audit does not claim computation. Other open rows are named per page in audit.md.
+    - Art. 64 p. 80: "L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro". The EUR 0.34 monthly substitution remains absent; this audit does not claim computation.
 
 ??? note "Controllo 2026-12-28: gpt-6-sol"
     **Ambito:** Checked 14:53:11 CET. 2022 PDF p. 102 art. 100; full-year December 2026 minimum from renewal PDF p. 37.

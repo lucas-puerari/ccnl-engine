@@ -841,7 +841,7 @@
       },
       {
         "kind": "source",
-        "text": "Contratto applicato a ~13.000 dirigenti: 5.500 dirigenti RAL, 5.200 dirigenti PTA (enti locali sanitari), 2.300 segretari comunali e provinciali (truenumbers.it). Platea GOAL.md (~40k) era sovrastimata."
+        "text": "Contratto applicato a ~13.000 dirigenti: 5.500 dirigenti RAL, 5.200 dirigenti PTA (enti locali sanitari), 2.300 segretari comunali e provinciali (truenumbers.it)."
       },
       {
         "kind": "info",
@@ -905,7 +905,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "211b843c54ee21315cc444dcc1b5976e13126ac2778b47d15dfdc1b843a066bf",
+    "source_hash": "2833d9398327d96a5991c6347d7f06d2f11e4f0998fb3d338b3d48e66abe5e20",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

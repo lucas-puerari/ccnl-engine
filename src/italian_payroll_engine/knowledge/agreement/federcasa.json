@@ -2476,7 +2476,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "source_hash": "905402306e7776e092ed8bd252aef1d91ba9a8013a19ff95d08be457c13e411d",
+    "source_hash": "16b393abb1c14a9e31ddc3d3e950ced54bbca3a1feb71c5b1e584712221e2573",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2727,7 +2727,7 @@
         "location": {
           "source_document": {
             "document_id": "federcasa-quota-ccnl-federcasa-2022-2024-ocr",
-            "title": "federcasa: ccnl-federcasa-2022-2024-ocr.txt",
+            "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
             "kind": "altro",
             "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
             "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
@@ -2745,8 +2745,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback.",
-        "note": "Local text: clause--terziario_rates_proxy/ccnl-federcasa-2022-2024-ocr.txt. Text SHA-256: 9c395b09f1d17091d2cb1d4fd5a45d35a75eb256c979dd475b9029a900867608."
+        "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback."
       },
       "base_excluded": [],
       "week_days_methods": [
@@ -2758,7 +2757,7 @@
             "location": {
               "source_document": {
                 "document_id": "federcasa-quota-ccnl-federcasa-2022-2024-ocr",
-                "title": "federcasa: ccnl-federcasa-2022-2024-ocr.txt",
+                "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
                 "kind": "altro",
                 "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
                 "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
@@ -2776,8 +2775,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback.",
-            "note": "Local text: clause--terziario_rates_proxy/ccnl-federcasa-2022-2024-ocr.txt. Text SHA-256: 9c395b09f1d17091d2cb1d4fd5a45d35a75eb256c979dd475b9029a900867608."
+            "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback."
           }
         },
         {
@@ -2788,7 +2786,7 @@
             "location": {
               "source_document": {
                 "document_id": "federcasa-quota-ccnl-federcasa-2022-2024-ocr",
-                "title": "federcasa: ccnl-federcasa-2022-2024-ocr.txt",
+                "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
                 "kind": "altro",
                 "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
                 "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
@@ -2806,8 +2804,7 @@
               "verified_at": "2026-12-31T08:40:20+01:00",
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
-            "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback.",
-            "note": "Local text: clause--terziario_rates_proxy/ccnl-federcasa-2022-2024-ocr.txt. Text SHA-256: 9c395b09f1d17091d2cb1d4fd5a45d35a75eb256c979dd475b9029a900867608."
+            "transformation": "For a stated five-day week use monthly global pay divided by 22; for a six-day week use 26. An unstated week retains the existing fallback."
           }
         }
       ]

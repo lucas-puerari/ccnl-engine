@@ -1765,7 +1765,7 @@
       "variant": "home_worker_same_purpose_absorption",
       "source": {
         "document_id": "cnel-101877-tessile-pmi",
-        "section": "Protocollo 1, paragraph 6"
+        "section": "Protocollo n. 1 punto 6, PDF p. 257"
       },
       "discriminant": "home_worker_same_purpose_absorption",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
@@ -1832,7 +1832,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Annex 5 pp. 291-293: 3.14% is an intermediate conversion, not the payable rate. Table 2.2 corroborated in cnel-610.txt uses 4.13% after indirect accrual is loaded; retained fourteenth-month terms can change it. Require a readable applicable table and payroll selection of the converted base and retained fourteenth regime; EUR 100 x 4.13% = EUR 4.13 rather than EUR 3.14 or EUR 7.50."
+      "remediation": "Annex 5 pp. 291-293: 3.14% is an intermediate conversion, not the payable rate. Table 2.2 corroborated in the CNEL deposit 610 uses 4.13% after indirect accrual is loaded; retained fourteenth-month terms can change it. Require a readable applicable table and payroll selection of the converted base and retained fourteenth regime; EUR 100 x 4.13% = EUR 4.13 rather than EUR 3.14 or EUR 7.50."
     },
     {
       "id": "production_bonus_giocattoli_legacy_lire_table",

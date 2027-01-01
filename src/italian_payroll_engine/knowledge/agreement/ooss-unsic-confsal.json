@@ -1562,7 +1562,7 @@
     "effective_from": "2023-01-19",
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
-    "source_hash": "7145ff67d12d72f5c5f040c642909c79cb64453e27d78f7dcfda75007985f5d1",
+    "source_hash": "745cca5b6ce96c20f7fabada10ad2a0cf3bbc2e6cee64b68778da188871a4ec0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1929,7 +1929,7 @@
         "location": {
           "source_document": {
             "document_id": "ooss-unsic-confsal-quota-cnel-v925-2026-p34-ocr",
-            "title": "ooss-unsic-confsal: CNEL-V925-2026-p34-ocr.txt",
+            "title": "CCNL OOSS UNSIC-CONFSAL, testo definitivo 26 marzo 2026, depositato al CNEL (V925)",
             "kind": "altro",
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
             "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
@@ -1947,8 +1947,7 @@
           "verified_at": "2026-12-31T08:40:20+01:00",
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
-        "transformation": "General daily quota, monthly pay divided by 26 (170 for an hour).",
-        "note": "Local text: pay-tables-check/CNEL-V925-2026-p34-ocr.txt. Text SHA-256: 61b5702666ded6311264ebf0401b0706c086b26d45499e38f0edaef2240ab91b."
+        "transformation": "General daily quota, monthly pay divided by 26 (170 for an hour)."
       }
     },
     "leave_rules": {
