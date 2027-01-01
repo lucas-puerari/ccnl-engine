@@ -24,7 +24,10 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.fund.health.reduced.rules import owes_reduced_shares
+from italian_payroll_engine.fund.health.reduced.rules import (
+    _vertical_or_mixed,
+    owes_reduced_shares,
+)
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -34,6 +37,8 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 
 _CCNL = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 _SCHOOL = "ristorazione_scolastica"
@@ -66,6 +71,32 @@ def _employment(hours: int, pattern: WorkPattern | None) -> Employment:
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
         work_pattern=pattern,
     )
+
+
+def _request_with_days(
+    hours: int, days: int, full_days: int
+) -> PeriodCalculationRequest:
+    return PeriodCalculationRequest(
+        period_id=PeriodId(2027, 1),
+        payment_date=date(2027, 1, 27),
+        ccnl_id=_CCNL,
+        level_code="6",
+        employer=EmployerProfile(headcount=Headcount(60), subsector=_SCHOOL),
+        weekly_hours=WeeklyHours(Decimal(hours)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        full_time_week_days=full_days,
+        work_pattern=WorkPattern(weekday_hours=_days(hours // days, days)),
+    )
+
+
+def test_full_time_hours_on_fewer_days_are_not_reduced() -> None:
+    """Four ten-hour days still total the full-time 40-hour week."""
+    assert not _vertical_or_mixed(_request_with_days(40, 4, 5))
+
+
+def test_five_working_days_are_vertical_against_a_six_day_week() -> None:
+    """Twenty hours over five days is vertical when full time has six days."""
+    assert _vertical_or_mixed(_request_with_days(20, 5, 6))
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
