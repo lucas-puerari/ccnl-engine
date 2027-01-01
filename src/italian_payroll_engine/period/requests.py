@@ -82,7 +82,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             rules and INPS rates
             (:class:`~italian_payroll_engine.calendar.tax_year.rules.TaxYearPolicy`),
             and is propagated to every ledger entry and pay item.
-        ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``E042``).
+        ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``C011``).
         level_code: Contractual level code, e.g. ``C3``.
         level_started_on: Date the worker entered the level, if known.
         opening_state: State entering this period, with the history of the

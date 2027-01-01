@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
@@ -60,6 +60,11 @@ def _balances(**overrides: object) -> OpeningBalances:
             "entry_absence_hours",
             ((date(2026, 3, 1), Decimal(1)), (date(2026, 2, 1), Decimal(1))),
             "OpeningBalances.entry_absence_hours",
+        ),
+        (
+            "entry_absence_hours",
+            ((datetime(2026, 3, 2), Decimal(1)),),  # noqa: DTZ001
+            "OpeningBalances.entry_absence_hours[0]",
         ),
         (
             "deferred_shortfall",

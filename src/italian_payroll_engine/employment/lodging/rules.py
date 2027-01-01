@@ -89,8 +89,9 @@ def lodging_fringe(
     if monthly is None:
         return request
     year, month = request.period_id.year, request.period_id.month
-    share = _month_share(request.employment_period, year, month) * lodged_share(
-        lodging, date(year, month, 1)
+    employment = request.employment_period
+    share = _month_share(employment, year, month) * lodged_share(
+        lodging, date(year, month, 1), employment
     )
     event = FringeEvent(event_date=date(year, month, 1), amount=money(monthly * share))
     return replace(request, events=(*request.events, event))

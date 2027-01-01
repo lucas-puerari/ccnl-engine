@@ -22,7 +22,7 @@ from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
 )
 from italian_payroll_engine.errors import DataIntegrityError, InvalidInputError
-from italian_payroll_engine.irpef.prior.rules import with_recognized
+from italian_payroll_engine.irpef.prior.rules import surtax_withheld, with_recognized
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.services import _sum_ledger
 
@@ -217,9 +217,9 @@ def _closing_tax(op: TaxCashState, outcome: RunOutcome) -> TaxYtd:
     """Return the tax withheld YTD after the run.
 
     The surtax refunded by the conguaglio lowers the surtax withheld, and
-    the acconto or saldo it was taken from.  The IRPEF the conguaglio takes
-    in from earlier employments of the year joins the IRPEF withheld, as
-    the CU of the year totals it.
+    the acconto or saldo it was taken from.  The IRPEF and the surtax the
+    conguaglio takes in from earlier employments of the year join those
+    withheld, as the CU of the year totals them.
 
     Returns:
         The IRPEF, surtax and municipal acconto withheld after the run.
@@ -228,12 +228,13 @@ def _closing_tax(op: TaxCashState, outcome: RunOutcome) -> TaxYtd:
     surtax = amounts.surtax
     settled = surtax.conguaglio
     advance = surtax.advance_withheld(amounts.period_surtax, outcome.tax_year)
+    tax = surtax_withheld(op.tax, amounts.prior)
     return TaxYtd(
-        irpef=op.tax.irpef + amounts.period_irpef + amounts.prior_irpef_withheld,
-        surtax=op.tax.surtax + amounts.period_surtax - surtax.refund,
-        municipal_advance=op.tax.municipal_advance + advance - settled.advance_refunded,
-        regional_settled=op.tax.regional_settled + settled.regional_settled,
-        municipal_settled=op.tax.municipal_settled + settled.municipal_settled,
+        irpef=tax.irpef + amounts.period_irpef + amounts.prior.irpef_withheld,
+        surtax=tax.surtax + amounts.period_surtax - surtax.refund,
+        municipal_advance=tax.municipal_advance + advance - settled.advance_refunded,
+        regional_settled=tax.regional_settled + settled.regional_settled,
+        municipal_settled=tax.municipal_settled + settled.municipal_settled,
     )
 
 
@@ -279,7 +280,7 @@ def _closing_cash(
         # c. 4 DPR 600/1973), as the CU totals it.
         trattamento=replace(
             op.trattamento,
-            recognized=op.trattamento.recognized + amounts.prior_trattamento_paid,
+            recognized=op.trattamento.recognized + amounts.prior.trattamento_paid,
         ).after(
             amounts.period_tratt,
             None if tratt is None else tratt.amount,

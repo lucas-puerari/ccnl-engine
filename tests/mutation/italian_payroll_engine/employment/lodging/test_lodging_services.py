@@ -23,6 +23,7 @@ from italian_payroll_engine.employment.lodging.services import (
     lodged_share,
     with_lodging,
 )
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
 _A2 = {
     a.lodging or "none": a
@@ -45,7 +46,7 @@ def test_values_in_kind_stay_beside_the_other_allowances() -> None:
         allowances=((clause, Decimal(30)), (_A2["housing"], Decimal("19.34"))),
     )
 
-    kept = with_lodging(chain, None, date(2026, 3, 1))
+    kept = with_lodging(chain, None, date(2026, 3, 1), None)
 
     assert [a.code for a, _ in kept.allowances] == ["CLAUSOLA_ELASTICA", "ALLOGGIO_TFR"]
 
@@ -56,7 +57,19 @@ def test_a_lodging_taken_on_the_last_day_is_one_day_of_the_month() -> None:
         heating=LodgingHeating.CENTRAL, lodging_from=date(2026, 3, 31)
     )
 
-    assert lodged_share(lodging, date(2026, 3, 15)) == Decimal(1) / Decimal(31)
+    assert lodged_share(lodging, date(2026, 3, 15), None) == Decimal(1) / Decimal(31)
+
+
+def test_the_days_after_the_exit_are_not_days_in_the_lodging() -> None:
+    """Employed from 10 to 20 March, lodged from the 17th: 4 days of 11."""
+    lodging = ServiceLodging(
+        heating=LodgingHeating.CENTRAL, lodging_from=date(2026, 3, 17)
+    )
+    employment = EmploymentPeriod(date(2026, 3, 10), date(2026, 3, 20))
+
+    share = lodged_share(lodging, date(2026, 3, 1), employment)
+
+    assert share == Decimal(4) / Decimal(11)
 
 
 def test_a_central_heating_is_never_a_heating_substitute() -> None:
@@ -79,7 +92,7 @@ def test_the_energy_value_is_a_tfr_indemnity_paid_in_no_fixed_months() -> None:
         energy_substitute=Decimal(40),
     )
 
-    ((energy, amount),) = _extras(lodging, date(2026, 3, 1))
+    ((energy, amount),) = _extras(lodging, Decimal(1))
 
     assert energy.lodging == "energy_substitute"
     assert energy.tfr_relevant is True
@@ -98,7 +111,9 @@ def test_the_refund_of_a_heating_is_paid_in_proportion_to_the_month() -> None:
         lodging_from=date(2026, 3, 16),
     )
 
-    ((refund, amount),) = _extras(lodging, date(2026, 3, 1))
+    ((refund, amount),) = _extras(
+        lodging, lodged_share(lodging, date(2026, 3, 1), None)
+    )
 
     assert refund.lodging == "heating_refund"
     assert refund.tfr_relevant is False

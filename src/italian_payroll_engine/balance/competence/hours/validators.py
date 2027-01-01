@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 from italian_payroll_engine.collection.validators import tuple_of
@@ -27,6 +27,7 @@ def _pair(value: object, path: str) -> tuple[date, Decimal]:
         isinstance(value, tuple | list)
         and len(value) == 2
         and isinstance(value[0], date)
+        and not isinstance(value[0], datetime)
         and isinstance(value[1], Decimal)
         and value[1].is_finite()
         and value[1] > _ZERO

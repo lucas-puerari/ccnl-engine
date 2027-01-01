@@ -196,8 +196,10 @@ def _category_chain(
     chain = increase_monthly_duty(chain, request.cash_duty_days)
     chain = job_shared(chain, contract.ccnl, request.weekly_hours)
     chain = with_seasonal_supplement(chain, contract.ccnl, request)
-    lodging = request.service_lodging
-    return with_lodging(chain, lodging, contract.tctx.pay), scaling
+    housed = with_lodging(
+        chain, request.service_lodging, contract.tctx.pay, request.employment_period
+    )
+    return housed, scaling
 
 
 def with_change(
