@@ -127,7 +127,12 @@ def test_a_fixed_term_of_one_day_has_consistent_dates() -> None:
         fixed_term_contract_notice=ratio.notice.fixed_term_contract_notice,
         fixed_term_resignation=None,
     )
-    terms = _worker(rules, fixed_term=FixedTerm(term_ends_on=_HIRED), permanent=False)
+    terms = _worker(
+        rules,
+        fixed_term=FixedTerm(term_ends_on=_HIRED),
+        permanent=False,
+        ended_on=_HIRED,
+    )
 
     assert _unstated(terms) is None
 
@@ -168,7 +173,7 @@ def _death_rules() -> NoticeRules:
         (TerminationCause.DEATH, True, 60, 4),
         (TerminationCause.DEATH, False, 12, 1),
         (TerminationCause.DEATH, None, 12, 1),
-        (_D, True, 12, 1),
+        (_D, None, 12, 1),
     ],
     ids=["eligible_survivor", "no_survivor", "survivor_unstated", "dismissal"],
 )

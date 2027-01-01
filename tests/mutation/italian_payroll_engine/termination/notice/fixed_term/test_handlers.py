@@ -287,6 +287,7 @@ def _handled(
     rules = work.notice.model_copy(update={"fixed_term_end": _clause()})
     terms = _terms(
         rules=rules,
+        level="4",
         fixed_term=FixedTerm(term_ends_on=_TERM),
         ended_on=_ENDED,
         ended_by=cause,

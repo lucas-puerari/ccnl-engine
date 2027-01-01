@@ -187,6 +187,8 @@ def _working_days_terms(category: WorkerCategory) -> NoticeTerms:
         rules=rules,
         level="H",
         category=category,
+        hired_on=date(2024, 1, 1),
+        ended_on=date(2026, 4, 16),
         seniority=SeniorityFact.since(
             date(2024, 1, 1), SenioritySource.EMPLOYER_RECORDS
         ),

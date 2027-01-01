@@ -53,7 +53,10 @@ def test_a_contract_of_one_day_gives_one_day() -> None:
 
 @pytest.mark.parametrize("cause", ["dismissal", "resignation"])
 def test_the_days_are_whole(cause: str) -> None:
-    """365 days of contract give 25 days, or 12 to resign."""
+    """365 days are 24 whole blocks of 15 and 5 days over.
+
+    The employer owes 25 days; the worker 24 halved, 12.
+    """
     band = contract_band(
         _BAND,
         _ratio(),

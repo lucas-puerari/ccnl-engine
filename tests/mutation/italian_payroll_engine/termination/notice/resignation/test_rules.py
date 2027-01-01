@@ -6,9 +6,11 @@ from datetime import date
 
 import pytest
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 from italian_payroll_engine.termination.notice.resignation.rules import (
@@ -39,7 +41,7 @@ def _days(received: date, **facts: object) -> tuple[date, date] | None:
 
 
 def test_a_fixed_term_ratio_shortens_the_notice_of_the_band() -> None:
-    """365 days give 25 days to the employer, halved up to 13 or down to 12."""
+    """365 days hold 24 completed blocks of 15: halved up, 12 days."""
     work = load_ccnl("universita-aran").work_rules
     assert work is not None
     assert work.notice is not None
@@ -54,6 +56,10 @@ def test_a_fixed_term_ratio_shortens_the_notice_of_the_band() -> None:
         rules=rules,
         fixed_term=FixedTerm(term_ends_on=date(2026, 12, 31)),
         hired_on=date(2026, 1, 1),
+        permanent=False,
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
     ) == (date(2026, 1, 2), date(2026, 1, 13))
 
 
@@ -90,10 +96,15 @@ def test_the_notice_starts_when_the_ccnl_says() -> None:
 
 
 def test_working_days_are_counted_on_the_week_of_the_worker() -> None:
-    """Ten working days of a five-day week from Saturday 3 January."""
+    """Ten working days of a five-day week from Saturday 3 January 2026.
+
+    5, 7, 8 and 9, 12 to 16, and 19 January: the 6th is Epiphany.
+    """
     rules = _poste(_band(months=0, days=10, working_days=True), starts="day_after")
 
-    assert _days(date(2026, 1, 2), rules=rules, week_days=5) == (
-        date(2026, 1, 3),
-        date(2026, 1, 16),
-    )
+    assert _days(
+        date(2026, 1, 2),
+        rules=rules,
+        week_days=5,
+        holidays=load_national_holidays(),
+    ) == (date(2026, 1, 3), date(2026, 1, 19))

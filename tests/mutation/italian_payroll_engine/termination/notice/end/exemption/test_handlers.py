@@ -37,6 +37,7 @@ def _expiry(fixed_term: FixedTerm | None) -> NoticeTerms:
         ended_on=_END,
         ended_by=TerminationCause.FIXED_TERM_EXPIRY,
         fixed_term=fixed_term,
+        permanent=fixed_term is None,
     )
 
 

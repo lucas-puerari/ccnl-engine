@@ -28,6 +28,7 @@ from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.termination.notice import services
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.fixed_term.models import (
@@ -207,7 +208,7 @@ def test_a_resigning_apprentice_is_read_at_the_first_level() -> None:
     """The CCNL that says so takes the level the apprenticeship started at."""
     ctx = _noticed(_context(), apprentice_resignation_initial_level=True)
     contract = Apprentice(
-        months_elapsed=3, initial_level="6", training_ends_on=date(2028, 12, 31)
+        months_elapsed=10, initial_level="6", training_ends_on=date(2028, 12, 31)
     )
 
     terms = notice_terms(_resigned(ctx, contract_type=contract))
@@ -224,6 +225,9 @@ def test_the_training_ends_in_the_month_of_competence() -> None:
     ctx = _requested(
         _context("commercio-confcommercio"),
         employment_period=EmploymentPeriod(date(2023, 11, 16), None),
+        seniority=SeniorityFact.since(
+            date(2023, 11, 16), SenioritySource.EMPLOYER_RECORDS
+        ),
         contract_type=Apprentice(
             months_elapsed=35, track="livelli_2_5", suspension_days=()
         ),
