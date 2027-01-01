@@ -13,15 +13,23 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationIssue,
+    CalculationStatus,
+)
+from italian_payroll_engine.default.models import FactEnforcement
 from italian_payroll_engine.default.services import (
     _defaulted,
     _members,
     _options,
+    required_facts,
 )
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
 )
+from tests.unit.italian_payroll_engine.reconciliation.builders import ResultBuilder
 
 _CATEGORIES = ("operaio", "impiegato", "quadro", "dirigente")
 
@@ -94,3 +102,61 @@ def test_a_field_without_enumeration_or_not_held_has_no_options() -> None:
     assert _options(request, "Employment", "weekly_hours") == ()
     assert _options(request, "Employment", "no_such_field") == ()
     assert _options(request, "Dependent", "own_income") == ()
+
+
+def test_required_facts_reports_missing_and_decided_defaults_in_registry_order() -> (
+    None
+):
+    """Only a period field is actionable, and a pending default alone is assumed."""
+    employment = commercio_l4()
+    assert employment.seniority is not None
+    request = period(
+        replace(
+            employment,
+            category=None,
+            seniority=replace(employment.seniority, career_months=0),
+        ),
+        2,
+    )
+    opening = CalculationIssue(
+        "opening_state_unknown",
+        "The February opening state is unstated.",
+        CalculationStatus.INCOMPLETE,
+        fact="opening_state",
+    )
+    category = CalculationIssue(
+        "worker_category_unknown",
+        "The worker category is unstated.",
+        CalculationStatus.INCOMPLETE,
+        fact="category",
+    )
+    result = replace(
+        ResultBuilder().build(),
+        issues=(opening, category),
+        decisions=tuple(
+            CalculationDecision(
+                capability=capability,
+                status=CalculationStatus.FINAL,
+                reason_code="applied",
+                rule="ccnl/commercio-confcommercio",
+                rule_version="2026",
+            )
+            for capability in ("seniority", "base_salary")
+        ),
+    )
+    found = required_facts(request, result)
+    assert [(row.field, row.status, row.capability) for row in found] == [
+        ("PeriodInput.opening_state", "missing", "irpef"),
+        ("Employment.category", "missing", "worker_category"),
+        ("SeniorityFact.birth_date", "assumed", "seniority"),
+        ("EmploymentPeriod.uninterrupted_service_started_on", "assumed", "base_salary"),
+    ]
+    first, worker, birth, _ = found
+    assert first.fact == "opening_state"
+    assert first.enforcement is FactEnforcement.REPORTED
+    assert "later run" in first.consequence
+    assert worker.fact == "employment.category"
+    assert worker.options == _CATEGORIES
+    assert birth.enforcement is FactEnforcement.PENDING
+    assert birth.fact == "seniority.birth_date"
+    assert birth.options == ()
