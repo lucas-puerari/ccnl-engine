@@ -143,3 +143,4 @@ def test_an_unknown_leave_history_pays_no_bank_hours() -> None:
     assert result is not None
     assert result.items == ()
     assert [i.code for i in result.issues] == ["leave_history_unknown"]
+    assert result.account == account
