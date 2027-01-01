@@ -53,6 +53,13 @@ def test_more_than_the_pay_is_refused() -> None:
     )
 
 
+def test_zero_leave_does_not_change_withheld_amount_in_error() -> None:
+    """Only negative leave amounts contribute to the reported withholding."""
+    with pytest.raises(OutOfScopeError) as error:
+        check_excess_leave_within_pay((_item("-1"), _item("0.00")), Decimal(-1))
+    assert "withheld (1)" in str(error.value)
+
+
 @pytest.mark.parametrize(
     ("amount", "pay"), [("-200", "0"), ("200", "-50"), ("0", "-50")]
 )
