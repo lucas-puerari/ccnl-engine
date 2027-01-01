@@ -159,3 +159,103 @@ def test_an_excluded_logistics_level_earns_neither_daily_nor_night_allowance() -
     assert TravelTerms(rule, slug, hourly=HourlyTerms(level_code="C3")).entitled(
         rule, _DAY
     )
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "expected"),
+    [
+        ("OV1", frozenset({"sales"}), False),
+        ("OV1", frozenset({"other"}), True),
+        ("other", frozenset({"sales"}), True),
+    ],
+)
+def test_agreed_diaria_excludes_only_its_level_and_role(
+    level: str, roles: frozenset[str], expected: bool
+) -> None:
+    """An individual agreement replaces the CCNL diaria only for its holders."""
+    rules = _clause(_SHOP)
+    assert rules.agreed_diaria is not None
+    agreed = rules.agreed_diaria.model_copy(update={"role": "sales"})
+    rules = rules.model_copy(update={"agreed_diaria": agreed})
+    terms = TravelTerms(rules, _SHOP, roles=roles, hourly=HourlyTerms(level_code=level))
+    assert terms.entitled(rules, _DAY) is expected
+
+
+@pytest.mark.parametrize(
+    ("roles", "expected"),
+    [(frozenset({"driver"}), True), (frozenset({"other"}), False)],
+)
+def test_allowance_restricted_to_named_roles(
+    roles: frozenset[str], expected: bool
+) -> None:
+    """Only a worker holding a listed role earns the allowance."""
+    rules = _clause(_SHOP).model_copy(
+        update={"roles": ("driver",), "agreed_diaria": None}
+    )
+    assert TravelTerms(rules, _SHOP, roles=roles).entitled(rules, _DAY) is expected
+
+
+def test_unlisted_subsector_keeps_default_allowance() -> None:
+    """A subsector without an override uses the general tariff."""
+    rules = _clause(_BUS)
+    assert TravelTerms(rules, _BUS, subsector="other").resolved(_DAY) is rules
+
+
+def test_no_rule_has_no_night_allowance() -> None:
+    """A trip with no CCNL allowance earns no night amount."""
+    event = TravelAllowanceEvent(
+        _DAY, days=1, outside_municipality=True, meals_lodging="none", overnight=True
+    )
+    assert TravelTerms(None, _SHOP).night(event) == _D(0)
+
+
+def test_missing_hourly_base_reports_date_and_feature() -> None:
+    """An hourly share requires an hourly base on the travel date."""
+    share = TravelDailyShare(
+        rate=_D("0.1"),
+        base="hourly",
+        divisor=_D(1),
+        day_trip_hour_divisor=_D(1),
+        day_trip_hour_rate=_D(1),
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        TravelTerms(None, _SHOP).share_base(share, _DAY)
+    assert caught.value.as_of == _DAY
+    assert caught.value.feature == "travel_allowance"
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_legacy_section_selects_its_own_tariff(legacy: bool) -> None:
+    """The section's own tariff applies only to its employers."""
+    other = _clause(_BUS)
+    rules = _clause(_SHOP).model_copy(update={"legacy_section": other})
+    assert TravelTerms(rules, _SHOP, legacy=legacy).resolved(_DAY) is (
+        other if legacy else rules
+    )
+
+
+def test_absent_rules_resolve_to_none_even_with_subsector() -> None:
+    """A subsector cannot select a tariff without an allowance."""
+    assert TravelTerms(None, _SHOP, subsector="other").resolved(_DAY) is None
+
+
+@pytest.mark.parametrize("gate", ["categories", "subsectors"])
+def test_missing_eligibility_fact_names_the_feature(gate: str) -> None:
+    """A missing category or sector reports the travel feature and date."""
+    values = (WorkerCategory.OPERAIO,) if gate == "categories" else ("travel",)
+    rules = _clause(_SHOP).model_copy(update={gate: values, "agreed_diaria": None})
+    with pytest.raises(MissingRuleError) as caught:
+        TravelTerms(rules, _SHOP).entitled(rules, _DAY)
+    assert caught.value.feature == "travel_allowance"
+    assert caught.value.as_of == _DAY
+
+
+def test_underived_hourly_share_reports_requested_field() -> None:
+    """An underived hourly rate identifies the travel event field."""
+    rules = _clause("edilizia-ance").by_category[WorkerCategory.OPERAIO]
+    share = rules.daily_share
+    assert share is not None
+    with pytest.raises(MissingRuleError) as caught:
+        TravelTerms(None, _SHOP, hourly=HourlyTerms()).share_base(share, _DAY)
+    assert caught.value.feature == "travel_allowance"
+    assert "TravelAllowanceEvent.daily_amount" in str(caught.value)
