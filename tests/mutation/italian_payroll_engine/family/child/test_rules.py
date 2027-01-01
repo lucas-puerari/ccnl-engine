@@ -17,6 +17,7 @@ import pytest
 from italian_payroll_engine.family.child.rules import (
     child_due_months,
     children_deductions,
+    children_within_income_limit,
 )
 from italian_payroll_engine.family.inputs import Dependent, DependentRelationship
 from italian_payroll_engine.family.loaders import load_family_deduction_rules
@@ -188,3 +189,11 @@ class TestSoleParent:
             [_child(date(2012, 3, 1))], _D(30000), _RULES, sole_parent=True
         )
         assert deduction.amount == _D(0)
+
+
+def test_a_child_outside_the_year_does_not_hide_the_next_one() -> None:
+    """The first stopped being dependent in 2025, the second has no income."""
+    gone = _child(date(2000, 5, 1), dependent_until=date(2025, 6, 30))
+    child = _child(date(2015, 5, 1))
+
+    assert children_within_income_limit([gone, child], _RULES.children, 2026) is True
