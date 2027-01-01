@@ -35,6 +35,8 @@ from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
     TerminationCause,
     WorkerCategory,
 )
@@ -190,3 +192,76 @@ def test_the_other_facts_keep_their_issues_and_order() -> None:
 
     assert once_per_category((roles, rate, pay)) == (roles, pay)
     assert once_per_category((roles, rate)) == (roles, rate)
+
+
+_CRAFTS = "metalmeccanico-artigianato"
+_STEP_UNKNOWN = "entry_level_category_unknown"
+
+
+def _sixth(
+    category: WorkerCategory | None,
+    hired: date,
+    month: tuple[int, int],
+    started: date | None = None,
+) -> PeriodResult:
+    """Return the regular run of a sixth-level worker of the craft metalworkers.
+
+    Returns:
+        The period result of the run of ``month``.
+    """
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(*month),
+            payment_date=date(*month, 27),
+            employment=Employment(
+                ccnl_id=_CRAFTS,
+                roles=frozenset(),
+                level_code="6",
+                category=category,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                level_started_on=started,
+            ),
+            employer=EmployerProfile(headcount=Headcount(8)),
+        )
+    )
+
+
+def test_the_months_at_the_level_count_from_the_hire_without_a_start() -> None:
+    """Hired on 16 November 2024, 23 months by 31 October 2026, inside 12 to 24.
+
+    Without a start at the level, the hire date starts the count: the step
+    by category is open, so the unknown category is asked.
+    """
+    result = _sixth(None, date(2024, 11, 16), (2026, 10))
+
+    assert _STEP_UNKNOWN in {i.code for i in result.issues}
+
+
+def test_the_months_at_the_level_count_from_its_start() -> None:
+    """Hired on 1 December 2022 (46 months) but at the level since 16 November 2024.
+
+    The 23 months at the level by 31 October 2026 are inside 12 to 24, so the
+    step by category is open and the unknown category is asked.  Counted from
+    the hire, the worker would be past the 24 months and would not be asked.
+    """
+    result = _sixth(None, date(2022, 12, 1), (2026, 10), started=date(2024, 11, 16))
+
+    assert _STEP_UNKNOWN in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(
+    ("category", "asked"),
+    [(None, True), (WorkerCategory.OPERAIO, False), (WorkerCategory.IMPIEGATO, False)],
+    ids=["unknown", "operaio", "impiegato"],
+)
+def test_the_step_is_asked_only_without_a_category(
+    category: WorkerCategory | None, asked: bool
+) -> None:
+    """Inside 12 to 24 months the category decides the pay: asked only if unknown."""
+    result = _sixth(category, date(2024, 11, 16), (2026, 10))
+
+    assert (_STEP_UNKNOWN in {i.code for i in result.issues}) is asked
