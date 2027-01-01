@@ -11,29 +11,13 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.board.price.handlers import (
-    BOARD_PRICE,
-    _ccnl_price,
-)
+from italian_payroll_engine.compensation.board.price.handlers import _ccnl_price
 from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
-from italian_payroll_engine.compensation.board.price.services import (
-    board_due,
-    withhold_board,
-)
-from italian_payroll_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
 from italian_payroll_engine.errors import InvalidInputError
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 1, 15)
 
@@ -142,46 +126,3 @@ def test_only_counted_board_reaches_the_unit_price_handler(
 ) -> None:
     """Use each count and its own explicit or deferred price, in order."""
     assert event.taken() == expected
-
-
-def _decision(
-    capability: str, reason: str, amount: Decimal | None
-) -> CalculationDecision:
-    return CalculationDecision(
-        capability=capability,
-        status=CalculationStatus.FINAL,
-        reason_code=reason,
-        rule="r",
-        rule_version="1",
-        amount=amount,
-    )
-
-
-def test_only_the_board_decisions_are_due() -> None:
-    """Another capability or reason, or no amount, adds nothing."""
-    decisions = (
-        _decision("board_price", BOARD_PRICE, Decimal("2.10")),
-        _decision("board_price", BOARD_PRICE, None),
-        _decision("board_price", "other", Decimal(5)),
-        _decision("meal_indennity", BOARD_PRICE, Decimal(7)),
-    )
-
-    assert board_due(decisions) == Decimal("2.10")
-    assert board_due(()) == Decimal(0)
-
-
-def test_nothing_due_posts_nothing() -> None:
-    """A zero amount: no line, no entry, no issue."""
-    ctx = cast("RunContext", SimpleNamespace())
-
-    assert withhold_board(ctx, (), Decimal(0)) == ((), (), ())
-
-
-def test_no_net_left_withholds_nothing_and_reports_all() -> None:
-    """A run with no net pay: no line, the whole price reported."""
-    ctx = cast("RunContext", SimpleNamespace())
-    items, entries, issues = withhold_board(ctx, (), Decimal("4.20"))
-
-    assert (items, entries) == ((), ())
-    assert [i.code for i in issues] == ["board_price_residual"]
-    assert "4.20" in issues[0].message

@@ -82,15 +82,28 @@ def test_a_role_for_another_stated_level_does_not_change_its_rule() -> None:
     assert selected.level_by_code("H").transition_to is None
 
 
-def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
+@pytest.mark.parametrize(
+    ("roles", "started", "field", "message"),
+    [
+        (
+            frozenset({"carrellista_logistica"}),
+            None,
+            "Employment.level_started_on",
+            "the mandatory role passage needs the date the level began",
+        ),
+        (
+            frozenset({"carrellista_logistica", "other_forklift"}),
+            date(2026, 1, 1),
+            "Employment.roles",
+            "multiple mandatory role passages apply",
+        ),
+    ],
+    ids=["missing-start", "conflicting-roles"],
+)
+def test_invalid_role_passages_identify_the_problem(
+    roles: frozenset[str], started: date | None, field: str, message: str
+) -> None:
     """No provisional minimum when the job or tenure cannot be selected."""
-    worker = _worker(frozenset({"carrellista_logistica"}), None)
-    with pytest.raises(InvalidInputError) as missing:
-        with_role_transitions(_CCNL, worker, date(2027, 1, 1))
-    assert (missing.value.field, missing.value.feature) == (
-        "Employment.level_started_on",
-        "base_salary",
-    )
     h = _CCNL.level_by_code("H")
     extra = RoleTransition.model_validate({
         "role": "other_forklift",
@@ -110,18 +123,10 @@ def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
             )
         }
     )
-    with pytest.raises(InvalidInputError) as conflict:
-        with_role_transitions(
-            ccnl,
-            _worker(
-                frozenset({"carrellista_logistica", "other_forklift"}), date(2026, 1, 1)
-            ),
-            date(2027, 1, 1),
-        )
-    assert (conflict.value.field, conflict.value.feature) == (
-        "Employment.roles",
-        "base_salary",
-    )
+    with pytest.raises(InvalidInputError) as error:
+        with_role_transitions(ccnl, _worker(roles, started), date(2027, 1, 1))
+    assert (error.value.field, error.value.feature) == (field, "base_salary")
+    assert str(error.value) == message
 
 
 @pytest.mark.parametrize(

@@ -9,6 +9,7 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
@@ -105,6 +106,30 @@ def test_missing_historical_allowance_and_seniority() -> None:
     )
     assert excluded_parts == [(date(2026, 1, 1), Decimal("1949.99"))]
     assert not excluded_issues
+
+    # A missing table does not erase the next fixed allowance: 1,949.99 + 50.
+    known = Allowance(
+        code="fixed",
+        description="Fixed monthly allowance",
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(50)
+                ),
+            )
+        ),
+        reinstatement_relevant=True,
+    )
+    mixed = level.model_copy(
+        update={"fixed_allowances": (*level.fixed_allowances, known)}
+    )
+    terms = ReinstatementTerms(contract, mixed)
+    parts, issues = _priced_parts(
+        event, replace(_terms_context("1949.99"), backpay=terms), terms
+    )
+    assert parts == [(date(2026, 1, 1), Decimal("1999.99"))]
+    assert [issue.code for issue in issues] == ["reinstatement_table_unknown"]
+
     increments = contract.parameters.seniority_increments.model_copy(
         update={"maximum_count": 1}
     )
@@ -255,6 +280,16 @@ def test_what_was_paid_is_taken_off_the_month() -> None:
         "2025-01"
     ]
 
+    # 1,400 first clears January, then leaves 600 of February and all of March.
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 3, 31), "1400"), _terms_context("1000")
+    )
+    assert _restored(effect) == [Decimal(600), Decimal(1000)]
+    assert [a.decision.inputs["reference_period"] for a in effect.apart_arrears] == [
+        "2025-02",
+        "2025-03",
+    ]
+
 
 def test_an_unpriced_month_is_omitted_but_a_later_month_is_paid() -> None:
     """The controlled table starts in January 2020; only January earns 1,000."""
@@ -305,6 +340,23 @@ def test_prior_months_carry_the_same_deduction_group() -> None:
         ("2025-11", "back", Decimal(120)),
         ("2025-12", "back", Decimal(120)),
     ]
+    assert [a.rate for a in effect.apart_arrears] == [Decimal("0.23")] * 2
+    assert not effect.issues
+
+
+def test_undeclared_deductions_are_not_treated_as_zero() -> None:
+    """A known separate rate does not settle whether deductions were used."""
+    event = replace(
+        _span(date(2025, 12, 1), date(2025, 12, 31)),
+        separate_tax_rate=Decimal("0.23"),
+    )
+
+    effect = _handle_reinstatement(event, _terms_context("1000"))
+
+    (arrear,) = effect.apart_arrears
+    assert arrear.unused_deductions is None
+    (issue,) = effect.issues
+    assert issue.code == "arrears_unused_deductions_unknown"
 
 
 def test_the_accounting_of_each_month_adds_up() -> None:
@@ -318,6 +370,20 @@ def test_the_accounting_of_each_month_adds_up() -> None:
         Decimal(2000),
         Decimal(2000),
     )
+    assert effect.inps_delta == Decimal(4000)
+    # Each month's posting must point to a distinct pay item for that month.
+    item_ids = ["back_202511", "back_202512", "back_202601", "back_202602"]
+    assert [item.item_id for item in effect.items] == item_ids
+    assert [intent.source_item_id for intent in effect.intents] == item_ids
+
+
+def test_a_span_can_end_in_the_payment_month() -> None:
+    """March backpay is allowed in March; one covered day earns 3,100 / 31."""
+    effect = _handle_reinstatement(
+        _span(date(2026, 3, 1), date(2026, 3, 1)), _terms_context("3100")
+    )
+
+    assert _restored(effect) == [Decimal(100)]
 
 
 def test_a_span_past_the_payment_month_names_its_last_day() -> None:
@@ -349,3 +415,13 @@ def test_a_notice_of_the_rule_is_about_the_arrears() -> None:
 
     assert issue.code == "reinstatement_overpaid"
     assert issue.capability == "contract_renewal_arrears"
+
+
+def test_an_exact_offset_is_not_an_overpayment() -> None:
+    """A month of 1,000 already paid in full needs no payment or notice."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31), "1000"), _terms_context("1000")
+    )
+
+    assert not effect.items
+    assert not effect.issues

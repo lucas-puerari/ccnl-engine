@@ -6,22 +6,26 @@ seniority and 10 of allowance, 8 x 1,730 / 173 = 80.00.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.agreement.validity.rules import (
     TimeSeries,
     ValidityPeriod,
 )
-from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
 from italian_payroll_engine.extra_month.settlement.services import (
     ExtraMonthSettlement,
 )
@@ -29,12 +33,15 @@ from italian_payroll_engine.leave.permit.monetised.services import (
     monetised_permit_payment,
 )
 from italian_payroll_engine.ledger.models import AccountKind
-from italian_payroll_engine.pay_item.facade import CompetencePeriod
-from italian_payroll_engine.pay_item.policies import PolicyContext
-from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.pay_item.policies import PolicyResolver, _Rule
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.models import RunKind
+from tests.unit.italian_payroll_engine.absence.insured.builders import insured_request
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.context.services import RunContext
 
 _ALLOWANCE = Allowance(
@@ -58,6 +65,24 @@ _PAY = MonthlyPayChain(
 _DAY = date(2026, 12, 18)
 
 
+def _steel_context(kind: RunKind, *, shifts: bool | None = True) -> RunContext:
+    """Build the December run of a steel worker.
+
+    Returns:
+        The run context with a hand-valued pay chain.
+    """
+    req = insured_request(12)
+    request = replace(
+        req,
+        employer=replace(req.employer, subsector="steel"),
+        qualifying_shifts=shifts,
+        payment_date=_DAY,
+        run=PayrollRun(run_kind=kind, year=2026, month=12),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    return replace(ctx, chain=_PAY, ratei_chain=_PAY)
+
+
 def _paid(
     kind: RunKind = RunKind.THIRTEENTH,
     *,
@@ -65,33 +90,18 @@ def _paid(
     accrued: str | None = None,
     liquidated: ExtraMonthKind = ExtraMonthKind.THIRTEENTH,
 ) -> ExtraMonthSettlement:
-    settlements: tuple[SimpleNamespace, ...] = ()
+    ctx = _steel_context(kind, shifts=shifts)
+    settlements: tuple[ExtraMonthAccrual, ...] = ()
     if accrued is not None:
-        ratei = SimpleNamespace(
-            kind=liquidated,
-            accrued=Decimal(accrued),
-            fraction=Decimal("0.5"),
+        start = date(2026, 1, 1)
+        settlements = (
+            ExtraMonthAccrual(
+                kind=liquidated,
+                window=AccrualWindow(start, start, date(2026, 12, 31)),
+                months=int(accrued),
+            ),
         )
-        settlements = (ratei,)
-    ctx = SimpleNamespace(
-        contract=SimpleNamespace(
-            ccnl=load_ccnl("metalmeccanico-federmeccanica"),
-            tctx=SimpleNamespace(competence=date(2026, 12, 1), payment=_DAY),
-        ),
-        run_kind=kind,
-        chain=_PAY,
-        ratei_chain=_PAY,
-        settlements=settlements,
-        request=SimpleNamespace(
-            employer=EmployerProfile(headcount=Headcount(50), subsector="steel"),
-            qualifying_shifts=shifts,
-        ),
-        resolver=bundled_policies(),
-        policy_context=PolicyContext(year=2026, as_of=_DAY),
-        run_id="december",
-        cp=CompetencePeriod(year=2026, month=12),
-    )
-    return monetised_permit_payment(cast("RunContext", ctx))
+    return monetised_permit_payment(replace(ctx, settlements=settlements))
 
 
 def test_the_thirteenth_run_pays_the_hours_at_its_own_value() -> None:
@@ -102,13 +112,14 @@ def test_the_thirteenth_run_pays_the_hours_at_its_own_value() -> None:
     (item,) = found.items
     (entry,) = found.entries
     assert (item.item_id, item.quantity, item.amount, item.payment_date) == (
-        "permit_monetised_december",
+        "permit_monetised_2026-12-thirteenth",
         Decimal(8),
         amount,
         _DAY,
     )
     assert (entry.account, entry.amount) == (AccountKind.CASH_EARNINGS, amount)
     assert entry.policy_decision_id
+    assert item.source
     assert (found.inps_base, found.tfr_base, found.irpef_base) == (
         amount,
         amount,
@@ -116,11 +127,20 @@ def test_the_thirteenth_run_pays_the_hours_at_its_own_value() -> None:
     )
 
 
-def test_a_liquidated_thirteenth_pays_them_on_its_share() -> None:
-    """Half a thirteenth: 865 of gross, 8 x 865 / 173 = 40.00."""
-    found = _paid(RunKind.REGULAR, accrued="6")
+@pytest.mark.parametrize(
+    ("accrued", "amount"), [("6", Decimal("40.00")), ("1", Decimal("6.67"))]
+)
+def test_a_liquidated_thirteenth_pays_them_on_its_share(
+    accrued: str, amount: Decimal
+) -> None:
+    """Half a thirteenth: 865 of gross, 8 x 865 / 173 = 40.00.
 
-    assert [i.amount for i in found.items] == [Decimal("40.00")]
+    One month: 141.67 base + 1.67 seniority + 0.83 allowance = 144.17;
+    8 x 144.17 / 173 rounds to 6.67.
+    """
+    found = _paid(RunKind.REGULAR, accrued=accrued)
+
+    assert [i.amount for i in found.items] == [amount]
 
 
 @pytest.mark.parametrize(
@@ -145,3 +165,88 @@ def test_a_liquidated_fourteenth_pays_no_hours() -> None:
 def test_a_worker_off_shifts_has_no_hours() -> None:
     """Zero hours, no earning."""
     assert _paid(shifts=False) == ExtraMonthSettlement()
+
+
+@pytest.mark.parametrize(
+    ("tax", "contribution", "tfr", "inps_base", "tfr_base", "irpef_base"),
+    [
+        ("exempt", "included", "included", 80, 80, 0),
+        ("ordinary", "excluded", "included", 0, 80, 80),
+        ("ordinary", "included", "excluded", 80, 0, 80),
+    ],
+)
+def test_monetised_hours_enter_only_the_bases_allowed_by_policy(
+    tax: str,
+    contribution: str,
+    tfr: str,
+    inps_base: int,
+    tfr_base: int,
+    irpef_base: int,
+) -> None:
+    """Excluding a base does not take the EUR 80 earning out of the other bases."""
+    ctx = _steel_context(RunKind.THIRTEENTH)
+    rule = _Rule(
+        policy_id="test/permit",
+        policy_version="1",
+        kinds=("fixed_allowance_earning",),
+        effective_from=date(2020, 1, 1),
+        effective_until=None,
+        tax=tax,
+        contribution=contribution,
+        tfr=tfr,
+        cost="employee_cash",
+        legal_basis="test",
+    )
+    found = monetised_permit_payment(replace(ctx, resolver=PolicyResolver([rule])))
+
+    assert (found.inps_base, found.tfr_base, found.irpef_base) == (
+        Decimal(inps_base),
+        Decimal(tfr_base),
+        Decimal(irpef_base),
+    )
+
+
+class _NextYearDivisor(BundledKnowledgeRepository):
+    """Use a contract whose divisor is only known from January 2027."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the contract with a future hourly divisor.
+
+        Returns:
+            The bundled contract with no divisor effective in December 2026.
+        """
+        contract = super().load_ccnl(ccnl_id)
+        divisor = TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    value=Decimal(173), valid_from=date(2027, 1, 1), valid_until=None
+                ),
+            ),
+        )
+        parameters = contract.parameters.model_copy(update={"hourly_divisor": divisor})
+        return contract.model_copy(update={"parameters": parameters})
+
+
+def test_zero_thirteenth_does_not_need_an_effective_hourly_divisor() -> None:
+    """A December hire below the accrual threshold has no hours to monetise."""
+    req = insured_request(12)
+    request = replace(
+        req,
+        employer=replace(req.employer, subsector="steel"),
+        qualifying_shifts=True,
+        run=PayrollRun(run_kind=RunKind.THIRTEENTH, year=2026, month=12),
+        employment_period=EmploymentPeriod(date(2026, 12, 22)),
+    )
+    ctx = build_context(request, _NextYearDivisor(), bundled_policies())
+
+    assert monetised_permit_payment(ctx) == ExtraMonthSettlement()
+
+
+def test_tfr_base_leaves_out_the_share_of_an_excluded_individual_allowance() -> None:
+    """Eight hours on 1,730 gross give EUR 80, less EUR 0.46 on the excluded 10."""
+    ctx = _steel_context(RunKind.THIRTEENTH)
+    excluded = _ALLOWANCE.model_copy(update={"individual": True, "tfr_relevant": False})
+    chain = replace(_PAY, allowances=((excluded, Decimal(10)),))
+    found = monetised_permit_payment(replace(ctx, chain=chain))
+
+    assert found.tfr_base == Decimal("79.54")

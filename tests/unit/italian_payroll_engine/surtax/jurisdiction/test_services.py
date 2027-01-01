@@ -9,6 +9,7 @@ names no region.
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
@@ -24,6 +25,7 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.surtax.models import SurtaxRules
 
 
 def _request(regione: str | None, comune: str | None) -> PeriodCalculationRequest:
@@ -49,6 +51,24 @@ def test_the_comune_names_the_region_when_none_is_stated(
     derived = with_domicile_region(request, bundled_repository())
     assert derived.regione == regione
     assert derived == replace(request, regione=regione)
+
+
+def test_missing_payment_year_table_uses_the_competence_year(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """December paid in January still locates Alghero in Sardinia."""
+    facts = replace(RESIDENT_ALGHERO, regione=None)
+    request = period_request(
+        period(commercio_l4(), 12, facts=facts, payment_date=date(2027, 1, 8))
+    )
+    repo = bundled_repository()
+    bundled_rules = repo.load_surtax_rules
+
+    def rules_available_in_2026(year: int) -> SurtaxRules | None:
+        return bundled_rules(year) if year == 2026 else None
+
+    monkeypatch.setattr(repo, "load_surtax_rules", rules_available_in_2026)
+    assert with_domicile_region(request, repo) == replace(request, regione="IT-88")
 
 
 def test_an_unknown_comune_names_no_region() -> None:

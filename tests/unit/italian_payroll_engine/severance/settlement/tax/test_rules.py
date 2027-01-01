@@ -9,13 +9,16 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.inputs import EmploymentPeriod, Permanent
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
 from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
+from italian_payroll_engine.severance.provision.models import TfrAdvancePaid
 from italian_payroll_engine.severance.settlement.fund.services import _Fund
 from italian_payroll_engine.severance.settlement.gap.models import (
+    _ADVANCES,
     _BEFORE_2001,
     _NO_RULES,
 )
+from italian_payroll_engine.severance.settlement.models import TfrCessationDeduction
 from italian_payroll_engine.severance.settlement.tax.rules import (
     _rate_gap,
     _tax_gap,
@@ -23,9 +26,12 @@ from italian_payroll_engine.severance.settlement.tax.rules import (
     average_rate,
     cessation_deduction,
     separate_tax,
+    untaxed,
+    with_advances,
 )
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
 from italian_payroll_engine.types import Bracket
+from tests.unit.italian_payroll_engine.severance.builders import settlement_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -59,6 +65,20 @@ def test_the_deduction_follows_the_reference_income(
 ) -> None:
     """70 up to 7,500, down to 50 at 28,000, down to zero at 30,000."""
     assert cessation_deduction(_RULES, reference) == deduction
+
+
+def test_the_lower_threshold_uses_the_configured_full_deduction() -> None:
+    """At the lower limit, use 75, not the next band's 50 + 20."""
+    rule = TfrCessationDeduction(
+        full=Decimal(75),
+        floor=Decimal(50),
+        span=Decimal(20),
+        lower=Decimal(7500),
+        middle=Decimal(28000),
+        upper=Decimal(30000),
+    )
+    rules = _RULES.model_copy(update={"cessation_deduction": rule})
+    assert cessation_deduction(rules, Decimal(7500)) == Decimal("75.00")
 
 
 def test_the_shares_take_four_decimals() -> None:
@@ -121,6 +141,41 @@ def test_separate_tax_records_the_cessation_deduction_it_applies() -> None:
         (ctx, _RULES, 144), fund, Decimal(1000), None, inputs
     ) == Decimal(160)
     assert inputs["cessation_deduction"] == Decimal(70)
+    assert inputs["average_rate"] == Decimal("0.23")
+    assert inputs["brackets_year"] == "2026"
+
+
+def test_separate_tax_subtracts_the_recorded_fixed_term_deduction() -> None:
+    """€1,000 for one year gives a €12,000 reference taxed at 23% on either scale."""
+    period = EmploymentPeriod(date(2025, 2, 1), date(2026, 1, 28))
+    ctx = settlement_context(period=period, contract_type=FixedTerm())
+    fund = _Fund(Decimal(1000), Decimal(0), Decimal(0))
+    inputs: dict[str, Decimal | str] = {}
+
+    # Art. 19 c. 1-ter TUIR: 61.97 for 12 months. The cessation deduction is
+    # 50 + 20 * trunc4(16,000 / 20,500) = 65.608, rounded to 65.61.
+    expected_tax = Decimal(230) - Decimal("61.97") - Decimal("65.61")
+    assert separate_tax((ctx, _RULES, 12), fund, Decimal(1000), None, inputs) == (
+        expected_tax
+    )
+    assert inputs["fixed_term_deduction"] == Decimal("61.97")
+
+
+@pytest.mark.parametrize(
+    ("advanced", "withheld"), [(Decimal(100), Decimal(0)), (Decimal(0), Decimal(23))]
+)
+def test_separate_tax_records_advances_even_if_one_amount_is_zero(
+    advanced: Decimal, withheld: Decimal
+) -> None:
+    """Either a taxable advance or prior withholding belongs in the record."""
+    ctx = settlement_context()
+    fund = _Fund(Decimal(1000), Decimal(0), Decimal(100), advanced, withheld)
+    inputs: dict[str, Decimal | str] = {}
+
+    separate_tax((ctx, _RULES, 73), fund, Decimal(1000), None, inputs)
+
+    assert inputs["advances_taxable"] == advanced
+    assert inputs["advances_tax"] == withheld
 
 
 def test_share_is_truncated_not_rounded_to_four_digits() -> None:
@@ -144,3 +199,53 @@ def test_rate_can_be_computed_for_a_hire_on_the_first_day_of_the_new_regime(
     assert _rate_gap(ctx, _Fund(Decimal(1000), Decimal(0), Decimal(0))) is (
         None if in_scope else _BEFORE_2001
     )
+
+
+@pytest.mark.parametrize(
+    ("taxable", "tax", "complete"),
+    [
+        (None, None, False),
+        (Decimal(80), None, False),
+        (None, Decimal(18), False),
+        (Decimal(80), Decimal(0), True),
+    ],
+)
+def test_the_rate_requires_both_tax_facts_for_prior_advances(
+    taxable: Decimal | None, tax: Decimal | None, complete: bool
+) -> None:
+    """The tax and its base must both be known, but may be zero."""
+    ctx = settlement_context()
+    fund = _Fund(Decimal(1000), Decimal(0), Decimal(100), taxable, tax)
+
+    assert _rate_gap(ctx, fund) is (None if complete else _ADVANCES)
+
+
+@pytest.mark.parametrize(
+    ("taxable", "tax", "missing"),
+    [
+        (None, Decimal(0), True),
+        (Decimal(80), None, True),
+        (Decimal(80), Decimal(0), False),
+    ],
+)
+def test_an_advance_is_untaxed_if_either_tax_fact_is_missing(
+    taxable: Decimal | None, tax: Decimal | None, missing: bool
+) -> None:
+    """A known zero is not a missing value in the settlement conguaglio."""
+    advance = TfrAdvancePaid(date(2026, 1, 20), Decimal(100), taxable, tax)
+
+    assert untaxed((advance,)) is missing
+
+
+def test_current_year_advances_add_to_prior_tax_facts() -> None:
+    """Add taxable bases (80 + 45 + 15) and withholding (18 + 10 + 3)."""
+    fund = _Fund(Decimal(1000), Decimal(0), Decimal(100), Decimal(80), Decimal(18))
+    advances = (
+        TfrAdvancePaid(date(2026, 1, 5), Decimal(50), Decimal(45), Decimal(10)),
+        TfrAdvancePaid(date(2026, 1, 20), Decimal(20), Decimal(15), Decimal(3)),
+    )
+
+    result = with_advances(fund, advances)
+
+    assert result.advances_taxable == Decimal(140)
+    assert result.advances_tax == Decimal(31)

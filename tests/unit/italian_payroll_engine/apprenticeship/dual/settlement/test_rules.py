@@ -19,33 +19,44 @@ from italian_payroll_engine.extra_month.schedule.models import (
 )
 
 
-def _one_month() -> ExtraMonthAccrual:
+def _settlement(months: int) -> ExtraMonthAccrual:
     start = date(2026, 1, 1)
     return ExtraMonthAccrual(
         kind=ExtraMonthKind.THIRTEENTH,
         window=AccrualWindow(start, start, date(2026, 12, 31)),
-        months=1,
+        months=months,
     )
 
 
-def test_one_accrued_month_uses_ratei_hours() -> None:
-    """Even a single accrued month requires its own hours."""
+@pytest.mark.parametrize("months", [0, 1])
+def test_only_positive_accrual_uses_ratei_hours(months: int) -> None:
+    """Even a single accrued month uses its own hours; zero leaves them unused."""
     hours = DualHours(Decimal(0), Decimal(0), Decimal(100))
     apprentice = Apprentice(
         9, programme=ApprenticeshipProgramme.FIRST_LEVEL, ratei_hours=hours
     )
-    result = ratei_apprentice(apprentice, (_one_month(),), "test-ccnl")
-    assert result is not None
-    assert result.hours == hours
+    result = ratei_apprentice(apprentice, (_settlement(months),), "test-ccnl")
+
+    if months == 0:
+        assert result is None
+    else:
+        assert result is not None
+        assert result.hours == hours
 
 
-def test_the_missing_hours_error_names_the_feature_and_the_hours() -> None:
-    """The error tells the caller which hours must be supplied."""
+def test_the_missing_hours_error_identifies_the_settlement_and_required_hours() -> None:
+    """Identify the programme, the contract and the hours the caller must supply."""
     apprentice = Apprentice(9, programme=ApprenticeshipProgramme.FIRST_LEVEL)
     with pytest.raises(MissingRequiredFactError) as exc:
-        ratei_apprentice(apprentice, (_one_month(),), "test-ccnl")
+        ratei_apprentice(apprentice, (_settlement(1),), "test-ccnl")
+    assert (
+        str(exc.value)
+        == "the final settlement of a first_level apprentice of 'test-ccnl' "
+        "needs the hours its ratei accrued over"
+    )
     assert (
         exc.value.remediation
         == "State Apprentice.ratei_hours: school, company training, work."
     )
     assert exc.value.feature == "apprenticeship"
+    assert exc.value.ruleset == "test-ccnl"
