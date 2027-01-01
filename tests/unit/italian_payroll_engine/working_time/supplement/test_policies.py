@@ -225,6 +225,10 @@ def test_hours_apart_decision_and_issue(
     assert decision.status is status
     assert decision.inputs["hours_paid_apart"] == label
     assert pay.apart == apart
+    if apart:
+        assert decision.inputs["hours_amount"] == Decimal(apart)
+    else:
+        assert "hours_amount" not in decision.inputs
     if message is None:
         assert issue is None
     else:
@@ -320,8 +324,15 @@ def test_excluded_sunday_band_issue_depends_on_hours(paid_apart: bool | None) ->
         )
 
 
-def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
-    """A periodic-shift rate of 55% replaces the excluded band's: 8 x 55% x 10."""
+@pytest.mark.parametrize(
+    ("in_periodic_shift", "rate", "amount", "label"),
+    [(True, "0.55", "44.00", "yes"), (False, "0.30", "24.00", "no")],
+    ids=["periodic-rate", "ordinary-rate"],
+)
+def test_restricted_band_uses_the_rate_for_the_workers_shift_status(
+    in_periodic_shift: bool, rate: str, amount: str, label: str
+) -> None:
+    """Eight hours at EUR 10 get 55% in a periodic shift, 30% otherwise."""
     band = next(b for b in _bands() if b.code == "TDS_DOMENICA").model_copy(
         update={
             "excludes_periodic_shift": True,
@@ -330,12 +341,18 @@ def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
         }
     )
     event = HolidayWorkEvent(
-        _DAY, hours=_HOURS, kind=HolidayWorkKind.SUNDAY, in_periodic_shift=True
+        _DAY,
+        hours=_HOURS,
+        kind=HolidayWorkKind.SUNDAY,
+        in_periodic_shift=in_periodic_shift,
     )
+    terms = _terms(_with_bands((band,)))
 
-    assert resolve_supplement(event, _terms(_with_bands((band,)))).amount == Decimal(
-        "44.00"
-    )
+    pay = resolve_supplement(event, terms)
+
+    assert pay.rate == Decimal(rate)
+    assert pay.amount == Decimal(amount)
+    assert supplement_decision(event, pay, terms).inputs["in_periodic_shift"] == label
 
 
 @pytest.mark.parametrize(
@@ -376,6 +393,15 @@ def test_resolve_supplement_units(
     if style == "turn":
         inputs = supplement_decision(event, pay, terms).inputs
         assert (inputs["per_shift"], inputs["shift_divisor"]) == ("true", Decimal(20))
+    elif style == "day":
+        # The contract's absence rule divides EUR 1680 by 26; 30% rounds to EUR 19.38.
+        assert pay.base is None
+        assert pay.daily is not None
+        inputs = supplement_decision(event, pay, terms).inputs
+        assert inputs["per_day"] == "true"
+        assert inputs["daily_divisor"] == Decimal(26)
+        assert inputs["daily_quota"] == Decimal(1680) / Decimal(26)
+        assert inputs["daily_divisor_rule"] == terms.rule_of("work_rules.absence_rules")
 
 
 def test_a_band_paid_by_the_hour_asks_for_the_hours() -> None:
