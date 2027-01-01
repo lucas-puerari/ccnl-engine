@@ -16,9 +16,11 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
-from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.fund.contractual import rules as contractual
 from italian_payroll_engine.fund.contractual.deferral.models import ContributionDeferral
@@ -32,9 +34,16 @@ from italian_payroll_engine.fund.contractual.rules import (
     contractual_rules,
     contractual_run,
 )
-from italian_payroll_engine.pension_fund.inputs import NoPensionFund
+from italian_payroll_engine.pension_fund.inputs import (
+    NoPensionFund,
+    PensionFundEnrolment,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from italian_payroll_engine.fund.models import ContractualFundContribution
@@ -118,6 +127,118 @@ def _ctx(
             settlements=(),
         ),
     )
+
+
+@pytest.mark.parametrize(
+    ("hire_day", "weekly", "amount"),
+    [
+        (18, 40, "0"),
+        (17, 40, "13.00"),
+        (16, 40, "13.00"),
+        (16, 20, "6.50"),
+    ],
+)
+def test_ance_monthly_contribution_needs_fifteen_days_and_scales_to_the_week(
+    hire_day: int,
+    weekly: int,
+    amount: str,
+) -> None:
+    """Prevedi level 3: €13.00 for at least 15 days, halved at 20/40 hours."""
+    request = PeriodCalculationRequest(
+        ccnl_id="edilizia-ance-impiegati",
+        level_code="3",
+        category=WorkerCategory.IMPIEGATO,
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        employment_period=EmploymentPeriod(date(2026, 3, hire_day)),
+        paid_into_fund_before=True,
+        weekly_hours=WeeklyHours(Decimal(weekly)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        pension_fund=NoPensionFund(),
+    )
+    result = contractual_run(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+    assert result.amount == Decimal(amount)
+    assert result.key == "3"
+    assert result.issue is None
+
+
+@pytest.mark.parametrize(
+    ("permanent", "enrolled", "extra", "amount"),
+    [
+        (True, False, False, "15"),
+        (False, False, False, "0"),
+        (True, True, False, "5"),
+        (False, True, False, "5"),
+        (True, False, True, "0"),
+    ],
+)
+def test_previambiente_adds_the_nonmember_contribution_only_to_covered_months(
+    *,
+    permanent: bool,
+    enrolled: bool,
+    extra: bool,
+    amount: str,
+) -> None:
+    """Art. 65 cc. 11 and 13: €5 for members, plus €10 for contractual enrolment."""
+    request = PeriodCalculationRequest(
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="Q",
+        category=WorkerCategory.QUADRO,
+        period_id=PeriodId(2026, 12),
+        payment_date=date(2026, 12, 21),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        run=PayrollRun.thirteenth(2026, 12) if extra else PayrollRun.regular(2026, 12),
+        contract_type=Permanent() if permanent else FixedTerm(renewals=0),
+        pension_fund=PensionFundEnrolment(
+            "PREVIAMBIENTE", Decimal("0.013"), tfr_to_fund=True
+        )
+        if enrolled
+        else NoPensionFund(),
+    )
+    result = contractual_run(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+    assert result.amount == Decimal(amount)
+    assert result.issue is None
+    if enrolled:
+        assert result.not_enrolled is None
+
+
+@pytest.mark.parametrize(
+    "category", [None, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO]
+)
+def test_ance_level_seven_needs_the_category_for_the_monthly_table(
+    category: WorkerCategory | None,
+) -> None:
+    """The level 7 monthly contribution is €20 only for a stated covered category."""
+    request = PeriodCalculationRequest(
+        ccnl_id="edilizia-ance-impiegati",
+        level_code="7",
+        category=category,
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        employer=EmployerProfile(headcount=Headcount(20)),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        pension_fund=NoPensionFund(),
+    )
+    result = contractual_run(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+    if category is None:
+        assert result.amount == Decimal(0)
+        assert result.issue is not None
+        assert result.issue.code == "contractual_fund_category_unknown"
+        assert result.issue.fact == "category"
+        assert result.issue.blocks
+        assert "state Employment.category" in result.issue.message
+    else:
+        assert result.issue is None
+        assert result.amount == Decimal(20)
+        assert result.key == "7"
 
 
 def test_a_month_reads_the_level_and_the_amount_not_enrolled() -> None:
