@@ -66,6 +66,7 @@ def test_periods_follow_each_other() -> None:
         (one, HigherDuties("4", _LAST)),
         (HigherDuties("5", _FIRST), next_day),
         (next_day, one),
+        ("5",),
     ):
         with pytest.raises(InvalidInputError, match=r"Employment\.higher_duties"):
             check_higher_duties(periods)

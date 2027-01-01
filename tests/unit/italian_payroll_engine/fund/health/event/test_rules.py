@@ -134,13 +134,13 @@ def test_a_named_fund_and_its_group_are_left_to_the_event() -> None:
     assert [f.code for f in left] == ["fund_c", "fund_d", "fund_e"]
 
 
-def test_an_unnamed_event_beside_default_quotas_asks_for_the_name() -> None:
+@pytest.mark.parametrize("codes", [("fund_a",), ("fund_a", "fund_b")])
+def test_an_unnamed_event_beside_default_quotas_asks_for_the_name(
+    codes: tuple[str, ...],
+) -> None:
     """An unnamed out-of-share event must identify which default quota it replaces."""
-    funds = (
-        _fund("fund_a", default_paid=True, employee=Decimal(1)),
-        _fund("fund_b", default_paid=True, employee=Decimal(2)),
-    )
-    with pytest.raises(MissingRequiredFactError, match="fund_a, fund_b") as error:
+    funds = tuple(_fund(c, default_paid=True, employee=Decimal(1)) for c in codes)
+    with pytest.raises(MissingRequiredFactError, match=", ".join(codes)) as error:
         less_event_funds(_ctx(_event(None, in_cassa_share=False)), funds)
     assert error.value.feature == "bilateral_fund"
 

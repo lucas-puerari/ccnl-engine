@@ -75,7 +75,10 @@ def test_the_cap_binds_and_nothing_without_ivs() -> None:
 def test_the_cap_covers_2024_to_2026_through_the_eighteenth_birthday_month(
     competence: date, youngest: date, cap: Decimal | None
 ) -> None:
-    """L. 213/2023 art. 1 c. 180 includes the month the youngest turns eighteen."""
+    """L. 213/2023 art. 1 c. 180 includes the month the youngest turns eighteen.
+
+    L. 213/2023 art. 1 c. 180: January 2024 to December 2026.
+    """
     ctx = exemption_context(competence, mothers_exemption=MothersExemption(youngest))
     assert mother_cap(ctx) == cap
 

@@ -185,6 +185,9 @@ def test_the_element_needs_three_years(
 ) -> None:
     """Art. 54-bis: three qualifying years of 150 days, from 1 January 2027.
 
+    Verbale 28/05/2026, p. 34: an OTD with three consecutive years of 150 days
+    with the employer is paid 0.4% of the salario contrattuale on the hours.
+
     The rate is 0 from 2022 to 2026 and the series starts in 2022: before
     either, nothing is due.
     """
