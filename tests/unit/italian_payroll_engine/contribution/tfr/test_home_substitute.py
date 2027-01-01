@@ -38,6 +38,21 @@ def test_ern_substitute_is_a_fraction_of_net_tfr() -> None:
     assert accrual.kept_amount == Decimal("122.15")
 
 
+def test_zero_substitute_can_equal_the_accrual_without_dividing_by_zero() -> None:
+    """A month without work can transfer zero and retain the full nominal share."""
+    inp = _tfr_inp()
+    inp.tfr_pay = Decimal(0)
+    inp.pension = SimpleNamespace(
+        tfr_to_fund=True, tfr_notional=False, tfr_share=Decimal(1)
+    )
+    inp.home_pension_tfr_amount = Decimal(0)
+
+    accrual = tfr_accrual(inp, _breakdown())
+
+    assert accrual.fund_amount == Decimal(0)
+    assert accrual.paid_share == Decimal(1)
+
+
 def test_substitute_cannot_exceed_net_accrual() -> None:
     """A 138.16 transfer exceeds the net 138.15 quota by one cent."""
     inp = _tfr_inp()
