@@ -5,10 +5,12 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 from unittest.mock import Mock, call, sentinel
 
 import pytest
 
+from italian_payroll_engine.assurance.policies import EngineMode
 from italian_payroll_engine.balance.cash.account.models import TaxYtd
 from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
@@ -30,6 +32,9 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     year,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.year.payment.services import PlannedPayment
 
 
 def test_unidentified_opening_totals_report_opening_field() -> None:
@@ -215,14 +220,12 @@ def test_only_pending_payments_consume_the_limit_across_tax_years(
         },
     )
     repo = bundled_repository()
-    engine = Engine(
-        repo, bundled_policies(), "bundle-7", services.EngineMode.OPERATIONAL
-    )
+    engine = Engine(repo, bundled_policies(), "bundle-7", EngineMode.OPERATIONAL)
     prepared = prepare_year(plan, repo)
     oct_pay, nov_pay, dec_pay, thirteenth = prepared.payments
     own, late = (oct_pay, nov_pay), (dec_pay, thirteenth)
 
-    def own_state(*payments: services.PlannedPayment) -> PeriodState:
+    def own_state(*payments: PlannedPayment) -> PeriodState:
         return PeriodState(
             accrual=EmploymentAccrualState(
                 competence_runs=tuple(p.payment.run_id for p in payments)
