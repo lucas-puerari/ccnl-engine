@@ -9,8 +9,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,6 +21,7 @@ from italian_payroll_engine.pension_fund.enrolment.fee.services import (
     with_fee,
 )
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.run.types import RunKind
 from tests.unit.italian_payroll_engine.builders import run_context
 
@@ -47,16 +47,20 @@ def terms() -> PensionFundTerms:
     return replace(found, fee=EnrolmentFeeDue(), service_unknown=False)
 
 
-def _run(hired: date | None, kind: RunKind = RunKind.REGULAR) -> RunContext:
-    period = None if hired is None else EmploymentPeriod(hired)
-    return cast(
-        "RunContext",
-        SimpleNamespace(
-            request=SimpleNamespace(employment_period=period),
-            contract=SimpleNamespace(tctx=SimpleNamespace(competence=date(2026, 3, 1))),
-            run_kind=kind,
-        ),
+def _run(
+    hired: date | None, kind: RunKind = RunKind.REGULAR, *, service: date | None = None
+) -> RunContext:
+    period = (
+        None
+        if hired is None
+        else EmploymentPeriod(hired, uninterrupted_service_started_on=service)
     )
+    run = (
+        PayrollRun.thirteenth(2026, 3)
+        if kind is RunKind.THIRTEENTH
+        else PayrollRun.regular(2026, 3)
+    )
+    return run_context("farmacie-private-h121", "1", run=run, employment_period=period)
 
 
 def test_before_the_minimum_service_neither_side_pays_a_rate(
@@ -90,29 +94,49 @@ def test_an_extra_month_run_charges_no_fee(terms: PensionFundTerms) -> None:
     assert extra == terms
 
 
+@pytest.mark.parametrize(
+    ("employer", "employee"),
+    [(Decimal(8), Decimal(2)), (Decimal(8), Decimal(0)), (Decimal(0), Decimal(2))],
+    ids=["both-sides", "employer-only", "employee-only"],
+)
 def test_the_fee_enters_the_inputs_of_the_decision_when_charged(
-    terms: PensionFundTerms,
+    terms: PensionFundTerms, employer: Decimal, employee: Decimal
 ) -> None:
-    """No fee, no input."""
-    charged = replace(terms, fee=EnrolmentFeeDue(Decimal(8), Decimal(2)))
+    """A fee paid by either side reports both shares, including a zero share."""
+    charged = replace(terms, fee=EnrolmentFeeDue(employer, employee))
 
     assert fee_inputs(terms) == {}
     assert fee_inputs(charged) == {
-        "enrolment_fee_employer": Decimal(8),
-        "enrolment_fee_employee": Decimal(2),
+        "enrolment_fee_employer": employer,
+        "enrolment_fee_employee": employee,
     }
 
 
 @pytest.mark.parametrize(
-    ("hired", "due"),
-    [(date(2025, 9, 1), True), (date(2025, 10, 1), False)],
-    ids=["sixth-month-passed", "one-month-short"],
+    ("hired", "service", "due"),
+    [
+        pytest.param(date(2025, 9, 1), None, True, id="sixth-month-passed"),
+        pytest.param(date(2025, 10, 1), None, False, id="one-month-short"),
+        pytest.param(
+            date(2025, 9, 1), date(2025, 10, 1), False, id="service-restarted"
+        ),
+    ],
 )
 def test_the_rates_start_in_the_month_the_service_is_passed(
-    terms: PensionFundTerms, hired: date, due: bool
+    terms: PensionFundTerms, hired: date, service: date | None, due: bool
 ) -> None:
     """Six months from September are passed in March; from October in April."""
-    found = with_fee(_run(hired), _ENROLMENT, terms)
+    found = with_fee(_run(hired, service=service), _ENROLMENT, terms)
 
     assert found.employee_rate == (terms.employee_rate if due else Decimal(0))
     assert found.employer_rate == (terms.employer_rate if due else Decimal(0))
+
+
+def test_first_contribution_month_flags_an_unknown_joining_date(
+    terms: PensionFundTerms,
+) -> None:
+    """A fee for a September hire who joined at hire would first fall in March."""
+    enrolment = replace(_ENROLMENT, enrolled_on=None)
+    found = with_fee(_run(date(2025, 9, 1)), enrolment, terms)
+
+    assert found.fee == EnrolmentFeeDue(unknown=True)

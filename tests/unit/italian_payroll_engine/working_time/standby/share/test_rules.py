@@ -31,18 +31,23 @@ def _shares(start: date) -> StandbyHourShares:
 
 
 @pytest.mark.parametrize(
-    ("start", "ruleset"),
+    ("start", "ruleset", "kind"),
     [
-        pytest.param(date(2027, 1, 1), "sample", id="share-not-yet-in-force"),
-        pytest.param(date(2026, 1, 1), "ccnl", id="no-hourly-base"),
+        pytest.param(
+            date(2027, 1, 1), "sample", StandbyKind.HOURS, id="share-not-yet-in-force"
+        ),
+        pytest.param(date(2026, 1, 1), "ccnl", StandbyKind.HOURS, id="no-hourly-base"),
+        pytest.param(
+            date(2026, 1, 1), "sample", StandbyKind.WORKED_DAY, id="not-hours"
+        ),
     ],
 )
 def test_what_cannot_be_read_is_a_missing_standby_rule(
-    start: date, ruleset: str
+    start: date, ruleset: str, kind: StandbyKind
 ) -> None:
     """The error names the feature, and the CCNL when the share is missing."""
     hourly = HourlyTerms(ruleset=ruleset)
-    event = StandbyEvent(_DAY, StandbyKind.HOURS, Decimal(8))
+    event = StandbyEvent(_DAY, kind, Decimal(8))
 
     with pytest.raises(MissingRuleError) as raised:
         share_pay(event, _shares(start), hourly)

@@ -23,6 +23,9 @@ from italian_payroll_engine.contribution.exemption.inputs import (
     ExemptionMeasure,
     MothersExemption,
 )
+from italian_payroll_engine.contribution.exemption.mothers.services import (
+    MOTHERS_COMPONENT,
+)
 from italian_payroll_engine.contribution.exemption.services import (
     EXEMPTION_COMPONENT,
     OTHER_RUN,
@@ -31,10 +34,15 @@ from italian_payroll_engine.contribution.exemption.services import (
     exemption_run,
     with_exemption,
 )
+from italian_payroll_engine.contribution.exemption.social.services import (
+    SOCIAL_EMPLOYEE,
+    SOCIAL_EMPLOYER,
+)
 from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.fund.solidarity.services import (
     EMPLOYER_COMPONENT as SOLIDARITY_EMPLOYER,
 )
@@ -47,6 +55,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.run.types import RunKind
 from italian_payroll_engine.sector.loaders import load_year_rules
+from tests.unit.italian_payroll_engine.builders import run_context
 from tests.unit.italian_payroll_engine.contribution.exemption.builders import (
     exemption_context,
 )
@@ -108,8 +117,15 @@ def _young(start: date = _HIRED) -> ContributionExemption:
         (EmploymentPeriod(date(2026, 1, 11)), _HIRED, "338.52"),
         (EmploymentPeriod(_HIRED, date(2026, 1, 10)), _HIRED, "161.20"),
         (EmploymentPeriod(date(2025, 1, 1)), date(2026, 1, 31), "16.12"),
+        (EmploymentPeriod(_HIRED, date(2026, 2, 10)), _HIRED, "500.00"),
     ],
-    ids=["no-period", "hired-on-the-11th", "left-on-the-10th", "last-day"],
+    ids=[
+        "no-period",
+        "hired-on-the-11th",
+        "left-on-the-10th",
+        "last-day",
+        "leaves-next-month",
+    ],
 )
 def test_the_cap_follows_the_days_covered(
     period: EmploymentPeriod | None, start: date, cap: str
@@ -203,14 +219,29 @@ def _cut_breakdown() -> ContributionBreakdown:
     )
 
 
-def test_the_decision_reports_the_amount_exempted() -> None:
-    """40.00 exempted, under the tax year of the run."""
+@pytest.mark.parametrize(
+    ("breakdown", "amount"),
+    [(_cut_breakdown(), Decimal(40)), (_BREAKDOWN, Decimal(0))],
+    ids=["posted", "no-posting"],
+)
+def test_the_decision_reports_the_amount_exempted(
+    breakdown: ContributionBreakdown, amount: Decimal
+) -> None:
+    """Trace the amount posted, or zero, and the admitted measure's terms."""
     ctx = exemption_context(contribution_exemption=_young())
 
-    (decision,) = exemption_decisions(ctx, _cut_breakdown())
+    (decision,) = exemption_decisions(ctx, breakdown)
 
-    assert decision.amount == Decimal(40)
+    assert decision.amount == amount
     assert decision.rule_version == "2026"
+    assert decision.status is CalculationStatus.FINAL
+    # DL 60/2024 art. 22 and INPS circ. 90/2025: full share, standard cap and code.
+    assert decision.inputs == {
+        "measure": "young",
+        "share": "1",
+        "cap": "500.00",
+        "code": "EG35",
+    }
 
 
 def test_the_mothers_decision_follows_the_exemption() -> None:
@@ -226,3 +257,53 @@ def test_the_mothers_decision_follows_the_exemption() -> None:
         "contribution_exemption_applied",
         "mothers_ivs_exemption_applied",
     ]
+
+
+@pytest.mark.parametrize(
+    ("agreement", "level", "facts", "postings", "employer", "reason", "amount"),
+    [
+        (
+            "commercio-confcommercio",
+            "4",
+            {"mothers_exemption": MothersExemption(date(2015, 4, 2))},
+            ((MOTHERS_COMPONENT, -90),),
+            200,
+            "mothers_ivs_exemption_applied",
+            90,
+        ),
+        (
+            "cooperative-sociali",
+            "B",
+            {"type_b_disadvantaged": True},
+            ((SOCIAL_EMPLOYEE, -90), (SOCIAL_EMPLOYER, -200)),
+            0,
+            "social_coop_relief_applied",
+            290,
+        ),
+    ],
+    ids=["mothers-ivs", "type-b-cooperative"],
+)
+def test_other_exemptions_trace_their_postings_without_an_admitted_hire_measure(
+    agreement: str,
+    level: str,
+    facts: dict[str, object],
+    postings: tuple[tuple[str, int], ...],
+    employer: int,
+    reason: str,
+    amount: int,
+) -> None:
+    """Trace 90 of employee IVS or both cooperative shares (90 + 200)."""
+    ctx = run_context(agreement, level, month=1, **facts)
+    breakdown = ContributionBreakdown(
+        Decimal(0),
+        Decimal(employer),
+        tuple(
+            ContributionComponent(name, Decimal(-posted), Decimal(-1), Decimal(posted))
+            for name, posted in postings
+        ),
+    )
+
+    (decision,) = exemption_decisions(ctx, breakdown)
+
+    assert decision.reason_code == reason
+    assert decision.amount == Decimal(amount)

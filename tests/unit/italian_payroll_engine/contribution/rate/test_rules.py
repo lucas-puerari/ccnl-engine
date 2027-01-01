@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.contribution.rate.rules import (
     inps_employer_rate,
     resolve_rates,
@@ -23,6 +24,7 @@ from italian_payroll_engine.employment.inputs import (
     FixedTerm,
     Permanent,
 )
+from italian_payroll_engine.sector.loaders import load_year_rules
 from tests.unit.italian_payroll_engine.builders import make_domestic_year_rules
 from tests.unit.italian_payroll_engine.contribution.builders import inps_year_rules
 
@@ -52,6 +54,18 @@ class TestResolveRates:
         r = resolve_rates(inps_year_rules(), contract, None)
         assert r.employer_rate == _D("0.2898") + _D("0.014") + _D("0.005")
         assert r.employer_ivs_rate == _D("0.2381")
+
+    def test_public_fixed_term_adds_ordinary_naspi_only_to_employer_rate(self) -> None:
+        """INPS circ. 140/2012 §3: add 1.31% + 0.30%, outside IVS."""
+        rules = load_year_rules(2026, TaxSector.PUBBLICA_AMMINISTRAZIONE, 20)
+        contract = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE)
+        expected = _D("0.2420") + _D("0.0131") + _D("0.0030")
+
+        rates = resolve_rates(rules, contract, None)
+
+        assert rates.employer_rate == expected
+        assert rates.employer_ivs_rate == _D("0.2420")
+        assert rates.employee_rate == _D("0.0880")
 
     def test_excluded_fixed_term_keeps_the_permanent_rates(self) -> None:
         """A replacement worker (c. 29 lett. a) pays the permanent rates."""
@@ -106,6 +120,35 @@ class TestResolveRates:
             ).employer_rate
             for m in (0, 12, 24)
         ] == [_D("0.0311"), _D("0.0461"), _D("0.1161")]
+
+
+def test_equivalent_family_treatment_removes_cuaf_from_the_employer_rate() -> None:
+    """INPS circ. 117/2022 annex 1: the exemption removes the 0.68% CUAF."""
+    rules = load_year_rules(2026, TaxSector.ENTI_PUBBLICI_ECONOMICI, 10)
+    assert rules.inps is not None
+    expected = rules.inps.employer_rate - _D("0.0068")
+    employer = EmployerProfile(headcount=Headcount(10), cuaf_exemption=True)
+
+    adjusted = with_employer_facts(rules, employer)
+
+    assert adjusted.inps is not None
+    assert adjusted.inps.employer_rate == expected
+    assert adjusted.inps.employer_ivs_rate == rules.inps.employer_ivs_rate
+
+
+def test_craft_employer_in_the_indotto_adds_cigs_to_both_rates() -> None:
+    """D.Lgs. 148/2015 artt. 20 and 23: above 15, add 0.60% and 0.30%."""
+    rules = load_year_rules(2026, TaxSector.ARTIGIANATO, 16)
+    assert rules.inps is not None
+    expected_employer = rules.inps.employer_rate + _D("0.006")
+    expected_employee = rules.inps.employee_rate + _D("0.003")
+    employer = EmployerProfile(headcount=Headcount(16), cigs_indotto=True)
+
+    adjusted = with_employer_facts(rules, employer)
+
+    assert adjusted.inps is not None
+    assert adjusted.inps.employer_rate == expected_employer
+    assert adjusted.inps.employee_rate == expected_employee
 
 
 def test_mountain_zone_reduces_the_employer_rates() -> None:

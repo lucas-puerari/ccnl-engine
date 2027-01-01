@@ -12,6 +12,7 @@ import pytest
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from italian_payroll_engine.extra_month.liquidation.services import (
@@ -108,6 +109,10 @@ def test_a_paid_window_and_unknown_absences_are_two_issues() -> None:
     assert [issue.code for issue in issues] == [
         "extra_month_paid_before_termination",
         "termination_window_absences_unknown",
+    ]
+    assert [(issue.capability, issue.status, issue.blocks) for issue in issues] == [
+        ("base_salary", CalculationStatus.INCOMPLETE, True),
+        ("base_salary", CalculationStatus.PROVISIONAL, True),
     ]
 
 

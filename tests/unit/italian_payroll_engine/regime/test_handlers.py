@@ -7,9 +7,10 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
-from italian_payroll_engine.events import BonusEvent, NightShiftEvent
+from italian_payroll_engine.events import BonusEvent, NightShiftEvent, OvertimeEvent
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
@@ -18,8 +19,8 @@ from italian_payroll_engine.regime.handlers import (
     _nurse_outcome,
     apply_preferential_regime,
 )
-from italian_payroll_engine.regime.models import EmploymentSector
-from italian_payroll_engine.regime.nurse.rules import nurse_regime
+from italian_payroll_engine.regime.models import EmployerActivity, EmploymentSector
+from italian_payroll_engine.regime.nurse.rules import NurseOvertimeBasis, nurse_regime
 from italian_payroll_engine.regime.requirement.rules import RegimeFacts
 from italian_payroll_engine.regime.room.rules import SubstituteRoom
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
@@ -81,8 +82,27 @@ def test_an_unknown_private_nurse_gets_a_sourced_notice_and_decision() -> None:
     assert outcome.issue is not None
     assert outcome.issue.source == regime.source
     assert outcome.issue.blocks is False
+    assert outcome.issue.capability == outcome.decision.capability
+    assert outcome.ordinary_amount == D(100)
+    assert outcome.nurse_overtime_gross == D(0)
     assert outcome.decision.inputs["gross"] == D(100)
     assert outcome.decision.inputs["f24_code"] == "1069"
+    assert "f24_ep_code" not in outcome.decision.inputs
+
+
+def test_work_time_coverage_preserves_the_night_shift_event() -> None:
+    """The coverage carries the event whose eligibility will be assessed."""
+    ctx = replace(
+        _ctx(),
+        work_time_regime=load_variable_pay_rules(2026).notte_festivi_turni,
+        work_time_cap=RegimeCapAccount(),
+    )
+    event = NightShiftEvent(_DAY, supplement_amount=D(100))
+
+    coverage = _coverage(event, "night_holiday_shift_earning", False, ctx, D(100))
+
+    assert coverage is not None
+    assert coverage.event is event
 
 
 def test_uncapped_work_time_without_account_assesses_unknown_income() -> None:
@@ -103,6 +123,31 @@ def test_uncapped_work_time_without_account_assesses_unknown_income() -> None:
     assert outcome is not None
     assert outcome.issue is not None
     assert outcome.ordinary_amount == D(100)
+
+
+def test_a_night_supplement_uses_the_work_time_cap_not_the_renewal_base() -> None:
+    """Of the EUR 1,500 cap, EUR 1,440 are used; tax EUR 60 at 15%."""
+    ctx = replace(
+        _ctx(),
+        worker_facts=RegimeFacts(
+            prior_income=D(20000),
+            sector=EmploymentSector.PRIVATE,
+            activity=EmployerActivity.OTHER,
+        ),
+        work_time_regime=load_variable_pay_rules(2026).notte_festivi_turni,
+        work_time_cap=RegimeCapAccount(used=D(1440)),
+    )
+    event = NightShiftEvent(_DAY, supplement_amount=D(100))
+
+    outcome = apply_preferential_regime(
+        event, "night_holiday_shift_earning", False, ctx, D(100), "policy"
+    )
+
+    assert outcome is not None
+    assert outcome.cap_used == D(60)
+    assert outcome.renewal_taxed == D(0)
+    assert outcome.ordinary_amount == D(40)
+    assert outcome.decision.amount == D("9.00")
 
 
 def test_a_renewal_increment_takes_the_substitute_rate_up_to_the_room() -> None:
@@ -136,6 +181,8 @@ def test_a_renewal_increment_takes_the_substitute_rate_up_to_the_room() -> None:
         D(0),
     )
     assert outcome.decision.amount == D("3.00")
+    (intent,) = outcome.intents
+    assert intent.policy_decision_id == "policy"
     assert outcome.decision.inputs["taxable_left"] == D(60)
     assert outcome.decision.inputs["agreement_signed_on"] == "2025-03-01"
     assert (
@@ -159,3 +206,42 @@ def test_nurse_overtime_is_assessed_by_its_own_outcome() -> None:
     )
     assert outcome is not None
     assert outcome.decision.inputs["gross"] == D(100)
+
+
+def test_public_nurse_overtime_settles_the_change_in_cumulative_tax() -> None:
+    """At 10% contributions, EUR 10.05 and 12.12 net to 9.04 and 10.91.
+
+    The contribution increment is 1.21 - 1.01 = 0.20. At 5%, the
+    separately rounded tax totals are 0.55 and 0.45, so the posting is 0.10.
+    """
+    regime, facts = nurse_regime(
+        load_ccnl(_REQUEST.employment.ccnl_id).parameters,
+        load_variable_pay_rules(2026).nurse_overtime,
+        _REQUEST.calculation_request(),
+        RegimeFacts(),
+    )
+    assert regime is not None
+    ctx = replace(
+        _ctx(),
+        worker_facts=facts,
+        nurse_overtime_regime=regime,
+        nurse_overtime_basis=NurseOvertimeBasis(rate=D("0.10"), before=D("10.05")),
+    )
+
+    outcome = apply_preferential_regime(
+        OvertimeEvent(_DAY, D("0.10")),
+        "overtime_earning",
+        False,
+        ctx,
+        D("2.07"),
+        "policy",
+    )
+
+    assert outcome is not None
+    assert outcome.nurse_overtime_taxed == D("1.87")
+    assert outcome.decision.inputs["employee_contributions"] == D("0.20")
+    assert outcome.decision.amount == D("0.10")
+    assert outcome.decision.inputs["f24_ep_code"] == "176E"
+    (intent,) = outcome.intents
+    assert intent.amount == D("0.10")
+    assert intent.policy_decision_id == "policy"

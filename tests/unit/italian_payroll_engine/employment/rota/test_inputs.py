@@ -19,5 +19,6 @@ def test_a_rota_is_parsed(value: object, rota: Rota | None) -> None:
 
 def test_an_unknown_rota_is_rejected() -> None:
     """Only the rotas the CCNLs name are accepted."""
-    with pytest.raises(InvalidInputError, match=r"Employment\.rota"):
+    with pytest.raises(InvalidInputError, match=r"Employment\.rota") as caught:
         check_rota("4+3")
+    assert caught.value.feature == "employment_facts"

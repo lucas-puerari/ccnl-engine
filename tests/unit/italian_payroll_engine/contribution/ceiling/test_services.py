@@ -17,22 +17,27 @@ from unittest.mock import Mock, call
 import pytest
 
 from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.base.models import InpsBaseYtd
 from italian_payroll_engine.contribution.ceiling import services
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
 from italian_payroll_engine.contribution.ceiling.services import (
     IvsCeiling,
     ivs_ceiling_decision,
     resolve_ivs_ceiling,
+    run_ivs_ceiling,
 )
 from italian_payroll_engine.contribution.results import ContributionBreakdown
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.inputs import FixedTerm
+from italian_payroll_engine.inputs import FixedTerm, Permanent
 from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.builders import (
     make_domestic_year_rules,
     make_year_rules,
+    run_context,
 )
 
 if TYPE_CHECKING:
@@ -145,7 +150,8 @@ def test_rules_without_massimale_have_no_eligibility() -> None:
         )
 
 
-def test_rules_with_massimale_read_it_from_the_data() -> None:
+@pytest.mark.parametrize("with_provenance", [False, True])
+def test_rules_with_massimale_read_it_from_the_data(*, with_provenance: bool) -> None:
     """The massimale and its source come from the INPS rules of the year."""
     rules = make_year_rules(
         inps={
@@ -156,14 +162,71 @@ def test_rules_with_massimale_read_it_from_the_data() -> None:
             "ceiling": "122295.00",
         }
     )
+    if with_provenance:
+        rules = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
     ivs = resolve_ivs_ceiling(
         rules, _POST_1995, ytd_base=_YTD, period_base=Decimal("100.00")
     )
     assert ivs is not None
     assert ivs.ceiling == _CEILING
+    assert ivs.history == _POST_1995
     assert rules.inps is not None
     expected = None if rules.inps.provenance is None else rules.inps.provenance.location
+    if with_provenance:
+        assert expected is not None
     assert ivs.source == expected
+
+
+def test_run_ivs_ceiling_uses_the_requests_contribution_history() -> None:
+    """Enrolment after 1995 makes the cap apply even when only €20 fits."""
+    opening = PeriodState(
+        accrual=EmploymentAccrualState(inps_bases=(InpsBaseYtd(2026, Decimal(122275)),))
+    )
+    ctx = run_context(opening_state=opening, contribution_history=_POST_1995)
+
+    ivs = run_ivs_ceiling(ctx, Decimal(100))
+
+    assert ivs is not None
+    assert ivs.reached
+    assert ivs.applies
+
+
+def test_ivs_decision_records_the_inps_rule_version_and_source() -> None:
+    """The ceiling comes from the INPS ruleset, not just the calendar year."""
+    ctx = run_context(contribution_history=_POST_1995)
+    rules = ctx.contract.year_rules
+    ruleset = present(rules.inps_ruleset)
+    provenance = present(present(rules.inps).provenance)
+    ivs = present(run_ivs_ceiling(ctx, Decimal(100)))
+
+    decision = ivs_ceiling_decision(ctx, ivs)
+
+    assert decision.rule_version == ruleset.version
+    assert decision.source == present(provenance.location)
+
+
+def test_ivs_decision_settles_the_additional_one_percent_in_both_branches() -> None:
+    """December settles 1% above €56,224, less €600 withheld (INPS circ. 6/2026).
+
+    Capped annual base €122,295: €60.71 is still due, plus €1.84 IVS
+    (9.19% of €20) and €0.30 CIGS (0.30% of €100).
+    Uncapped annual base €122,375: €61.51 is still due, plus €9.19 IVS
+    (9.19% of €100) and the same €0.30 CIGS.
+    """
+    opening = PeriodState(
+        accrual=EmploymentAccrualState(
+            inps_bases=(
+                InpsBaseYtd(2026, Decimal(122275), additional_ivs=Decimal(600)),
+            )
+        )
+    )
+    ctx = run_context(month=12, opening_state=opening, contract_type=Permanent())
+    ivs = present(run_ivs_ceiling(ctx, Decimal(100)))
+
+    decision = ivs_ceiling_decision(ctx, ivs)
+
+    assert decision.inputs["employee_capped"] == Decimal("62.85")
+    assert decision.inputs["employee_uncapped"] == Decimal("71.00")
 
 
 def test_ivs_decision_compares_both_branches_on_the_same_facts(

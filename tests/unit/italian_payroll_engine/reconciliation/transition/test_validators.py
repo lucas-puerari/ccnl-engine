@@ -8,17 +8,29 @@ from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
     carried_item_id,
 )
+from italian_payroll_engine.irpef.prior.rules import PriorTotals, prior_decision
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.reconciliation.transition.validators import (
+    _entry_total,
     _expected_step,
     check_carried_recovery_advance,
     check_run_counters,
+    check_ytd_continuity,
 )
-from italian_payroll_engine.reconciliation.types import InvariantCode
+from italian_payroll_engine.reconciliation.types import (
+    InvariantCode,
+    ReconciliationViolation,
+)
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.tax_credit.account.models import (
+    SommaEsenteAccount,
+    TrattamentoAccount,
+)
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from tests.unit.italian_payroll_engine.reconciliation.builders import (
     OPENING,
     RUN_ID,
+    YEAR,
     ResultBuilder,
     ledger_entry,
 )
@@ -99,3 +111,184 @@ def test_a_full_carried_recovery_clears_the_plan_on_termination() -> None:
         Decimal(12),
         replace(obligation, plan=replace(plan, installments_posted=4)),
     )
+    opening = replace(
+        OPENING,
+        cash=replace(
+            OPENING.cash, obligations=EmploymentObligations(recoveries=(obligation,))
+        ),
+    )
+    run = PayrollRun(run_kind=RunKind.TERMINATION, month=1, year=YEAR)
+    entry = ledger_entry(
+        "recovery", AccountKind.CREDIT_RECOVERIES, residual
+    ).model_copy(update={"entry_id": carried_item_id(obligation, run.run_id)})
+    result = replace(ResultBuilder(ledger_entries=(entry,)).build(), run=run)
+    assert check_carried_recovery_advance(result, opening) == []
+
+
+def test_entry_total_returns_decimal_zero_without_matching_entries() -> None:
+    """An unrelated posting contributes nothing to the requested amount."""
+    entry = ledger_entry("salary", AccountKind.CASH_EARNINGS, Decimal(200))
+    result = ResultBuilder(ledger_entries=(entry,)).build()
+    total = _entry_total(result, {"missing"})
+    assert isinstance(total, Decimal)
+    assert total == Decimal(0)
+
+
+def test_ytd_gross_violation_reports_opening_plus_cash_earnings() -> None:
+    """Opening gross of 10 plus 3 cash earnings must close at 13, not 3."""
+    opening = replace(
+        OPENING,
+        cash=replace(
+            OPENING.cash,
+            earnings=replace(OPENING.cash.earnings, gross=Decimal(10)),
+        ),
+    )
+    result = ResultBuilder(
+        closing_gross=Decimal(3),
+        closing_inps=Decimal(0),
+        ledger_entries=(ledger_entry("salary", AccountKind.CASH_EARNINGS, Decimal(3)),),
+    ).build()
+    assert check_ytd_continuity(result, opening) == [
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="gross_ytd not correctly accumulated from ledger",
+            expected=Decimal(13),
+            actual=Decimal(3),
+        )
+    ]
+
+
+def test_ytd_inps_violation_reports_opening_plus_employee_contributions() -> None:
+    """Opening INPS of 10 plus 3 employee contributions must close at 13."""
+    opening = replace(
+        OPENING,
+        cash=replace(
+            OPENING.cash,
+            earnings=replace(OPENING.cash.earnings, inps_employee=Decimal(10)),
+        ),
+    )
+    entries = (
+        ledger_entry("employee_inps", AccountKind.EMPLOYEE_CONTRIBUTIONS, Decimal(3)),
+        ledger_entry("employer_inps", AccountKind.EMPLOYER_CONTRIBUTIONS, Decimal(8)),
+    )
+    result = ResultBuilder(
+        closing_gross=Decimal(0), closing_inps=Decimal(12), ledger_entries=entries
+    ).build()
+    (violation,) = check_ytd_continuity(result, opening)
+    assert violation.invariant_id == InvariantCode.YTD_CONTINUITY
+    assert violation.expected == Decimal(13)
+    assert violation.actual == Decimal(12)
+    assert (
+        violation.message == "inps_employee_ytd not correctly accumulated from ledger"
+    )
+
+
+def test_ytd_surtax_excludes_730_and_refunds_and_includes_prior_withholding() -> None:
+    """Opening 10 plus payroll 18 less refund 4 plus prior withholding 3 is 27."""
+    opening = replace(
+        OPENING,
+        cash=replace(OPENING.cash, tax=replace(OPENING.cash.tax, surtax=Decimal(10))),
+    )
+    entries = (
+        ledger_entry("regional_surtax", AccountKind.SURTAX, Decimal(18)).model_copy(
+            update={"remittance_code": "3802"}
+        ),
+        ledger_entry("form730_regional", AccountKind.SURTAX, Decimal(6)).model_copy(
+            update={"remittance_code": "3803"}
+        ),
+        ledger_entry("municipal_refund", AccountKind.SURTAX_REFUNDS, Decimal(4)),
+    )
+    result = ResultBuilder(
+        closing_gross=Decimal(0), closing_inps=Decimal(0), ledger_entries=entries
+    ).build()
+    decision = prior_decision(
+        PriorTotals(taxable=Decimal(60), regional_surtax=Decimal(3)), YEAR
+    )
+    assert decision is not None
+    closing = result.closing_state
+    cash = replace(closing.cash, tax=replace(closing.cash.tax, surtax=Decimal(27)))
+    result = replace(
+        result, closing_state=replace(closing, cash=cash), decisions=(decision,)
+    )
+    assert check_ytd_continuity(result, opening) == []
+
+    # Closing at 31 omits the 4-euro refund.
+    wrong_cash = replace(cash, tax=replace(cash.tax, surtax=Decimal(31)))
+    wrong_result = replace(result, closing_state=replace(closing, cash=wrong_cash))
+    assert check_ytd_continuity(wrong_result, opening) == [
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="surtax_ytd not correctly accumulated from ledger",
+            expected=Decimal(27),
+            actual=Decimal(31),
+        )
+    ]
+
+
+def test_ytd_net_credits_add_prior_payments_and_subtract_run_recoveries() -> None:
+    """Trattamento closes at 17 + 5 - 7 = 15, somma esente at 29 + 4 - 9 = 24."""
+    opening = replace(
+        OPENING,
+        cash=replace(
+            OPENING.cash,
+            trattamento=TrattamentoAccount(Decimal(20), Decimal(3)),
+            somma_esente=SommaEsenteAccount(Decimal(30), Decimal(1)),
+        ),
+    )
+    run = PayrollRun(run_kind=RunKind.TERMINATION, month=1, year=YEAR)
+    entries = tuple(
+        ledger_entry(
+            entry_id, AccountKind.CREDIT_RECOVERIES, Decimal(amount)
+        ).model_copy(update={"entry_id": entry_id})
+        for entry_id, amount in (
+            (f"tratt_integ_recovery_{YEAR}-01-termination", 7),
+            (f"somma_esente_recovery_{YEAR}-01-termination", 9),
+        )
+    )
+    result = ResultBuilder(
+        closing_gross=Decimal(0), closing_inps=Decimal(0), ledger_entries=entries
+    ).build()
+    decision = prior_decision(
+        PriorTotals(
+            taxable=Decimal(60), trattamento_paid=Decimal(5), somma_esente=Decimal(4)
+        ),
+        YEAR,
+    )
+    assert decision is not None
+    closing = result.closing_state
+    cash = replace(
+        closing.cash,
+        trattamento=TrattamentoAccount(Decimal(25), Decimal(10)),
+        somma_esente=SommaEsenteAccount(Decimal(34), Decimal(10)),
+    )
+    result = replace(
+        result,
+        run=run,
+        closing_state=replace(closing, cash=cash),
+        decisions=(decision,),
+    )
+    assert check_ytd_continuity(result, opening) == []
+
+    # Recovering 9 instead of 10 leaves 25 - 9 = 16; recovering 11 leaves 34 - 11 = 23.
+    wrong_cash = replace(
+        cash,
+        trattamento=TrattamentoAccount(Decimal(25), Decimal(9)),
+        somma_esente=SommaEsenteAccount(Decimal(34), Decimal(11)),
+    )
+    wrong_result = replace(result, closing_state=replace(closing, cash=wrong_cash))
+    violations = check_ytd_continuity(wrong_result, opening)
+    assert len(violations) == 2
+    assert set(violations) == {
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="trattamento net credit not correctly accumulated from ledger",
+            expected=Decimal(15),
+            actual=Decimal(16),
+        ),
+        ReconciliationViolation(
+            invariant_id=InvariantCode.YTD_CONTINUITY,
+            message="somma_esente net credit not correctly accumulated from ledger",
+            expected=Decimal(24),
+            actual=Decimal(23),
+        ),
+    }
