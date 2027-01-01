@@ -6,12 +6,14 @@ Assofarm art. 43: twenty days from Monday 16 March 2026 end on 4 April.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.termination.notice.absences import rules as absences
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.types import (
@@ -86,4 +88,29 @@ def test_the_absent_days_are_those_up_to_the_new_end(
         date(2026, 3, 16),
         last,
         absent,
+    )
+
+
+def test_unpaid_absences_suspend_by_their_own_days() -> None:
+    """A single day, and a span to its stated end."""
+    events = (
+        AbsenceEvent(date(2026, 3, 20), Decimal(16), end_date=date(2026, 3, 23)),
+        AbsenceEvent(date(2026, 3, 5), Decimal(8)),
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                employment_period=SimpleNamespace(ended_by=_D), events=events
+            )
+        ),
+    )
+    rules = cast(
+        "NoticeRules",
+        SimpleNamespace(suspended_on=(_D,), suspended_by=(NoticeAbsence.UNPAID,)),
+    )
+
+    assert absences.notice_absences(ctx, rules) == (
+        (date(2026, 3, 5), date(2026, 3, 5)),
+        (date(2026, 3, 20), date(2026, 3, 23)),
     )
