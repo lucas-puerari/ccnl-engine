@@ -44,10 +44,10 @@ Per l’art. 12 TUIR conta il reddito complessivo. Somma il reddito da lavoro pr
 
 | Familiare | Importo annuo; R è il reddito complessivo |
 |---|---|
-| Coniuge, lett. a | `800 − 110 × R/15,000` fino a 15.000 €; 690 € fino a 40.000 €; `690 × (80,000 − R)/40,000` fino a 80.000 € |
+| Coniuge, lett. a | `800 − 110 × R/15.000` fino a 15.000 €; 690 € fino a 40.000 €; `690 × (80.000 − R)/40.000` fino a 80.000 € |
 | Aumento coniuge, lett. b | +10 € oltre 29.000 € fino a 29.200 €; +20 € fino a 34.700 €; +30 € fino a 35.000 €; +20 € fino a 35.100 €; +10 € fino a 35.200 € |
 | Figlio, lett. c | `950 × (C − R)/C`, C = 95.000 € più 15.000 € per ogni figlio avente diritto dopo il primo; da 21 a 29 anni, da 30 solo con disabilità (art. 3 L. 104/1992) |
-| Ascendente, lett. d | `750 × (80,000 − R)/80,000`, solo se convive con il lavoratore |
+| Ascendente, lett. d | `750 × (80.000 − R)/80.000`, solo se convive con il lavoratore |
 
 - **Rapporti, c. 4:** tronca ogni rapporto a quattro decimali prima di moltiplicarlo. Se è zero o negativo non spetta la detrazione; per figli e ascendenti non spetta neppure con rapporto pari a uno (nessun reddito).
 - **Mesi, c. 3:** conta sia il mese iniziale sia quello finale. `Dependent.dependent_from` e `dependent_until` delimitano la condizione (matrimonio, separazione, convivenza); per i figli conta dal mese dei 21 anni al mese dei 30. Moltiplica l'importo annuo per mesi su dodici e per `allocation_pct`, poi arrotonda una sola volta al centesimo.

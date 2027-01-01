@@ -64,7 +64,7 @@ In N la rata aumenta `recovered` del conto credito. In N+1 la riga `{kind}_recov
 
 ### IRPEF rinviata nell’anno successivo { #deferred-shortfall-carried-into-the-next-year }
 
-Per una [richiesta scritta](fiscal.md#written-deferral-of-the-year-end-shortfall) indica `PriorYearTaxFacts.shortfall_deferral`. Al conguaglio di N il motore sposta l’IRPEF non coperta dal cedolino in `cash.obligations.deferred_shortfall`. Leggi con `obligations.deferred_of(N)` l’anno, la firma, l’importo e `deferred_from`, primo giorno del periodo di paga del conguaglio. Senza richiesta il residuo resta in `cash.shortfall` e si chiude con l’anno.
+Per una [richiesta scritta](fiscal-shortfall.md#written-deferral-of-the-year-end-shortfall) indica `PriorYearTaxFacts.shortfall_deferral`. Al conguaglio di N il motore sposta l’IRPEF non coperta dal cedolino in `cash.obligations.deferred_shortfall`. Leggi con `obligations.deferred_of(N)` l’anno, la firma, l’importo e `deferred_from`, primo giorno del periodo di paga del conguaglio. Senza richiesta il residuo resta in `cash.shortfall` e si chiude con l’anno.
 
 Da marzo di N+1, in ogni esecuzione tranne gli aggiustamenti, il motore trattiene dal netto rimasto il massimo capitale che può coprire, inclusi interessi dello 0,50% al mese da `deferred_from`. Le righe di capitale e interessi vanno in `ORDINARY_TAX`, codice 1066. Non entrano in `cash.tax.irpef` di N+1. Al conguaglio di N+1 o alla cessazione il residuo viene abbandonato con `deferred_shortfall_unrecovered` (`provisional`).
 

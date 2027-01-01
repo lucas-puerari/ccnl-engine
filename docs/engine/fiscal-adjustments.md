@@ -67,7 +67,7 @@ Nel conguaglio indica in `CurrentYearTaxFacts.art15_expenses` una voce `Art15Exp
 | Spesa | Limite |
 |---|---|
 | Medica, lett. c | Solo la parte oltre la franchigia di 129,11 €. Nessuna riduzione per reddito. |
-| Premi, lett. f | Fino a 530 € per morte o invalidità permanente almeno del 5%; fino a 750 € per coperture di persone con disabilità grave; fino a 1.291,14 € per non autosufficienza, al netto dei premi precedenti. Spettano per intero fino a 120.000 € di reddito complessivo, poi si riducono con `(240,000 - reddito) / 120,000` (c. 3-bis). |
+| Premi, lett. f | Fino a 530 € per morte o invalidità permanente almeno del 5%; fino a 750 € per coperture di persone con disabilità grave; fino a 1.291,14 € per non autosufficienza, al netto dei premi precedenti. Spettano per intero fino a 120.000 € di reddito complessivo, poi si riducono con `(240.000 - reddito) / 120.000` (c. 3-bis). |
 
 L'art. 16-ter limita le spese sopra 75.000 € di reddito, ma esclude quelle mediche. Il suo limite minimo di 4.000 € supera il massimo della lett. f: qui non interviene. La detrazione riduce l'IRPEF netta nel conguaglio, nel componente e nella decisione finale `art15_deductions`. Le elaborazioni precedenti non la applicano.
 
