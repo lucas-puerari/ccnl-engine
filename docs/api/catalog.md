@@ -27,14 +27,14 @@ if not ruleset.is_verified:
 
 `ContractSummary.validity` è la `ValidityWindow` in cui ogni regola del CCNL nel bundle ha un valore: tabelle retributive, parametri e regole di lavoro. Include `first_day` e `last_day`, entrambi inclusi; `last_day` vale `None` se non c'è una scadenza. Un mese compreso non genera `MissingRuleError`. Fuori dalla finestra, l'errore compare quando il calcolo legge una regola non valida alla data richiesta.
 
-Quattro CCNL hanno tabelle retributive del 2026 che partono dopo gennaio: `anas` dal 1 marzo, `igiene-ambientale-utilitalia` dal 1 febbraio, `lavanderie-industriali-assosistema` dal 1 maggio e `metalmeccanico-confimi-pmi` dal 1 giugno. Per loro, un anno di competenza o fiscale che parte da gennaio è parziale. Vedi [Risultati](italian_payroll_engine.md#results).
+Alcuni CCNL hanno `first_day` dopo il 1 gennaio 2026. Per `universita-tecnologi-aran` è il 25 febbraio 2026: l'anno di competenza 2026 non calcola gennaio e febbraio ed è parziale. Vedi [Risultati](italian_payroll_engine.md#results).
 
 ```python
 from italian_payroll_engine import PayrollEngine
 
 engine = PayrollEngine.bundled()
-(anas,) = (c for c in engine.list_contracts() if c.ccnl_id == "anas")
-anas.validity.first_day  # → datetime.date(2026, 3, 1)
+(contract,) = (c for c in engine.list_contracts() if c.ccnl_id == "universita-tecnologi-aran")
+contract.validity.first_day  # → datetime.date(2026, 2, 25)
 ```
 
 ## Famiglie contrattuali { #contract-families }

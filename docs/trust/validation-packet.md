@@ -39,7 +39,7 @@ Scegli `ordinary_month`, `partial_month`, `variable`, `extra_month`, `annual_con
 
 Indica anche i fatti che servono al calcolo: `family_composition` (`none` se non ci sono familiari), `employment_sector`, `contractual_funds`, `provincial_pay_element`, `territorial_elements` (importo mensile per codice), anzianità e `tfr_fund` (fondo, rivalutazioni e acconti a fine anno precedente). Nel lavoro domestico, `contributable_hours` sono le ore pagate del mese soggette a INPS. `opening: zero_balances_at_january` indica assenza di residui dell’anno prima e stessi dati per i mesi già calcolati. Dichiara `leave_carried: none` quando non ci sono ferie residue. Senza il dato, il motore non le paga alla cessazione.
 
-`inail_rate` è facoltativo: stringa decimale non negativa in per mille dalla posizione del datore, o `not_applicable` se il premio non è dovuto. Nei 42 piloti sintetici manca questa prova e tutti restano non pagabili. In 14 casi il solo blocco è `missing_fact inail_rate`, limitato al costo del datore. Un totale INPS senza INAIL non dimostra l’esenzione.
+`inail_rate` è facoltativo: stringa decimale non negativa in per mille dalla posizione del datore, o `not_applicable` se il premio non è dovuto. Nella maggior parte dei casi sintetici `employer_cost` questo dato manca e compare il blocco `missing_fact inail_rate`, che riguarda solo il costo del datore. Molti di questi casi hanno anche altri blocchi per fatti mancanti. Un totale INPS senza INAIL non dimostra l’esenzione.
 
 ## Ogni totale separatamente { #each-output-on-its-own }
 
@@ -59,7 +59,7 @@ Un totale `match` o `explained_difference` aggiunge `(ccnl, output, independence
 
 ## Pacchetti dei CCNL verificati { #the-packets-of-the-verified-ccnls }
 
-Quando promuovi un CCNL da `draft`, aggiungi un pacchetto per scenario nella stessa modifica. Il test `test_packets.py` controlla la presenza e fissa i valori provvisori. Nei casi `employer_cost` dei piloti, il datore ha 60 dipendenti, salvo il datore domestico. Il lavoratore è iscritto al fondo pensione del CCNL se previsto, ma il confronto riguarda solo la quota del datore. Per gli input puntuali apri il pacchetto dalla [matrice](validation-matrix.md).
+Quando promuovi un CCNL da `draft`, aggiungi un pacchetto per scenario nella stessa modifica. Il test `test_packets.py` controlla la presenza e fissa i valori provvisori. Nei casi `employer_cost` di questi pacchetti, il datore ha 60 dipendenti, salvo il datore domestico. Il lavoratore è iscritto al fondo pensione del CCNL se previsto, ma il confronto riguarda solo la quota del datore. Per gli input puntuali apri il pacchetto dalla [matrice](validation-matrix.md).
 
 Finché il fornitore non calcola il caso, usa `engine_provisional` e `pending`. Se una modifica voluta cambia i valori provvisori, aggiorna soltanto quelli cambiati. Registra data e `rewritten_because` in `review`:
 

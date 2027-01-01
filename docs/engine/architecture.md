@@ -48,7 +48,7 @@ I moduli `domain` non fanno I/O: niente `importlib.resources`, `pathlib`, `open(
 
 ## Struttura dei sorgenti { #source-layout }
 
-- Una directory ha un nome di dominio della sezione "Directory names" del [glossario](../domain/glossary.md). Subito sotto la radice del pacchetto c'è solo un concetto. Un file ha il nome esatto del ruolo tecnico, oppure è un modulo di radice (`api`, `inputs`, `events`, `results`, `errors`, `version`). La profondità non ha limite. `scripts/architecture/check.py` verifica i nomi.
+- Una directory ha un nome di dominio: riusa quello della sezione "Nomi delle directory" del [glossario](../domain/glossary.md#directory-names) quando indica la stessa cosa. Subito sotto la radice del pacchetto c'è solo un concetto. Un file ha il nome esatto del ruolo tecnico, oppure è un modulo di radice (`api`, `inputs`, `events`, `results`, `errors`, `version`). La profondità non ha limite. `scripts/architecture/check.py` verifica i nomi.
 - `knowledge/` contiene solo risorse JSON e manifest.
 - Ogni directory con sorgenti Python ha un `__init__.py`.
 

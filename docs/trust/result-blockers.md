@@ -29,7 +29,7 @@ Senza blocchi il risultato è pagabile. Il motore segnala ogni causa una volta: 
 | `capability_not_computed` | Capacità, tipo di lacuna | Capacità applicabile non supportata, irrisolta o parziale |
 | `rule_source_weak` | Capacità, `assumed` o `missing` | Fonte sotto la soglia del registro (oggi `derived` per tutte), oppure nessuna regola dell'esecuzione ha una registrazione |
 | `caller_supplied_rule` | Capacità, nomi dei campi | Aliquota o moltiplicatore del chiamante sostituisce una regola del bundle |
-| `open_limitation` | Capacità, id del limite | Limite [aperto](reading-a-result.md#model-limitations) con impatto monetario `yes` o `unknown` |
+| `open_limitation` | Capacità, id del limite | [Limite](reading-a-result.md#model-limitations) che vale ancora (aperto, senza fonte o in attesa di pubblicazione) con impatto monetario `yes` o `unknown` |
 | `run_not_computed` | Nome regola (`base_salary`), id esecuzione | Anno di competenza o fiscale: manca la paga base del livello alla data dell'esecuzione; vedi `ContractSummary.validity` |
 | `ruleset_conflict` | `None`, `id@version` | Anno di competenza o fiscale: due esecuzioni leggono la stessa versione con hash, tipo, stato di verifica o data di revisione diversi (repository personalizzato cambiato); entrambi restano in `rulesets` |
 | `ruleset_not_verified` | `None`, id ruleset | Solo `operational`: CCNL `draft`, `verification.review_due` prima del pagamento ([data di revisione](reading-a-result.md#review-date-at-run-time)) o CCNL senza identità (`no_ruleset_tracks_readiness`) |
