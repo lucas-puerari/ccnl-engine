@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock, call, sentinel
 
 import pytest
 
@@ -21,6 +22,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.year.competence import services
+from italian_payroll_engine.year.payment.sequence.services import Engine
 from italian_payroll_engine.year.payment.services import prepare_year
 from tests.integration.italian_payroll_engine.year.coverage.test_services import _plan
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
@@ -180,3 +182,108 @@ def test_late_payment_projects_only_employed_months_in_its_tax_year() -> None:
         ("2027-02-regular", date(2027, 2, 26), Decimal(1)),
         ("2027-03-regular", date(2027, 3, 26), Decimal(1)),
     ]
+
+
+@pytest.mark.parametrize(
+    ("limit", "own_count", "late_count", "closed_own"),
+    [
+        (None, 2, 2, False),
+        (0, 0, 0, False),
+        (1, 1, 0, False),
+        (2, 2, 0, False),
+        (3, 2, 1, False),
+        (4, 2, 2, False),
+        (5, 2, 2, False),
+        (1, 0, 1, True),
+    ],
+)
+def test_only_pending_payments_consume_the_limit_across_tax_years(
+    monkeypatch: pytest.MonkeyPatch,
+    limit: int | None,
+    own_count: int,
+    late_count: int,
+    *,
+    closed_own: bool,
+) -> None:
+    """Schedule all pending runs before limiting; project only the later year."""
+    employment = commercio_l4(EmploymentPeriod(date(2026, 10, 1), date(2027, 3, 31)))
+    plan = year(
+        employment,
+        payment_dates={
+            "2026-12-regular": date(2027, 1, 20),
+            "2026-12-thirteenth": date(2027, 1, 20),
+        },
+    )
+    repo = bundled_repository()
+    engine = Engine(
+        repo, bundled_policies(), "bundle-7", services.EngineMode.OPERATIONAL
+    )
+    prepared = prepare_year(plan, repo)
+    oct_pay, nov_pay, dec_pay, thirteenth = prepared.payments
+    own, late = (oct_pay, nov_pay), (dec_pay, thirteenth)
+
+    def own_state(*payments: services.PlannedPayment) -> PeriodState:
+        return PeriodState(
+            accrual=EmploymentAccrualState(
+                competence_runs=tuple(p.payment.run_id for p in payments)
+            ),
+            cash=TaxCashState(
+                tax_year=2026, payments=tuple(p.payment for p in payments)
+            ),
+        )
+
+    oct_close = own_state(oct_pay)
+    nov_close = own_state(*own)
+    opening = nov_close if closed_own else own_state()
+    next_opening = replace(nov_close, cash=TaxCashState(tax_year=2027))
+    october = Mock(name="october", closing_state=oct_close)
+    november = Mock(name="november", closing_state=nov_close)
+    december = Mock(name="december", closing_state=sentinel.december_close)
+    extra = Mock(name="thirteenth", closing_state=sentinel.thirteenth_close)
+    own_results = (october, november)[:own_count]
+    late_results = (december, extra)[:late_count]
+    steps = Mock()
+    steps.open_year.side_effect = [opening, next_opening]
+    steps.pending.side_effect = [() if closed_own else own, late]
+    projected = (sentinel.january_slot, sentinel.february_slot)
+    steps.project.return_value = projected
+    steps.schedule.side_effect = (
+        [sentinel.late_schedule]
+        if closed_own
+        else [sentinel.own_schedule, sentinel.late_schedule]
+    )
+    steps.compute.side_effect = [runs for runs in (own_results, late_results) if runs]
+    for name, step in (
+        ("_open_tax_year", steps.open_year),
+        ("tax_year_payments", steps.pending),
+        ("_projection", steps.project),
+        ("tax_year_schedule", steps.schedule),
+        ("compute_payments", steps.compute),
+    ):
+        monkeypatch.setattr(services, name, step)
+
+    result = services._computed(prepared, [2026, 2027], opening, engine, limit)
+
+    expected = []
+    if own_count or closed_own:
+        expected += [
+            call.open_year(opening, 2026, prepared),
+            call.pending((prepared,), 2026, opening),
+        ]
+    if own_count:
+        expected += [
+            call.schedule(2026, opening, own, ()),
+            call.compute(own[:own_count], sentinel.own_schedule, opening, engine),
+        ]
+    if late_count:
+        expected += [
+            call.open_year(nov_close, 2027, prepared),
+            call.pending((prepared,), 2027, next_opening),
+            call.project(prepared, late),
+            call.schedule(2027, next_opening, late, projected),
+            call.compute(
+                late[:late_count], sentinel.late_schedule, next_opening, engine
+            ),
+        ]
+    assert steps.mock_calls == expected
+    assert result == (*own_results, *late_results)
