@@ -1,0 +1,160 @@
+"""Sanità art. 44(4): 30 paid days per year shared by both parents, until age 3."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.absence.insured.public.child.handlers import (
+    handle_public_absence,
+)
+from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import AbsenceEvent
+from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
+    BORN,
+    PAID_BY_CLAUSE,
+    WEEK,
+    clause,
+    run_handler,
+)
+
+_RULE = clause(PublicLeave.CHILD_SICKNESS, max_days=30, child_age_years=3)
+# The five elements of the Sanità nurse's monthly pay, each divided by 26.
+_DAY = sum(map(Decimal, ("79.87", "3.38", "0.80", "2.96", "1.39")))
+
+
+def _leave(
+    born: date | None, before: int | None, *, two_days: bool = False
+) -> AbsenceEvent:
+    """Return a child sickness entry with the relevant family facts.
+
+    Returns:
+        The absence, regardless of how its stated hours are priced.
+    """
+    return AbsenceEvent(
+        WEEK[0],
+        Decimal(5),
+        end_date=WEEK[1] if two_days else None,
+        working_days=2 if two_days else 1,
+        reason="child_sickness",
+        child_born_on=born,
+        child_paid_days_before=before,
+    )
+
+
+@pytest.mark.parametrize(
+    ("born", "before", "is_paid"),
+    [
+        (BORN, 28, True),
+        (BORN, 29, True),
+        (BORN, 30, False),
+        (date(2023, 3, 1), 0, False),
+        (date(2023, 3, 2), 0, False),
+        (date(2023, 3, 3), 0, True),
+    ],
+)
+def test_only_days_before_the_birthday_and_within_the_allowance_are_paid(
+    born: date,
+    before: int,
+    *,
+    is_paid: bool,
+) -> None:
+    """A paid day keeps wages; an unpaid one loses a full quota, not five hours."""
+    effect = run_handler(handle_public_absence, _leave(born, before), _RULE)
+    (decision,) = effect.decisions
+    assert decision.capability == "absence"
+    assert (
+        decision.inputs["first_day"]
+        == decision.inputs["last_day"]
+        == WEEK[0].isoformat()
+    )
+    assert decision.source == _RULE.provenance.location
+    assert decision.rule == PAID_BY_CLAUSE
+    assert decision.amount == 0
+    assert not effect.issues
+    if is_paid:
+        assert not effect.items
+        assert decision.reason_code == "public_employer_pays"
+        assert decision.inputs["days_paid"] == 1
+    else:
+        (deduction,) = effect.items
+        assert deduction.amount == _DAY
+        assert deduction.kind == "absence_deduction"
+        assert decision.reason_code == "public_leave_unpaid"
+        assert effect.cover is DayCover.NOBODY
+        assert effect.tfr_delta == -_DAY
+        assert effect.figurative_pay == _DAY
+
+
+@pytest.mark.parametrize(
+    "event",
+    [_leave(BORN, 29, two_days=True), _leave(date(2023, 3, 3), 0, two_days=True)],
+)
+def test_a_single_entry_may_not_cross_the_paid_boundary(event: AbsenceEvent) -> None:
+    """A leave with one paid day and one unpaid day must be entered separately."""
+    with pytest.raises(InvalidInputError) as error:
+        run_handler(handle_public_absence, event, _RULE)
+    assert (error.value.feature, error.value.field) == (
+        "absence",
+        "AbsenceEvent.end_date",
+    )
+    assert str(error.value) == (
+        "AbsenceEvent: the agreement pays 1 of the 2 days of the sickness of "
+        "the child; state the others as an absence of their own"
+    )
+
+
+@pytest.mark.parametrize(
+    ("born", "before", "fact"),
+    [(None, 0, "child_born_on"), (BORN, None, "child_paid_days_before")],
+)
+def test_an_unknown_family_fact_blocks_the_provisional_deduction(
+    born: date | None,
+    before: int | None,
+    fact: str,
+) -> None:
+    """The run deducts the day until both entitlement facts are stated."""
+    effect = run_handler(handle_public_absence, _leave(born, before), _RULE)
+    (item,) = effect.items
+    assert item.amount == _DAY
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.fact, issue.blocks) == (
+        "child_sickness_facts_unknown",
+        "absence",
+        fact,
+        True,
+    )
+    assert f"(AbsenceEvent.{fact})" in issue.message
+
+
+@pytest.mark.parametrize("missing", ["clause", "quota"])
+def test_without_pricing_terms_the_child_leave_posts_nothing(missing: str) -> None:
+    """An unpaid child-sickness day needs the clause and a daily quota."""
+    event = _leave(BORN, 30)
+    if missing == "quota":
+        effect = run_handler(handle_public_absence, event, _RULE, pay=None)
+        code = "insured_absence_without_daily_quota"
+    else:
+        effect = run_handler(handle_public_absence, event)
+        code = "public_leave_clause_unread"
+    assert not effect.items
+    assert not effect.decisions
+    (issue,) = effect.issues
+    assert (issue.code, issue.capability, issue.blocks) == (code, "absence", True)
+
+
+def test_a_stated_hourly_rate_selects_the_plain_absence() -> None:
+    """The user's rate prices two hours, rather than charging a lost day."""
+    event = AbsenceEvent(
+        WEEK[0], Decimal(2), hourly_rate=Decimal(10), reason="child_sickness"
+    )
+    effect = run_handler(handle_public_absence, event, _RULE)
+    (item,) = effect.items
+    assert item.kind == "absence_deduction"
+    assert item.amount == 2 * 10
+    assert effect.figurative_pay == 0
+    assert not effect.issues
