@@ -766,7 +766,16 @@ pytest_add_cli_args_test_selection = [
     "tests/integration/italian_payroll_engine",
     "tests/knowledge",
 ]
-pytest_add_cli_args = ["--no-cov"]
+# These tests read the documentation, which mutmut does not copy, or the source
+# text, which mutmut rewrites.
+pytest_add_cli_args = [
+    "--no-cov",
+    "--ignore=tests/integration/italian_payroll_engine/api/test_docs_examples.py",
+    "--ignore=tests/integration/italian_payroll_engine/api/test_payslip_walkthrough.py",
+    "--ignore=tests/integration/italian_payroll_engine/api/test_public_exports.py",
+    "--ignore=tests/integration/italian_payroll_engine/api/test_reference.py",
+    "--deselect=tests/integration/italian_payroll_engine/api/test_decimal_context.py::test_every_quantize_states_its_rounding",
+]
 mutate_only_covered_lines = true
 # Copy the full source tree, and the provenance scripts the test conftest
 # reads the reference cases with, so all test imports resolve inside mutants/.

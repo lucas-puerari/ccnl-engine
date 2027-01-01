@@ -21,11 +21,12 @@ from italian_payroll_engine.period.repositories import BundledKnowledgeRepositor
         ("09-19", date(2026, 9, 19)),
         ("08-15", date(2026, 8, 15)),
         ("09-18", None),
+        ("02-29", None),
     ],
-    ids=["sunday", "saturday", "on-another-holiday", "weekday"],
+    ids=["sunday", "saturday", "on-another-holiday", "weekday", "no-such-day"],
 )
 def test_patron_day_triggers(patron: str, expected: date | None) -> None:
-    """The rest day, a Saturday or another holiday; not a plain weekday."""
+    """The rest day, a Saturday or another holiday; not a day 2026 lacks."""
     clause = load_ccnl("logistica-trasporto-confetra").work_rules
     assert clause is not None
     holidays = BundledKnowledgeRepository().load_national_holidays().holidays

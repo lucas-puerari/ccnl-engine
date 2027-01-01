@@ -15,6 +15,7 @@ leaves an insurer pays do not.
 
 from __future__ import annotations
 
+from contextlib import suppress
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
@@ -229,7 +230,8 @@ def _holidays_off(
     """
     patron = request.employer.patron_saint_day
     if patron is not None:
-        holidays |= {date.fromisoformat(f"{competence.year}-{patron}")}
+        with suppress(ValueError):  # 29 February in a non-leap year
+            holidays |= {date.fromisoformat(f"{competence.year}-{patron}")}
     held = {day for event in request.events for day in _held(event)}
     period = request.employment_period
     month = (competence.year, competence.month)

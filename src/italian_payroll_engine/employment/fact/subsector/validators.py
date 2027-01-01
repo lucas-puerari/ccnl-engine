@@ -214,6 +214,7 @@ def travel_role_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=ROLES_FACT,
+        blocks=False,
     )
 
 
