@@ -88,6 +88,7 @@ def test_rejects_competence_years_that_cannot_be_paid_in_the_year(
         ({"tax_year": 10000}, "TaxYearPlan.tax_year"),
         ({"opening_state": "zero"}, "TaxYearPlan.opening_state"),
         ({"current_year": 2027}, "TaxYearPlan.current_year"),
+        ({"competence_years": "2027"}, "TaxYearPlan.competence_years"),
     ],
 )
 def test_rejects_fields_of_the_wrong_type(
