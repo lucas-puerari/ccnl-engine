@@ -162,3 +162,77 @@ def test_an_added_band_per_hour_pays_the_hours() -> None:
     pay = added_supplement(event, _terms(frozenset(), per_hour=True))
     assert pay is not None
     assert pay.amount == Decimal("95.60")
+
+
+def _by_service() -> HourlyTerms:
+    rules = _GOMMA.work_rules
+    assert rules is not None
+    supplements = rules.time_supplements
+    assert supplements is not None
+    bands = tuple(
+        b.model_copy(update={"service": "rota"}) if b.added else b
+        for b in supplements.supplement_bands
+    )
+    changed = supplements.model_copy(update={"supplement_bands": bands})
+    ccnl = _GOMMA.model_copy(
+        update={
+            "work_rules": rules.model_copy(update={"time_supplements": changed})
+        }
+    )
+    return HourlyTerms(ccnl=ccnl, level_code="E", roles=frozenset())
+
+
+def test_the_service_of_the_event_chooses_the_added_band() -> None:
+    """Two shifts of the named rotation: 2 x 11,95."""
+    event = ShiftWorkEvent(
+        _DAY, hours=Decimal(16), kind=ShiftKind.NIGHT, shifts=2, service="rota"
+    )
+
+    pay = added_supplement(event, _by_service())
+
+    assert pay is not None
+    assert pay.amount == Decimal("23.90")
+
+
+def test_the_pay_by_the_turn_records_the_rate_and_the_turns() -> None:
+    """The decision shows 2 turns at 11,95."""
+    event = ShiftWorkEvent(_DAY, hours=Decimal(16), kind=ShiftKind.NIGHT, shifts=2)
+
+    pay = added_supplement(event, _terms(frozenset()))
+
+    assert pay is not None
+    assert (pay.rate, pay.hours) == (Decimal("11.95"), Decimal(2))
+
+
+def test_the_pay_by_the_hour_records_the_rate_and_the_hours() -> None:
+    """The decision shows 8 hours at 11,95."""
+    event = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT)
+
+    pay = added_supplement(event, _terms(frozenset(), per_hour=True))
+
+    assert pay is not None
+    assert (pay.rate, pay.hours) == (Decimal("11.95"), Decimal(8))
+
+
+@pytest.mark.parametrize(
+    ("roles", "shifts", "missing"),
+    [
+        (None, 1, "Employment.roles"),
+        (frozenset(), None, "ShiftWorkEvent.shifts"),
+    ],
+    ids=["roles", "shifts"],
+)
+def test_a_missing_fact_names_the_input_and_its_alternative(
+    roles: frozenset[str] | None, shifts: int | None, missing: str
+) -> None:
+    """The caller passes the fact or the amount itself."""
+    event = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT, shifts=shifts)
+
+    with pytest.raises(InvalidInputError) as raised:
+        added_supplement(event, _terms(roles))
+
+    error = raised.value
+    assert error.field == missing
+    assert error.feature == "shift_work"
+    assert error.remediation == f"Pass {missing}, or ShiftWorkEvent.supplement_amount."
+    assert "ShiftWorkEvent.supplement_amount on 2026-03-19" in str(error)
