@@ -243,3 +243,43 @@ def test_a_programme_of_no_weeks_is_refused() -> None:
     assert raised.value.feature == "leave"
     week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(42), None, 1)
     assert week.programme_weeks == 1
+
+
+def test_the_decision_cites_the_clause_of_the_ccnl() -> None:
+    """The rule, its version and the source are those of the terms."""
+    terms = _tds()
+    (decision,) = _handle_flexibility_week(_week("46", "48"), _ctx(terms)).decisions
+    assert terms.rules is not None
+    assert terms.rules.flexibility is not None
+    assert decision.capability == "leave"
+    assert decision.rule_version == "1"
+    assert decision.source == terms.rules.flexibility.provenance.location
+
+
+def test_a_week_without_leave_terms_names_the_path_and_no_version() -> None:
+    """Nothing to cite: the path of the rule alone, of unknown version."""
+    (decision,) = _handle_flexibility_week(_EVENT, _ctx(None)).decisions
+    assert decision.capability == "leave"
+    assert decision.rule == "work_rules.leave_rules.flexibility"
+    assert decision.rule_version == "unknown"
+    assert decision.source is None
+
+
+@pytest.mark.parametrize(
+    ("hours", "weeks", "asked"),
+    [("48", None, "programme_weeks"), (None, 24, "programme_hours")],
+)
+def test_the_notice_asks_only_for_the_fact_left_open(
+    hours: str | None, weeks: int | None, asked: str
+) -> None:
+    """42 hours: 45 or 70 minutes for a limit of 48, and for 24 weeks."""
+    limit = None if hours is None else Decimal(hours)
+    week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(42), limit, weeks)
+    effect = _handle_flexibility_week(week, _ctx(_tds()))
+    (issue,) = effect.issues
+    assert effect.decisions[0].inputs["permit_hours"] == Decimal("0.75")
+    assert issue.message.endswith(
+        f"is credited 45 minutes of permit, the least of the programmes of "
+        f"flexibility it can be of; another owes 70: state "
+        f"FlexibilityWeekEvent.{asked}"
+    )
