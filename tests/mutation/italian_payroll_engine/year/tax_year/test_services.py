@@ -1,8 +1,9 @@
 """Tests for the payments of one tax year, drawn from its competence years.
 
 The short plans are a Commercio 4th-level impiegato employed from 1 January to
-28 February 2026.  ANAS ``universita-tecnologi-aran`` has its first pay table
-on 1 March 2026, so its January and February are not computed.
+28 February 2026.  The first pay table of ``universita-tecnologi-aran`` starts
+on 25 February 2026, after the 1st of January and of February, so those two
+months are not computed.
 """
 
 from __future__ import annotations
@@ -201,8 +202,11 @@ def test_the_current_year_facts_of_the_plan_reach_its_payments() -> None:
 def test_the_ratei_count_the_hours_the_opening_state_records() -> None:
     """Quattordicesima of June 2027: six ratei at 40 hours, six at 20.
 
-    Three quarters of the 1,858.75 of a full one, 1,394.06, and the cents of
-    the monthly roundings: 1,394.08.
+    Level 4 in June 2027 has 1,332.46 of minimum, 524.22 of contingenza and
+    2.07 of terzo elemento at full time; at 20 hours 666.23, 262.11 and 1.04
+    (1.035).  The 2026 ratei weigh twice those of 2027, so the twelve are one
+    and a half of the 20-hour month, element by element: 999.35 (999.345),
+    393.17 (393.165) and 1.56, together 1,394.08.
     """
     engine = PayrollEngine.bundled()
     full = WeeklyHours(Decimal(40))

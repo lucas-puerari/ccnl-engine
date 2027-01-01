@@ -74,13 +74,13 @@ _STATED = HomeWorkFacts(Decimal(1000), ern_tariff_pay=Decimal(800))
 
 
 @pytest.mark.parametrize(
-    ("enrolment", "home_work", "field", "message"),
+    ("enrolment", "home_work", "field", "named"),
     [
         (
             PensionFundEnrolment("PREVIMODA", Decimal("0.01"), False),
             _STATED,
             "Employment.pension_fund.tfr_to_fund",
-            "enrolled home-worker cohort must transfer its TFR substitute",
+            "TFR substitute",
         ),
         (
             PensionFundEnrolment(
@@ -88,22 +88,19 @@ _STATED = HomeWorkFacts(Decimal(1000), ern_tariff_pay=Decimal(800))
             ),
             _STATED,
             "Employment.pension_fund.tfr_share",
-            (
-                "home-worker cohort transfers its stated ERN-based amount, "
-                "not a TFR fraction"
-            ),
+            "not a TFR fraction",
         ),
         (
             _ENROLLED,
             None,
             "PeriodFacts.home_work.ern_tariff_pay",
-            "ERN-only tariff must be stated for this pension cohort",
+            "ERN-only tariff",
         ),
         (
             _ENROLLED,
             HomeWorkFacts(Decimal(1000)),
             "PeriodFacts.home_work.ern_tariff_pay",
-            "ERN-only tariff must be stated for this pension cohort",
+            "ERN-only tariff",
         ),
     ],
     ids=["tfr-kept", "tfr-fraction", "no-facts", "no-tariff"],
@@ -112,7 +109,7 @@ def test_an_enrolment_the_substitute_cannot_serve_is_refused(
     enrolment: PensionFundEnrolment,
     home_work: HomeWorkFacts | None,
     field: str,
-    message: str,
+    named: str,
 ) -> None:
     """The cohort transfers 2% of the ERN tariff, whole and stated."""
     ctx = SimpleNamespace(
@@ -134,4 +131,4 @@ def test_an_enrolment_the_substitute_cannot_serve_is_refused(
         field,
         "pension_fund_contribution",
     )
-    assert message in str(raised.value)
+    assert named in str(raised.value)

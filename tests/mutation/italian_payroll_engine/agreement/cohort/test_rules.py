@@ -394,6 +394,7 @@ def _better(own: str, *general: tuple[str, str, str | None]) -> bool:
     request = replace(
         _request(),
         level_code="4",
+        employment_period=EmploymentPeriod(date(2022, 3, 1), None),
         seniority=SeniorityFact.since(
             date(2022, 3, 1), SenioritySource.EMPLOYER_RECORDS
         ),
