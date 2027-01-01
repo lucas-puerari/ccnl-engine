@@ -8,6 +8,7 @@ over 173 hours (art. 44), 11.4569 an hour, so 22.91 by day and 34.37 by night.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -29,6 +30,7 @@ from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.period.step.input.terms.services import (
     event_hourly_terms,
 )
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.call_back.handlers import (
     CALL_BACK_PAID,
     _handle_call_back,
@@ -60,40 +62,44 @@ def _ctx(
 
 
 @pytest.mark.parametrize(
-    ("ccnl_id", "event_date", "error", "message"),
+    ("ccnl_id", "error", "message"),
     [
-        pytest.param(None, _DAY, InvalidInputError, "no rule for a call", id="no-ccnl"),
+        pytest.param(None, InvalidInputError, "no rule for a call", id="no-ccnl"),
         pytest.param(
             "commercio-confcommercio",
-            _DAY,
             InvalidInputError,
             "no rule for a call",
             id="no-clause",
         ),
         pytest.param(
             "edilizia-ance-impiegati",
-            date(2025, 1, 31),
             MissingRuleError,
-            "no hourly divisor",
-            id="before-dated-hourly-divisor",
+            "no verified hourly base",
+            id="base-not-verified",
         ),
     ],
 )
 def test_a_ccnl_without_the_clause_refuses_the_call(
     ccnl_id: str | None,
-    event_date: date,
     error: type[InvalidInputError | MissingRuleError],
     message: str,
 ) -> None:
     """Refuse the call if either the clause or its hourly base is missing."""
     if ccnl_id == "edilizia-ance-impiegati":
         hourly = event_hourly_terms(run_context(ccnl_id, "3"))
+        contract = present(hourly.ccnl)
+        work = present(contract.work_rules)
+        supplements = present(work.time_supplements).model_copy(
+            update={"hourly_base_provenance": None}
+        )
+        work = work.model_copy(update={"time_supplements": supplements})
+        hourly = replace(hourly, ccnl=contract.model_copy(update={"work_rules": work}))
     else:
         ccnl = None if ccnl_id is None else load_ccnl(ccnl_id)
         hourly = HourlyTerms(ccnl=ccnl)
 
     with pytest.raises(error, match=message) as raised:
-        _handle_call_back(CallBackEvent(event_date), _ctx(hourly))
+        _handle_call_back(CallBackEvent(_DAY), _ctx(hourly))
 
     if isinstance(raised.value, InvalidInputError):
         assert (raised.value.field, raised.value.feature) == (
@@ -102,7 +108,7 @@ def test_a_ccnl_without_the_clause_refuses_the_call(
         )
     else:
         assert isinstance(raised.value, MissingRuleError)
-        assert raised.value.as_of == event_date
+        assert raised.value.as_of == _DAY
         assert raised.value.feature == "overtime"
         assert raised.value.remediation == (
             "Pass CallBackEvent.event_date: the engine does not derive it here."
