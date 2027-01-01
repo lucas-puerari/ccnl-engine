@@ -48,16 +48,25 @@ def test_without_a_remediation_the_blocker_tells_why() -> None:
     assert blocker.remediation == "the rule starts on 2026-03-01"
 
 
-def test_the_error_is_rebuilt_from_the_fields() -> None:
+@pytest.mark.parametrize("gap_kind", [None, "declared_gap"])
+def test_the_error_is_rebuilt_from_the_fields(gap_kind: str | None) -> None:
     """The run carries the error a run of its date raises, as plain fields."""
-    error = UncoveredRun.of(_PAYMENT, _error("compute later")).error
+    original = MissingRuleError(
+        "the rule starts on 2026-03-01",
+        as_of=date(2026, 1, 1),
+        feature="base_salary",
+        ruleset="anas",
+        remediation="compute later",
+        gap_kind=gap_kind,
+    )
+    error = UncoveredRun.of(_PAYMENT, original).error
 
     assert isinstance(error, MissingRuleError)
     assert error.as_of == date(2026, 1, 1)
     assert error.feature == "base_salary"
     assert error.ruleset == "anas"
-    assert error.gap_kind is None
-    assert str(error) == str(_error("compute later"))
+    assert error.gap_kind == gap_kind
+    assert str(error) == str(original)
 
 
 def test_a_run_left_out_is_a_value() -> None:
