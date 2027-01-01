@@ -42,6 +42,7 @@ def test_plain_hours_raise_one_nonblocking_notice(kind: OvertimeKind) -> None:
     )
     issues = [i for i in result.issues if i.code == "supplementary_average_unstated"]
     assert len(issues) == 1
+    assert issues[0].capability == "base_salary"
     assert issues[0].status is CalculationStatus.PROVISIONAL
     assert issues[0].blocks is False
     assert issues[0].fact == "supplementary_average"
