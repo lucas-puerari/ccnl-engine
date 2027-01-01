@@ -79,17 +79,34 @@ def _with_absence(**update: object) -> CCNL:
     )
 
 
-def test_the_share_of_the_daily_quota_on_26() -> None:
-    """(1262.86 + 15.00) / 26 x 10% = 4.91, whatever the hours."""
-    amount, quota = day_pay(_EVENT, _band(), Decimal("0.10"), _terms(), _WHERE)
+@pytest.mark.parametrize(
+    ("base", "excluded", "monthly", "expected"),
+    [
+        (None, None, "1277.86", "4.91"),
+        (HourlyBaseMethod.MINIMO_TABELLARE, None, "1262.86", "4.86"),
+        (None, ("seniority",), "1262.86", "4.86"),
+    ],
+    ids=["contract-base", "band-base", "band-exclusion"],
+)
+def test_the_share_of_the_daily_quota_on_26(
+    base: HourlyBaseMethod | None,
+    excluded: tuple[str, ...] | None,
+    monthly: str,
+    expected: str,
+) -> None:
+    """Pay 10% of one twenty-sixth, including the 15.00 scatto unless omitted."""
+    band = SupplementBand.model_validate(
+        _band().model_dump() | {"base": base, "base_excluded": excluded}
+    )
+    amount, quota = day_pay(_EVENT, band, Decimal("0.10"), _terms(), _WHERE)
 
-    assert amount == Decimal("4.91")
+    assert amount == Decimal(expected)
     assert (quota.method, quota.divisor, quota.base.monthly) == (
         DailyDivisorMethod.BY_26,
         Decimal(26),
-        Decimal("1277.86"),
+        Decimal(monthly),
     )
-    assert quota.quota == Decimal("1277.86") / Decimal(26)
+    assert quota.quota == Decimal(monthly) / Decimal(26)
 
 
 def test_the_five_day_week_divides_by_22() -> None:
@@ -242,6 +259,9 @@ def test_a_premium_of_the_day_leaves_out_the_elements_of_the_hour_alone() -> Non
             ),
             f"by {DailyDivisorMethod.BY_MONTH_HOURS.value}, which the band",
             id="month-hours-method",
+        ),
+        pytest.param(
+            _terms(chain=None), "no verified hourly base", id="missing-hourly-base"
         ),
     ],
 )
