@@ -411,7 +411,7 @@ def test_the_difference_between_the_two_minimums(
     assert amount == Decimal(gap)
 
 
-def _raised_on_the_16th(before: int, after: int) -> TimeSeries[Decimal]:
+def _raised_on_the_16th(before: int, after: int) -> TimeSeries:
     start, raised = date(2026, 1, 1), date(2026, 3, 16)
     return TimeSeries(
         periods=(

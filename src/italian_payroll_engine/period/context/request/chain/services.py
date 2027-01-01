@@ -248,9 +248,9 @@ def ratei_chain(
     The ratei are paid at the terms in force at the end of the month, the
     hours of each rateo weighed by their scale: a month paid by stretches,
     or split by a promotion, pays them on the chain of its last terms, not
-    on its mix of the stretches, which the scale already counts.  A first- or third-level
-    apprentice's final settlement weighs them by the hours they accrued
-    over, the promotion of the month included.
+    on its mix of the stretches, which the scale already counts.  A
+    first- or third-level apprentice's final settlement weighs them by the
+    hours they accrued over, the promotion of the month included.
 
     Returns:
         The chain of ``chains``, of the month's last terms when they change
