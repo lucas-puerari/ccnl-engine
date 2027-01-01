@@ -1,6 +1,6 @@
 # Glossario
 
-Cerca un termine della busta paga o dell’API. Per esempio, `PaymentId` distingue il mese lavorato dalla data del pagamento.
+Cerca un termine della busta paga o dell’API. CCNL significa contratto collettivo nazionale di lavoro. Per esempio, `PaymentId` distingue il mese lavorato dalla data del pagamento.
 
 ```python
 from italian_payroll_engine.inputs import PaymentId
@@ -17,6 +17,7 @@ Risultato:
 
 ## Termini della busta paga { #italian-payroll-terms }
 
+- **INPS, INAIL, IRPEF, TUIR:** l’ente di previdenza; l’assicurazione contro gli infortuni sul lavoro; l’imposta sul reddito delle persone fisiche; il testo unico delle imposte sui redditi.
 - **Paga base (minimo tabellare):** minimo mensile del livello CCNL (Voce `base_salary_earning`, totale `base_salary`).
 - **Superminimo:** retribuzione pattuita oltre il minimo (`Employment.individual_elements`).
 - **Scatti di anzianità:** aumenti CCNL per anzianità di servizio (`Employment.seniority`, voce `seniority_earning`).
@@ -30,7 +31,7 @@ Risultato:
 - **Una tantum:** somma del rinnovo CCNL (`una_tantum` nei dati CCNL oppure evento se manca nei dati).
 - **Arretrati:** somme di periodi passati, a tassazione separata se di anni precedenti (`ArrearsEvent`).
 - **Premio di risultato:** premio di accordo di secondo livello, con possibile imposta sostitutiva (`BonusEvent` di tipo `productivity_bonus`).
-- **TFR:** somma maturata ogni mese e liquidata alla fine del rapporto (Totale `tfr`, `TerminationTFREvent`).
+- **TFR (trattamento di fine rapporto):** somma maturata ogni mese e liquidata alla fine del rapporto (Totale `tfr`, `TerminationTFREvent`).
 - **Previdenza complementare:** fondo pensione (`Employment.pension_fund` (`PensionFundEnrolment`)).
 - **Enti bilaterali, fondi sanitari:** fondi previsti dal CCNL; quelli sanitari esterni al CCNL non sono calcolati (`EmployerProfile.contractual_funds`).
 - **Conguaglio:** ricalcolo di IRPEF e crediti a fine anno o rapporto (Ultima scadenza delle ritenute).
@@ -42,6 +43,10 @@ Risultato:
 - **UniEmens, F24, CU:** denuncia INPS, modello di versamento e certificazione annuale (Non prodotti; `remittance_summary()` dà gli importi F24 per codice tributo).
 
 ## Termini del motore { #engine-terms }
+
+### Esecuzione { #run-esecuzione }
+
+Il calcolo di un cedolino (`PayrollRun`): il mese ordinario, una mensilità aggiuntiva o una rettifica.
 
 ### Lordo { #gross-lordo }
 
@@ -183,7 +188,7 @@ Sono i controlli contabili di `reconcile()` in `src/italian_payroll_engine/recon
 
 Sotto `src/italian_payroll_engine`, `tests`, `scripts` e `demo` usa per le directory solo i nomi elencati. Prima di usare un nome nuovo, aggiungilo qui; per i file usa il ruolo tecnico (vedi [Architettura](../engine/architecture.md)).
 
-**Concetti**, radici di `src/italian_payroll_engine`: `absence`, `agreement`, `amount`, `apprenticeship`, `assurance`, `balance`, `bundle`, `calendar`, `capability`, `catalog`, `codec`, `collection`, `comparison`, `compensation`, `contribution`, `decision`, `default`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `interchange`, `irpef`, `knowledge`, `leave`, `ledger`, `limitation`, `pay_item`, `pension_fund`, `period`, `provenance`, `reconciliation`, `regime`, `run`, `sector`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `termination`, `variable_pay`, `withholding`, `working_time`, `year`.
+**Concetti**, radici di `src/italian_payroll_engine`: `absence`, `agreement`, `amount`, `apprenticeship`, `assurance`, `balance`, `bundle`, `calendar`, `capability`, `catalog`, `codec`, `collection`, `comparison`, `compensation`, `contribution`, `decision`, `default`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `interchange`, `irpef`, `knowledge`, `leave`, `ledger`, `limitation`, `pay_item`, `pension_fund`, `period`, `personal_withholding`, `provenance`, `reconciliation`, `regime`, `repository`, `run`, `sector`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `working_time`, `year`.
 
 **Sottodomini**: `account`, `accrual`, `additional_ivs`, `agent`, `allocation`, `amount`, `applicability`, `arrears`, `ascendant`, `assistance`, `attribution`, `base`, `benefit`, `calendar`, `cap`, `cash`, `category`, `ceiling`, `change`, `child`, `cigs`, `closing`, `competence`, `computation`, `conguaglio`, `context`, `contractual`, `conversion`, `coverage`, `cumulation`, `day`, `declaration`, `deduction`, `deferral`, `domestic`, `element`, `eligibility`, `enam`, `enrolment`, `entitlement`, `extraction`, `fact`, `fis`, `fixed_term`, `foreign`, `gap`, `headcount`, `health`, `hourly`, `indemnity`, `individual`, `input`, `insured`, `insured_group`, `integration`, `issue`, `jurisdiction`, `ladder`, `lifecycle`, `line`, `liquidation`, `metadata`, `minimum`, `minimum_base`, `month`, `naspi`, `net`, `obligation`, `opening`, `other_employment`, `other_income`, `override`, `overtime`, `pay`, `payment`, `payslip`, `permit`, `persistence`, `plan`, `posting`, `progress`, `proration`, `provider`, `provincial_element`, `provision`, `public`, `qualification`, `raccordo`, `rate`, `raw`, `recovery`, `registry`, `relief`, `remittance`, `renewal_minimum`, `repricing`, `request`, `requirement`, `residence`, `result`, `revaluation`, `review`, `rounding`, `rule`, `rule_source`, `ruleset`, `schedule`, `second_level`, `sector`, `selection`, `separate`, `sequence`, `settlement`, `sick_pay_supplement`, `sign`, `solidarity`, `somma_esente`, `source`, `spell`, `spouse`, `stage`, `standard`, `standby`, `statute`, `step`, `supplement`, `support`, `table`, `tax`, `tax_year`, `taxable`, `term`, `time`, `total`, `totals`, `trace`, `transition`, `trattamento_integrativo`, `travel`, `treatment`, `tree`, `ulteriore_detrazione`, `validity`, `voce`, `work_deduction`, `zone`.
 
