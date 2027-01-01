@@ -5,14 +5,32 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine import OutOfScopeError
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    OutOfScopeError,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from italian_payroll_engine.agreement.facade import CCNL
 from italian_payroll_engine.events import (
     AbsenceEvent,
     BonusEvent,
     LeaveBucket,
     SicknessEpisode,
 )
-from italian_payroll_engine.inputs import LeaveBalance
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    LeaveBalance,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from tests.integration.italian_payroll_engine.api.test_sickness_month_quota import (
     _METALMECCANICO,
     _run,
@@ -22,6 +40,71 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
+
+
+class _UnversionedRepository(BundledKnowledgeRepository):
+    """Use the bundled agreement without an optional ruleset."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the agreement without a ruleset.
+
+        Returns:
+            The agreement whose decisions fall back to the competence year.
+        """
+        return super().load_ccnl(ccnl_id).model_copy(update={"ruleset": None})
+
+
+def test_pension_decision_uses_competence_year_without_ruleset() -> None:
+    """An unversioned agreement identifies its pension decision by year."""
+    result = PayrollEngine(repository=_UnversionedRepository()).calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="commercio-confcommercio",
+                level_code="4",
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+        )
+    )
+    (decision,) = (
+        d for d in result.decisions if d.capability == "pension_fund_contribution"
+    )
+    assert decision.rule_version == "2026"
+
+
+def test_assistance_decision_uses_competence_year_without_ruleset() -> None:
+    """An unversioned agreement identifies its assistance decision by year."""
+    result = PayrollEngine(repository=_UnversionedRepository()).calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="lavoro-domestico-non-convivente",
+                level_code="B",
+                contract_type=Permanent(),
+                weekly_hours=WeeklyHours(Decimal(25)),
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            facts=PeriodFacts(contributable_hours=ContributableHours(Decimal(108))),
+        )
+    )
+    (decision,) = (
+        d for d in result.decisions if d.capability == "assistance_contribution"
+    )
+    assert decision.rule_version == "2026"
+
+
+def test_ivs_ceiling_uses_the_minimum_base() -> None:
+    """One unpaid day leaves a minimum of 25 x 58.13, rounded to 1453."""
+    absence = AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1)
+    result = commercio_run(absence, level_code="7", category=WorkerCategory.OPERAIO)
+    (decision,) = (
+        d for d in result.decisions if d.capability == "ivs_ceiling_eligibility"
+    )
+    assert decision.inputs["period_base"] == Decimal(1453)
 
 
 def test_bonus_above_ivs_ceiling_requires_contribution_history() -> None:
