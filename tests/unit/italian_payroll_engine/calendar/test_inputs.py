@@ -45,12 +45,14 @@ class TestConstruction:
 
     def test_calendar_must_be_a_work_calendar(self) -> None:
         """A non-calendar value is rejected."""
-        with pytest.raises(InvalidInputError, match="WorkCalendar"):
+        with pytest.raises(InvalidInputError, match="WorkCalendar") as raised:
             CalendarOverride(
                 calendar=14,  # type: ignore[arg-type]
                 reason=_PAYMENT_MONTH,
                 note="test",
             )
+        assert raised.value.field == "CalendarOverride.calendar"
+        assert raised.value.feature == "calendar_override"
 
     def test_reason_value_is_normalized(self) -> None:
         """The string value of a reason is accepted as the reason."""
@@ -70,16 +72,19 @@ class TestConstruction:
                 note="test",
             )
         assert raised.value.field == "CalendarOverride.reason"
+        assert raised.value.feature == "calendar_override"
 
     @pytest.mark.parametrize("note", ["", "   ", None])
     def test_note_must_not_be_blank(self, note: str | None) -> None:
         """The justification is mandatory."""
-        with pytest.raises(InvalidInputError, match="note"):
+        with pytest.raises(InvalidInputError, match="note") as raised:
             CalendarOverride(
                 calendar=_months("13"),
                 reason=_PAYMENT_MONTH,
                 note=note,  # type: ignore[arg-type]
             )
+        assert raised.value.field == "CalendarOverride.note"
+        assert raised.value.feature == "calendar_override"
 
 
 class TestResolve:
@@ -128,8 +133,11 @@ class TestResolve:
     ) -> None:
         """No reason may remove the quattordicesima the CCNL grants."""
         override = _override(_months("13"), reason)
-        with pytest.raises(InvalidInputError, match="drops or lowers the fourteenth"):
+        with pytest.raises(
+            InvalidInputError, match="drops or lowers the fourteenth"
+        ) as raised:
             override.resolve(_months("14"))
+        assert raised.value.feature == "calendar_override"
 
     @pytest.mark.parametrize("reason", list(CalendarOverrideReason))
     def test_lowering_a_fraction_is_rejected(
