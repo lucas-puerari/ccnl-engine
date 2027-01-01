@@ -482,3 +482,14 @@ def test_a_replacement_at_a_level_the_ccnl_lacks_is_refused(
         InvalidInputError, match=r"higher_duties: unknown replacement level 9$"
     ):
         with_duties(paid, _request(replacement), retention_agreement, date(2026, 3, 1))
+
+
+def test_a_worker_since_promoted_to_the_replaced_level_retains_nothing(
+    retention_agreement: CCNL,
+) -> None:
+    """The level replaced is now the worker's own: 2,000 - 2,000 = 0."""
+    replacement = HigherDuties("5", date(2025, 9, 1), date(2026, 2, 28), True)
+    request = _request(replacement, level_code="5")
+    paid = MonthlyPayChain(Decimal(2000), Decimal(0), ())
+
+    assert with_duties(paid, request, retention_agreement, date(2026, 3, 1)) is paid
