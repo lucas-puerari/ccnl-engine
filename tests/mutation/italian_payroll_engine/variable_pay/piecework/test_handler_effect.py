@@ -64,7 +64,7 @@ def _event(profit: str, **facts: object) -> PieceworkEvent:
 
 
 def _items(effect: EventEffect) -> list[tuple[str, str, Decimal]]:
-    return [(i.item_id, i.source, i.amount) for i in effect.items]  # type: ignore[union-attr]
+    return [(i.item_id, i.source, i.amount) for i in effect.items]
 
 
 def test_a_profit_under_the_least_is_topped_up_and_posted() -> None:
@@ -80,7 +80,7 @@ def test_a_profit_under_the_least_is_topped_up_and_posted() -> None:
             Decimal("4.70"),
         ),
     ]
-    assert {(i.quantity, i.payment_date) for i in effect.items} == {  # type: ignore[union-attr]
+    assert {(i.quantity, i.payment_date) for i in effect.items} == {
         (Decimal(100), _PAYDAY)
     }
     policy = _require_resolution(ctx.resolver, "commission_earning", ctx.context)
