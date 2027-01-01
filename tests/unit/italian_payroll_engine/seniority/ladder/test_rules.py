@@ -97,16 +97,27 @@ class TestResolveTierAmount:
         result = resolve_tier_amount((t1,), "L1", _AS_OF, seniority_months=48)
         assert result == Decimal("20.00")
 
-    def test_month_based_loop_no_break(self) -> None:
-        """Loop exits normally (no break) when months exactly fill a tier."""
-        t1 = SeniorityTier.model_validate({
-            "cadence_months": 24,
-            "maximum_count": 3,
-            "amount_by_level": {"L1": _series("10.00")},
+    def test_exact_tier_boundary_ignores_future_rates(self) -> None:
+        """Three earned increments cost €30; the unearned tier needs no active rate."""
+        first = _tiered_increments().tiers[0]
+        second = SeniorityTier.model_validate({
+            "cadence_months": 48,
+            "maximum_count": 2,
+            "amount_by_level": {"L1": _series("15.00", valid_from="2027-01-01")},
             "provenance": TEST_PROV,
         })
-        result = resolve_tier_amount((t1,), "L1", _AS_OF, seniority_months=72)
+        result = resolve_tier_amount(
+            (first, second),
+            "L1",
+            _AS_OF,
+            seniority_months=72,
+        )
         assert result == Decimal("30.00")
+
+    def test_earned_tier_without_level_rate_contributes_zero(self) -> None:
+        """An earned increment has no monetary value without a rate for its level."""
+        tiers = _tiered_increments().tiers
+        assert resolve_tier_amount(tiers, "L2", _AS_OF, count_override=1) == Decimal(0)
 
     def test_count_based_all_tiers_consumed_no_break(self) -> None:
         """count_override consuming all tiers exits the loop without break."""
