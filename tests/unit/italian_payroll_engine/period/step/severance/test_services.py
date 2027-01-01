@@ -7,7 +7,7 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.events import BonusEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -24,6 +24,34 @@ from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 
 _CENT = Decimal("0.01")
+
+
+def test_regular_run_without_advance_keeps_its_bonus_and_accrual() -> None:
+    """Ordinary pay does not liquidate accrued TFR without a settlement event."""
+    ctx = build_context(
+        PeriodCalculationRequest(
+            period_id=PeriodId(2026, 1),
+            payment_date=date(2026, 1, 27),
+            ccnl_id="metalmeccanico-federmeccanica",
+            level_code="C3",
+            employer=EmployerProfile(headcount=Headcount(50)),
+            opening_state=PeriodState.zero(),
+            tfr_treasury_fund=False,
+            events=(BonusEvent(date(2026, 1, 12), Decimal(120)),),
+        ),
+        bundled_repository(),
+        bundled_policies(),
+    )
+    initial = RunEvents(*variable_events(ctx))
+    amounts = run_amounts(ctx, initial.totals)
+    final, remaining = run_tfr_settlement(ctx, initial, amounts)
+    assert final == initial
+    assert remaining == amounts
+    assert [
+        entry.amount
+        for entry in final.entries
+        if entry.account is AccountKind.CASH_EARNINGS
+    ] == [Decimal(120)]
 
 
 @pytest.mark.parametrize("fund", [False, True])
