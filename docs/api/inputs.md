@@ -122,6 +122,14 @@ Usa questo namespace per i dati oltre al percorso comune della radice: campi opz
 
 ::: italian_payroll_engine.inputs.ForeignTaxPaid
 
+::: italian_payroll_engine.inputs.Form730Settlement
+
+::: italian_payroll_engine.inputs.Form730Line
+
+::: italian_payroll_engine.inputs.Form730Kind
+
+::: italian_payroll_engine.inputs.Form730Installment
+
 ::: italian_payroll_engine.inputs.ContributionExemption
 
 ::: italian_payroll_engine.inputs.ExemptionMeasure

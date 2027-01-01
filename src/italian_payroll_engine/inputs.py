@@ -142,6 +142,12 @@ from italian_payroll_engine.surtax.obligation.models import (
 )
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.withholding.assistance.inputs import (
+    Form730Installment,
+    Form730Kind,
+    Form730Line,
+    Form730Settlement,
+)
 from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 from italian_payroll_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -179,6 +185,10 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "Form730Installment",
+    "Form730Kind",
+    "Form730Line",
+    "Form730Settlement",
     "FundRate",
     "FundRateBase",
     "HigherDuties",

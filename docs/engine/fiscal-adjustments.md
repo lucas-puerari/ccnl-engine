@@ -9,9 +9,8 @@ from decimal import Decimal
 from italian_payroll_engine import (
     EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
 )
-from italian_payroll_engine.inputs import Permanent
-from italian_payroll_engine.withholding.assistance.inputs import (
-    Form730Kind, Form730Line, Form730Settlement,
+from italian_payroll_engine.inputs import (
+    Form730Kind, Form730Line, Form730Settlement, Permanent,
 )
 result = PayrollEngine.bundled().calculate_period(
     PeriodInput(
