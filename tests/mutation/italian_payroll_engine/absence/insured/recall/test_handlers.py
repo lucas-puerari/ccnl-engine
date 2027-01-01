@@ -126,6 +126,9 @@ def test_direct_or_advanced_payment(
         ("absence_deduction", _D(360)),
         *(("maternity_item", _D(350)),) * bool(advance),
     )
+    if advance:
+        # The indemnity is posted for the three calendar days, ends included.
+        assert result.items[1].model_dump()["absence_days"] == _D(3)
     (decision,) = result.decisions
     assert (
         decision.rule,

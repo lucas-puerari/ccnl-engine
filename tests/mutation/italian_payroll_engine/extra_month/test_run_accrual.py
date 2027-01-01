@@ -20,7 +20,7 @@ from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.employment.inputs import Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.services import run_accrual, run_fraction
@@ -180,6 +180,22 @@ def test_each_rateo_is_paid_at_the_hours_it_matured(
     accrual = run_accrual(_request(window=window, hours=hours), _COMMERCIO, _DECEMBER)
     assert accrual is not None
     assert accrual.scale == scale
+
+
+def test_a_home_worker_has_no_separate_thirteenth() -> None:
+    """The home-work pay already includes the thirteenth; no second payment."""
+    ccnl = load_ccnl("comunicazione-artigianato-confartigianato")
+    request = replace(
+        _request(ccnl_id=ccnl.meta.ccnl_id, level=ccnl.levels[0].code),
+        roles=frozenset({"lavorante_a_domicilio"}),
+    )
+    with pytest.raises(OutOfScopeError) as error:
+        run_accrual(request, ccnl, _DECEMBER)
+    assert (error.value.reason, error.value.feature, error.value.ruleset) == (
+        "extra_month_in_percentage",
+        "base_salary",
+        ccnl.meta.ccnl_id,
+    )
 
 
 def test_a_run_that_pays_no_extra_month_pays_its_whole_month() -> None:

@@ -1,6 +1,10 @@
 """Tests for INPS contribution breakdowns of standard, apprentice and domestic work."""
 
+from __future__ import annotations
+
 from decimal import Decimal
+
+import pytest
 
 from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
@@ -17,7 +21,10 @@ from tests.mutation.italian_payroll_engine.contribution.builders import (
     first_run_contributions,
     inps_year_rules,
 )
-from tests.unit.italian_payroll_engine.builders import make_year_rules
+from tests.unit.italian_payroll_engine.builders import (
+    make_domestic_year_rules,
+    make_year_rules,
+)
 
 _D = Decimal
 _ZERO = Decimal(0)
@@ -25,6 +32,13 @@ _ZERO = Decimal(0)
 
 class TestResolveContributions:
     """resolve_contributions: breakdown, IVS ceiling, and zero-rate branches."""
+
+    def test_domestic_rates_do_not_enter_the_percentage_breakdown(self) -> None:
+        """The flat-hour model cannot enter the IVS calculation at any gross."""
+        with pytest.raises(TypeError):
+            first_run_contributions(
+                _D(500), make_domestic_year_rules(), Permanent(), None
+            )
 
     def test_no_ceiling_uses_full_base_as_ivs_base(self) -> None:
         """When rules carry no ceiling, ivs_base equals the full period base."""

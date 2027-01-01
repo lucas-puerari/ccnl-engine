@@ -8,9 +8,12 @@ and art. 21 TUIR as its art. 23; it applies from 1 January 2027.
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
-from italian_payroll_engine.irpef.separate.rules import separate_tax_rule
+from italian_payroll_engine.irpef.separate.rules import separate_rate, separate_tax_rule
+from italian_payroll_engine.types import Bracket
 
 
 @pytest.mark.parametrize(
@@ -34,3 +37,15 @@ def test_rule_follows_the_norm_in_force(
     assert law.rule == rule
     assert law.citation == citation
     assert law.rate_citation == rate_citation
+
+
+@pytest.mark.parametrize(("prior_income", "rate"), [(0, "0.23"), (2, "0.28")])
+def test_a_positive_biennium_uses_the_average_rate(
+    prior_income: int, rate: str
+) -> None:
+    """At €1 average income, half is taxed at 23% and half at 33%, giving 28%."""
+    brackets = (
+        Bracket(Decimal("0.50"), Decimal("0.23")),
+        Bracket(None, Decimal("0.33")),
+    )
+    assert separate_rate((Decimal(0), Decimal(prior_income)), brackets) == Decimal(rate)

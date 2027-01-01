@@ -17,6 +17,7 @@ from italian_payroll_engine.assurance.models import (
 )
 from italian_payroll_engine.assurance.policies import EngineMode
 from italian_payroll_engine.assurance.rules import (
+    _one_per_cause,
     assess,
     assess_nothing_computed,
 )
@@ -260,6 +261,12 @@ def test_nothing_computed_is_never_payable() -> None:
 
     assert simulation.evidence is EvidenceStatus.MISSING
     assert simulation.coverage is CoverageStatus.INCOMPLETE
+    assert (simulation.calculation, simulation.rulesets, simulation.payability) == (
+        CalculationStatus.FINAL,
+        (),
+        Payability.NOT_PAYABLE,
+    )
+    assert simulation.blockers[0].detail == "missing"
     assert [b.code for b in simulation.blockers] == [BlockerCode.RULE_SOURCE_WEAK]
     assert [b.code for b in operational.blockers] == [
         BlockerCode.RULE_SOURCE_WEAK,
@@ -360,3 +367,32 @@ def test_an_issue_makes_the_gap_of_its_capability_redundant() -> None:
         (BlockerCode.CALCULATION_ISSUE, "addizionale_comunale", "table_unknown"),
         (BlockerCode.CAPABILITY_NOT_COMPUTED, "irpef", "partial_result"),
     ]
+
+
+def test_deduplication_keeps_distinct_unranked_blockers() -> None:
+    """An issue and its gap collapse; independent limitations on each total remain."""
+    first = ResultBlocker(
+        BlockerCode.MISSING_FACT, "irpef", "tax_year", "State the tax year."
+    )
+    repeat = ResultBlocker(
+        BlockerCode.REQUIREMENT_UNRESOLVED, "irpef", "tax_year", "Supply a tax year."
+    )
+    employer = ResultBlocker(
+        BlockerCode.OPEN_LIMITATION,
+        "irpef",
+        "shared",
+        "Check the employer cost.",
+        frozenset({ResultTotal.EMPLOYER_COST}),
+    )
+    worker = ResultBlocker(
+        BlockerCode.OPEN_LIMITATION,
+        "irpef",
+        "shared",
+        "Check the net pay.",
+        frozenset({ResultTotal.NET_PAY}),
+    )
+    assert _one_per_cause((first, repeat, employer, worker, first)) == (
+        first,
+        employer,
+        worker,
+    )

@@ -181,10 +181,9 @@ def post_deferred(
         by ``opened``.
     """
     postings = DeferredPostings()
+    # At most one deferral can be due in the run's tax year.
     for deferred in ctx.opening.cash.obligations.deferred_shortfall:
-        one = _post_one(ctx, deferred, available)
-        available -= sum((e.amount for e in one.entries), _ZERO)
-        postings = _join(postings, one)
+        postings = _join(postings, _post_one(ctx, deferred, available))
     if opened is None:
         return postings
     return _join(postings, DeferredPostings(remaining=(opened,)))

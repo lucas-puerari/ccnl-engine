@@ -20,17 +20,26 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine import Employment, InvalidInputError
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    NoPensionFund,
     PensionFundEnrolment,
     Permanent,
     SeniorityFact,
     SenioritySource,
+)
+from italian_payroll_engine.pension_fund.conversion.services import (
+    converted_seniority,
+    kept_seniority_months,
+    seniority_conversion,
 )
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
@@ -39,6 +48,8 @@ from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -112,3 +123,73 @@ def test_a_fund_without_conversion_rejects_the_option() -> None:
     )
     with pytest.raises(InvalidInputError, match="converts no seniority"):
         regular_period(employment=employment, current_year=employment_only())
+
+
+@pytest.mark.parametrize(
+    ("since", "category", "opted", "amount"),
+    [
+        (date(2011, 3, 1), WorkerCategory.QUADRO, True, "50.27"),
+        (date(2011, 3, 1), None, True, "100.54"),
+        (date(2023, 4, 1), None, True, "0"),
+        (None, None, True, "0"),
+        (date(2011, 3, 1), None, None, "0"),
+    ],
+)
+def test_converted_seniority_respects_maturity_and_the_applicable_cap(
+    since: date | None, category: WorkerCategory | None, opted: bool | None, amount: str
+) -> None:
+    """The synthetic category cap is one €50.27 increment; level Q caps at two."""
+    ccnl = load_ccnl("igiene-ambientale-utilitalia")
+    increments = ccnl.parameters.seniority_increments.model_copy(
+        update={
+            "maximum_count": 5,
+            "maximum_count_by_level": {"Q": 2},
+            "maximum_count_by_category": {WorkerCategory.QUADRO: 1},
+            "tiers": (),
+        }
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"seniority_increments": increments}
+            )
+        }
+    )
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            employment_period=None if since is None else EmploymentPeriod(since),
+            seniority=None
+            if since is None
+            else SeniorityFact.since(since, SenioritySource.EMPLOYER_RECORDS),
+            pension_fund=PensionFundEnrolment(
+                "PREVIAMBIENTE",
+                Decimal("0.013"),
+                tfr_to_fund=True,
+                seniority_to_fund=opted,
+            ),
+        ),
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=request,
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                level=SimpleNamespace(code="Q"),
+                tctx=SimpleNamespace(competence=date(2026, 3, 1)),
+            ),
+            worker_category=category,
+        ),
+    )
+    if opted is None:
+        assert seniority_conversion(ccnl, request) is None
+    assert converted_seniority(ctx) == Decimal(amount)
+
+
+def test_without_an_enrolment_there_is_no_conversion_date() -> None:
+    """No pension fund enrolment means no months kept at conversion."""
+    request = cast(
+        "PeriodCalculationRequest", SimpleNamespace(pension_fund=NoPensionFund())
+    )
+    assert kept_seniority_months(request) == 0

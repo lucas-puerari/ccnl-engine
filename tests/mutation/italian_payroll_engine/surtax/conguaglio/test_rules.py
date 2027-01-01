@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 from italian_payroll_engine.balance.cash.account.models import TaxYtd
@@ -11,9 +12,15 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.surtax.conguaglio.rules import (
     conguaglio_surtax,
+    installment_decision,
 )
-from italian_payroll_engine.surtax.obligation.models import SurtaxComponent
+from italian_payroll_engine.surtax.obligation.models import (
+    SurtaxComponent,
+    SurtaxObligation,
+    SurtaxPart,
+)
 from italian_payroll_engine.surtax.stage.rules import SurtaxOutcome
+from italian_payroll_engine.tax_credit.recovery.models import PostedInstallment
 
 _FRACTION = Decimal("0.30")
 
@@ -56,6 +63,33 @@ def test_ordinary_conguaglio_defers_the_saldi_and_the_acconto() -> None:
         (SurtaxComponent.MUNICIPAL_ADVANCE, Decimal(60)),
     ]
     assert (out.parts, out.refund) == ((), Decimal(0))
+    assert [obligation.jurisdiction for obligation in out.obligations] == [
+        "IT-88",
+        "I452",
+        "I452",
+    ]
+    assert [decision.rule_version for decision in out.decisions] == ["2026"] * 3
+    assert [dict(decision.inputs) for decision in out.decisions] == [
+        {
+            "component": "regional_balance",
+            "reference_year": "2026",
+            "jurisdiction": "IT-88",
+            "installments_total": Decimal(11),
+        },
+        {
+            "component": "municipal_balance",
+            "reference_year": "2026",
+            "jurisdiction": "I452",
+            "advance_withheld": Decimal(60),
+            "installments_total": Decimal(11),
+        },
+        {
+            "component": "municipal_advance",
+            "reference_year": "2027",
+            "jurisdiction": "I452",
+            "installments_total": Decimal(9),
+        },
+    ]
 
 
 def test_zero_components_are_neither_withheld_nor_deferred() -> None:
@@ -88,7 +122,12 @@ def test_second_conguaglio_refunds_what_it_withheld_above_the_due() -> None:
     assert out.refund == Decimal(110)
     assert (out.regional_settled, out.municipal_settled) == (Decimal(-20), Decimal(-90))
     assert out.advance_refunded == Decimal(0)
-    assert [d.reason_code for d in out.decisions] == ["surtax_refunded"] * 2
+    assert [(d.reason_code, d.amount) for d in out.decisions] == [
+        ("surtax_refunded", Decimal(-20)),
+        ("surtax_refunded", Decimal(-90)),
+    ]
+    assert "advance_withheld" not in out.decisions[0].inputs
+    assert out.decisions[1].inputs["advance_withheld"] == Decimal(60)
 
 
 def test_refund_above_the_saldo_comes_from_the_acconto() -> None:
@@ -111,6 +150,51 @@ def test_refund_above_the_saldo_comes_from_the_acconto() -> None:
         Decimal(-10),
         Decimal(40),
     )
+
+
+def test_final_conguaglio_withholds_the_balances_now() -> None:
+    """Withhold 300 regional and 200 - 60 = 140 municipal for 2026 only."""
+    out = conguaglio_surtax(
+        _annual("300", "200"),
+        2026,
+        TaxYtd(surtax=Decimal(60), municipal_advance=Decimal(60)),
+        final=True,
+        fraction=_FRACTION,
+    )
+
+    assert out.parts == (
+        SurtaxPart(SurtaxComponent.REGIONAL_BALANCE, 2026, Decimal(300)),
+        SurtaxPart(SurtaxComponent.MUNICIPAL_BALANCE, 2026, Decimal(140)),
+    )
+    assert out.obligations == ()
+    assert [(d.reason_code, d.amount) for d in out.decisions] == [
+        ("withheld_at_termination", Decimal(300)),
+        ("withheld_at_termination", Decimal(140)),
+    ]
+    assert "advance_withheld" not in out.decisions[0].inputs
+    assert out.decisions[1].inputs["advance_withheld"] == Decimal(60)
+
+
+def test_installment_decision_carries_the_advance_year_and_residual() -> None:
+    """From 90 over nine installments, the second takes 10 of the remaining 80."""
+    obligation = SurtaxObligation.open(
+        SurtaxComponent.MUNICIPAL_ADVANCE, 2026, "I452", Decimal(90)
+    )
+    plan = replace(obligation.plan, installments_posted=1)
+    posted = PostedInstallment(Decimal(10), "installment_posted", None)
+
+    decision = installment_decision(replace(obligation, plan=plan), posted)
+
+    assert decision.rule_version == "2026"
+    assert decision.amount == Decimal(10)
+    assert dict(decision.inputs) == {
+        "component": "municipal_advance",
+        "reference_year": "2027",
+        "jurisdiction": "I452",
+        "installment_number": Decimal(2),
+        "installments_total": Decimal(9),
+        "residual_before": Decimal(80),
+    }
 
 
 def test_the_acconto_keeps_the_rate_of_the_year() -> None:

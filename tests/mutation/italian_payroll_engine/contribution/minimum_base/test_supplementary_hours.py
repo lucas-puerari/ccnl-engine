@@ -129,7 +129,7 @@ def test_only_paid_supplementary_events_enter_the_month_position() -> None:
         bundled_policies(),
     )
     paid = run_events(ctx)
-    assert _position(ctx, paid.totals).supplementary_hours == _D(10)
+    assert _position(ctx, paid.totals, use_schedule=False).supplementary_hours == _D(10)
 
     cap = RegimeCapAccount(_D(0))
     accumulator = _EventAccumulator(_D(0), _D(0), cap, cap)

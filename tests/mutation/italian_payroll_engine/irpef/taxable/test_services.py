@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
@@ -10,10 +11,12 @@ import pytest
 
 from italian_payroll_engine.irpef.taxable import services
 from italian_payroll_engine.irpef.taxable.services import (
+    _alone_in_the_run,
     _PdrSplit,
     pdr_split,
     taxable_income,
 )
+from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
 
 if TYPE_CHECKING:
     from italian_payroll_engine.pension_fund.rules import PensionContribution
@@ -296,6 +299,59 @@ def test_a_domestic_worker_owes_nothing_on_a_part_of_the_pay() -> None:
     )
 
     assert taxable_income(inp, _D(50), _D(0), _NO_PDR).apart_inps == _D(0)
+
+
+@pytest.mark.parametrize(("part", "alone"), [(0, False), (50, True), (100, False)])
+def test_apart_pay_alone_requires_a_positive_share_with_room_in_the_event_base(
+    part: int, alone: bool
+) -> None:
+    """The special leftover-share rule only applies between zero and the base."""
+    inp = _inp(monthly_gross=_D(0), event_inps_base=_D(100))
+    assert _alone_in_the_run(inp, _D(part), _D(0)) is alone
+
+
+@pytest.mark.parametrize(
+    ("salary", "event_base", "inps", "apart", "period"),
+    [(0, 310, 31, 11, 0), (1000, 300, 130, 10, 900)],
+)
+def test_apart_inps_excludes_the_pdr_share_when_both_are_paid(
+    salary: int, event_base: int, inps: int, apart: int, period: int
+) -> None:
+    """The €100 notice takes €10 INPS or the €11 residual when it is alone."""
+    inp = _inp(
+        monthly_gross=_D(salary),
+        event_inps_base=_D(event_base),
+        event_apart_inps_base=_D(100),
+        event_substitute_base=_D(200),
+    )
+    pdr = _PdrSplit(eligible=_D(180), excess=_D(0), substitute_tax=_D(9), inps=_D(20))
+    taxable = taxable_income(inp, _D(inps), _D("0.10"), pdr)
+    assert (taxable.apart_inps, taxable.period) == (_D(apart), _D(period))
+
+
+@pytest.mark.parametrize(
+    ("gross", "inps", "pension", "taxable_before", "period", "annual"),
+    [(600100, 300, 100, 299850, 1670, 302420), (10000, 900, 100, 4500, 910, 5860)],
+)
+def test_impatriati_reduction_accounts_for_prior_and_projected_net_contributions(
+    gross: int, inps: int, pension: int, taxable_before: int, period: int, annual: int
+) -> None:
+    """Near the cap only €300 remains; below it half of €1,820 and €900 is exempt."""
+    inp = _inp(
+        opening=SimpleNamespace(
+            earnings=SimpleNamespace(
+                gross=_D(gross),
+                inps_employee=_D(inps),
+                pension_deducted=_D(pension),
+                taxable=_D(taxable_before),
+            )
+        ),
+        impatriati=ImpatriatiRegime(date(2026, 1, 1), minor_child=False),
+        rules=SimpleNamespace(year=2026, inps=SimpleNamespace(base_whole_euro=True)),
+        upcoming_gross=_D(1000),
+    )
+    taxable = taxable_income(inp, _D(180), _D("0.10"), _NO_PDR)
+    assert (taxable.period, taxable.projected) == (_D(period), _D(annual))
 
 
 def test_the_projection_adds_the_elements_and_leaves_out_the_taxed_increment() -> None:

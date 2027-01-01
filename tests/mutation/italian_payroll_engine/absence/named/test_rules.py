@@ -7,10 +7,12 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.absence.named import rules as named_rules
 from italian_payroll_engine.absence.named.rules import (
     leave_seniority_issue,
     paid_share_of,
@@ -19,6 +21,7 @@ from italian_payroll_engine.absence.named.rules import (
     with_named_leaves,
 )
 from italian_payroll_engine.absence.paid.models import AbsenceReason
+from italian_payroll_engine.absence.policies import FIELD
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
@@ -372,3 +375,41 @@ def test_the_tfr_goes_on_in_the_suspension_alone(
     """Art. 23 A c. 11: past the leave, never during it."""
     assert tfr_goes_on(_CCNL, event) is goes_on
     assert tfr_goes_on(None, event) is False
+
+
+@pytest.mark.parametrize(
+    ("no_pay_due", "months", "field"),
+    [(None, 0, "AbsenceEvent.end_date"), (False, 1, "AbsenceEvent.no_pay_due")],
+    ids=["too-long", "paid"],
+)
+def test_an_approved_leave_is_refused_by_name(
+    *, no_pay_due: bool | None, months: int, field: str
+) -> None:
+    """1-29 June is past a cap of no month, within one: the pay then contradicts."""
+    event = replace(_LEAVE, no_pay_due=no_pay_due)
+    with pytest.raises(InvalidInputError) as error:
+        named_rules._approved_leave(event, months)
+    assert (error.value.field, error.value.feature) == (field, "absence")
+
+
+def test_the_base_of_a_share_is_asked_for_the_absence(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Half of 1600 of the 2000 deducted: 40%, asked under the absence's name."""
+    monkeypatch.setattr(named_rules, "stated_rules", Mock())
+    monkeypatch.setattr(
+        named_rules,
+        "paid_share",
+        Mock(return_value=SimpleNamespace(share=Decimal("0.5"), base="minimo")),
+    )
+    monkeypatch.setattr(
+        named_rules,
+        "pay_divided",
+        Mock(return_value=SimpleNamespace(monthly=Decimal(2000))),
+    )
+    base = Mock(return_value=SimpleNamespace(monthly=Decimal(1600)))
+
+    share = paid_share_of(_LEAVE, cast("HourlyTerms", SimpleNamespace(base=base)))
+
+    assert share == Decimal("0.4")
+    base.assert_called_once_with(date(2026, 6, 1), FIELD, "absence", "minimo")

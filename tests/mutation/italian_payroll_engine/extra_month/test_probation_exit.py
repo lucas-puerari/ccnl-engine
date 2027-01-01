@@ -10,6 +10,7 @@ import pytest
 
 from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.decision.services import (
@@ -27,15 +28,16 @@ from italian_payroll_engine.extra_month.qualification.services import (
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.schedule.rules import due_at_the_end
 from italian_payroll_engine.extra_month.services import _standalone_accrual, run_accrual
-from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
-from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.types import present
 
 _ID = "metalmeccanico-artigianato"
 _HIRE = date(2026, 3, 1)
@@ -131,14 +133,34 @@ def _request() -> PeriodCalculationRequest:
 
 def test_exclusion_decision_only_on_the_final_salary_run() -> None:
     """Only the final salary run records the sourced zero for the thirteenth."""
-    ccnl = load_ccnl(_ID)
+    ccnl = load_ccnl(_ID).model_copy(update={"ruleset": None})
     request = _request()
     (denial,) = probation_exit_decisions(request, ccnl)
-    assert denial.inputs["kind"] == "thirteenth"
-    assert denial.inputs["scope"] == "termination_settlement"
-    assert denial.amount == 0
+    assert denial.inputs == {
+        "kind": "thirteenth",
+        "scope": "termination_settlement",
+        "ended_on": _END.isoformat(),
+    }
+    assert (denial.amount, denial.status, denial.capability, denial.rule_version) == (
+        Decimal(0),
+        CalculationStatus.FINAL,
+        "base_salary",
+        "2026",
+    )
     assert denial.source is not None
+    opening = request.opening_state
+    closed = replace(
+        opening,
+        accrual=replace(
+            opening.accrual, competence_runs=(PayrollRun.regular(2026, 3).identifier,)
+        ),
+    )
+    terminal = replace(
+        request, run=PayrollRun(year=2026, month=3, run_kind=RunKind.TERMINATION)
+    )
+    assert probation_exit_decisions(terminal, ccnl) == (denial,)
     for other in (
+        replace(terminal, opening_state=closed),
         replace(request, employment_period=None),
         replace(request, employment_period=EmploymentPeriod(_HIRE)),
         replace(request, employment_period=EmploymentPeriod(_HIRE, _END)),
@@ -232,6 +254,33 @@ def test_ordinary_exclusion_uses_the_workers_operative_clause() -> None:
     assert not excludes_ordinary(None, kind)
 
 
+def test_probation_exclusion_uses_level_category_but_excludes_apprentices() -> None:
+    """The level establishes the office category; the apprentice is excluded."""
+    ccnl = load_ccnl(_ID)
+    clause = present(ccnl.parameters.probation_exit_exclusion).model_copy(
+        update={
+            "categories": frozenset({_OFFICE}),
+            "applies_to_apprentices": False,
+            "applies_to_unknown_category": False,
+        }
+    )
+    level = ccnl.levels[0].model_copy(update={"category": _OFFICE})
+    ccnl = ccnl.model_copy(
+        update={
+            "levels": (level, *ccnl.levels[1:]),
+            "parameters": ccnl.parameters.model_copy(
+                update={"probation_exit_exclusion": clause}
+            ),
+        }
+    )
+    request = replace(_request(), level_code=level.code, category=None)
+    assert worker_probation_exit(request, ccnl) == clause
+    assert (
+        worker_probation_exit(replace(request, contract_type=Apprentice(12)), ccnl)
+        is None
+    )
+
+
 def test_ordinary_exit_zeroes_standalone_and_planned_accrual() -> None:
     """Three twelfths become zero with a known exit, regardless of payment day."""
     end = date(2026, 12, 31)
@@ -248,8 +297,16 @@ def test_ordinary_exit_zeroes_standalone_and_planned_accrual() -> None:
     counted = _standalone_accrual(request, ccnl, first, ExtraMonthKind.THIRTEENTH, run)
     assert counted.fraction == Decimal("0.25")
     standalone = run_accrual(request, ccnl, first)
-    planned = run_accrual(replace(request, extra_month_accrual=counted), ccnl, first)
+    estimated = replace(
+        counted, day_units=Decimal("0.25"), partial_months=1, undetermined=True
+    )
+    planned = run_accrual(replace(request, extra_month_accrual=estimated), ccnl, first)
     assert standalone is not None
     assert standalone == planned
-    assert standalone.fraction == 0
+    assert (standalone.fraction, standalone.day_units, standalone.partial_months) == (
+        Decimal(0),
+        Decimal(0),
+        0,
+    )
+    assert standalone.undetermined is False
     assert probation_exit_decisions(request, ccnl)[0].inputs["scope"] == "ordinary_run"

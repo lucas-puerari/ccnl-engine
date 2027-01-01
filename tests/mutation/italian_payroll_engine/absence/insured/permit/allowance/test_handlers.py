@@ -33,6 +33,7 @@ from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
     MEDICAL_HOURS_UNDERIVED,
 )
 from italian_payroll_engine.absence.insured.permit.models import MarriageLeaveRules
+from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
@@ -326,6 +327,50 @@ def test_hourly_marriage_preserves_posting_and_composes_tfr(
             (NOT_MODELLED, "disability_permits")
         ]
     assert post.call_args.kwargs == {"hours_in_month": False}
+
+
+@pytest.mark.parametrize(
+    ("from_day", "top_up"),
+    [(None, "20.67"), (date(2026, 3, 4), "17.72")],
+)
+def test_the_medical_top_up_covers_the_hours_from_its_start(
+    monkeypatch: pytest.MonkeyPatch, from_day: date | None, top_up: str
+) -> None:
+    """INPS 2 x 7 x 66.66% = 9.33 of the 30 deducted: 20.67 is topped up.
+
+    From 4 March six of the seven hours: 20.67 x 6 / 7 = 17.72.
+    """
+    ctx = context()
+    terms = present(ctx.insured)
+    rules = present(present(load_ccnl(_FEDERMECCANICA[0]).work_rules).insured_absence)
+    medical = present(rules.medical_permit).model_copy(update={"from_day": from_day})
+    event = replace(
+        _MEDICAL,
+        hours=(
+            LeaveHours(date(2026, 3, 3), Decimal(1)),
+            LeaveHours(date(2026, 3, 4), Decimal(2)),
+            LeaveHours(date(2026, 3, 5), Decimal(4)),
+        ),
+    )
+    monkeypatch.setattr(handlers, "hours_pay", Mock(return_value=Decimal(30)))
+    monkeypatch.setattr(handlers, "medical_base", Mock(return_value=(Decimal(2), ())))
+
+    effect = handlers.handle_medical_permit(
+        event,
+        ctx,
+        replace(terms, rules=rules.model_copy(update={"medical_permit": medical})),
+        present(terms.pay),
+        (date(2026, 3, 3), date(2026, 3, 5)),
+    )
+
+    amounts = {i.item_id.rsplit("_", 1)[-1]: i.amount for i in effect.items}
+    assert amounts["intg"] == Decimal(top_up)
+    assert effect.cover is DayCover.INSURER
+    assert [p.entry_id.split("_", 1)[0] for p in effect.intents] == [
+        "deduction",
+        "cash",
+        "cash",
+    ]
 
 
 def _marriage_rule() -> MarriageLeaveRules:

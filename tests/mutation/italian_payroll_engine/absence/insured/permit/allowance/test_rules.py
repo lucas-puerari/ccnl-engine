@@ -92,6 +92,7 @@ def test_medical_uses_prior_pay_or_the_current_fallback(
     assert found == _D(rate)
     if prior is None:
         (issue,) = issues
+        assert issue.capability == "disability_permits"
         assert (issue.code, issue.fact, issue.status, issue.cause, issue.blocks) == (
             "permit_base_pay_unknown",
             "permit_base_pay",

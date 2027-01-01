@@ -38,12 +38,20 @@ from italian_payroll_engine import (
     PeriodResult,
 )
 from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.domestic.services import (
     _domestic_hourly_rate,
     _pick_domestic_per_hour,
+    compute_domestic_breakdown,
 )
-from italian_payroll_engine.inputs import ContributableHours, Permanent, WeeklyHours
+from italian_payroll_engine.errors import MissingRequiredFactError, MissingRuleError
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    FixedTerm,
+    Permanent,
+    WeeklyHours,
+)
 from italian_payroll_engine.sector.loaders import load_year_rules
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
@@ -146,3 +154,62 @@ def test_the_band_of_the_published_quarters_of_a_signatory(
     assert employee + employer == Decimal(per_hour)
     assert (employee + employer) * hours == Decimal(total)
     assert employee * hours == Decimal(worker)
+
+
+@pytest.mark.parametrize(
+    ("weekly", "pay", "contract", "employee", "employer"),
+    [
+        (25, "12", Permanent(), "3.10", "9.30"),
+        (25, "12", FixedTerm(renewals=2), "3.10", "10.10"),
+        (24, "9.61", FixedTerm(renewals=2), "4.30", "13.90"),
+        (24, "11.71", Permanent(), "5.90", "17.50"),
+    ],
+)
+def test_domestic_rates_at_hours_and_pay_brackets(
+    weekly: int, pay: str, contract: Permanent | FixedTerm, employee: str, employer: str
+) -> None:
+    """Ten contributable hours, with the hours band only above 24 per week."""
+    rules = load_year_rules(2026, TaxSector.LAVORO_DOMESTICO, 1)
+    result = compute_domestic_breakdown(
+        rules, Decimal(weekly), Decimal(10), Decimal(pay), contract
+    )
+    assert (result.employee, result.employer) == (Decimal(employee), Decimal(employer))
+
+
+def test_missing_domestic_weekly_hours_identify_the_feature() -> None:
+    """A wage band cannot be selected without a contracted week."""
+    rules = load_year_rules(2026, TaxSector.LAVORO_DOMESTICO, 1)
+    with pytest.raises(MissingRequiredFactError) as error:
+        compute_domestic_breakdown(rules, None, Decimal(10), Decimal(10), Permanent())
+    assert error.value.feature == "domestic_contributions"
+
+
+@pytest.mark.parametrize("monthly", [0, 1000])
+def test_domestic_hourly_rate_only_reads_additional_months_for_positive_pay(
+    monthly: int,
+) -> None:
+    """Zero pay is zero even before a rate starts; paid work identifies the gap."""
+    day = date(2026, 3, 1)
+    ccnl = load_ccnl(_NON_CONVIVENTE)
+    future = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 3, 2), valid_until=None, value=Decimal(13)
+            ),
+        )
+    )
+    parameters = ccnl.parameters.model_copy(update={"additional_months": future})
+    ccnl = ccnl.model_copy(update={"parameters": parameters})
+    rules = load_year_rules(2026, TaxSector.LAVORO_DOMESTICO, 1)
+    if not monthly:
+        assert _domestic_hourly_rate(
+            ccnl, rules, Decimal(monthly), Decimal(20), day
+        ) == Decimal(0)
+        return
+    with pytest.raises(MissingRuleError) as error:
+        _domestic_hourly_rate(ccnl, rules, Decimal(monthly), Decimal(20), day)
+    assert (error.value.ruleset, error.value.feature, error.value.as_of) == (
+        _NON_CONVIVENTE,
+        "inps_employee",
+        day,
+    )

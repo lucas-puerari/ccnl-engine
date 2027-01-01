@@ -90,10 +90,14 @@ def test_without_rules_the_week_is_the_full_time_one() -> None:
 
 
 def test_a_month_of_one_working_time_is_not_split() -> None:
-    """The whole event is taken at the hours of the month."""
-    event = LeaveTakenEvent(date(2026, 7, 10), _FERIE, Decimal(10))
+    """One stretch does not split leave, but its hours still apply on July 1."""
+    first = date(2026, 7, 1)
+    event = LeaveTakenEvent(first, _FERIE, Decimal(10))
     ctx = _context(changes=False, week=5, holiday=None)
-    assert _event_parts(ctx, None, event) == ((Decimal(10), Decimal("0.5")),)
+    cast("SimpleNamespace", ctx.request).month_segments = (
+        MonthSegment(first, "4", _WHOLE),
+    )
+    assert _event_parts(ctx, None, event) == ((Decimal(10), Decimal(1)),)
 
 
 @pytest.mark.parametrize(

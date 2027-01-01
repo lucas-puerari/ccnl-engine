@@ -82,14 +82,27 @@ def test_research_keeps_the_rate_without_the_increase() -> None:
     assert surcharge.missing_fact is None
 
 
-def test_domestic_work_has_no_renewal_increase() -> None:
-    """C. 28, third period: not for 'contratti di lavoro domestico'."""
-    contract = FixedTerm(renewals=2, naspi_exclusion=_NONE)
+@pytest.mark.parametrize(
+    ("exclusion", "missing"), [(_NONE, None), (None, "naspi_exclusion")]
+)
+def test_domestic_work_has_no_renewal_increase(
+    exclusion: NaspiExclusion | None,
+    missing: str | None,
+) -> None:
+    """Domestic renewals count zero but the 1.4% rate still needs the exclusion."""
+    contract = FixedTerm(renewals=2, naspi_exclusion=exclusion)
     surcharge = naspi_surcharge(_RULES, contract, None, domestic=True)
 
-    assert (surcharge.rate, surcharge.reason) == (
+    assert (
+        surcharge.rate,
+        surcharge.reason,
+        surcharge.renewals,
+        surcharge.missing_fact,
+    ) == (
         Decimal("0.014"),
         SurchargeReason.CHARGED,
+        0,
+        missing,
     )
 
 

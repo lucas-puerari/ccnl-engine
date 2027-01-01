@@ -184,14 +184,20 @@ def test_no_absence_for_a_ccnl_that_does_not_defer() -> None:
 def test_the_absences_of_the_closed_runs_count_for_a_year() -> None:
     """The ferie and injuries the state keeps defer the notice of a later run.
 
-    A span that ended more than a year before the month of the run is
-    dropped; the spans of the run join those of the state once.
+    March 1, 2026 less 366 days is February 28, 2025, included in both
+    lists. The spans of the run join those of the state only once.
     """
-    stale = (date(2025, 1, 5), date(2025, 1, 9))
+    stale = (date(2025, 2, 24), date(2025, 2, 27))
+    oldest_ferie = (date(2025, 2, 25), date(2025, 2, 28))
+    oldest_injury = (date(2025, 2, 26), date(2025, 2, 28))
     kept = (date(2026, 2, 16), date(2026, 2, 17))
     injury = (date(2026, 2, 2), date(2026, 2, 4))
     ferie = _ferie(date(2026, 2, 16), "2")
-    ctx = _ctx((ferie,), ferie=(stale, kept), injuries=(injury,))
+    ctx = _ctx(
+        (ferie,),
+        ferie=(stale, oldest_ferie, kept),
+        injuries=(stale, oldest_injury, injury),
+    )
 
-    assert notice_spans(ctx) == ((kept,), (injury,))
-    assert deferral_absences(ctx, _RULES) == (injury, kept)
+    assert notice_spans(ctx) == ((oldest_ferie, kept), (oldest_injury, injury))
+    assert deferral_absences(ctx, _RULES) == (oldest_ferie, oldest_injury, injury, kept)

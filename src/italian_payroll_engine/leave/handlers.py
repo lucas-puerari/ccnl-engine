@@ -109,17 +109,14 @@ def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventE
     return EventEffect(decisions=[decision])
 
 
-def _check_minimum_taken(event: LeaveTakenEvent, rules: LeaveRules | None) -> bool:
+def _check_minimum_taken(event: LeaveTakenEvent, rules: LeaveRules | None) -> None:
     """Reject a permit request below its bucket's minimum.
-
-    Returns:
-        True for an allowed request.
 
     Raises:
         InvalidInputError: When the requested fraction is below the minimum.
     """
     if rules is None:
-        return True
+        return
     for permit in rules.permits:
         if (
             event.bucket is permit.bucket
@@ -130,7 +127,6 @@ def _check_minimum_taken(event: LeaveTakenEvent, rules: LeaveRules | None) -> bo
             raise InvalidInputError(
                 msg, field="LeaveTakenEvent.quantity", feature="leave"
             )
-    return True
 
 
 def _bucket_modelled(event: LeaveTakenEvent, terms: LeaveTerms | None) -> bool:

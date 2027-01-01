@@ -168,9 +168,7 @@ def _municipal(
             else table.decide("below_exemption_threshold", _ZERO)
         )
         return decision, table.issues_of(decision)
-    amount = _irpef.surtax_from_brackets(
-        table.taxable_income, entry.brackets, threshold
-    )
+    amount = _irpef.surtax_from_brackets(table.taxable_income, entry.brackets)
     extra: tuple[CalculationIssue, ...] = ()
     if entry.specific_exemptions and amount > _ZERO:
         extra = (

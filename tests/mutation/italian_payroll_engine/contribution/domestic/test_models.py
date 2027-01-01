@@ -1,5 +1,7 @@
 """Domestic INPS hourly rates: bracket lookup and field constraints."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 
 import pytest
@@ -17,7 +19,7 @@ _DOMESTIC_RATES = DomesticInpsRates.model_validate(DOMESTIC_CONTRIBUTIONS)
 
 
 class TestDomesticInpsRates:
-    """DomesticInpsRates.resolve() — all selector branches."""
+    """Domestic hourly INPS rates and selector branches."""
 
     def test_hours_bracket_permanent(self) -> None:
         """weekly_hours > 24 → hours bracket, permanent rate."""
@@ -38,7 +40,7 @@ class TestDomesticInpsRates:
     def test_wage_bracket_low_permanent(self) -> None:
         """hourly_rate <= 9.61 + weekly_hours <= 24 → lowest wage bracket."""
         emp, er = resolve_domestic_inps_rate(
-            _DOMESTIC_RATES, Decimal("8.00"), Decimal(20), is_fixed_term=False
+            _DOMESTIC_RATES, Decimal("9.61"), Decimal(24), is_fixed_term=False
         )
         assert emp == Decimal("0.43")
         assert er == Decimal("1.27")
@@ -46,7 +48,7 @@ class TestDomesticInpsRates:
     def test_wage_bracket_mid_fixed_term(self) -> None:
         """9.61 < hourly_rate <= 11.70, weekly_hours <= 24 → mid bracket, ft."""
         emp, er = resolve_domestic_inps_rate(
-            _DOMESTIC_RATES, Decimal("10.00"), Decimal(20), is_fixed_term=True
+            _DOMESTIC_RATES, Decimal("11.70"), Decimal(20), is_fixed_term=True
         )
         assert emp == Decimal("0.48")
         assert er == Decimal("1.57")
