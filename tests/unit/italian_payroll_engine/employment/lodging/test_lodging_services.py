@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -26,6 +27,9 @@ from italian_payroll_engine.employment.lodging.services import (
     with_lodging,
 )
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.allowance.models import LodgingElement
 
 _A2 = {
     a.lodging or "none": a
@@ -45,12 +49,17 @@ def test_values_in_kind_stay_beside_the_other_allowances() -> None:
     chain = MonthlyPayChain(
         base=Decimal(1000),
         seniority=Decimal(0),
-        allowances=((clause, Decimal(30)), (_A2["housing"], Decimal("19.34"))),
+        allowances=(
+            (clause, Decimal(30)),
+            (_A2["housing"], Decimal("19.34")),
+            (_A2["heating_substitute"], Decimal("33.96")),
+        ),
     )
 
     kept = with_lodging(chain, None, date(2026, 3, 1), None)
 
     assert [a.code for a, _ in kept.allowances] == ["CLAUSOLA_ELASTICA", "ALLOGGIO_TFR"]
+    assert [amount for _, amount in kept.allowances] == [Decimal(30), Decimal("19.34")]
 
 
 def test_a_lodging_taken_on_the_last_day_is_one_day_of_the_month() -> None:
@@ -101,6 +110,7 @@ def test_the_energy_value_is_a_tfr_indemnity_paid_in_no_fixed_months() -> None:
 
     assert energy.lodging == "energy_substitute"
     assert energy.tfr_relevant is True
+    assert energy.owed_without_pay is False
     assert energy.months_per_year is None
     assert amount == Decimal("40.00")
 
@@ -122,5 +132,117 @@ def test_the_refund_of_a_heating_is_paid_in_proportion_to_the_month() -> None:
 
     assert refund.lodging == "heating_refund"
     assert refund.tfr_relevant is False
+    assert refund.owed_without_pay is True
     assert refund.months_per_year == 12
     assert amount == Decimal("20.65")
+
+
+@pytest.mark.parametrize(
+    ("heating", "refund"),
+    [
+        (LodgingHeating.CENTRAL, Decimal(40)),
+        (LodgingHeating.AUTONOMOUS, None),
+        (LodgingHeating.AUTONOMOUS, Decimal(0)),
+    ],
+)
+def test_heating_refund_requires_an_autonomous_system_and_a_positive_amount(
+    heating: LodgingHeating, refund: Decimal | None
+) -> None:
+    """Art. 119 c. 3 refunds a stated cost of autonomous heating only."""
+    lodging = ServiceLodging(heating=heating, autonomous_heating_refund=refund)
+
+    assert _extras(lodging, Decimal(1)) == []
+
+
+@pytest.mark.parametrize(
+    ("kind", "heating", "rooms", "heating_months", "monthly", "expected"),
+    [
+        ("housing", LodgingHeating.CENTRAL, None, None, "19.34", "9.67"),
+        ("energy", LodgingHeating.CENTRAL, None, None, "1.72", "0.86"),
+        ("heating", LodgingHeating.CENTRAL, None, None, "1.72", "0.86"),
+        ("heating", LodgingHeating.AUTONOMOUS, None, None, "1.72", None),
+        ("probation_housing", LodgingHeating.CENTRAL, None, None, "123.31", "61.66"),
+        ("probation_housing", LodgingHeating.CENTRAL, 2, None, "123.31", None),
+        (
+            "heating_substitute",
+            LodgingHeating.SUBSTITUTE,
+            None,
+            frozenset({3}),
+            "33.96",
+            "16.98",
+        ),
+        (
+            "heating_substitute",
+            LodgingHeating.SUBSTITUTE,
+            None,
+            frozenset({2}),
+            "33.96",
+            None,
+        ),
+        (
+            "heating_substitute",
+            LodgingHeating.CENTRAL,
+            2,
+            frozenset({3}),
+            "33.96",
+            "33.96",
+        ),
+        ("room_substitute", LodgingHeating.CENTRAL, None, None, "11.50", None),
+        ("room_substitute", LodgingHeating.CENTRAL, 2, None, "11.50", "23.00"),
+    ],
+)
+def test_lodging_allowance_is_valued_under_its_own_rule(
+    kind: LodgingElement,
+    heating: LodgingHeating,
+    rooms: int | None,
+    heating_months: frozenset[int] | None,
+    monthly: str,
+    expected: str | None,
+) -> None:
+    """Residents occupy 10 of 20 employed days: halve amounts for those days.
+
+    The other 10 days pay half the probation substitute (61.655 rounds to
+    61.66). Non-residents take the full heating substitute in season and
+    two rooms at EUR 11.50 each, not the probation substitute.
+    """
+    allowance = _A2[kind]
+    chain = MonthlyPayChain(
+        base=Decimal(1000),
+        seniority=Decimal(0),
+        allowances=((allowance, Decimal(monthly)),),
+    )
+    lodging = ServiceLodging(
+        heating=heating,
+        lodging_from=date(2026, 3, 20) if rooms is None else None,
+        non_resident_rooms=rooms,
+        heating_months=heating_months,
+    )
+    employment = EmploymentPeriod(date(2026, 3, 10), date(2026, 3, 29))
+
+    kept = with_lodging(chain, lodging, date(2026, 3, 1), employment)
+
+    assert kept.allowances == (
+        () if expected is None else ((allowance, Decimal(expected)),)
+    )
+
+
+def test_chain_adds_the_refund_for_the_days_lived_in_the_lodging() -> None:
+    """April 16 through 30 is half the month, so EUR 40 adds a EUR 20 refund."""
+    chain = MonthlyPayChain(
+        base=Decimal(1000),
+        seniority=Decimal(0),
+        allowances=((_A2["housing"], Decimal("19.34")),),
+    )
+    lodging = ServiceLodging(
+        heating=LodgingHeating.AUTONOMOUS,
+        autonomous_heating_refund=Decimal(40),
+        lodging_from=date(2026, 4, 16),
+    )
+
+    kept = with_lodging(chain, lodging, date(2026, 4, 1), None)
+
+    assert [
+        (a.lodging, amount)
+        for a, amount in kept.allowances
+        if a.lodging == "heating_refund"
+    ] == [("heating_refund", Decimal("20.00"))]

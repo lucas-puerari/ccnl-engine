@@ -24,3 +24,4 @@ def test_a_private_employment_states_no_public_regime() -> None:
             replace(request, public_end_of_service=PublicEndOfService.TFS), meta
         )
     assert refused.value.field == "Employment.public_end_of_service"
+    assert refused.value.feature == "inps_employee"

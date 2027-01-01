@@ -11,9 +11,11 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.fund.rules import fund_rules
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.issue.daily_share import rules
 from italian_payroll_engine.sickness.models import SicknessEpisode
@@ -68,27 +70,37 @@ def _assert_provisional(issue: CalculationIssue, code: str, fact: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("recognition", "wages", "code", "fact"),
+    ("rule_state", "recognition", "wages", "code", "fact"),
     [
-        (None, {}, "sickness_recognition_unknown", "inps_recognized"),
+        ("no_rules", None, {}, None, None),
+        ("no_daily_share", None, {}, None, None),
+        ("daily_share", None, {}, "sickness_recognition_unknown", "inps_recognized"),
         (
+            "daily_share",
             True,
             {2026: Decimal(80)},
             "sickness_reference_wage_unknown",
             "contractual_daily_wage_by_year",
         ),
-        (True, {2026: Decimal(80), 2027: Decimal(84)}, None, None),
-        (False, {}, None, None),
+        ("daily_share", True, {2026: Decimal(80), 2027: Decimal(84)}, None, None),
+        ("daily_share", False, {}, None, None),
     ],
 )
 def test_daily_share_needs_recognition_and_both_reference_years(
     terms: SicknessTerms,
+    rule_state: str,
     recognition: bool | None,
     wages: dict[int, Decimal],
     code: str | None,
     fact: str | None,
 ) -> None:
     """December and January need separate wages if INPS recognizes the illness."""
+    if rule_state == "no_rules":
+        terms = replace(terms, rules=None)
+    elif rule_state == "no_daily_share":
+        pay_rules = present(terms.rules)
+        clause, _ = fund_rules(pay_rules.ccnl, member=True)
+        terms = replace(terms, rules=replace(pay_rules, ccnl=present(clause)))
     episode = replace(
         _EPISODE, inps_recognized=recognition, contractual_daily_wage_by_year=wages
     )
@@ -148,19 +160,68 @@ def test_contractual_wage_notice_is_specific_to_missing_paid_years(
     assert rules.reference_issues(both, _PAY, terms) == ()
 
 
-def test_additions_need_a_recognition_fact() -> None:
-    """An indemnified day with an additions rule needs a stated yes or no."""
+def test_reference_issues_report_unstated_fund_membership() -> None:
+    """Art. 12(c): an unstated cassa membership blocks a covered sickness day."""
+    work = present(load_ccnl("cooperative-consorzi-agricoli").work_rules)
+    clause, unstated = fund_rules(
+        work.sickness_rules_by_category[WorkerCategory.OPERAIO], member=None
+    )
+    terms = SicknessTerms(
+        rules=SickPayRules(load_sick_pay_rates(), True, present(clause)),
+        fund_unstated=unstated,
+    )
+    segment = SickDaySegment(
+        _START, _START, 1, SickDayKind.CARENZA, Decimal(0), Decimal(0)
+    )
+    pay = EpisodePay((segment,), (Decimal(1),))
+
+    (issue,) = rules.reference_issues(replace(_EPISODE, ended_on=_START), pay, terms)
+
+    assert (issue.code, issue.fact) == ("missing_fact", "extra_legem_fund_member")
+    assert (issue.status, issue.capability, issue.blocks) == (
+        CalculationStatus.INCOMPLETE,
+        "sickness",
+        True,
+    )
+
+
+@pytest.mark.parametrize("has_rules", [False, True])
+def test_indemnity_without_an_employer_share_needs_no_recognition_fact(
+    has_rules: bool,
+) -> None:
+    """An indemnified day alone does not trigger a question about recognition."""
     clause = present(
         present(load_ccnl("panificazione-assipan").work_rules).sickness_rules
     )
     terms = SicknessTerms(
-        rules=SickPayRules(
-            load_sick_pay_rates(),
-            True,
-            clause,
-            indemnity_additions=present(clause.no_fund_additions),
-        )
+        rules=SickPayRules(load_sick_pay_rates(), True, clause) if has_rules else None
     )
+
+    assert rules.share_recognition_issues(_EPISODE, _PAY, terms) == ()
+
+
+@pytest.mark.parametrize("supplement", ["fund_additions", "employer_share"])
+def test_additions_need_a_recognition_fact(supplement: str) -> None:
+    """An indemnified day with an additions rule needs a stated yes or no.
+
+    Pubblici esercizi art. 250(3) also requires recognition for the 28% share.
+    """
+    if supplement == "employer_share":
+        work = present(load_ccnl("pubblici-esercizi-fipe-angem").work_rules)
+        clause = present(work.subsector_rules["stabilimenti_balneari"].sickness_rules)
+        terms = SicknessTerms(rules=SickPayRules(load_sick_pay_rates(), True, clause))
+    else:
+        clause = present(
+            present(load_ccnl("panificazione-assipan").work_rules).sickness_rules
+        )
+        terms = SicknessTerms(
+            rules=SickPayRules(
+                load_sick_pay_rates(),
+                True,
+                clause,
+                indemnity_additions=present(clause.no_fund_additions),
+            )
+        )
     (issue,) = rules.share_recognition_issues(_EPISODE, _PAY, terms)
     _assert_provisional(issue, "sickness_recognition_unknown", "inps_recognized")
     assert (

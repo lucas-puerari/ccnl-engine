@@ -78,8 +78,10 @@ def test_contractual_board_shares_use_the_workers_rounded_cash_pay(
 ) -> None:
     """Apply the art. 233 divisor to €1340.01 in cash, not the full-time pay."""
     event = BoardTakenEvent(_DAY, live_in=kind, live_in_charged=False)
-    result = live_in_value(event, _terms())
+    terms = _terms()
+    result = live_in_value(event, terms)
     assert result.amount == _D(amount)
+    assert free_board_value((event,), terms) == _D(amount)
     assert result.inputs == {
         "live_in": kind,
         "retribuzione_di_fatto": _D("1340.01"),
@@ -89,6 +91,7 @@ def test_contractual_board_shares_use_the_workers_rounded_cash_pay(
     assert notice.code == "live_in_board_local_rule_unstated"
     assert notice.status is CalculationStatus.PROVISIONAL
     assert not notice.blocks
+    assert (notice.capability, notice.blocks) == ("board_price", False)
     assert "a provincial rule in force stands in for it" in notice.message
     if kind in {"board_and_lodging", "lodging"}:
         (fringe,) = lodging
@@ -146,6 +149,7 @@ def test_local_lodging_value_overrides_the_ccnl_and_only_free_board_counts(
     assert result.amount == _D("123.46")
     assert result.inputs == {"live_in": "lodging", "stated_value": value}
     (issue,) = result.issues
+    assert issue.capability == "board_price"
     if charged is None:
         assert issue.code == "live_in_board_charge_unstated"
         assert issue.fact == "live_in_charged"

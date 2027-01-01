@@ -19,6 +19,7 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
@@ -106,6 +107,8 @@ def test_regime_resolution(
     if stated is None and expected is not None:
         assert issue is not None
         assert not issue.blocks
+        assert issue.blocks is False
+        assert issue.capability == "inps_employee"
         assert f"Assumed {expected.value}" in issue.message
     else:
         assert issue is None
@@ -123,15 +126,29 @@ def test_research_administrator_is_not_inferred(
     assert request.public_end_of_service is stated
     assert issue is not None
     assert issue.code == "public_tfr_administrator_varies"
+    assert issue.capability == "inps_employee"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.CONDITION
+    assert issue.blocks is False
 
 
-def test_post_cutoff_tfs_is_refused() -> None:
-    """An explicit post-cutoff permanent TFS is not possible."""
-    inp = _input(_NEW, _TFS)
-    with pytest.raises(InvalidInputError, match="hire date"):
+@pytest.mark.parametrize(
+    ("hire", "fixed", "enrol"),
+    [
+        pytest.param(_NEW, False, False, id="post-cutoff-permanent"),
+        pytest.param(_OLD, True, False, id="fixed-term-before-cutoff"),
+        pytest.param(_OLD, False, True, id="pension-option-before-cutoff"),
+    ],
+)
+def test_post_cutoff_tfs_is_refused(hire: date, fixed: bool, enrol: bool) -> None:
+    """Each obligation to use TFR independently rules out explicit TFS."""
+    inp = _input(hire, _TFS, fixed=fixed, enrol=enrol)
+    with pytest.raises(InvalidInputError, match="hire date") as refused:
         with_public_regime(
             inp.calculation_request(), load_ccnl(inp.employment.ccnl_id).meta
         )
+    assert refused.value.field == "Employment.public_end_of_service"
+    assert refused.value.feature == "inps_employee"
 
 
 @pytest.mark.parametrize("stated", [None, _TFS])
