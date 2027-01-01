@@ -8,14 +8,23 @@ is priced by the month when no category is stated: ANCPL level 3 in March
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.category.rules import (
     once_per_category,
     pay_category_issue,
+    step_category_issue,
 )
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 _PMI, _ANCPL = "edilizia-pmi-confapi-aniem", "edilizia-cooperative-ancpl"
 _CODE = "pay_category_unknown"
@@ -60,3 +69,45 @@ def test_the_other_facts_keep_their_issues_and_order() -> None:
 
     assert once_per_category((roles, rate, pay)) == (roles, pay)
     assert once_per_category((roles, rate)) == (roles, rate)
+
+
+@pytest.mark.parametrize(
+    ("hire", "blocked"),
+    [
+        (date(2025, 4, 1), False),
+        (date(2025, 3, 1), True),
+        (date(2025, 2, 1), True),
+        (date(2024, 4, 1), True),
+        (date(2024, 3, 1), False),
+        (date(2024, 2, 1), False),
+    ],
+)
+def test_category_only_blocks_when_the_sixth_level_waits_differ(
+    hire: date, *, blocked: bool
+) -> None:
+    """Art. 17: impiegati move after 12 months and operai after 24, from hire if not stated."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="metalmeccanico-artigianato",
+        level_code="6",
+        employment_period=EmploymentPeriod(hire),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    issue = step_category_issue(ctx)
+
+    if blocked:
+        assert issue is not None
+        assert (issue.code, issue.fact, issue.blocks) == (
+            "entry_level_category_unknown",
+            "category",
+            True,
+        )
+        assert (
+            "from level 6 to level 5 after 12 months for impiegato, 24 months for operaio"
+            in issue.message
+        )
+    else:
+        assert issue is None
