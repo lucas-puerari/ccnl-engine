@@ -38,6 +38,7 @@ complexity:  ## Check the cognitive complexity
 architecture:  ## Check the dependency tiers and the test tree
 	$(PYTHON) scripts/architecture/check.py
 	$(PYTHON) scripts/quality/test_tree/check.py
+	$(PYTHON) scripts/quality/test_tree/duplicate/check.py
 
 test:  ## Run the tests (PYTEST_WORKERS=2)
 	COVERAGE_CORE=sysmon uv run pytest -n $(PYTEST_WORKERS) --dist worksteal
