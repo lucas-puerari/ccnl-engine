@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.overrun.results import OverrunSurcharge
 from italian_payroll_engine.compensation.overrun.services import overrun_surcharge
@@ -20,10 +21,10 @@ from italian_payroll_engine.inputs import (
     NaspiExclusion,
     WorkerCategory,
 )
-from italian_payroll_engine.period.context.request.services import build_context
-from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.run.models import RunKind
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
+from tests.unit.italian_payroll_engine.builders import _series, run_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -33,15 +34,21 @@ _TERM = date(2026, 4, 30)
 
 
 def _context(month: int) -> RunContext:
-    """Use a controlled regular monthly amount of 1500.15.
+    """Use regular pay of 1170 base + 30 seniority + 300.15 cash allowance.
 
     Returns:
         The run context for direct surcharge tests.
     """
-    ctx = build_context(_req(month), bundled_repository(), bundled_policies())
-    return replace(
-        ctx, regular_chain=MonthlyPayChain(Decimal("1500.15"), Decimal(0), ())
+    allowance = Allowance.model_validate({
+        "code": "cash",
+        "description": "Cash allowance",
+        "monthly": _series("300.15"),
+    })
+    chain = MonthlyPayChain(
+        Decimal(1170), Decimal(30), ((allowance, Decimal("300.15")),)
     )
+    ctx = run_context(month=month, category=WorkerCategory.OPERAIO)
+    return replace(ctx, regular_chain=chain)
 
 
 @pytest.mark.parametrize(
@@ -95,7 +102,11 @@ def test_the_notice_and_posting_use_the_actual_days(
     amount: str,
     code: str,
 ) -> None:
-    """May omits the unpaid tenth day but keeps the ninth with pay due."""
+    """May omits the unpaid tenth day but keeps the ninth with pay due.
+
+    The cash earning uses 1500.15 / 30 times 2.2 days of pay in May or 7.6
+    in June, rounded once to cents. It posts under the ordinary earning policy.
+    """
     ctx = _context(month)
     events: tuple[AbsenceEvent, ...] = ()
     if month == 5:
@@ -131,6 +142,23 @@ def test_the_notice_and_posting_use_the_actual_days(
     (decision,) = result.decisions
     assert (item.quantity, item.amount) == (Decimal(quantity), Decimal(amount))
     assert result.taxed == (True, True, True)
+    assert result.entries == (
+        LedgerEntry(
+            entry_id=item.item_id,
+            pay_item_id=item.item_id,
+            source_item_id=item.item_id,
+            pay_item_kind="fixed_allowance_earning",
+            competence_period=CompetencePeriod(year=2026, month=month),
+            payment_date=date(2026, month, 27),
+            account=AccountKind.CASH_EARNINGS,
+            amount=Decimal(amount),
+            policy_decision_id="it/earning/ordinary",
+        ),
+    )
+    assert (decision.capability, decision.status) == (
+        "base_salary",
+        CalculationStatus.FINAL,
+    )
     assert (decision.rule, decision.rule_version, decision.reason_code) == (
         "law/fixed-term-overrun:dlgs81-2015-art22",
         "2026",
