@@ -44,8 +44,10 @@ from italian_payroll_engine.events import (
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    insured_request as _req,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.rules import MonthPay
@@ -229,6 +231,18 @@ def test_university_scales_the_equivalent_day_for_part_time() -> None:
         full_time_weekly_hours=WeeklyHours(D(36)),
     )
     assert _day_hours(_leave(2), present(event_context(req).insured)) == D(3)
+
+
+def test_professional_offices_divide_month_hours_by_statutory_days() -> None:
+    """The Studios clause converts 174 monthly hours into 30 equivalent days."""
+    req = _req(
+        3,
+        slug="studi-professionali-confprofessioni",
+        level="3",
+        category=WorkerCategory.IMPIEGATO,
+    )
+    terms = present(event_context(req).insured)
+    assert _day_hours(_leave(2), terms) == D("5.8")
 
 
 def test_standard_only_supplement_excludes_single_parent() -> None:
