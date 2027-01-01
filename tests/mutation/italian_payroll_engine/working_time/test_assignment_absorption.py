@@ -10,6 +10,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import OvertimeEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.assignment.rules import (
@@ -94,3 +95,20 @@ def test_strictly_higher_assignment_absorbs_cash_earnings() -> None:
     assert decision.amount == 0
     assert decision.inputs["annual_award"] == 5300
     assert decision.source is not None
+
+
+def test_the_decision_names_the_overtime_its_rule_and_the_hours() -> None:
+    """A final zero on the overtime capability."""
+    terms = _terms(Decimal(100))
+
+    _, decision = assignment_absorption(_EVENT, terms)
+
+    assert decision is not None
+    assert (decision.capability, decision.status) == (
+        "overtime",
+        CalculationStatus.FINAL,
+    )
+    assert decision.rule == terms.rule_of(
+        "work_rules.time_supplements.overtime_assignment_absorption"
+    )
+    assert decision.inputs["hours"] == Decimal(1)

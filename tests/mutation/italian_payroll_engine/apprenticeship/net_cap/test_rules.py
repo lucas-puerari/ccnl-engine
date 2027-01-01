@@ -51,6 +51,17 @@ def test_the_excess_over_the_ceiling_is_taken_off_the_base() -> None:
     assert capped.base * (1 - _APPRENTICE) <= Decimal("2000.00") * (1 - _ORDINARY)
 
 
+def test_seniority_counts_towards_the_apprentice_gross() -> None:
+    """At zero rates, 1,950 base plus 100 seniority exceeds 2,000 by 50."""
+    chain = MonthlyPayChain(base=Decimal(1950), seniority=Decimal(100), allowances=())
+    capped, scaling = capped_on_contributions(
+        chain, _SCALING, _QUALIFIED, Decimal(0), Decimal(0)
+    )
+    assert capped.base == Decimal(1900)
+    assert capped.seniority == Decimal(100)
+    assert scaling.net_cap_reduction == Decimal(50)
+
+
 def test_a_pay_at_the_ceiling_is_kept() -> None:
     """An excess that rounds to zero leaves the chain alone."""
     chain = MonthlyPayChain(

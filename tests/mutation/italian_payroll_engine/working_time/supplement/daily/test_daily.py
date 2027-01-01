@@ -228,3 +228,42 @@ def test_the_base_of_the_premium_alone_needs_hours_paid_apart() -> None:
         SupplementBand.model_validate(data | {"hours_paid_apart": False})
     apart = SupplementBand.model_validate(data | {"hours_paid_apart": True})
     assert apart.base_of_premium
+
+
+def test_a_premium_of_the_day_leaves_out_the_elements_of_the_hour_alone() -> None:
+    """The scatto kept out of premiums: 1262.86 / 26 x 10% = 4.86."""
+    rules = _SF.work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    supplements = rules.time_supplements
+    elements = supplements.hourly_base_elements.model_copy(
+        update={"hour_only": ("seniority",)}
+    )
+    changed = supplements.model_copy(update={"hourly_base_elements": elements})
+    ccnl = _SF.model_copy(
+        update={"work_rules": rules.model_copy(update={"time_supplements": changed})}
+    )
+
+    amount, quota = day_pay(_EVENT, _band(), Decimal("0.10"), _terms(ccnl), _WHERE)
+
+    assert (amount, quota.base.monthly) == (Decimal("4.86"), Decimal("1262.86"))
+
+
+@pytest.mark.parametrize(
+    "terms",
+    [
+        pytest.param(_terms(part_time=True), id="part-time"),
+        pytest.param(_terms(_with_absence(provenance=None)), id="unverified"),
+        pytest.param(
+            _terms(_with_absence(daily_divisor_method=DailyDivisorMethod.BY_HOURLY)),
+            id="hourly-method",
+        ),
+    ],
+)
+def test_a_refusal_is_dated_on_the_day_of_the_event(terms: HourlyTerms) -> None:
+    """Every missing rule of the quota names the day and the feature."""
+    with pytest.raises(MissingRuleError) as raised:
+        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
+
+    assert (raised.value.as_of, raised.value.feature) == (_DAY, "holiday_work")
+    assert "HolidayWorkEvent.supplement_amount" in (raised.value.remediation or "")

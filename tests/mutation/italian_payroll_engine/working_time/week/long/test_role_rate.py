@@ -87,3 +87,22 @@ def test_a_long_week_without_the_rate_adds_none() -> None:
 
     assert LONG_WEEK_RATE not in excluded
     assert not any(held)
+
+
+def test_the_allowance_keeps_the_source_of_the_rate() -> None:
+    """Laterizi art. 68 backs the allowance."""
+    ccnl = load_ccnl(_SLUG)
+    level = next(lv for lv in ccnl.levels if lv.code == "D")
+    rules = ccnl.work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    rate = next(
+        d.role_rate
+        for d in rules.time_supplements.week_divisors
+        if d.role_rate is not None
+    )
+
+    held = with_role_rate(level, rate, Decimal("1.25")).fixed_allowances
+
+    (allowance,) = (a for a in held if a.code == LONG_WEEK_RATE)
+    assert allowance.provenance == rate.provenance

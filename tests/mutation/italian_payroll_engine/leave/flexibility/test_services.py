@@ -30,7 +30,11 @@ from italian_payroll_engine.leave.flexibility.services import (
     payout_month,
     programme_year,
 )
+from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
@@ -42,6 +46,7 @@ from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.leave.settlement.models import LeaveSettlement
 
 _STUDI = "studi-professionali-confprofessioni"
 _FLEX = LeaveBucket.FLESSIBILITA
@@ -209,3 +214,101 @@ def test_permits_of_the_calendar_year_need_no_programme_month() -> None:
         assert flexibility_payout(owed, flex, None, None, period) is None  # type: ignore[arg-type]
     with pytest.raises(TypeError):
         flexibility_payout(owed, flex, None, None, (2027, 6))  # type: ignore[arg-type]
+
+
+def test_the_month_of_the_programme_dates_each_week() -> None:
+    """A programme from April: a week of March 2026 belongs to that of 2025."""
+    flex = _rules().flexibility
+    assert flex is not None
+    (balance,) = accrue_weeks(LeaveAccount(()), flex, _WEEKS[:1], 4).balances
+    assert (balance.year, balance.accrued_twelfths) == (2025, Decimal(6))
+
+
+def test_a_week_after_another_event_is_still_credited() -> None:
+    """The events of a run are mixed."""
+    flex = _rules().flexibility
+    assert flex is not None
+    events = ("not an event", *_WEEKS[:1])
+    (balance,) = accrue_weeks(LeaveAccount(()), flex, events, 1).balances
+    assert balance.accrued_twelfths == Decimal(6)
+
+
+def test_the_stated_limit_of_the_programme_sets_the_credit() -> None:
+    """Commercio arts. 140-142: 42 hours of a 48-hour programme of 24 weeks owe 70'."""
+    work = load_ccnl("commercio-confcommercio").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    flex = work.leave_rules.flexibility
+    assert flex is not None
+    week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(42), Decimal(48), 24)
+    (balance,) = accrue_weeks(LeaveAccount(()), flex, (week,), None).balances
+    assert balance.accrued_twelfths == Decimal(14)
+
+
+@pytest.mark.parametrize(
+    ("day", "month", "year"),
+    [(date(2026, 1, 15), None, 2026), (date(2026, 4, 1), 4, 2026)],
+)
+def test_the_month_a_programme_starts_in_is_of_that_year(
+    day: date, month: int | None, year: int
+) -> None:
+    """January when unstated, and the starting month included."""
+    assert programme_year(day, month) == year
+
+
+def _payout(rules: LeaveRules, account: LeaveAccount) -> LeaveSettlement:
+    """Pay in June 2027 a programme of 2026: EUR 1700 over 170 hours, plus 15%.
+
+    Returns:
+        The settlement of the hours due.
+    """
+    flex = rules.flexibility
+    assert flex is not None
+    terms = SettlementTerms(
+        leave=LeaveTerms(rules, "ccnl/s", "3"),
+        monthly_pay=Decimal(1700),
+        hourly_divisor=Decimal(170),
+        part_time_ratio=None,
+        competence_period=CompetencePeriod(year=2027, month=6),
+        payment_date=date(2027, 6, 27),
+        tag="2027-06-regular",
+        resolver=bundled_policies(),
+        context=PolicyContext(year=2027, as_of=date(2027, 6, 1)),
+        premiums={_FLEX: Decimal("0.15")},
+    )
+    result = flexibility_payout(account, flex, terms, 1, (2027, 6))
+    assert result is not None
+    return result
+
+
+def test_the_payment_is_a_permit_deadline_of_the_flexibility_clause() -> None:
+    """1.5 hours at EUR 10 with 15% are EUR 17.25, sourced from the clause."""
+    rules = _rules()
+    assert rules.flexibility is not None
+    result = _payout(rules, LeaveAccount((_OWED,)))
+    assert result.decision is not None
+    assert result.decision.capability == "leave"
+    assert result.decision.rule == "ccnl/s:work_rules.leave_rules.permit_deadline"
+    assert result.decision.source == rules.flexibility.provenance.location
+    assert result.decision.amount == Decimal("17.25")
+
+
+def test_the_hours_are_paid_without_a_basis_for_the_termination() -> None:
+    """The payment of the programme is by the hour on its own."""
+    rules = _rules().model_copy(update={"termination": None})
+    (item,) = _payout(rules, LeaveAccount((_OWED,))).items
+    assert item.amount == Decimal("17.25")
+
+
+def test_an_unknown_leave_history_pays_nothing() -> None:
+    """Balances imported without the leave of the previous provider."""
+    result = _payout(_rules(), LeaveAccount((_OWED,), known=False))
+    assert result.items == ()
+
+
+def test_the_other_balances_stay_in_the_account() -> None:
+    """The ferie of 2027 are untouched by the payment."""
+    ferie = LeaveBalance(LeaveBucket.FERIE, 2027, Decimal(26), Decimal(0))
+    account = _payout(_rules(), LeaveAccount((ferie, _OWED))).account
+    assert account.balance(LeaveBucket.FERIE, 2027) == ferie
+    assert account.balance(_FLEX, 2026).settled

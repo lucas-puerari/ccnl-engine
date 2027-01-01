@@ -36,6 +36,7 @@ from italian_payroll_engine.working_time.overtime.supplementary.rules import (
     DailyShare,
     SupplementaryExcess,
     excess_rate,
+    missing_fact,
     with_daily_share,
 )
 
@@ -329,3 +330,20 @@ def test_the_hours_of_a_day(
     rule = ccnl.work_rules.time_supplements.supplementary_excess
     assert rule is not None
     assert rule.share == Decimal(share)
+
+
+def test_a_missing_fact_of_the_year_is_an_issue_of_the_overtime() -> None:
+    """The issue is filed under the overtime capability."""
+    issue = missing_fact("code", "supplementary_hours_before")
+
+    assert (issue.capability, issue.fact) == ("overtime", "supplementary_hours_before")
+
+
+def test_an_unknown_split_still_shows_the_higher_rate() -> None:
+    """The premium of the hours past the share is read even without them."""
+    rule = _rule("metalmeccanico-federmeccanica")
+
+    excess = excess_rate(_event(None), rule)
+
+    assert excess is not None
+    assert excess.rate == rule.rate.value_at(_DAY)

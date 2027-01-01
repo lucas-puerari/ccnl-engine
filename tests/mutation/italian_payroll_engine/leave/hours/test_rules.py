@@ -67,3 +67,8 @@ def test_the_gap_in_days_of_the_pay_in_force(
 ) -> None:
     """Below zero only for days that may be worth less than the pay in force."""
     assert days_gap(_D(days), _D(held), _D(ratio), floored=floored) == _D(gap)
+
+
+def test_nothing_taken_from_an_empty_balance_weighs_nothing() -> None:
+    """No days left and none taken is not a division by zero."""
+    assert hours_left(_D(0), _D(0), _D(0)) == 0
