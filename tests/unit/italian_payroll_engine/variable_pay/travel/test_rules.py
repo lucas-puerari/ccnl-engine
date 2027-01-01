@@ -14,7 +14,11 @@ from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
-from italian_payroll_engine.variable_pay.travel.rules import capped, tfr_part
+from italian_payroll_engine.variable_pay.travel.rules import (
+    capped,
+    divided_band,
+    tfr_part,
+)
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
@@ -110,6 +114,55 @@ def test_a_ccnl_that_puts_the_travel_hours_in_the_tfr() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("share", "overnight", "expected"),
+    [
+        ("0", None, "0"),
+        ("0", True, "0"),
+        ("0.15", False, "7.99"),
+        ("0.15", True, "29.29"),
+        ("0.50", False, "26.63"),
+        ("0.50", True, "47.93"),
+    ],
+)
+def test_asstra_adds_the_overnight_share_only_to_a_positive_diaria(
+    share: str,
+    overnight: bool | None,
+    expected: str,
+) -> None:
+    """Art. 20 cc. 4, 11: €1597.65 / 30 times the band plus 40% for a night."""
+    rule = _rules("autoferrotranvieri-internavigatori")
+    event = _event(days=1, overnight=overnight)
+    assert divided_band(event, rule, Decimal(share), Decimal("1597.65")) == Decimal(
+        expected
+    )
+
+
+def test_an_asstra_diaria_with_no_overnight_fact_is_unpriced() -> None:
+    """Art. 20 c. 4: a payable day without the night fact has no final price."""
+    rule = _rules("autoferrotranvieri-internavigatori")
+    event = _event(days=1, overnight=None)
+    with pytest.raises(
+        MissingRuleError, match=r"state TravelAllowanceEvent\.overnight"
+    ) as caught:
+        divided_band(event, rule, Decimal("0.15"), Decimal("1597.65"))
+    assert caught.value.as_of == _DAY
+    assert caught.value.feature == "travel_allowance"
+
+
+@pytest.mark.parametrize(
+    ("previous", "divided_days", "daily"), [(9, 1, 50), (10, 2, 0), (11, 2, 0)]
+)
+def test_an_all_sick_trip_after_the_tenth_day_has_no_diaria(
+    previous: int, divided_days: int, daily: int
+) -> None:
+    """Federmeccanica: only the first ten sick days count; zero when none remains."""
+    event = _event(days=2, sick_days_before=previous, sick_days=2)
+    paid, rate = capped(event, _mechanics(), _RATE)
+    assert (paid.days, rate) == (divided_days, Decimal(daily))
+    assert paid.sick_days == divided_days
+
+
 def _sick(before: int, days: int) -> TravelAllowanceEvent:
     return _event(sick_days_before=before, sick_days=days)
 
@@ -142,6 +195,25 @@ def test_days_that_exactly_fill_the_month_are_left_as_they_are() -> None:
 
     assert paid is event
     assert daily == _RATE
+
+
+@pytest.mark.parametrize(
+    ("used", "remaining", "expected"), [(9, 1, 50), (10, 2, 0), (11, 2, 0)]
+)
+def test_earlier_travel_in_the_month_can_exhaust_the_cap(
+    used: int,
+    remaining: int,
+    expected: int,
+) -> None:
+    """Comunicazione art. 53: a two-day trip can take only unused days of ten."""
+    slug = "comunicazione-artigianato-confartigianato"
+    earlier = _event(event_date=date(2026, 3, 1), days=used)
+    event = _event(event_date=date(2026, 3, 20), days=2)
+    paid, rate = capped(
+        event, TravelTerms(_rules(slug), slug, events=(earlier, event)), _RATE
+    )
+    # Without any quota left, the original trip is retained with a zero rate.
+    assert (paid.days, rate) == (remaining, Decimal(expected))
 
 
 def test_a_missing_fact_of_the_employer_names_the_day_of_the_event() -> None:
