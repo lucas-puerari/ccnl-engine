@@ -4,6 +4,7 @@ Cerchi la differenza tra lordo e netto? Parti da «Paga».
 
 ## Paga
 
+- **Cedolino:** un altro nome della busta paga.
 - **Lordo:** paga prima delle trattenute. Vedi [dal lordo al netto](index.md).
 - **Netto:** quanto resta dopo trattenute e correzioni del mese.
 - **Minimo tabellare:** paga minima del tuo livello alla data del cedolino. Vedi [contratto e livello](contract-and-level.md).

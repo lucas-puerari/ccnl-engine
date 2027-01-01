@@ -35,7 +35,7 @@ Amounts and rules live in `src/italian_payroll_engine/knowledge/`, not in the co
 1. Start from the signed text or an official table. A summary on a website is not a source.
 2. Record the document, its hash, the page and the exact words next to the value.
 3. If the text is silent or can be read in two ways, say so in the rule. Do not present a reading as if it were printed.
-4. Add a test whose expected amount comes from the text or from a calculation by hand, never copied from the engine.
+4. Add a test in `tests/knowledge/` whose expected amount comes from the text or from a calculation by hand, never copied from the engine.
 5. Run `make rehash` and `make generate`.
 6. Do not raise a contract to `ai_verified` or `human_verified` without the evidence listed in [quality and review](docs/contributing/quality-and-review.md) (in Italian). A review entry lists only what was really read.
 
@@ -43,7 +43,7 @@ Amounts and rules live in `src/italian_payroll_engine/knowledge/`, not in the co
 
 - Keep it small: one problem for each pull request. For a new feature, open an issue first.
 - A missing fact must never become a silent zero: the engine reports what it does not know.
-- Every change needs tests. New code is covered on every branch and typed.
+- Every change needs tests. A test goes in `tests/unit`, `tests/integration` or `tests/knowledge`, by what it does: see [tests/README.md](tests/README.md). New code is covered on every branch and typed.
 - Do not lower a threshold or widen a baseline to make a check pass.
 
 ### Adding an input
