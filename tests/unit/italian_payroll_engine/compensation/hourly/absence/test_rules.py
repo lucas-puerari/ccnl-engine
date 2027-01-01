@@ -14,12 +14,15 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.hourly.absence.models import (
     AbsenceBand,
@@ -28,10 +31,26 @@ from italian_payroll_engine.compensation.hourly.absence.models import (
 from italian_payroll_engine.compensation.hourly.absence.rules import (
     AbsenceTerms,
     absence_amounts,
+    absence_terms,
     span_days,
 )
 from italian_payroll_engine.compensation.hourly.models import HourlyPercentage
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    WeeklyHours,
+    WorkerCategory,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+_MARCH = date(2026, 3, 1)
 _MONDAY = date(2026, 3, 9)
 
 
@@ -60,6 +79,26 @@ def _terms(weekly: Decimal | None = None, week_days: int | None = None) -> Absen
         rule="ccnl/edilizia-artigianato-cna",
         rule_version="2026.1",
         day=_MONDAY,
+    )
+
+
+def _request(
+    ccnl_id: str = "edilizia-artigianato-cna", level: str = "3"
+) -> PeriodCalculationRequest:
+    return PeriodCalculationRequest(
+        ccnl_id=ccnl_id,
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        employer=EmployerProfile(headcount=Headcount(10)),
+        ordinary_hours_worked=ContributableHours(Decimal(8)),
+    )
+
+
+def _context(request: PeriodCalculationRequest | None = None) -> RunContext:
+    return build_context(
+        request or _request(), bundled_repository(), bundled_policies()
     )
 
 
@@ -159,6 +198,159 @@ def test_stated_week_sets_the_normal_day() -> None:
     amounts = absence_amounts(_terms(Decimal(36), 6), "sickness", days, 7)
 
     assert [(a.hours, a.amount) for a in amounts] == [(Decimal(36), Decimal("66.60"))]
+
+
+@pytest.mark.parametrize(
+    ("level", "weekly", "week_days", "hours_per_day"),
+    [
+        ("1", None, None, Decimal(8)),
+        ("D1", None, None, Decimal("9.6")),
+        ("D1", WeeklyHours(Decimal(36)), 6, Decimal(6)),
+    ],
+    ids=["clause_week", "level_week", "stated_week"],
+)
+def test_absence_terms_use_the_worker_schedule(
+    level: str,
+    weekly: WeeklyHours | None,
+    week_days: int | None,
+    hours_per_day: Decimal,
+) -> None:
+    """Use 40/5 by default, ANCE art. 6's 48/5 at D1, or the stated 36/6."""
+    request = replace(
+        _request("edilizia-ance", level),
+        weekly_hours=weekly,
+        full_time_week_days=week_days,
+    )
+
+    terms = absence_terms(_context(request))
+
+    assert terms is not None
+    clause = next(c for p, c in terms.percentages if p.code == "CASSA_EDILE")
+    assert terms.daily_hours(clause) == hours_per_day
+
+
+@pytest.mark.parametrize(
+    ("contract", "roles", "codes"),
+    [
+        (
+            FixedTerm(qualifying_years=2),
+            frozenset({"armamento_ferroviario"}),
+            ("RIPOSI_ANNUI", "CASSA_EDILE"),
+        ),
+        (
+            FixedTerm(qualifying_years=1),
+            frozenset({"armamento_ferroviario"}),
+            ("CASSA_EDILE",),
+        ),
+        (FixedTerm(qualifying_years=2), frozenset(), ("RIPOSI_ANNUI",)),
+        (Permanent(), frozenset(), ()),
+    ],
+    ids=["both_due", "below_qualifying_years", "without_role", "neither_due"],
+)
+def test_absence_terms_keep_only_clauses_due_to_the_worker(
+    contract: FixedTerm | Permanent,
+    roles: frozenset[str],
+    codes: tuple[str, ...],
+) -> None:
+    """A two-year fixed-term gate and a role gate independently limit clauses."""
+    ctx = _context(replace(_request(), contract_type=contract, roles=roles))
+    ccnl = ctx.contract.ccnl
+    spec = ccnl.parameters.hourly_pay
+    assert spec is not None
+    clauses = _clauses()
+    riposi = clauses["RIPOSI_ANNUI"].model_copy(update={"fixed_term_years": 2})
+    cassa = clauses["CASSA_EDILE"].model_copy(update={"role": "armamento_ferroviario"})
+    parameters = ccnl.parameters.model_copy(
+        update={"hourly_pay": spec.model_copy(update={"percentages": (riposi, cassa)})}
+    )
+    contract_ctx = replace(
+        ctx.contract, ccnl=ccnl.model_copy(update={"parameters": parameters})
+    )
+
+    terms = absence_terms(replace(ctx, contract=contract_ctx))
+
+    if not codes:
+        assert terms is None
+    else:
+        assert terms is not None
+        assert tuple(p.code for p, _ in terms.percentages) == codes
+
+
+@pytest.mark.parametrize(
+    ("identified", "rule", "version"),
+    [
+        (True, "ccnl/edilizia-artigianato-cna/company-rules", "2026.2"),
+        (False, "ccnl/edilizia-artigianato-cna", "2026"),
+    ],
+    ids=["ruleset", "competence_year_fallback"],
+)
+def test_absence_terms_identify_the_rules_used(
+    identified: bool, rule: str, version: str
+) -> None:
+    """Record the ruleset identity, or the agreement ID and competence year."""
+    ctx = _context()
+    ccnl = ctx.contract.ccnl
+    assert ccnl.ruleset is not None
+    ruleset = (
+        ccnl.ruleset.model_copy(
+            update={"id": "ccnl/edilizia-artigianato-cna/company-rules"}
+        )
+        if identified
+        else None
+    )
+    contract = replace(ctx.contract, ccnl=ccnl.model_copy(update={"ruleset": ruleset}))
+
+    terms = absence_terms(replace(ctx, contract=contract))
+
+    assert terms is not None
+    assert (terms.rule, terms.rule_version) == (rule, version)
+
+
+def test_absence_uses_hourly_allowance_in_force_at_competence() -> None:
+    """The March run uses EUR 2/hour, not the EUR 3 in force on the sick day.
+
+    One day: 8 x (1730/173 + 2) = 96; Cassa Edile accrues 18.5% gross.
+    """
+    allowance = Allowance(
+        code="site_pay",
+        description="Territorial hourly allowance",
+        territorial=True,
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=_MARCH, valid_until=None, value=Decimal(0)),
+            )
+        ),
+        hourly=TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=_MARCH, valid_until=_MONDAY, value=Decimal(2)
+                ),
+                ValidityPeriod(valid_from=_MONDAY, valid_until=None, value=Decimal(3)),
+            )
+        ),
+    )
+    ctx = _context()
+    chain = MonthlyPayChain(Decimal(1730), Decimal(0), ((allowance, Decimal(0)),))
+    terms = absence_terms(replace(ctx, full_time_chain=chain))
+
+    (cassa,) = absence_amounts(terms, "sickness", ((_MONDAY, 7),), 7)
+
+    assert cassa.amount == Decimal("17.76")
+
+
+def test_absence_terms_hourly_tfr_excludes_the_edr() -> None:
+    """CNA level 3 operaio: base and Contingenza plus riposi and Cassa, no EDR."""
+    ordinary_hour = (Decimal("1426.72") + Decimal("517.85")) / 173
+    expected = (
+        ordinary_hour
+        + ordinary_hour * Decimal("0.0495")
+        + ordinary_hour * Decimal("0.185")
+    )
+
+    terms = absence_terms(_context())
+
+    assert terms is not None
+    assert terms.tfr_hour == expected
 
 
 def test_a_national_holiday_is_no_normal_day() -> None:
