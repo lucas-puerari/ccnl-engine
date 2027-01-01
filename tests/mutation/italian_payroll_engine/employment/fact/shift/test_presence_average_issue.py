@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fact.shift.rules import presence_average_issue
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.run.models import RunKind
@@ -57,6 +58,7 @@ def test_a_thirteenth_without_the_average_is_asked() -> None:
     assert issue.code == "thirteenth_presence_average_unknown"
     assert issue.capability == "base_salary"
     assert issue.fact == "thirteenth_presence_average"
+    assert issue.status is CalculationStatus.INCOMPLETE
 
 
 def test_a_regular_run_paying_ratei_of_the_thirteenth_is_asked() -> None:
@@ -98,3 +100,31 @@ def test_nothing_is_asked(
 ) -> None:
     """A stated average, a regular month, or ratei with nothing accrued."""
     assert presence_average_issue(_ctx(kind, ratei=ratei, average=average)) is None
+
+
+@pytest.mark.parametrize(
+    "role",
+    ["gpg_scorta", "coordinamento", "rischio_strada"],
+    ids=["gpg-prefix", "coordinamento", "rischio-strada"],
+)
+def test_a_gpg_role_is_named_as_such(role: str) -> None:
+    """A ``gpg_`` role or one of the night and risk allowances is technical."""
+    issue = presence_average_issue(_ctx(roles=frozenset({role})))
+
+    assert issue is not None
+    assert issue.message.startswith("the GPG technical-operative role: ")
+
+
+@pytest.mark.parametrize(
+    "roles",
+    [frozenset[str](), frozenset({"quadro"})],
+    ids=["none", "unrelated"],
+)
+def test_an_unknown_qualification_is_said(roles: frozenset[str]) -> None:
+    """Neither a GPG nor an administrative role: the message says so."""
+    issue = presence_average_issue(_ctx(roles=roles))
+
+    assert issue is not None
+    assert issue.message.startswith(
+        "the worker's GPG technical-operative or administrative role is not stated: "
+    )
