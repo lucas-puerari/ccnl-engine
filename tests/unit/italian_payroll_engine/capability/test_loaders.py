@@ -4,9 +4,15 @@ import json
 
 import pytest
 
+from italian_payroll_engine.assurance.models import EvidenceStatus
 from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
     parse_capability_catalog,
+)
+from italian_payroll_engine.capability.registry.models import (
+    CapabilityApplicability,
+    CapabilityImplementation,
+    CapabilityLayer,
 )
 from italian_payroll_engine.errors import DataIntegrityError
 
@@ -53,9 +59,10 @@ def test_entry_diagnostic_requires_object() -> None:
     assert str(error.value) == "Capability catalog for 2026: entry 0 is not an object"
 
 
-def test_entry_diagnostic_requires_feature() -> None:
-    """An entry without a feature reports the missing field."""
-    data = {"schema_version": 2, "year": 2026, "capabilities": [{}]}
+@pytest.mark.parametrize("feature", [None, "", 42])
+def test_entry_diagnostic_requires_feature(feature: object) -> None:
+    """An entry requires a nonempty string feature."""
+    data = {"schema_version": 2, "year": 2026, "capabilities": [{"feature": feature}]}
     with pytest.raises(DataIntegrityError) as error:
         parse_capability_catalog(2026, data)
     assert str(error.value) == "Capability catalog for 2026: entry 0 missing 'feature'"
@@ -79,6 +86,53 @@ def test_entry_diagnostic_reports_invalid_string_list() -> None:
         "Capability catalog for 2026: entry 0 (example): "
         "expected a list of strings, got [1]"
     )
+
+
+def test_entry_preserves_declared_fields() -> None:
+    """A catalog retains the declared classification, description and facts."""
+    entry = {
+        "feature": "example",
+        "layer": "net",
+        "implementation": "native",
+        "applies_when": "decided",
+        "handler": "decision",
+        "evidence": "verified",
+        "description": "Example capability",
+        "required_facts": ["employee.category", "employee.status"],
+        "applicability_facts": ["employee.status"],
+    }
+    catalog = parse_capability_catalog(
+        2026, {"schema_version": 2, "year": 2026, "capabilities": [entry]}
+    )
+    result = catalog.capabilities[0]
+    assert result.layer is CapabilityLayer.NET
+    assert result.implementation is CapabilityImplementation.NATIVE
+    assert result.applies_when is CapabilityApplicability.DECIDED
+    assert result.evidence is EvidenceStatus.VERIFIED
+    assert result.description == "Example capability"
+    assert result.required_facts == ("employee.category", "employee.status")
+    assert result.applicability_facts == ("employee.status",)
+
+
+def test_entry_defaults_and_unsupported_handler() -> None:
+    """Omitted optional fields are empty and unsupported entries have no handler."""
+    entry = {
+        "feature": "example",
+        "layer": "gross",
+        "implementation": "unsupported",
+        "applies_when": "outside_input",
+        "handler": None,
+        "evidence": "derived",
+    }
+    catalog = parse_capability_catalog(
+        2026, {"schema_version": 2, "year": 2026, "capabilities": [entry]}
+    )
+    result = catalog.capabilities[0]
+    assert result.handler is None
+    assert isinstance(result.description, str)
+    assert not result.description
+    assert result.required_facts == ()
+    assert result.applicability_facts == ()
 
 
 def test_duplicate_features_diagnostic() -> None:
