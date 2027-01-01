@@ -66,27 +66,36 @@ def _opening_balance_with_subcent_amount_under_round_up() -> OpeningBalances:
 
 
 @pytest.mark.parametrize(
-    ("validate", "field"),
+    ("validate", "field", "message"),
     [
         pytest.param(
-            partial(_opening_balances, tax_year=2019), "tax_year", id="before-2020"
+            partial(_opening_balances, tax_year=2019),
+            "tax_year",
+            None,
+            id="before-2020",
         ),
         pytest.param(
-            partial(_opening_balances, tax_year=10000), "tax_year", id="after-9999"
+            partial(_opening_balances, tax_year=10000),
+            "tax_year",
+            None,
+            id="after-9999",
         ),
         pytest.param(
             _opening_balance_with_subcent_amount_under_round_up,
             "gross",
+            None,
             id="subcent-rejection-independent-of-context-rounding",
         ),
         pytest.param(
             partial(_opening_balances, trattamento_due=Decimal("0.001")),
             "trattamento_due",
+            None,
             id="optional-amount-finer-than-a-cent",
         ),
         pytest.param(
             partial(_opening_balances, trattamento_reason="FULL_AMOUNT"),
             "trattamento_reason",
+            None,
             id="reason-not-lower-snake-case",
         ),
         pytest.param(
@@ -94,6 +103,7 @@ def _opening_balance_with_subcent_amount_under_round_up() -> OpeningBalances:
                 _opening_balances, sickness_known_from=datetime(2026, 1, 1, tzinfo=UTC)
             ),
             "sickness_known_from",
+            None,
             id="date-not-datetime",
         ),
         pytest.param(
@@ -106,17 +116,20 @@ def _opening_balance_with_subcent_amount_under_round_up() -> OpeningBalances:
                 (),
             ),
             "deferred_shortfall",
+            "OpeningBalances.deferred_shortfall must be deferred by the "
+            "conguaglio of 2025; got 2024",
             id="deferral-not-from-previous-year",
         ),
         pytest.param(
             partial(items, "2026-01-regular", "competence_runs", PayrollRunId),
             "competence_runs",
+            None,
             id="collection-not-a-tuple-or-list",
         ),
     ],
 )
 def test_invalid_opening_fact_identifies_field_and_feature(
-    validate: Callable[[], object], field: str
+    validate: Callable[[], object], field: str, message: str | None
 ) -> None:
     """An invalid imported fact reports its field and opening-balances feature."""
     with pytest.raises(InvalidInputError) as info:
@@ -124,3 +137,5 @@ def test_invalid_opening_fact_identifies_field_and_feature(
 
     assert info.value.field == f"OpeningBalances.{field}"
     assert info.value.feature == "opening_balances"
+    if message is not None:
+        assert str(info.value) == message
