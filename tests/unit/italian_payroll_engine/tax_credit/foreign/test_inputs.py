@@ -74,7 +74,7 @@ def test_facts_reject_a_value_that_is_not_a_sequence() -> None:
 
 def test_one_state_twice_for_two_years() -> None:
     """A State of this year and of an earlier year are two entries."""
-    earlier = EarlierYearTax(2025, Decimal(1), Decimal(1), Decimal(1))
+    earlier = EarlierYearTax(2025, Decimal(1), Decimal(1), Decimal(1), Decimal(0))
     facts = PriorYearTaxFacts(
         foreign_taxes=(
             ForeignTaxPaid("FR", Decimal(1), Decimal(0)),
@@ -93,6 +93,7 @@ def test_earlier_year_amounts_are_not_negative(field: str) -> None:
         "gross_tax": Decimal(1),
         "net_tax": Decimal(1),
         "taxable_income": Decimal(1),
+        "credit_used": Decimal(0),
     }
     values[field] = Decimal(-1)
     with pytest.raises(InvalidInputError):

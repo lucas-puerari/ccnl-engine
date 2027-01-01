@@ -166,9 +166,6 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Form730Settlement.installments": absence_is_fact(
         "the worker asked for no installments: the balances are settled at once"
     ),
-    "Form730Installment.interest": absence_is_fact(
-        "built by the engine: an amount not deferred carries no interest"
-    ),
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(
         "irpef",

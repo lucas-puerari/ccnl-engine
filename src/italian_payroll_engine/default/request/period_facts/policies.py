@@ -423,12 +423,4 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
     "ForeignTaxPaid.earlier": absence_is_fact(
         "foreign income of the tax year of the conguaglio, not of an earlier year"
     ),
-    "EarlierYearTax.credit_used": requires_fact(
-        "foreign_tax_credit",
-        "prior_year.foreign_taxes.earlier.credit_used",
-        FactEnforcement.PENDING,
-        "no credit used against the tax of that year (CU punto 376): the room "
-        "left is its whole imposta netta, without a blocker, so an omitted "
-        "amount can overstate the credit",
-    ),
 }

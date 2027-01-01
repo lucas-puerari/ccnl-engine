@@ -109,7 +109,6 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "FamilyComposition",
         "FixedTerm",
         "ForeignTaxPaid",
-        "Form730Installment",
         "Form730Kind",
         "Form730Line",
         "Form730Settlement",

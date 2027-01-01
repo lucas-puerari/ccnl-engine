@@ -555,7 +555,7 @@ def _prior_year() -> PriorYearTaxFacts:
                 Decimal(500),
                 Decimal(80),
                 earlier=EarlierYearTax(
-                    2025, Decimal(6000), Decimal(4000), Decimal(30000)
+                    2025, Decimal(6000), Decimal(4000), Decimal(30000), Decimal(0)
                 ),
             ),
         ),

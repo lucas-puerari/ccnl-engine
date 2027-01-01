@@ -138,8 +138,6 @@ Usa questo namespace per i dati oltre al percorso comune della radice: campi opz
 
 ::: italian_payroll_engine.inputs.Form730Kind
 
-::: italian_payroll_engine.inputs.Form730Installment
-
 ::: italian_payroll_engine.inputs.ContributionExemption
 
 ::: italian_payroll_engine.inputs.ExemptionMeasure

@@ -152,11 +152,6 @@ _NOT_EXERCISED: dict[str, str] = {
         "honoured by the non-blocking insurer_ferie_unknown notice; tests/"
         "integration/italian_payroll_engine/leave/insurer/test_services.py shows it"
     ),
-    "EarlierYearTax.credit_used": (
-        "honoured by its default alone (pending): no blocker to compare; tests/"
-        "unit/italian_payroll_engine/tax_credit/foreign/test_rules.py computes a "
-        "credit with the stated amount"
-    ),
     "ImportedRatei.weighted": (
         "honoured by its default alone (pending): no blocker to compare; a "
         "takeover is paid in tests/integration/italian_payroll_engine/extra_month/"

@@ -150,7 +150,6 @@ from italian_payroll_engine.tax_credit.foreign.inputs import EarlierYearTax
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 from italian_payroll_engine.withholding.assistance.inputs import (
-    Form730Installment,
     Form730Kind,
     Form730Line,
     Form730Settlement,
@@ -197,7 +196,6 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
-    "Form730Installment",
     "Form730Kind",
     "Form730Line",
     "Form730Settlement",
