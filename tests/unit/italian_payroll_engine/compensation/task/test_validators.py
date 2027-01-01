@@ -114,6 +114,12 @@ def test_a_run_says_only_what_it_supposes(
         )
         if code in codes
     )
+    for issue in issues:
+        if issue.code == "assigned_tasks_unstated":
+            assert "lifts, stairs" in issue.message
+            assert "on_call" not in issue.message
+        elif issue.code == "assigned_task_by_default":
+            assert "on_call (Reperibilità (art. 46))" in issue.message
     assert all(
         (issue.capability, issue.status, issue.fact, issue.cause, issue.blocks)
         == (
