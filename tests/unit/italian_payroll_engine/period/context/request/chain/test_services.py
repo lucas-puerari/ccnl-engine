@@ -7,27 +7,37 @@ operaio 49.70 and impiegato 56.86 every 24 months.
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
-from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.compensation.change.rules import MonthSegment, month_change
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.inputs import (
+    ApprenticeshipProgramme,
+    DualHours,
+)
 from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     HigherDuties,
+    NoPensionFund,
+    PensionFundEnrolment,
     SeniorityFact,
     SenioritySource,
     WeeklyHours,
     WorkerCategory,
 )
+from italian_payroll_engine.period.context.request.chain.services import (
+    base_chain,
+    ratei_chain,
+)
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
-from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 
@@ -240,6 +250,81 @@ def test_a_promotion_in_the_month_keeps_the_category_and_the_full_time() -> None
     assert old.seniority == _amount(_POSTAL, "4", WorkerCategory.OPERAIO)
     (_, old_part), _ = ctx.month_chains.stretches
     assert old_part.seniority == _amount(_POSTAL, "4", WorkerCategory.OPERAIO) / 2
+
+
+@pytest.mark.parametrize(("convert", "kept"), [(False, 2), (True, 1)])
+def test_converted_seniority_freezes_only_the_increments_already_matured(
+    *, convert: bool, kept: int
+) -> None:
+    """Igiene ambientale art. 65 A bis: freeze at the conversion month, not today."""
+    hired = date(2019, 3, 1)
+    enrollment = PensionFundEnrolment(
+        "PREVIAMBIENTE",
+        Decimal("0.013"),
+        tfr_to_fund=True,
+        conventional_base=Decimal("2077.84"),
+        seniority_to_fund=convert,
+        seniority_converted_on=date(2024, 3, 1) if convert else None,
+    )
+    ctx = _context(
+        "igiene-ambientale-utilitalia",
+        "Q",
+        pension_fund=enrollment,
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    chain, _ = base_chain(ctx.request, ctx.contract, ctx.worker_category)
+    # The worker had 60 months at conversion, 84 at payment: one vs two 36-month steps.
+    assert chain.seniority == Decimal("39.17") * kept
+
+
+@pytest.mark.parametrize("promotion", [False, True])
+def test_dual_apprentice_ratei_take_accrual_hours_across_promotion(
+    *, promotion: bool
+) -> None:
+    """Alimentari art. 21 B/C: ratei use accrued work hours on the applicable ladder."""
+    hired = date(2025, 9, 1)
+    seniority = _seniority(
+        9,
+        as_of=date(2026, 6, 1),
+        promotion=SeniorityPromotion(date(2026, 6, 16), "3") if promotion else None,
+    )
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(60), subsector="carni"),
+        period_id=PeriodId(2026, 6),
+        payment_date=date(2026, 6, 27),
+        ccnl_id="alimentari-federalimentare",
+        level_code="2",
+        category=WorkerCategory.OPERAIO,
+        seniority=seniority,
+        employment_period=EmploymentPeriod(hired, date(2026, 6, 30)),
+        pension_fund=NoPensionFund(),
+        contract_type=Apprentice(
+            9,
+            programme=ApprenticeshipProgramme.THIRD_LEVEL,
+            programme_months=12,
+            hours=DualHours(Decimal(60), Decimal(20), Decimal(80)),
+            ratei_hours=DualHours(Decimal(0), Decimal(0), Decimal(100)),
+        ),
+    )
+    ctx = build_context(request, _REPO, bundled_policies())
+    change = month_change(request, ctx.contract.ccnl, RunKind.REGULAR)
+    assert (change is not None) is promotion
+    chain = ratei_chain(
+        request, ctx.contract, ctx.worker_category, change, (ctx.chain, ctx.settlements)
+    )
+    # June 2026 ladder: level 2 trains at 3A (1746.84), the old level 3 at
+    # 4 (1445.65). If promoted on the 16th, each side has 11 of 22 workdays.
+    current, old = Decimal("1746.84"), Decimal("1445.65")
+    expected = (
+        sum(
+            (base / 2).quantize(Decimal("0.01"), ROUND_HALF_UP)
+            for base in (current, old)
+        )
+        if promotion
+        else current
+    )
+    assert chain.base == expected
 
 
 def _base(ccnl_id: str, level: str) -> Decimal:
