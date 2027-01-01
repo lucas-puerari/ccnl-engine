@@ -2,7 +2,7 @@
   "schema_version": "0.6",
   "meta": {
     "ccnl_id": "forze-polizia-ordinamento-civile",
-    "name": "DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)",
+    "name": "DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)",
     "cnel_code": "N/A",
     "sector": "Pubblica Sicurezza — Forze di Polizia ad ordinamento civile",
     "family": {
@@ -11,10 +11,10 @@
       "related": []
     },
     "tax_sector": "pubblica-amministrazione",
-    "agreement_date": "2025-03-24",
+    "agreement_date": "2026-10-13",
     "validity": {
-      "valid_from": "2022-01-01",
-      "valid_until": null
+      "valid_from": "2025-01-01",
+      "valid_until": "2027-12-31"
     },
     "signatories": [
       "Presidenza del Consiglio dei Ministri",
@@ -7052,7 +7052,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "6c9d9577a5c2ffbae666f541e2710ba821e842d57653002a73cec2b7ed8a313e",
+    "source_hash": "17cecfbc3123d12bfa9d0254e9ca26931249c5b7134bb8bf56202866e180f537",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -41,14 +41,14 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | B011 | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | E012 | 210.296 | marzo&nbsp;2024 | 65 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | H008 | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 66 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 66 su 169 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | F015 | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | B371 | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | D014 | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | T011 | 146.397 | ottobre&nbsp;2020 | 96 su 185 | 📝&nbsp;Bozza |
 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | V751 | 143.396 | luglio&nbsp;2024 | 6 su 14 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | T141 | 134.985 | gennaio&nbsp;2025 | 192 su 192 | 🤖&nbsp;AI |
-| [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | N/A | 133.775 | marzo&nbsp;2025 | 19 su 67 | 📝&nbsp;Bozza |
+| [DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)](forze-polizia-ordinamento-civile.md) | N/A | 133.775 | ottobre&nbsp;2026 | 19 su 67 | 📝&nbsp;Bozza |
 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 63 su 101 | 📝&nbsp;Bozza |
 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 84 su 117 | 📝&nbsp;Bozza |
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | K411 | 132.714 | novembre&nbsp;2025 | 22 su 174 | 📝&nbsp;Bozza |

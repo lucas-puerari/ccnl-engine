@@ -1,4 +1,4 @@
-# Registro tecnico: CCNL Comparto Funzioni Centrali — Triennio 2022-2024
+# Registro tecnico: CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN
 
 | | |
 |---|---|

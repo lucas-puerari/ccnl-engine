@@ -13,6 +13,7 @@
     "tax_sector": "pubblica-amministrazione",
     "signatories": [
       "ARAN",
+      "FP CGIL",
       "CISL FP",
       "UIL FPL",
       "CSA RAL"
@@ -1715,7 +1716,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "cf11fc2f98648efc00d1e742b0b2758136847c991a1ecffffbcd1e85dba5f9dc",
+    "source_hash": "bd9242a519dcbac56947a93be5940126b90f212bc740d08b7f660a49f1912e23",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

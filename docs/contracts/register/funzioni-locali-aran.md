@@ -16,6 +16,7 @@
 
 ??? note "Firmatari"
     - ARAN
+    - FP CGIL
     - CISL FP
     - UIL FPL
     - CSA RAL
