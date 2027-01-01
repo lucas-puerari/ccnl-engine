@@ -110,3 +110,26 @@ def test_the_quota_of_the_run_is_paid(quota: str, paid: list[str]) -> None:
         assert clause.rule == "operai-agricoli-florovivaisti:work_rules.monthly_tfr"
         assert clause.source is not None
         assert clause.source.page == "35"
+
+
+def test_the_seasonal_notice_says_who_may_have_the_quota() -> None:
+    """The whole text of the notice of a fixed term not stated seasonal."""
+    (notice,) = check_month_quota(_context(FixedTerm()))
+
+    assert notice.message == (
+        "the TFR of the month is paid with the pay: the CCNL allows it for a "
+        "seasonal activity, which FixedTerm.naspi_exclusion does not state; the "
+        "TFR of any other worker is accrued"
+    )
+
+
+def test_the_refusal_says_what_the_quota_needs() -> None:
+    """The whole text of the refusal of a permanent worker."""
+    with pytest.raises(InvalidInputError) as raised:
+        check_month_quota(_context(Permanent()))
+
+    assert str(raised.value) == (
+        "a TfrAdvanceEvent without an amount pays the TFR of the month, which "
+        "needs a clause of the CCNL (work_rules.monthly_tfr) and a fixed-term "
+        "worker: state the amount of the advance"
+    )
