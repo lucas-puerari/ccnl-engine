@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "3aff28e1346c6892190612eafef0322285c0ef53d1e5d2d209799d1720633c46",
+    "source_hash": "fab1d10bf4ba5133874f2bfa32f88915e6e28d95a789ddb1ca2945f6fde8ea7e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21166,11 +21166,7 @@
             "3A1",
             "3A2",
             "3A3",
-            "3A4",
-            "QD1",
-            "QD2",
-            "QD3",
-            "QD4"
+            "3A4"
           ],
           "provenance": {
             "status": "derived",
@@ -21187,10 +21183,58 @@
               "section": "Art. 108 c. 8 and Annex 3",
               "quote": "AI personale che svolge attività di promozione\ne consulenza, ovvero è addetto ad una succursale situata\nin località turistica 0 presso centri commerciali, ipermer-\ncati e grandi magazzini"
             },
-            "transformation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a tourist, shopping-centre, hypermarket or department-store branch, on a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Pay EUR 18.42 only for actual duty, not in addition to shift or art. 109 c. 3 pay. Annex 3 tables the rate for both areas and quadri; art. 108 is in the professional-area chapter.",
+            "transformation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a tourist, shopping-centre, hypermarket or department-store branch, on a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Pay EUR 18.42 only for actual duty, not in addition to shift or art. 109 c. 3 pay. This row applies to the professional areas under art. 108 c. 8.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T17:15:30+01:00",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "ABI_QUADRI_TOURIST_SATURDAY",
+          "description": "Certified Saturday consultancy or qualifying branch duty for quadri",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "18.42"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_tourist_saturday",
+          "weekdays": [
+            6
+          ],
+          "levels": [
+            "QD1",
+            "QD2",
+            "QD3",
+            "QD4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "231, 298",
+              "section": "Art. 96 c. 6 and Annex 3",
+              "quote": "per ogni sabato di effettivo espletamento di detto incarico"
+            },
+            "transformation": "Pay EUR 18.42 per actual Saturday of certified consultancy or qualifying branch duty on an eligible workweek. Art. 96 c. 6 does not exclude other shift pay; the art. 108 c. 8 prohibition applies only to the professional areas.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
               "verification_status": "unverified"
             }
           }

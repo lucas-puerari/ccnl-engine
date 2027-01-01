@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import ShiftWorkEvent
+from italian_payroll_engine.events import NightShiftEvent, ShiftWorkEvent
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -52,6 +52,26 @@ def test_saturday_consultancy_cannot_combine_with_late_exit_pay() -> None:
             ccnl_id="bancari-abi",
             level_code="3A1",
         )
+
+
+def test_quadro_can_combine_saturday_consultancy_with_night_turn_pay() -> None:
+    """Signed ABI CCNL art. 96 cc. 6-7 p. 231 and Annex 3 p. 298.
+
+    One qualifying Saturday plus one short night turn pays
+    EUR 18.42 + 30.68 / 2 = EUR 33.76; art. 108 c. 8 p. 256 bars areas only.
+    """
+    day = date(2026, 3, 14)
+    result = commercio_run(
+        ShiftWorkEvent(
+            day, shifts=1, kind=ShiftKind.DAY, service="abi_tourist_saturday"
+        ),
+        NightShiftEvent(day, hours=Decimal(2), shifts=1, service="abi_night_short"),
+        ccnl_id="bancari-abi",
+        level_code="QD1",
+    )
+    assert [
+        i.amount for i in result.pay_items if i.item_id.endswith(("_evt0", "_evt1"))
+    ] == [Decimal("18.42"), Decimal("15.34")]
 
 
 @pytest.mark.parametrize("service", [None, "abi_day_shift"])
