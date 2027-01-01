@@ -17,6 +17,11 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
+#: How a payload is written before hashing: one text for one content.
+_CANONICAL_JSON = json.JSONEncoder(
+    sort_keys=True, separators=(",", ":"), ensure_ascii=False
+)
+
 
 class VerificationStatus(StrEnum):
     """Whether the record of one rule was checked against its source.
@@ -101,12 +106,7 @@ def source_hash(payload: object) -> str:
     Returns:
         A 64-character lowercase hex digest.
     """
-    serialised = json.dumps(
-        _strip_hash_fields(payload),
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-    )
+    serialised = _CANONICAL_JSON.encode(_strip_hash_fields(payload))
     return hashlib.sha256(serialised.encode()).hexdigest()
 
 
