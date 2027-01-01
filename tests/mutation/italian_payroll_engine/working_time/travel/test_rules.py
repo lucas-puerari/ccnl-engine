@@ -21,6 +21,7 @@ from italian_payroll_engine.working_time.travel.models import (
 )
 from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
 from italian_payroll_engine.working_time.travel.rules import (
+    _second_day_amount,
     band_series,
     fixed_amount,
     quota_amount,
@@ -59,6 +60,37 @@ def _quotas(start: date = date(2020, 1, 1), **rules: object) -> TravelQuotas:
 def _in_kind_quotas(start: date = date(2020, 1, 1)) -> TravelQuotas:
     band = TravelAllowanceBand(hours_from=Decimal(0), italy=_series("9", start))
     return _quotas(start, in_kind_bands=(band,))
+
+
+def _second_day_share() -> TravelDailyShare:
+    return TravelDailyShare(
+        base="pay",
+        rate=Decimal("0.4"),
+        day_trip_hour_rate=Decimal("0.1"),
+        day_trip_hour_divisor=Decimal(100),
+        second_day_hour_rate=Decimal("0.2"),
+    )
+
+
+def test_second_day_hourly_share_multiplies_worked_hours() -> None:
+    """The extra is 0.2 x 2000 x 3 / 100 = 12 euros."""
+    event = _event(
+        overnight=True, mission_days=2, mission_day=2, worked_hours=Decimal(3)
+    )
+
+    assert _second_day_amount(event, _second_day_share(), Decimal(2000)) == Decimal(12)
+
+
+def test_second_day_requires_worked_hours() -> None:
+    """The second day's extra cannot be calculated without the hours worked."""
+    event = _event(overnight=True, mission_days=2, mission_day=2)
+
+    with pytest.raises(MissingRuleError) as raised:
+        _second_day_amount(event, _second_day_share(), Decimal(2000))
+
+    assert raised.value.as_of == _DAY
+    assert raised.value.remediation == "Pass TravelAllowanceEvent.worked_hours."
+    assert "depends on the hours worked on the second day, and" in str(raised.value)
 
 
 def test_abroad_two_meals_and_a_night_take_the_quotas_abroad() -> None:
