@@ -24,7 +24,7 @@ I contributi per la fine del servizio si calcolano sull'80% della retribuzione. 
 | Valore | Cosa succede |
 |---|---|
 | `tfs` | Il lavoratore versa 2.50%; l'amministrazione 7.10% (ENPAS) o 3.60% (INADEL). Non matura TFR. |
-| `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. Il TFR matura presso l'INPS come valore figurativo (senza versamenti in quel momento) e il calcolo non lo registra. |
+| `tfr_inps` | L'amministrazione versa 9.60% o 6.10%. Il lordo diminuisce del 2.50% non più versato dal lavoratore: `public_tfr_reduction` è una voce negativa fuori dagli imponibili INPS e TFR (DPCM 20 dicembre 1999 art. 1 c. 3). Netto, imponibile e costo restano pari al TFS. L'INPS matura il TFR in modo figurativo, cioè come importo calcolato sulla carta, e il calcolo non lo registra. |
 | `tfr_employer` | Enti pubblici non economici ed enti di ricerca maturano il TFR direttamente e non versano nulla alla Gestione. |
 
 Durante un’assenza tutelata a paga ridotta si usa ancora la retribuzione virtuale intera (la paga che spetterebbe senza assenza) nella base comune dei contributi, nel contributo dell’amministrazione e nella riduzione del lordo, che non può superare la paga disponibile. Il messaggio INPS 2968 del 27 luglio 2020, sul congedo parentale a retribuzione ridotta, specifica «l’imponibile determinato dalla retribuzione “virtuale” intera e il relativo contributo». Un’assenza non utile al TFR toglie invece la propria retribuzione dalla base. Gli elementi utili solo al TFR si escludono dalla base comune per la sola parte rimasta.

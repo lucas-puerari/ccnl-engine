@@ -1,6 +1,6 @@
 # Tipi di rapporto di lavoro
 
-Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.contract_type`. Non ha un valore preimpostato. Dal tipo dipendono due cose: il contributo in più per la NASpI (l'indennità di disoccupazione) e l'importo minimo della detrazione per lavoro dipendente (art. 13 del TUIR, il testo unico delle imposte sui redditi). I tre rapporti di lavoro dipendente differiscono per durata, contributi INPS e calcolo della paga. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
+Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.contract_type`. Non ha un valore preimpostato. Dal tipo dipendono il contributo in più per la NASpI (l'indennità di disoccupazione) e l'importo minimo della detrazione per lavoro dipendente (art. 13 del TUIR, il testo unico delle imposte sui redditi). I tre rapporti di lavoro dipendente differiscono per durata, contributi INPS e calcolo della paga. Per il quadro giuridico, vedi [tempo determinato](components.md#8-fixed-term-tempo-determinato) e [apprendistato](components.md#6-apprenticeship-apprendistato-professionalizzante).
 
 ## Tempo indeterminato { #permanent-tempo-indeterminato }
 
@@ -14,14 +14,14 @@ Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.con
 
 È un contratto con una data di fine. Lo regolano gli artt. 19 e 21 del D.Lgs. 81/2015. La **causale** è il motivo che giustifica una durata più lunga. La **proroga** sposta la data di fine; il **rinnovo** è un nuovo contratto dopo la fine del precedente.
 
-- **Durata.** Il contratto può durare fino a 12 mesi senza causale. Può durare di più, fino a 24 mesi, solo con almeno una causale (art. 19 c. 1): a) un caso previsto dai contratti collettivi dell'art. 51; b) se mancano quei casi, nei contratti collettivi applicati in azienda, e comunque entro il 31 dicembre 2026, un'esigenza tecnica, organizzativa o produttiva individuata dalle parti; b-bis) la sostituzione di altri lavoratori.
+- **Durata.** Il contratto può durare fino a 12 mesi senza causale. Può durare di più, fino a 24 mesi, solo con almeno una causale (art. 19 c. 1, testo in vigore dal 28 giugno 2026): a) un caso previsto dai contratti collettivi dell'art. 51; b) se mancano quei casi, nei contratti collettivi applicati in azienda, un'esigenza tecnica, organizzativa o produttiva individuata dalle parti (in quel testo questa possibilità ha come termine il 31 dicembre 2026); b-bis) la sostituzione di altri lavoratori.
 - **Senza causale oltre 12 mesi,** il contratto diventa a tempo indeterminato dal giorno in cui supera i 12 mesi (art. 19 c. 1-bis).
-- **Più contratti.** Tra lo stesso datore e lo stesso lavoratore, per mansioni di pari livello e categoria legale, i contratti a termine non superano in tutto 24 mesi, anche se separati da interruzioni. Contano anche le missioni a termine tramite un'agenzia di somministrazione. I contratti collettivi possono disporre diversamente, e le attività stagionali sono escluse. Oltre il limite il rapporto diventa a tempo indeterminato (art. 19 c. 2).
+- **Più contratti.** Tra lo stesso datore e lo stesso lavoratore, per mansioni di pari livello e categoria legale, i contratti a termine non superano in tutto 24 mesi, anche se separati da interruzioni. Contano anche le missioni di pari livello e categoria svolte, per lo stesso datore, da lavoratori che l'agenzia di somministrazione ha assunto a termine. I contratti collettivi possono disporre diversamente, e le attività stagionali sono escluse. Oltre il limite il rapporto diventa a tempo indeterminato (art. 19 c. 2).
 - **Un contratto in più.** Fermo il limite del c. 2, le stesse parti possono stipularne un altro, di 12 mesi al massimo, presso la direzione territoriale del lavoro (art. 19 c. 3).
 - **Proroghe e rinnovi.** Nei primi 12 mesi sono liberi. Dopo serve una causale, salvo che per le attività stagionali (art. 21 c. 01).
 - **Numero di proroghe.** Serve il consenso del lavoratore e la durata iniziale deve essere sotto i 24 mesi. Sono al massimo quattro in 24 mesi, qualunque sia il numero dei contratti: dalla quinta il rapporto è a tempo indeterminato (art. 21 c. 1).
 
-Per le pubbliche amministrazioni, e per università private, enti di ricerca e gli altri casi dell'art. 19 c. 5-bis, non valgono le novità del D.L. 87/2018: causali, durata e proroghe seguono le regole precedenti.
+Il comma 1 (limiti di 12 e 24 mesi e causali) non si applica ai contratti delle pubbliche amministrazioni. Non si applica neppure a quelli di università private, istituti ed enti di ricerca e società pubbliche di ricerca con lavoratori chiamati a insegnare, fare ricerca o svolgere le attività collegate elencate nella legge. Per questi contratti restano le regole precedenti al D.L. 87/2018 (art. 19 c. 5-bis).
 
 A parità di livello, lordo e netto sono uguali a quelli del tempo indeterminato. Il datore di lavoro paga però una maggiorazione INPS per la NASpI, contro l'uso sistematico di rapporti precari.
 

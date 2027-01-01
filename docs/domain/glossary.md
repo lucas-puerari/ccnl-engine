@@ -46,7 +46,7 @@ Risultato:
 
 ### Esecuzione { #run-esecuzione }
 
-Il calcolo di un cedolino (`PayrollRun`): il mese ordinario, una mensilità aggiuntiva o una rettifica.
+Il calcolo di un cedolino (`PayrollRun`): il mese ordinario, la tredicesima, la quattordicesima, una rettifica o la cessazione.
 
 ### Lordo { #gross-lordo }
 
