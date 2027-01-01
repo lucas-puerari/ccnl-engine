@@ -173,3 +173,23 @@ def test_a_producer_without_a_stated_fixed_part_takes_the_floor_too() -> None:
     assert [c.base for c in window_chains(ctx)] == [Decimal(2000)] * len(
         ctx.settlements
     )
+
+
+def test_the_deferred_averages_are_lines_that_say_what_they_average() -> None:
+    """The two deferred elements of the ASSIV thirteenth, by their names."""
+    ctx = _leaver(
+        "vigilanza-privata-assiv",
+        "4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"gpg_night_road"}),
+        thirteenth_presence_average=Decimal("87.30"),
+        supplementary_average=Decimal(40),
+    )
+    assert [
+        a.description
+        for a, _ in window_chains(ctx)[0].allowances
+        if a.code.endswith("average")
+    ] == [
+        "deferred supplementary work in extra months",
+        "annual average of GPG night and risk allowances",
+    ]

@@ -7,10 +7,13 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.contribution.fpls.models import FplsDiscontinuousWorkers
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
 from italian_payroll_engine.inputs import (
@@ -25,10 +28,14 @@ from italian_payroll_engine.period.context.agreement.services import (
     RunContract,
     load_contract,
 )
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.models import SicknessEpisode
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _REPO = bundled_repository()
 _SICK = (SicknessEpisode("a", date(2026, 3, 4), date(2026, 3, 4)),)
@@ -313,3 +320,99 @@ def test_a_postal_worker_is_insured_in_the_special_fund() -> None:
     ctx = _contract(ccnl.meta.ccnl_id, ccnl.levels[2].code)
     assert ctx.year_rules.inps is not None
     assert ctx.year_rules.inps.employee_ivs_rate == fund.employee_ivs_rate
+
+
+class _Amended(BundledKnowledgeRepository):
+    """The bundled repository, with one CCNL amended by valid data."""
+
+    def __init__(self, ccnl: CCNL) -> None:
+        super().__init__()
+        self._ccnl = ccnl
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the amended CCNL.
+
+        Returns:
+            The CCNL the repository was built with.
+        """
+        assert ccnl_id == self._ccnl.meta.ccnl_id
+        return self._ccnl
+
+
+def _fixed_term_of_the_cinemas(
+    workers: FplsDiscontinuousWorkers, subsector: str | None = None
+) -> RunContract:
+    ccnl = _REPO.load_ccnl("cinema-audiovisivi-industria")
+    parameters = ccnl.parameters.model_copy(update={"fpls_discontinuity": workers})
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50), subsector=subsector),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 18),
+        ccnl_id=ccnl.meta.ccnl_id,
+        level_code=ccnl.levels[1].code,
+        category=WorkerCategory.OPERAIO,
+        contract_type=FixedTerm(term_ends_on=date(2026, 7, 31)),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        opening_state=PeriodState.zero(),
+    )
+    return load_contract(
+        request, _Amended(ccnl.model_copy(update={"parameters": parameters}))
+    )
+
+
+def _reduced_rate() -> Decimal:
+    plain = _REPO.load_year_rules(2026, TaxSector.SPETTACOLO, 50)
+    assert plain.inps is not None
+    assert plain.inps.fpls is not None
+    assert plain.inps.fpls.discontinuity is not None
+    return plain.inps.fpls.discontinuity.fixed_term_additional_rate
+
+
+def test_the_discontinuity_admits_a_category_the_agreement_names() -> None:
+    """An operaio, where the CCNL admits the operai."""
+    workers = FplsDiscontinuousWorkers(categories=frozenset({WorkerCategory.OPERAIO}))
+    ctx = _fixed_term_of_the_cinemas(workers)
+    assert ctx.year_rules.fixed_term_additional_rate == _reduced_rate()
+
+
+def test_the_discontinuity_admits_a_subsector_the_agreement_names() -> None:
+    """A distributor, where the CCNL admits distribution."""
+    workers = FplsDiscontinuousWorkers(subsectors=frozenset({"distribuzione"}))
+    ctx = _fixed_term_of_the_cinemas(workers, subsector="distribuzione")
+    assert ctx.year_rules.fixed_term_additional_rate == _reduced_rate()
+
+
+def test_a_role_passage_from_the_second_waits_for_the_next_month() -> None:
+    """The passage is read on the first of the month: from 2 March, not yet."""
+    ccnl = _REPO.load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    role = "produttore_prova"
+    levels = tuple(
+        level.model_copy(
+            update={
+                "role_transitions": tuple(
+                    rule.model_copy(
+                        update={
+                            "role": role,
+                            "from_day": date(2026, 3, 2),
+                            "after_months": 1,
+                        }
+                    )
+                    for rule in level.role_transitions
+                )
+            }
+        )
+        for level in ccnl.levels
+    )
+    held = next(level for level in levels if level.role_transitions)
+    amended = _Amended(ccnl.model_copy(update={"levels": levels}))
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 18),
+        ccnl_id=ccnl.meta.ccnl_id,
+        level_code=held.code,
+        roles=frozenset({role}),
+        level_started_on=date(2025, 1, 1),
+        opening_state=PeriodState.zero(),
+    )
+    assert load_contract(request, amended).level.code == held.code

@@ -28,6 +28,8 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 from italian_payroll_engine.period.context.request.duties import services
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -38,6 +40,7 @@ from tests.knowledge.italian_payroll_engine.compensation.building_payslips impor
 )
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.compensation.proration.results import RunProration
     from italian_payroll_engine.period.context.services import RunContext
 
@@ -285,3 +288,29 @@ def test_an_operaio_takes_no_scatto_on_the_hours_of_a_higher_level() -> None:
     assert priced.hourly is not None
     (level,) = priced.hourly.levels
     assert level.chain.seniority == 0
+
+
+def test_the_hourly_elements_of_the_province_follow_the_hours_of_each_level() -> None:
+    """Bari pays its territorial indemnity per hour, at the rate of each level.
+
+    120 hours are at level 1 and 40 at level 2.
+    """
+    request = replace(
+        _operaio("1").request,
+        work_province="IT-BA",
+        ordinary_hours_worked=ContributableHours(
+            Decimal(160), at_levels=(LevelHours("2", Decimal(40)),)
+        ),
+    )
+    ctx = build_context(request, _REPO, bundled_policies())
+    own, _ = base_chain(ctx.request, ctx.contract, ctx.worker_category)
+    (level,) = ctx.proration.hourly.levels  # type: ignore[union-attr]
+    paid = services.pay_stated_hours(own, ctx.request, ctx.proration, date(2026, 3, 1))
+
+    def hourly_rate(chain: MonthlyPayChain) -> Decimal:
+        element = next(a for a, _ in chain.allowances if a.code == "its")
+        assert element.hourly is not None
+        return element.hourly.value_at(date(2026, 3, 1))
+
+    expected = money(120 * hourly_rate(own)) + money(40 * hourly_rate(level.chain))
+    assert next(v for a, v in paid.allowances if a.code == "its") == expected
