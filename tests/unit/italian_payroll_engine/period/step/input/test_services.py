@@ -288,7 +288,7 @@ def test_a_public_employee_carries_the_life_insurance_and_the_lost_pay(
 def test_the_deductions_are_on_the_employed_days_of_a_month(
     period: EmploymentPeriod, run: PayrollRun | None, unpaid: int | None, days: int
 ) -> None:
-    """Art. 23 c. 2 lett. a DPR 600/1973: only employed days with pay count."""
+    """Art. 23 c. 2 lett. a DPR 600/1973: days employed and paid; extra months none."""
     events = (
         ()
         if unpaid is None
@@ -336,7 +336,7 @@ _SPOUSE = Dependent(
 def test_only_a_child_raises_the_fringe_threshold(
     family: FamilyComposition | None, taxable: int, missing: tuple[str | None, ...]
 ) -> None:
-    """Only a qualifying child raises the threshold from 1,000 to 2,000 euros."""
+    """L. 207/2024 art. 1 c. 390: a child of art. 12 c. 2 TUIR lifts 1,000 to 2,000."""
     ctx = _commercio(
         family_composition=family,
         events=(FringeEvent(date(2026, 3, 10), Decimal(1500)),),

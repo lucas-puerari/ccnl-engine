@@ -13,7 +13,11 @@ import pytest
 
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
-from italian_payroll_engine.event.facade import NightShiftEvent
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    ShiftWorkEvent,
+)
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import SupplementBand
 from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
@@ -117,3 +121,23 @@ def test_half_a_turn_is_paid_below_the_hours_of_a_half_day(
         Decimal(pay),
         Decimal(turns),
     )
+
+
+def test_an_event_of_turns_alone_is_valid_and_needs_something() -> None:
+    """Turns alone stand for the hours; nothing at all is rejected."""
+    assert NightShiftEvent(_DAY, shifts=2).hours is None
+    with pytest.raises(InvalidInputError, match="turns"):
+        NightShiftEvent(_DAY)
+    with pytest.raises(InvalidInputError, match="shifts"):
+        HolidayWorkEvent(_DAY, shifts=0)
+
+
+def test_the_shift_of_a_paid_day_off_has_no_turn() -> None:
+    """Zero turns with the hours, for the shift event alone; not on their own."""
+    assert ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=0).shifts == 0
+    with pytest.raises(InvalidInputError, match="turns"):
+        ShiftWorkEvent(_DAY, shifts=0)
+    with pytest.raises(InvalidInputError, match=">= 0"):
+        ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=-1)
+    with pytest.raises(InvalidInputError, match=">= 1"):
+        NightShiftEvent(_DAY, hours=Decimal(8), shifts=0)

@@ -92,27 +92,46 @@ def _earnings(settled: ExtraMonthSettlement) -> list[ExtraMonthEarning]:
     return [i for i in settled.items if isinstance(i, ExtraMonthEarning)]
 
 
-def test_each_extra_month_pays_its_ratei_of_its_own_chain() -> None:
+@pytest.mark.parametrize(
+    ("thirteenth_months", "chains", "first", "second"),
+    [
+        pytest.param(
+            1,
+            (_CHAIN, replace(_CHAIN, base=_D(2400))),
+            _D("115.00"),
+            _D("645.00"),
+            id="own-chain",
+        ),
+        # Six twelfths of base, seniority and EDR: 690.00, as month 13 or 14.
+        pytest.param(6, (), _D("690.00"), _D("345.00"), id="whole-chain"),
+    ],
+)
+def test_each_extra_month_pays_its_ratei_of_its_own_chain(
+    thirteenth_months: int,
+    chains: tuple[MonthlyPayChain, ...],
+    first: Decimal,
+    second: Decimal,
+) -> None:
     """One twelfth of (1200 + 60 + 120) and three of (2400 + 60 + 120)."""
     settled = _settle(
         (
-            _accrual(ExtraMonthKind.THIRTEENTH, 1),
+            _accrual(ExtraMonthKind.THIRTEENTH, thirteenth_months),
             _accrual(ExtraMonthKind.FOURTEENTH, 3),
         ),
-        chains=(_CHAIN, replace(_CHAIN, base=_D(2400))),
+        chains=chains,
     )
 
     assert [(i.month_number, i.amount) for i in _earnings(settled)] == [
-        (13, _D("115.00")),
-        (14, _D("645.00")),
+        (13, first),
+        (14, second),
     ]
     assert [i.source for i in _earnings(settled)] == [
-        "ratei: 1/12",
+        f"ratei: {thirteenth_months}/12",
         "ratei: 3/12",
     ]
     assert [(e.amount, e.policy_decision_id) for e in settled.entries] == [
-        (_D("115.00"), "it/earning/extra_month"),
-        (_D("645.00"), "it/earning/extra_month"),
+        (first, "it/earning/extra_month"),
+        (second, "it/earning/extra_month"),
     ]
 
 

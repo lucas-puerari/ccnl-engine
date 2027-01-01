@@ -127,7 +127,7 @@ class TestWorkCalendar:
     @pytest.mark.parametrize("year", [1969, 10000])
     def test_year_outside_supported_range_raises(self, year: int) -> None:
         """The tax year must be between 1970 and 9999 inclusive."""
-        with pytest.raises(InvalidInputError) as raised:
+        with pytest.raises(InvalidInputError, match="1970") as raised:
             WorkCalendar(year=year)
         assert raised.value.field == "WorkCalendar.year"
         assert raised.value.feature == "calendar"

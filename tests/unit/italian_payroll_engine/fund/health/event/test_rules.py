@@ -128,9 +128,10 @@ def test_a_named_fund_and_its_group_are_left_to_the_event() -> None:
         _fund("fund_b", group="g1"),
         _fund("fund_c", employee=Decimal(2)),
         _fund("fund_d", group="g2"),
+        _fund("fund_e", default_paid=True),
     )
     left = less_event_funds(_ctx(_event("fund_a")), funds)
-    assert [f.code for f in left] == ["fund_c", "fund_d"]
+    assert [f.code for f in left] == ["fund_c", "fund_d", "fund_e"]
 
 
 def test_an_unnamed_event_beside_default_quotas_asks_for_the_name() -> None:

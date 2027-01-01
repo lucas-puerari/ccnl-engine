@@ -26,6 +26,9 @@ from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.rules import (
+    settlement_payment_date,
+)
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.run.models import PayrollRun
@@ -308,3 +311,15 @@ def test_fractional_extra_month_is_carried_to_payment() -> None:
         prepared = services.prepare_year(year(commercio_l4()), bundled_repository())
     extra = next(p for p in prepared.payments if p.run.run_kind.value == "fourteenth")
     assert extra.pay_fraction == Decimal("0.5")
+
+
+def test_extra_settlement_uses_extra_kind() -> None:
+    """Settlement dates are resolved separately for each extra-month kind."""
+    with patch(
+        _MODULE + "settlement_payment_date", wraps=settlement_payment_date
+    ) as settlement:
+        services.prepare_year(year(commercio_l4()), bundled_repository())
+    assert {call.args[1] for call in settlement.call_args_list} == {
+        "thirteenth",
+        "fourteenth",
+    }

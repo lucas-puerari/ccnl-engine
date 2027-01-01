@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -21,6 +22,7 @@ from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.settlement.valuation.services import (
+    _exit_hours_shares,
     _proportional_chain,
     _settlement_terms,
 )
@@ -32,6 +34,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 _D = Decimal
+_MODULE = "italian_payroll_engine.leave.settlement.valuation.services."
 _FIRST = date(2026, 6, 1)
 _CHANGE = date(2026, 6, 16)
 _FERIE = LeaveBucket.FERIE
@@ -247,3 +250,50 @@ def test_the_bank_premium_values_the_remaining_hours() -> None:
     assert _settlement_terms(ctx, leave, LeaveAccount((balance,))).premiums == {
         LeaveBucket.ROL: _D("0.25")
     }
+
+
+def test_known_lots_have_a_floor_of_their_own(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The floor of the known days is read again at the closing hours."""
+    floors = iter([{_FERIE: _D("1.5")}, {_FERIE: _D("1.2")}])
+    seen: list[tuple[object, ...]] = []
+    passed: list[tuple[tuple[object, ...], dict[str, object]]] = []
+
+    def floor(*args: object) -> dict[LeaveBucket, Decimal]:
+        seen.append(args)
+        return next(floors)
+
+    def shares(*args: object, **kwargs: object) -> dict[LeaveBucket, Decimal]:
+        passed.append((args, kwargs))
+        return {}
+
+    monkeypatch.setattr(_MODULE + "ferie_share", floor)
+    monkeypatch.setattr(_MODULE + "hours_shares", shares)
+    monkeypatch.setattr(_MODULE + "hours_changes", lambda _: True)
+    monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: _D("0.5"))
+    monkeypatch.setattr(_MODULE + "run_pay_share", lambda _: _D(0))
+    half = _FULL.scaled_for_part_time(_D("0.5"))
+    ctx = SimpleNamespace(
+        month_chains=MonthChains(half, _FULL, ((_FIRST, _FULL), (_CHANGE, half))),
+        request=None,
+        cp=SimpleNamespace(year=2026),
+        contract=SimpleNamespace(
+            tctx=SimpleNamespace(payment=date(2027, 1, 10)),
+        ),
+    )
+    account = LeaveAccount()
+    terms = cast("LeaveTerms", SimpleNamespace(period_hours="hours"))
+    assert _exit_hours_shares(cast("RunContext", ctx), terms, account, _D(1000)) == {
+        _FERIE: _D("1.5")
+    }
+    pays = [_D(2000), _D(1000)]
+    assert seen == [(account, _D(1000), _D(1000), pays)] * 2
+    assert passed == [
+        (
+            (account, 2026, _D("0.5"), "hours"),
+            {
+                "unknown_ferie_share": _D("1.5"),
+                "known_ferie_share": _D("1.2"),
+                "payment_year": 2027,
+            },
+        )
+    ]

@@ -155,7 +155,10 @@ def test_reinstatement_cannot_be_paid_twice_across_runs() -> None:
 
 @pytest.mark.parametrize("year_value", [1969, 9999])
 def test_year_outside_supported_range_is_rejected(year_value: int) -> None:
-    """The supported years run from 1970 through 9998."""
+    """The supported years run from 1970 through 9998.
+
+    A plan of 9999 could pay its December in 10000, which is not a date.
+    """
     with pytest.raises(InvalidInputError) as error:
         CompetenceYearPlan(year=year_value, employment=_EMPLOYMENT, employer=_EMPLOYER)
     assert error.value.field == "CompetenceYearPlan.year"

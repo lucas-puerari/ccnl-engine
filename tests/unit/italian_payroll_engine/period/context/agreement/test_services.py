@@ -178,6 +178,7 @@ def test_a_level_the_agreement_does_not_hold_is_refused() -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "employer", "message", "field", "feature"),
     [
+        # Pelli Assopellettieri: level 1 ended with 2023.
         pytest.param(
             "pelli-cuoio-industria-assopellettieri",
             "1",

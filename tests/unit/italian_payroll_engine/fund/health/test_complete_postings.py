@@ -439,7 +439,11 @@ def test_extra_run_posts_only_shares_owed_on_it(
     "unpaid_leave", [False, True], ids=["paid-month", "unpaid-leave"]
 )
 def test_unpaid_leave_suspends_the_shares_of_a_marked_fund(unpaid_leave: bool) -> None:
-    """A marked fund charges €10 + €1 + €2 only outside unpaid leave."""
+    """A marked fund charges €10 + €1 + €2 only outside unpaid leave.
+
+    Unpaid leave does not suspend a contribution by default: only a clause
+    expressly marked as suspended makes it vanish.
+    """
     held = BASE.model_copy(update={"suspended_in_unpaid_leave": True})
     ctx = _context((held,), stated=frozenset({held.code}))
     outcome = contractual_funds(ctx, unpaid_leave=unpaid_leave)

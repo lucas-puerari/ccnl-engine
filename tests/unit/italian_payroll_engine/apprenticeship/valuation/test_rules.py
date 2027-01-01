@@ -68,7 +68,10 @@ def _amount(value: str) -> TimeSeries:
 
 @pytest.mark.parametrize("sourced", [True, False])
 def test_unknown_valuation_noticed_when_it_changes_the_period(*, sourced: bool) -> None:
-    """At month 12, compare the selected track's pay without increments."""
+    """At month 12, compare the selected track's pay without increments.
+
+    A2 passes at 12 instead of 20 months when found fit.
+    """
     ctx = _context(12)
     ccnl = ctx.contract.ccnl
     track = _a2_track(ccnl)

@@ -71,6 +71,7 @@ def test_the_elements_are_a_sequence_of_elements_with_unique_codes() -> None:
         ),
         (42, "p", "p must be a tuple or a list of IndividualElement; got 42"),
         ((element, "superminimo"), "p[1]", None),
+        (element, "p", None),
     ):
         with pytest.raises(InvalidInputError) as caught:
             check_individual_elements(value, "p")

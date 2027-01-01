@@ -223,7 +223,8 @@ def test_paying_hours_different_from_every_timeline_ratio() -> None:
     ).scale == Decimal("1.75")
 
 
-def test_settlement_weights_service_days_before_termination() -> None:
+@pytest.mark.parametrize("common", [True, False], ids=["every-month", "one-kind"])
+def test_settlement_weights_service_days_before_termination(*, common: bool) -> None:
     """Twenty-nine half-time January days and fifteen full-time February days."""
     employment = replace(
         commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 2, 15))),
@@ -239,7 +240,8 @@ def test_settlement_weights_service_days_before_termination() -> None:
     suspended = frozenset({date(2026, 1, 1), date(2026, 1, 2)})
     planned = replace(
         plan_year(plan, WorkCalendar(year=2026), accrual_rule=rule),
-        kind_days={_THIRTEENTH.kind: suspended},
+        non_accruing=suspended if common else frozenset(),
+        kind_days={} if common else {_THIRTEENTH.kind: suspended},
     )
     settled = ExtraMonthAccrual.of(
         _THIRTEENTH,

@@ -260,7 +260,10 @@ def test_a_closed_window_keeps_the_earlier_promotion_for_seniority() -> None:
 def test_a_shift_worker_takes_the_average_premium_in_the_thirteenth(
     ccnl: str, level: str, stated_average: Decimal | None, code: str, expected: Decimal
 ) -> None:
-    """Chimici 3x7: 18% of 2,250.76 is 405.14; Unimatica uses the stated average."""
+    """Chimici 3x7: 18% of 2,250.76 is 405.14; Unimatica uses the stated average.
+
+    The elemento perequativo is out of the base of the premium.
+    """
     ctx = _leaver(
         ccnl,
         level,
