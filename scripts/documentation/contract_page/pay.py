@@ -73,6 +73,50 @@ def _common_elements(level: dict[str, Any], start: str) -> Decimal:
     )
 
 
+def _common_known(level: dict[str, Any], start: str) -> Decimal | None:
+    """Return contingenza and EDR of a level on a date, when all are known.
+
+    Returns:
+        Their sum; ``None`` when the level has none or one has no amount.
+    """
+    amounts = [
+        _at(item["monthly"]["periods"], start)
+        for item in level.get("fixed_allowances") or ()
+        if _COMMON.match(item["code"])
+    ]
+    known = [Decimal(amount) for amount in amounts if amount is not None]
+    if not known or len(known) < len(amounts):
+        return None
+    return sum(known, Decimal(0))
+
+
+def _totals(
+    levels: list[dict[str, Any]], tables: dict[str, Periods], at: str, last: str
+) -> dict[str, Decimal]:
+    """Return the minimum plus contingenza and EDR of every level on a date.
+
+    The table shows contingenza and EDR on its last date: a sum that used
+    another amount would not match what the row shows.
+
+    Args:
+        levels: The levels of the table.
+        tables: The minimums of each level.
+        at: ISO date of the sum.
+        last: ISO date of the column of contingenza and EDR.
+
+    Returns:
+        The sum by level code; empty when any level lacks a part of it.
+    """
+    totals: dict[str, Decimal] = {}
+    for level in levels:
+        minimum = _at(tables[level["code"]], at)
+        common = _common_known(level, at)
+        if minimum is None or common is None or common != _common_known(level, last):
+            return {}
+        totals[level["code"]] = Decimal(minimum) + common
+    return totals
+
+
 @dataclass(frozen=True)
 class _Contract:
     """What every table of a contract needs.
@@ -80,13 +124,13 @@ class _Contract:
     Attributes:
         name: Name of the contract, for the report form.
         version: Version of its rules, for the report form.
-        checked: ISO date of the last check of the data.
+        checked: ISO date of the last check of the data, ``None`` without one.
         levels: Its levels, in the order of the page.
     """
 
     name: str
     version: str
-    checked: str
+    checked: str | None
     levels: list[dict[str, Any]]
 
 
@@ -129,6 +173,7 @@ def _minimum_row(
     amounts: list[tuple[str, str | None]],
     *,
     fixed: bool,
+    total: Decimal | None,
 ) -> str:
     values = [value for _, value in amounts]
     cells = [
@@ -140,25 +185,35 @@ def _minimum_row(
     if fixed:
         common = _common_elements(level, amounts[-1][0])
         cells.append(euro(str(common)) if common else "-")
+    if total is not None:
+        cells.append(euro(str(total)))
     cells.append(_report_link(contract, level["code"], amounts))
     return f"| {' | '.join(cells)} |"
 
 
 def _minimum_table(contract: _Contract, tables: dict[str, Periods]) -> list[str]:
-    starts = _starts(tables.values(), contract.checked)
+    starts = _starts(tables.values(), contract.checked or "9999-12-31")
     levels = [level for level in contract.levels if tables.get(level["code"])]
     if not starts or not levels:
         return []
     fixed = any(_common_elements(level, starts[-1]) for level in levels)
+    current = _current(starts, contract.checked)
+    totals = (
+        _totals(levels, tables, current, starts[-1])
+        if fixed and current is not None
+        else {}
+    )
     header = ["Livello", *(f"Dal {day(start)}" for start in starts)]
-    header += ["Ultimo aumento"] if len(starts) > 1 else []
+    header += [f"Aumento dal {day(starts[-1])}"] if len(starts) > 1 else []
     header += ["Contingenza ed EDR"] if fixed else []
+    header += [f"Minimo più contingenza ed EDR dal {day(current)}"] if totals else []
     rows = [
         _minimum_row(
             contract,
             level,
             [(start, _at(tables[level["code"]], start)) for start in starts],
             fixed=fixed,
+            total=totals.get(level["code"]),
         )
         for level in levels
     ]
@@ -167,19 +222,43 @@ def _minimum_table(contract: _Contract, tables: dict[str, Periods]) -> list[str]
         f"|---|{'---:|' * (len(header) - 1)}---|",
         *rows,
         "",
-        *(
-            [
-                (
-                    "La paga base del mese è il minimo più contingenza ed EDR."
-                    " Sono due quote fisse in più: la contingenza e l'elemento"
-                    " distinto della retribuzione (EDR)."
-                ),
-                "",
-            ]
-            if fixed
-            else []
-        ),
+        *_table_notes(columns=len(starts), fixed=fixed),
     ]
+
+
+def _current(starts: list[str], checked: str | None) -> str | None:
+    """Return the start of the amounts in force at the last check.
+
+    Returns:
+        The latest start not after it; ``None`` without a check or such a start.
+    """
+    if checked is None:
+        return None
+    return max((start for start in starts if start <= checked), default=None)
+
+
+def _table_notes(*, columns: int, fixed: bool) -> list[str]:
+    """Return the sentences under a table of minimums.
+
+    Returns:
+        Which column applies, then what contingenza and EDR are.
+    """
+    notes = []
+    if columns > 1:
+        notes += [
+            "Vale la colonna «Dal …» con la data più recente già passata.",
+            "",
+        ]
+    if fixed:
+        notes += [
+            (
+                "La paga base del mese è il minimo più contingenza ed EDR."
+                " Sono due quote fisse in più: la contingenza e l'elemento"
+                " distinto della retribuzione (EDR)."
+            ),
+            "",
+        ]
+    return notes
 
 
 def _base_tables(levels: list[dict[str, Any]]) -> dict[str, Periods]:
@@ -222,7 +301,7 @@ def minimum_lines(data: dict[str, Any]) -> list[str]:
     contract = _Contract(
         name=data["meta"]["name"],
         version=(data.get("ruleset") or {}).get("version") or "-",
-        checked=reviews[-1].get("date") or "9999-12-31",
+        checked=reviews[-1].get("date"),
         levels=levels,
     )
     lines = [

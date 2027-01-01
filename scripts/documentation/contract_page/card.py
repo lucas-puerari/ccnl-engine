@@ -135,7 +135,7 @@ def card_page(data: dict[str, Any], ccnl_id: str) -> str:
         *_seniority(data["parameters"]),
         *monthly_lines(data["parameters"]),
         *leave_lines(data["work_rules"], checked),
-        *expiry_lines(meta),
+        *expiry_lines(meta, reviews[-1].get("date")),
         (
             "[Controlla la tua busta paga](../../demo/payslip.html) ·"
             " [Simula un anno](../../demo/simulator.html)"
