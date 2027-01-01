@@ -21,8 +21,10 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.inputs import (
+    ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
+    Permanent,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
@@ -41,6 +43,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from italian_payroll_engine.event.handlers import EventEffect
+    from italian_payroll_engine.inputs import FixedTerm
 
 WEEK = tuple(date(2026, 3, day) for day in range(2, 7))
 BORN = date(2025, 6, 1)
@@ -81,6 +84,9 @@ def context(
     level: str = "PROFESSIONISTI",
     category: WorkerCategory = WorkerCategory.IMPIEGATO,
     month: int = 3,
+    *,
+    contract: FixedTerm | None = None,
+    hours_worked: int | None = None,
 ) -> _EventHandlerCtx:
     """Return the opening context for an insured event, normally of the nurse.
 
@@ -94,6 +100,10 @@ def context(
         ccnl_id=ccnl_id,
         level_code=level,
         category=category,
+        contract_type=contract or Permanent(),
+        ordinary_hours_worked=(
+            None if hours_worked is None else ContributableHours(Decimal(hours_worked))
+        ),
         roles=frozenset({"infermiere"}) if ccnl_id == "sanita-aran" else frozenset(),
         employment_period=EmploymentPeriod(hired),
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
