@@ -10,14 +10,18 @@ leaves a notice that does not block the run.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.fund.health.default import policies
 from italian_payroll_engine.fund.health.default.policies import (
     BY_DEFAULT,
@@ -33,12 +37,68 @@ from italian_payroll_engine.fund.health.default.policies import (
     statement_notice,
     unknown_issue,
 )
+from italian_payroll_engine.fund.health.fixed_term.rules import IDLE_YEAR
+from italian_payroll_engine.fund.health.models import ContractualFund
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    NoPensionFund,
+    WorkPattern,
+)
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
-    import pytest
-
-    from italian_payroll_engine.fund.health.models import ContractualFund
     from italian_payroll_engine.period.context.services import RunContext
+
+_COMMERCIO = "commercio-confcommercio"
+_EDILIZIA = "edilizia-cooperative-ancpl"
+_TURISMO = "turismo-federalberghi"
+
+
+def _listed(ccnl: str, code: str) -> ContractualFund:
+    """Find the named fund in the agreement.
+
+    Returns:
+        The fund with its original terms.
+    """
+    return next(f for f in load_ccnl(ccnl).parameters.health_funds if f.code == code)
+
+
+def _request(
+    ccnl: str,
+    level: str,
+    *,
+    stated: frozenset[str] | None = None,
+    province: str | None = None,
+) -> PeriodCalculationRequest:
+    """State the employer's fund choice for a regular March run.
+
+    Returns:
+        The period request with the given work province, if known.
+    """
+    return PeriodCalculationRequest(
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 31),
+        ccnl_id=ccnl,
+        level_code=level,
+        employer=EmployerProfile(Headcount(20), contractual_funds=stated),
+        pension_fund=NoPensionFund(),
+        run=PayrollRun.regular(2026, 3),
+        work_province=province,
+    )
+
+
+def _build(request: PeriodCalculationRequest) -> RunContext:
+    """Resolve the contract, competence and proration for the request.
+
+    Returns:
+        The context without calculating a payslip.
+    """
+    return build_context(request, bundled_repository(), bundled_policies())
 
 
 def _fund(
@@ -233,9 +293,115 @@ def test_idle_notice_explains_the_employer_and_worker_shares() -> None:
     )
 
 
-def test_unknown_issue_names_each_fund() -> None:
-    """The missing-fact issue names the funds the employer must choose."""
-    funds = load_ccnl("commercio-confcommercio").parameters.health_funds
+def test_unknown_issue_blocks_the_fund_capability_and_names_each_choice() -> None:
+    """An unstated choice leaves the fund amounts incomplete and blocks the run."""
+    funds = load_ccnl(_COMMERCIO).parameters.health_funds
     selected = tuple(f for f in funds if f.code in {"ebt", "fondo_est"})
     issue = unknown_issue(selected)
+    assert issue.code == "contractual_funds_unknown"
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.capability == "contractual_funds"
+    assert issue.fact == "contractual_funds"
+    assert issue.cause is IssueCause.FACT
+    assert issue.blocks is True
     assert "the CCNL owes the funds ebt, fondo_est for this worker" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("levels", "provinces", "months", "stated", "told"),
+    [
+        pytest.param(None, None, (), None, True, id="all"),
+        pytest.param(("Q",), None, (), None, True, id="level"),
+        pytest.param(("4",), None, (), None, False, id="other-level"),
+        pytest.param(("Q",), ("IT-MI",), (), None, True, id="both"),
+        pytest.param(("Q",), ("IT-RM",), (), None, False, id="other-province"),
+        pytest.param(("4",), ("IT-MI",), (), None, False, id="province-only"),
+        pytest.param(("Q",), ("IT-MI",), (3,), None, True, id="due-in-march"),
+        pytest.param(("Q",), ("IT-MI",), (4,), None, False, id="due-in-april"),
+        pytest.param(("Q",), ("IT-MI",), (3,), frozenset(), False, id="declined"),
+    ],
+)
+def test_only_a_due_fund_that_covers_the_worker_prompts_for_a_statement(
+    levels: tuple[str, ...] | None,
+    provinces: tuple[str, ...] | None,
+    months: tuple[int, ...],
+    stated: frozenset[str] | None,
+    told: bool,
+) -> None:
+    """In March, a level Q worker in Milano is told only about a due fund."""
+    ctx = _build(_request(_COMMERCIO, "Q", province="IT-MI", stated=stated))
+    base = _listed(_COMMERCIO, "ascom_covelco")
+    fund = ContractualFund.model_validate(
+        base.model_dump()
+        | {"levels": levels, "provinces": provinces, "charged_in_months": months}
+    )
+    ccnl = ctx.contract.ccnl
+    parameters = ccnl.parameters.model_copy(update={"health_funds": (fund,)})
+    ctx = replace(
+        ctx,
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": parameters})
+        ),
+    )
+
+    notices = fund_notices(ctx, (), stated, ())
+
+    assert tuple(n.code for n in notices) == ((ON_STATEMENT,) if told else ())
+    if told:
+        (issue,) = notices
+        assert issue.fact == "contractual_funds"
+        assert issue.cause is IssueCause.FACT
+
+
+def test_a_stated_default_fund_does_not_prompt_in_the_run() -> None:
+    """An employer that names the national quota is not relying on the default."""
+    stated = frozenset({"quota_nazionale"})
+    ctx = _build(_request(_EDILIZIA, "2", stated=stated))
+    quota = _listed(_EDILIZIA, "quota_nazionale")
+
+    assert BY_DEFAULT not in {n.code for n in fund_notices(ctx, (quota,), stated, ())}
+
+
+def test_the_run_uses_the_work_province_to_decide_the_province_notice() -> None:
+    """Lazio is known, so the Sanimpresa notice must not ask for it."""
+    ctx = _build(_request(_COMMERCIO, "4", province="IT-RM"))
+    sanimpresa = _listed(_COMMERCIO, "sanimpresa")
+
+    assert PROVINCE_UNSTATED not in {
+        n.code for n in fund_notices(ctx, (sanimpresa,), None, ())
+    }
+
+
+def test_a_month_outside_the_work_pattern_prompts_about_the_worker_share() -> None:
+    """March is not worked: Fondo Est has a worker share but no pay to use."""
+    request = replace(
+        _request(_COMMERCIO, "4"), work_pattern=WorkPattern(months=frozenset({4}))
+    )
+    ctx = _build(request)
+    fondo_est = _listed(_COMMERCIO, "fondo_est")
+
+    assert IDLE_SHARE in {n.code for n in fund_notices(ctx, (fondo_est,), None, ())}
+
+
+@pytest.mark.parametrize(
+    ("stated", "told"),
+    [
+        pytest.param(frozenset({"fast"}), True, id="pays-fast"),
+        pytest.param(frozenset({"ebnt"}), False, id="does-not-pay-fast"),
+    ],
+)
+def test_only_fast_paid_by_the_employer_prompts_about_the_remaining_year(
+    stated: frozenset[str], told: bool
+) -> None:
+    """Turismo art. 163: the fixed term ending in March may owe April to December."""
+    end = date(2026, 3, 31)
+    request = replace(
+        _request(_TURISMO, "4", stated=stated),
+        contract_type=FixedTerm(term_ends_on=end),
+        employment_period=EmploymentPeriod(date(2025, 10, 1), end),
+        fund_opt_ins=frozenset({"fast"}),
+    )
+    ctx = _build(request)
+    funds = (_listed(_TURISMO, "fast"), _listed(_TURISMO, "ebnt"))
+
+    assert (IDLE_YEAR in {n.code for n in fund_notices(ctx, funds, stated, ())}) is told
