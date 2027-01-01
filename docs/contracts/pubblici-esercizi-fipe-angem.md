@@ -99,6 +99,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 28 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -297,14 +308,14 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 6: professionalizzante 24 mesi"
+    ??? note "Per il livello 6: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
         | 12 | 24 | 85% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3: professionalizzante 48 mesi"
+    ??? note "Per i livelli 2, 3: professionalizzante, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -313,7 +324,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 36 | 48 | 95% del livello finale |
         | 48 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 4: professionalizzante 42 mesi"
+    ??? note "Per il livello 4: professionalizzante, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |

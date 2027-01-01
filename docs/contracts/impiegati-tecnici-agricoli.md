@@ -59,6 +59,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -169,7 +180,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Contributi e imposte: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi ENPAIA (5 clausole) | 11. Aliquote, printed p. 8 | calcolata |
+    | Contributi ENPAIA (5 clausole) | p. 8 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -211,12 +222,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf), p. 35.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `eban_agrifondo_missing`: chiuso con una fonte
-    - `dual_apprenticeship_school_year`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/impiegati-tecnici-agricoli.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/impiegati-tecnici-agricoli.md): fonti, controlli e limiti.

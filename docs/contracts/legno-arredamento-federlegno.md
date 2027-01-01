@@ -36,7 +36,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -84,15 +84,26 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 29 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aumento dei minimi retributivi | Trattamento economico | non ancora calcolata |
-    | Aumento dei minimi tabellari | 2017 wage increase | non ancora calcolata |
+    | Aumento dei minimi tabellari | nel testo | non ancora calcolata |
     | Elemento di garanzia retributiva (2 clausole) | Art. 39.2 | non ancora calcolata |
     | Elemento perequativo | Art. 39 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 37 | non ancora calcolata |
-    | Minimi tabellari 2017 | 2017 wage tabella | non ancora calcolata |
+    | Minimi tabellari 2017 | nel testo | non ancora calcolata |
     | Minimo tabellare | Art. 112 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 112 | non ancora calcolata |
     | Minimo tabellare | Art. 22 | non ancora calcolata |
@@ -127,7 +138,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 33 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Anzianità pregressa degli apprendisti | General apprenticeship | non ancora calcolata |
+    | Anzianità pregressa degli apprendisti | nel testo | non ancora calcolata |
     | Apprendistato | Apprendistato, norma generale | calcolata |
     | Apprendistato | Art. 121 | non ancora calcolata |
     | Apprendistato (2 clausole) | Art. 122 | non ancora calcolata |
@@ -150,8 +161,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Mansioni superiori (2 clausole) | Art. 68 | calcolata |
     | Mansioni superiori | Art. 86 | calcolata |
     | Progressione dell'apprendista professionalizzante | Part VII | calcolata |
-    | Retribuzione apprendistato di alta formazione | Advanced apprenticeship | non ancora calcolata |
-    | Retribuzione apprendistato per qualifica | Qualification apprenticeship | non ancora calcolata |
+    | Retribuzione apprendistato di alta formazione | nel testo | non ancora calcolata |
+    | Retribuzione apprendistato per qualifica | nel testo | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -180,7 +191,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione per fermo breve | Art. 105 | non ancora calcolata |
     | Retribuzione per fermo breve | Art. 67 | non ancora calcolata |
     | Retribuzione per fermo breve | Art. 88 | non ancora calcolata |
-    | Soglia di flessibilità per straordinari | Art. 19 flexibility | non ancora calcolata |
+    | Soglia di flessibilità per straordinari | Art. 19 | non ancora calcolata |
     | Straordinario | Art. 18 | non ancora calcolata |
     | Straordinario | Art. 22 | non ancora calcolata |
     | Straordinario | Art. 27 | calcolata, lettura da confermare |
@@ -339,7 +350,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenuta per sanzione disciplinare | Art. 79 | non ancora calcolata |
     | Trattenuta per sanzione disciplinare | Art. 98 | non ancora calcolata |
     | Trattenuta sindacale dell’1% | Art. 5 | calcolata, lettura da confermare |
-    | Trattenuta sindacale mensile | Art. 5 union dues | non ancora calcolata |
+    | Trattenuta sindacale mensile | Art. 5 | non ancora calcolata |
     | Trattenute sindacali | Art. 5 | non ancora calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
@@ -351,7 +362,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 82 | calcolata |
     | Preavviso | Art. 85 | non ancora calcolata |
     | Preavviso | Art. 99 | calcolata |
-    | Preavviso apprendisti al livello attuale | General apprenticeship | non ancora calcolata |
+    | Preavviso apprendisti al livello attuale | nel testo | non ancora calcolata |
     | Premio di risultato e TFR | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 100 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 117 | non ancora calcolata |

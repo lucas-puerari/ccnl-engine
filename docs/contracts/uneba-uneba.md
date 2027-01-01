@@ -69,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 15 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -91,19 +102,9 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 37 clausole, 29 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato (12 clausole) | All. 4 | calcolata |
     | Apprendistato (9 clausole) | All. 4 percorso formativo | calcolata |
-    | Apprendistato (2 clausole) | All. 4 profile 1 e 4 | calcolata |
-    | Apprendistato | All. 4 profile 20 | calcolata |
-    | Apprendistato | All. 4 profiles 11-12 | calcolata |
-    | Apprendistato | All. 4 profiles 13-14 | calcolata |
-    | Apprendistato | All. 4 profiles 16-17 | calcolata |
-    | Apprendistato | All. 4 profiles 17-18 | calcolata |
-    | Apprendistato | All. 4 profiles 18-19 | calcolata |
-    | Apprendistato | All. 4 profiles 21-22 | calcolata |
-    | Apprendistato | All. 4 profiles 4-5 | calcolata |
-    | Apprendistato | All. 4 profiles 6-8 | calcolata |
-    | Apprendistato | All. 4 profiles 8-9 | calcolata |
-    | Apprendistato | All. 5 profile 7 | non cambia la busta paga |
+    | Apprendistato | All. 5 | non cambia la busta paga |
     | Apprendistato | Art. 21-22 | calcolata |
     | Apprendistato (3 clausole) | Art. 22 | calcolata |
     | Apprendistato (3 clausole) | Art. 22 | non cambia la busta paga |
@@ -170,7 +171,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti RLS | All. 3 | non cambia la busta paga |
     | Permessi sindacali retribuiti | All. 2 Art. 3-6 | non cambia la busta paga |
     | Permessi sindacali retribuiti | All. 2 art. 8 | non cambia la busta paga |
-    | Permessi sindacali retribuiti | All. 2 election Art. 6-11 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | All. 2, Art. 6-11 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 10 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 11 | calcolata |
     | Permesso retribuito per donazione | Art. 28-33 | non cambia la busta paga |
@@ -257,21 +258,21 @@ La data di scadenza non è nei dati di questa pagina.
         | 9 | 18 | 90% del livello finale |
         | 18 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 3, 3S, 2: standard 36"
+    ??? note "Per i livelli 3, 3S, 2: standard, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |
         | 18 | 36 | 90% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 4, 4S: standard 24"
+    ??? note "Per i livelli 4, 4S: standard, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 6, 5, 5S: standard 18"
+    ??? note "Per i livelli 6, 5, 5S: standard, 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 9 | 85% del livello finale |

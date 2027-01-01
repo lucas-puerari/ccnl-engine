@@ -104,6 +104,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 24 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -153,8 +164,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Categoria di inquadramento | Art. 24 bis | non cambia la busta paga |
     | Retribuzione di inserimento | Art. 24 categoria F PDF p. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Retribuzione di inserimento (2 clausole) | Art. 59 PDF p. 62 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Retribuzione di inserimento (2 clausole) | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
-    | Retribuzione di reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Retribuzione di inserimento (2 clausole) | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Retribuzione di reinserimento | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 12 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -162,7 +173,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Tredicesima (2 clausole) | Art. 47 | calcolata |
     | Tredicesima (2 clausole) | Art. 47 bis | calcolata |
     | Tredicesima | Art. 56(15) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
-    | Tredicesima | Arts. 47 e 47 bis | calcolata |
+    | Tredicesima | Artt. 47 e 47 bis | calcolata |
     | Una tantum | Art. 44 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126) | calcolata |
     | Una tantum | Art. 44 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Una tantum (4 clausole) | Nuovo art. 44, PDF p. 7 [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
@@ -171,7 +182,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 34 bis | calcolata |
-    | Banca ore | Arts. 33-34 | calcolata |
+    | Banca ore | Artt. 33-34 | calcolata |
     | Flessibilità oraria | Art. 30 PDF p. 11 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Flessibilità oraria | Art. 30 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
     | Flessibilità oraria (2 clausole) | Art. 30 bis | calcolata |
@@ -181,7 +192,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Orario di lavoro | Art. 27 bis | calcolata |
     | Pausa retribuita | Art. 31 | non cambia la busta paga |
     | Pausa retribuita | Art. 40 | non cambia la busta paga |
-    | Riposo compensativo per straordinari | Art. 29, last paragraph | calcolata |
+    | Riposo compensativo per straordinari | Art. 29 | calcolata |
     | Straordinario | Art. 27 | calcolata |
     | Straordinario | Art. 27 bis p. 31 | calcolata |
     | Straordinario | Art. 29 | calcolata |
@@ -207,8 +218,8 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Aspettativa non retribuita | Art. 60 PDF pp. 62-63 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Aspettativa non retribuita | Art. 62 PDF p. 64; Art. 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Art. 62 PDF p. 64; Arts. 68 e 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
-    | Aspettativa non retribuita | Arts. 67 e 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Art. 62 PDF p. 64; Artt. 68 e 69 bis PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Aspettativa non retribuita | Artt. 67 e 69 bis, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Assenze non retribuite | Art. 42; Art. 72 | calcolata |
     | Assenze non retribuite | Art. 72 | calcolata |
     | Congedo per vittime di violenza | Nuovo articolo, congedi donne vittime di violenza [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
@@ -222,7 +233,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 27 bis p. 31 | calcolata |
     | Permessi retribuiti | Art. 36 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 37 | calcolata |
-    | Permessi retribuiti | Arts. 34 e 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
+    | Permessi retribuiti | Artt. 34 e 37 PDF pp. 35-36 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) | calcolata |
     | Permessi sindacali retribuiti | Art. 10 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 11 | non cambia la busta paga |
     | Richiamo alle armi | Art. 74 | calcolata |
@@ -237,13 +248,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 49, legno ex impiegati | calcolata |
     | Malattia | Art. 49, legno ex operai | calcolata |
     | Malattia (2 clausole) | Art. 55, comma 13 | calcolata |
-    | Malattia dopo il reinserimento | New reinsertion article PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
+    | Malattia dopo il reinserimento | PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 51 | calcolata |
-    | Congedo di maternità | Art. 51, added paragraph [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
+    | Congedo di maternità | Art. 51 [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
     | Congedo matrimoniale | Art. 50 | non cambia la busta paga |
 
 ??? note "Indennità, trasferte e rimborsi: 15 clausole, 10 calcolate"
@@ -261,7 +272,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità per lavori pericolosi | Art. 80 | calcolata |
     | Rimborso per trasferimento | Art. 48 | non cambia la busta paga |
     | Rimborso per trasferimento | Art. 48 bis | non cambia la busta paga |
-    | Vitto e alloggio | Arts. 48 e 48 bis | non cambia la busta paga |
+    | Vitto e alloggio | Artt. 48 e 48 bis | non cambia la busta paga |
 
 ??? note "Part-time e contratti a termine: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

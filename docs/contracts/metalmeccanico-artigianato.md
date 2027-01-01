@@ -112,6 +112,17 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 12 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -120,10 +131,12 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Minimo tabellare | Art. 16 (EBNA 2026, p. 46) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Minimo tabellare | Art. 28 (EBNA 2026, p. 147) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Minimo tabellare | Art. 29 (EBNA 2026, p. 149) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Minimo tabellare (3 clausole) | Art. 29 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Minimo tabellare | Art. 30 point XI (EBNA 2026, p. 160) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Minimo tabellare | Art. 29, p. 150 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Minimo tabellare | Art. 29, p. 151 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Minimo tabellare | Art. 29, p. 152 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Minimo tabellare | Art. 30 punto XI (EBNA 2026, p. 160) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Minimo tabellare | Retribuzione tabellare | calcolata |
-    | Retribuzione a cottimo | Art. 30 point II (EBNA 2026, p. 157) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Retribuzione a cottimo | Art. 30 punto II (EBNA 2026, p. 157) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Retribuzione a cottimo | Art. 51 (EBNA 2026, p. 179) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Scatti e premi di anzianità: 14 clausole, 14 calcolate"
@@ -131,17 +144,17 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     |---|---|---|
     | Scatti di anzianità | Art. 25 (EBNA 2026, p. 128) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Scatti di anzianità | Art. 27 (EBNA 2026, p. 145) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Art. 27 point 19 bis (EBNA 2026, p. 145) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Art. 27 punto 19 bis (EBNA 2026, p. 145) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Scatti di anzianità | Art. 57 (EBNA 2026, p. 187) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Scatti di anzianità | Art. 57 (EBNA 2026, pp. 186-187) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 60 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
     | Scatti di anzianità | Art. 64 (EBNA 2026, p. 195) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Scatti di anzianità | Art. 64 (EBNA 2026, pp. 195-196) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Arts. 57 e 64 (EBNA 2026, pp. 186 e 195) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Arts. 57 e 70 (EBNA 2026, pp. 187 e 208) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Arts. 57, 70, 85 e 94 (EBNA 2026, pp. 186, 206, 226 e 236) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Arts. 70 e 77 (EBNA 2026, pp. 206-207) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Scatti di anzianità | Arts. 85 e 94 (EBNA 2026, pp. 225-237) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 57 e 64 (EBNA 2026, pp. 186 e 195) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 57 e 70 (EBNA 2026, pp. 187 e 208) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 57, 70, 85 e 94 (EBNA 2026, pp. 186, 206, 226 e 236) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 70 e 77 (EBNA 2026, pp. 206-207) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 85 e 94 (EBNA 2026, pp. 225-237) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Inquadramento e apprendistato: 25 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -150,28 +163,28 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Categoria di inquadramento | Art. 17 quater, 5th category (EBNA 2026, p. 95) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Categoria di inquadramento | Art. 26 (EBNA 2026, p. 131) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 26 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 26 point 3 (EBNA 2026, p. 132) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 26 point 9 (EBNA 2026, p. 133) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 26 points 3 e 5 (EBNA 2026, pp. 132-133) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 27 point 5 (EBNA 2026, pp. 137-138) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 27 point 7 (EBNA 2026, p. 139) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 27 point 8 (EBNA 2026, p. 140) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento (4 clausole) | Art. 27 point 9 (EBNA 2026, p. 141) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento (3 clausole) | Art. 27 point 9 (EBNA 2026, pp. 141-143) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Categoria di inquadramento | Art. 27 points 6 e 7 (EBNA 2026, pp. 138-140) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 26 punti 3 e 5 (EBNA 2026, pp. 132-133) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 26 punto 3 (EBNA 2026, p. 132) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 26 punto 9 (EBNA 2026, p. 133) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 27 punti 6 e 7 (EBNA 2026, pp. 138-140) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 27 punto 5 (EBNA 2026, pp. 137-138) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 27 punto 7 (EBNA 2026, p. 139) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Art. 27 punto 8 (EBNA 2026, p. 140) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento (4 clausole) | Art. 27 punto 9 (EBNA 2026, p. 141) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento (3 clausole) | Art. 27 punto 9 (EBNA 2026, pp. 141-143) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 32 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
-    | Categoria di inquadramento | Arts. 17 bis, 17 ter e 17 quater (EBNA 2026, pp. 75, 91 e 103) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Formazione retribuita | Art. 27 point 11 (EBNA 2026, p. 143) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Categoria di inquadramento | Artt. 17 bis, 17 ter e 17 quater (EBNA 2026, pp. 75, 91 e 103) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Formazione retribuita | Art. 27 punto 11 (EBNA 2026, p. 143) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Formazione retribuita | Art. 48 (EBNA 2026, p. 178) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Formazione retribuita | Art. 5 (EBNA 2026, p. 33) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Tredicesima | Art. 27 point 16 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Tredicesima | Art. 27 punto 16 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Tredicesima (3 clausole) | Art. 29 bis (EBNA 2026, p. 155) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Tredicesima | Art. 29 ter (EBNA 2026, p. 155) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Tredicesima | Arts. 29 ter e 65 (EBNA 2026, pp. 155 e 200) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Tredicesima | Artt. 29 ter e 65 (EBNA 2026, pp. 155 e 200) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Orario, straordinari e turni: 21 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -200,27 +213,27 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Domeniche e festività | Art. 18 bis (EBNA 2026, pp. 109-110) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Domeniche e festività | Art. 18 bis d) (EBNA 2026, p. 109) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Domeniche e festività | Art. 22 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
-    | Domeniche e festività (2 clausole) | Arts. 18 bis e 22 (EBNA 2026, pp. 110 e 118) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Domeniche e festività (2 clausole) | Arts. 18 bis e 22 (EBNA 2026, pp. 110 e 119) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Domeniche e festività (2 clausole) | Artt. 18 bis e 22 (EBNA 2026, pp. 110 e 118) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Domeniche e festività (2 clausole) | Artt. 18 bis e 22 (EBNA 2026, pp. 110 e 119) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Ferie, permessi e congedi: 36 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assenze non retribuite | Allegato 1 point 2 (EBNA 2026, p. 255) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Assenze non retribuite | Allegato 1 point 3 (EBNA 2026, p. 255) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Assenze non retribuite | Allegato 2 point 2.1.18 (EBNA 2026, p. 264) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Assenze non retribuite | Art. 30 point VIII (EBNA 2026, p. 159) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Assenze non retribuite | Allegato 1 punto 2 (EBNA 2026, p. 255) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Assenze non retribuite | Allegato 1 punto 3 (EBNA 2026, p. 255) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Assenze non retribuite | Allegato 2 punto 2.1.18 (EBNA 2026, p. 264) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Assenze non retribuite | Art. 30 punto VIII (EBNA 2026, p. 159) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Assenze non retribuite | Art. 34 (EBNA 2026, p. 169) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Assenze non retribuite (2 clausole) | Art. 37 (EBNA 2026, p. 171) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Assenze non retribuite | Art. 46 (EBNA 2026, p. 176) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Assenze non retribuite | Art. 58 (EBNA 2026, p. 190) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Assenze non retribuite | Arts. 23 bis e 23 ter (EBNA 2026, p. 121) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Assenze non retribuite | Artt. 23 bis e 23 ter (EBNA 2026, p. 121) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Ferie (2 clausole) | Art. 18 ter (EBNA 2026, p. 110) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Ferie (4 clausole) | Art. 18 ter (EBNA 2026, p. 111) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Ferie (2 clausole) | Art. 18 ter (EBNA 2026, p. 112) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Ferie | Art. 18 ter (EBNA 2026, pp. 110-111) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Ferie | Art. 27 point 15 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Permessi retribuiti | Allegato 2 point 2.2.3 (EBNA 2026, p. 265) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Ferie | Art. 27 punto 15 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Permessi retribuiti | Allegato 2 punto 2.2.3 (EBNA 2026, p. 265) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Permessi retribuiti | Art. 10 (EBNA 2026, p. 36) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Permessi retribuiti | Art. 18 (EBNA 2026, p. 107) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 18 (EBNA 2026, p. 108) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
@@ -233,8 +246,8 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Permessi retribuiti | Art. 52 (EBNA 2026, p. 179) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Permessi retribuiti | Art. 55 (EBNA 2026, p. 180) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Permessi retribuiti | Art. 83 (EBNA 2026, p. 224) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Permessi retribuiti | Arts. 30 point VIII e 30 bis (EBNA 2026, pp. 159-160 e 163) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Permessi retribuiti | Arts. 9 e 9 bis (EBNA 2026, p. 36) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Permessi retribuiti | Artt. 30 punto VIII e 30 bis (EBNA 2026, pp. 159-160 e 163) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Permessi retribuiti | Artt. 9 e 9 bis (EBNA 2026, p. 36) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Malattia e infortunio: 13 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -243,13 +256,13 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Infortunio sul lavoro | Art. 73 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
     | Infortunio sul lavoro | Art. 86 (EBNA 2026, p. 230) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Malattia | Art. 18 bis (EBNA 2026, p. 109) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Malattia | Art. 27 point 17 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Malattia | Art. 27 point 4 (EBNA 2026, p. 137) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Malattia | Art. 27 punto 17 (EBNA 2026, p. 144) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Malattia | Art. 27 punto 4 (EBNA 2026, p. 137) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Malattia | Art. 58 (EBNA 2026, p. 189) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Malattia | Art. 58 (EBNA 2026, p. 190) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Malattia (2 clausole) | Art. 65 (EBNA 2026, p. 199) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Malattia | Art. 65 (EBNA 2026, p. 200) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Malattia | Arts. 86 e 97 (EBNA 2026, pp. 230 e 239) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Malattia | Artt. 86 e 97 (EBNA 2026, pp. 230 e 239) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -263,18 +276,18 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Indennità di cassa | Art. 90 (EBNA 2026, p. 232) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Indennità di funzione (2 clausole) | Art. 22 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
     | Indennità di funzione | Art. 29 (EBNA 2026, p. 152) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di funzione | Arts. 18 e 22 (EBNA 2026, pp. 107 e 120) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di funzione | Artt. 18 e 22 (EBNA 2026, pp. 107 e 120) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Indennità di trasferta | Art. 30 (EBNA 2026, p. 156) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Indennità di trasferta | Art. 30 bis (EBNA 2026, pp. 162-164) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Art. 30 point I (EBNA 2026, p. 155) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Art. 30 point I (EBNA 2026, p. 156) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Art. 30 point V (EBNA 2026, p. 158) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Art. 30 point XI (EBNA 2026, p. 161) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Art. 30 point XII (EBNA 2026, p. 161) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Indennità di trasferta | Arts. 18 ter, 30 e 30 bis (EBNA 2026, pp. 112, 157, 159-160 e 165) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Indennità di trasferta | Arts. 30 e 30 bis (EBNA 2026, pp. 155 e 162) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Tempo di viaggio | Art. 30 bis point 3 (EBNA 2026, p. 165) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Tempo di viaggio | Art. 30 point III (EBNA 2026, p. 157) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Art. 30 punto I (EBNA 2026, p. 155) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Art. 30 punto I (EBNA 2026, p. 156) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Art. 30 punto V (EBNA 2026, p. 158) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Art. 30 punto XI (EBNA 2026, p. 161) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Art. 30 punto XII (EBNA 2026, p. 161) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Indennità di trasferta | Artt. 18 ter, 30 e 30 bis (EBNA 2026, pp. 112, 157, 159-160 e 165) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Indennità di trasferta | Artt. 30 e 30 bis (EBNA 2026, pp. 155 e 162) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Tempo di viaggio | Art. 30 bis punto 3 (EBNA 2026, p. 165) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Tempo di viaggio | Art. 30 punto III (EBNA 2026, p. 157) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Part-time e contratti a termine: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -286,16 +299,16 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? note "Fondi, previdenza e welfare: 20 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Enti bilaterali | Accords del 10 dicembre 2015, art. 6, e 7 febbraio 2018, point 6 (EBNA 2026, pp. 355 e 360) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 point 3 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 point 3 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 point 5 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 punto 3 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 punto 3 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Enti bilaterali | Allegato 11, accordo del 2 settembre 2022 punto 5 (EBNA 2026, p. 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Enti bilaterali (2 clausole) | Art. 11 (EBNA 2026, p. 41) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Enti bilaterali | Art. 11 (EBNA 2026, pp. 37 e 42) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Enti bilaterali | Art. 11 [↗](https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf) | calcolata |
     | Enti bilaterali | Art. 11 e Allegato 11 (EBNA 2026, pp. 41 e 366) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Enti bilaterali | Art. 11 e accordo del 7 febbraio 2018, point 3 (EBNA 2026, pp. 41 e 360) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Enti bilaterali | Art. 11 point 12 e accordo del 7 febbraio 2018, point 1 (EBNA 2026, pp. 40 e 359) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Enti bilaterali | Art. 11 e accordo del 7 febbraio 2018, punto 3 (EBNA 2026, pp. 41 e 360) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Enti bilaterali | Art. 11 punto 12 e accordo del 7 febbraio 2018, punto 1 (EBNA 2026, pp. 40 e 359) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
+    | Enti bilaterali | art. 6, pp. 355 e 360 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Fondo pensione (2 clausole) | Allegato 9 (EBNA 2026, p. 341) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Fondo pensione (3 clausole) | Art. 42 (EBNA 2026, p. 173) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Fondo sanitario (2 clausole) | Art. 12 (EBNA 2026, p. 42) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
@@ -305,31 +318,31 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta sindacale | Arts. 8 e 8 bis (EBNA 2026, p. 35) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Trattenuta sindacale | Artt. 8 e 8 bis (EBNA 2026, p. 35) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Trattenute disciplinari | Art. 23 bis (EBNA 2026, p. 121) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Trattenute disciplinari | Arts. 34 e 35 (EBNA 2026, p. 169) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Trattenute disciplinari | Arts. 36 e 53 bis (EBNA 2026, pp. 171 e 180) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Trattenute disciplinari | Artt. 34 e 35 (EBNA 2026, p. 169) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Trattenute disciplinari | Artt. 36 e 53 bis (EBNA 2026, pp. 171 e 180) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 18 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 27 point 19 (EBNA 2026, p. 145) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Art. 27 punto 19 (EBNA 2026, p. 145) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Preavviso | Art. 36 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Preavviso | Art. 40 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Preavviso | Art. 62 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Preavviso (2 clausole) | Art. 67 [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Preavviso | Art. 81 (EBNA 2026, p. 223) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 58, 65, 78 e 97 (EBNA 2026, pp. 189, 200, 220 e 240) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 62 e 67 (EBNA 2026, pp. 192 e 202) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 67, 80 e 99 (EBNA 2026, pp. 202, 223 e 243) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 67, 80, 81 e 99 (EBNA 2026, pp. 202, 222-223 e 242-243) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 75 e 80 (EBNA 2026, pp. 212 e 222) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
-    | Preavviso | Arts. 91 e 99 (EBNA 2026, pp. 232 e 242) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 58, 65, 78 e 97 (EBNA 2026, pp. 189, 200, 220 e 240) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 62 e 67 (EBNA 2026, pp. 192 e 202) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 67, 80 e 99 (EBNA 2026, pp. 202, 223 e 243) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 67, 80, 81 e 99 (EBNA 2026, pp. 202, 222-223 e 242-243) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 75 e 80 (EBNA 2026, pp. 212 e 222) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Preavviso | Artt. 91 e 99 (EBNA 2026, pp. 232 e 242) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 41 (EBNA 2026, p. 173) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 63 (EBNA 2026, p. 194) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 63 (EBNA 2026, p. 194) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 68 (EBNA 2026, p. 203) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
-    | Trattamento di fine rapporto | Arts. 63 e 68 (EBNA 2026, pp. 194 e 203) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
+    | Trattamento di fine rapporto | Artt. 63 e 68 (EBNA 2026, pp. 194 e 203) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

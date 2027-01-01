@@ -74,15 +74,26 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 29 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Interessi per ritardo della retribuzione | Art. 20 c. 2 | non cambia la busta paga |
     | Minimo tabellare | Art. 11 c. 5 | calcolata |
     | Minimo tabellare | Art. 17 c. 3 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf) | calcolata |
-    | Minimo tabellare | Art. 17 c. 3 e minimum tabella p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
     | Minimo tabellare | Art. 17 c. 3, PDF p. 15 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf) | calcolata |
     | Minimo tabellare | Art. 17 minimi per livello dal 1 gennaio 2026 e 1 aprile 2027 | calcolata |
+    | Minimo tabellare | Art. 17, p. 1 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf) | calcolata |
     | Minimo tabellare | Art. 18 | calcolata |
     | Minimo tabellare | Art. 19 c. 2 | calcolata |
     | Minimo tabellare | Art. 20 cc. 6-10 | calcolata |
@@ -172,7 +183,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Aspettativa non retribuita | Art. 64, PDF p. 94 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012) | calcolata |
     | Congedo per violenza domestica | Art. 34 c. 5-quater | non cambia la busta paga |
-    | Congedo per violenza domestica | Initiatives for victims of gender violence | non cambia la busta paga |
+    | Congedo per violenza domestica | nel testo | non cambia la busta paga |
     | Ferie | Art. 16 c. 1 | calcolata |
     | Ferie | Art. 16 c. 2 | calcolata |
     | Ferie | Art. 16 c. 3 | calcolata |
@@ -300,12 +311,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf), p. 1.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `q_allowance_2023_unverified`: chiuso con una fonte
-    - `sickness_pay_bands`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md): fonti, controlli e limiti.

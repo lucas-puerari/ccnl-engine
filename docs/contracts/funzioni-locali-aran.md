@@ -26,7 +26,7 @@ Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -65,6 +65,17 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 11 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -153,9 +164,9 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Aspettativa non retribuita | Art. 51(2) | calcolata |
     | Aspettativa non retribuita | Art. 51(3) | calcolata |
     | Congedo per servizio militare | Art. 53(2) | non ancora calcolata |
-    | Ferie | 2025-2027 Art. 30(2), PDF p. 39; previously 2022-2024 Art. 28(2), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Ferie | 2025-2027 Art. 30(3), PDF p. 39; previously 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Ferie | 2025-2027 Art. 30(5), PDF p. 40; previously 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(2), PDF p. 39; prima 2022-2024 Art. 28(2), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(3), PDF p. 39; prima 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | 2025-2027 Art. 30(5), PDF p. 40; prima 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 22(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
@@ -184,9 +195,9 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     |---|---|---|
     | Infortunio sul lavoro | 2022-2024 Art. 29(1), (4), PDF p. 41 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | 2022-2024 Art. 36(17), PDF p. 52 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
-    | Malattia | 2025-2027 Art. 28(1), (3), PDF p. 36; previously 2022-2024 Art. 30(1), (3), PDF p. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Malattia | 2025-2027 Art. 32(3)(b), PDF p. 43; previously 2022-2024 Art. 33(3)(b), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Malattia | 2025-2027 Art. 32(6), PDF p. 43; previously 2022-2024 Art. 33(6), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 28(1), (3), PDF p. 36; prima 2022-2024 Art. 30(1), (3), PDF p. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 32(3)(b), PDF p. 43; prima 2022-2024 Art. 33(3)(b), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Malattia | 2025-2027 Art. 32(6), PDF p. 43; prima 2022-2024 Art. 33(6), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Malattia | Art. 21(4-5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Malattia | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | Art. 36(11)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -201,7 +212,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     |---|---|---|
     | Congedo di maternità | Art. 35(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Congedo di maternità | Art. 55(9-bis)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Congedo parentale | 2025-2027 Art. 29(7), PDF p. 38; previously 2022-2024 Art. 35(8), PDF p. 50 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Congedo parentale | 2025-2027 Art. 29(7), PDF p. 38; prima 2022-2024 Art. 35(8), PDF p. 50 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Congedo parentale | Art. 29(2 bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Congedo parentale | Art. 35(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Congedo parentale | Art. 35(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -285,11 +296,6 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL comparto Funzioni locali 2025-2027, sottoscritto il 28 ottobre 2026](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf), p. 55.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `renewal_2025_2027_missing`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/funzioni-locali-aran.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/funzioni-locali-aran.md): fonti, controlli e limiti.

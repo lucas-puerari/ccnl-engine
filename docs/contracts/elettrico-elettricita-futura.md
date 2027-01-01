@@ -91,6 +91,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 31 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -98,8 +109,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Elementi retributivi fissi | Art. 22 | non ancora calcolata |
     | Elementi retributivi fissi | Art. 38 | calcolata, lettura da confermare |
     | Elementi retributivi fissi (2 clausole) | Art. 38 | non ancora calcolata |
-    | Elementi retributivi fissi (2 clausole) | Arts.34-38 | non ancora calcolata |
-    | Elemento perequativo | Art.38 protocol | non ancora calcolata |
+    | Elementi retributivi fissi (2 clausole) | Artt.34-38 | non ancora calcolata |
+    | Elemento perequativo | Art.38 | non ancora calcolata |
     | Elemento perequativo (2 clausole) | Art.44 bis | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 14 | non ancora calcolata |
     | Minimo tabellare | Art. 16 | non ancora calcolata |
@@ -109,9 +120,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (2 clausole) | Art. 38 | non ancora calcolata |
     | Minimo tabellare (5 clausole) | Art.15 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art.38 tabella | non ancora calcolata |
-    | Minimo tabellare | Arts.12 bis-14 | non ancora calcolata |
-    | Minimo tabellare | Arts.14-15 | non ancora calcolata |
-    | Minimo tabellare | Arts.34-38 | non ancora calcolata |
+    | Minimo tabellare | Artt.12 bis-14 | non ancora calcolata |
+    | Minimo tabellare | Artt.14-15 | non ancora calcolata |
+    | Minimo tabellare | Artt.34-38 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -119,8 +130,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Art. 16 | non ancora calcolata |
     | Scatti di anzianità | Art. 39 | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 39 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Arts.38-39 | non ancora calcolata |
-    | Scatti di anzianità | Arts.39-41 | non ancora calcolata |
+    | Scatti di anzianità | Artt.38-39 | non ancora calcolata |
+    | Scatti di anzianità | Artt.39-41 | non ancora calcolata |
 
 ??? note "Inquadramento e apprendistato: 13 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -152,7 +163,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di turno (7 clausole) | Art. 29 | non ancora calcolata |
     | Indennità di turno | Art.27 | non ancora calcolata |
     | Lavoro notturno (3 clausole) | Art. 28 | calcolata, lettura da confermare |
-    | Lavoro notturno | Arts.27-28 | non ancora calcolata |
+    | Lavoro notturno | Artt.27-28 | non ancora calcolata |
     | Orario di lavoro | Art.27 | non ancora calcolata |
     | Reperibilità | Accordo sciopero art.2 | non ancora calcolata |
     | Reperibilità (7 clausole) | Art. 30 | non ancora calcolata |
@@ -175,15 +186,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 29 | non ancora calcolata |
     | Domeniche e festività | Art.27 | non ancora calcolata |
     | Domeniche e festività | Art.28 | non ancora calcolata |
-    | Domeniche e festività | Arts.27-28 | non ancora calcolata |
-    | Domeniche e festività | Arts.28-30 | non ancora calcolata |
+    | Domeniche e festività | Artt.27-28 | non ancora calcolata |
+    | Domeniche e festività | Artt.28-30 | non ancora calcolata |
     | Retribuzione delle festività (2 clausole) | Art.27 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 39 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita (2 clausole) | Art. 32 | non ancora calcolata |
-    | Cessione solidale di ferie e permessi | Arts.48-49 | non ancora calcolata |
+    | Cessione solidale di ferie e permessi | Artt.48-49 | non ancora calcolata |
     | Ferie | Art. 15 | non ancora calcolata |
     | Ferie | Art. 16 | non ancora calcolata |
     | Ferie | Art. 31 | calcolata, lettura da confermare |
@@ -202,7 +213,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art.49 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art.50 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art.8 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Arts.30-33 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Artt.30-33 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 16 | non ancora calcolata |
     | Permessi sindacali retribuiti (2 clausole) | Art. 8 | non ancora calcolata |
 
@@ -210,7 +221,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 21 | non ancora calcolata |
-    | Infortunio sul lavoro | Arts.50-51 | non ancora calcolata |
+    | Infortunio sul lavoro | Artt.50-51 | non ancora calcolata |
     | Malattia | Art. 15 | non ancora calcolata |
     | Malattia | Art. 16 | non ancora calcolata |
     | Malattia | Art. 17 | non ancora calcolata |
@@ -245,18 +256,18 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assicurazione sulla vita | Art.51 | non ancora calcolata |
-    | Assicurazione sulla vita | Arts.50-51 | non ancora calcolata |
+    | Assicurazione sulla vita | Artt.50-51 | non ancora calcolata |
     | Assicurazione sulla vita | Lettera polizza 2017 | non ancora calcolata |
     | Contributi alla previdenza complementare | Art. 38 | calcolata |
     | Contributi alla previdenza complementare | Art. 39 | calcolata |
-    | Contributi alla previdenza complementare | Art.38 protocol | non ancora calcolata |
+    | Contributi alla previdenza complementare | Art.38 | non ancora calcolata |
     | Contributi alla previdenza complementare (3 clausole) | Art.46 | calcolata |
     | Contributi alla previdenza complementare (4 clausole) | Art.46 | non ancora calcolata |
-    | Contributi alla previdenza complementare | Arts.39-41 | non ancora calcolata |
+    | Contributi alla previdenza complementare | Artt.39-41 | non ancora calcolata |
     | Contributo sanitario | Art. 38 | non ancora calcolata |
-    | Contributo sanitario | Art.38 protocol | non ancora calcolata |
+    | Contributo sanitario | Art.38 | non ancora calcolata |
     | Contributo sanitario | Art.47 | non ancora calcolata |
-    | Contributo sanitario | Arts.47-48 | non ancora calcolata |
+    | Contributo sanitario | Artt.47-48 | non ancora calcolata |
     | Contributo sanitario | Lettera sanità 2017 | non ancora calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
@@ -280,7 +291,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 26 | non ancora calcolata |
     | Preavviso | Art.15 | non ancora calcolata |
     | Preavviso (2 clausole) | Art.50 | non ancora calcolata |
-    | Preavviso | Arts.12 bis-14 | non ancora calcolata |
+    | Preavviso | Artt.12 bis-14 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 26 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 45 | non ancora calcolata |
     | Trattamento di fine rapporto | Art.45 | non ancora calcolata |

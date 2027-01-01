@@ -31,7 +31,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -73,6 +73,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 42 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -211,14 +222,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 18m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 18 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
         | 6 | 12 | 85% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 24m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 80% del livello finale |
@@ -226,7 +237,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
         | 12 | 18 | 90% del livello finale |
         | 18 | fine | 95% del livello finale |
 
-    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 36m"
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 75% del livello finale |
@@ -240,11 +251,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `level_9_seniority_zero`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/trasporto-aereo-assaeroporti.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.

@@ -32,7 +32,7 @@ Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -69,6 +69,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -290,11 +301,6 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (ARAN)](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 67; [CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 66.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `ctps_rates_proxy`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/funzioni-centrali-aran.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/funzioni-centrali-aran.md): fonti, controlli e limiti.

@@ -79,21 +79,32 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 15 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento economico di garanzia | Sez. IV Tit. IV art. 3, p. 132 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Interessi per ritardo della paga | Sez. IV Tit. IV art. 4, p. 133 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
-    | Minimo tabellare | Sez. IV Tit. II art. 1 point 1.2, p. 68 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Minimo tabellare | Sez. IV Tit. IV art. 5, tabella of p. 149 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Minimo tabellare | Sez. IV Tit. II art. 1 punto 1.2, p. 68 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Minimo tabellare | Sez. IV Tit. IV art. 5, p. 149 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Retribuzione a cottimo | Sez. IV Tit. III art. 10, p. 124; Tit. I art. 7, p. 57 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Retribuzione a cottimo | Sez. IV Tit. III art. 7, p. 121 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 point 15, p. 130 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 point 21, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 point 22, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 points 12 e 18, pp. 130-131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 points 19-20, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 points 2-4 e 17, pp. 128-131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punti 12 e 18, pp. 130-131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punti 19-20, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punti 2-4 e 17, pp. 128-131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punto 15, p. 130 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punto 21, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Retribuzione a cottimo | Sez. IV Tit. IV art. 2 punto 22, p. 131 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Retribuzione a cottimo | Sez. IV Tit. IV art. 7, p. 135 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Retribuzione a cottimo | Sez. IV Tit. VI art. 1, p. 156, art. 2, p. 160 e art. 4, p. 162 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Retribuzione minima | Sez. IV Tit. II art. 6, p. 75 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
@@ -101,17 +112,17 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Apprenticeship Allegato art. 13, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Scatti di anzianità | Sez. IV Tit. IV art. 6, p. 134 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Scatti di anzianità | art. 13, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
 
 ??? note "Inquadramento e apprendistato: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato | Apprenticeship Allegato art. 11, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Apprendistato | Apprenticeship Allegato art. 13, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Apprendistato | Apprenticeship Allegato art. 8, p. 226 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Apprendistato (2 clausole) | Apprenticeship Allegato of the first level, art. 7, p. 231 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Apprendistato | Apprenticeship Allegato, pp. 229-230 e 234 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Apprendistato | art. 11, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Apprendistato | art. 13, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Apprendistato (2 clausole) | art. 7, p. 231 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Apprendistato | art. 8, p. 226 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Apprendistato | pp. 229-230 e 234 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Formazione professionale | Sez. IV Tit. VI art. 7, p. 166 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Mansioni superiori | Sez. IV Tit. II art. 3, p. 74 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
 
@@ -123,20 +134,20 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? note "Orario, straordinari e turni: 19 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Sez. IV Tit. III art. 7 row b), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Lavoro notturno | Sez. IV Tit. III art. 7 riga b), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Orario di lavoro | Sez. IV Tit. III art. 5, pp. 112-113 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Reperibilità (2 clausole) | Sez. IV Tit. III art. 6, p. 119 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Reperibilità | Sez. IV Tit. III art. 6, pp. 118-119 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Straordinario | Sez. IV Tit. II art. 6, p. 75 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Straordinario | Sez. IV Tit. III art. 7 Banca ore, p. 122 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Straordinario | Sez. IV Tit. III art. 7 row a), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Straordinario | Sez. IV Tit. III art. 7 row g), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Straordinario (2 clausole) | Sez. IV Tit. III art. 7 rows f) e m), pp. 120-121 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Straordinario | Sez. IV Tit. III art. 7 riga a), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Straordinario | Sez. IV Tit. III art. 7 riga g), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Straordinario (2 clausole) | Sez. IV Tit. III art. 7 righe f) e m), pp. 120-121 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Straordinario | Sez. IV Tit. III art. 7, p. 121 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Straordinario | Sez. IV Tit. III art. 7, p. 122 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Turni in acciaieria | Sez. IV Tit. II art. 7 point 1.A, p. 76 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Turni in acciaieria | Sez. IV Tit. II art. 7 point 1.B, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Turni in acciaieria | Sez. IV Tit. II art. 7 point 2, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Turni in acciaieria | Sez. IV Tit. II art. 7 punto 1.A, p. 76 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Turni in acciaieria | Sez. IV Tit. II art. 7 punto 1.B, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Turni in acciaieria | Sez. IV Tit. II art. 7 punto 2, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Turni in acciaieria | Sez. IV Tit. II art. 8, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Turni in acciaieria | Sez. IV Tit. II art. 9, p. 77 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Turni in acciaieria | Sez. IV Tit. III art. 5, p. 112 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
@@ -145,8 +156,8 @@ Il contratto indica come scadenza il 30 giugno 2028.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Sez. IV Tit. III art. 9, pp. 123-124 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Lavoro domenicale | Sez. IV Tit. III art. 7 rows d) e i), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Lavoro festivo | Sez. IV Tit. III art. 7 rows c), h) e i), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Lavoro domenicale | Sez. IV Tit. III art. 7 righe d) e i), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Lavoro festivo | Sez. IV Tit. III art. 7 righe c), h) e i), p. 120 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
 
 ??? note "Ferie, permessi e congedi: 19 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -154,19 +165,19 @@ Il contratto indica come scadenza il 30 giugno 2028.
     | Assenze dal lavoro | Sez. IV Tit. VI art. 5, pp. 163-164 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Assenze dal lavoro | Sez. IV Tit. VII art. 8 d), p. 188 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Congedo per vittime di violenza | Sez. IV Tit. VI art. 13, p. 183 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Permessi e congedi | Sez. II arts. 1 e 5, pp. 33-35 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
+    | Permessi e congedi | Sez. II artt. 1 e 5, pp. 33-35 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Permessi e congedi | Sez. IV Tit. II art. 6, p. 75 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. III art. 10, pp. 124-125 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. III art. 5, p. 113 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. III art. 5, p. 114 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. III art. 5, p. 116 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. III art. 5, pp. 113-114 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
-    | Permessi e congedi | Sez. IV Tit. III arts. 5 e 10, pp. 114 e 124 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Permessi e congedi | Sez. IV Tit. III artt. 5 e 10, pp. 114 e 124 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi e congedi | Sez. IV Tit. IV art. 16, p. 142 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Permessi e congedi | Sez. IV Tit. V art. 1, p. 154 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Permessi e congedi | Sez. IV Tit. VI art. 10, p. 180 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
     | Permessi e congedi | Sez. IV Tit. VI art. 8, pp. 176-177 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | non cambia la busta paga |
-    | Permessi e congedi | Sez. IV Tit. VI arts. 8, 9, 11 e 14, pp. 177-184 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Permessi e congedi | Sez. IV Tit. VI artt. 8, 9, 11 e 14, pp. 177-184 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi per disabilità | Sez. IV Tit. VI art. 12, pp. 182-183 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Permessi per disabilità | Sez. IV Tit. VI art. 3, p. 161 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Richiamo alle armi | Sez. IV Tit. VI art. 6, p. 164 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
@@ -174,9 +185,9 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? note "Malattia e infortunio: 12 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Apprenticeship Allegato art. 10, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Infortunio sul lavoro | Sez. IV Tit. III art. 9, pp. 123-124 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Infortunio sul lavoro (2 clausole) | Sez. IV Tit. VI art. 1, p. 156 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
+    | Infortunio sul lavoro | art. 10, p. 227 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Malattia | Sez. IV Tit. I art. 4 A), p. 47 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Malattia | Sez. IV Tit. III art. 9, pp. 123-124 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Malattia | Sez. IV Tit. VI art. 2, p. 159 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
@@ -231,7 +242,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
@@ -239,7 +250,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
         | 24 | 36 | 95% del livello finale |
         | 36 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante, 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 85% del livello finale |
@@ -247,7 +258,7 @@ Il contratto indica come scadenza il 30 giugno 2028.
         | 20 | 30 | 95% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per il livello D2: professionalizzante 24"
+    ??? note "Per il livello D2: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 85% del livello finale |
@@ -260,14 +271,6 @@ Il contratto indica come scadenza il 30 giugno 2028.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL industria metalmeccanica privata e installazione di impianti, 22 novembre 2025 (siglata)](https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf), p. 2.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `overtime_exempt_quota_supplement`: chiuso con una nostra scelta
-    - `part_time_supplementary_rate`: chiuso con una fonte
-    - `elemento_perequativo`: chiuso con una nostra scelta
-    - `part_time_elastic_clauses`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/metalmeccanico-federmeccanica.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/metalmeccanico-federmeccanica.md): fonti, controlli e limiti.

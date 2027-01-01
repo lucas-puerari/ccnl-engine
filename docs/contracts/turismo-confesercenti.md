@@ -214,40 +214,36 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 86 clausole, 39 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per formazione | Art. 67 | non ancora calcolata |
     | Elemento perequativo (2 clausole) | Art. 13 | non ancora calcolata |
-    | Minimo tabellare | 2018 apprendistato qualification pay | non ancora calcolata |
     | Minimo tabellare | 2018 art. 23 e 51 | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 323 catering guarantee | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 51 hotel higher duties | non ancora calcolata |
-    | Minimo tabellare | 2018 art. 58 apprentice pay | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 art. 58 travel apprentice | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 arts. 23 e 51 | non ancora calcolata |
-    | Minimo tabellare | 2018 higher-education apprenticeship | non ancora calcolata |
-    | Minimo tabellare | 2018 hotel art. 58 apprentice pay | calcolata, lettura da confermare |
-    | Minimo tabellare | 2018 hotel qualification apprentice | non ancora calcolata |
-    | Minimo tabellare | 2018 travel qualifying apprentice pay | non ancora calcolata |
-    | Minimo tabellare | Agency e smaller agency pay tabelle | non ancora calcolata |
-    | Minimo tabellare | Agency pay increases | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 323 | non ancora calcolata |
+    | Minimo tabellare | 2018 art. 51 | non ancora calcolata |
+    | Minimo tabellare (3 clausole) | 2018 art. 58 | calcolata, lettura da confermare |
+    | Minimo tabellare | 2018 artt. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Allegato 4 | non ancora calcolata |
     | Minimo tabellare | Allegato B | non ancora calcolata |
     | Minimo tabellare | Allegato R Bingo artt. 2-3 | non ancora calcolata |
     | Minimo tabellare | Allegato Z1 2024 hotel tabella | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z1 hotel 2024 minori ed extra | non ancora calcolata |
-    | Minimo tabellare | Allegato Z2 2024 general Dec 2027/catering | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 2024 general June 2024-2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 2024 general June 2026-2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 collective catering June/Dec 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 collective catering Sept 2025-2026 | calcolata, lettura da confermare |
+    | Minimo tabellare (8 clausole) | Allegato Z2 | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato Z2 minori December 2027 e extra | non ancora calcolata |
-    | Minimo tabellare | Allegato Z2 minori June 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 minori June 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Allegato Z2 small public 2024-2025 | calcolata, lettura da confermare |
+    | Minimo tabellare | Allegato Z3 | calcolata |
     | Minimo tabellare | Allegato Z3 2024 agencies | calcolata |
-    | Minimo tabellare | Allegato Z3 2024 small agencies | calcolata |
     | Minimo tabellare (2 clausole) | Appalto di servizi | non ancora calcolata |
     | Minimo tabellare | Art. 158 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 159 | calcolata |
@@ -255,7 +251,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 161 | non ancora calcolata |
     | Minimo tabellare | Art. 23 e 51 | non ancora calcolata |
     | Minimo tabellare | Art. 239 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Art. 244 hotel classification | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 244 | non ancora calcolata |
     | Minimo tabellare | Art. 275 | calcolata |
     | Minimo tabellare | Art. 285 | non ancora calcolata |
     | Minimo tabellare | Art. 305 | non ancora calcolata |
@@ -278,30 +274,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Artt. 64-66 | calcolata, lettura da confermare |
     | Minimo tabellare | Artt. 72-76 | non ancora calcolata |
     | Minimo tabellare | Artt. 76-77 | non ancora calcolata |
-    | Minimo tabellare | Fixed term e hotel increases | calcolata, lettura da confermare |
-    | Minimo tabellare | Hotel extra wages | non ancora calcolata |
-    | Minimo tabellare | Hotel pay tabella | calcolata, lettura da confermare |
-    | Minimo tabellare | Hotel small pay tabella | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Public establishments classification | non ancora calcolata |
-    | Minimo tabellare | Public establishments extra worker rates | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Public establishments wages | calcolata, lettura da confermare |
     | Minimo tabellare | Rinnovo catering December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo catering September 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo catering September 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public establishments Dec 2027/catering | non ancora calcolata |
-    | Minimo tabellare | Rinnovo public establishments June 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers 2024 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers December 2027 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2026 | calcolata, lettura da confermare |
-    | Minimo tabellare | Rinnovo public small employers June 2027 | calcolata, lettura da confermare |
+    | Minimo tabellare (12 clausole) | nel testo | calcolata, lettura da confermare |
+    | Minimo tabellare (12 clausole) | nel testo | non ancora calcolata |
     | Retribuzione onnicomprensiva stagionale | Artt. 15-16 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | 2018 art. 323 personal quota | non ancora calcolata |
-    | Scatti di anzianità | 2018 seniority amounts | calcolata, lettura da confermare |
+    | Scatti di anzianità | 2018 art. 323 | non ancora calcolata |
     | Scatti di anzianità | Allegato F | non ancora calcolata |
     | Scatti di anzianità | Art. 364 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 162-164 | calcolata, lettura da confermare |
@@ -309,21 +290,20 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Artt. 319-320 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 385-387 | calcolata, lettura da confermare |
     | Scatti di anzianità | Artt. 408-410 | calcolata |
+    | Scatti di anzianità | nel testo | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Artt. 62-64 | non ancora calcolata |
-    | Formazione retribuita | 2018 apprentice training | non ancora calcolata |
-    | Formazione retribuita | 2018 hotel training outside shift | non ancora calcolata |
+    | Formazione retribuita (2 clausole) | nel testo | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 19 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 11 | non ancora calcolata |
     | Premio di risultato (2 clausole) | Art. 13 | non ancora calcolata |
-    | Premio di risultato | Hotel/camping performance award | non ancora calcolata |
-    | Quattordicesima | 2018 fourteenth monthly accrual | non ancora calcolata |
+    | Premio di risultato | nel testo | non ancora calcolata |
     | Quattordicesima | Art. 180 | non ancora calcolata |
     | Quattordicesima | Artt. 144, 160, 161 | non ancora calcolata |
     | Quattordicesima | Artt. 167-168 | non ancora calcolata |
@@ -331,13 +311,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Quattordicesima | Artt. 316-319 | non ancora calcolata |
     | Quattordicesima | Artt. 320-321 | non ancora calcolata |
     | Quattordicesima | Artt. 365-366 | non ancora calcolata |
-    | Quattordicesima | Hotel fourteenth month | calcolata, lettura da confermare |
+    | Quattordicesima | nel testo | calcolata, lettura da confermare |
+    | Quattordicesima | nel testo | non ancora calcolata |
     | Tredicesima | Art. 166 | non ancora calcolata |
     | Tredicesima | Art. 178 | non ancora calcolata |
     | Tredicesima | Artt. 230-233 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 279-280 | calcolata, lettura da confermare |
     | Tredicesima | Artt. 410-412 | non ancora calcolata |
-    | Tredicesima | Hotel thirteenth month | calcolata, lettura da confermare |
+    | Tredicesima | nel testo | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 13 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -349,9 +330,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro notturno | Artt. 378-381 | non ancora calcolata |
     | Orario di lavoro | Artt. 356-360 | calcolata |
     | Orario di lavoro | Artt. 391-392 | non ancora calcolata |
-    | Straordinario | 2018 art. 115 travel multiperiod | non ancora calcolata |
-    | Straordinario | 2018 arts. 115, 126, 134 | non ancora calcolata |
-    | Straordinario | 2018 hotel art. 115 multi period | non ancora calcolata |
+    | Straordinario (2 clausole) | 2018 art. 115 | non ancora calcolata |
+    | Straordinario | 2018 artt. 115, 126, 134 | non ancora calcolata |
     | Straordinario | Artt. 129-130 | non ancora calcolata |
     | Straordinario | Artt. 223-227 | calcolata |
     | Straordinario | Artt. 392-394 | calcolata |
@@ -371,15 +351,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie | Artt. 136-137 | calcolata, lettura da confermare |
-    | Permessi retribuiti | 2018 art. 134 travel family leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 art. 327 catering paid leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 arts. 134, 178 | non ancora calcolata |
-    | Permessi retribuiti | 2018 hotel art. 134 family leave | non ancora calcolata |
-    | Permessi retribuiti | 2018 phased paid leave hours | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | 2018 art. 134 | non ancora calcolata |
+    | Permessi retribuiti | 2018 art. 327 | non ancora calcolata |
+    | Permessi retribuiti | 2018 artt. 134, 178 | non ancora calcolata |
     | Permessi retribuiti | Allegato N artt. 7 bis-8 | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §4 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §6 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato O section 1 §§8-10 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Allegato O | non ancora calcolata |
     | Permessi retribuiti | Art. 117 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 120 | non ancora calcolata |
     | Permessi retribuiti | Art. 141 | non ancora calcolata |
@@ -397,7 +373,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Artt. 290-294 | non ancora calcolata |
     | Permessi retribuiti | Artt. 340-343 | non ancora calcolata |
     | Permessi retribuiti | Artt. 374-378 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Public establishments PTO | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | nel testo | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 43 | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
@@ -418,12 +394,10 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Maternità, paternità e famiglia: 16 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | 2018 arts. 178-180 maternity | calcolata, lettura da confermare |
-    | Congedo di maternità | 2018 hotel art. 179 maternity | calcolata, lettura da confermare |
-    | Congedo di maternità | 2018 travel art. 179 maternity | calcolata, lettura da confermare |
-    | Congedo parentale | 2018 arts. 180-181 bis parental leave | non ancora calcolata |
-    | Congedo parentale | 2018 hotel art. 181 parenting break | non ancora calcolata |
-    | Congedo parentale | 2018 travel art. 181 parenting breaks | non ancora calcolata |
+    | Congedo di maternità (2 clausole) | 2018 art. 179 | calcolata, lettura da confermare |
+    | Congedo di maternità | 2018 artt. 178-180 | calcolata, lettura da confermare |
+    | Congedo parentale (2 clausole) | 2018 art. 181 | non ancora calcolata |
+    | Congedo parentale | 2018 artt. 180-181 bis | non ancora calcolata |
     | Congedo parentale | Allegato T artt. 178-180 | calcolata, lettura da confermare |
     | Congedo parentale | Allegato T artt. 181-183 | non ancora calcolata |
     | Congedo parentale (2 clausole) | Art. 178 | non ancora calcolata |
@@ -442,35 +416,31 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Artt. 397-398 | calcolata, lettura da confermare |
     | Rimborso spese di trasferta | Artt. 113-114 | non ancora calcolata |
     | Rimborso spese di trasferta | Artt. 137-139 | non ancora calcolata |
-    | Vitto e alloggio | 2018 Allegato D1 meal e accommodation | non cambia la busta paga |
-    | Vitto e alloggio | 2018 Allegato D2 meal | non ancora calcolata |
+    | Vitto e alloggio | 2018 Allegato D1 | non cambia la busta paga |
+    | Vitto e alloggio | 2018 Allegato D2 | non ancora calcolata |
     | Vitto e alloggio | Allegato C D1/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/A D2/B | non ancora calcolata |
     | Vitto e alloggio | Allegato C D2/B | non ancora calcolata |
     | Vitto e alloggio | Artt. 347-349 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board e lodging 2026 | non ancora calcolata |
-    | Vitto e alloggio | Hotel board e lodging territorial | non ancora calcolata |
+    | Vitto e alloggio (2 clausole) | nel testo | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 23 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Clausole elastiche part-time | 2018 art. 75 elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 art. 76 annual alternative | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 arts. 75-76 elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 arts. 75-76 travel elastic | non ancora calcolata |
-    | Clausole elastiche part-time | 2018 hotel elastic variations | non ancora calcolata |
-    | Contratto a tempo determinato | 2018 art. 279 fixed term | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 art. 75 | non ancora calcolata |
+    | Clausole elastiche part-time | 2018 art. 76 | non ancora calcolata |
+    | Clausole elastiche part-time (2 clausole) | 2018 artt. 75-76 | non ancora calcolata |
+    | Clausole elastiche part-time | nel testo | non ancora calcolata |
+    | Contratto a tempo determinato | 2018 art. 279 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 210-214 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 216-218 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 258-262 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 287-290 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 352-355 | non ancora calcolata |
     | Contratto a tempo determinato | Artt. 371-373 | non ancora calcolata |
-    | Lavoro supplementare | 2018 art. 70 supplementary | non ancora calcolata |
-    | Lavoro supplementare | 2018 art. 70 travel supplementary | non ancora calcolata |
-    | Lavoro supplementare | 2018 hotel art. 70 supplemental | non ancora calcolata |
+    | Lavoro supplementare (3 clausole) | 2018 art. 70 | non ancora calcolata |
     | Part-time | 2018 art. 69 part time | non ancora calcolata |
-    | Part-time | 2018 arts. 69-70 part-time | non ancora calcolata |
+    | Part-time | 2018 artt. 69-70 part-time | non ancora calcolata |
     | Part-time | 2018 hotel art. 69 part time | non ancora calcolata |
     | Part-time | Art. 78 | non ancora calcolata |
     | Part-time (2 clausole) | Art. 82 | non ancora calcolata |
@@ -480,23 +450,22 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 23 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi all'ente bilaterale | 2018 bilateral fund | non ancora calcolata |
-    | Enti bilaterali | 2018 arts. 13, 23 bilateral fund | non ancora calcolata |
-    | Enti bilaterali | 2018 hotel bilateral fund | non ancora calcolata |
+    | Contributi all'ente bilaterale | nel testo | non ancora calcolata |
+    | Enti bilaterali | 2018 artt. 13, 23 | non ancora calcolata |
     | Enti bilaterali | Art. 13 e 23 | non ancora calcolata |
     | Enti bilaterali | Art. 23 | non ancora calcolata |
     | Enti bilaterali | Art. 25 | non ancora calcolata |
     | Enti bilaterali | Art. 25 c. 3 | non ancora calcolata |
+    | Enti bilaterali | nel testo | non ancora calcolata |
     | Fondo pensione | Artt. 168-169 | non ancora calcolata |
     | Fondo per la formazione | Artt. 153-154 | non ancora calcolata |
     | Fondo sanitario | 2018 art. 163 ASTER | non ancora calcolata |
-    | Fondo sanitario | 2018 hotel ASTER substitute | non ancora calcolata |
-    | Fondo sanitario | 2018 travel ASTER substitute | non ancora calcolata |
     | Fondo sanitario | Art. 163 | calcolata |
     | Fondo sanitario | Art. 163 | calcolata, lettura da confermare |
     | Fondo sanitario | Art. 169 | calcolata |
     | Fondo sanitario | Artt. 111, 130, 144 | non ancora calcolata |
     | Fondo sanitario | Artt. 150-152 | non ancora calcolata |
+    | Fondo sanitario (2 clausole) | nel testo | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato K | non ancora calcolata |
     | Sostegno al reddito (2 clausole) | Allegato L | non ancora calcolata |
     | Sostegno al reddito | Art. 21 | non ancora calcolata |
@@ -516,21 +485,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di licenziamento | Artt. 39-40 | non ancora calcolata |
-    | Preavviso | 2018 art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 art. 189 resignation | non ancora calcolata |
-    | Preavviso | 2018 hotel art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 hotel art. 189 resignation | non ancora calcolata |
-    | Preavviso | 2018 travel art. 178 maternal resignation | calcolata |
-    | Preavviso | 2018 travel art. 189 resignation | non ancora calcolata |
+    | Preavviso (3 clausole) | 2018 art. 178 | calcolata |
+    | Preavviso (3 clausole) | 2018 art. 189 | non ancora calcolata |
     | Preavviso | Allegato T art. 178 | non ancora calcolata |
     | Preavviso | Artt. 192-193 | calcolata, lettura da confermare |
     | Preavviso | Artt. 193-195 | non ancora calcolata |
     | Preavviso | Artt. 195-197 | non ancora calcolata |
     | Preavviso | Artt. 263-267 | calcolata, lettura da confermare |
     | Preavviso | Artt. 60-61 | non ancora calcolata |
-    | Trattamento di fine rapporto | 2018 motorway concessions | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 202 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 346 | non ancora calcolata |
+    | Trattamento di fine rapporto | nel testo | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

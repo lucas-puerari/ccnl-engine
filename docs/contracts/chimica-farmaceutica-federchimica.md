@@ -43,7 +43,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ??? note "Minimi del settore: abrasivi"
     | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Aumento dal 1° luglio 2026 | Errore? |
@@ -93,7 +93,7 @@ La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -124,6 +124,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 16 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -189,7 +200,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Abrasivi Art.9(A) | calcolata |
     | Straordinario | Abrasivi Art.9(B) | calcolata |
     | Straordinario | Art. 9 A(9), A(10), PDF p. 49 | calcolata |
-    | Straordinario | Art. 9 points 7 e 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
+    | Straordinario | Art. 9 punti 7 e 8, PDF p. 49; art. 11, PDF p. 55 | calcolata |
     | Straordinario | Art.21(9) | calcolata |
     | Straordinario | Art.22 B | calcolata |
     | Straordinario | Art.22, settori Lubrificanti/GPL | calcolata |
@@ -211,7 +222,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art.9 A(3),(6) | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 262 | calcolata |
     | Domeniche e festività | Settori Lubrificanti e GPL artt. 9-12, p. 263 | calcolata |
-    | Lavoro domenicale | Art. 9 points 3 e 6, PDF p. 49 | calcolata |
+    | Lavoro domenicale | Art. 9 punti 3 e 6, PDF p. 49 | calcolata |
     | Maggiorazione per festività | Abrasivi Gratifica feriale | calcolata |
 
 ??? note "Ferie, permessi e congedi: 34 clausole, 18 calcolate"
@@ -271,12 +282,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Appendice 3 art.31 | calcolata |
-    | Indennità di cassa | Appendice 4 art.20 transitional | non cambia la busta paga |
+    | Indennità di cassa | art.20 | non cambia la busta paga |
     | Indennità di trasferta | Art.19(1) | calcolata |
     | Indennità di trasferta | Art.19(1)(d) | calcolata |
     | Indennità di trasferta | Art.19(2) | calcolata |
     | Indennità fissa contrattuale | Abrasivi Art.15(B1) | calcolata |
-    | Indennità fissa contrattuale | Appendice 4 art.20 transitional | non cambia la busta paga |
     | Indennità fissa contrattuale | Art.10 | calcolata |
     | Indennità fissa contrattuale | Art.15(B)(2) [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf) | calcolata |
     | Indennità fissa contrattuale | Art.15(B)(3) [↗](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf) | calcolata |
@@ -286,6 +296,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 268 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 15/17/41, p. 269 | calcolata |
     | Indennità fissa contrattuale | Settori Lubrificanti e GPL artt. 9-12, p. 260 | calcolata |
+    | Indennità fissa contrattuale | art.20 | non cambia la busta paga |
     | Rimborso per trasferimento | Art.20 | calcolata |
     | Rimborso spese | Appendice 3 art.31 | non cambia la busta paga |
     | Rimborso spese legali | Appendice 3 art.31 | non cambia la busta paga |
@@ -365,24 +376,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Tabelle minimi e IPO, luglio 2026, Federchimica](https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf), p. 2; [Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf), p. 48.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprenticeship_minimo_without_ipo`: chiuso con una nostra scelta
-    - `excess_hours`: chiuso con una fonte
-    - `ordinary_hours_premiums`: chiuso con una nostra scelta
-    - `night_shift_indemnity`: chiuso con una nostra scelta
-    - `easter_and_sunday_holiday`: chiuso con una fonte
-    - `participation_premiums`: chiuso con una nostra scelta
-    - `una_tantum_withholding_2025`: chiuso con una nostra scelta
-    - `edr_absences`: chiuso con una fonte
-    - `absence_hours`: chiuso con una fonte
-    - `sickness_scales_and_comporto`: chiuso con una nostra scelta
-    - `other_sector_tables`: chiuso con una fonte
-    - `lubrificanti_fourteenth_month`: chiuso con una fonte
-    - `rol_shift_workers`: chiuso con una fonte
-    - `injury_full_pay_periods`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/chimica-farmaceutica-federchimica.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/chimica-farmaceutica-federchimica.md): fonti, controlli e limiti.

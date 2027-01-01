@@ -36,7 +36,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -77,6 +77,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -98,7 +109,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | art. 14, apprenticeship qualification | non ancora calcolata |
+    | Categoria di inquadramento | art. 14 | non ancora calcolata |
     | Categoria di inquadramento | art. 14, formazione | non ancora calcolata |
     | Categoria di inquadramento | art. 14, panificazione trattamento economico | calcolata, lettura da confermare |
     | Categoria di inquadramento | art. 14.2 | non ancora calcolata |
@@ -107,8 +118,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Categoria di inquadramento (2 clausole) | art. 21 | non ancora calcolata |
     | Categoria di inquadramento | art. 8, stagionali | non ancora calcolata |
     | Categoria di inquadramento | art. 9 | non ancora calcolata |
-    | Retribuzione degli apprendisti | Point 3, Art. 43 | calcolata, lettura da confermare |
-    | Retribuzione degli apprendisti | Point 4, Art. 45 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Art. 43 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Art. 45 | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -118,9 +129,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Provvigioni sulle vendite | art. 64 | non ancora calcolata |
     | Quattordicesima | art. 49 | calcolata, lettura da confermare |
     | Quattordicesima | art. 49, viaggiatore | calcolata, lettura da confermare |
-    | Quattordicesima | art. 8, fixed-term accrual | non ancora calcolata |
+    | Quattordicesima | art. 8 | non ancora calcolata |
     | Tredicesima | art. 48 | calcolata, lettura da confermare |
-    | Tredicesima | art. 8, fixed-term accrual | non ancora calcolata |
+    | Tredicesima | art. 8 | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 23 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -163,7 +174,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | art. 14, ferie | non ancora calcolata |
     | Ferie | art. 32 | calcolata, lettura da confermare |
     | Ferie | art. 32 | non ancora calcolata |
-    | Ferie | art. 8, fixed-term accrual | non ancora calcolata |
+    | Ferie | art. 8 | non ancora calcolata |
     | Permessi e congedi | art. 24 panificazione | non ancora calcolata |
     | Permessi e congedi | art. 25 | non ancora calcolata |
     | Permessi e congedi | art. 25.A | non ancora calcolata |
@@ -171,10 +182,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi e congedi | art. 25.C | non ancora calcolata |
     | Permessi e congedi | art. 28 | non ancora calcolata |
     | Permessi e congedi | art. 31, festività abolite | non ancora calcolata |
-    | Permessi e congedi | art. 8, fixed-term accrual | non ancora calcolata |
+    | Permessi e congedi | art. 8 | non ancora calcolata |
     | Permessi per studio | art. 41 | non ancora calcolata |
-    | Permessi per studio | art. 42 | non ancora calcolata |
-    | Permessi per studio | art. 42 from September 2026 | non ancora calcolata |
+    | Permessi per studio (2 clausole) | art. 42 | non ancora calcolata |
     | Permessi per studio | art. 42, nota | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 5, assemblea | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 5, permessi per cariche sindacali | non ancora calcolata |
@@ -188,7 +198,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | art. 36, panificazione industriale | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 37 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 68 | non ancora calcolata |
-    | Malattia | art. 10, non-discrimination | non ancora calcolata |
+    | Malattia | art. 10 | non ancora calcolata |
     | Malattia | art. 14, malattia | calcolata, lettura da confermare |
     | Malattia | art. 36, conservazione | calcolata, lettura da confermare |
     | Malattia | art. 36, nota a verbale | non ancora calcolata |
@@ -250,7 +260,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Preavviso | art. 14, disciplina generale | calcolata, lettura da confermare |
     | Preavviso (2 clausole) | art. 58 | calcolata |
-    | Preavviso | art. 7, probation | calcolata |
+    | Preavviso | art. 7 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | art. 59 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

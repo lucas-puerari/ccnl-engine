@@ -30,7 +30,7 @@ Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -58,6 +58,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 40 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -80,7 +91,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 61 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 71 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 76 (PDF p. 69) | non ancora calcolata |
-    | Minimo tabellare | Art. 76 minute (PDF p. 69) | non ancora calcolata |
+    | Minimo tabellare | Art. 76, PDF p. 69 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
@@ -245,13 +256,13 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Fondi, previdenza e welfare: 7 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Fondo pensione | March 2001 Espero agreement Art. 11(2) (PDF p. 481) | calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 11(2) (PDF p. 481) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 11(3) (PDF p. 481) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 13(3) (PDF p. 482) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 14(1)-(4) (PDF p. 482) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 14(3) (PDF p. 482) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 16 (PDF p. 484) | calcolata, lettura da confermare |
+    | Fondo pensione | Art. 11(2), PDF p. 481 | calcolata |
+    | Fondo pensione | Art. 11(2), PDF p. 481 | non ancora calcolata |
+    | Fondo pensione | Art. 11(3), PDF p. 481 | non ancora calcolata |
+    | Fondo pensione | Art. 13(3), PDF p. 482 | non ancora calcolata |
+    | Fondo pensione | Art. 14(1), PDF p. 482 | non ancora calcolata |
+    | Fondo pensione | Art. 14(3), PDF p. 482 | non ancora calcolata |
+    | Fondo pensione | Art. 16, PDF p. 484 | calcolata, lettura da confermare |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

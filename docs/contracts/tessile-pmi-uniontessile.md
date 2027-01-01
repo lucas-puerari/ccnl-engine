@@ -139,6 +139,17 @@ Il contratto indica come scadenza il 31 marzo 2027.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 48 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -181,9 +192,9 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Minimo tabellare (3 clausole) | Verbale 21 febbraio 2025 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Allegato 5 p. 291 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 8 operai | non ancora calcolata |
-    | Retribuzione a cottimo | Arts. 6-8 operai | non ancora calcolata |
+    | Retribuzione a cottimo | Artt. 6-8 operai | non ancora calcolata |
     | Retribuzione a cottimo | Protocollo 1 parr. 1-5 | non ancora calcolata |
-    | Retribuzione a cottimo | Protocollo 1, paragraph 6 | non ancora calcolata |
+    | Retribuzione a cottimo | nel testo | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 10 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -229,7 +240,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Straordinario (2 clausole) | Art. 40 | non ancora calcolata |
     | Straordinario | Art. 41 | non ancora calcolata |
     | Straordinario (2 clausole) | Art. 44 | non ancora calcolata |
-    | Straordinario | Arts. 4-5 operai | non ancora calcolata |
+    | Straordinario | Artt. 4-5 operai | non ancora calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -310,7 +321,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Indennità di mansione | Maglieria indennità di mansione | non ancora calcolata |
     | Indennità di mansione | Tessuto non tessuto indennità di mansione | non ancora calcolata |
     | Indennità di trasferta | Art. 52 | non ancora calcolata |
-    | Indennità di trasferta | Arts. 53-55 | non ancora calcolata |
+    | Indennità di trasferta | Artt. 53-55 | non ancora calcolata |
     | Rimborso spese | Protocollo 1 par. 6(d) | calcolata |
     | Vitto e alloggio | Art. 66 | non ancora calcolata |
 
@@ -336,7 +347,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Permessi sindacali retribuiti | Art. 25 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Arts. 20-21 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Artt. 20-21 | non ancora calcolata |
     | Permessi sindacali retribuiti | Protocollo 1 par. 7 | non ancora calcolata |
     | Permessi sindacali retribuiti | Protocollo 13 art. 3 | non ancora calcolata |
     | Trattenute per danni aziendali | Art. 58 | non ancora calcolata |

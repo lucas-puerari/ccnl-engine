@@ -25,7 +25,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -72,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 21 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -128,7 +139,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Premio annuo impiegati | Art. 64 | calcolata |
     | Tredicesima | Art. 63 | calcolata |
-    | Tredicesima | Arts. 16, 18 | calcolata |
+    | Tredicesima | Artt. 16, 18 | calcolata |
 
 ??? note "Orario, straordinari e turni: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -166,11 +177,11 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Infortunio sul lavoro | Allegato B2025 | non cambia la busta paga |
     | Infortunio sul lavoro | Allegato E | calcolata |
     | Infortunio sul lavoro | Art. 27 | calcolata |
     | Infortunio sul lavoro | Art. 67 | calcolata |
-    | Malattia | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Malattia | Allegato B2025 | non cambia la busta paga |
     | Malattia | Allegato F | non cambia la busta paga |
     | Malattia | Art. 26 | calcolata |
     | Malattia | Art. 66 | calcolata |
@@ -195,7 +206,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Art. 56 | calcolata |
     | Rimborso per trasferimento | Art. 22 | calcolata |
     | Rimborso per trasferimento | Art. 57 | calcolata |
-    | Vitto e alloggio | Allegato B2025, extraordinary benefits | non cambia la busta paga |
+    | Vitto e alloggio | Allegato B2025 | non cambia la busta paga |
     | Vitto e alloggio | Art. 6 | calcolata |
     | Vitto e alloggio | Art. 87 | non cambia la busta paga |
 
@@ -209,8 +220,8 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 26 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Contributi al fondo pensione | Allegato B2025 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, Verbale | non cambia la busta paga |
-    | Contributi al fondo pensione | Allegato B2025, amendment | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 1 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, art. 3 | non cambia la busta paga |
     | Contributi al fondo pensione | Allegato B2025, rinnovo | non cambia la busta paga |

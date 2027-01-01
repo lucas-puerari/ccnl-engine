@@ -74,6 +74,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 19 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -83,17 +94,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 20 E | non ancora calcolata |
     | Minimo tabellare | Art. 23 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 46 e Art. 54 | non ancora calcolata |
-    | Minimo tabellare | Art. 51 integrated 2013 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 51 | calcolata, lettura da confermare |
     | Minimo tabellare (3 clausole) | Art. 54 | calcolata |
     | Minimo tabellare | Art. 54 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 54 | non ancora calcolata |
     | Minimo tabellare | Art. 56 | calcolata |
     | Minimo tabellare | Art. 56 | calcolata, lettura da confermare |
-    | Minimo tabellare | arts 10-11 | non ancora calcolata |
-    | Minimo tabellare | arts 47-51 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
-    | Minimo tabellare | arts 7-9 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
-    | Minimo tabellare | arts 9-11 | calcolata |
-    | Minimo tabellare | arts 9-11 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Minimo tabellare | artt 10-11 | non ancora calcolata |
+    | Minimo tabellare | artt 47-51 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | artt 7-9 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Minimo tabellare | artt 9-11 | calcolata |
+    | Minimo tabellare | artt 9-11 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -104,28 +115,28 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Inquadramento e apprendistato: 19 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento | Allegato 1 arts 1-4 | non ancora calcolata |
-    | Categoria di inquadramento | appendix 1 | non ancora calcolata |
-    | Categoria di inquadramento | appendix 2 | non ancora calcolata |
-    | Categoria di inquadramento | appendix 3 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 1 artt 1-4 | non ancora calcolata |
+    | Categoria di inquadramento | Appendice 1 | non ancora calcolata |
+    | Categoria di inquadramento | Appendice 2 | non ancora calcolata |
+    | Categoria di inquadramento | Appendice 3 | non ancora calcolata |
     | Categoria di inquadramento (4 clausole) | art 42 | non ancora calcolata |
     | Categoria di inquadramento | art 42 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
     | Categoria di inquadramento | art 46 | non ancora calcolata |
-    | Categoria di inquadramento | arts 40-42 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
-    | Categoria di inquadramento | arts 42-43 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
-    | Categoria di inquadramento | arts 44-46 | non ancora calcolata |
-    | Categoria di inquadramento | arts 46-48 | non ancora calcolata |
+    | Categoria di inquadramento | artt 40-42 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | calcolata, lettura da confermare |
+    | Categoria di inquadramento | artt 42-43 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Categoria di inquadramento | artt 44-46 | non ancora calcolata |
+    | Categoria di inquadramento | artt 46-48 | non ancora calcolata |
     | Formazione retribuita | Art. 39 | non ancora calcolata |
     | Formazione retribuita | art 23 | non ancora calcolata |
     | Mansioni superiori | Art. 8 | non ancora calcolata |
     | Mansioni superiori | Art. 9 | non ancora calcolata |
-    | Ratei nel periodo di prova | arts 7-8 | non ancora calcolata |
+    | Ratei nel periodo di prova | artt 7-8 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 5 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Premio di risultato (2 clausole) | Appendice 3 | non cambia la busta paga |
     | Premio di risultato | Art. 72 a | non ancora calcolata |
-    | Premio di risultato (2 clausole) | appendix 3 | non cambia la busta paga |
     | Premio di risultato | art 39 | non ancora calcolata |
     | Tredicesima | Art. 59 | calcolata, lettura da confermare |
 
@@ -133,20 +144,20 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 15 | non ancora calcolata |
-    | Banca ore | arts 12-15 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
-    | Banca ore | arts 13-15 | non ancora calcolata |
-    | Lavoro a turni | arts 53-55 | non cambia la busta paga |
-    | Lavoro a turni | arts 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Banca ore | artt 12-15 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Banca ore | artt 13-15 | non ancora calcolata |
+    | Lavoro a turni | artt 53-55 | non cambia la busta paga |
+    | Lavoro a turni | artt 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Lavoro notturno | Appendice 3 | non cambia la busta paga |
     | Lavoro notturno | Art. 60 | calcolata, lettura da confermare |
-    | Lavoro notturno | appendix 3 | non cambia la busta paga |
-    | Lavoro notturno | arts 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
-    | Lavoro notturno | arts 55-56 | non cambia la busta paga |
+    | Lavoro notturno | artt 54-57 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Lavoro notturno | artt 55-56 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 58 | calcolata |
     | Reperibilità (2 clausole) | Art. 60 | calcolata |
-    | Reperibilità | arts 51-53 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
+    | Reperibilità | artt 51-53 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non cambia la busta paga |
     | Straordinario (2 clausole) | Art. 19 | non ancora calcolata |
     | Straordinario (3 clausole) | Art. 57 | calcolata |
-    | Straordinario | arts 54-57 | non ancora calcolata |
+    | Straordinario | artt 54-57 | non ancora calcolata |
     | Tempo di vestizione | TEMPI VESTIZIONE [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) | non ancora calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 4 calcolate"
@@ -155,23 +166,24 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 13 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 16 | calcolata, lettura da confermare |
     | Domeniche e festività (2 clausole) | Art. 60 | calcolata |
-    | Domeniche e festività | arts 15-16 | non ancora calcolata |
+    | Domeniche e festività | artt 15-16 | non ancora calcolata |
 
 ??? note "Ferie, permessi e congedi: 32 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita (2 clausole) | arts 25-26 | non ancora calcolata |
-    | Aspettativa non retribuita | arts 25-26 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
-    | Aspettativa non retribuita | arts 32-34 | non ancora calcolata |
-    | Aspettativa non retribuita | arts 34-37 | non ancora calcolata |
+    | Aspettativa non retribuita (2 clausole) | artt 25-26 | non ancora calcolata |
+    | Aspettativa non retribuita | artt 25-26 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Aspettativa non retribuita | artt 32-34 | non ancora calcolata |
+    | Aspettativa non retribuita | artt 34-37 | non ancora calcolata |
     | Ferie | Art. 17 | calcolata, lettura da confermare |
     | Ferie | Art. 17 | non ancora calcolata |
     | Ferie | Art. 18 | non ancora calcolata |
     | Ferie | Art. 19 | calcolata, lettura da confermare |
-    | Ferie | arts 15-16 | non ancora calcolata |
-    | Ferie | arts 16-18 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
-    | Ferie | arts 17-18 | non ancora calcolata |
+    | Ferie | artt 15-16 | non ancora calcolata |
+    | Ferie | artt 16-18 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Ferie | artt 17-18 | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Allegato 2 | non ancora calcolata |
+    | Permessi retribuiti | Appendice 3 | non ancora calcolata |
     | Permessi retribuiti | Art. 25 a | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 25 c | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 25 h | calcolata, lettura da confermare |
@@ -183,11 +195,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 6 | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 75 | non ancora calcolata |
     | Permessi retribuiti | Art. 76 | non ancora calcolata |
-    | Permessi retribuiti | appendix 3 | non ancora calcolata |
     | Permessi retribuiti | art 32 | non ancora calcolata |
-    | Permessi retribuiti | arts 27-28 | non ancora calcolata |
-    | Permessi retribuiti | arts 30-32 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
-    | Permessi retribuiti | arts 32-35 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Permessi retribuiti | artt 27-28 | non ancora calcolata |
+    | Permessi retribuiti | artt 30-32 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
+    | Permessi retribuiti | artt 32-35 [↗](https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf) | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 9 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -199,7 +210,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 43 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 43 | non ancora calcolata |
     | Malattia | art 39 | non ancora calcolata |
-    | Permessi retribuiti per visite mediche | arts 5-7 | non ancora calcolata |
+    | Permessi retribuiti per visite mediche | artt 5-7 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -229,13 +240,13 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Indennità in caso di decesso | Art. 68 | non ancora calcolata |
     | Preavviso (2 clausole) | Art. 66 | calcolata, lettura da confermare |
-    | Preavviso | appendix 1 clauses 5-7 | non ancora calcolata |
+    | Preavviso | nel testo | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 67 | calcolata, lettura da confermare |
 
 ??? note "Altro: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Decorrenza del contratto | arts 1-5 exclusion scope e procedure; | calcolata, lettura da confermare |
+    | Decorrenza del contratto | artt 1-5 | calcolata, lettura da confermare |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -257,11 +268,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026](https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf), p. 37.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprenticeship_under_classification`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/rsa-aiop.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/rsa-aiop.md): fonti, controlli e limiti.

@@ -27,7 +27,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -70,6 +70,17 @@ Il contratto indica come scadenza il 31 marzo 2027.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 13 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -270,13 +281,13 @@ Il contratto indica come scadenza il 31 marzo 2027.
         | 0 | 12 | un livello sotto |
         | 12 | fine | come il livello finale |
 
-    ??? note "Per i livelli 2, 3: tabella b 48 mesi"
+    ??? note "Per i livelli 2, 3: tabella b, 48 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 24 | 2 livelli sotto |
         | 24 | fine | un livello sotto |
 
-    ??? note "Per il livello 4: tabella b 42 mesi"
+    ??? note "Per il livello 4: tabella b, 42 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 21 | 2 livelli sotto |
@@ -298,18 +309,18 @@ Il contratto indica come scadenza il 31 marzo 2027.
         |---:|---:|---|
         | 0 | fine | come il livello finale |
 
-    ??? note "Per il livello 2: revisione legale 24 mesi"
+    ??? note "Per il livello 2: revisione legale, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
 
-    ??? note "Per il livello 2: revisione legale 36 mesi"
+    ??? note "Per il livello 2: revisione legale, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | fine | un livello sotto |
 
-    ??? note "Per il livello 2: consulenza 24 mesi"
+    ??? note "Per il livello 2: consulenza, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | un livello sotto |
@@ -319,15 +330,6 @@ Il contratto indica come scadenza il 31 marzo 2027.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Terziario Distribuzione e Servizi, Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (scansione firmata)](https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf), p. 65.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `profile_specific_apprenticeship`: chiuso con una fonte
-    - `local_patron_holiday`: chiuso con una fonte
-    - `sales_operators_commissions`: chiuso con una fonte
-    - `notice_daily_quota`: chiuso con una nostra scelta
-    - `commission_fixed_part`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/commercio-confcommercio.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/commercio-confcommercio.md): fonti, controlli e limiti.

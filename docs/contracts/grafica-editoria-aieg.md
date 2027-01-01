@@ -95,6 +95,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 18 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -208,7 +219,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | Parte terza art. 12 | calcolata, lettura da confermare |
     | Malattia | Art. 26 b | non ancora calcolata |
     | Malattia | Art. 26 e | non ancora calcolata |
-    | Malattia | Part II Article 10 A; Part III Article 11 (PDF pp. 90, 101) | calcolata, lettura da confermare |
+    | Malattia | Part II Articolo 10 A; Part III Articolo 11 (PDF pp. 90, 101) | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Parte seconda art. 10 A | calcolata, lettura da confermare |
     | Malattia | Parte terza art. 11 | calcolata, lettura da confermare |
 

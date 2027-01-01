@@ -62,13 +62,24 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Minimo tabellare (2 clausole) | Art. 30 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 38 | calcolata, lettura da confermare |
-    | Minimo tabellare | Economic tabella, PDF p. 1 | calcolata, lettura da confermare |
     | Minimo tabellare | Norme transitorie | non ancora calcolata |
+    | Minimo tabellare | PDF p. 1 | calcolata, lettura da confermare |
     | Retribuzione di secondo livello | Art. 13 | non ancora calcolata |
     | Retribuzione di secondo livello | artt. 13-16 | non ancora calcolata |
 
@@ -226,11 +237,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [14bis-2024-pdf](https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `salario_di_anzianita`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/scuole-private-agidae.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/scuole-private-agidae.md): fonti, controlli e limiti.

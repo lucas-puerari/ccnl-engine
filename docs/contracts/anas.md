@@ -70,6 +70,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -175,12 +186,12 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Indennità di bilinguismo | Art. 115 | non ancora calcolata |
     | Indennità di cassa | Art. 108 | calcolata, lettura da confermare |
-    | Indennità di cassa | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
+    | Indennità di cassa | p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 A | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 B | calcolata, lettura da confermare |
     | Indennità di missione | Art. 53 | non ancora calcolata |
     | Indennità di rischio | Art. 108 | calcolata, lettura da confermare |
-    | Indennità di rischio | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
+    | Indennità di rischio | p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di zona | Art. 109 | non ancora calcolata |
     | Indennità di zona | Art. 109 cc. 6-10 | non ancora calcolata |
     | Indennità fissa contrattuale | Art. 97 B | calcolata, lettura da confermare |
@@ -245,11 +256,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [anas: CCNL-2025-2027.pdf](https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf), p. 146.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `anas_protocol_rates_missing`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/anas.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/anas.md): fonti, controlli e limiti.

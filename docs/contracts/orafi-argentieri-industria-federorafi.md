@@ -66,6 +66,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -143,7 +154,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per studio | Art. 28 | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Art. 5 | non ancora calcolata |
     | Permessi retribuiti | Art. Banca ore Solidale | non ancora calcolata |
-    | Permessi sindacali retribuiti | Allegato 7 clause 4 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Allegato 7 | non ancora calcolata |
     | Permessi sindacali retribuiti | Allegato 8 art. 5 | non ancora calcolata |
     | Permessi sindacali retribuiti | Sez. II art. 1 | non ancora calcolata |
     | Permessi sindacali retribuiti | Sez. II art. 4 | non ancora calcolata |
@@ -205,8 +216,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Altro: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro a domicilio | Allegato 3 clause 4 | calcolata, lettura da confermare |
-    | Lavoro a domicilio | Allegato 3 clause 5 | calcolata, lettura da confermare |
+    | Lavoro a domicilio (2 clausole) | Allegato 3 | calcolata, lettura da confermare |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

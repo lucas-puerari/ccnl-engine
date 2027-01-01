@@ -29,7 +29,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -69,6 +69,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -200,7 +211,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 7, 8: professionalizzante 24"
+    ??? note "Per i livelli 7, 8: professionalizzante, 24 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 8 | 80% del livello finale |
@@ -208,7 +219,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 16 | 24 | 90% del livello finale |
         | 24 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 4, 5, 6: professionalizzante 30"
+    ??? note "Per i livelli 2, 4, 5, 6: professionalizzante, 30 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 10 | 80% del livello finale |
@@ -216,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 20 | 30 | 90% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per il livello 3: professionalizzante 36"
+    ??? note "Per il livello 3: professionalizzante, 36 mesi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 80% del livello finale |
@@ -229,11 +240,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [gas-acqua-utilitalia: filctem-2025.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36; [gas-acqua-utilitalia: 2025-renewal.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `industria_rates_proxy`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/gas-acqua-utilitalia.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/gas-acqua-utilitalia.md): fonti, controlli e limiti.

@@ -26,7 +26,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -75,6 +75,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 30 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -98,9 +109,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Verbale del 19 giugno 2025 | calcolata |
     | Minimo tabellare | Verbale dell'11 giugno 2024 | calcolata |
     | Retribuzione a cottimo | Art. 14, p. 86 | non cambia la busta paga |
-    | Retribuzione a cottimo | Art. 37 point 17, p. 111 | non cambia la busta paga |
-    | Retribuzione a cottimo (2 clausole) | Art. 37 point 2, p. 109 | calcolata |
-    | Retribuzione a cottimo | Art. 37 points 10 e 19, pp. 110-112 | calcolata |
+    | Retribuzione a cottimo | Art. 37 punti 10 e 19, pp. 110-112 | calcolata |
+    | Retribuzione a cottimo | Art. 37 punto 17, p. 111 | non cambia la busta paga |
+    | Retribuzione a cottimo (2 clausole) | Art. 37 punto 2, p. 109 | calcolata |
     | Retribuzione a cottimo | Art. 54, p. 133, art. 55, p. 138 e art. 57, p. 140 | calcolata |
     | Superminimo aziendale | Allegato 8, p. 227 | non cambia la busta paga |
     | Trattamento economico di miglior favore | Art. 89, p. 179 | non cambia la busta paga |
@@ -149,7 +160,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Orario, straordinari e turni: 15 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Art. 29, p. 101 row b) | calcolata |
+    | Lavoro notturno | Art. 29, p. 101 riga b) | calcolata |
     | Orario flessibile | Art. 23, p. 94 | calcolata |
     | Pausa retribuita | Art. 20, p. 91 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 28, p. 99 | calcolata |
@@ -157,10 +168,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Reperibilità | Verbale del 17 giugno 2026 | calcolata |
     | Reperibilità | Verbale del 19 giugno 2025 | calcolata |
     | Reperibilità | Verbale dell'11 giugno 2024 | calcolata |
-    | Reperibilità | Verbali of 2024-2026 | calcolata |
+    | Reperibilità | nel testo | calcolata |
     | Straordinario | Art. 15, pp. 86-87 | calcolata |
-    | Straordinario | Art. 29 rows f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
-    | Straordinario | Art. 29, p. 101 row a) | calcolata |
+    | Straordinario | Art. 29 righe f) e m), PDF p. 101; art. 32, PDF p. 104 | calcolata |
+    | Straordinario | Art. 29, p. 101 riga a) | calcolata |
     | Straordinario | Art. 29, p. 102; 2021 p. 10 | calcolata |
     | Straordinario | Art. 31, p. 103 | calcolata |
 
@@ -171,13 +182,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività (2 clausole) | Art. 32 | calcolata |
     | Domeniche e festività | Art. 32, p. 105; 2026 p. 20 | calcolata |
     | Domeniche e festività | Art. 32, pp. 104-105 | calcolata |
-    | Lavoro domenicale | Art. 29 row d), PDF p. 101 | calcolata |
+    | Lavoro domenicale | Art. 29 riga d), PDF p. 101 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 28 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 18, p. 89 | non cambia la busta paga |
-    | Aspettativa non retribuita | Arts. 63 e 65, pp. 152-154 | non cambia la busta paga |
+    | Aspettativa non retribuita | Artt. 63 e 65, pp. 152-154 | non cambia la busta paga |
     | Ferie | Art. 10 bis, p. 51 | calcolata |
     | Ferie | Art. 15, p. 87 | calcolata |
     | Ferie | Art. 33, norme transitorie, p. 107 | non cambia la busta paga |
@@ -200,7 +211,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 79, p. 175 | non cambia la busta paga |
     | Permessi retribuiti | Art. 84, p. 176 | non cambia la busta paga |
     | Permessi retribuiti | Art. 85, p. 177 | non cambia la busta paga |
-    | Permessi retribuiti | Arts. 61 e 62, pp. 149-150 | non cambia la busta paga |
+    | Permessi retribuiti | Artt. 61 e 62, pp. 149-150 | non cambia la busta paga |
     | Permessi retribuiti | allegato accordo del 20 settembre 2011, pp. 273-274 | non cambia la busta paga |
     | Richiamo alle armi | Art. 59, p. 143 | calcolata |
 
@@ -216,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 55, p. 139 | calcolata |
     | Malattia | Art. 55, pp. 136-138 | calcolata |
     | Malattia | Art. 7 XI a), p. 43 | calcolata |
-    | Malattia | Arts. 3 e 55, pp. 29 e 136-139 | calcolata |
+    | Malattia | Artt. 3 e 55, pp. 29 e 136-139 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -242,7 +253,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta | Verbale del 17 giugno 2026 | calcolata |
     | Indennità di trasferta | Verbale del 19 giugno 2025 | calcolata |
     | Indennità di trasferta | Verbale dell'11 giugno 2024 | calcolata |
-    | Indennità di trasferta | Verbali of 2024-2026 | calcolata |
+    | Indennità di trasferta | nel testo | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -258,8 +269,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Enti bilaterali | Allegato 13, p. 242 | non cambia la busta paga |
     | Enti bilaterali | Allegato 13, p. 243 | calcolata |
     | Enti bilaterali | Allegato 13, pp. 242-243 | calcolata |
-    | Enti bilaterali | Art. 53, p. 131 | calcolata |
-    | Enti bilaterali | Art. 53, p. 131; EBM contribution sheet | calcolata |
+    | Enti bilaterali (2 clausole) | Art. 53, p. 131 | calcolata |
     | Fondo sanitario (2 clausole) | Art. 51, 2026 p. 22 | calcolata |
     | Fondo sanitario | Art. 51, p. 125 | calcolata |
     | Fondo sanitario | Art. 51, p. 125 | non cambia la busta paga |
@@ -279,8 +289,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute sindacali | Art. 86, p. 177 | calcolata |
     | Trattenute sindacali | Art. 86, pp. 177-178 | calcolata |
     | Trattenute sindacali (2 clausole) | Art. 88, p. 178 | non cambia la busta paga |
-    | Trattenute sindacali | Declaration of Fim, Fiom e Uilm, 2026 pp. 39-40 | calcolata |
-    | Trattenute sindacali | Notice to the workers, 2026 p. 40 | calcolata |
+    | Trattenute sindacali | p. 40 | calcolata |
+    | Trattenute sindacali | pp. 39-40 | calcolata |
     | Trattenute sulla retribuzione | Art. 70, p. 164 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 17 clausole, 9 calcolate"
@@ -332,23 +342,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf), p. 5.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `elemento_perequativo`: chiuso con una nostra scelta
-    - `standby_and_travel`: chiuso con una fonte
-    - `ordinary_hours_premiums`: chiuso con una fonte
-    - `sunday_holiday_and_ex_operai`: chiuso con una nostra scelta
-    - `six_day_leave`: chiuso con una fonte
-    - `sickness_rules`: chiuso con una fonte
-    - `child_sickness_and_oncological_permits`: chiuso con una fonte
-    - `apprentice_seniority_credit`: chiuso con una nostra scelta
-    - `par_sector_shift_and_renewal_hours`: chiuso con una nostra scelta
-    - `par_conto_ore_payout`: chiuso con una nostra scelta
-    - `flexibility_and_hours_bank`: chiuso con una fonte
-    - `holiday_outside_calendar`: chiuso con una fonte
-    - `par_2027_large_units`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/metalmeccanico-confapi.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/metalmeccanico-confapi.md): fonti, controlli e limiti.

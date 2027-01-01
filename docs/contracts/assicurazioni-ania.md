@@ -64,10 +64,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 22 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati salariali | Allegato 7, arrears illustration 2026 | non ancora calcolata |
+    | Arretrati salariali | Allegato 7 | non ancora calcolata |
     | Minimo tabellare | Allegato 2/A | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato 2/B | calcolata, lettura da confermare |
     | Minimo tabellare | Allegato 3/A | non ancora calcolata |
@@ -124,7 +135,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Tredicesima, quattordicesima e premi: 15 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Erogazione una tantum | Allegato 1, pension one-time pre-1999 | non ancora calcolata |
+    | Erogazione una tantum | Allegato 1 | non ancora calcolata |
     | Erogazione una tantum | Parte economica e Allegato 1 | non ancora calcolata |
     | Premio di risultato | Allegato 18, cap. 2 art. 3 | non ancora calcolata |
     | Premio di risultato | Art. 85 | non ancora calcolata |
@@ -173,17 +184,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | art. 15 | non ancora calcolata |
     | Ferie (2 clausole) | art. 33 | calcolata, lettura da confermare |
     | Ferie | art. 36 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 | non ancora calcolata |
     | Permessi retribuiti | Allegato 12 art. 2 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 arts. 4-5 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 congress | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 artt. 4-5 | non ancora calcolata |
     | Permessi retribuiti | Allegato 12 sec. I art. 6 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 sec. I arts. 13-15 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 sec. I arts. 7-9 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 sec. II arts. 1-2 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 12 sec. II arts. 3-6 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. I artt. 13-15 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. I artt. 7-9 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. II artt. 1-2 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 12 sec. II artt. 3-6 | non ancora calcolata |
     | Permessi retribuiti | Allegato 12 sec. III A-B art. 1 | non ancora calcolata |
     | Permessi retribuiti | Allegato 14 E | non ancora calcolata |
-    | Permessi retribuiti | Allegato 7 arts. 2-4 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 7 artt. 2-4 | non ancora calcolata |
     | Permessi retribuiti | Art. 144 | non ancora calcolata |
     | Permessi retribuiti | Art. 177 | non ancora calcolata |
     | Permessi retribuiti | Art. 39 | non ancora calcolata |
@@ -262,8 +273,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Copertura non autosufficienza | Art. 88 | non ancora calcolata |
     | Credito welfare | Parte economica e Allegato 1a | non ancora calcolata |
     | Credito welfare (4 clausole) | allegato 1a | non ancora calcolata |
-    | Fondo pensione | Allegato 13 regulation § 6 | non ancora calcolata |
-    | Fondo pensione | Allegato 13 regulation § 7 | non ancora calcolata |
+    | Fondo pensione (2 clausole) | Allegato 13 | non ancora calcolata |
     | Previdenza complementare | Allegato 13, regolamento punti 6–7 | non ancora calcolata |
     | Previdenza complementare | Allegato 13, regolamento punto 6 | non ancora calcolata |
     | Previdenza complementare | Art. 86 | non ancora calcolata |
@@ -280,7 +290,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Allegato 10 art. 12 | non ancora calcolata |
-    | Preavviso | Allegato 18 ch. 3 arts. 7-8 | non ancora calcolata |
+    | Preavviso | Allegato 18 ch. 3 artt. 7-8 | non ancora calcolata |
     | Preavviso | Art. 140 | calcolata |
     | Preavviso (3 clausole) | Art. 71 | calcolata |
     | Preavviso | Art. 80 | non ancora calcolata |
@@ -322,11 +332,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [assicurazioni-ania: tables2026.pdf](https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf), p. 9.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `inps_credit_rate_unverified`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/assicurazioni-ania.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/assicurazioni-ania.md): fonti, controlli e limiti.

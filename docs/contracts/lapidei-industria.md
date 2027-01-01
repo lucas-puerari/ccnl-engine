@@ -73,6 +73,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 21 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -130,14 +141,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione per interruzione del lavoro | Art. 82 | non ancora calcolata |
     | Straordinario (2 clausole) | Art. 17 | calcolata |
     | Straordinario | Art. 17 | non ancora calcolata |
-    | Straordinario | Art. 17 rows 3 e 7, PDF pp. 25-26 | calcolata |
+    | Straordinario | Art. 17 righe 3 e 7, PDF pp. 25-26 | calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività (2 clausole) | Art. 17 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 18 | calcolata |
-    | Lavoro domenicale | Art. 17 row 7, PDF p. 26 | calcolata |
+    | Lavoro domenicale | Art. 17 riga 7, PDF p. 26 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 33 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -252,11 +263,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
-
-??? note "Casi limite del calcolo già chiusi"
-    - `sickness_pay_cap_across_episodes`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/lapidei-industria.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.

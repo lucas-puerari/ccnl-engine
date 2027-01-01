@@ -63,6 +63,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -77,7 +88,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Scatti di anzianità (2 clausole) | Art. 46 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 46, CCNL 2021-2023 | calcolata |
-    | Scatti di anzianità | Arts. 40, 44 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Scatti di anzianità | Artt. 40, 44 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
 
 ??? note "Inquadramento e apprendistato: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -118,8 +129,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Chiusura scolastica retribuita | Art. 59 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
     | Congedo per servizio militare | Art. 75 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Ferie | Art. 64 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Permessi RLS | Allegato 1, section 3 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
-    | Permessi RLS | Allegato 1, section B [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Permessi RLS (2 clausole) | Allegato 1 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
     | Permessi per formazione | Art. 58 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
     | Permessi per studio | Art. 78 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 66 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
@@ -138,15 +148,13 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Maternità, paternità e famiglia: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | Allegato 6, section A(3) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Congedo di maternità | Allegato 6, section B(6) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Congedo di maternità | Allegato 6, section H [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di maternità (3 clausole) | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Congedo di maternità | Art. 74 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Congedo di paternità | Allegato 6, section D [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Congedo parentale | Allegato 6, section C(5) [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Congedo per malattia del figlio | Allegato 6, section F [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Permessi per visite prenatali | Allegato 6, section G [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
-    | Riposi per allattamento | Allegato 6, section E [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo di paternità | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo parentale | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Congedo per malattia del figlio | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Permessi per visite prenatali | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | non cambia la busta paga |
+    | Riposi per allattamento | Allegato 6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
 
 ??? note "Indennità, trasferte e rimborsi: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -158,8 +166,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Part-time e contratti a termine: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro intermittente | Allegato 4, item 11 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Lavoro intermittente | Allegato 4, item 5 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Lavoro intermittente (2 clausole) | Allegato 4 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Part-time | Art. 23 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Part-time | Art. 52 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Prosecuzione oltre la scadenza (2 clausole) | Art. 21.6 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
@@ -186,7 +193,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Indennità in caso di decesso | Art. 90 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Indennità sostitutiva del preavviso | Art. 88 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
-    | Preavviso | Allegato 4, item 13 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
+    | Preavviso | Allegato 4 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Preavviso | Art. 27.5 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Preavviso (6 clausole) | Art. 88 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Trattamento di fine rapporto (4 clausole) | Art. 93 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |

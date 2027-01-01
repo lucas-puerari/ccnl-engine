@@ -74,6 +74,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 16 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -142,7 +153,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività (2 clausole) | p. 53 | calcolata |
     | Domeniche e festività | p. 63 | non ancora calcolata |
     | Domeniche e festività | pp. 49 | calcolata, lettura da confermare |
-    | Maggiorazione per festività | August former-holiday annual quota, PDF p. 53 | calcolata, lettura da confermare |
+    | Maggiorazione per festività | PDF p. 53 | calcolata, lettura da confermare |
     | Maggiorazione per festività | p. 53 | calcolata, lettura da confermare |
     | Maggiorazione per festività | p. 58 | calcolata |
 
@@ -229,11 +240,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [ceramica-industria-confindustria: tabelle retributive (240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf)](https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf), p. 3.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `apprentice_seniority_amount`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/ceramica-industria-confindustria.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/ceramica-industria-confindustria.md): fonti, controlli e limiti.

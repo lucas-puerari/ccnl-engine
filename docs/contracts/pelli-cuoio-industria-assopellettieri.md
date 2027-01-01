@@ -81,6 +81,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 25 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -96,7 +107,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (2 clausole) | Art. 45 | non ancora calcolata |
     | Minimo tabellare | Art. 46 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 72 | non ancora calcolata |
-    | Minimo tabellare | Arts. 34-35 | non ancora calcolata |
+    | Minimo tabellare | Artt. 34-35 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 73 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 73 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 73 E | non ancora calcolata |
@@ -145,7 +156,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario (4 clausole) | Art. 38 | calcolata, lettura da confermare |
     | Straordinario | Art. 76 | calcolata |
     | Straordinario | Art. 76 | non ancora calcolata |
-    | Straordinario | Arts. 38, 43 e 44, PDF pp. 71 e 76 | calcolata |
+    | Straordinario | Artt. 38, 43 e 44, PDF pp. 71 e 76 | calcolata |
 
 ??? note "Domeniche e festività: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -216,7 +227,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trasferta (2 clausole) | Art. 50 | calcolata |
     | Trasferta | Art. 50 | non cambia la busta paga |
     | Vitto e alloggio | Art. 49 | non ancora calcolata |
-    | Vitto e alloggio | Protocol V | non ancora calcolata |
+    | Vitto e alloggio | Protocollo V | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -312,11 +323,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf), p. 137; [Ipotesi di rinnovo del CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, aprile 2023 - marzo 2026, Firenze 26 maggio 2023 (Assopellettieri, Femca-Cisl, Filctem-Cgil, Uiltec-Uil; CNEL 20042, scansione firmata)](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20042.pdf), p. 12.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `ombrelli_minimi`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/pelli-cuoio-industria-assopellettieri.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/pelli-cuoio-industria-assopellettieri.md): fonti, controlli e limiti.

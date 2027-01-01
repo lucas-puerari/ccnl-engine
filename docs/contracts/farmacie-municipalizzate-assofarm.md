@@ -72,6 +72,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -93,7 +104,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Arts. 51, 56 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
+    | Premio di risultato | Artt. 51, 56 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
     | Quattordicesima | Art. 20 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Tredicesima | Art. 20 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Una tantum | Art. 60; Allegato D | calcolata, lettura da confermare |
@@ -141,7 +152,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità professionali | Art. 19 quater | non ancora calcolata |
     | Indennità professionali | Art. 19 ter | non ancora calcolata |
     | Indennità professionali | Art. 19; Allegato C | calcolata, lettura da confermare |
-    | Indennità professionali | Arts. 10, 19 bis | calcolata, lettura da confermare |
+    | Indennità professionali | Artt. 10, 19 bis | calcolata, lettura da confermare |
 
 ??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

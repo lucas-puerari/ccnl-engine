@@ -155,6 +155,17 @@ Il contratto indica come scadenza il 31 dicembre 2028.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 17 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -166,7 +177,7 @@ Il contratto indica come scadenza il 31 dicembre 2028.
     | Minimo tabellare (2 clausole) | Tabella A [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella A, categoria F posizione 1, colonna 1/1/26 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata |
     | Minimo tabellare | Tabella A, nota [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
-    | Retribuzione a cottimo | Allegato 6 points 1.1 e 1.3, text lines 8055-8185 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Allegato 6 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31, punto 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31, punto 22 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
@@ -207,7 +218,7 @@ Il contratto indica come scadenza il 31 dicembre 2028.
     | Straordinario | Art. 18, nota a verbale [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Straordinario | Art. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Straordinario | Art. 19 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
-    | Straordinario | Arts. 19, 20 e 22 (CNEL 192160, PDF pp. 86, 88 e 90) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
+    | Straordinario | Artt. 19, 20 e 22 (CNEL 192160, PDF pp. 86, 88 e 90) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -216,7 +227,7 @@ Il contratto indica come scadenza il 31 dicembre 2028.
     | Domeniche e festività | Art. 17 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 23 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Domeniche e festività | Artt. 22-23 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
-    | Lavoro domenicale | Arts. 19 e 20 (CNEL 192160, PDF pp. 86 e 88) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
+    | Lavoro domenicale | Artt. 19 e 20 (CNEL 192160, PDF pp. 86 e 88) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata |
 
 ??? note "Ferie, permessi e congedi: 15 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

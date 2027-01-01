@@ -31,7 +31,7 @@ Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -51,6 +51,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 27 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -239,7 +250,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Fondo sanitario | Assistenza sanitaria complementare [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf) | non ancora calcolata |
     | Previdenza complementare | 7) Previdenza complementare | non ancora calcolata |
     | Previdenza complementare | Previdenza complementare [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf) | calcolata |
-    | Previdenza complementare | Previdenza complementare; point 7 of the text of 2004 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf) | calcolata |
+    | Previdenza complementare | nel testo [↗](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf) | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -277,12 +288,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf), p. 8.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `additional_months_unconfirmed`: chiuso con una fonte
-    - `ocr_salary_values`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/attivita-minerarie-assorisorse.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/attivita-minerarie-assorisorse.md): fonti, controlli e limiti.

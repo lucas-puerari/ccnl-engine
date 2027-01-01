@@ -154,10 +154,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato | Art. 68, point 7 - Retribuzione | calcolata |
+    | Apprendistato | Art. 68, punto 7 - Retribuzione | calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -294,12 +305,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `chimica_ceramica_subsectors`: chiuso con una fonte
-    - `chimica_ceramica_level_rules`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/tessile-moda-artigianato-confartigianato.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.

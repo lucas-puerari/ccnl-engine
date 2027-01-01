@@ -48,7 +48,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -70,6 +70,17 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 39 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -244,14 +255,6 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [CCNL Sanità privata AIOP-ARIS, personale non medico, 8 ottobre 2020 (testo)](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf), p. 104.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `frozen_individual_seniority`: chiuso con una nostra scelta
-    - `shift_on_call_allowances`: chiuso con una nostra scelta
-    - `daily_rotating_shift_allowances`: chiuso con una nostra scelta
-    - `enterprise_on_call_adoption_profiles`: chiuso con una nostra scelta
-
-    [Note di chiusura nel registro tecnico](register/sanita-privata-aiop-aris.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/sanita-privata-aiop-aris.md): fonti, controlli e limiti.

@@ -43,7 +43,7 @@ Vale la colonna «Dal …» con la data più recente già passata.
 
 ## Scatti di anzianità
 
-Gli importi degli scatti non sono nei dati di questa pagina.
+Gli importi degli scatti non sono nei dati di questa pagina. Questo non dice se il contratto li prevede: guarda le clausole qui sotto o la tua busta paga.
 
 ## Mensilità
 
@@ -65,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
 ??? note "Paga base: 10 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -182,13 +193,6 @@ La data di scadenza non è nei dati di questa pagina.
 
 ??? note "Da dove vengono i minimi"
     **Fonte dei minimi:** [D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027)](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf), p. 29.
-
-??? note "Casi limite del calcolo già chiusi"
-    - `assegno_funzionale_conditions_and_special_ranks`: chiuso con una nostra scelta
-    - `ctps_rates_proxy`: chiuso con una fonte
-    - `renewal_2025_2027_pending_dpr`: chiuso con una fonte
-
-    [Note di chiusura nel registro tecnico](register/forze-polizia-ordinamento-civile.md#voci-chiuse).
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/forze-polizia-ordinamento-civile.md): fonti, controlli e limiti.

@@ -71,6 +71,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 10 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -78,17 +89,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Divisore orario | Art. 30 | non cambia la busta paga |
     | Interessi per ritardo della paga | Art. 81, p. 123 | non cambia la busta paga |
     | Lavoro a domicilio | Art. 15, p. 31 | non cambia la busta paga |
+    | Minimo tabellare | Allegato 16, p. 220 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 30 | calcolata |
     | Minimo tabellare | Art. 31 | calcolata |
-    | Minimo tabellare | CCNL 2006, Allegato 16 (agreement dell'11 dicembre 2001), p. 220 | calcolata |
     | Minimo tabellare | Verbale 14 aprile 2025, p. 12 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350) | calcolata |
 
 ??? note "Scatti e premi di anzianità: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Scatti di anzianità | Allegato 16, pp. 220-221 | calcolata |
     | Scatti di anzianità | Art. 26 | non cambia la busta paga |
     | Scatti di anzianità | Art. 30 | calcolata |
-    | Scatti di anzianità | CCNL 2006, Allegato 16 (agreement dell'11 dicembre 2001), pp. 220-221 | calcolata |
     | Scatti di anzianità | CCNL 2006, art. 36, p. 82 | calcolata |
     | Scatti di anzianità | CCNL 2006, art. 36, pp. 81-82 | calcolata |
 

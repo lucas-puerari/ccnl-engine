@@ -61,6 +61,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 16 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -107,7 +118,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro notturno (3 clausole) | Art. 58 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 46 | calcolata, lettura da confermare |
     | Straordinario (2 clausole) | Art. 58 | calcolata, lettura da confermare |
-    | Straordinario | Arts. 28, 46 e 58, the same in the text 2024-2027, PDF pp. 67, 94 e 107 | calcolata |
+    | Straordinario | Artt. 28, 46 e 58, PDF pp. 67, 94 e 107 | calcolata |
 
 ??? note "Domeniche e festività: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

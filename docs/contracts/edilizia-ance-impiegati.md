@@ -24,7 +24,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
-La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR). Alcuni livelli hanno anche altre voci fisse, che questa tabella non mostra. Alcune possono dipendere dalla mansione.
 
 ## Scatti di anzianità
 
@@ -65,6 +65,17 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
+    Nella colonna «Nel calcolo»:
+
+    - **calcolata:** il motore applica la regola.
+    - **calcolata: il contratto non prevede importi:** la regola dice che non spetta nulla in più.
+    - **non cambia la busta paga:** il contratto non la applica a quel caso, o non porta un importo da calcolare.
+    - **calcolata, lettura da confermare:** il motore la calcola, ma la nostra lettura del testo non è confermata.
+    - **non ancora calcolata:** la regola vale, ma il motore non la calcola.
+    - **lettura da completare:** il testo di quella clausola è ancora da leggere.
+
+    Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
+
 ??? note "Paga base: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -73,7 +84,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 77 CLASSIFICAZIONE DEI LAVORATORI [↗](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf) | calcolata |
     | Premio per titolo di studio | Art. 77 LAUREATI E DIPLOMATI | calcolata |
     | Premio per titolo di studio (2 clausole) | Art. 77 LAUREATI E DIPLOMATI [↗](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf) | calcolata |
-    | Retribuzione degli impiegati | Arts. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE | calcolata |
+    | Retribuzione degli impiegati | Artt. 44-45 ELEMENTI DEL TRATTAMENTO ECONOMICO GLOBALE; STIPENDIO MINIMO MENSILE | calcolata |
     | Retribuzione nel periodo di prova | Art. 42 PERIODO DI PROVA | calcolata |
 
 ??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
@@ -213,7 +224,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli 2, 3, 4, 5, 6, 7: standard"
+    ??? note "Per i livelli 2, 3, 4, 5, 6, 7"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 72% del livello finale |
