@@ -170,7 +170,10 @@ def test_a_missing_fact_names_the_allowances_and_the_capability() -> None:
     assert issue.code == "seniority_unknown"
     assert issue.capability == "seniority"
     assert issue.source is _LOCATION
-    assert "(gated: PREMIO_5, PREMIO_10)" in issue.message
+    assert issue.message.startswith(
+        "the level pays seniority increments or allowances gated by months of service "
+        "(gated: PREMIO_5, PREMIO_10)"
+    )
 
 
 def test_an_unstated_apprenticeship_is_a_provisional_notice() -> None:
@@ -184,6 +187,10 @@ def test_an_unstated_apprenticeship_is_a_provisional_notice() -> None:
     assert issue.blocks is False
     assert issue.source is _LOCATION
     assert issue.fact == "apprenticeship_months"
+    assert issue.message.startswith(
+        "the CCNL credits past apprenticeship towards seniority increments: "
+        "the increments shown count the service only"
+    )
 
 
 def test_an_unconfirmed_step_is_a_provisional_notice() -> None:
@@ -197,6 +204,10 @@ def test_an_unconfirmed_step_is_a_provisional_notice() -> None:
     assert issue.blocks is False
     assert issue.source is _LOCATION
     assert issue.fact == "step_months_adjustment"
+    assert issue.message.startswith(
+        "the salary step assumes a positive assessment; state zero months of "
+        "adjustment to confirm it"
+    )
 
 
 def test_frozen_increments_issue_keeps_the_capability_source_and_category() -> None:
