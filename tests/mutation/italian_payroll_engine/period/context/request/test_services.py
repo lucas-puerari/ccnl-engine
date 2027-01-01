@@ -304,9 +304,11 @@ def test_the_months_a_vertical_part_time_skips_are_not_projected() -> None:
 def test_the_percentages_of_a_month_not_worked_are_not_projected() -> None:
     """Edilizia ANCE, by the hour: ten of the eleven other months."""
     pattern = WorkPattern(months=frozenset(range(1, 13)) - {8})
-    facts = {"category": WorkerCategory.OPERAIO}
-    whole = _context("edilizia-ance", "2", **facts).upcoming_gross
-    part = _context("edilizia-ance", "2", **facts, work_pattern=pattern).upcoming_gross
+    operaio = WorkerCategory.OPERAIO
+    whole = _context("edilizia-ance", "2", category=operaio).upcoming_gross
+    part = _context(
+        "edilizia-ance", "2", category=operaio, work_pattern=pattern
+    ).upcoming_gross
     assert part * 11 == whole * 10
 
 
