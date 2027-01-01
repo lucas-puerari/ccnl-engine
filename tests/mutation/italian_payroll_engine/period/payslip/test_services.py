@@ -7,9 +7,26 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.errors import OutOfScopeError
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
+from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, LeaveSettlementItem
-from italian_payroll_engine.period.payslip.services import check_excess_leave_within_pay
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.payslip.services import (
+    check_absences_within_pay,
+    check_excess_leave_within_pay,
+    run_facts,
+)
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 
 def _item(amount: str) -> LeaveSettlementItem:
@@ -42,3 +59,47 @@ def test_more_than_the_pay_is_refused() -> None:
 def test_what_is_left_to_the_other_checks(amount: str, pay: str) -> None:
     """A pay that covers it, or a run that withholds no ferie."""
     check_excess_leave_within_pay((_item(amount),), Decimal(pay))
+
+
+def test_unpaid_absences_default_to_invalid_input() -> None:
+    """Excess unpaid deductions alone are an invalid input, not sickness."""
+    entry = LedgerEntry(
+        entry_id="entry",
+        competence_period=CompetencePeriod(year=2026, month=5),
+        payment_date=date(2026, 5, 27),
+        pay_item_id="item",
+        pay_item_kind="base_salary_earning",
+        account=AccountKind.EMPLOYEE_DEDUCTIONS,
+        amount=Decimal(101),
+    )
+    with pytest.raises(InvalidInputError) as error:
+        check_absences_within_pay((entry,), Decimal(100))
+    assert error.value.feature == "absence"
+
+
+def test_run_facts_preserve_inputs_and_applicable_ceiling() -> None:
+    """Reconciliation receives each supplied fact and the applicable massimale."""
+    employment = EmploymentPeriod(date(2026, 1, 1))
+    request = period(commercio_l4(employment), 5).calculation_request()
+    context = build_context(request, bundled_repository(), bundled_policies())
+    rules = context.contract.year_rules
+    assert rules.inps is not None
+    rules = rules.model_copy(
+        update={"inps": rules.inps.model_copy(update={"ceiling": Decimal(100000)})}
+    )
+    window = AccrualWindow(date(2026, 1, 1), date(2026, 1, 1), date(2026, 12, 31))
+    accrual = ExtraMonthAccrual(ExtraMonthKind.THIRTEENTH, window, 5)
+    facts = run_facts(
+        request,
+        rules,
+        ivs_ceiling_applies=True,
+        pdr_cap=Decimal(5000),
+        accruals=(accrual,),
+        projected_taxable=Decimal(30000),
+        withholding_agent=True,
+    )
+    assert facts.employment_period == employment
+    assert facts.ivs_ceiling == Decimal(100000)
+    assert facts.pdr_cap == Decimal(5000)
+    assert facts.accruals == (accrual,)
+    assert facts.projected_taxable == Decimal(30000)
