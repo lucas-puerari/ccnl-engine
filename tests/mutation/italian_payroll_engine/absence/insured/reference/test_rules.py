@@ -252,3 +252,12 @@ def test_the_top_up_of_the_month() -> None:
         (D("219.39"), []),
         (D("211.41"), [WAGE_UNKNOWN]),
     ]
+
+
+def test_a_conventional_wage_without_a_top_up_asks_for_nothing() -> None:
+    """With no band to price, neither the fund nor the wage is needed."""
+    law = _rules().model_copy(
+        update={"conventional_wage": True, "integration_bands": ()}
+    )
+    terms = _terms(None, _pay("1300"))
+    assert on_february_wage(law, terms, _EVENT, _YEAR) == (law, ())
