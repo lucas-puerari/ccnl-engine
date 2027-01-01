@@ -6,14 +6,29 @@ month, and the 808 above it pay 2.50% employer and 3% worker (20.20 and
 24.24).
 """
 
+from __future__ import annotations
+
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.agreement.types import TaxSector
-from italian_payroll_engine.contribution.fpls.models import FplsRules
-from italian_payroll_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
+from italian_payroll_engine.contribution.fpls.models import (
+    FplsDiscontinuousWorkers,
+    FplsRules,
+)
+from italian_payroll_engine.contribution.fpls.rules import (
+    fpls_ivs_base,
+    solidarity,
+    with_fpls_discontinuity,
+)
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import FixedTerm
 from italian_payroll_engine.sector.loaders import load_year_rules
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.sector.models import YearRules
 
 
 def _rules() -> FplsRules:
@@ -63,3 +78,74 @@ def test_the_excess_pays_the_solidarity() -> None:
 def test_no_excess_no_solidarity() -> None:
     """A base within the massimale pays none."""
     assert solidarity(Decimal(3000), Decimal(3000), _FPLS) == ()
+
+
+def _year() -> YearRules:
+    """Build show-business rules with rates per category.
+
+    Returns:
+        The 2026 rules with one permanent and one fixed-term category rate.
+    """
+    year = load_year_rules(2026, TaxSector.SPETTACOLO, 10)
+    assert year.inps is not None
+    inps = year.inps.model_copy(
+        update={
+            "employer_rate_by_category": {WorkerCategory.OPERAIO: Decimal("0.30")},
+            "employer_fixed_term_rate_by_category": {
+                WorkerCategory.OPERAIO: Decimal("0.32")
+            },
+        }
+    )
+    return year.model_copy(update={"inps": inps})
+
+
+def test_the_discontinuity_joins_every_employer_rate() -> None:
+    """D.Lgs. 175/2023 art. 7: 1% on each rate, additional NASpI replaced."""
+    year = _year()
+    inps = year.inps
+    assert inps is not None
+    assert inps.fpls is not None
+    assert inps.fpls.discontinuity is not None
+    regime = inps.fpls.discontinuity
+    idis = regime.employer_rate
+    workers = FplsDiscontinuousWorkers(categories=frozenset({WorkerCategory.OPERAIO}))
+
+    result = with_fpls_discontinuity(
+        year, workers, WorkerCategory.OPERAIO, None, FixedTerm()
+    )
+
+    rates = result.inps
+    assert rates is not None
+    assert rates.employer_rate == inps.employer_rate + idis
+    assert rates.employer_rate_by_category == {
+        WorkerCategory.OPERAIO: Decimal("0.30") + idis
+    }
+    assert rates.employer_fixed_term_rate_by_category == {
+        WorkerCategory.OPERAIO: Decimal("0.32") + idis
+    }
+    assert result.fixed_term_additional_rate == regime.fixed_term_additional_rate
+    assert result.fixed_term_additional_rate_provenance == regime.provenance
+
+
+def test_a_subsector_admits_whatever_the_category() -> None:
+    """A worker of an admitted employer subsector takes the regime."""
+    year = _year()
+    workers = FplsDiscontinuousWorkers(subsectors=frozenset({"cinema"}))
+
+    result = with_fpls_discontinuity(year, workers, None, "cinema", FixedTerm())
+
+    assert result != year
+
+
+def test_rules_without_the_regime_are_unchanged() -> None:
+    """A sector with no discontinuity contribution adds none."""
+    year = _year()
+    assert year.inps is not None
+    assert year.inps.fpls is not None
+    fpls = year.inps.fpls.model_copy(update={"discontinuity": None})
+    plain = year.model_copy(
+        update={"inps": year.inps.model_copy(update={"fpls": fpls})}
+    )
+    workers = FplsDiscontinuousWorkers(all_fixed_terms=True)
+
+    assert with_fpls_discontinuity(plain, workers, None, None, FixedTerm()) is plain

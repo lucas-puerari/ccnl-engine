@@ -1,0 +1,84 @@
+"""When a month pays its own ratei and which days count in it."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from italian_payroll_engine.calendar.services import effective_calendar
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.events import AbsenceEvent, MonthlyRateiEvent
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
+from italian_payroll_engine.extra_month.monthly.services import run_ratei, year_ratei
+from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.facade import WorkEvent
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+    from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+_CONSENT = MonthlyRateiEvent(date(2026, 3, 15))
+
+
+def _march(
+    *events: WorkEvent, ended_on: date | None = None
+) -> tuple[ExtraMonthAccrual, ...]:
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        employment_period=EmploymentPeriod(date(2020, 1, 1), ended_on),
+        events=events,
+    )
+    return run_ratei(request, _COMMERCIO)
+
+
+@pytest.mark.parametrize("ended_on", [None, date(2026, 5, 31)])
+def test_a_month_before_the_end_pays_its_ratei(ended_on: date | None) -> None:
+    """March by consent: one rateo of each extra month."""
+    assert [a.accrued for a in _march(_CONSENT, ended_on=ended_on)] == [1, 1]
+
+
+def test_the_month_the_employment_ends_pays_none_by_consent() -> None:
+    """Ended 31 March: the end pays those ratei with the others."""
+    assert _march(_CONSENT, ended_on=date(2026, 3, 31)) == ()
+
+
+def test_a_month_absent_without_pay_matures_no_rateo() -> None:
+    """Commercio takes unpaid days off: all 22 days of March, 176 hours."""
+    absence = AbsenceEvent(
+        date(2026, 3, 1),
+        hours=Decimal(176),
+        end_date=date(2026, 3, 31),
+        hourly_rate=Decimal(10),
+    )
+    assert [a.accrued for a in _march(_CONSENT, absence)] == [0, 0]
+
+
+def test_the_year_plan_counts_no_rateo_for_a_month_not_worked() -> None:
+    """A vertical part time off in March matures nothing there."""
+    employment = SimpleNamespace(
+        employment_period=None,
+        work_pattern=WorkPattern(months=frozenset(range(1, 13)) - {3}),
+    )
+    facts = SimpleNamespace(events=(_CONSENT,))
+    plan = SimpleNamespace(employment=employment, facts_by_run={"march": facts})
+    calendar = effective_calendar(_COMMERCIO, 2026, None)
+
+    ratei, _ = year_ratei(
+        cast("CompetenceYearPlan", plan), calendar, MonthAccrualRule(), frozenset()
+    )
+
+    (march,) = ratei.values()
+    assert [a.accrued for a in march] == [0, 0]
