@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -68,13 +69,46 @@ class TestExtraMonthScheduleValidation:
                 payment_month=12,
             )
         assert raised.value.field == "ExtraMonthSchedule.kind"
+        assert raised.value.feature == "calendar"
+        assert "'thirteenth'" in str(raised.value)
 
     def test_empty_name_raises(self) -> None:
         """Empty name raises ValueError."""
-        with pytest.raises(InvalidInputError, match="non-blank"):
+        with pytest.raises(InvalidInputError, match="non-blank") as raised:
             ExtraMonthSchedule(
                 kind=ExtraMonthKind.THIRTEENTH, name="", payment_month=12
             )
+        assert raised.value.field == "ExtraMonthSchedule.name"
+        assert raised.value.feature == "calendar"
+
+    @pytest.mark.parametrize(
+        ("kwargs", "field"),
+        [
+            ({"payment_month": 13}, "payment_month"),
+            ({"max_fraction": Decimal("1.5")}, "max_fraction"),
+        ],
+    )
+    def test_invalid_bounds_report_calendar_feature(
+        self, kwargs: dict[str, object], field: str
+    ) -> None:
+        """Calendar bounds reject out-of-range values with their context."""
+        values: dict[str, object] = {
+            "kind": ExtraMonthKind.THIRTEENTH,
+            "name": "extra",
+            "payment_month": 12,
+        }
+        values.update(kwargs)
+        with pytest.raises(InvalidInputError) as raised:
+            ExtraMonthSchedule(**values)  # type: ignore[arg-type]
+        assert raised.value.field == f"ExtraMonthSchedule.{field}"
+        assert raised.value.feature == "calendar"
+
+    def test_equal_start_and_payment_month_stays_in_payment_year(self) -> None:
+        """Equal months do not cross the year boundary."""
+        schedule = ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "extra", 6, 6)
+        assert schedule.accrual_window(2026) == AccrualWindow(
+            date(2026, 6, 1), date(2026, 6, 1), date(2026, 6, 30)
+        )
 
 
 def test_a_window_out_of_order_gives_its_three_dates() -> None:

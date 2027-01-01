@@ -12,8 +12,14 @@ import pytest
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.contribution.base.models import InpsBaseYtd
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.run.models import PayrollRunId, RunKind
-from italian_payroll_engine.severance.provision.models import TfrQuotaYtd
+from italian_payroll_engine.severance.provision.models import (
+    TfrAdvancePaid,
+    TfrQuotaYtd,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.unit.italian_payroll_engine.refusals import assert_refused
 
@@ -392,3 +398,116 @@ def test_records_out_of_order_or_repeated_are_refused(
 ) -> None:
     """The error names the record of the state."""
     assert_refused(build, message, field, "accrual_state")
+
+
+@pytest.mark.parametrize(
+    ("field", "values"),
+    [
+        ("competence_runs", [PayrollRunId.parse("2026-01-regular")]),
+        ("inps_bases", [InpsBaseYtd(2026)]),
+        ("tfr_quotas", [TfrQuotaYtd(2026)]),
+        ("entry_absence_days", [date(2026, 1, 5)]),
+        ("extra_month_windows", []),
+    ],
+)
+def test_collections_are_normalized_to_tuples(field: str, values: list[object]) -> None:
+    """Accepted lists become immutable tuples on the state."""
+    state = EmploymentAccrualState(**{field: values})  # type: ignore[arg-type]
+
+    assert getattr(state, field) == tuple(values)
+    assert isinstance(getattr(state, field), tuple)
+
+
+def test_rejects_an_invalid_first_known_tfr_year() -> None:
+    """The first complete quota year must be a plausible year."""
+    with pytest.raises(InvalidInputError) as info:
+        EmploymentAccrualState(tfr_quotas_known_from=1969)
+
+    assert info.value.field == "EmploymentAccrualState.tfr_quotas_known_from"
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "expected_field"),
+    [
+        ("competence_runs", ("bad",), "EmploymentAccrualState.competence_runs"),
+        ("inps_bases", ("bad",), "EmploymentAccrualState.inps_bases"),
+        (
+            "entry_absence_hours",
+            ((date(2026, 1, 1), Decimal(0)),),
+            "EmploymentAccrualState.entry_absence_hours",
+        ),
+        ("sickness_known_from", "bad", "EmploymentAccrualState.sickness_known_from"),
+        ("leave", "bad", "EmploymentAccrualState.leave"),
+        ("extra_month_windows", ("bad",), "EmploymentAccrualState.extra_month_windows"),
+    ],
+)
+def test_invalid_state_fields_report_the_field_and_feature(
+    field: str, value: object, expected_field: str
+) -> None:
+    """Invalid records identify their state field and feature."""
+    with pytest.raises(InvalidInputError) as info:
+        EmploymentAccrualState(**{field: value})  # type: ignore[arg-type]
+
+    assert str(info.value.field).startswith(expected_field)
+    assert info.value.feature == "accrual_state"
+
+
+def test_after_records_additional_ivs() -> None:
+    """The withheld additional IVS belongs to the competence year."""
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), additional_ivs=Decimal("12.34")
+    )
+
+    assert state.inps_base(2026).additional_ivs == Decimal("12.34")
+
+
+def test_after_records_tfr_advances() -> None:
+    """An advance paid in the run is retained with that year's quota."""
+    advance = TfrAdvancePaid(date(2026, 1, 10), Decimal(100))
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), tfr_advances=(advance,)
+    )
+
+    assert state.tfr_quotas == (TfrQuotaYtd(2026, advances=(advance,)),)
+
+
+def test_after_replaces_sickness_episodes() -> None:
+    """A run's processed episodes replace the previous history."""
+    episode = SicknessEpisode("a", date(2026, 1, 2), date(2026, 1, 3))
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), sickness_episodes=(episode,)
+    )
+
+    assert state.sickness_episodes == (episode,)
+
+
+def test_after_replaces_leave() -> None:
+    """A run's leave account replaces the opening account."""
+    leave = LeaveAccount(known=False)
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), leave=leave
+    )
+
+    assert state.leave == leave
+
+
+def test_after_replaces_windows() -> None:
+    """A run's open windows replace the opening windows."""
+    window = ExtraMonthWindow(
+        ExtraMonthKind.THIRTEENTH, 2026, date(2026, 1, 31), Decimal(1)
+    )
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), windows=(window,)
+    )
+
+    assert state.extra_month_windows == (window,)
+
+
+def test_after_replaces_notice_spans() -> None:
+    """A run records both ferie and injury spans for later notices."""
+    state = EmploymentAccrualState().after(
+        PayrollRunId.parse("2026-01-regular"), notice_spans=((_MARCH,), (_APRIL,))
+    )
+
+    assert state.ferie_spans == (_MARCH,)
+    assert state.injury_spans == (_APRIL,)

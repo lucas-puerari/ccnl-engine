@@ -76,6 +76,7 @@ def test_the_1pct_of_other_employers_is_unknown_only_with_their_base(
     ("kwargs", "field"),
     [
         ({"year": 1969}, "InpsBaseYtd.year"),
+        ({"year": 10000}, "InpsBaseYtd.year"),
         ({"own": Decimal(-1)}, "InpsBaseYtd.own"),
         ({"other_employers": 5}, "InpsBaseYtd.other_employers"),
         ({"additional_ivs": 5}, "InpsBaseYtd.additional_ivs"),
@@ -84,6 +85,7 @@ def test_the_1pct_of_other_employers_is_unknown_only_with_their_base(
             "InpsBaseYtd.other_employers_additional_ivs",
         ),
         ({"month": 13}, "InpsBaseYtd.month"),
+        ({"month": 0}, "InpsBaseYtd.month"),
         ({"month": 1, "month_base": Decimal(-1)}, "InpsBaseYtd.month_base"),
         ({"month_base": Decimal(1)}, "InpsBaseYtd.month_base"),
         ({"other_employers": Decimal(-1)}, "InpsBaseYtd.other_employers"),
@@ -95,6 +97,12 @@ def test_rejects_an_invalid_field(kwargs: dict[str, object], field: str) -> None
         InpsBaseYtd(**({"year": 2026} | kwargs))  # type: ignore[arg-type]
 
     assert info.value.field == field
+    assert info.value.feature == "inps_base"
+
+
+def test_first_supported_year_is_valid() -> None:
+    """The inclusive lower bound of a competence year is 1970."""
+    assert InpsBaseYtd(1970).year == 1970
 
 
 def test_an_unknown_base_of_other_employers_is_not_zero() -> None:

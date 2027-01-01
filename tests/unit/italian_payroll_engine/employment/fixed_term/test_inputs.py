@@ -32,19 +32,24 @@ def test_exclusion_is_parsed_from_its_value() -> None:
 
 
 @pytest.mark.parametrize(
-    "fields",
+    ("fields", "field", "feature"),
     [
-        pytest.param({"renewals": -1}, id="negative-renewals"),
-        pytest.param({"renewals": True}, id="bool-renewals"),
-        pytest.param({"naspi_exclusion": "apprentice"}, id="unknown-exclusion"),
-        pytest.param({"planned_months": 0}, id="zero-planned-months"),
-        pytest.param({"planned_months": "9"}, id="text-planned-months"),
+        ({"renewals": -1}, "renewals", "contract_type"),
+        ({"renewals": True}, "renewals", "contract_type"),
+        ({"naspi_exclusion": "apprentice"}, "naspi_exclusion", "contract_type"),
+        ({"planned_months": 0}, "planned_months", "sickness"),
+        ({"planned_months": "9"}, "planned_months", "sickness"),
+        ({"peak_period": 1}, "peak_period", "contract_type"),
+        ({"entry_pay": 1}, "entry_pay", "contract_type"),
     ],
 )
-def test_rejects_invalid_facts(fields: dict[str, object]) -> None:
-    """A negative or non-int renewal count and an unknown exclusion raise."""
-    with pytest.raises(InvalidInputError, match="FixedTerm"):
+def test_rejects_invalid_facts(
+    fields: dict[str, object], field: str, feature: str
+) -> None:
+    """Invalid facts identify their field and the affected capability."""
+    with pytest.raises(InvalidInputError) as error:
         FixedTerm(**fields)  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (f"FixedTerm.{field}", feature)
 
 
 @pytest.mark.parametrize(
@@ -74,8 +79,12 @@ def test_the_term_is_a_date() -> None:
     """The agreed term is stored, and a value that is not a date is refused."""
     assert FixedTerm().term_ends_on is None
     assert FixedTerm(term_ends_on=date(2026, 9, 30)).term_ends_on == date(2026, 9, 30)
-    with pytest.raises(InvalidInputError, match=r"FixedTerm\.term_ends_on"):
+    with pytest.raises(InvalidInputError, match=r"FixedTerm\.term_ends_on") as error:
         FixedTerm(term_ends_on="2026-09-30")  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (
+        "FixedTerm.term_ends_on",
+        "termination_notice",
+    )
 
 
 def test_the_first_term_is_optional_and_a_date() -> None:
@@ -83,8 +92,14 @@ def test_the_first_term_is_optional_and_a_date() -> None:
     assert FixedTerm().first_term_ends_on is None
     first = FixedTerm(first_term_ends_on=date(2026, 2, 28))
     assert first.first_term_ends_on == date(2026, 2, 28)
-    with pytest.raises(InvalidInputError, match=r"FixedTerm\.first_term_ends_on"):
+    with pytest.raises(
+        InvalidInputError, match=r"FixedTerm\.first_term_ends_on"
+    ) as error:
         FixedTerm(first_term_ends_on="2026-02-28")  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (
+        "FixedTerm.first_term_ends_on",
+        "health_fund",
+    )
 
 
 def test_paid_as_permanent_is_a_bool() -> None:

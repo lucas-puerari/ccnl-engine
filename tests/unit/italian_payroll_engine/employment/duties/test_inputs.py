@@ -30,6 +30,7 @@ def test_a_wrong_field_is_refused(facts: dict[str, object], field: str) -> None:
     with pytest.raises(InvalidInputError, match="HigherDuties") as raised:
         HigherDuties(**{"level_code": "5", "started_on": _FIRST, **facts})  # type: ignore[arg-type]
     assert raised.value.field == f"HigherDuties.{field}"
+    assert raised.value.feature == "base_salary"
 
 
 @pytest.mark.parametrize(
@@ -47,6 +48,14 @@ def test_the_days_of_a_period(ended: date | None, day: date, *, covered: bool) -
     assert HigherDuties("5", _FIRST, ended).covers(day) is covered
 
 
+@pytest.mark.parametrize("value", [42, ("5",)])
+def test_invalid_period_collection_identifies_feature(value: object) -> None:
+    """Both invalid collections and invalid items identify the feature."""
+    with pytest.raises(InvalidInputError) as raised:
+        check_higher_duties(value)
+    assert raised.value.feature == "base_salary"
+
+
 def test_periods_follow_each_other() -> None:
     """A period starts after the last day of the one before it."""
     one = HigherDuties("5", _FIRST, _LAST)
@@ -57,7 +66,6 @@ def test_periods_follow_each_other() -> None:
         (one, HigherDuties("4", _LAST)),
         (HigherDuties("5", _FIRST), next_day),
         (next_day, one),
-        ("5",),
     ):
         with pytest.raises(InvalidInputError, match=r"Employment\.higher_duties"):
             check_higher_duties(periods)

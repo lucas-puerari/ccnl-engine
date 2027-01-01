@@ -45,6 +45,7 @@ def test_holds_the_competence_years_paid_in_the_tax_year() -> None:
     """A late December of 2026 and the year 2027, as a tuple."""
     plan = TaxYearPlan(tax_year=2027, competence_years=[_year(2026), _year(2027)])  # type: ignore[arg-type]
 
+    assert isinstance(plan.competence_years, tuple)
     assert [p.year for p in plan.competence_years] == [2026, 2027]
     assert plan.opening_state is None
 
@@ -83,8 +84,11 @@ def test_rejects_competence_years_that_cannot_be_paid_in_the_year(
     ("kwargs", "field"),
     [
         ({"tax_year": "2027"}, "TaxYearPlan.tax_year"),
+        ({"tax_year": 1969}, "TaxYearPlan.tax_year"),
+        ({"tax_year": 10000}, "TaxYearPlan.tax_year"),
         ({"opening_state": "zero"}, "TaxYearPlan.opening_state"),
         ({"current_year": 2027}, "TaxYearPlan.current_year"),
+        ({"competence_years": "2027"}, "TaxYearPlan.competence_years"),
     ],
 )
 def test_rejects_fields_of_the_wrong_type(
@@ -96,6 +100,14 @@ def test_rejects_fields_of_the_wrong_type(
         TaxYearPlan(**(fields | kwargs))  # type: ignore[arg-type]
 
     assert info.value.field == field
+    assert info.value.feature == "tax_year_plan"
+
+
+@pytest.mark.parametrize("tax_year", [1970, 9999])
+def test_tax_year_inclusive_bounds_are_accepted(tax_year: int) -> None:
+    """The first and last supported tax years are valid."""
+    plan = TaxYearPlan(tax_year, (_year(1970),))
+    assert plan.tax_year == tax_year
 
 
 def test_current_year_facts_must_be_of_the_tax_year() -> None:

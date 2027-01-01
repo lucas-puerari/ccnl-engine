@@ -23,19 +23,34 @@ class _Measures(TypedDict, total=False):
 
 
 @pytest.mark.parametrize(
-    ("day", "measures", "field"),
+    ("day", "measures", "field", "message"),
     [
-        (datetime(2026, 3, 10, tzinfo=UTC), {}, "event_date"),
-        (_DAY, {"hours": Decimal(-1)}, "hours"),
-        (_DAY, {"used_hours": Decimal(-1)}, "used_hours"),
-        (_DAY, {"daily_hours": Decimal(-1)}, "daily_hours"),
-        (_DAY, {"hours": Decimal(0)}, "hours"),
-        (_DAY, {"daily_hours": Decimal(0)}, "daily_hours"),
-        (_DAY, {"hours": Decimal(".5"), "daily_hours": Decimal(8)}, "daily_hours"),
+        (datetime(2026, 3, 10, tzinfo=UTC), {}, "event_date", None),
+        (_DAY, {"hours": Decimal(-1)}, "hours", None),
+        (_DAY, {"used_hours": Decimal(-1)}, "used_hours", None),
+        (_DAY, {"daily_hours": Decimal(-1)}, "daily_hours", None),
+        (
+            _DAY,
+            {"hours": Decimal(0)},
+            "hours",
+            "MedicalVisitEvent.hours must be positive for hourly leave",
+        ),
+        (
+            _DAY,
+            {"daily_hours": Decimal(0)},
+            "daily_hours",
+            "MedicalVisitEvent.daily_hours must be positive for a full day",
+        ),
+        (
+            _DAY,
+            {"hours": Decimal(".5"), "daily_hours": Decimal(8)},
+            "daily_hours",
+            "MedicalVisitEvent.daily_hours is only for whole-day leave",
+        ),
     ],
 )
 def test_invalid_visit_measures_have_structured_errors(
-    day: date, measures: _Measures, field: str
+    day: date, measures: _Measures, field: str, message: str | None
 ) -> None:
     """Reject non-calendar dates, negative measures and incompatible visit modes."""
     with pytest.raises(InvalidInputError) as raised:
@@ -45,6 +60,8 @@ def test_invalid_visit_measures_have_structured_errors(
         f"MedicalVisitEvent.{field}",
         "sickness",
     )
+    if message is not None:
+        assert str(raised.value) == message
 
 
 def test_a_half_hour_visit_can_start_with_no_hours_used() -> None:
