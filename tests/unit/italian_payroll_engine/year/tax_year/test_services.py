@@ -8,12 +8,15 @@ months are not computed.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
+from unittest.mock import Mock, call, sentinel
 
 import pytest
 
 from italian_payroll_engine.assurance.policies import EngineMode
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -21,6 +24,9 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.inputs import PeriodFacts
 from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
+from italian_payroll_engine.year.payment.sequence.services import Engine
+from italian_payroll_engine.year.payment.services import prepare_year
+from italian_payroll_engine.year.tax_year import services
 from italian_payroll_engine.year.tax_year.inputs import TaxYearPlan
 from italian_payroll_engine.year.tax_year.services import calculate_tax_year
 from tests.integration.italian_payroll_engine.year.builders import (
@@ -113,5 +119,63 @@ def test_resumed_tax_year_preserves_closed_payments_without_computing_them() -> 
     assert result.coverage.closed == result.payments
     assert result.period_results == ()
     assert result.closing_state == opening
+    assert result.bundle_version == "bundle-7"
+    assert result.mode is EngineMode.OPERATIONAL
+
+
+def test_tax_year_computes_pending_payments_on_the_cash_year_schedule(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Check the sequence first, then compute it with the cash year's declared facts."""
+    plan = TaxYearPlan(2026, (_short(),), current_year=employment_only(2026))
+    opening = PeriodState.zero()
+    competence = replace(plan.competence_years[0], opening_state=opening)
+    prepared = prepare_year(competence, _REPO)
+    jan, feb = prepared.payments
+    jan_close = unpaid_months_before(2, day=28)
+    closing = unpaid_months_before(3, day=28)
+    runs = (
+        Mock(name="january", closing_state=jan_close),
+        Mock(name="february", closing_state=closing),
+    )
+    steps = Mock()
+    steps.opening.return_value = opening
+    steps.prepare.return_value = prepared
+    steps.pending.return_value = (jan, feb)
+    steps.validate.return_value = None
+    steps.schedule.return_value = sentinel.cash_year_schedule
+    steps.compute.return_value = runs
+    for name, step in (
+        ("check_opening", steps.opening),
+        ("prepare_year", steps.prepare),
+        ("tax_year_payments", steps.pending),
+        ("validate_competence_order", steps.validate),
+        ("tax_year_schedule", steps.schedule),
+        ("compute_payments", steps.compute),
+    ):
+        monkeypatch.setattr(services, name, step)
+
+    result = _calculate(plan, EngineMode.OPERATIONAL)
+
+    assert steps.mock_calls == [
+        call.opening(None, 2026, "TaxYearPlan.opening_state"),
+        call.prepare(competence, _REPO),
+        call.pending((prepared,), 2026, opening),
+        call.validate((jan, feb), opening, "TaxYearPlan.competence_years"),
+        call.schedule(2026, opening, (jan, feb)),
+        call.compute(
+            (jan, feb),
+            sentinel.cash_year_schedule,
+            opening,
+            Engine(_REPO, bundled_policies(), "bundle-7", EngineMode.OPERATIONAL),
+            cash_year_facts=plan.current_year,
+        ),
+    ]
+    assert result.period_results is runs
+    assert result.opening_state is opening
+    assert result.closing_state is closing
+    assert result.payments == (jan.payment, feb.payment)
+    assert result.uncovered_runs == ()
+    assert result.tax_year == 2026
     assert result.bundle_version == "bundle-7"
     assert result.mode is EngineMode.OPERATIONAL
