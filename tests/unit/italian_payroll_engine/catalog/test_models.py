@@ -20,6 +20,7 @@ def test_readiness_and_review_date_come_from_the_verification() -> None:
     verification = CCNLVerification(
         readiness=RulesetReadiness.AI_VERIFIED,
         review_due=date(2027, 1, 31),
+        generated_cases=1,
     )
     ccnl = make_minimal_ccnl().model_copy(
         update={"ruleset": identity, "verification": verification}
@@ -32,6 +33,9 @@ def test_readiness_and_review_date_come_from_the_verification() -> None:
     assert assurance.kind is RulesetKind.CCNL
     assert assurance.readiness is RulesetReadiness.AI_VERIFIED
     assert assurance.review_due == date(2027, 1, 31)
+    assert assurance.axes is not None
+    assert assurance.axes.program_compared
+    assert not assurance.axes.externally_compared
     assert assurance.is_verified
 
 
