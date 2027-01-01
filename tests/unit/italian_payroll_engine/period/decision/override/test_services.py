@@ -9,16 +9,27 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.decision.models import DecisionOrigin
+from italian_payroll_engine.decision.models import CalculationStatus, DecisionOrigin
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.events import (
     AbsenceEvent,
     BilateralFundEvent,
     BoardTakenEvent,
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
     TerminationTFREvent,
     TravelAllowanceEvent,
 )
 from italian_payroll_engine.period.decision.override.services import (
     caller_supplied_decisions,
+)
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from tests.unit.italian_payroll_engine.working_time.category.builders import (
+    SUNDAY,
+    TERME,
+    context,
 )
 
 if TYPE_CHECKING:
@@ -65,6 +76,18 @@ _DAY = date(2026, 3, 10)
             2 * Decimal("1.35") + Decimal("0.80"),
         ),
         (
+            BoardTakenEvent(
+                _DAY,
+                live_in="lodging",
+                live_in_charged=True,
+                live_in_value=Decimal("42.345"),
+            ),
+            "board_price",
+            "caller_supplied_amount",
+            "live_in_value",
+            Decimal("42.35"),  # Monthly value rounded half up to cents.
+        ),
+        (
             AbsenceEvent(_DAY, Decimal(3), hourly_rate=Decimal("12.50")),
             "absence",
             "caller_supplied_rate",
@@ -89,7 +112,65 @@ def test_caller_decision_prices_only_what_the_caller_stated(
     assert decision.capability == capability
     assert decision.reason_code == reason
     assert decision.inputs["fields"] == fields
+    for name in fields.split(","):
+        assert decision.inputs[name] == getattr(event, name)
     assert decision.amount == amount
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.rule_version == "request"
     assert decision.origin is DecisionOrigin.CALLER_SUPPLIED
     assert decision.source is None
     assert decision.rule == f"request:events[0].{type(event).__name__}"
+
+
+def test_a_travel_allowance_without_a_stated_daily_amount_has_no_override() -> None:
+    """The CCNL sets the diaria when the caller provides only the trip facts."""
+    event = TravelAllowanceEvent(
+        _DAY,
+        days=2,
+        outside_municipality=True,
+        meals_lodging="none",
+        hours_away=Decimal(8),
+    )
+
+    ccnl = load_ccnl("commercio-confcommercio")
+
+    assert caller_supplied_decisions((event,), ccnl) == ()
+
+
+@pytest.mark.parametrize(
+    ("level", "amount"), [("4", Decimal("26.00")), ("Q", Decimal("0.00"))]
+)
+def test_caller_hourly_rate_uses_the_workers_overtime_band(
+    level: str, amount: Decimal
+) -> None:
+    """Gas Acqua art. 27: 2 * EUR 10 * 1.30 at level 4, nothing above level 6."""
+    event = OvertimeEvent(_DAY, Decimal(2), hourly_rate=Decimal(10))
+
+    (decision,) = caller_supplied_decisions(
+        (event,), load_ccnl("gas-acqua-utilitalia"), level
+    )
+
+    assert decision.amount == amount
+
+
+def test_caller_hourly_rate_uses_night_overtime_tiers_on_the_weekly_rest_day() -> None:
+    """Terme art. 24: the ninth hour earns a 100% premium on its CCNL base."""
+    ordinary = HolidayWorkEvent(SUNDAY, hours=Decimal(8), kind=HolidayWorkKind.REST_DAY)
+    overtime = OvertimeEvent(
+        SUNDAY,
+        Decimal(1),
+        hourly_rate=Decimal(12),
+        kind=OvertimeKind.NIGHT_HOLIDAY,
+    )
+    ctx = context(TERME, "4", ordinary, overtime, category=WorkerCategory.OPERAIO)
+
+    (decision,) = caller_supplied_decisions(
+        ctx.request.events,
+        ctx.contract.ccnl,
+        ctx.request.level_code,
+        hourly_terms(ctx),
+        ctx.request.weekly_rest_day,
+    )
+
+    # EUR 12 for the hour plus (1056.20 minimo + 514.86 contingenza) / 173.33.
+    assert decision.amount == Decimal("21.06")
