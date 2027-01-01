@@ -8,10 +8,13 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.errors import DataIntegrityError
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
+from italian_payroll_engine.reconciliation.types import RunFacts
 from italian_payroll_engine.reconciliation.validators import (
     ReconciliationResult,
     ReconciliationViolation,
+    check_period,
     reconcile,
 )
 from tests.unit.italian_payroll_engine.reconciliation.builders import (
@@ -22,6 +25,21 @@ from tests.unit.italian_payroll_engine.reconciliation.builders import (
     ledger_entry,
     salary_item,
 )
+
+
+def test_check_period_reports_multiple_violations_in_one_engine_error() -> None:
+    """Without ledger earnings, both the reported net and gross are invalid."""
+    result = ResultBuilder(period_gross=Decimal(100), period_net=Decimal(90)).build()
+    with pytest.raises(
+        DataIntegrityError, match=r"^Period reconciliation failed: "
+    ) as error:
+        check_period(result, OPENING, RunFacts())
+    report = str(error.value).removeprefix("Period reconciliation failed: ").split("; ")
+    assert (
+        "[net_identity] Net identity violated: ledger-derived net != period_net"
+        in report
+    )
+    assert "[gross_identity] period_gross != CASH_EARNINGS ledger total" in report
 
 
 class TestReconciliationViolation:
