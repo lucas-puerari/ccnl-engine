@@ -19,9 +19,9 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 
 _MAY_1 = date(2026, 5, 1)
 
