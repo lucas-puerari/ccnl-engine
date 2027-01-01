@@ -213,10 +213,6 @@ class TestFamilyCompositionDefaults:
         """Default: no dependents."""
         assert FamilyComposition().dependents == ()
 
-    def test_has_any_dependent_false_by_default(self) -> None:
-        """has_any_dependent is False when no dependents are declared."""
-        assert FamilyComposition().has_any_dependent is False
-
 
 class TestFamilyCompositionHasAnyDependent:
     """FamilyComposition.has_any_dependent — truth table."""

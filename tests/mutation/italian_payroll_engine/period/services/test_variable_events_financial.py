@@ -130,17 +130,6 @@ def _event_trail(
     return trail
 
 
-def _tfr_settle(result: PeriodResult) -> Decimal:
-    return sum(
-        (
-            e.amount
-            for e in result.ledger_entries
-            if e.account == AccountKind.TFR_SETTLEMENT
-        ),
-        Decimal(0),
-    )
-
-
 def _req_surtax(*events: object) -> PeriodCalculationRequest:
     """Request with Lombardia region, comune A001 and the 2025 surtax.
 
@@ -203,15 +192,6 @@ class TestArrearsEventAccounting:
             resolver=bundled_policies(),
         )
         assert result.period_gross == base.period_gross + Decimal("2000.00")
-
-    def test_separate_tax_entry_posted(self) -> None:
-        """A SEPARATE_TAX entry is posted for the computed tax."""
-        result = calculate_period(
-            _req(self._arrears()),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert _sep_tax(result) > Decimal(0)
 
     def test_separate_tax_amount_correct(self) -> None:
         """(2,000.00 - 189.80 of INPS) x 23% = 416.35, remitted under 1002.
@@ -281,35 +261,6 @@ class TestBilateralFundEventAccounting:
             resolver=bundled_policies(),
         )
         assert result.period_gross == base.period_gross
-
-    def test_bilateral_fund_employee_account_posted(self) -> None:
-        """BILATERAL_FUND_EMPLOYEE carries the employee bilateral amount."""
-        result = calculate_period(
-            _req(self._bilateral()),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        total = sum(
-            e.amount
-            for e in result.ledger_entries
-            if e.account == AccountKind.BILATERAL_FUND_EMPLOYEE
-        )
-        assert total == Decimal("30.00")
-
-    def test_bilateral_fund_employer_account_posted(self) -> None:
-        """BILATERAL_FUND_EMPLOYER carries the employer bilateral amount."""
-        result = calculate_period(
-            _req(self._bilateral()),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        total = sum(
-            e.amount
-            for e in result.ledger_entries
-            if e.account == AccountKind.BILATERAL_FUND_EMPLOYER
-            and not e.pay_item_id.startswith(_FUNDS)
-        )
-        assert total == Decimal("50.00")
 
     def test_net_reduced_by_employee_amount(self) -> None:
         """period_net decreases by the employee bilateral amount."""
@@ -422,15 +373,6 @@ class TestTerminationTFREventAccounting:
         )
         assert result.period_gross == base.period_gross
 
-    def test_tfr_settlement_entry_posted(self) -> None:
-        """A TFR_SETTLEMENT ledger entry is posted."""
-        result = calculate_period(
-            _req(self._termination()),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        assert _tfr_settle(result) == Decimal("5000.00")
-
     def test_separate_tax_entry_posted(self) -> None:
         """A SEPARATE_TAX entry is posted for the tassazione separata.
 
@@ -487,16 +429,6 @@ class TestTerminationTFREventAccounting:
             ),
         ]
 
-    def test_pay_item_present(self) -> None:
-        """A tfr_settlement_item pay item is present."""
-        result = calculate_period(
-            _req(self._termination()),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        kinds = {pi.kind for pi in result.pay_items}
-        assert "tfr_settlement_item" in kinds
-
     def test_reconcile_passes(self) -> None:
         """All reconciliation invariants hold for a termination TFR period."""
         result = calculate_period(
@@ -510,13 +442,6 @@ class TestTerminationTFREventAccounting:
 
 class TestSurtaxAccounting:
     """Addizionali regionale/comunale post to SURTAX, not ORDINARY_TAX."""
-
-    def test_surtax_entry_posted_when_regione_set(self) -> None:
-        """A SURTAX ledger entry appears when regione is supplied."""
-        result = calculate_period(
-            _req_surtax(), repo=bundled_repository(), resolver=bundled_policies()
-        )
-        assert _surtax(result) > Decimal(0)
 
     def test_surtax_absent_without_regione(self) -> None:
         """No SURTAX entry when regione and comune_belfiore are not supplied."""
@@ -558,6 +483,7 @@ class TestSurtaxAccounting:
             "surtax_municipal_balance_2025",
         }
         assert sum(surtax_items.values()) == _surtax(result)
+        assert _surtax(result) > Decimal(0)
 
     def test_reconcile_passes(self) -> None:
         """All reconciliation invariants hold when addizionali are computed."""

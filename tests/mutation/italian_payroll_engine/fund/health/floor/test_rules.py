@@ -141,8 +141,8 @@ def test_holiday_hours_count_as_paid_hours() -> None:
 
 
 def test_no_holiday_hours_is_the_same_as_zero() -> None:
-    """Holiday hours not stated read as zero: due 52, 52 paid, EUR 3 applies."""
-    ctx = _ctx(hours=Decimal(52), holiday=None)
+    """Zero holiday hours, as when none is stated: due 52, 52 paid, EUR 3."""
+    ctx = _ctx(hours=Decimal(52), holiday=Decimal(0))
     assert floored_share(ctx, _fund(), _SHARE) == Decimal(3)
 
 

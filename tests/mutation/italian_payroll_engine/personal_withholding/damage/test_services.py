@@ -98,8 +98,8 @@ def _taken(result: PeriodResult) -> dict[object, Decimal | None]:
     }
 
 
-def test_measured_damage_uses_the_clause_charge() -> None:
-    """The clause charges three quarters of a 2,000 EUR loss."""
+def test_measured_damage_takes_the_clause_charge_in_full_at_the_end() -> None:
+    """Three quarters of a 2,000 EUR loss, all from the last pay."""
     rules = load_ccnl("logistica-trasporto-confetra").work_rules
     assert rules is not None
     assert rules.damage_charge is not None
@@ -108,17 +108,6 @@ def test_measured_damage_uses_the_clause_charge() -> None:
 
     assert measured is not None
     assert measured.total_due == Decimal(2000) * Decimal("0.75")
-
-
-def test_measured_damage_is_due_in_full_at_the_end() -> None:
-    """A measured damage takes its remaining balance from the last pay."""
-    rules = load_ccnl("logistica-trasporto-confetra").work_rules
-    assert rules is not None
-    assert rules.damage_charge is not None
-
-    measured, _ = _measured(rules.damage_charge, _one("a", 2000))
-
-    assert measured is not None
     assert measured.whole_at_end is True
 
 

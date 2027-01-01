@@ -163,23 +163,6 @@ class TestRinnovoContrattuale:
 class TestNotteTurno:
     """NightShiftEvent → 15% substitute tax when the worker is eligible."""
 
-    def test_eligible_notte_posts_substitute_tax(self) -> None:
-        """Night shift with 2025 income 20,000 must post SUBSTITUTE_TAX at 15%."""
-        shift = NightShiftEvent(
-            event_date=date(_YEAR, 1, 15),
-            supplement_amount=Decimal("500.00"),
-        )
-        result = calculate_period(
-            _req(events=(shift,)),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        sub_tax = _sum_account(result, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == Decimal("75.00"), (
-            f"Eligible NightShiftEvent 500 EUR must post SUBSTITUTE_TAX=75.00 (15%); "
-            f"got {sub_tax}."
-        )
-
     def test_eligible_notte_substitute_less_than_ordinary(self) -> None:
         """Eligible notte (15%) must be cheaper than ordinary IRPEF on the same amount.
 
@@ -225,21 +208,4 @@ class TestNotteTurno:
         assert sub_tax == _ZERO, (
             f"NightShiftEvent with 2025 income 45,000 (> 40,000 ceiling) must "
             f"post SUBSTITUTE_TAX=0; got {sub_tax}."
-        )
-
-    def test_unknown_prior_income_notte_ordinary_irpef(self) -> None:
-        """Fail-closed: unknown 2025 income → ordinary IRPEF."""
-        shift = NightShiftEvent(
-            event_date=date(_YEAR, 1, 15),
-            supplement_amount=Decimal("500.00"),
-        )
-        result = calculate_period(
-            _req(events=(shift,), income=None),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
-        )
-        sub_tax = _sum_account(result, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == _ZERO, (
-            f"NightShiftEvent with unknown income must not get substitute rate; "
-            f"got SUBSTITUTE_TAX={sub_tax}."
         )

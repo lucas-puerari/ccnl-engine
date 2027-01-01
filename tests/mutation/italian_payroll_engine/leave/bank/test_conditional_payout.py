@@ -68,10 +68,8 @@ def test_conditional_rule_requires_its_deadline() -> None:
         OvertimeBank(bucket=LeaveBucket.ROL, service_conditional_payout=True)
 
 
-def test_ineligible_hours_and_negative_employer_inputs_are_rejected() -> None:
-    """Four hours cannot be paid against three, and negative facts are invalid."""
-    with pytest.raises(InvalidInputError, match="exceed the bank hours"):
-        _run(2027, 3, balance=_LEFT, hours=Decimal(4), hourly_amount=Decimal(20))
+def test_negative_employer_inputs_are_rejected() -> None:
+    """Negative bank facts of the employer are invalid."""
     with pytest.raises(InvalidInputError):
         EmployerProfile(headcount=Headcount(10), bank_service_lapsed_hours=Decimal(-1))
     with pytest.raises(InvalidInputError):
@@ -120,7 +118,7 @@ def test_hours_past_their_deadline_are_still_due_the_next_february() -> None:
 
 def test_too_many_hours_are_rejected_on_the_employer_fact() -> None:
     """Four hours against three name the input to correct."""
-    with pytest.raises(InvalidInputError) as caught:
+    with pytest.raises(InvalidInputError, match="exceed the bank hours") as caught:
         _run(2027, 3, balance=_LEFT, hours=Decimal(4), hourly_amount=Decimal(20))
     assert caught.value.field == "EmployerProfile.bank_service_lapsed_hours"
     assert caught.value.feature == "leave"
