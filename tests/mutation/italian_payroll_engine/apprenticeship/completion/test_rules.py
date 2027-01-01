@@ -39,6 +39,7 @@ def test_missing_suspensions_identify_the_facts_needed() -> None:
     ccnl = load_ccnl("farmacie-municipalizzate-assofarm")
     with pytest.raises(MissingRequiredFactError) as caught:
         training_end(ccnl, ccnl.level_by_code("4"), Apprentice(36), date(2023, 1, 1))
+    assert caught.value.feature == "base_salary"
     assert caught.value.remediation == (
         "State Apprentice.training_ends_on or Apprentice.suspension_days."
     )
