@@ -106,3 +106,17 @@ def test_waiting_days_can_cover_the_entire_spell() -> None:
     event = replace(_SICK, waiting_period_days=1)
     assert event.sick_days == event.waiting_period_days == 1
     assert event.amount == Decimal(80)
+
+
+def test_the_waiting_days_cannot_outnumber_the_sick_days() -> None:
+    """Two days of sickness hold at most two waiting days."""
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(_SICK, sick_days=2, waiting_period_days=3)
+
+    assert str(rejected.value) == (
+        "SickLeaveEvent.waiting_period_days (3) must not exceed sick_days (2)"
+    )
+    assert (rejected.value.field, rejected.value.feature) == (
+        "SickLeaveEvent.waiting_period_days",
+        "sick_leave",
+    )
