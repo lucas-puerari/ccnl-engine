@@ -26,10 +26,14 @@ from italian_payroll_engine.absence.insured.extraordinary.handlers import (
     _indemnity,
 )
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
+from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import ExtraordinaryLeaveEvent
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory, WorkPattern
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
 from tests.unit.italian_payroll_engine.absence.insured.builders import (
@@ -126,6 +130,19 @@ def test_extraordinary_leave_does_not_post_without_an_absence_quota() -> None:
     )
 
 
+@pytest.mark.parametrize("day", [date(2026, 2, 28), date(2026, 4, 1)])
+def test_leave_outside_the_run_month_is_refused(day: date) -> None:
+    """The error identifies the extraordinary leave sent to the wrong run."""
+    event = ExtraordinaryLeaveEvent(day, day, D(1300))
+    ctx = event_context(_req(3, event, category=WorkerCategory.IMPIEGATO))
+
+    with pytest.raises(InvalidInputError, match="must be passed to the run") as error:
+        _handle_extraordinary_leave(event, ctx)
+
+    assert error.value.field == "ExtraordinaryLeaveEvent"
+    assert error.value.feature == "extraordinary_leave"
+
+
 def test_full_month_deducts_ordinary_pay_but_insurer_pays_calendar_days() -> None:
     """Art. 42 c. 5-quinquies: the unpaid month accrues no TFR or ordinary INPS pay."""
     effect = _effect(D(2000))
@@ -134,6 +151,7 @@ def test_full_month_deducts_ordinary_pay_but_insurer_pays_calendar_days() -> Non
     lost, insurer = effect.items
     assert lost.kind == "absence_deduction"
     assert insurer.kind == "maternity_item"
+    assert (lost.item_id, insurer.item_id) == ("evt0_abs", "evt0_inps")
     assert (lost.amount, lost.absence_days) == (ordinary, D(26))
     assert (insurer.amount, insurer.absence_days) == (advance, D(31))
     assert (effect.tfr_delta, effect.inps_delta, effect.cover) == (
@@ -154,6 +172,7 @@ def test_full_month_deducts_ordinary_pay_but_insurer_pays_calendar_days() -> Non
     ("vertical", "days", "divisor", "code", "fact"),
     [
         (False, None, 365, None, None),
+        (False, 16, 365, None, None),
         (True, 16, 192, None, None),
         (True, None, 365, "extraordinary_paid_days_unknown", "last_month_paid_days"),
     ],
@@ -179,6 +198,33 @@ def test_vertical_part_time_uses_paid_days_when_stated(
         assert effect.decisions[0].reason_code == code
 
 
+def test_a_whole_vertical_roster_week_deducts_six_ordinary_quotas() -> None:
+    """Missing all three roster days deducts an equivalent full-time week.
+
+    March 9-11 are Monday to Wednesday. The CCNL divisor of 26 counts
+    Monday to Saturday: six quotas of the 60% salary (EUR 1294.96) are EUR 298.84.
+    """
+    event = ExtraordinaryLeaveEvent(
+        date(2026, 3, 9), date(2026, 3, 11), D(1300), last_month_paid_days=16
+    )
+    request = replace(
+        _req(3, event, category=WorkerCategory.IMPIEGATO),
+        weekly_hours=WeeklyHours(D(24)),
+        full_time_weekly_hours=WeeklyHours(D(40)),
+        work_pattern=WorkPattern(
+            weekday_hours=(D(8), D(8), D(8), D(0), D(0), D(0), D(0))
+        ),
+    )
+    run = build_context(request, bundled_repository(), bundled_policies())
+    ctx = replace(event_context(request), insured=insured_terms(run))
+
+    effect = _handle_extraordinary_leave(event, ctx)
+
+    deduction = effect.items[0]
+    assert deduction.kind == "absence_deduction"
+    assert (deduction.absence_days, deduction.amount) == (D(6), D("298.84"))
+
+
 def test_run_pay_stands_in_for_unstated_fixed_pay() -> None:
     """Use the EUR 2158.26 monthly wage meanwhile, but name the blocking fact."""
     effect = _effect(None)
@@ -195,6 +241,7 @@ def test_run_pay_stands_in_for_unstated_fixed_pay() -> None:
     )
     assert effect.decisions[0].reason_code == issue.code
     assert "the monthly pay of the run meanwhile" in issue.message
+    assert issue.capability == "extraordinary_leave"
 
 
 def test_missing_ceiling_keeps_the_uncapped_amount_provisional() -> None:
