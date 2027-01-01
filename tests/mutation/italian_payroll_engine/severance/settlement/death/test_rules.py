@@ -2,9 +2,9 @@
 
 A worker hired 1 January 2020 under a clause of five years of minimum
 service dies on 30 June 2024, before the anniversary of 1 January 2025.  Of
-the 60 months the clause counts 40 were served, so 20 are missing.  With a
+the 60 months the clause counts 54 were served, so 6 are missing.  With a
 TFR pay of 2,700 and 13.5 accruals a year the monthly quota is 2,700 / 13.5
-= 200 (twelve payments a year), and the supplement is 20 x 200 = 4,000.
+= 200 (twelve payments a year), and the supplement is 6 x 200 = 1,200.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ _START = date(2020, 1, 1)
 _DEATH = date(2024, 6, 30)
 _AFTER = date(2026, 1, 1)
 _MINIMUM = 5
-_MONTHS_SERVED = 40
+_MONTHS_SERVED = 54
 _TFR_PAY = _D(2700)
 _DIVISOR = _D("13.5")
 
@@ -104,9 +104,9 @@ def _event(on: date = _DEATH, survivor: bool | None = True) -> TerminationTFREve
 
 
 def test_a_death_before_the_anniversary_pays_the_missing_months() -> None:
-    """20 missing months x 200 a month = 4,000, and the minimum is five years."""
+    """6 missing months x 200 a month = 1,200, and the minimum is five years."""
     amount, short, minimum = death_supplement(_context(), _event(), _MONTHS_SERVED)
-    assert amount == _D(4000)
+    assert amount == _D(1200)
     assert short is True
     assert minimum == _MINIMUM
 
@@ -189,7 +189,7 @@ def test_an_open_ended_apprentice_is_covered() -> None:
     apprentice = Apprentice(months_elapsed=3, fixed_term=False)
     context = _context(contract=apprentice)
     assert death_supplement(context, _event(), _MONTHS_SERVED) == (
-        _D(4000),
+        _D(1200),
         True,
         _MINIMUM,
     )
