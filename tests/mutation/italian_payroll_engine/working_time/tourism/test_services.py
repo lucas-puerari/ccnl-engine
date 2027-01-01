@@ -149,9 +149,7 @@ def test_a_missing_fact_and_a_missing_base_differ_in_cause() -> None:
     no_hours = _run(
         replace(
             _REQUEST,
-            events=(
-                NightShiftEvent(date(2026, 1, 8), supplement_amount=Decimal(10)),
-            ),
+            events=(NightShiftEvent(date(2026, 1, 8), supplement_amount=Decimal(10)),),
         )
     )
 

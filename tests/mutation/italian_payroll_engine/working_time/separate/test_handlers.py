@@ -21,12 +21,12 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
 from italian_payroll_engine.events import (
     SeparateWorkEvent,
     SeparateWorkKind,
     SeparateWorkTime,
 )
-from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.policies import PolicyContext, TfrAxis
@@ -205,9 +205,7 @@ def _terms() -> HourlyTerms:
     ccnl = load_ccnl(_ID)
     rules = ccnl.work_rules
     assert rules is not None
-    work = rules.model_copy(
-        update={"separate_work": SeparateWork(rates=(_clause(),))}
-    )
+    work = rules.model_copy(update={"separate_work": SeparateWork(rates=(_clause(),))})
     return HourlyTerms(
         ccnl=ccnl.model_copy(update={"work_rules": work}), ruleset="sample"
     )

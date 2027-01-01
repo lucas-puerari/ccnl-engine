@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,7 +23,9 @@ from italian_payroll_engine.event.facade import (
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.supplement.base.rules import band_base
-from italian_payroll_engine.working_time.supplement.models import SupplementBand
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _DAY = date(2026, 3, 16)
 

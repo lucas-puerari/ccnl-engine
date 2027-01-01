@@ -153,9 +153,7 @@ def test_two_rates_of_the_same_work_are_rejected() -> None:
 
 def test_the_band_of_the_employer_cites_its_agreement_and_unit() -> None:
     """A rate by the turn of a territorial agreement."""
-    rate = _rate(
-        unit=RateUnit.PER_SHIFT, agreement=SecondLevelAgreement.TERRITORIAL
-    )
+    rate = _rate(unit=RateUnit.PER_SHIFT, agreement=SecondLevelAgreement.TERRITORIAL)
 
     ccnl = with_second_level_rates(
         load_ccnl("commercio-confcommercio"), "4", (rate,), _DAY

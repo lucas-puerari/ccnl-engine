@@ -191,7 +191,8 @@ def _overtime_terms(
     supplements = rules.time_supplements
     assert supplements is not None
     (cifra,) = (b for b in supplements.supplement_bands if b.code == _CODE)
-    assert cifra.overtime is not None
+    hours = cifra.overtime
+    assert hours is not None
     period = cifra.rate.periods[0].model_copy(
         update={"valid_from": starts, "valid_until": None, "value": Decimal("1.6875")}
     )
@@ -204,7 +205,7 @@ def _overtime_terms(
     other_role = cifra.model_copy(
         update={
             "code": "OTHER_ROLE",
-            "overtime": cifra.overtime.model_copy(update={"roles": ("guardian",)}),
+            "overtime": hours.model_copy(update={"roles": ("guardian",)}),
         }
     )
     night = tuple(

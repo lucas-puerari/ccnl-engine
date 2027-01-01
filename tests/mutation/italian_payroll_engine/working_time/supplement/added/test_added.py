@@ -175,9 +175,7 @@ def _by_service() -> HourlyTerms:
     )
     changed = supplements.model_copy(update={"supplement_bands": bands})
     ccnl = _GOMMA.model_copy(
-        update={
-            "work_rules": rules.model_copy(update={"time_supplements": changed})
-        }
+        update={"work_rules": rules.model_copy(update={"time_supplements": changed})}
     )
     return HourlyTerms(ccnl=ccnl, level_code="E", roles=frozenset())
 

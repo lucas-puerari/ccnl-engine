@@ -4,21 +4,24 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.working_time.travel.receipts.models import (
-    MissionExpenses,
-    MissionLimit,
-)
 from italian_payroll_engine.working_time.travel.receipts.rules import (
     meal_daily,
     mission_cutoff,
     paid_mission_days,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.working_time.travel.receipts.models import (
+        MissionExpenses,
+        MissionLimit,
+    )
 
 
 def _clause() -> MissionExpenses:
