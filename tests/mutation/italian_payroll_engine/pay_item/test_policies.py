@@ -121,6 +121,20 @@ def test_require_unknown_axis_reports_policy_and_resolution(
     assert caught.value.resolution is resolution
 
 
+def test_unknown_axis_error_message_identifies_axis_and_policy() -> None:
+    """The error message identifies the unresolved axis and its policy."""
+    resolver = PolicyResolver([_rule(tax="unknown")])
+    resolution = resolver.resolve(
+        "base_salary_earning", PolicyContext(2025, date(2025, 6, 1))
+    )
+    assert resolution is not None
+
+    with pytest.raises(UnresolvablePolicyError) as caught:
+        require(resolution, "tax")
+
+    assert str(caught.value) == "Policy axis 'tax' is UNKNOWN for policy 'p-base'"
+
+
 def test_require_returns_resolution_when_selected_axis_is_concrete() -> None:
     """An unknown on another axis does not block a concrete tax treatment."""
     resolver = PolicyResolver([_rule(contribution="unknown")])
