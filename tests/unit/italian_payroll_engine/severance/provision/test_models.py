@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, localcontext
 from functools import partial
 from typing import TYPE_CHECKING
 
@@ -46,6 +46,17 @@ def test_invalid_balance_is_rejected(year: object, amount: object, field: str) -
         TfrFundBalance(year, amount)  # type: ignore[arg-type]
     assert raised.value.field == field
     assert raised.value.feature == "employment_facts"
+
+
+def test_subcent_balance_is_rejected_under_round_up_context() -> None:
+    """The cents rule does not depend on the caller's rounding mode."""
+    with localcontext() as context:
+        context.prec = 3
+        context.rounding = ROUND_UP
+        # Half-up quantization of 9.991 is 9.99, but round-up would overflow.
+        with pytest.raises(InvalidInputError) as raised:
+            TfrFundBalance(2025, Decimal("9.991"))
+    assert raised.value.field == "TfrFundBalance.amount"
 
 
 def test_a_balance_states_its_revaluations_and_advances() -> None:
