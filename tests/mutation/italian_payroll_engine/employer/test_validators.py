@@ -26,3 +26,12 @@ def test_what_is_not_fund_codes_to_dates_is_refused(joined: object) -> None:
 
     assert error.value.field == "EmployerProfile.funds_joined_on"
     assert error.value.feature == "employer"
+
+
+def test_fund_codes_to_dates_are_kept() -> None:
+    """The stated days are read back by fund code."""
+    profile = EmployerProfile(
+        headcount=Headcount(5), funds_joined_on={"fund": date(2026, 1, 1)}
+    )
+
+    assert profile.funds_joined_on == {"fund": date(2026, 1, 1)}
