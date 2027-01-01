@@ -9,13 +9,22 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.events import AbsenceEvent, MonthlyRateiEvent
+from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.models import MonthAccrualRule
-from italian_payroll_engine.extra_month.monthly.services import run_ratei, year_ratei
+from italian_payroll_engine.extra_month.monthly.services import (
+    paid_days,
+    run_ratei,
+    year_ratei,
+)
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.run.types import PeriodId
@@ -64,6 +73,81 @@ def test_a_month_absent_without_pay_matures_no_rateo() -> None:
         hourly_rate=Decimal(10),
     )
     assert [a.accrued for a in _march(_CONSENT, absence)] == [0, 0]
+
+
+def test_run_counts_no_rateo_for_a_month_off_in_a_vertical_pattern() -> None:
+    """A vertical part-time worker does not accrue in an inactive March."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        employment_period=EmploymentPeriod(date(2020, 1, 1)),
+        work_pattern=WorkPattern(months=frozenset(range(1, 13)) - {3}),
+        events=(_CONSENT,),
+    )
+    assert [a.accrued for a in run_ratei(request, _COMMERCIO)] == [0, 0]
+
+
+def test_paid_days_keep_each_extra_months_own_prior_exclusions() -> None:
+    """Prior exclusions for the fourteenth must not move to the thirteenth."""
+    prior = date(2026, 2, 20)
+    window = ExtraMonthWindow(
+        kind=ExtraMonthKind.FOURTEENTH,
+        payment_year=2026,
+        through=date(2026, 2, 28),
+        matured=Decimal(1),
+        kind_non_accruing_days=(prior,),
+    )
+    state = PeriodState(accrual=EmploymentAccrualState(extra_month_windows=(window,)))
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        opening_state=state,
+        events=(_CONSENT,),
+    )
+    march = frozenset(date(2026, 3, day) for day in range(1, 32))
+    assert paid_days(request) == {
+        ExtraMonthKind.THIRTEENTH: march,
+        ExtraMonthKind.FOURTEENTH: march | {prior},
+    }
+
+
+def test_declared_worker_category_selects_accrual_threshold() -> None:
+    """Lavanderie operai accrue at 14 days; other categories need over 15."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="lavanderie-industriali-assosistema",
+        level_code="A1",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 3, 18)),
+        events=(_CONSENT,),
+    )
+    assert [a.accrued for a in run_ratei(request, ccnl)] == [1]
+
+
+def test_level_category_selects_accrual_threshold() -> None:
+    """A level fixing operaio selects the 14-day rule without a declaration."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+    level = ccnl.levels[0].model_copy(update={"category": WorkerCategory.OPERAIO})
+    ccnl = ccnl.model_copy(update={"levels": (level, *ccnl.levels[1:])})
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="lavanderie-industriali-assosistema",
+        level_code=level.code,
+        employment_period=EmploymentPeriod(date(2026, 3, 18)),
+        events=(_CONSENT,),
+    )
+    assert [a.accrued for a in run_ratei(request, ccnl)] == [1]
 
 
 def test_the_year_plan_counts_no_rateo_for_a_month_not_worked() -> None:
