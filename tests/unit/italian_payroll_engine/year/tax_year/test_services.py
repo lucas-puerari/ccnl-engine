@@ -107,8 +107,13 @@ def test_months_paid_out_of_competence_order_are_refused() -> None:
     assert raised.value.field == "TaxYearPlan.competence_years"
 
 
-def test_resumed_tax_year_preserves_closed_payments_without_computing_them() -> None:
-    """The tax year's payment list includes both closed runs, but it assesses none."""
+def test_resumed_tax_year_preserves_closed_payments_without_computing_them(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Include both closed runs without scheduling or computing any payment."""
+    schedule, compute = Mock(), Mock()
+    monkeypatch.setattr(services, "tax_year_schedule", schedule)
+    monkeypatch.setattr(services, "compute_payments", compute)
     opening = unpaid_months_before(3, day=28)
     plan = TaxYearPlan(2026, (_short(),), opening_state=opening)
     result = _calculate(plan, EngineMode.OPERATIONAL)
@@ -119,6 +124,8 @@ def test_resumed_tax_year_preserves_closed_payments_without_computing_them() -> 
     assert result.coverage.closed == result.payments
     assert result.period_results == ()
     assert result.closing_state == opening
+    schedule.assert_not_called()
+    compute.assert_not_called()
     assert result.bundle_version == "bundle-7"
     assert result.mode is EngineMode.OPERATIONAL
 
