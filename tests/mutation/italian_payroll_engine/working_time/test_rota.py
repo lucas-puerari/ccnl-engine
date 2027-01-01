@@ -122,3 +122,47 @@ def test_the_rota_of_a_guard_is_one_of_its_roles(
 ) -> None:
     """5+1 and 6+1+1 say who the worker is; 5+2 is of the offices too."""
     assert roles_with_rota(roles, rota) == held
+
+
+@pytest.mark.parametrize("missing", ["work_rules", "leave_rules"])
+def test_a_ccnl_without_leave_rules_is_unchanged(missing: str) -> None:
+    """A stated rota has nothing to swap."""
+    ccnl = load_ccnl(_GPG)
+    rules = ccnl.work_rules
+    assert rules is not None
+    work = (
+        None
+        if missing == "work_rules"
+        else rules.model_copy(update={"leave_rules": None})
+    )
+    bare = ccnl.model_copy(update={"work_rules": work})
+
+    assert with_rota(bare, Rota.SIX_ONE_ONE) is bare
+
+
+def test_the_ferie_of_the_rota_cite_their_own_source() -> None:
+    """The provenance of the days of the rota replaces that of the default."""
+    ccnl = load_ccnl(_GPG)
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.leave_rules is not None
+    (row,) = (
+        r
+        for r in ccnl.work_rules.leave_rules.rota_annual_days
+        if r.rota is Rota.SIX_ONE_ONE
+    )
+    marked = row.model_copy(
+        update={"provenance": row.provenance.model_copy(update={"note": "rota"})}
+    )
+    rows = tuple(
+        marked if r is row else r for r in ccnl.work_rules.leave_rules.rota_annual_days
+    )
+    leave = ccnl.work_rules.leave_rules.model_copy(update={"rota_annual_days": rows})
+    rules = ccnl.work_rules.model_copy(update={"leave_rules": leave})
+
+    swapped = with_rota(
+        ccnl.model_copy(update={"work_rules": rules}), Rota.SIX_ONE_ONE
+    ).work_rules
+
+    assert swapped is not None
+    assert swapped.leave_rules is not None
+    assert swapped.leave_rules.provenance == marked.provenance

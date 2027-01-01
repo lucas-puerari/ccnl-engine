@@ -199,3 +199,13 @@ def test_a_caller_multiplier_is_applied_as_given() -> None:
         d.reason_code == "overtime_exempt_quota_premium" for d in result.decisions
     )
     assert not _limited(result)
+
+
+def test_an_unknown_quota_still_shows_the_premium_rate() -> None:
+    """Shifts unstated in a firm of 50: the 8% is known, the quota is not."""
+    event = OvertimeEvent(_DAY, hours=Decimal(5), exempt_quota_hours_before=Decimal(60))
+
+    premium = quota_premium(event, _rule(), 50)
+
+    assert premium is not None
+    assert (premium.unknown, premium.rate) == (True, Decimal("0.08"))

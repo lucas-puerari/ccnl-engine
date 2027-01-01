@@ -32,6 +32,10 @@ from italian_payroll_engine.working_time.overtime.policies import (
     overtime_issues,
     resolve_overtime_rate,
 )
+from italian_payroll_engine.working_time.overtime.tier.rules import (
+    TierPosition,
+    tier_rate,
+)
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 from tests.unit.italian_payroll_engine.builders import _series
 
@@ -331,3 +335,30 @@ def test_a_daily_tier_alone_does_not_cover_the_first_hour(week: str | None) -> N
     only = CCNLOvertimeBands((_band("DAY", "0.20", day=1),))
     with pytest.raises(MissingRuleError, match="overtime band"):
         resolve_overtime_rate(_event("2", week=week), only)
+
+
+def test_an_uncovered_first_hour_says_when_and_what_to_do() -> None:
+    """Only a daily tier: the error carries the date and the way out."""
+    only = _band("DAY", "0.20", day=1)
+    position = TierPosition(None, daily=Decimal(0))
+
+    with pytest.raises(MissingRuleError, match="covers the start") as raised:
+        tier_rate(_event("2"), [(only, Decimal("0.20"))], position)
+
+    error = raised.value
+    assert (error.as_of, error.feature) == (_DAY, "overtime")
+    assert error.remediation == "Supply covered overtime hours or a multiplier."
+
+
+def test_yearly_hours_do_not_move_a_weekly_scale() -> None:
+    """No band counts the year: 48 weekly hours reach the weekly tier."""
+    week = _band("WEEK", "0.40", week=48)
+
+    assert _slices(_event("2", week="48", year="200"), _BASE, week) == [("WEEK", 2)]
+
+
+def test_a_tier_from_the_first_hour_of_the_week_beats_the_plain_band() -> None:
+    """A threshold of one hour, reached at five, whatever the order of the bands."""
+    first = _band("FIRST", "0.20", week=1)
+
+    assert _slices(_event("2", week="5"), first, _BASE) == [("FIRST", 2)]

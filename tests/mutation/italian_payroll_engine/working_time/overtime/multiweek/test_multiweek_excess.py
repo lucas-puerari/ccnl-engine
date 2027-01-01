@@ -7,6 +7,7 @@ p. 32), read as 8 points: 15% to 23%.  D1, hourly 10.0695, 10 hours.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -135,3 +136,23 @@ def test_before_the_renewal_there_is_no_excess() -> None:
         early.event_date, hours=Decimal(10), kind=early.kind, multiplier=Decimal("0.15")
     )
     assert with_multiweek_premium(early, paid, bands) == (paid, None, None)
+
+
+def test_the_decision_of_the_excess_cites_the_clause() -> None:
+    """The capability, the hours of the event and the source of the 8 points."""
+    rules = load_ccnl(_SLUG).work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    excess = rules.time_supplements.multiweek_excess
+    assert excess is not None
+    bands = CCNLOvertimeBands(multiweek_excess=excess, ruleset="sample")
+    event = _event(Decimal(90))
+    paid = replace(event, hourly_rate=Decimal(10), multiplier=Decimal("1.15"))
+
+    _, decision, _ = with_multiweek_premium(event, paid, bands)
+
+    assert decision is not None
+    assert decision.capability == "overtime"
+    assert decision.inputs["hours"] == Decimal(10)
+    assert excess.provenance.location is not None
+    assert decision.source == excess.provenance.location
