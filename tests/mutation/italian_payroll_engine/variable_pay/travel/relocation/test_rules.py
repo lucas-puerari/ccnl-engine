@@ -192,8 +192,45 @@ def test_the_superminimo_in_the_months_of_a_transfer(
     assert _months_paid(event, clause, terms).daily_amount == Decimal(amount)
 
 
+def test_the_months_include_the_hours_of_each_moving_family_member() -> None:
+    """One month plus 40 hours each for an adult and a child: 1730 + 2 x 400."""
+    clause = RelocationMonths(
+        alone=Decimal("0.5"),
+        family=Decimal(1),
+        member_hours=Decimal(40),
+        divisor=Decimal(173),
+    )
+    terms = TravelTerms(None, "test", monthly_pay=Decimal(1730))
+    event = _trip(relocation=True, dependants=1, dependent_children=1)
+
+    assert _months_paid(event, clause, terms).daily_amount == Decimal("2530.00")
+
+
 def _rules_2026() -> TravelAllowanceRules:
     return load_variable_pay_rules(2026).travel_allowance
+
+
+def test_a_transfer_exactly_at_the_remaining_cap_is_within_it() -> None:
+    """Half of 2 x 60 uses exactly the 60 left from the domestic cap."""
+    rules = _rules_2026()
+    event = _trip(relocation=True, relocation_exempt_used=Decimal("1489.37"))
+    assessment = relocation_assessment(event, rules, 2026, Decimal(60), None)
+
+    assert assessment.decision().reason_code == "relocation_within_cap"
+
+
+def test_the_transfer_decision_cites_the_exemption_rule() -> None:
+    """The decision cites the source of the transfer exemption, not the daily cap."""
+    rules = _rules_2026()
+    assert rules.relocation is not None
+    assert rules.relocation.provenance is not None
+    location = rules.relocation.provenance.location
+    assert location is not None
+    assessment = relocation_assessment(
+        _trip(relocation=True), rules, 2026, Decimal(60), None
+    )
+
+    assert assessment.decision().source == location
 
 
 @pytest.mark.parametrize("abroad", [False, True])
@@ -243,6 +280,38 @@ def test_a_tax_year_without_the_exemption_names_the_day() -> None:
         relocation_assessment(event, rules, 2026, Decimal(60), None)
 
     assert error.value.as_of == event.event_date
+
+
+def test_a_tax_year_without_the_exemption_names_the_capability() -> None:
+    """A missing transfer exemption is a travel allowance error."""
+    rules = _rules_2026().model_copy(update={"relocation": None})
+
+    with pytest.raises(MissingRuleError) as error:
+        relocation_assessment(_trip(relocation=True), rules, 2026, Decimal(60), None)
+
+    assert error.value.feature == "travel_allowance"
+
+
+def test_a_missing_family_diaria_names_the_day_of_the_transfer() -> None:
+    """The missing family rule is reported on the date it was needed."""
+    event = _trip(relocation=True, dependants=1)
+
+    with pytest.raises(MissingRuleError) as error:
+        family_daily(event, None, Decimal(60))
+
+    assert error.value.as_of == event.event_date
+
+
+def test_a_missing_family_diaria_explains_how_to_supply_the_amount() -> None:
+    """The caller can supply a combined daily amount without listing dependants."""
+    event = _trip(relocation=True, dependants=1)
+
+    with pytest.raises(MissingRuleError) as error:
+        family_daily(event, None, Decimal(60))
+
+    remediation = error.value.remediation
+    assert remediation is not None
+    assert "daily_amount, no dependants" in remediation.casefold()
 
 
 def test_the_stop_for_the_family_names_the_capability() -> None:
