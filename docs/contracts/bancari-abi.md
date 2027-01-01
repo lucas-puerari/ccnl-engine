@@ -263,6 +263,8 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Permessi e congedi | Art. 110 c. 3, PDF p. 260 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 35 cc. 5-6 e Appendice 10 art. 4 cc. 1, 3, PDF pp. 70 e 379-380 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 60 c. 13, PDF p. 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 61 c. 3, PDF p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 61 cc. 1, 4-5, PDF pp. 156-157 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 63 e Appendice 13, PDF pp. 166 e 410 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 c. 6, PDF p. 168 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 c. 9 p. 169; Appendice 4 art. 5 pp. 358-359 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -272,8 +274,6 @@ Il contratto indica come scadenza il 31 marzo 2026. All'ultimo controllo dei dat
     | Permessi e congedi | Art. 66 c. 14, PDF p. 174 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 67 c. 5, PDF p. 176 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 69 c. 3, PDF p. 180 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Permessi e congedi | Art. 81 c. 3, PDF p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Permessi e congedi | Art. 81 cc. 1, 4-5, PDF pp. 156-157 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Artt. 38, 108 e 114, PDF pp. 99, 255-256 e 270-271 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi per studio | 2019 Art. 37(2)(d) | calcolata |
     | Permessi per studio (3 clausole) | 2019 Art. 65 | calcolata |

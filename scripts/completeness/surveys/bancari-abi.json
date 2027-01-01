@@ -648,7 +648,7 @@
     {
       "id": "leave",
       "variant": "ex_holidays",
-      "clause": "Art. 81 cc. 1, 4-5",
+      "clause": "Art. 61 cc. 1, 4-5",
       "text": 5,
       "page": 156,
       "quote": "spetta annualmente\nun numero di permessi giornalieri retribuiti",
@@ -659,7 +659,7 @@
     {
       "id": "leave",
       "variant": "ex_holidays_unused",
-      "clause": "Art. 81 c. 3",
+      "clause": "Art. 61 c. 3",
       "text": 5,
       "page": 156,
       "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza",

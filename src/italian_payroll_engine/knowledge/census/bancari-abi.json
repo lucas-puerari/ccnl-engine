@@ -1365,7 +1365,7 @@
       "variant": "ex_holidays",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 81 cc. 1, 4-5, signed PDF pp. 156-157"
+        "section": "Art. 61 cc. 1, 4-5, signed PDF pp. 156-157"
       },
       "discriminant": "ex_holidays",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
@@ -1387,7 +1387,7 @@
       "variant": "ex_holidays_unused",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 81 c. 3, signed PDF p. 156"
+        "section": "Art. 61 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
