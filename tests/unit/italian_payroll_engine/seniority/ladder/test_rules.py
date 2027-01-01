@@ -126,15 +126,16 @@ class TestResolveTierAmount:
         assert result == Decimal("60.00")
 
     def test_both_none_raises(self) -> None:
-        """Neither months nor a count: the error names the seniority feature."""
+        """With neither input, the error explains when months are required."""
         t1 = SeniorityTier.model_validate({
             "cadence_months": 24,
             "maximum_count": 3,
             "amount_by_level": {"L1": _series("10.00")},
             "provenance": TEST_PROV,
         })
-        with pytest.raises(
-            InvalidInputError, match="seniority_months is required"
-        ) as excinfo:
+        with pytest.raises(InvalidInputError) as excinfo:
             resolve_tier_amount((t1,), "L1", _AS_OF)
         assert excinfo.value.feature == "seniority"
+        assert str(excinfo.value) == (
+            "seniority_months is required when count_override is not given"
+        )
