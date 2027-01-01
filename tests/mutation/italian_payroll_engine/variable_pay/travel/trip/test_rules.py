@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -13,6 +15,9 @@ from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _FLAT = Decimal("350.20")
 _DAYS = TravelAllowanceEvent(
@@ -61,3 +66,14 @@ def test_the_agreed_pay_needs_the_flat_trasferta() -> None:
     assert e.value.feature == "travel_allowance"
     with pytest.raises(InvalidInputError, match="trip_pay"):
         replace(_DAYS, trip_pay=Decimal(0))
+
+
+def test_a_missing_fact_of_the_employer_names_the_day_of_the_event() -> None:
+    """A CCNL with a legacy section needs to know whether the employer is one."""
+    rules = cast("CcnlTravelAllowance", SimpleNamespace(legacy_section=object()))
+    event = replace(_DAYS, trip_pay=Decimal(600))
+
+    with pytest.raises(MissingRuleError) as error:
+        trip_overtime(event, TravelTerms(rules, "x"), _FLAT)
+
+    assert error.value.as_of == date(2026, 6, 15)
