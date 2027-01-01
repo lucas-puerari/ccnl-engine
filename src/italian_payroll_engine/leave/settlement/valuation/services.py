@@ -42,6 +42,7 @@ from italian_payroll_engine.variable_pay.shift_premium.rules import (
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.leave.models import LeaveRules
     from italian_payroll_engine.period.context.services import RunContext
 
 
@@ -104,7 +105,7 @@ def _proportional_chain(ctx: RunContext) -> MonthlyPayChain:
     )
 
 
-def _vertical_ferie_pay(ctx: RunContext) -> Decimal | None:
+def _vertical_ferie_pay(ctx: RunContext, rules: LeaveRules) -> Decimal | None:
     """Return the monthly pay that values a day of leave of a vertical week.
 
     The days are already reduced to the days worked, so a day is worth the
@@ -116,7 +117,7 @@ def _vertical_ferie_pay(ctx: RunContext) -> Decimal | None:
         The full-time monthly pay times the hours of a worked day over those
         of a full-time day; ``None`` when every day of the week is worked.
     """
-    week = vertical_week_ratio(ctx.request)
+    week = vertical_week_ratio(ctx.request, rules)
     if week is None:
         return None
     chains = ctx.month_chains
@@ -141,13 +142,17 @@ def _settlement_terms(
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chains = ctx.month_chains
     monthly = _monthly_pay(ctx, chains.closing)
-    vertical = terms.rules is not None and terms.rules.vertical_week_prorated
+    rules = terms.rules
     kept = LeaveAccount() if account is None else account
     proportional = _proportional_chain(ctx)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
-        vertical_ferie_pay=_vertical_ferie_pay(ctx) if vertical else None,
+        vertical_ferie_pay=(
+            _vertical_ferie_pay(ctx, rules)
+            if rules is not None and rules.vertical_week_prorated
+            else None
+        ),
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=part_time_ratio(ctx.request),

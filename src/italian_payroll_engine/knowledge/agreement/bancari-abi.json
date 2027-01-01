@@ -211,7 +211,7 @@
       },
       {
         "kind": "info",
-        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours."
+        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours. Neither art. 38 c. 13 p. 97 nor annex 5 pp. 300-301 specifies the denominator for daily duty. Retain the more favourable reading: divide by the worker's own scheduled hours, so four hours at the desk on a four-hour day give 126.62 / 30 x 4/4 = EUR 4.22. The alternative divides by the full-time day; at 37 hours over five days, 126.62 / 30 x 4/7.4 = EUR 2.28. No annex increase applies at four desk hours."
       },
       {
         "kind": "simplification",
@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "53c74d5d98ea129f9341deb4630058e4890f5ae125bdf9a33ee2fd7089af5698",
+    "source_hash": "0cd8f74e6ab176a814d437158dd1ac15ef7f34d9e9085091b8334993ec8c0c59",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20211,6 +20211,47 @@
       ],
       "supplement_bands": [
         {
+          "code": "ABI_REST_DAY_GUARD",
+          "description": "Day guard on weekly rest with compensatory rest",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-23",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "levels": [
+            "1e2A"
+          ],
+          "role": "abi_day_guard",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "273, 277",
+              "section": "Arts. 115 c. 3 and 117 c. 12",
+              "quote": "ha diritto al riposo compensativo in altro giorno lavorativo della settimana successiva, con diritto ad un compenso pari al 30% della paga oraria"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "For certified day guarding on weekly rest, pay 30% only; the employer grants compensatory rest. Submit either HolidayWorkEvent or OvertimeEvent, not both for the same hours."
+          }
+        },
+        {
           "code": "U_REST_DAY_0",
           "description": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 117, c. 12.",
           "work": "rest_day",
@@ -20406,7 +20447,8 @@
         },
         {
           "code": "U_NIGHT_SHIFT_4",
-          "description": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+          "description": "Night shift with more than two hours between 22:00 and 06:00",
+          "service": "abi_night_full",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -20418,33 +20460,68 @@
             ]
           },
           "hours_paid_apart": false,
+          "per_shift": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "258",
-              "section": "Allegato n. 3, indennità e compensi vari",
-              "quote": "- turno notturno 30,68"
+              "page": "231, 260, 298",
+              "section": "Arts. 96 c. 7, 110 c. 6 and Annex 3",
+              "quote": "L'indennità di turno notturno viene erogata in misura intera se la prestazione è compresa per oltre 2 ore fra le 22 e le 6"
             },
-            "transformation": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+            "transformation": "Pay EUR 30.68 per turn certified as abi_night_full, the same service as NightShiftEvent. Use only one event for the same turn.",
             "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
             }
+          }
+        },
+        {
+          "code": "ABI_SHIFT_NIGHT_SHORT",
+          "description": "Night shift with up to two hours between 22:00 and 06:00",
+          "service": "abi_night_short",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "15.34"
+              }
+            ]
           },
-          "per_shift": true
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "231, 260, 298",
+              "section": "Arts. 96 c. 7, 110 c. 6 and Annex 3",
+              "quote": "in misura pari alla metà se la prestazione notturna è di durata fino a 2 ore"
+            },
+            "transformation": "Pay EUR 30.68 / 2 per turn certified as abi_night_short, the same service as NightShiftEvent. Use only one event for the same turn.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            }
+          }
         },
         {
           "code": "U_QUADRI_REST_DAY",
@@ -21080,6 +21157,7 @@
             "ABI_LATE_EXIT",
             "ABI_NIGHT_FULL",
             "ABI_NIGHT_SHORT",
+            "ABI_SHIFT_NIGHT_SHORT",
             "U_DAY_SHIFT_3",
             "U_NIGHT_SHIFT_4"
           ],
@@ -21088,11 +21166,7 @@
             "3A1",
             "3A2",
             "3A3",
-            "3A4",
-            "QD1",
-            "QD2",
-            "QD3",
-            "QD4"
+            "3A4"
           ],
           "provenance": {
             "status": "derived",
@@ -21109,10 +21183,58 @@
               "section": "Art. 108 c. 8 and Annex 3",
               "quote": "AI personale che svolge attività di promozione\ne consulenza, ovvero è addetto ad una succursale situata\nin località turistica 0 presso centri commerciali, ipermer-\ncati e grandi magazzini"
             },
-            "transformation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a tourist, shopping-centre, hypermarket or department-store branch, on a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Pay EUR 18.42 only for actual duty, not in addition to shift or art. 109 c. 3 pay. Annex 3 tables the rate for both areas and quadri; art. 108 is in the professional-area chapter.",
+            "transformation": "The service certifies Saturday promotion and consultancy at any branch OR duty at a tourist, shopping-centre, hypermarket or department-store branch, on a Monday-afternoon to Saturday-morning or Tuesday-to-Saturday workweek. Pay EUR 18.42 only for actual duty, not in addition to shift or art. 109 c. 3 pay. This row applies to the professional areas under art. 108 c. 8.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T17:15:30+01:00",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "ABI_QUADRI_TOURIST_SATURDAY",
+          "description": "Certified Saturday consultancy or qualifying branch duty for quadri",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "18.42"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_tourist_saturday",
+          "weekdays": [
+            6
+          ],
+          "levels": [
+            "QD1",
+            "QD2",
+            "QD3",
+            "QD4"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "231, 298",
+              "section": "Art. 96 c. 6 and Annex 3",
+              "quote": "per ogni sabato di effettivo espletamento di detto incarico"
+            },
+            "transformation": "Pay EUR 18.42 per actual Saturday of certified consultancy or qualifying branch duty on an eligible workweek. Art. 96 c. 6 does not exclude other shift pay; the art. 108 c. 8 prohibition applies only to the professional areas.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2027-01-01T22:04:04+01:00",
               "verification_status": "unverified"
             }
           }
@@ -21343,7 +21465,7 @@
             "section": "Art. 60 c. 12",
             "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
           },
-          "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+          "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-27T17:07:50+01:00",
@@ -21517,7 +21639,7 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156-157, 379-380",
-              "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+              "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
               "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
             },
             "extraction": {
@@ -21557,7 +21679,7 @@
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
             "page": "156",
-            "section": "Art. 81 c. 3",
+            "section": "Art. 61 c. 3",
             "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
           },
           "extraction": {
@@ -21667,14 +21789,38 @@
           }
         },
         "skip_wholly_unpaid_month": true
+      },
+      "ferie_week_days": 5,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "93, 154",
+          "section": "Arts. 38 c. 2(a) and 60 c. 10",
+          "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+        },
+        "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+          "verification_status": "unverified"
+        }
       }
     },
     "leave_rules_by_category": {
       "quadro": {
         "default_annual_days": 26,
         "entitlement_tiers": [],
+        "vertical_week_prorated": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-221747",
@@ -21684,19 +21830,16 @@
               "published_on": "2025-07-14",
               "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             },
-            "page": "153",
-            "section": "Art. 60 cc. 2-3",
-            "quote": "il periodo annuale di ferie è fissato in 26 giorni."
+            "page": "93, 153",
+            "section": "Arts. 38 c. 2(a), 60 c. 3",
+            "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell'interessato al minor numero di giornate lavorative mediamente prestate nella settimana"
           },
           "extraction": {
             "method": "manual",
-            "extraction_timestamp": "2026-12-27T17:26:27+01:00",
-            "verification_status": "verified",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T17:26:27+01:00",
-            "review_id": "2026-12-27-gpt-6-sol-leave-categories"
+            "extraction_timestamp": "2027-01-01T22:04:04+01:00",
+            "verification_status": "unverified"
           },
-          "transformation": "The annual entitlement is 26 days. State the direct_quadro_hire role for workers originally hired as quadri; in the hire year they accrue two days per month including the hiring fraction, capped at 20, or exactly 20/12 days by semester for disabled hires. Do not apply the direct-hire exception to promotions."
+          "transformation": "The annual entitlement is 26 days, scaled by the share of working days in a vertical schedule. Value whole residual working days at exit without applying the vertical fraction again. State the direct_quadro_hire role for workers originally hired as quadri; in the hire year they accrue two days per month including the hiring fraction, capped at 20, or exactly 20/12 days by semester for disabled hires. Do not apply the direct-hire exception to promotions."
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
@@ -21740,7 +21883,7 @@
               "section": "Art. 60 c. 12",
               "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
             },
-            "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+            "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-27T17:07:50+01:00",
@@ -21850,7 +21993,7 @@
                   "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
                 },
                 "page": "156-157, 379-380",
-                "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+                "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
                 "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
               },
               "extraction": {
@@ -21887,7 +22030,7 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156",
-              "section": "Art. 81 c. 3",
+              "section": "Art. 61 c. 3",
               "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
             },
             "extraction": {
@@ -21907,6 +22050,29 @@
           "annual_days": "24",
           "cap_days": "20",
           "role": "direct_quadro_hire"
+        },
+        "ferie_week_days": 5,
+        "vertical_week_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "93, 154",
+            "section": "Arts. 38 c. 2(a) and 60 c. 10",
+            "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+          },
+          "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+            "verification_status": "unverified"
+          }
         }
       }
     },
@@ -22434,7 +22600,7 @@
             "section": "Art. 78 cc. 2-3, 9",
             "quote": "Nei con-\nfronti dei quadri direttivi il trattamento di diaria resta co-\nmunque escluso peri primi 5 giorni di missione nel mese."
           },
-          "transformation": "In a domestic calendar month, count the chronologically supplied non-short-range mission blocks: up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt.",
+          "transformation": "In a calendar month, count the chronologically supplied non-short-range mission blocks, in Italy and abroad: cc. 2 and 8 count the days of mission of the month without distinction. DECLARED READING; counting the two apart would pay less. In Italy: up to five days in the month pay documented board and lodging, capped at the daily allowance. From the sixth day the areas are paid the daily allowance for every day of the month; quadri direttivi keep receipts for the first five (c. 3: “resta comunque escluso” names only them). No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -25773,7 +25939,7 @@
               "section": "Art. 60 c. 12",
               "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
             },
-            "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+            "transformation": "Credit one twelfth for each full service month at termination (art. 60 c. 12 p. 155). The engine credits the hiring month in full, including a mid-month start, under art. 60 cc. 2-3 p. 153.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-27T17:07:50+01:00",
@@ -25947,7 +26113,7 @@
                   "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
                 },
                 "page": "156-157, 379-380",
-                "section": "Art. 81 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
+                "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
                 "quote": "che dette ex festività ricorrano in giorni in cui sia pre-\nvista la prestazione lavorativa ordinaria per l’interes-\nsato, secondo l'orario settimanale contrattualmente\nstabilito per il medesimo;"
               },
               "extraction": {
@@ -25987,7 +26153,7 @@
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
               "page": "156",
-              "section": "Art. 81 c. 3",
+              "section": "Art. 61 c. 3",
               "quote": "sulla base dell'ultima mensilità percepita\nnell'anno di competenza secondo il comune criterio\n(1/360 della retribuzione annua per ogni giornata), entro\nla fine di febbraio dell'anno successivo."
             },
             "extraction": {
@@ -26097,6 +26263,29 @@
             }
           },
           "skip_wholly_unpaid_month": true
+        },
+        "ferie_week_days": 5,
+        "vertical_week_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "93, 154",
+            "section": "Arts. 38 c. 2(a) and 60 c. 10",
+            "quote": "il computo delle ferie viene effettuato sulla base dei soli giorni lavorativi dal lunedì al venerdì"
+          },
+          "transformation": "Use a Monday–Friday ferie week at full time even when the roster has four or six days. Art. 38 c. 2(a) still prorates the days for vertical part time, not compressed full time.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2027-01-01T22:33:51+01:00",
+            "verification_status": "unverified"
+          }
         }
       }
     },

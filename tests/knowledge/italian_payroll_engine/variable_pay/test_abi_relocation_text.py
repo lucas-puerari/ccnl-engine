@@ -117,8 +117,18 @@ def test_missing_quadri_transfer_notice_pays_the_daily_allowance(
 
 @pytest.mark.parametrize(
     ("days", "children", "adults", "expected"),
-    [(10, 0, 0, "1336.70"), (1, 1, 0, "213.87"), (1, 0, 1, "213.87")],
-    ids=["quadro-settlement", "quadro-with-one-moving-child", "quadro-with-one-adult"],
+    [
+        (10, 0, 0, "1336.70"),
+        (1, 1, 0, "213.87"),
+        (1, 0, 1, "213.87"),
+        (1, 1, 1, "294.07"),
+    ],
+    ids=[
+        "quadro-settlement",
+        "quadro-with-one-moving-child",
+        "quadro-with-one-adult",
+        "quadro-with-child-and-household-help",
+    ],
 )
 def test_the_quadro_settlement_days_take_the_quadro_rate(
     days: int, children: int, adults: int, expected: str
@@ -127,6 +137,8 @@ def test_the_quadro_settlement_days_take_the_quadro_rate(
 
     DECLARED READING: cents rounded half up to EUR 133.67. Ten days
     pay EUR 1,336.70; one with a child pays 133.67 + 80.20 = 213.87.
+    A child and household help each add 60% of EUR 133.67 (EUR 80.20),
+    so one moving day pays EUR 133.67 + 2 x EUR 80.20 = EUR 294.07.
     The employer states how many settlement and moving days were needed.
     """
     move = TravelAllowanceEvent(

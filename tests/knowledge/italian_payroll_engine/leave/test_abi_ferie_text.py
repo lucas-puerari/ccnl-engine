@@ -77,6 +77,31 @@ def test_3a4_annual_rate_changes_in_the_next_calendar_year(
     assert ferie.accrued_twelfths == twelfths
 
 
+def test_ferie_credits_the_whole_hiring_month_at_termination() -> None:
+    """Signed ABI CCNL art. 60 cc. 2, 12, pp. 153, 155 and 3A1 table p. 296.
+
+    A 20 March hire leaving on 31 March earns 20/12 days, worth
+    (20/12) x (13 x EUR 2,742.34 / 360) = EUR 165.05.
+    """
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(
+            date(2026, 3, 20), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+    )
+    assert amounts(result, "leave_ferie") == [Decimal("165.05")]
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    accrual = work.leave_rules.ferie_accrual
+    assert accrual is not None
+    assert accrual.provenance is not None
+    note = accrual.provenance.transformation
+    assert note is not None
+    assert "does not yet support" not in note
+
+
 def test_a_full_march_of_ferie_left_at_termination() -> None:
     """3A1: 20/12 days * (13 * 2742.34 / 360) = EUR 165.05."""
     result = commercio_run(
