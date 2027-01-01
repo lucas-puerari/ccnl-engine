@@ -2,19 +2,28 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from unittest.mock import Mock
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.events import BonusEvent
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.rating import handlers
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.unit.italian_payroll_engine.event.builders import event_context
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 _SANITA = load_ccnl("sanita-aran")
 
@@ -27,28 +36,33 @@ def _rule() -> tuple[date, Decimal]:
     return rule.valid_from, rule.share
 
 
-def _context() -> Mock:
+def _context() -> _EventHandlerCtx:
+    opening = event_context(
+        CompetencePeriod(year=2026, month=3),
+        date(2026, 3, 27),
+        load_policy_resolver(),
+        PolicyContext(year=2026, as_of=date(2026, 3, 1)),
+        fringe_threshold_of(
+            load_variable_pay_rules(2026).fringe_benefit, 2026, with_children=False
+        ),
+    )
     hourly = HourlyTerms(ccnl=_SANITA, ruleset="sanita-aran", version="v3")
-    return Mock(spec=_EventHandlerCtx, hourly=hourly)
+    return replace(opening, evt_id="ev", hourly=hourly)
 
 
 def _award(day: date) -> BonusEvent:
     return BonusEvent(day, Decimal(100), positive_rating_mean=Decimal(500))
 
 
-def test_the_premium_is_recorded_with_the_facts_it_comes_from(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_the_premium_is_paid_and_recorded_with_its_facts() -> None:
     """The floor applies from its first day on: a share of the mean of 500."""
-    standard = Mock(return_value=EventEffect())
-    monkeypatch.setattr(handlers, "_handle_standard", standard)
     first, share = _rule()
-    context = _context()
-    effect = handlers.handle_rating_bonus(_award(first), context)
+    effect = handlers.handle_rating_bonus(_award(first), _context())
+    (item,) = effect.items
     (decision,) = effect.decisions
     floor = (Decimal(500) * share).quantize(Decimal("0.01"))
 
-    assert standard.call_args.args[1] is context
+    assert item.amount == Decimal(100) + floor
     assert decision.capability == "bonus"
     assert decision.status is CalculationStatus.FINAL
     assert decision.reason_code == "contractual_rating_premium"

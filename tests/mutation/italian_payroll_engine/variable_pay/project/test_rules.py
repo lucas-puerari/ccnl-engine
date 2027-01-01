@@ -190,16 +190,12 @@ def test_the_excess_notice_cites_the_section_of_the_clause() -> None:
 
 
 def test_the_table_is_read_on_the_competence_date() -> None:
-    """A table of another day would give another cap."""
+    """100 a month in March, nothing any other day: 15% of 1,200 is 180."""
     ctx = _ctx(paid=Decimal(0))
-    days: list[date] = []
+    table = {date(2026, 3, 1): Decimal(100)}
     level = cast("SimpleNamespace", ctx.contract.level)
+    level.base_salary = SimpleNamespace(value_at=lambda day: table.get(day, 0))
+    (payable,) = capped_project_events(ctx)
 
-    def _value_at(day: date) -> Decimal:
-        days.append(day)
-        return Decimal(100)
-
-    level.base_salary = SimpleNamespace(value_at=_value_at)
-    capped_project_events(ctx)
-
-    assert days == [date(2026, 3, 1)]
+    assert isinstance(payable, BonusEvent)
+    assert payable.amount == Decimal("180.00")
