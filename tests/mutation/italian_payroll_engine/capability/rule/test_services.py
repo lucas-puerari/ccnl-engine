@@ -1,17 +1,22 @@
 """Rule identifiers and records reported for a real payroll context."""
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.capability.rule.services import (
+    _family_rules,
     _in_force,
+    _pension_rules,
+    _standby_rules,
     _surtax_rules,
     contract_rules,
     tax_rules,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -34,6 +39,71 @@ def _context(**kwargs: object) -> RunContext:
         **kwargs,  # type: ignore[arg-type]
     )
     return build_context(request, bundled_repository(), bundled_policies())
+
+
+def test_salary_reports_active_extra_month_period() -> None:
+    """The active additional-month period is included in salary rules."""
+    ctx = _context()
+    ccnl = ctx.contract.ccnl
+    assert ccnl.ruleset is not None
+    period = ccnl.parameters.additional_months.period_at(ctx.contract.tctx.competence)
+    assert period is not None
+    assert (
+        f"{ccnl.ruleset.id}:additional_months[{period.valid_from}]",
+        period.provenance,
+    ) in contract_rules(ctx)["base_salary"]
+
+
+def test_family_reports_ruleset_identity() -> None:
+    """Family deductions report the identity of their own ruleset."""
+    ctx = _context()
+    rules = ctx.repo.load_family_deduction_rules(ctx.fiscal_year)
+    assert rules.ruleset is not None
+    assert _family_rules(ctx)[0] == (
+        f"{rules.ruleset.id}:spouse",
+        rules.spouse.provenance,
+    )
+
+
+def test_standby_reports_record() -> None:
+    """Standby reports the CCNL standby block and its source."""
+    ctx = _context()
+    ccnl = ctx.contract.ccnl
+    assert ccnl.ruleset is not None
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.standby_rules is not None
+    assert _standby_rules(ctx) == (
+        (
+            f"{ccnl.ruleset.id}:work_rules.standby_rules",
+            ccnl.work_rules.standby_rules.provenance,
+        ),
+    )
+
+
+def test_pension_reports_enrolled_fund_period() -> None:
+    """The enrolled fund's active rate periods are attributed to that fund."""
+    ctx = _context(pension_fund=PensionFundEnrolment("COMETA", Decimal("0.012"), True))
+    ccnl = ctx.contract.ccnl
+    assert ccnl.ruleset is not None
+    fund = next(f for f in ccnl.parameters.employer_funds if f.code == "COMETA")
+    key, series = next(
+        (key, series)
+        for key, series in fund.rate_series()
+        if series is not None
+        and series.period_at(ctx.contract.tctx.competence) is not None
+    )
+    assert series is not None
+    period = series.period_at(ctx.contract.tctx.competence)
+    assert period is not None
+    assert (
+        f"{ccnl.ruleset.id}:employer_funds[COMETA].{key}[{period.valid_from}]",
+        period.provenance or fund.provenance,
+    ) in _pension_rules(ctx)
+
+
+def test_contractual_funds_key_is_present() -> None:
+    """Contractual health fund rules have a stable capability key."""
+    assert "contractual_funds" in contract_rules(_context())
 
 
 def test_no_period_in_force_returns_no_rule() -> None:
