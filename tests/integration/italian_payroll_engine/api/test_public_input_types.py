@@ -98,6 +98,11 @@ def _engine_types(annotation: object) -> list[type]:
 
 
 def _roots() -> list[type]:
+    """Return the classes a caller builds or passes in.
+
+    Returns:
+        Those of the inputs and events and the input classes of the root.
+    """
     inputs = importlib.import_module("italian_payroll_engine.inputs")
     events = importlib.import_module("italian_payroll_engine.events")
     root = importlib.import_module("italian_payroll_engine")
@@ -110,6 +115,11 @@ def _roots() -> list[type]:
 
 
 def _is_built_by_value(cls: type) -> bool:
+    """Return whether a caller builds values of a class itself.
+
+    Returns:
+        ``True`` for a dataclass, a pydantic model or an enum.
+    """
     return (
         dataclasses.is_dataclass(cls)
         or issubclass(cls, BaseModel)

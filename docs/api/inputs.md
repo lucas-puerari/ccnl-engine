@@ -220,7 +220,7 @@ Vedi [Stato paga: pignoramenti e cessioni del quinto](../engine/payroll-state-ne
 
 ::: italian_payroll_engine.inputs.DeferredShortfall
 
-## Saldi di partenza
+## Saldi di partenza { #state-types }
 
 Sono i tipi che compongono `PeriodState`. Servono se costruisci a mano lo stato iniziale, per esempio quando inizi a calcolare a metà anno: vedi [Stato iniziale e saldi importati](../engine/opening-state.md#state-built-by-hand).
 

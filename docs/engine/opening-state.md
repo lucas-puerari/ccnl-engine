@@ -151,9 +151,9 @@ Se inizi a metà anno puoi anche scrivere direttamente un `PeriodState`. Ha due 
 * `accrual`: quello che è maturato. Cedolini di competenza chiusi, imponibile INPS, TFR, ferie e permessi, ratei delle mensilità aggiuntive.
 * `cash`: quello che è stato pagato nell'anno fiscale. Pagamenti, progressivi, crediti riconosciuti e periodi di lavoro.
 
-Il motore non può sapere cosa hai omesso: un campo non indicato vale zero, per esempio nessuna addizionale da trattenere. I tipi sono elencati in [Saldi di partenza](../api/inputs.md).
+Il motore non può sapere cosa hai omesso: un campo non indicato vale zero o vuoto, per esempio nessuna addizionale da trattenere. I tipi sono elencati in [Saldi di partenza](../api/inputs.md#state-types).
 
-L'esempio calcola giugno 2026 per un assunto del 1 gennaio. Gli importi da gennaio a maggio sono inventati.
+L'esempio calcola giugno 2026 per un assunto del 1 gennaio. I progressivi da gennaio a maggio sono quelli che il motore calcola per lo stesso lavoratore. Per questo giugno dà lo stesso lordo (1.783,75 €) e lo stesso netto (1.523,46 €) del piano annuale.
 
 ```python
 --8<-- "docs/examples/midyear/example.py"

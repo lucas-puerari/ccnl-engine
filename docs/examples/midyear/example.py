@@ -3,7 +3,8 @@
 Commercio level 4, hired on 1 January 2026.  January to May were paid
 elsewhere: their totals go into a
 :class:`~italian_payroll_engine.inputs.PeriodState`, and June is computed
-on it.  The figures are made up for the example.
+on it.  The totals are those the engine computes for these months of the same
+worker, so June comes out as in the yearly plan.
 """
 
 from datetime import date
