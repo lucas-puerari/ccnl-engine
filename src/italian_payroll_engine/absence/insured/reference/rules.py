@@ -14,6 +14,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.insured.probation.rules import law_alone
 from italian_payroll_engine.absence.insured.weather.farm.rules import contractual_wage
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
@@ -28,7 +29,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.rules import MonthPay
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
-__all__ = ["WAGE_UNKNOWN", "on_february_wage", "on_prior_net_pay", "paid_by_fund"]
+__all__ = [
+    "WAGE_UNKNOWN",
+    "insurer_basis_issues",
+    "on_february_wage",
+    "on_prior_net_pay",
+    "paid_by_fund",
+]
 
 #: The wage of 1 February the top-up is measured on is not known.
 WAGE_UNKNOWN = "injury_reference_wage_unknown"
@@ -68,7 +75,7 @@ def paid_by_fund(rules: InjuryRules, terms: InsuredTerms) -> bool:
     """
     employer = terms.employer
     member = employer is not None and employer.extra_legem_fund_member
-    return rules.february_wage and bool(member)
+    return (rules.february_wage or rules.conventional_wage) and bool(member)
 
 
 def on_february_wage(
@@ -88,7 +95,11 @@ def on_february_wage(
         wage neither stated nor in the tables of that day.
     """
     pay = terms.pay
-    if rules is None or not rules.february_wage or pay is None or not pay.monthly:
+    if rules is None or pay is None or not pay.monthly:
+        return rules, ()
+    if rules.conventional_wage:
+        return _on_conventional_wage(rules, terms, event, year, pay)
+    if not rules.february_wage:
         return rules, ()
     issues: tuple[CalculationIssue, ...] = ()
     divisor = pay.quota.divisor
@@ -99,12 +110,87 @@ def on_february_wage(
         chain = terms.hourly_chain or pay.chain
         wage = _daily(terms, divisor, contractual_wage(chain))
         issues = (_unknown(),) if rules.integration_bands else ()
-    share = wage * divisor / pay.monthly
+    return _on_daily_wage(rules, wage, pay), issues
+
+
+def _on_daily_wage(rules: InjuryRules, wage: Decimal, pay: MonthPay) -> InjuryRules:
+    """Return the wage-based shares expressed on the current payable units.
+
+    Returns:
+        The rule with scaled integration bands.
+    """
+    if rules.reference_wage_per_insured_day or rules.conventional_wage:
+        return rules.model_copy(update={"reference_daily_wage": wage})
+    share = wage * pay.quota.divisor / pay.monthly
     bands = tuple(
         band.model_copy(update={"rate": band.rate * share})
         for band in rules.integration_bands
     )
-    return rules.model_copy(update={"integration_bands": bands}), issues
+    return rules.model_copy(update={"integration_bands": bands})
+
+
+def _on_conventional_wage(
+    rules: InjuryRules,
+    terms: InsuredTerms,
+    event: WorkInjuryEvent,
+    year: int,
+    pay: MonthPay,
+) -> tuple[InjuryRules, tuple[CalculationIssue, ...]]:
+    """Price a conventional-wage supplement only with the required facts.
+
+    Returns:
+        The scaled rule, or statutory pay with the relevant missing-fact notice.
+    """
+    if not rules.integration_bands:
+        return rules, ()
+    employer = terms.employer
+    if employer is None or employer.extra_legem_fund_member is None:
+        fact = "extra_legem_fund_member"
+        message = "State whether the employer belongs to the extra legem fund."
+    else:
+        wage = (event.contractual_wage_by_year or {}).get(year)
+        if wage is not None:
+            return _on_daily_wage(rules, wage, pay), ()
+        fact = _FACT
+        message = (
+            "State the ministerial conventional daily wage for the province and year."
+        )
+    return law_alone(rules), (
+        CalculationIssue(
+            code=WAGE_UNKNOWN,
+            message=message,
+            status=CalculationStatus.PROVISIONAL,
+            capability="workplace_injury",
+            cause=IssueCause.FACT,
+            fact=fact,
+        ),
+    )
+
+
+def insurer_basis_issues(
+    rules: InjuryRules | None, event: WorkInjuryEvent, indemnity: Decimal
+) -> tuple[CalculationIssue, ...]:
+    """Report an estimate used instead of the certified event-month basis.
+
+    Returns:
+        A provisional notice only when a net insurer payment was estimated.
+    """
+    if rules is None or not rules.insurer_net_basis or not indemnity:
+        return ()
+    if event.insurer_net_daily_pay is not None:
+        return ()
+    return (
+        CalculationIssue(
+            code="injury_insurer_net_basis_unknown",
+            message="The injury advance uses estimated contribution-net current pay. "
+            "State the certified net daily insurer base for the month of the injury, "
+            "including extra-month twelfths.",
+            status=CalculationStatus.PROVISIONAL,
+            capability="workplace_injury",
+            cause=IssueCause.FACT,
+            fact="insurer_net_daily_pay",
+        ),
+    )
 
 
 def on_prior_net_pay(

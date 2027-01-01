@@ -835,11 +835,13 @@
         "section": "Art. 16"
       },
       "discriminant": "service_injury_2009",
-      "rule": "No operative bundle value/reader for sickness_service_injury_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "DPR 51/2009 Art. 16, PDF pp. 19-20: c. 3 was replaced by DPR 57/2022 Art. 29. For c. 4, model full fixed continuous remuneration during a pending service-cause decision in health availability, then recovery of half from months 13-18 and all afterwards if denied. For c. 6, preserve shift allowances if a service wound prevents finishing the shift. At EUR 2,000 monthly the recovery is EUR 1,000 per month in months 13-18 and EUR 2,000 per month after month 18, subject to eligibility."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.sickness_rules.service_cause_full_pay",
+      "calculation": "src/italian_payroll_engine/sickness/day/models.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_police_recognised_service_injury"
+      ],
+      "remediation": "Recognised cases keep fixed and continuing pay through service_cause. Declared outside this path: c. 3 was replaced by DPR 57/2022 Art. 29. For c. 4, model full fixed continuous remuneration during a pending service-cause decision in health availability, then recovery of half from months 13-18 and all afterwards if denied. For c. 6, preserve shift allowances if a service wound prevents finishing the shift. At EUR 2,000 monthly the recovery is EUR 1,000 per month in months 13-18 and EUR 2,000 per month after month 18, subject to eligibility."
     },
     {
       "id": "sickness_service_injury_2022",
@@ -850,11 +852,13 @@
         "section": "Art. 29"
       },
       "discriminant": "service_injury_2022",
-      "rule": "No operative bundle value/reader for sickness_service_injury_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "DPR 57/2022 Art. 29, PDF p. 44: permanent partial unfitness, pending service-cause recognition, retains full fixed continuous pay even beyond the ordinary limit and uses separate history. If denied and no applicable alternative-role or compatible-duty procedure is initiated, recover half in months 13-18 and all after 18; do not recover if the ruling is after month 24. At EUR 2,000/month that is EUR 1,000 and EUR 2,000 per month respectively, or zero when recovery is barred. Track the decision date and route, not a generic injury integration band."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.sickness_rules.service_cause_full_pay",
+      "calculation": "src/italian_payroll_engine/sickness/day/models.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_police_recognised_service_injury"
+      ],
+      "remediation": "Recognised cases keep fixed and continuing pay through service_cause. Declared outside this path: permanent partial unfitness, pending service-cause recognition, retains full fixed continuous pay even beyond the ordinary limit and uses separate history. If denied and no applicable alternative-role or compatible-duty procedure is initiated, recover half in months 13-18 and all after 18; do not recover if the ruling is after month 24. At EUR 2,000/month that is EUR 1,000 and EUR 2,000 per month respectively, or zero when recovery is barred. Track the decision date and route, not a generic injury integration band."
     },
     {
       "id": "special_operations_allowance_nocs_2009",

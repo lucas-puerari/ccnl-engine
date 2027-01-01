@@ -55,6 +55,7 @@ from italian_payroll_engine.sickness.day.worker.rules import (
 )
 from italian_payroll_engine.sickness.history.models import unbroken_since
 from italian_payroll_engine.sickness.holiday.rules import gross_holiday_boundary
+from italian_payroll_engine.sickness.hospital.inpatient.rules import inpatient_day
 from italian_payroll_engine.sickness.hospital.rules import paid_share
 from italian_payroll_engine.sickness.owed.rules import owed_treatment
 
@@ -128,6 +129,7 @@ class SickDaySegment:
     lost: Decimal = _ZERO
     ccnl_rate: Decimal | None = None
     restart: JobState | None = None
+    inpatient_net: bool = False
 
     @property
     def employer_rate(self) -> Decimal:
@@ -147,6 +149,7 @@ class _Day:
     lost: Decimal = _ZERO
     ccnl_rate: Decimal | None = None
     restart: JobState | None = None
+    inpatient_net: bool = False
 
 
 def _classify(
@@ -290,20 +293,23 @@ def _walk(
             else _ZERO
         )
         stay = any(start <= day <= end for start, end in stays)
+        effective, treatment, inpatient = inpatient_day(
+            rules, treatment, index, day, admitted=stay
+        )
         treated = (treatment, limit)
-        part = paid_share(rules, episode, day)
+        part = paid_share(effective, episode, day)
         job = None
         if (day.month, day.day) == (1, 1):
             free = (treatment, None)
             alone = _classify(
-                index, day, rules, inps, free, extra, hospital=stay, within=False
+                index, day, effective, inps, free, extra, hospital=stay, within=False
             )
             job = _job_state(alone, rules, index, chain_days)
         within, state = inps.pays(day, since, rules.inps.annual_max_days, job)
         kind = _classify(
             index,
             day,
-            rules,
+            effective,
             inps,
             treated,
             extra,
@@ -313,7 +319,11 @@ def _walk(
         )
         if rules.inps_cover and kind.kind not in _NO_INPS:
             kind = replace(kind, restart=state)
-        yield day, index, denied_day(kind, index, day, rules)
+        yield (
+            day,
+            index,
+            denied_day(replace(kind, inpatient_net=inpatient), index, day, effective),
+        )
 
 
 def _accessory_exempt(episode: SicknessEpisode, day: date, ccnl: SicknessRules) -> bool:

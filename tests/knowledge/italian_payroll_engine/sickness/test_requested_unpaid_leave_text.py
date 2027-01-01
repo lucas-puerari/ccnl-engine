@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from functools import partial
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -77,3 +80,30 @@ def test_approved_leave_stops_pay_and_accrual(
         for balance in result.closing_state.accrual.leave.balances
     )
     assert not any(decision.capability == "sickness" for decision in result.decisions)
+
+
+@pytest.mark.census("panificazione-assipan")
+@pytest.mark.parametrize(
+    ("sector", "cap_month"),
+    [("artisan", 7), ("industrial", 9)],
+    ids=["artisan", "industrial"],
+)
+def test_assipan_approved_extension(sector: str, cap_month: int) -> None:
+    """The approved extension is unpaid, and its sector cap is enforced."""
+    payroll = partial(
+        commercio_run,
+        ccnl_id="panificazione-assipan",
+        level_code="II",
+        category=_CLERK,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    leave = replace(_APPROVED, reason=f"sickness_unpaid_extension_{sector}")
+    result = payroll(leave)
+    assert result.period_gross == Decimal("2251.33")
+    assert result.paid_gross == 0
+    assert all(
+        balance.accrued_twelfths == 0
+        for balance in result.closing_state.accrual.leave.balances
+    )
+    with pytest.raises(InvalidInputError, match="calendar months"):
+        payroll(replace(leave, end_date=date(2026, cap_month, 1)))

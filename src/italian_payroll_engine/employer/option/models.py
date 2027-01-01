@@ -160,7 +160,11 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     OIL_SECTOR: frozenset({OIL_SECTOR_GPL, OIL_SECTOR_LUBRICANTS}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
     INAIL_ADVANCE: frozenset({"not_authorised", INAIL_ADVANCE_AUTHORISED}),
-    SICKNESS_FUND: frozenset({"ordinary", SICKNESS_FUND_ABSENT}),
+    SICKNESS_FUND: frozenset({
+        "ordinary",
+        SICKNESS_FUND_ABSENT,
+        "established_nonmember",
+    }),
 })
 
 

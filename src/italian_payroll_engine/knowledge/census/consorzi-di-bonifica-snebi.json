@@ -116,11 +116,19 @@
         "section": "Art. 40"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/consorzi-di-bonifica-snebi:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "NOT FOUND: the signed operative mapping of distinct Area A, B and C profiles to pay parameters for Art. 40 under-classification. Shared parameters are not separate profiles. The existing D116 track is unaffected."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine/apprenticeship/ladder/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[a134]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[a135]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[b128]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[b132]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[c118]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_art_40_profiles[c127]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_specialized_worker_profile[11-1641.56]"
+      ],
+      "remediation": "Apply the worker-favourable Art. 2 and 41 ordering of distinct duty profiles with the Art. 40 calendar. B128_clerk and B132_clerk are separate from legacy and manual levels. Annex L does not name a fixed parameter for each trainee job; use only the eligible profiles in the individual plan, without counting seniority parameters as separate steps."
     },
     {
       "id": "base_salary_d100_extra_15",
@@ -1890,11 +1898,13 @@
         "section": "Allegato L art. 8"
       },
       "discriminant": "apprentice_seventy_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json",
-      "calculation": "src/italian_payroll_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentices 70 calendar days full salary after probation; collect a contract-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.apprentice_sickness_rules",
+      "calculation": "src/italian_payroll_engine/sickness/day/models.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_snebi_professional_apprentice_text.py::test_apprentice_sickness_seventy_days"
+      ],
+      "remediation": "Existing rule: first 70 calendar days fully paid outside probation; day 71 no company integration. Annex L art. 8, p. 200."
     },
     {
       "id": "sickness_first_ten_months",
@@ -3239,11 +3249,13 @@
         "section": "Art. 99"
       },
       "discriminant": "full_salary",
-      "rule": "ccnl/consorzi-di-bonifica-snebi:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Configure missing CCNL-specific values/rule and implement cited leave/pay formula and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-di-bonifica-snebi.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury/services.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_bonifica_full_salary_during_injury"
+      ],
+      "remediation": "Existing Art. 99 rule pays full salary through temporary inability, counting the insurer advance toward the target. Authorized treatment expenses are separate."
     },
     {
       "id": "workplace_injury_medical_expenses",

@@ -11,6 +11,7 @@ import pytest
 
 from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import (
     Apprentice,
@@ -20,6 +21,10 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
+)
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
@@ -73,6 +78,47 @@ def test_full_then_eighty(
     (decision,) = [d for d in result.decisions if d.capability == "sickness"]
     assert decision.inputs["band_comporto_days"] == Decimal(short_limit)
     assert decision.inputs["employer_integration"] == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("lengths", "current", "limit"),
+    [
+        pytest.param((90, 90), 4, 183, id="short"),
+        pytest.param((181,), 4, 274, id="single-return"),
+        pytest.param((91, 92), 4, 274, id="two-long"),
+        pytest.param((90, 90), 91, 274, id="prognosis"),
+    ],
+)
+def test_confimi_prolonged_routes(
+    lengths: tuple[int, ...], current: int, limit: int
+) -> None:
+    """The latest onset anchors the three-year window and all extension routes."""
+    start = date(2026, 1, 2)
+    early = date(2023, 1, 3)
+    previous_end = start - timedelta(days=62 if len(lengths) == 1 else 90)
+    previous = SicknessEpisode(
+        "last", previous_end - timedelta(days=lengths[-1] - 1), previous_end
+    )
+    episodes: tuple[SicknessEpisode, ...] = (previous,)
+    if len(lengths) == 2:
+        episodes = (
+            SicknessEpisode("old", early, early + timedelta(days=lengths[0] - 1)),
+            previous,
+        )
+    episode = SicknessEpisode("current", start, start + timedelta(days=current - 1))
+    work = load_ccnl("metalmeccanico-confimi-pmi").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    rules = work.sickness_rules
+    assert rules.cumulation is not None
+    treatment = CumulativeTreatment(
+        rules, rules.cumulation, episode, episodes, SicknessWorker()
+    )
+    day = start + timedelta(days=3)
+    assert treatment.window_first(day) == early
+    assert treatment.comporto_count(day) == sum(lengths) + 4
+    assert treatment.comporto_limit() == limit
+    assert treatment.day(4, day).beyond_comporto is (limit == 183)
 
 
 @pytest.mark.parametrize(("stay", "expected"), [(10, "139.43"), (11, "154.92")])

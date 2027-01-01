@@ -1028,14 +1028,13 @@
         "section": "Art. 62 B"
       },
       "discriminant": "full_net_180_calendar_year",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules.prior_net_pay_provenance",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_net_sickness_target",
-        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_sickness_pay_cap_accumulates_separate_episodes"
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_sickness_previous_month_comparator"
       ],
-      "remediation": "Use the preceding month's net normal wage when it differs from current pay, and attribute linked or year-crossing illness as INPS directs."
+      "remediation": "Use the certified normal net salary of the month before illness as the employer comparator, prior to income tax, prorated on the payable units. Keep the current earnings deduction and INPS basis independent. When unstated retain the ordinary current-pay calculation with a notice. The standard calendar-year bank and the existing INPS statutory restart still run. Declared: Art. 62(B)(1) delegates rare linked or cross-year attribution to INPS; a distinct authoritative instruction mapping these statutory outcomes to the employer bank was NOT FOUND. Do not shift employer days across years without that instruction."
     },
     {
       "id": "sickness_lifesaving_excluded_full_pay",

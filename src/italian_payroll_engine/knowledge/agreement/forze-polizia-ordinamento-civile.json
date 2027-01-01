@@ -7052,7 +7052,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "9327d91ee0405b5779be41cdc7b9609e297168dc2ad2469c9c4dae193b88a60a",
+    "source_hash": "6c9d9577a5c2ffbae666f541e2710ba821e842d57653002a73cec2b7ed8a313e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16329,6 +16329,30 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-forze-polizia-ordinamento-civile-completeness"
         }
+      },
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+            "title": "D.P.R. 20 aprile 2022 n. 57, GU n. 126 del 31 maggio 2022, supplemento ordinario 21/L",
+            "kind": "legge",
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "published_on": "2022-05-31",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          },
+          "page": "44",
+          "section": "Art. 29, replacement of Art. 16(3)",
+          "quote": "tà contratta, competono gli emolumenti di carattere fis-\nso e continuativo in misura intera."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:03:25+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "DPR 57/2022 art. 29 and DPR 51/2009 art. 16(4) (gu51.txt, PDF p. 20: “continuativo in misura intera.”): preserve fixed and continuing pay for recognised service injury entered as sickness with service_cause true. Ordinary sickness and duty-dependent allowances are unchanged. Pending recognition, the separate health-availability history, and recovery after a denied decision require the administration’s decision, procedure and dates; they are not inferred from the sickness flag."
       }
     },
     "parental_hourly": {

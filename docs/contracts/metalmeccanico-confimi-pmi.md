@@ -8,7 +8,7 @@
 | **Codice CNEL** | C01A |
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 275 |
+| **Clausole con risposta** | 18 su 275 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -210,15 +210,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti (2 clausole) | Art. 72 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 77 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 14 clausole, 12 calcolate"
+??? note "Malattia e infortunio: 14 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (3 clausole) | Art. 47 | calcolata |
     | Malattia | Art. 23 | calcolata |
-    | Malattia (4 clausole) | Art. 48 | calcolata |
-    | Malattia (2 clausole) | Art. 48 | calcolata, lettura da confermare |
+    | Malattia (5 clausole) | Art. 48 | calcolata |
+    | Malattia | Art. 48 | calcolata, lettura da confermare |
     | Malattia | Art. 48 - Conservazione del posto | calcolata |
-    | Malattia | Art. 48 bis | non ancora calcolata |
+    | Malattia | Art. 48 bis | calcolata |
     | Malattia | Art. 51 bis - Congedi per la malattia del figlio | non ancora calcolata |
     | Malattia | Art. 9 - Apprendistato | calcolata |
 

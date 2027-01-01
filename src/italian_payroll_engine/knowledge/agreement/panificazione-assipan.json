@@ -612,7 +612,8 @@
       "regional_sickness_fund": {
         "choices": [
           "ordinary",
-          "unestablished"
+          "unestablished",
+          "established_nonmember"
         ],
         "default": "ordinary",
         "provenance": {
@@ -629,7 +630,7 @@
             "section": "Art. 47",
             "quote": "ove non fossero costituite le Casse"
           },
-          "transformation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists.",
+          "transformation": "The employer states unestablished only when no fund exists. The ordinary default retains the existing provisional method; it does not assert membership or that the fund exists. Art. 47, recheck/source.txt PDF p. 60: “all’integrazione diretta al singolo lavoratore nella misura del 100% della retribuzione.” Selecting established_nonmember confirms both predicates and uses the ordinary 100% target; a member’s waiting-day payment requires local fund terms.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
@@ -2356,7 +2357,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "ea5924844eb5db3bb5f94553ad889cf3e383f175c5b74199a91fde85d0da9ebc",
+    "source_hash": "f6f11680dfd064ec6375b3aaf6ef289d02fbe1e905b82655f01ab0092a4a18bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2817,7 +2818,87 @@
             }
           }
         }
-      ]
+      ],
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension_artisan",
+          "suspends_accrual": true,
+          "approved_leave_months": 4,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-panificazione-assipan-2025-02-26",
+                "title": "CCNL della Panificazione 26 febbraio 2025",
+                "kind": "associazione",
+                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+              },
+              "page": "59",
+              "section": "Art. 46",
+              "quote": "certificato, di durata non superiore a mesi 4 per le aziende artigiane e a mesi 6 per le aziende industriali,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-02-26"
+            },
+            "transformation": "Record only the documented approved artisan extension requested at least 24 hours before expiry. The dates are capped at 4 calendar months and there is no pay or accrual; the approver confirms eligibility and does not also submit sickness for those dates."
+          }
+        },
+        {
+          "reason": "sickness_unpaid_extension_industrial",
+          "suspends_accrual": true,
+          "approved_leave_months": 6,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-panificazione-assipan-2025-02-26",
+                "title": "CCNL della Panificazione 26 febbraio 2025",
+                "kind": "associazione",
+                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+              },
+              "page": "59",
+              "section": "Art. 46",
+              "quote": "certificato, di durata non superiore a mesi 4 per le aziende artigiane e a mesi 6 per le aziende industriali,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-02-26"
+            },
+            "transformation": "Record only the documented approved industrial extension requested at least 24 hours before expiry. The dates are capped at 6 calendar months and there is no pay or accrual; the approver confirms eligibility and does not also submit sickness for those dates."
+          }
+        }
+      ],
+      "hospital_suspends_vacation": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-panificazione-assipan-2025-02-26",
+            "title": "CCNL della Panificazione 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          },
+          "page": "58",
+          "section": "Art. 45 ter",
+          "quote": "La malattia e l’infortunio non sul lavoro, insorti durante il periodo di ferie ne sospendono la fruizione nel caso\ndi ricovero ospedaliero."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:38:01+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "Remove a dated single-day ferie debit when a reported certified inpatient stay covers that date; leave sick pay unchanged. Submit multi-day ferie as dated single-day charges for exact overlap. Declared: an aggregate LeaveTakenEvent supplies a start and quantity, not the dates charged; a non-hospital prognosis over ten days in continuous leave of at least two weeks and local improvements require the employer to confirm eligibility and report the corrected ferie dates."
+      }
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -2948,6 +3029,29 @@
             "verification_status": "unverified"
           }
         }
+      },
+      "normal_waiting_until_days": 5,
+      "normal_waiting_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-panificazione-assipan-2025-02-26",
+            "title": "CCNL della Panificazione 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          },
+          "page": "57",
+          "section": "Art. 45",
+          "quote": "Nel caso di malattia di durata inferiore o pari a 5 giorni, le prime tre giornate saranno compensate con il 100%\ndella retribuzione normale."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:38:01+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "On a waiting day for a certificate lasting up to five days keep fixed normal pay; above five include the eligible agreed pay and earned-average earnings already computed by the run, as if worked. Worker-favourable: fixed recurring allowances remain in both comparators. Art. 45 permits a cassa to pay; an actual fund agreement that assumes waiting pay is not inferred from region or membership."
       }
     },
     "sunday_holidays": {
@@ -3086,6 +3190,129 @@
             "effective_from": "2025-02-26"
           },
           "transformation": "Article 45 leaves normal national injury pay to statute. The employer states authorisation only where advance is exempt from contributions and INAIL guarantees reimbursement; Article 44 also requires an INAIL agreement for industrial bakeries. No unconditional national top-up. Article 47 local funds and direct payments in fund territories are not priced here."
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "mutual_sickness_uncovered": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-panificazione-assipan-2025-02-26",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "57",
+            "section": "Art. 45",
+            "quote": "non fruente di assistenza economica da parte dell’Ente mutualistico, nel caso di anzianità di servizio fino a 10"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:23:55+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-02-26"
+          },
+          "transformation": "Without mutual-insurer economic coverage, clerical pay is one full month then two half months up to ten years, or two full months then four half months above ten. Use the existing roles input with confirmed no coverage (mutual_sickness_uncovered). The month completing ten years takes the more favourable band. Use cumulative month equivalents of 30, 61, 91 and 183 days for pay, from each episode, with Art. 46 job protection counted separately and no ordinary supplement after these bands. Do not select this role merely because one claim was denied."
+        },
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 180,
+              "steps": [
+                {
+                  "day_from": 31,
+                  "day_until": 92,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 120,
+              "full_pay_days": 61,
+              "comporto_days": 180,
+              "steps": [
+                {
+                  "day_from": 62,
+                  "day_until": 181,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ],
+          "disability": {
+            "valid_from": "2025-02-26",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 60
+              }
+            ],
+            "rate": "0",
+            "episode_kinds": [
+              "oncological"
+            ]
+          },
+          "leave_past_comporto": {
+            "disability_days": true,
+            "disability_stops_extra_months": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-panificazione-assipan-2025-02-26",
+                  "title": "CCNL della Panificazione 26 febbraio 2025",
+                  "kind": "associazione",
+                  "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                  "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+                },
+                "page": "59",
+                "section": "Art. 46",
+                "quote": "Durante il periodo ulteriore di conservazione del posto, non decorrerà retribuzione né si avrà decorrenza di anzianità per alcun istituto."
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T10:45:13Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "recheck/source.txt: either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
+            }
+          },
+          "chain_limits": {
+            "pay_per_episode": true
+          }
+        },
+        "normal_waiting_until_days": 5,
+        "normal_waiting_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-panificazione-assipan-2025-02-26",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "57",
+            "section": "Art. 45",
+            "quote": "Nel caso di malattia di durata inferiore o pari a 5 giorni, le prime tre giornate saranno compensate con il 100%\ndella retribuzione normale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:38:01+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "On a waiting day for a certificate lasting up to five days keep fixed normal pay; above five include the eligible agreed pay and earned-average earnings already computed by the run, as if worked. Worker-favourable: fixed recurring allowances remain in both comparators. Art. 45 permits a cassa to pay; an actual fund agreement that assumes waiting pay is not inferred from region or membership."
         }
       }
     }

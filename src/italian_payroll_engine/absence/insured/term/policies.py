@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.insured.probation.rules import law_alone
 from italian_payroll_engine.absence.insured.term.rules import first_day
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
@@ -20,7 +21,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
-__all__ = ["DAYS_UNKNOWN", "term_issues"]
+__all__ = ["DAYS_UNKNOWN", "term_issues", "with_certified_streak"]
 
 #: The days topped up earlier in the year are not stated and could pass the limit.
 DAYS_UNKNOWN = "injury_top_up_days_unknown"
@@ -44,6 +45,35 @@ def _unknown(limit: int) -> CalculationIssue:
         capability=_INJURY,
         cause=IssueCause.FACT,
         fact=_FACT,
+    )
+
+
+def with_certified_streak(
+    rules: InjuryRules | None, terms: InsuredTerms, event: WorkInjuryEvent
+) -> tuple[InjuryRules | None, tuple[CalculationIssue, ...]]:
+    """Apply an explicit work-streak condition to the fixed-term supplement.
+
+    Returns:
+        The applicable rule and a notice if an eligible streak is uncertified.
+    """
+    if rules is None or rules.fixed_term is None or not rules.integration_bands:
+        return rules, ()
+    minimum = rules.fixed_term.continuous_work_days
+    if not minimum or terms.permanent or terms.apprentice:
+        return rules, ()
+    worked = event.continuous_work_days_before
+    if worked is not None:
+        return (rules if worked >= minimum else law_alone(rules)), ()
+    return law_alone(rules), (
+        CalculationIssue(
+            code="injury_work_streak_unknown",
+            message=f"The contractual injury supplement requires {minimum} consecutive "
+            "worked days with the same employer. State continuous_work_days_before.",
+            status=CalculationStatus.PROVISIONAL,
+            capability=_INJURY,
+            cause=IssueCause.FACT,
+            fact="continuous_work_days_before",
+        ),
     )
 
 
