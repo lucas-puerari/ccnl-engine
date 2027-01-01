@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
@@ -15,6 +15,8 @@ from italian_payroll_engine.absence.insured.public.rules import PublicPay, Publi
 from italian_payroll_engine.absence.insured.public.services import post_public_leave
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.types import present
+from tests.unit.italian_payroll_engine.absence.insured.public.builders import context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
@@ -76,3 +78,45 @@ def test_no_insurer_pays_the_days_of_a_public_leave(
     )
 
     assert effect.cover is DayCover(cover)
+
+
+@pytest.mark.parametrize("unpaid_days", [0, 1, 3])
+def test_school_rpd_leaves_tfr_only_in_proportion_to_unpaid_days(
+    unpaid_days: int,
+) -> None:
+    """The TFR-only RPD loses 1/30 for each unpaid day."""
+    ctx = context("istruzione-ricerca-aran", "DOCENTE_SECONDARIA")
+    terms = present(ctx.insured)
+    # Istruzione 2022-24 salary tables: 2105.59 of common pay and A3's 205.10 RPD.
+    # Three days are deducted and all but the unpaid portion are paid back.
+    rpd = Decimal("205.10")
+    salary = Decimal("2105.59") + rpd
+    deduction = (salary * 3 / 30).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    lost = (salary * unpaid_days / 30).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    effect = post_public_leave(
+        "parental_leave",
+        PublicPay(
+            Decimal(3),
+            deduction,
+            deduction - lost,
+            Decimal(3),
+            outside_tfs=lost,
+            figurative=lost,
+        ),
+        (_WEEK[0], _WEEK[2]),
+        None,
+        terms,
+        ctx,
+    )
+
+    expected_rpd = (rpd * unpaid_days / 30).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    assert effect.tfr_only_lost == expected_rpd
+    assert effect.tfr_delta == -lost
+    assert effect.figurative_pay == lost
+    assert [item.amount for item in effect.items] == (
+        [deduction] if unpaid_days == 3 else [deduction, deduction - lost]
+    )
+    issues = [(issue.code, issue.blocks) for issue in effect.issues]
+    assert issues == ([("public_leave_day_unsettled", False)] if unpaid_days else [])
+    if unpaid_days:
+        assert "deducted by by_30" in effect.issues[0].message
