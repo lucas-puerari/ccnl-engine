@@ -186,7 +186,7 @@ Sono i controlli contabili di `reconcile()` in `src/italian_payroll_engine/recon
 
 ## Nomi delle directory { #directory-names }
 
-Qui sotto trovi le cartelle principali di `src/italian_payroll_engine` (i concetti), alcuni nomi di sottocartella, i temi di test e le operazioni degli script. L’elenco delle sottocartelle non è completo. Riusa un nome già presente quando indica la stessa cosa; per i file usa il ruolo tecnico (vedi [Architettura](../engine/architecture.md)).
+Qui sotto trovi le cartelle principali di `src/italian_payroll_engine` (i concetti), alcuni nomi di sottocartella, i temi di test e le operazioni degli script. Solo l’elenco dei concetti è completo. Riusa un nome già presente quando indica la stessa cosa; per i file usa il ruolo tecnico (vedi [Architettura](../engine/architecture.md)).
 
 **Concetti**, radici di `src/italian_payroll_engine`: `absence`, `agreement`, `amount`, `apprenticeship`, `assurance`, `balance`, `bundle`, `calendar`, `capability`, `catalog`, `codec`, `collection`, `comparison`, `compensation`, `contribution`, `decision`, `default`, `employer`, `employment`, `end_of_service`, `event`, `extra_month`, `family`, `fund`, `interchange`, `irpef`, `knowledge`, `leave`, `ledger`, `limitation`, `pay_item`, `pension_fund`, `period`, `personal_withholding`, `provenance`, `reconciliation`, `regime`, `repository`, `run`, `sector`, `seniority`, `severance`, `sickness`, `surtax`, `tax_credit`, `territorial`, `termination`, `variable_pay`, `withholding`, `working_time`, `year`.
 
