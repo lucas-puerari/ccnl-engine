@@ -20,6 +20,7 @@ def test_level_without_category_gets_a_provisional_issue() -> None:
     issue = category_rate_issue(_ARTIGIANATO, Permanent(), None)
     assert issue is not None
     assert issue.code == CATEGORY_RATE_ASSUMED_CODE
+    assert issue.capability == "inps_employer"
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "0.2693" in issue.message
     assert "impiegato, quadro" in issue.message
