@@ -286,18 +286,32 @@ def test_a_missing_fact_of_the_employer_names_the_day_of_the_event(
     assert error.value.as_of == event.event_date
 
 
-def test_the_months_of_a_lodged_worker_are_reduced_and_the_family_paid() -> None:
-    """Half a month of 1,000 alone, halved again by the lodging: 250."""
+def _months_of_half_and_one() -> TravelTerms:
     clause = RelocationMonths(
         family=Decimal(1), alone=Decimal("0.5"), lodged_share=Decimal("0.5")
     )
-    terms = TravelTerms(None, "x", monthly_pay=Decimal(1000))
-    alone = _months_paid(_trip(relocation=True, meals_lodging="one"), clause, terms)
-    moved = _months_paid(
-        _trip(relocation=True, dependants=1, dependent_children=2), clause, terms
+    rules = SimpleNamespace(relocation_share=None, relocation_months=clause)
+    stub = SimpleNamespace(
+        resolved=lambda _day: rules,
+        hourly=SimpleNamespace(level_code="1"),
+        monthly=lambda _base, _excluded: Decimal(1000),
     )
+    return cast("TravelTerms", stub)
 
-    assert alone.daily_amount == Decimal("250.00")
+
+def test_the_months_of_a_lodged_worker_are_reduced() -> None:
+    """Half a month of 1,000 alone, halved again by the lodging: 250."""
+    event = _trip(relocation=True, meals_lodging="one")
+    moved = relocated(event, _months_of_half_and_one())
+
+    assert moved.daily_amount == Decimal("250.00")
+
+
+def test_the_months_of_a_family_leave_no_family_to_add() -> None:
+    """A whole month with dependants, once."""
+    event = _trip(relocation=True, dependants=1, dependent_children=2)
+    moved = relocated(event, _months_of_half_and_one())
+
     assert (moved.daily_amount, moved.dependants, moved.dependent_children) == (
         Decimal("1000.00"),
         0,

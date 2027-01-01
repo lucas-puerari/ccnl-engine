@@ -70,7 +70,7 @@ def test_a_worker_who_may_be_paid_the_hours_must_state_them() -> None:
 @pytest.mark.parametrize(
     "terms",
     [
-        pytest.param(_terms("A1"), id="quiet-level"),
+        pytest.param(_terms("A1", WorkerCategory.IMPIEGATO), id="quiet-level"),
         pytest.param(_terms(None, WorkerCategory.QUADRO), id="quadro"),
     ],
 )
@@ -81,7 +81,9 @@ def test_the_excluded_personnel_need_not_state_hours(terms: TravelTerms) -> None
 
 def test_the_role_left_out_is_paid_no_hours() -> None:
     """Two hours stated by the personale direttivo."""
-    terms = _terms(roles=frozenset({"personale_direttivo"}))
+    terms = _terms(
+        "A1", WorkerCategory.QUADRO, roles=frozenset({"personale_direttivo"})
+    )
 
     assert travel_hours_pay(_event(travel_hours=Decimal(2)), terms, _NONE) == _NONE
 

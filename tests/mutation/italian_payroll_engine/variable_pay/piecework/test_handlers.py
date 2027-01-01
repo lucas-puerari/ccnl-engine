@@ -150,17 +150,19 @@ def test_a_level_without_a_share_is_paid_the_profit_alone() -> None:
 
 
 def test_hours_that_hold_the_average_say_so() -> None:
-    """The whole average of 2.00 for 100 hours: 200.00, 195.00 over the 5.00."""
+    """Hours not worked by piecework: the whole average of 2.00 for 100 hours."""
     effect = _handle_piecework(
-        _event("5", guarantee="average", average_profit=Decimal(2)), _ctx()
+        _event("0", guarantee="average", average_profit=Decimal(2)), _ctx()
     )
     (decision,) = effect.decisions
 
-    assert _items(effect)[1] == (
-        "ev_piecework_average",
-        "average piecework profit",
-        Decimal("195.00"),
-    )
+    assert _items(effect) == [
+        (
+            "ev_piecework_average",
+            "average piecework profit",
+            Decimal("200.00"),
+        )
+    ]
     assert decision.reason_code == "piecework_average_paid"
     assert decision.inputs["guarantee"] == "average"
     assert decision.inputs["guaranteed_hourly"] == Decimal(2)

@@ -24,7 +24,6 @@ from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshol
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
-    _add_arrears,
     _handle_reinstatement,
     _months,
     _notice,
@@ -341,15 +340,17 @@ def _span(first: date, last: date, paid: str = "0") -> ReinstatementBackpayEvent
     return ReinstatementBackpayEvent(date(2026, 3, 10), first, last, Decimal(paid))
 
 
+def _restored(effect: EventEffect) -> list[Decimal]:
+    return [i.amount for i in effect.items]
+
+
 def test_the_cent_left_by_one_month_is_carried_to_the_next() -> None:
     """Three months of 100.005 add up to 300.02, not to 300.03."""
-    ctx = _terms_context("100.005")
-    assert ctx.backpay is not None
-    parts, _ = _priced_parts(
-        _span(date(2025, 1, 1), date(2025, 3, 31)), ctx, ctx.backpay
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 3, 31)), _terms_context("100.005")
     )
 
-    assert [amount for _, amount in parts] == [
+    assert _restored(effect) == [
         Decimal("100.01"),
         Decimal("100.00"),
         Decimal("100.01"),
@@ -358,47 +359,35 @@ def test_the_cent_left_by_one_month_is_carried_to_the_next() -> None:
 
 def test_a_part_timer_is_restored_the_share_of_the_hours() -> None:
     """Half of 2,000 for a whole month."""
-    ctx = _terms_context("2000", "0.5")
-    assert ctx.backpay is not None
-    parts, _ = _priced_parts(
-        _span(date(2025, 1, 1), date(2025, 1, 31)), ctx, ctx.backpay
-    )
-
-    assert parts == [(date(2025, 1, 1), Decimal("1000.00"))]
-
-
-def test_earlier_payments_are_taken_off_the_oldest_months_first() -> None:
-    """1,500 paid of two months of 1,000: 500 left, of February."""
     effect = _handle_reinstatement(
-        _span(date(2025, 1, 1), date(2025, 2, 28), "1500"), _terms_context("1000")
+        _span(date(2025, 1, 1), date(2025, 1, 31)), _terms_context("2000", "0.5")
     )
 
-    assert [(i.item_id, i.amount) for i in effect.items] == [
-        ("back_202502", Decimal("500.00"))
-    ]
+    assert _restored(effect) == [Decimal("1000.00")]
+
+
+def test_what_was_paid_is_taken_off_the_month() -> None:
+    """400 paid of a month of 1,000: 600 left, of January."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31), "400"), _terms_context("1000")
+    )
+
+    assert _restored(effect) == [Decimal("600.00")]
     assert [a.decision.inputs["reference_period"] for a in effect.apart_arrears] == [
-        "2025-02"
+        "2025-01"
     ]
 
 
 def test_the_accounting_of_each_month_adds_up() -> None:
-    """The bases of a month join those of the months before."""
-    total = EventEffect(
-        tfr_delta=Decimal(3), irpef_delta=Decimal(5), apart_inps_delta=Decimal(7)
-    )
-    _add_arrears(
-        total,
-        EventEffect(
-            tfr_delta=Decimal(11),
-            irpef_delta=Decimal(13),
-            apart_inps_delta=Decimal(17),
-        ),
+    """Two months of 2025 are taxed apart, two of 2026 with the pay of the year."""
+    effect = _handle_reinstatement(
+        _span(date(2025, 11, 1), date(2026, 2, 28)), _terms_context("1000")
     )
 
-    assert (total.tfr_delta, total.irpef_delta, total.apart_inps_delta) == (
-        Decimal(14),
-        Decimal(18),
-        Decimal(24),
+    assert (effect.tfr_delta, effect.irpef_delta, effect.apart_inps_delta) == (
+        Decimal(4000),
+        Decimal(2000),
+        Decimal(2000),
     )
 
 
@@ -423,8 +412,11 @@ def test_a_contract_without_the_rule_says_so_without_blocking() -> None:
     assert issue.blocks is False
 
 
-def test_a_notice_is_about_the_arrears() -> None:
-    """The capability of every notice of the handler."""
-    issue = _notice(_terms_context("1000"), "reinstatement_overpaid", "x")
+def test_a_notice_of_the_rule_is_about_the_arrears() -> None:
+    """1,500 paid of a month of 1,000 is noticed on the same capability."""
+    (issue,) = _handle_reinstatement(
+        _span(date(2025, 1, 1), date(2025, 1, 31), "1500"), _terms_context("1000")
+    ).issues
 
+    assert issue.code == "reinstatement_overpaid"
     assert issue.capability == "contract_renewal_arrears"

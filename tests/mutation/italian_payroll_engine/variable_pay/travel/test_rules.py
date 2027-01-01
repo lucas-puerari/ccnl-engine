@@ -49,41 +49,49 @@ def _agreed(ccnl_id: str, level: str, role: str | None = None) -> TravelTerms:
 
 
 @pytest.mark.parametrize(
-    ("ccnl_id", "level", "role", "taxable", "part"),
+    ("ccnl_id", "level", "role", "gross", "taxable", "part"),
     [
         pytest.param(
             "commercio-confcommercio",
             "OV1",
             None,
-            "80",
-            ("above_exempt", "80"),
+            "100",
+            "53.52",
+            ("above_exempt", "53.52"),
             id="taxable-larger",
         ),
         pytest.param(
             "commercio-confcommercio",
             "OV1",
             None,
-            "20",
-            ("agreed_share", "50.00"),
+            "80",
+            "33.52",
+            ("agreed_share", "40.00"),
             id="share-larger",
         ),
         pytest.param(
             "chimica-farmaceutica-federchimica",
             "E4",
             "operatore_vendita",
-            "80",
+            "100",
+            "53.52",
             ("agreed_share", "50.00"),
             id="trasferta-out-of-the-tfr",
         ),
     ],
 )
 def test_the_tfr_part_of_an_agreed_diaria(
-    ccnl_id: str, level: str, role: str | None, taxable: str, part: tuple[str, str]
+    ccnl_id: str,
+    level: str,
+    role: str | None,
+    gross: str,
+    taxable: str,
+    part: tuple[str, str],
 ) -> None:
-    """Half of 100 is pay; the taxable part counts when larger and not excluded."""
+    """A day over the 46.48 cap: half is pay, the taxable part counts when larger."""
     terms = _agreed(ccnl_id, level, role)
 
-    assert tfr_part(_event(), terms, Decimal(100), Decimal(taxable)) == (
+    assert tfr_part(_event(days=1), terms, Decimal(gross), Decimal(taxable)) == (
         part[0],
         Decimal(part[1]),
     )

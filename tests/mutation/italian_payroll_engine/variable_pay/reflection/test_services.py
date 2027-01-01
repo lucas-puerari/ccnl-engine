@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, cast
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -73,6 +74,8 @@ def test_the_extra_month_holds_the_deferred_averages() -> None:
     request = _request(
         "vigilanza-privata-assiv",
         "4",
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
         supplementary_average=Decimal(100),
         thirteenth_presence_average=Decimal(40),
     )
@@ -89,6 +92,8 @@ def test_the_ferie_hold_the_deferred_supplementary_work() -> None:
     request = _request(
         "vigilanza-privata-assiv",
         "4",
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
         supplementary_average=Decimal(260),
         events=(
             LeaveTakenEvent(_DAY, LeaveBucket.FERIE, Decimal(1)),
