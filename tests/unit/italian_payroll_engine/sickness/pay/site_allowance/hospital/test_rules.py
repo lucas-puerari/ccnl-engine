@@ -62,24 +62,20 @@ def test_site_allowance_skips_days_off_and_the_day_after_the_segment() -> None:
 @pytest.mark.parametrize(
     ("stay_day", "day", "share"),
     [
-        (1, 3, "1"),
-        (3, 4, "0"),
-        (3, 5, "1"),
-        (3, 8, "1"),
-        (3, 9, "0.5"),
-    ],
-    ids=[
-        "first_day_of_the_stay",
-        "before_the_day_of_the_stay",
-        "from_the_day_of_the_stay",
-        "last_day_of_the_stay",
-        "after_the_discharge",
+        pytest.param(1, 3, "1", id="first-day-of-stay"),
+        pytest.param(3, 4, "0", id="before-threshold-during-stay"),
+        pytest.param(3, 5, "1", id="at-threshold-during-stay"),
+        pytest.param(3, 8, "1", id="last-day-of-stay"),
+        pytest.param(3, 9, "0.5", id="after-discharge"),
+        pytest.param(6, 2, "0", id="before-admission"),
+        pytest.param(6, 9, "0.5", id="stay-exactly-at-threshold"),
+        pytest.param(7, 9, "0", id="stay-one-day-short"),
     ],
 )
 def test_the_share_of_a_day_of_a_hospital_stay(
     stay_day: int, day: int, share: str
 ) -> None:
-    """A stay from 3 to 8 March, paid whole from its ``stay_day``, half after."""
+    """3 to 8 March is six days inclusive; only a qualifying stay pays after it."""
     rule = HospitalDailyAllowance(
         role="site",
         amount=Decimal(20),
