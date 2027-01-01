@@ -46,6 +46,12 @@ def demo_app() -> types.ModuleType:
     return module
 
 
+@pytest.fixture
+def _in_2026(demo_app: types.ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Compute 2026 whatever the current year, for what is true of 2026 alone."""
+    monkeypatch.setattr(demo_app, "_DEFAULT_YEAR", 2026)
+
+
 def _year(demo_app: types.ModuleType, **params: object) -> dict[str, Any]:
     payload: dict[str, Any] = json.loads(demo_app.compute_salary(json.dumps(params)))
     assert "error" not in payload, payload
@@ -268,6 +274,7 @@ def test_the_place_of_work_selects_the_territorial_elements(
     )
 
 
+@pytest.mark.usefixtures("_in_2026")
 def test_levels_follow_the_months_in_force(demo_app: types.ModuleType) -> None:
     """Pelli level 1 ceased before 2026; Vigilanza F is in force in January."""
     pelli = json.loads(
@@ -283,6 +290,7 @@ def test_levels_follow_the_months_in_force(demo_app: types.ModuleType) -> None:
     assert 12 not in vigilanza["F"]
 
 
+@pytest.mark.usefixtures("_in_2026")
 def test_a_level_ceasing_in_the_year_names_its_months(
     demo_app: types.ModuleType,
 ) -> None:
@@ -397,6 +405,7 @@ def test_the_surtax_of_the_year_is_due_in_the_next(
     assert milano["annual_net"] == unknown["annual_net"]
 
 
+@pytest.mark.usefixtures("_in_2026")
 def test_an_exempt_worker_owes_no_municipal_surtax(
     demo_app: types.ModuleType,
 ) -> None:
@@ -457,6 +466,7 @@ def test_a_source_titled_by_its_address_is_named_by_file(
     assert demo_app._file_name("https://www.site.it/") == "site.it"
 
 
+@pytest.mark.usefixtures("_in_2026")
 def test_a_year_with_months_not_computed_names_them(
     demo_app: types.ModuleType,
 ) -> None:
