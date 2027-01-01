@@ -33,5 +33,5 @@ Usa `PeriodFacts.piecework_hourly_average`, la stessa media usata per le ferie. 
 ## Casi particolari
 
 - Senza media, `piecework_hourly_average_unknown` avvisa senza bloccare se il dipendente ha ruolo `cottimista` o ha cottimo nel mese.
-- `PieceworkEvent` con garanzia `"average"` usa la stessa media per le ferie. Il motore rifiuta medie diverse e ore datate in un giorno di assenza, per non contarle due volte. Se le dati altrove, non le distingue dalle ferie.
+- `PieceworkEvent` con garanzia `"average"` usa la stessa media per le ferie. Il motore rifiuta medie diverse e ore datate in un giorno di assenza, per non contarle due volte. Se indichi quelle ore con una data diversa, il motore non le distingue dalle ferie.
 - Il giorno dell’infortunio conta come lavorato. Nell’evento di quella data indica le ore perse, pagate per intero. Indica le ore anche negli eventi di matrimonio e permesso: il motore non aggiunge la media da solo.

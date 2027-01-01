@@ -41,7 +41,7 @@ Per i costruttori e i valori predefiniti leggi le [API degli eventi](../api/even
 
 ## Premio { #bonusevent }
 
-`amount`, `kind`, `agreement_signed_on`: premio una tantum. `kind` sceglie IRPEF ordinaria, regime PdR o regime del rinnovo.
+`amount`, `kind`, `agreement_signed_on`: premio una tantum. `kind` sceglie IRPEF ordinaria, regime del premio di risultato (PdR) o regime del rinnovo.
 
 ## Trasferta { #travelallowanceevent }
 
@@ -59,7 +59,7 @@ Federmeccanica art. 7: `harsh_site` aumenta ogni importo del 10% (alta montagna,
 
 `hours`, `profit`, `guarantee`, `average_profit`, `already_paid`. L'utile di cottimo si aggiunge al mensile; `work_rules.piecework` lo porta al minimo CCNL: quota del minimo orario per ora (Federmeccanica art. 2: 0,87% fino a 0,98%; Chimica affini PMI art. 28: 5%, senza la contingenza del 1994 tolta dal minimo con `base_deduction`). Per tariffa in assestamento o lavoro indiretto della squadra siderurgica vale una quota dell'utile medio.
 
-Per un lavoro lungo, registra l'intero lavoro alla fine e sottrai gli acconti in `already_paid`. Il ruolo `cottimista` maggiora la paga oraria del minimo di cottimo per straordinario, notte, festivi e turni (p. 121), anche senza evento di cottimo. Con cottimo e maggiorazioni ma senza ruoli dichiarati, arriva un avviso non bloccante che chiede il ruolo. Imponibile IRPEF, INPS e TFR, salvo `supplement_tfr.piecework`; senza regola CCNL l'evento è rifiutato. Se il profitto è già parte delle ore (`work_rules.piecework.element`, Edilizia ANCE operai), usa invece un `IndividualElement` con quel codice.
+Per un lavoro lungo, registra l'intero lavoro alla fine e sottrai gli acconti in `already_paid`. Il ruolo `cottimista` maggiora la paga oraria del minimo di cottimo per straordinario, notte, festivi e turni (CCNL Federmeccanica, p. 121), anche senza evento di cottimo. Con cottimo e maggiorazioni ma senza ruoli dichiarati, arriva un avviso non bloccante che chiede il ruolo. Imponibile IRPEF, INPS e TFR, salvo `supplement_tfr.piecework`; senza regola CCNL l'evento è rifiutato. Se il profitto è già parte delle ore (`work_rules.piecework.element`, Edilizia ANCE operai), usa invece un `IndividualElement` con quel codice.
 
 ## Collega assente { #absentteammateevent }
 
@@ -85,7 +85,7 @@ Passa `employee_amount`, `employer_amount`, `fund` e, se serve, `in_cassa_edile_
 
 ### Arretrati { #arrearsevent }
 
-Indica importo e periodo di riferimento. Per l’aliquota e la base TFR vedi [Arretrati da rinnovo](work-rules-taxed-events.md#renewal-arrears).
+Indica importo e periodo di riferimento. Per l’aliquota e la base TFR vedi [Arretrati da rinnovo](work-rules-arrears.md#renewal-arrears).
 
 ### Liquidazione TFR { #terminationtfrevent }
 
@@ -94,7 +94,7 @@ Vedi [come liquidare il TFR](pay-components-tfr-settlement.md#settlement-at-the-
 
 ### Acconto TFR { #tfradvanceevent }
 
-Passa l’importo. Puoi ometterlo solo per il TFR mensile di uno stagionale a tempo determinato, se il CCNL lo prevede. Vedi [Acconto TFR](work-rules-taxed-events.md#tfr-advance-during-the-employment).
+Passa l’importo. Puoi ometterlo solo per il TFR mensile di uno stagionale a tempo determinato, se il CCNL lo prevede. Vedi [Acconto TFR](work-rules-tfr-advance.md#tfr-advance-during-the-employment).
 
 ### Vitto e alloggio { #boardlodgingevent }
 
@@ -106,7 +106,7 @@ Passa data e giorni senza il pasto dovuto al domestico con almeno sei ore di pre
 
 ### Lavoro durante la presenza { #presenceworkevent }
 
-Passa `hours`, `night_hours`, `level_code` e `rest_day_or_holiday`. Il motore paga l’ora del livello più la maggiorazione, con IRPEF, INPS e TFR. Vedi [Assistenza notturna](domestic-work.md#night-care-and-relief-carers).
+Passa `hours`, `night_hours`, `level_code` e `rest_day_or_holiday`. Il motore paga l’ora del livello più la maggiorazione, con IRPEF, INPS e TFR. Vedi [Assistenza notturna](domestic-work-variants.md#night-care-and-relief-carers).
 
 ## Permesso studio { #studypermitevent }
 
