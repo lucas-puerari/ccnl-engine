@@ -121,6 +121,14 @@ def test_what_leaves_nothing_to_ask() -> None:
     assert _codes(on, last, terms=_terms(apprentice=True)) == []
 
 
+def test_fixed_term_ceiling_does_not_ask_for_days_when_no_bands_pay() -> None:
+    """A fixed-term yearly cap matters only where the contract pays a supplement."""
+    on, last = date(2026, 3, 2), date(2026, 3, 31)
+    no_bands = _rules().model_copy(update={"integration_bands": ()})
+    assert term_issues(no_bands, _terms(), WorkInjuryEvent(on, last), last) == ()
+    assert _codes(on, last) == [DAYS_UNKNOWN]
+
+
 def test_the_issue_of_the_days() -> None:
     """A fact of the caller."""
     on, last = date(2026, 3, 2), date(2026, 3, 31)
