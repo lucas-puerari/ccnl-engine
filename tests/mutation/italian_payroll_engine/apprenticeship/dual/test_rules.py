@@ -396,6 +396,17 @@ def test_missing_extension_route_context() -> None:
     )
 
 
+def test_missing_extension_route_message_identifies_the_fact() -> None:
+    """The ambiguous route error explains which fact identifies the route."""
+    ccnl = load_ccnl("edilizia-ance")
+    track = next(t for t in ccnl.dual_apprenticeship if t.name == "diploma_ifts")
+    with pytest.raises(MissingRequiredFactError) as exc:
+        _check_extension_start(track, _first(), ccnl, 48)
+    assert str(exc.value) == (
+        "Apprentice.programme_months is required to identify the route"
+    )
+
+
 def test_invalid_extension_context() -> None:
     """An early extension identifies the feature and agreement."""
     ccnl = load_ccnl("edilizia-ance")
