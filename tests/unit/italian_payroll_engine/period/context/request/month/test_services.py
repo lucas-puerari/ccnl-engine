@@ -288,6 +288,24 @@ def test_promotion_old_stretch_retains_worker_category() -> None:
     assert result.stretches[0][1].seniority == Decimal("40.72")
 
 
+def test_without_a_daily_quota_training_does_not_split_the_month() -> None:
+    """A bundle with no monthly day-count rule keeps the training pay all month."""
+    request, contract = _date_context()
+    end = date(2026, 1, 15)
+    request = replace(request, contract_type=_ending(end))
+    contract = replace(
+        contract, ccnl=contract.ccnl.model_copy(update={"work_rules": None})
+    )
+    assert services.training_end_in_month(request, contract, RunKind.REGULAR) == end
+    assert services.training_stretch(request, contract, None, RunKind.REGULAR) is None
+    chain, _ = base_chain(request, contract, None)
+    month = services.month_chains(
+        request, contract, None, (None, RunKind.REGULAR), (chain, chain)
+    )
+    assert month.stretches == ()
+    assert month.month == chain
+
+
 def _ending(day: date) -> Apprentice:
     return Apprentice(36, training_ends_on=day, hired_on_unemployment_benefit=False)
 
