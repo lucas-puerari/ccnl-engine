@@ -23,6 +23,7 @@ from italian_payroll_engine.compensation.proration.hourly.rules import (
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.hourly.rate.models import HourlyRate
     from italian_payroll_engine.compensation.proration.results import RunProration
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
@@ -58,16 +59,44 @@ def with_all_inclusive_rate(
     the seasonal supplement: the copy pays twelve monthly payments, with no
     leave rules, no Sunday-holiday clause and no seasonal supplement.  Each
     period keeps the dates of the CCNL's ``additional_months`` with the
-    provenance of the selected rate.
+    provenance of the selected rate.  With ``hourly_pay.rates_price_supplements``
+    the level is worth the rate on the month, so that an hour of overtime, of
+    night or of a holiday is that of the rate.
 
     Returns:
         ``ccnl`` unchanged, or that copy.
     """
     spec = ccnl.parameters.hourly_pay
     selected = None if spec is None else selected_hourly_rate(spec, roles, level_code)
-    if selected is None:
+    if spec is None or selected is None:
         return ccnl
+    if spec.rates_price_supplements:
+        ccnl = _with_level_at_rate(ccnl, selected)
     return without_indirect_pay(ccnl, selected.rate.periods[-1].provenance)
+
+
+def _with_level_at_rate(ccnl: CCNL, selected: HourlyRate) -> CCNL:
+    """Return ``ccnl`` with the level of ``selected`` worth its rate by the month.
+
+    Returns:
+        A copy whose base salary of that level is the rate times the hourly
+        divisor of the day each period of the rate starts.
+    """
+    divisor = ccnl.parameters.hourly_divisor
+    monthly = TimeSeries(
+        periods=tuple(
+            p.model_copy(update={"value": p.value * divisor.value_at(p.valid_from)})
+            for p in selected.rate.periods
+            if p.value is not None
+        )
+    )
+    levels = tuple(
+        level.model_copy(update={"base_salary": monthly})
+        if level.code == selected.level
+        else level
+        for level in ccnl.levels
+    )
+    return ccnl.model_copy(update={"levels": levels})
 
 
 def without_indirect_pay(ccnl: CCNL, source: RuleProvenance | None) -> CCNL:

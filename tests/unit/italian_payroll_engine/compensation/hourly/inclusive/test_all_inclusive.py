@@ -139,3 +139,29 @@ def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
         for basis in (None, by_hours, by_rate)
     ]
     assert found == [Decimal(7), Decimal(7), Decimal(77)]
+
+
+def test_the_hour_of_the_rate_can_price_the_supplements() -> None:
+    """Level 5 is worth 14.85 x 172 in May 2026; the others and the extras as before."""
+    spec = _CCNL.parameters.hourly_pay
+    assert spec is not None
+    assert not spec.rates_price_supplements
+    own = spec.model_copy(update={"rates_price_supplements": True})
+    parameters = _CCNL.parameters.model_copy(update={"hourly_pay": own})
+    ccnl = with_all_inclusive_rate(
+        _CCNL.model_copy(update={"parameters": parameters}), _EXTRA, "5"
+    )
+    may = date(2026, 5, 1)
+    divisor = _CCNL.parameters.hourly_divisor.value_at(may)
+
+    paid = {lv.code: lv.base_salary for lv in ccnl.levels}
+    before = {lv.code: lv.base_salary for lv in _CCNL.levels}
+    assert paid["5"].value_at(may) == Decimal("14.85") * divisor
+    assert paid | {"5": before["5"]} == before
+    rate = next(r.rate for r in spec.rates if r.level == "5")
+    assert [(p.valid_from, p.provenance) for p in paid["5"].periods] == [
+        (p.valid_from, p.provenance) for p in rate.periods
+    ]
+    plain = with_all_inclusive_rate(_CCNL, _EXTRA, "5")
+    assert {lv.code: lv.base_salary for lv in plain.levels} == before
+    assert ccnl.parameters.additional_months == plain.parameters.additional_months
