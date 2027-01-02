@@ -56,6 +56,9 @@ class EmployerPaidLeave(BaseModel):
             so throughout.
         child_age_years: Birthday of the child the sickness of a child stops
             being paid on; ``None`` for the other leaves.
+        working_days: Whether ``max_days`` of the sickness of a child are
+            working days (``AbsenceEvent.working_days``; Forze di polizia,
+            D.P.R. 39/2018 art. 8 c. 3) and not calendar ones.
         provenance: The clause.
     """
 
@@ -65,6 +68,7 @@ class EmployerPaidLeave(BaseModel):
     share: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
     max_days: int | None = Field(default=None, ge=1)
     child_age_years: int | None = Field(default=None, ge=1)
+    working_days: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -64,18 +64,54 @@ def _facts_issue(fact: str) -> CalculationIssue:
     )
 
 
-def _paid_days(event: AbsenceEvent, clause: EmployerPaidLeave) -> int:
-    """Return how many calendar days of ``event`` the clause pays.
+def _counted_days(event: AbsenceEvent, clause: EmployerPaidLeave) -> int:
+    """Return the days of ``event`` as the clause counts them.
+
+    Returns:
+        The calendar days, or the working days of a clause that counts those.
+
+    Raises:
+        InvalidInputError: When the clause counts the working days and the
+            event does not state them.
+    """
+    if not clause.working_days:
+        return len(event.days)
+    if event.working_days is None:
+        msg = (
+            "AbsenceEvent: the agreement counts the working days of the sickness "
+            "of a child: state working_days"
+        )
+        raise InvalidInputError(
+            msg, field="AbsenceEvent.working_days", feature=_FEATURE
+        )
+    return event.working_days
+
+
+def _paid_days(event: AbsenceEvent, clause: EmployerPaidLeave, total: int) -> int:
+    """Return how many of the ``total`` days of ``event`` the clause pays.
 
     Returns:
         The days before the birthday and within the days of the year left.
+
+    Raises:
+        InvalidInputError: When the birthday falls in a leave counted in
+            working days: how many come before it is not known.
     """
     born, before = event.child_born_on, event.child_paid_days_before
     if born is None or before is None:
         return 0
     limit = months_after(born, _MONTHS * (clause.child_age_years or 0))
     young = sum(day < limit for day in event.days)
-    return min(young, max((clause.max_days or 0) - before, 0))
+    left = max((clause.max_days or 0) - before, 0)
+    if not clause.working_days:
+        return min(young, left)
+    if left and 0 < young < len(event.days):
+        msg = (
+            f"AbsenceEvent: the agreement pays the days before {limit}; state "
+            "those from it as an absence of their own"
+        )
+        raise InvalidInputError(msg, field="AbsenceEvent.end_date", feature=_FEATURE)
+    return min(total, left) if young else 0
 
 
 def _unpaid(
@@ -129,17 +165,19 @@ def handle_public_absence(
 
     Raises:
         InvalidInputError: When the clause pays only a part of the days: the
-            days past it are a leave of their own.
+            days past it are a leave of their own; or when it counts working
+            days and the event does not state them.
     """
     if event.reason != PublicLeave.CHILD_SICKNESS or event.hourly_rate is not None:
         return _handle_absence(event, ctx)
     clause = payer.clause(PublicLeave.CHILD_SICKNESS)
     if clause is None:
         return clause_unread(_FEATURE)
-    paid = _paid_days(event, clause)
-    if paid and paid < len(event.days):
+    total = _counted_days(event, clause)
+    paid = _paid_days(event, clause, total)
+    if paid and paid < total:
         msg = (
-            f"AbsenceEvent: the agreement pays {paid} of the {len(event.days)} "
+            f"AbsenceEvent: the agreement pays {paid} of the {total} "
             "days of the sickness of the child; state the others as an absence "
             "of their own"
         )
