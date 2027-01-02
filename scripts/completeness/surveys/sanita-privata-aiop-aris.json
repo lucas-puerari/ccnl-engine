@@ -110,6 +110,17 @@
     },
     {
       "id": "apprenticeship",
+      "variant": "category_bc_d_duration",
+      "clause": "Art. 23(9)",
+      "text": 0,
+      "page": 29,
+      "quote": "24 mesi per le qualifiche inquadrate nelle categorie B e C; c) 36 mesi per le qualifiche inquadrate nella categoria D.",
+      "requirement_ids": [
+        "apprenticeship_category_bc_d_duration"
+      ]
+    },
+    {
+      "id": "apprenticeship",
       "variant": "paid_training",
       "clause": "Art. 23",
       "text": 0,

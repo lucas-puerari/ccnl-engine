@@ -111,7 +111,7 @@ Il risultato elenca i limiti che riguardano quel cedolino in `result.assurance.l
 
 `PayrollEngine.bundled(mode=...)` cambia i blocchi, non gli importi. In `simulation` (predefinita) puoi ottenere un risultato pagabile anche da una bozza. Lo stato di verifica è visibile, ma non blocca.
 
-In `operational`, un CCNL in bozza o senza identità blocca con `ruleset_not_verified`. Lo stesso vale per un insieme di regole che traccia un livello e non risulta verificato, o se la revisione è scaduta. Il motore mostra comunque importi e blocchi. I <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone superano il requisito sul livello, non necessariamente gli altri blocchi.
+In `operational`, un CCNL in bozza o senza identità blocca con `ruleset_not_verified`. Lo stesso vale per un insieme di regole che traccia un livello e non risulta verificato, o se la revisione è scaduta. Il motore mostra comunque importi e blocchi. I <!-- trust:readiness-ai -->44<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone superano il requisito sul livello, non necessariamente gli altri blocchi.
 
 ### Data di revisione durante l’esecuzione { #review-date-at-run-time }
 
