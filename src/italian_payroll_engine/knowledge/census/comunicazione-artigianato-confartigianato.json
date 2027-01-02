@@ -513,8 +513,10 @@
       "calculation": "src/italian_payroll_engine: function_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/compensation/test_comunicazione_artigianato.py::test_the_quadri_allowance_absorbs_half[none]",
         "tests/integration/italian_payroll_engine/compensation/test_comunicazione_artigianato.py::test_the_quadri_allowance_starts_in_august[none-artigiana]",
-        "tests/integration/italian_payroll_engine/compensation/test_comunicazione_artigianato.py::test_the_quadri_allowance_absorbs_half[none]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_comunicazione_minimum_text.py::test_the_quadri_allowance_and_the_months_before[7-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_comunicazione_minimum_text.py::test_the_quadri_allowance_and_the_months_before[8-paid1]"
       ],
       "remediation": "No test missing for this clause; retain signed-source review."
     },
@@ -1461,6 +1463,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_comunicazione_end_text.py::test_a_closure_gives_four_weeks_at_least",
         "tests/unit/italian_payroll_engine/termination/notice/test_comunicazione.py::test_the_band_by_sector_level_and_category[None-6-operaio-closure-expected1]"
       ],
       "remediation": "No test missing for this clause; retain signed-source review."
@@ -1596,7 +1599,8 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_comunicazione_artigianato.py::test_the_trasferta_stops_at_ten_days_a_month"
+        "tests/integration/italian_payroll_engine/compensation/test_comunicazione_artigianato.py::test_the_trasferta_stops_at_ten_days_a_month",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_comunicazione_travel_text.py::test_ten_days_a_month_at_most"
       ],
       "remediation": "Recheck the signed clause against the collected scenario"
     },

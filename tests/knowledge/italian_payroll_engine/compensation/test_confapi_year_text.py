@@ -188,3 +188,18 @@ def test_the_increments_of_the_staff_of_1979() -> None:
     assert paid(stated, "seniority_2026-09-regular") == Decimal("250.00")
     assert paid(later, "seniority_2026-09-regular") == Decimal("148.20")
     assert "frozen_increments_unknown" not in {i.code for i in later.issues}
+
+
+def test_the_eleven_hours_of_who_was_under_the_parte_prima() -> None:
+    """Art. 38 (p. 112): 11 hours and 10 minutes with the pay of December.
+
+    Under the Parte prima on 31 December 2008, hired that month: five scatti.
+    (2,245.87 + 10.33 + 5 x 29.64) = 2,404.40; / 173 x 670 / 60 = 155.20.
+    """
+    result = run(12, hired=date(2008, 12, 1), roles=frozenset({"former_part_one_2008"}))
+
+    assert [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.startswith("former_part_one_annual")
+    ] == [Decimal("155.20")]

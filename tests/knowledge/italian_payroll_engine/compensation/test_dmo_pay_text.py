@@ -41,7 +41,12 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    SecondLevelAgreement,
+    SecondLevelElement,
+    WeeklyHours,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("dmo-federdistribuzione")
@@ -177,3 +182,25 @@ def test_the_last_two_increments_of_art_196(
     assert spring is not None
 
     assert (winter - october, spring - winter) == (Decimal(november), Decimal(february))
+
+
+def test_a_provincial_element_of_art_198_is_paid_on_top_of_the_level() -> None:
+    """Art. 198 (p. 59): the frozen provincial elements are added to the levels.
+
+    Their amounts are provincial, so the employer states one; an example of
+    5.16 takes the place of the national 2.07 of art. 199: 1,825.07 - 2.07 +
+    5.16 = 1,828.16.
+    """
+    element = SecondLevelElement(
+        code="terzo_elemento_provinciale",
+        monthly=Decimal("5.16"),
+        agreement=SecondLevelAgreement.TERRITORIAL,
+        valid_from=date(1973, 6, 30),
+    )
+    employer = EmployerProfile(
+        headcount=Headcount(20),
+        provincial_pay_element=True,
+        second_level_elements=(element,),
+    )
+
+    assert _gross(employer=employer) == Decimal("1828.16")

@@ -90,3 +90,36 @@ def test_the_hourly_share_needs_its_divisor() -> None:
         TravelDailyShare(
             rate=Decimal("0.20"), base="pay", day_trip_hour_rate=Decimal("0.15")
         )
+
+
+@pytest.mark.parametrize(
+    ("rota", "hours", "pay"),
+    [
+        (None, None, "20.08"),
+        (None, "6.99", "0"),
+        (None, "7", "0"),
+        (None, "7.01", "20.08"),
+        ("6+1+1", "7.24", "0"),
+        ("6+1+1", "7.25", "0"),
+        ("6+1+1", "7.26", "20.08"),
+        ("5+2", "7.99", "0"),
+        ("5+2", "8", "0"),
+        ("5+2", "8.01", "20.08"),
+        ("5+1", "24", "20.08"),
+        ("5+1", "24.01", "20.08"),
+    ],
+)
+def test_mission_must_exceed_the_contractual_day(
+    rota: str | None, hours: str | None, pay: str
+) -> None:
+    """The diaria is 30% of 1740 / 26, also the fallback without duration."""
+    share = TravelDailyShare(
+        rate=Decimal("0.30"),
+        base="normal",
+        divisor=Decimal(26),
+        mission_from_hours=Decimal(7),
+        mission_from_hours_by_rota={"6+1+1": Decimal("7.25"), "5+2": Decimal(8)},
+        assume_mission_long_enough=True,
+    )
+    event = _event(mission_hours=None if hours is None else Decimal(hours))
+    assert share_amount(event, share, _MONTHLY, rota=rota) == Decimal(pay)

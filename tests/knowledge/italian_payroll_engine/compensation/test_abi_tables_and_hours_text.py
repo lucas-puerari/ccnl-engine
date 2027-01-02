@@ -24,6 +24,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
@@ -44,6 +45,7 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
     from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.inputs import PeriodState
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -69,6 +71,9 @@ def _run(
     probation_until: date | None = None,
     weekly_hours: WeeklyHours | None = None,
     roles: frozenset[str] = frozenset(),
+    paid_on: date | None = None,
+    opening: PeriodState | None = None,
+    contract: Apprentice | None = None,
 ) -> PeriodResult:
     """Calculate an ABI period without other wage elements.
 
@@ -78,7 +83,7 @@ def _run(
     return ENGINE.calculate_period(
         PeriodInput(
             run=run,
-            payment_date=date(run.year, run.month, 20),
+            payment_date=paid_on or date(run.year, run.month, 20),
             employment=Employment(
                 ccnl_id="bancari-abi",
                 level_code=level,
@@ -87,7 +92,7 @@ def _run(
                     if level.startswith("QD")
                     else WorkerCategory.IMPIEGATO
                 ),
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=EmploymentPeriod(
                     hired, ended, probation_until=probation_until
                 ),
@@ -103,7 +108,7 @@ def _run(
             ),
             employer=EMPLOYER,
             facts=PeriodFacts(events=events),
-            opening_state=fresh_tax_year(run.year),
+            opening_state=opening or fresh_tax_year(run.year),
         )
     )
 
@@ -224,3 +229,62 @@ def test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day() -> N
     result = _run("3A1", PayrollRun.regular(2026, 3), event)
     amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
     assert sum(amounts, Decimal(0)) == Decimal("123.79")
+
+
+def test_saturday_overtime_takes_thirty_percent() -> None:
+    """Art. 114 c. 15: 3A1, four Saturday hours at 130%.
+
+    2,742.34 / 204.92 * 4 * 1.30 = 69.59.
+    """
+    event = OvertimeEvent(date(2026, 3, 14), Decimal(4), kind=OvertimeKind.SATURDAY)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal("69.59")
+
+
+def test_march_overtime_is_paid_in_april() -> None:
+    """Art. 114 c. 16: paid in the month after the work.
+
+    3A4, two weekday hours of March: 3,341.90 / 204.92 * 2 * 1.25 = 40.77,
+    in a separate run of March competence paid in April.
+    """
+    march = _run("3A4", PayrollRun.regular(2026, 3))
+    event = OvertimeEvent(date(2026, 3, 12), Decimal(2), kind=OvertimeKind.WEEKDAY)
+    paid = _run(
+        "3A4",
+        PayrollRun.adjustment(2026, 3),
+        event,
+        paid_on=date(2026, 4, 20),
+        opening=march.closing_state,
+    )
+    (overtime,) = [item for item in paid.pay_items if "_evt0" in item.item_id]
+    assert paid.period_gross == overtime.amount == Decimal("40.77")
+    assert overtime.payment_date == date(2026, 4, 20)
+    assert (overtime.competence_period.year, overtime.competence_period.month) == (
+        2026,
+        3,
+    )
+
+
+@pytest.mark.parametrize(
+    ("months", "base"),
+    [(17, "2479.45"), (20, "2644.70")],
+    ids=["level-below-whole", "net-of-the-destination"],
+)
+def test_apprentice_pay_before_and_after_eighteen_months(
+    months: int, base: str
+) -> None:
+    """Art. 36 c. 1: from the 19th month the net of the destination level.
+
+    Gross with the same taxable pay as the qualified 3A1: 2,742.34 * (1 -
+    0.0919 - 0.00067) / (1 - 0.0584 - 0.00067) = 2,742.34 * 0.964397 =
+    2,644.70; before, the Area unificata 2,479.45 whole.
+    """
+    result = _run(
+        "3A1", PayrollRun.regular(2026, 3), contract=Apprentice(months_elapsed=months)
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("base_salary")
+    ] == [Decimal(base)]

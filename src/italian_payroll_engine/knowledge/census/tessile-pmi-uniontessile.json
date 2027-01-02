@@ -755,6 +755,10 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_a_company_agreement_closes_the_guarantee_element",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_individual_pay_closes_the_guarantee_element_alone",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[full-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[hired-in-july]",
         "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_two_yearly_elements_in_the_same_june"
       ],
       "remediation": "Recheck the signed clause with the collected test."
@@ -765,16 +769,23 @@
       "variant": "june_110",
       "source": {
         "document_id": "uniontessile-rinnovo-2020-01-24",
-        "section": "Art. 12 ter"
+        "section": "Art. 12 ter, p. 12"
       },
       "discriminant": "june_110",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_elements[0]",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[unrelated-premium]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[top-up]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[at-limit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[above-limit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[unstated]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[full-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_june_indemnity_counts_the_months_of_the_year",
         "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
       ],
-      "remediation": "Recheck the signed clause with the collected test."
+      "remediation": "Recheck the EUR 110 and the offsets limited to art. 12 C at renewal."
     },
     {
       "id": "expense_reimbursement_home_workers_two_percent",
@@ -1877,6 +1888,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[calzature-fifth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[calzature-ten-years]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[calzature-6-96-39.76]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
@@ -1894,6 +1907,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[giocattoli]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[giocattoli-7-240-64.30]"
       ],
       "remediation": "Five biennial increments; tested at level 7."
@@ -1926,6 +1940,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[occhiali]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[occhiali-4s-120-41.30]"
       ],
       "remediation": "Five biennial increments; tested at level 4S."
@@ -1943,6 +1958,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[pelli-cuoio]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[pelli_cuoio-4s-120-34.60]"
       ],
       "remediation": "Four biennial increments; tested at level 4S."
@@ -1975,6 +1991,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[penne]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[penne-4s-48-15.78]"
       ],
       "remediation": "Recheck the signed clause with the collected test."
@@ -2022,6 +2039,7 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_increments_of_each_sector[tessile]",
         "tests/unit/italian_payroll_engine/seniority/test_tessile_pmi_subsectors.py::test_sub_sector_increments[None-8-96-51.65]"
       ],
       "remediation": "Four biennial increments; tested at level 8."

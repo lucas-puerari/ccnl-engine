@@ -187,7 +187,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di disagio (2 clausole) | Art. 31 | non ancora calcolata |
     | Indennità di trasferimento (2 clausole) | Art. 35 | non ancora calcolata |
     | Indennità di trasferta | Art. 36 | calcolata |
-    | Retribuzione delle ore di viaggio | Art. 36 | calcolata |
+    | Retribuzione delle ore di viaggio | Art. 36, p. 116 | calcolata |
     | Vitto e alloggio | Art. 34 | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"
@@ -220,8 +220,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di fine rapporto | Art. 72 | non ancora calcolata |
     | Preavviso | Art. 10 | non ancora calcolata |
     | Preavviso | Art. 66 | non ancora calcolata |
-    | Preavviso (3 clausole) | Art. 69 | calcolata |
+    | Preavviso (2 clausole) | Art. 69 | calcolata |
     | Preavviso | Art. 69 | non ancora calcolata |
+    | Preavviso | Art. 69 a), p. 169 | calcolata |
     | Preavviso | Art. 8(b) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto (4 clausole) | Art. 70 | non ancora calcolata |
 

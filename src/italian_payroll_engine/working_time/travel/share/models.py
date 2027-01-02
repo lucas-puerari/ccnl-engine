@@ -168,6 +168,10 @@ class TravelDailyShare(BaseModel):
             diaria, every day of it then paid (Legno-lapidei artigianato art.
             48 bis: "qualora questa superi le 24 ore [...] per tutto il
             periodo di durata della trasferta"); ``None`` pays every mission.
+        mission_from_hours_by_rota: Contractual daily hours that replace the
+            default threshold for the specified rota (Federdat arts. 80-87).
+        assume_mission_long_enough: Keep the allowance when the mission hours
+            are unstated, with a non-blocking notice.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -201,6 +205,8 @@ class TravelDailyShare(BaseModel):
     )
     overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    mission_from_hours_by_rota: dict[str, Decimal] = Field(default_factory=dict)
+    assume_mission_long_enough: bool = False
     no_overnight_deduction: Decimal | None = Field(default=None, gt=Decimal(0))
     day_trip_levels: dict[str, DayTripAmounts] = Field(default_factory=dict)
     day_rates: tuple[MissionDayRate, ...] = ()

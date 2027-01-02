@@ -112,7 +112,11 @@ def _in_kind_amount(
 
 
 def share_amount(
-    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+    event: TravelAllowanceEvent,
+    share: TravelDailyShare,
+    monthly: Decimal,
+    *,
+    rota: str | None = None,
 ) -> Decimal:
     """Return the diaria of a share of the daily pay.
 
@@ -132,7 +136,7 @@ def share_amount(
         _require(event, "agreed_at_hiring", "whether the hiring letter provides for it")
         if event.agreed_at_hiring:
             return _ZERO
-    short = share_rules.short_trip(event, share, monthly)
+    short = share_rules.short_trip(event, share, monthly, rota=rota)
     if short is not None or share.overnight_pays_none:
         return short or _ZERO
     monthly = _deduct_lodging(event, share, monthly)

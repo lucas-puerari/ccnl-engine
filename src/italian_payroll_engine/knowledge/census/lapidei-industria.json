@@ -166,6 +166,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[C-30-1582.64]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-30-1582.64-C]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
@@ -183,6 +184,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[C-18-1492.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[C-29-1492.31]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-18-1492.31-D]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
@@ -200,6 +203,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[D-0-1375.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[D-17-1375.70]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-17-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
@@ -217,6 +222,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[C-0-1375.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[C-17-1375.70]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[C-17-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
@@ -234,6 +241,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_minimum_of_the_apprentice_by_month[D-0-1375.70]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_lapidei_under_classification.py::test_the_entry_level_by_month[D-0-1375.70-E]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
@@ -244,16 +252,18 @@
       "variant": "hourly_divisor_174",
       "source": {
         "document_id": "lapidei-industria-travel-source",
-        "section": "Art. 5"
+        "section": "Art. 10, p. 21"
       },
       "discriminant": "hourly_divisor_174",
       "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_one_hour_uses_the_article_10_monthly_divisor",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_eight_hours_of_unpaid_absence",
         "tests/unit/italian_payroll_engine/absence/test_lapidei_hourly_quota.py::test_a_day_of_absence_is_eight_hours_at_174"
       ],
-      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+      "remediation": "Recheck the hourly divisor against Art. 10 at renewal."
     },
     {
       "id": "base_salary_hourly_divisor_local",
@@ -600,7 +610,9 @@
       "calculation": "src/italian_payroll_engine: fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_edr_uniform"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_edr_uniform",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_edr[AS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_edr[C]"
       ],
       "remediation": "Recheck the collected CCNL-specific €10.33 EDR test against signed text at renewal."
     },
@@ -1317,7 +1329,11 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_3.py::TestLoadLapideiIndustria::test_lapidei_seniority_cadence",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_biennial_increments[five-at-most]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_biennial_increments[five-of-AS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_biennial_increments[one-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_the_biennial_increments[two-steps]"
       ],
       "remediation": "Recheck the collected CCNL-specific 24-month / five-step test at renewal."
     },
@@ -1501,7 +1517,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth",
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_ognissanti_on_a_sunday"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
     },

@@ -48,13 +48,18 @@ def pay_basis(
 
     Scheduled-hour bands use the worker's monthly divisor and actual hours
     rather than allocating pay evenly across the days of a nonuniform week.
+    A calendar band with a conventional hours quota prices the whole term
+    over the full-time divisor and prorates it by the remaining calendar days.
 
     Returns:
         The monthly pays of the whole term and the missing and total units.
     """
     if not period.band.scheduled_hours:
+        hours = period.band.indemnity_hours
         return (
-            period_months(period, terms.week_days),
+            period_months(period, terms.week_days)
+            if hours is None
+            else hours / present(terms.full_time_month_hours),
             Decimal(period.unworked_days(ended)),
             Decimal(period.counted),
         )

@@ -780,7 +780,10 @@
       "calculation": "healthcare_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[ortofrutticoli-agrumari-4-funds4-paid4]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[ortofrutticoli-agrumari-4-funds4-paid4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_contribution_to_fondo_est[four-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_contribution_to_fondo_est[permanent]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_contribution_to_fondo_est[twelve-months]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -947,6 +950,7 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_eight_hours_of_shift_night_or_of_the_weekly_rest[night-shift]",
         "tests/unit/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
@@ -979,6 +983,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_two_hours_of_overtime[holiday-night]",
         "tests/unit/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
@@ -1011,6 +1016,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_two_hours_of_overtime[weekday]",
         "tests/unit/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
@@ -1028,7 +1034,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_ortofrutticoli_pays_the_66_hours_at_the_deadline[False-period0-paid0]"
+        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_ortofrutticoli_pays_the_66_hours_at_the_deadline[False-period0-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_permits_not_taken_are_paid_in_december"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1212,7 +1219,8 @@
       "calculation": "seasonal_compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_ortofrutticoli.py::test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_ortofrutticoli.py::test_a_seasonal_worker_is_paid_the_hours_and_the_indemnity",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_seasonal_indemnity_leaves_overtime_out"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1458,6 +1466,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_holidays_of_a_sunday[seasonal]",
         "tests/unit/italian_payroll_engine/compensation/fixed_term/test_ortofrutticoli.py::test_the_seasonal_worker_takes_no_sunday_holiday_quota"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
@@ -1475,7 +1484,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[ortofrutticoli-agrumari-4]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[ortofrutticoli-agrumari-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_holidays_of_a_sunday[permanent]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
     },
@@ -1492,6 +1502,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_eight_hours_of_shift_night_or_of_the_weekly_rest[sunday-rest]",
         "tests/unit/italian_payroll_engine/working_time/test_g01_overtime_rates.py::test_ortofrutticoli_rates_of_articles_48_to_55"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."
@@ -1571,6 +1582,14 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[2-five-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[2-past-five]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[4-past-ten]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[7-past-ten]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_not_given_on_dismissal[Q]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ortofrutticoli_clauses_text.py::test_the_notice_withheld_on_resignation",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-ortofrutticoli-agrumari-Q-120-90]"
       ],
       "remediation": "Recheck exact values and scope in the cited bundle path and test."

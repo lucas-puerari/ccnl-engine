@@ -71,3 +71,25 @@ def test_a_worker_without_the_continuous_extension_keeps_the_ordinary_rate() -> 
         (item.amount for item in result.pay_items if "_evt0" in item.item_id),
         Decimal(0),
     ) == Decimal("7.23")
+
+
+def test_the_weekday_overtime_past_the_fifth_weekly_hour() -> None:
+    """Art. 36: 35% on the first five weekly hours, 45% past them.
+
+    Six hours after 40: 1,853.17 / 173 x (5 x 1.35 + 1.45) = 87.84.
+    """
+    result = regular_period(
+        ccnl_id="tessile-smi",
+        level_code="3",
+        year=2026,
+        month=3,
+        events=(
+            OvertimeEvent(
+                date(2026, 3, 10), Decimal(6), weekly_hours_before=Decimal(40)
+            ),
+        ),
+    )
+    assert sum(
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
+        Decimal(0),
+    ) == Decimal("87.84")

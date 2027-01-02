@@ -82,3 +82,30 @@ def test_the_notice_at_the_end_of_the_training(ended: date, indemnity: str) -> N
     )
 
     assert paid(result, "_evt0") == Decimal(indemnity)
+
+
+@pytest.mark.parametrize(
+    ("level", "hired", "indemnity"),
+    [
+        pytest.param("8", date(2014, 1, 1), "13105.95", id="8-over-ten-years"),
+        pytest.param("3", date(2019, 1, 1), "1520.59", id="3-five-to-ten"),
+        pytest.param("1", date(2019, 1, 1), "923.95", id="1-five-to-ten"),
+    ],
+)
+def test_the_indemnity_of_category_and_service(
+    level: str, hired: date, indemnity: str
+) -> None:
+    """Art. 75 (pp. 170-171): 4, 0.67 and 0.5 mensilita by category and service.
+
+    No day of notice worked; the mensilita is (minimo + scatti + EDR) x 13/12:
+    3,024.45, 2,094.96 and 1,705.76 a month.
+    """
+    result = run(
+        9,
+        NoticeIndemnityEvent(_ENDED),
+        level=level,
+        hired=hired,
+        ended=_ENDED,
+    )
+
+    assert paid(result, "_evt0") == Decimal(indemnity)

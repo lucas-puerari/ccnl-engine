@@ -19,6 +19,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
     discounted_daily,
     divided_band,
     tfr_part,
+    unstated_duration,
 )
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
@@ -269,3 +270,36 @@ def test_a_missing_fact_of_the_employer_names_the_day_of_the_event() -> None:
         capped(_event(), TravelTerms(rules, "x"), _RATE)
 
     assert error.value.as_of == _DAY
+
+
+@pytest.mark.parametrize(
+    ("contract", "facts", "daily", "expected"),
+    [
+        ("vigilanza-privata-federdat-gpg", {}, "15.45", True),
+        ("vigilanza-privata-federdat-gpg", {}, "0", False),
+        (
+            "vigilanza-privata-federdat-gpg",
+            {"mission_hours": Decimal(9)},
+            "15.45",
+            False,
+        ),
+        (
+            "vigilanza-privata-federdat-gpg",
+            {"daily_amount": Decimal("15.45")},
+            "15.45",
+            False,
+        ),
+        ("materiali-costruzione-lapidei-confapi", {}, "15.45", False),
+        ("metalmeccanico-federmeccanica", {}, "15.45", False),
+        (None, {}, "15.45", False),
+    ],
+)
+def test_notice_for_assuming_a_mission_exceeded_the_day(
+    contract: str | None, facts: dict[str, object], daily: str, expected: bool
+) -> None:
+    """Warn only on a paid contractual allowance that assumes a duration."""
+    terms = None if contract is None else TravelTerms(_rules(contract), contract)
+    notices = unstated_duration(_event(**facts), terms, Decimal(daily))
+    assert [(i.code, i.blocks) for i in notices] == (
+        [("travel_mission_duration_unstated", False)] if expected else []
+    )

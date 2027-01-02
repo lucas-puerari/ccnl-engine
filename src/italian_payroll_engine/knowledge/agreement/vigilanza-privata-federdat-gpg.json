@@ -1356,7 +1356,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "e06f2f375597b4097cefa7b0a8cce6f44bd8eced96cf99357ee64c2f0a3f96ba",
+    "source_hash": "4f87c112789be9b649c2ccde33f896a13fc3f0d8e1df3e28d09389b4d3b1e493",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2259,7 +2259,13 @@
       "daily_share": {
         "rate": "0.30",
         "base": "normal",
-        "divisor": "26"
+        "divisor": "26",
+        "mission_from_hours": "7",
+        "mission_from_hours_by_rota": {
+          "6+1+1": "7.25",
+          "5+2": "8"
+        },
+        "assume_mission_long_enough": true
       },
       "provenance": {
         "status": "verified",
@@ -2275,7 +2281,7 @@
           "section": "Art. 100, commi 4-5",
           "quote": "indennità di trasferta pari al 30% della quota giornaliera della normale retribuzione mensile sc la missione dura oltre l’orario contrattuale giornaliero di lavoro e sino alle 24 orc."
         },
-        "transformation": "30% of the daily normale retribuzione (paga conglobata and scatti, art. 118) over 26 (art. 127) for each day of a mission past the daily schedule, beyond the jurisdiction of the Istituto and without return within three hours; over 24 hours by the days of mission. The CCNL of 2023 (art. 82, p. 50) reads the same. It states no TFR rule: the event states it.",
+        "transformation": "30% of the daily normale retribuzione (paga conglobata and scatti, art. 118) over 26 (art. 127) for each day of a mission past the daily schedule, beyond the jurisdiction of the Istituto and without return within three hours; over 24 hours by the days of mission. Arts. 80, 81 and 87 set the daily threshold by rota (7, 7.25 and 8 hours); without the rota use the 5+1 threshold, without the duration retain the allowance with a notice. The CCNL of 2023 (art. 82, p. 50) reads the same. It states no TFR rule: the event states it.",
         "note": "Scanned PDF: the quote is read from the OCR of the page.",
         "extraction": {
           "method": "ai",

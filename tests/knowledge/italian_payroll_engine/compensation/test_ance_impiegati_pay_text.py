@@ -68,6 +68,7 @@ def _run(
     level: str = "6",
     hired: date = _HIRED,
     month: int = 5,
+    province: str | None = None,
 ) -> PeriodResult:
     category = WorkerCategory.QUADRO if role == "quadro" else WorkerCategory.IMPIEGATO
     return _ENGINE.calculate_period(
@@ -86,7 +87,7 @@ def _run(
                 roles=frozenset() if role is None else frozenset({role}),
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(),
+            facts=PeriodFacts(work_province=province),
             opening_state=fresh_tax_year(2026),
         )
     )
@@ -211,3 +212,18 @@ def test_the_premio_di_fedelta_of_may(hired: date, premium: str) -> None:
 
     assert _item(result, "loyalty_premium") == Decimal(premium)
     assert tfr_quota(result) == Decimal("388.63" if premium != "0" else "193.93")
+
+
+def test_the_sanedil_share_of_art_110_bis() -> None:
+    """0.26% of minimo, contingenza, EDR and premio di produzione, and 10% of it.
+
+    Level 6 in Milano, May 2026 (Cassa Edile table of March 2026, p. 3: premio
+    di produzione 347.35): 2,011.23 + 529.63 + 10.33 + 347.35 = 2,898.54, x
+    0.26% = 7.54, INPS solidarity 0.75; the scatto is not in the base.
+    """
+    result = _run(province="IT-MI")
+
+    assert (
+        _item(result, "sanedil_2026-05-regular_er"),
+        _item(result, "sanedil_2026-05-regular_solidarity"),
+    ) == (Decimal("7.54"), Decimal("0.75"))
