@@ -1568,14 +1568,16 @@
       "variant": "easter",
       "source": {
         "document_id": "cnel-b101-148617",
-        "section": "Art. 38-39"
+        "section": "Art. 39"
       },
       "discriminant": "easter",
       "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_easter_sunday_earns_one_daily_quota[4-quotas1]"
+      ],
+      "remediation": "Recheck the Easter Sunday quota and art. 39 pay base when the agreement changes."
     },
     {
       "id": "sunday_holiday_holiday_and_sunday",

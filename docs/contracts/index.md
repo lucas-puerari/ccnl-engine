@@ -103,7 +103,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | G029 | 21.147 | aprile&nbsp;2025 | 96 su 96 | 🤖&nbsp;AI |
 | [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | D271 | 20.640 | gennaio&nbsp;2026 | 9 su 61 | 📝&nbsp;Bozza |
 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | H601 | 19.712 | luglio&nbsp;2025 | 21 su 101 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | B101 | 19.318 | marzo&nbsp;2024 | 9 su 147 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | B101 | 19.318 | marzo&nbsp;2024 | 10 su 147 | 📝&nbsp;Bozza |
 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | T261 | 18.203 | marzo&nbsp;2024 | 14 su 124 | 📝&nbsp;Bozza |
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | F021 | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | E016 | 15.290 | maggio&nbsp;2024 | 9 su 164 | 📝&nbsp;Bozza |

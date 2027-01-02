@@ -110,7 +110,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [informatica-pmi-unimatica](../contracts/register/informatica-pmi-unimatica.md#prove) | ai_verified | 96/96 | 0 | 0 | 3 |
 | [occhiali-occhialeria-industria](../contracts/register/occhiali-occhialeria-industria.md#prove) | draft | 9/61 | 52 requisiti, 48 esame | 0 | 3 |
 | [ced-assoced](../contracts/register/ced-assoced.md#prove) | draft | 21/101 | 80 requisiti, 80 esame | 0 | 3 |
-| [concia-unic](../contracts/register/concia-unic.md#prove) | draft | 9/147 | 138 requisiti, 133 esame | 0 | 3 |
+| [concia-unic](../contracts/register/concia-unic.md#prove) | draft | 10/147 | 137 requisiti, 132 esame | 0 | 3 |
 | [formazione-professionale](../contracts/register/formazione-professionale.md#prove) | draft | 14/124 | 110 requisiti, 105 esame | 0 | 3 |
 | [laterizi-industria-f021](../contracts/register/laterizi-industria-f021.md#prove) | draft | 27/116 | 89 requisiti, 85 esame | 0 | 3 |
 | [alimentaristi-cooperative-e016](../contracts/register/alimentaristi-cooperative-e016.md#prove) | draft | 9/164 | 155 requisiti, 149 esame | 0 | 3 |

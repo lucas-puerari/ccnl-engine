@@ -93,6 +93,16 @@ def test_the_holiday_on_a_sunday_is_a_25th(level: str, quota: str) -> None:
     assert paid == [Decimal(quota)]
 
 
+@pytest.mark.parametrize(("month", "quotas"), [(3, []), (4, [Decimal("82.09")])])
+def test_easter_sunday_earns_one_daily_quota(month: int, quotas: list[Decimal]) -> None:
+    """Art. 39: Easter falls on 5 April 2026; D2 (2,041.99 + 10.33) / 25."""
+    result = regular_period(ccnl_id=_CONCIA, level_code="D2", month=month)
+
+    assert [
+        i.amount for i in result.pay_items if "sunday_holiday" in i.item_id
+    ] == quotas
+
+
 @pytest.mark.parametrize(
     ("hired", "cause", "reason", "amount"),
     [
