@@ -23,7 +23,12 @@ salary_assignment 250
 
 ## Limiti e ordine delle trattenute
 
-In `Employment.personal_withholdings` passa ogni ordine o contratto notificato al datore di lavoro come `PersonalWithholding`: id, tipo, data di notifica (`notified_on`), primo pagamento interessato (`starts_on`), debito al creditore (`total_due`) e, per cessione del quinto (prestito rimborsato con una trattenuta fino a un quinto), delegazione di pagamento o assegno di mantenimento, rata mensile (`installment`). Chi chiama passa i fatti, non la trattenuta: il motore la calcola dal netto della singola esecuzione.
+In `Employment.personal_withholdings` passa come `PersonalWithholding` ogni ordine o contratto notificato al datore di lavoro. Chi chiama passa i fatti, non la trattenuta: il motore la calcola dal netto della singola esecuzione. I fatti sono:
+
+- id e tipo;
+- data di notifica (`notified_on`) e primo pagamento interessato (`starts_on`);
+- debito al creditore (`total_due`);
+- rata mensile (`installment`) per cessione del quinto (prestito rimborsato con una trattenuta fino a un quinto), delegazione di pagamento o assegno di mantenimento.
 
 | Tipo | Limite sul netto dell'esecuzione | Fonte |
 |---|---|---|
@@ -34,9 +39,16 @@ In `Employment.personal_withholdings` passa ogni ordine o contratto notificato a
 | `tax_collection` | un decimo fino a 2.500 €, un settimo fino a 5.000, un quinto oltre | art. 72-ter DPR 602/1973; art. 171 D.Lgs. 33/2025 dal 2027 |
 | `employer_advance` | rata, dal netto lasciato dalle altre trattenute | CCNL o accordo, art. 1252 c.c. |
 
-`employer_advance` è un acconto o prestito del datore recuperato dalla busta paga, per esempio un acconto INAIL non rimborsato (Turismo art. 172 cc. 3-4) o un prestito (Terme art. 66). Si trattiene dopo i terzi, senza ridurre quanto spetta loro. Con `whole_at_end=True`, all'ultima esecuzione recupera tutto il residuo dal netto e dal TFR liquidato; altrimenti prende la rata e segnala `employer_advance_residual`. Il motore non restituisce imposte o contributi già versati sull'acconto.
+`employer_advance` è un acconto o prestito del datore recuperato dal cedolino, per esempio un acconto INAIL non rimborsato (Turismo art. 172 cc. 3-4) o un prestito (Terme art. 66). Si trattiene dopo i terzi, senza ridurre quanto spetta loro. Con `whole_at_end=True`, all'ultima esecuzione recupera tutto il residuo dal netto e dal TFR liquidato; altrimenti prende la rata e segnala `employer_advance_residual`. Il motore non restituisce imposte o contributi già versati sull'acconto.
 
-La base è il netto dell'esecuzione prima di queste trattenute («valutato al netto di ritenute», artt. 2 e 5 DPR 180/1950), senza TFR liquidato e relativa tassazione separata. Il motore segue l'ordine di notifica: conserva gli importi delle trattenute precedenti e limita quelle successive secondo limiti propri e complessivi. Dopo ogni trattenuta, il totale non supera metà della base (art. 545 c. 5 c.p.c.; artt. 68 c. 2, 69 e 70 DPR 180/1950). Una cessione successiva a un pignoramento ha il limite di due quinti meno i pignoramenti (art. 68 c. 1). Arrotonda ogni limite per difetto al centesimo. Cessione, delegazione e mantenimento si trattengono solo sul cedolino ordinario del mese. I pignoramenti percentuali si applicano a ogni esecuzione salvo gli aggiustamenti, comprese mensilità aggiuntive e cessazione.
+La base è il netto dell'esecuzione prima di queste trattenute («valutato al netto di ritenute», artt. 2 e 5 DPR 180/1950), senza TFR liquidato e relativa tassazione separata.
+
+Il motore segue l'ordine di notifica: conserva gli importi delle trattenute precedenti e limita quelle successive secondo limiti propri e complessivi. Arrotonda ogni limite per difetto al centesimo.
+
+- Dopo ogni trattenuta, il totale non supera metà della base (art. 545 c. 5 c.p.c.; artt. 68 c. 2, 69 e 70 DPR 180/1950).
+- Una cessione successiva a un pignoramento ha il limite di due quinti meno i pignoramenti (art. 68 c. 1).
+- Cessione, delegazione e mantenimento si trattengono solo sul cedolino ordinario del mese.
+- I pignoramenti percentuali si applicano a ogni esecuzione salvo gli aggiustamenti, comprese mensilità aggiuntive e cessazione.
 
 Esempi su un netto di 1.500,00 €:
 
@@ -49,5 +61,7 @@ Esempi su un netto di 1.500,00 €:
 
 Ogni trattenuta crea `personal_withholding_{id}_{run}` su `PERSONAL_WITHHOLDINGS`, mai versato con F24. La decisione `personal_withholdings` registra base, limite di legge, regola e residuo prima e dopo. `cash.obligations.personal_withholdings` conserva un `WithheldToDate` per id con il totale trattenuto; il residuo è `total_due` meno quel totale. `close_tax_year` lo porta nell'anno seguente. Se la trattenuta viene da un'altra gestione paghe, passa in `total_due` solo il residuo.
 
-Due pignoramenti dello stesso tipo, o due cessioni, condividono il limite del tipo nell'ordine di notifica: il limite aperto `personal_withholding_same_kind` segnala che le fonti esaminate non dicono come ripartirlo. All'ultima esecuzione il motore non trattiene nulla dal TFR per questi ordini: segnala `personal_withholding_residual` (`provisional`) con il TFR liquidato, benché le norme estendano le trattenute al TFR (art. 545 c. 4 c.p.c.; artt. 55 c. 2 e 43 c. 3 DPR 180/1950). Dopo la cessazione non riporta il residuo nello stato.
+Due pignoramenti dello stesso tipo, o due cessioni, condividono il limite del tipo nell'ordine di notifica: il limite aperto `personal_withholding_same_kind` segnala che le fonti esaminate non dicono come ripartirlo.
+
+All'ultima esecuzione il motore non trattiene nulla dal TFR per questi ordini, benché le norme estendano le trattenute al TFR (art. 545 c. 4 c.p.c.; artt. 55 c. 2 e 43 c. 3 DPR 180/1950). Segnala `personal_withholding_residual` (`provisional`) con il TFR liquidato. Dopo la cessazione non riporta il residuo nello stato.
 
