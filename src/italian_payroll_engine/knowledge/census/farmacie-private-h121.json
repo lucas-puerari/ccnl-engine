@@ -977,7 +977,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_indemnity_of_the_firm_holds_the_ratei[urban]"
       ],
       "remediation": "Art. 69; recheck at the next renewal."
     },
@@ -994,16 +995,25 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[1-90-5909.91]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[2-60-3495.76]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[3-45-2489.25]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[4-45-2314.13]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[5-15-710.69]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[6-15-663.63]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[Q1-90-7036.11]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[Q2-90-6419.91]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[Q3-90-6209.91]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-1-300-90]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-2-60-60]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-4-121-45]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-6-1-15]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-farmacie-private-h121-Q2-1-90]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-1-300-90]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-2-60-60]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-4-121-45]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-6-1-15]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[resignation-farmacie-private-h121-Q2-1-90]"
       ],
       "remediation": "Extend tests to Q1,Q3,3,5; sampled bands and 1st/16th start are exercised."
     },
@@ -1050,7 +1060,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei"
+        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_private_debt_is_without_the_ratei",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_days_and_the_month_of_a_resignation[1-90-5909.91]"
       ],
       "remediation": "Art. 75; recheck at the next renewal."
     },
