@@ -4495,6 +4495,10 @@
     "notes": [
       {
         "kind": "info",
+        "text": "DIVISOR AND PUBLIC COVERAGE: 156 is a declared monthly conversion (36 × 52 / 12), not a quoted divisor; CCNL Ricerca 21/2/2002 art. 48(1) specifies 36 weekly hours. CTPS and no public life-insurance charge are retained as modelling assumptions: the signed pay texts reviewed do not establish enrolment for all bodies."
+      },
+      {
+        "kind": "info",
         "text": "SCOPE: staff of the enti pubblici di ricerca (ASI included): levels IV-VIII (Tabella C3, one tabellare) and the ricercatori and tecnologi of levels I-III (Tabella C4, seven bands of anzianità di servizio as seniority steps), from 1.1.2024 (CCNL 2022-2024) and 2025-2027 (CCNL 2025-2027)."
       },
       {
@@ -4558,7 +4562,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "9c76ecec866cd8eb4a907897177ef343e763bc134e6b7ea59006f7bec85360f3",
+    "source_hash": "ad1842232ed2efa1a777c23063d6fbcd1986881919d4da2707581c2cf55390af",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

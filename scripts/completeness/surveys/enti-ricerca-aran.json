@@ -1380,7 +1380,7 @@
     {
       "id": "base_salary",
       "variant": "research_2024",
-      "clause": "Art. 25",
+      "clause": "Art. 25; Tabelle C3 e C4",
       "text": 1,
       "page": 38,
       "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
@@ -1446,10 +1446,10 @@
     {
       "id": "termination_tfr",
       "variant": "research_2024",
-      "clause": "Art. 25",
+      "clause": "Art. 25; art. 26, comma 2",
       "text": 1,
-      "page": 36,
-      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
+      "page": 39,
+      "quote": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro",
       "requirement_ids": [
         "termination_tfr_research_2024"
       ]

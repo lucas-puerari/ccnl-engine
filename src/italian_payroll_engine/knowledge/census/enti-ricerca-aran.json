@@ -375,7 +375,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 p. 36: \"con decorrenza dall’1/1/2024\"; 2024 C3/C4 replaced by art. 12 Tabelle C3/C4 effective 1 January 2025, before 1 January 2026."
+      "remediation": "Art. 25 p. 36: C3/C4 apply in the contractual data for 2024; art. 12 C3/C4 replace them from 1 January 2025. Bundled public-sector fiscal tables do not support a full 2024 payslip."
     },
     {
       "id": "base_salary_researcher_historical_1999",
@@ -1976,7 +1976,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 c. 2, 2025 agreement p. 36, table C3 p. 56: \"Dal 1.1.2024\"; replaced by 2026 agreement table C3 p. 24 from 1 January 2025, before any computed month from 1 January 2026."
+      "remediation": "Art. 26(2) pp. 36–37 takes only increases matured at exit. The contractual C3/C4 data use the 2024 tables through December, then the 2025 tables. Bundled public-sector fiscal tables do not support a full 2024 or 2025 termination calculation."
     },
     {
       "id": "thirteenth_month_disability_leave",
