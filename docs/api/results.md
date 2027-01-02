@@ -1,6 +1,6 @@
 # `italian_payroll_engine.results`
 
-Leggi qui i tipi del risultato quando devi controllare stato di verifica, blocchi, decisioni, problemi, limiti del modello, funzioni mancanti, esecuzioni escluse dall'anno, conti contabili e righe di versamento.
+Leggi qui i tipi del risultato: stato di verifica, blocchi, decisioni e problemi. Ci sono anche limiti del modello, funzioni mancanti, esecuzioni escluse dall'anno, conti contabili e righe di versamento.
 
 ## Stato di verifica e pagabilità { #assurance-and-payability }
 
@@ -54,7 +54,9 @@ Per pagabilità, blocchi, decisioni e dimensioni dello stato di verifica, leggi 
 
 ## Risultato in JSON { #json-form-of-a-result }
 
-Usa `result_to_json` per esportare `PeriodResult`, `CompetenceYearResult` o `TaxYearResult`. Il JSON usa gli stessi valori con tag della richiesta. Contiene tutti i campi sotto `result` e, sotto `derived`, `is_payable`, `is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices` e i totali, che chi legge fuori da Python non potrebbe calcolare. È solo un formato di uscita: per ottenere un risultato, ricalcola la richiesta, non rileggere il JSON.
+Usa `result_to_json` per esportare `PeriodResult`, `CompetenceYearResult` o `TaxYearResult`. Il JSON usa gli stessi valori con tag della richiesta. Contiene tutti i campi sotto `result`. Sotto `derived` ci sono `is_payable`, `is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices` e i totali, che chi legge fuori da Python non potrebbe calcolare.
+
+È solo un formato di uscita: per ottenere un risultato, ricalcola la richiesta, non rileggere il JSON.
 
 ::: italian_payroll_engine.results.result_to_json
 
