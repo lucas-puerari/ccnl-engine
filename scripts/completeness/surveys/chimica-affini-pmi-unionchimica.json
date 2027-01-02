@@ -690,7 +690,7 @@
       "clause": "Art. 45",
       "text": 3,
       "page": 11,
-      "quote": "assenze per malattia effettuate per sottoporsi a terapie salvavita",
+      "quote": "vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita",
       "requirement_ids": [
         "sickness_life_saving_therapy_out_of_comporto"
       ]

@@ -1172,9 +1172,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_therapy_text.py::test_therapy_days_preserve_comporto_and_paid_days"
       ],
-      "remediation": "The renewal of 2013 (p. 6) has the same clause. The days are stated by the caller. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
+      "remediation": "Art. 45 of the 2023 renewal (PDF p. 11) expressly excludes stated therapy days from comporto but is silent on pay. The worker-favourable reading also preserves the days of entitlement to sick pay: employer pay continues up to the adjusted comporto, at the applicable band rate. Recheck both counts if the text changes."
     },
     {
       "id": "sickness_missed_check_loses_the_whole_pay",
