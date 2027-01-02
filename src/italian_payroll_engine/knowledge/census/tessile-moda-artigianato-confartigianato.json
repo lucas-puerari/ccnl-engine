@@ -13,9 +13,12 @@
       "discriminant": "daily_quota",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.absence_rules.unpaid_day",
       "calculation": "absence_deduction",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Review Art. 37 independently before enabling the missed-hours rule. Level 1: EUR 1,454.41 times 8 over 173 = EUR 67.26, versus EUR 55.94 at 1/26. The Art. 46 team quota uses 156."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agreement_day_quota_text.py::test_one_day[tessile-moda-artigianato-confartigianato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agreement_day_quota_text.py::test_one_day[tessile-moda-team]"
+      ],
+      "remediation": "Compare with art. 37 at the next renewal: the missed hours at 1/173 of the month, 1/156 on the team week of 36 hours."
     },
     {
       "id": "annual_leave_days_by_sector",
@@ -69,6 +72,36 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 68, point 7 - Retribuzione."
     },
     {
+      "id": "base_salary_concia_level_3s",
+      "institute": "base_salary",
+      "variant": "concia_level_3s",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Verbale of 24 July 2024, art. 67"
+      },
+      "discriminant": "concia_level_3s",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The concia has a level 3 super: 1,606.85, 1,699.03 from October 2025 and 1,768.42 from October 2026 (p. 71), increment 13.68 (p. 90). Read today as chimica level 3, 1,649.46: EUR 49.57 a month too little. Data work, no new rule: a concia sub-sector with the rules of chimica, the level and the apprenticeship groups of its own (p. 93: levels 4 to 7 for 5 years, 3 super for 4, 3 for 3)."
+    },
+    {
+      "id": "bereavement_leave_three_days",
+      "institute": "bereavement_leave",
+      "variant": "three_days",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 51, 55"
+      },
+      "discriminant": "three_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Three working days of paid leave a year, inside the monthly pay: the pay does not change. Prove the event on a run of the agreement."
+    },
+    {
       "id": "bilateral_funds_ebna",
       "institute": "bilateral_funds",
       "variant": "ebna",
@@ -114,6 +147,21 @@
       "remediation": "The rule is derived: another model still has to read arts. 86 and 114, pp. 114 and 131."
     },
     {
+      "id": "disciplinary_fine_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "three_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 102"
+      },
+      "discriminant": "three_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules",
+      "calculation": "disciplinary_fine",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "A fine of three hours of pay at most, EUR 26.90 at level 3. Encode fine_caps and prove it; the suspension of three days is the ordinary unpaid absence."
+    },
+    {
       "id": "health_fund_sanarti",
       "institute": "health_fund",
       "variant": "sanarti",
@@ -126,7 +174,9 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_a_short_fixed_term_is_not_enrolled",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_a_short_fixed_term_is_not_enrolled[end0-None-30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_a_short_fixed_term_is_not_enrolled[end1-None-55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_a_short_fixed_term_is_not_enrolled[end2-first_end2-30]",
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds0-30.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds1-25.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds2-55.00]",
@@ -135,6 +185,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[occhialeria]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 24, p. 25; the effects of the 25.00 on the other institutes are our reading."
+    },
+    {
+      "id": "higher_duties_level_of_the_duties",
+      "institute": "higher_duties",
+      "variant": "level_of_the_duties",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 99"
+      },
+      "discriminant": "level_of_the_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#coverage.notes",
+      "calculation": "higher_duties",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The caller states the level of the duties or the difference: art. 99 (p. 119) pays 'il compenso stabilito per il livello stesso', an amount of the table."
     },
     {
       "id": "holiday_bonus_ceramica_fifty_hours",
@@ -188,6 +253,55 @@
       "remediation": "The rule is derived: another model still has to read arts. 43, 47, 111 and 115, pp. 77-78, 80, 128, 131."
     },
     {
+      "id": "home_work_allowance_and_tfr",
+      "institute": "home_work",
+      "variant": "allowance_and_tfr",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 112"
+      },
+      "discriminant": "allowance_and_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules",
+      "calculation": "home_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Home workers of the Area Tessile/Moda: 22% on the pay for the holidays, the thirteenth and the ferie, 7.4% for the TFR, 3% for the expenses (pp. 128-130). Encode home_work with the tariffs stated by the caller."
+    },
+    {
+      "id": "lump_sum_una_tantum_2024",
+      "institute": "lump_sum",
+      "variant": "una_tantum_2024",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 32"
+      },
+      "discriminant": "una_tantum_2024",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "EUR 110 for who was in service on 16 July 2024, 55 in September 2024 and 55 in March 2025, apprentices 70%, by the months from January 2023 to June 2024 and the hours of a part-timer, out of the TFR (p. 64). It matters to the runs of those two months alone. Encode it as the lump sums of the wood agreement."
+    },
+    {
+      "id": "marriage_leave_pay_runs_on",
+      "institute": "marriage_leave",
+      "variant": "pay_runs_on",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 64"
+      },
+      "discriminant": "pay_runs_on",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-impiegato-15-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-operaio-15-417.59]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[ceramica-operaio-16-436.62]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 64, p. 86."
+    },
+    {
       "id": "maternity_net_top_up",
       "institute": "maternity",
       "variant": "net_top_up",
@@ -220,6 +334,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "The maternity rule has no sub-sector: in chimica, gomma plastica and vetro the top-up lasts the whole compulsory leave, also past five months (about EUR 70 a month at level 3); in ceramica nothing is due when the absence after the birth lasts more than 7 months (up to EUR 350 paid too much at level D). Add a maternity rule to SubsectorRules with no month cap, and a condition on the absence after the birth."
+    },
+    {
+      "id": "multi_period_hours_flexibility_premium",
+      "institute": "multi_period_hours",
+      "variant": "flexibility_premium",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 41"
+      },
+      "discriminant": "flexibility_premium",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Hours over the week of a flexible schedule, at most 100 a year in the Area Tessile/Moda and 96 in the other: 12% from 1 August 2024, paid in the weeks above the normal hours. At level 3, EUR 1.08 an hour, EUR 107.59 for 100 hours. Add a multiweek band of 12% and prove it."
     },
     {
       "id": "night_work_ordinary_hours",
@@ -317,6 +446,51 @@
       "remediation": "The rule is derived: another model still has to read arts. 49 and 50, pp. 81-83."
     },
     {
+      "id": "part_time_supplementary_and_changes",
+      "institute": "part_time",
+      "variant": "supplementary_and_changes",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 71"
+      },
+      "discriminant": "supplementary_and_changes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Supplementary hours up to 25% of the year at 10%, and 8% for the hours moved by an elastic clause. At level 3, EUR 0.90 and EUR 0.72 an hour. Encode the band and the elastic clause after a check of the page image."
+    },
+    {
+      "id": "pension_fund_fonte",
+      "institute": "pension_fund",
+      "variant": "fonte",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 25"
+      },
+      "discriminant": "fonte",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#coverage.notes",
+      "calculation": "pension_fund",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "'1% a carico del lavoratore; 1% a carico dell'impresa' (p. 25): the worker chooses the fund, so the caller states the fund and the two rates."
+    },
+    {
+      "id": "piecework_seven_per_cent",
+      "institute": "piecework",
+      "variant": "seven_per_cent",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 73"
+      },
+      "discriminant": "seven_per_cent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Area Chimica/Ceramica: a pieceworker has at least 7% over the minimo. At chimica level 3, EUR 115.46 a month. Encode the guaranteed piecework share of the two sectors."
+    },
+    {
       "id": "seniority_eyewear_increments",
       "institute": "seniority",
       "variant": "eyewear_increments",
@@ -360,6 +534,21 @@
         "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[occhialeria-hired5-promoted5-82.65]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 67, pp. 88-89, on the change of level."
+    },
+    {
+      "id": "shift_work_team_increment",
+      "institute": "shift_work",
+      "variant": "team_increment",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 46"
+      },
+      "discriminant": "team_increment",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Team work of the Area Tessile/Moda: 1.05% of the pay on the team hours, the half hour of rest included, counted by twelfths in ferie, thirteenth and TFR. At level 3, EUR 16.29 for a whole month. The engine has the shift band but not its twelfths in the other institutes: that part is engine work."
     },
     {
       "id": "sickness_certified_disability_comporto",
@@ -472,7 +661,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track a separately limited 12-month unpaid extension for certified serious illness over 24 months, without changing ordinary pay or lookback. Example: the first extra qualifying day is protected with EUR 0 additional contractual pay."
+      "remediation": "Arts. 97 and 98 (pp. 116-119): 12 more months 'senza oneri aggiuntivi' in a period of 24 for an oncological or serious illness, in every sector. No pay is due: a run past the ordinary comporto stops with the end of the retention, EUR 0. Use serious_comporto_days with serious_window_months 24 on the window of each sector, and give the cumulation bands of the impiegati the same pair."
     },
     {
       "id": "sickness_textile_operai_gross_band",
@@ -548,6 +737,69 @@
       "remediation": "The rule is derived: another model still has to read art. 53, p. 84."
     },
     {
+      "id": "time_bank_bonus_hours",
+      "institute": "time_bank",
+      "variant": "bonus_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 44, 45"
+      },
+      "discriminant": "bonus_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.leave_rules",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Overtime turned into rest with its premium in hours, and 4% more hours in the Area Tessile/Moda (12 months, p. 78), 5% in the other (18 months, p. 79). Add leave_rules.banked_overtime to each sector; 10 hours of level 3 at 30% are 13 hours and 0.52 more, EUR 4.66."
+    },
+    {
+      "id": "travel_allowance_textile_and_ceramica",
+      "institute": "travel_allowance",
+      "variant": "textile_and_ceramica",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 85"
+      },
+      "discriminant": "textile_and_ceramica",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#coverage.notes",
+      "calculation": "travel_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "No amount in the text: 'una diaria giornaliera da determinarsi direttamente o, in difetto, dalle Organizzazioni territoriali competenti' (p. 112). The caller states it."
+    },
+    {
+      "id": "violence_leave_month_at_sixty_per_cent",
+      "institute": "violence_leave",
+      "variant": "month_at_sixty_per_cent",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 84 bis"
+      },
+      "discriminant": "month_at_sixty_per_cent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.gender_violence",
+      "calculation": "violence_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_month_after_the_ninety_days[None-963.62]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_month_after_the_ninety_days[ceramica-1008.48]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 84 bis, pp. 111-112."
+    },
+    {
+      "id": "working_hours_discontinuous_chimica",
+      "institute": "working_hours",
+      "variant": "discontinuous_chimica",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 48"
+      },
+      "discriminant": "discontinuous_chimica",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Operai of chimica, gomma plastica and vetro on discontinuous work, a week of 50 hours: the normal hours over 8 a day are paid at 65% of the hour, EUR 6.20 at level 3. No rule pays ordinary hours at a reduced rate beside the monthly pay: engine work."
+    },
+    {
       "id": "workplace_injury_clinical_retention",
       "institute": "workplace_injury",
       "variant": "clinical_retention",
@@ -558,9 +810,9 @@
       "discriminant": "clinical_retention",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Track retention and seniority to the definitive fitness-to-return certificate independently of employer top-up. One day after the clerical top-up expires: EUR 0 employer pay, but one more protected day."
+      "remediation": "No amount: 'Al lavoratore infortunato nell'azienda saranno conservati il posto di lavoro e l'anzianità fino alla guarigione' (art. 97, p. 116) keeps the job and the service; the top-up is of arts. 110 and 118."
     },
     {
       "id": "workplace_injury_textile_mutual_fund",
@@ -573,9 +825,9 @@
       "discriminant": "textile_mutual_fund",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Optional mutual-fund payer election and settlement for the same top-up. A EUR 100 net target less EUR 60 INAIL leaves EUR 40 worker entitlement regardless of payer."
+      "remediation": "No amount of its own: 'si potrà provvedere anche tramite i fondi mutualistici' (art. 110, p. 127) says who may pay the same top-up, not how much."
     },
     {
       "id": "workplace_injury_textile_operai_net_topup",

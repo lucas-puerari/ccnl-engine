@@ -13,12 +13,18 @@ Signed text of 16 July 2024 (PDF a42631366ff4):
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.inputs import FixedTerm, WeeklyHours, WorkerCategory
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    WeeklyHours,
+    WorkerCategory,
+)
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
@@ -82,11 +88,24 @@ def test_the_element_follows_the_hours_of_a_part_timer() -> None:
     assert extra == Decimal("27.50")
 
 
-def test_a_short_fixed_term_is_not_enrolled() -> None:
-    """Hired for eleven months: the 30.00 of the bilateralità alone."""
-    term = {"contract_type": FixedTerm(planned_months=11)}
-    extra = _pay(funds=frozenset(), **term).period_gross - _pay(**term).period_gross
-    assert extra == 30
+@pytest.mark.parametrize(
+    ("end", "first_end", "extra"),
+    [
+        (date(2026, 7, 31), None, 30),  # eleven months
+        (date(2026, 8, 31), None, 55),  # twelve
+        (date(2026, 12, 31), date(2026, 7, 31), 30),  # eleven, then extended
+    ],
+)
+def test_a_short_fixed_term_is_not_enrolled(
+    end: date, first_end: date | None, extra: int
+) -> None:
+    """Hired on 1 September 2025: under 12 months the 30.00 of the EBNA alone."""
+    term = {
+        "contract_type": FixedTerm(term_ends_on=end, first_term_ends_on=first_end),
+        "employment_period": EmploymentPeriod(date(2025, 9, 1), end),
+    }
+    outside = _pay(funds=frozenset(), **term).period_gross
+    assert outside - _pay(**term).period_gross == extra
 
 
 @pytest.mark.parametrize(
