@@ -10,7 +10,7 @@
 | **Lavoratori** | 116.360 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 17 su 19 |
+| **Clausole con risposta** | 22 su 28 |
 
 [← Scheda del contratto](../panificazione-artigianato-confartigianato.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 11 verified / 55 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 11 verified / 100 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -176,6 +176,14 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `1S` | Level 1 Super: food crafts, quadri and managers | € 2,506.56 | 2026-04-01 |
+| `1` | Level 1: food crafts, executive staff | € 2,250.48 | 2026-04-01 |
+| `2` | Level 2: food crafts, staff with autonomy and initiative | € 2,060.22 | 2026-04-01 |
+| `3A` | Level 3A: food crafts, highly specialised workers | € 1,919.85 | 2026-04-01 |
+| `3` | Level 3: food crafts, specialised workers | € 1,815.90 | 2026-04-01 |
+| `4` | Level 4: food crafts, skilled workers | € 1,741.84 | 2026-04-01 |
+| `5` | Level 5: food crafts, ordinary tasks after a short training | € 1,661.41 | 2026-04-01 |
+| `6` | Level 6: food crafts, simple tasks | € 1,554.41 | 2026-04-01 |
 | `A1S` | Level A1 Super — senior executive quadro / top-level manager | € 2,212.14 | 2026-04-01 |
 | `B1` | Level B1 — senior operations manager | € 2,165.23 | 2026-04-01 |
 | `A1` | Level A1 — production technical manager | € 2,056.49 | 2026-04-01 |
@@ -198,7 +206,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    IND.FUNZIONE: the indennità di funzione of 36.15 EUR a month is owed from 1 April 1994 to the quadri of the settore alimentare (Art. 65, p. 79 of the signed text of 6 June 2024), not to a panificazione level: it is not in the base_salary of A1S. It was added from April 2026 only, citing an Art. 33-quater the text does not have; removed on 15 October 2026.
+    IND.FUNZIONE: the indennità di funzione of 36.15 EUR a month is owed from 1 April 1994 to the quadri of the settore alimentare (Art. 65, p. 79 of the signed text of 6 June 2024), levels 1S and 1, not to a panificazione level: it is not in the base_salary of A1S.
 
 ### Di tutto il motore
 
@@ -237,6 +245,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     TERMINATION NOTICE: art. 56, Panificazione table, for either cause; the impiegati from the middle or the end of the month, so the levels other than A1S ask Employment.category. Art. 55: a dismissal for closure takes the longer of the ordinary term and four weeks, since the closure ground does not tell a voluntary closure (four weeks) from a bankruptcy or compulsory liquidation (the ordinary term): a voluntary closure of an A level or of B1, B2, B3S pays up to 17 days above the four weeks.
     
     OVERTIME (art. 24 bis, PDF p. 38): the premiums of the overtime (30%), the night (50%), the holiday (20%) and the Sunday (30%) add up to 55% at most. The 75% of the Sunday of the staff that makes, packs, delivers or sells bread is paid alone and takes the role 'addetto_pane'. SUNDAY: the ordinary hours take 75% (bread) or 30%, 55% at night. A Sunday night shift is stated as HolidayWorkEvent night_sunday, not as a night shift. Sunday work and overtime on the rest day need Employment.roles, an empty set for the others.
+    
+    FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I.
     
     ERT (VENETO): the Elemento Retributivo Territoriale of the CCRL Veneto panificazione and the E.R.R. of 0.44 a month are the bundled table territorial/panificazione-artigianato/veneto.json, paid to a worker whose PeriodFacts.work_province is a Veneto province (IT-BL, IT-PD, IT-RO, IT-TV, IT-VE, IT-VI, IT-VR); a province of another region owes neither and raises no issue, an unstated province leaves the run provisional with the non-blocking notice work_province_unknown, paid without them (meta.territorial_coverage listed_provinces). ERT: CCRL 25/7/2022 art. 29 p. 19 from 1/7/2022, extended to 31/12/2025 at the same amounts by the verbale of 17/12/2024 point 2 (p. 2), consolidated from January 2026 by the CCRL 26/1/2026 art. 32 A p. 22 with the same amounts and an open end (the CCRL keeps its effects until the renewal, art. 2); the level names of the CCRL tables are the level codes of this file. Omnicomprensivo: out of the TFR base and paid on no extra month (it includes the incidence on ferie and tredicesima). Professionalizzante apprentices get the ERT at their percentage in every period: the 2022 text excludes the apprentices in its first sentence and grants them the ERT at their percentage progression in the next; the specific grant prevails, as in the 2026 text (maintainer decision of 2026-12-06). E.R.R.: interconfederal agreement of 23/8/1989, CCRL 2022 art. 36 p. 22 from 1/1/2021 and CCRL 2026 art. 32 B p. 23; every employee, apprentices at a fixed 100%; out of the TFR base and on no extra month like the ERT (maintainer decision of 2026-12-06). This replaces the reading of 2026-12-05 that the ERT is a second-level element the caller states (maintainer decision of 2026-12-05: provincial and regional elements are modelled in the bundle). Paid 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19, CCRL 2026 art. 32 A p. 22): by the maintainer decision of 2026-12-06 the monthly ERT loses 1/26 for each day (Monday to Saturday) of absence of the month the clause does not count as worked, floored at zero, before the part-time proration: ferie (the days of the event), sickness, an unpaid absence, a parental, paternity or extraordinary leave and any other absence; a permit in hours (ROL, ex festività, an unpaid absence of hours, hourly parental leave, nursing rest) counts its share of the worker's day, hours / (weekly hours / 6) with the stated part time or full time, else hours / (hourly divisor 173 / 26), at most one day per date. Each date counts once across all the events, and a permit on a date absent in full adds nothing (maintainer decision of 2026-12-06). Not deducted: an INAIL injury, the first 5 months of a maternity leave (from the start the event carries) and the L. 104/1992 permits; the assemblee, cariche sindacali and terapie salvavita have no input and are never deducted. The festività are not absences. The ERT is left out of the daily quota of an absence, which would deduct it again. The E.R.R. is paid flat: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices.
     

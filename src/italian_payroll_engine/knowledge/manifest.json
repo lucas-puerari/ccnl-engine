@@ -1700,7 +1700,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "918f21810bb9dcedaabbc52c409d3e2cc09e8007ec94b5f5f32a7063fa4daa97",
+      "source_hash": "683d094e2fae71bf64b493892ae2deb727921bc408f3fbc7ec4c9ad95af5c89c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -4398,7 +4398,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7cdb5ca1c2419203ce9c93ce4dc3830fc5a72e0e49fe77997880ec8f5df3f95b",
+      "source_hash": "be2ed3815d0158d40ea8cad7b50af4ec51e3e1304f7987ca9c83c1f37b81fe6b",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/panificazione-artigianato-confartigianato.json.gz",

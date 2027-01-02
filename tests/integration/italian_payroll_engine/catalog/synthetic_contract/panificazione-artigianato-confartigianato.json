@@ -51,6 +51,166 @@
       "level_code": "A1S",
       "as_of": "2026-04-01",
       "expected_monthly": "2212.14"
+    },
+    {
+      "level_code": "1S",
+      "as_of": "2024-04-01",
+      "expected_monthly": "2315.94"
+    },
+    {
+      "level_code": "1S",
+      "as_of": "2025-01-01",
+      "expected_monthly": "2368.16"
+    },
+    {
+      "level_code": "1S",
+      "as_of": "2025-11-01",
+      "expected_monthly": "2439.97"
+    },
+    {
+      "level_code": "1S",
+      "as_of": "2026-04-01",
+      "expected_monthly": "2506.56"
+    },
+    {
+      "level_code": "1",
+      "as_of": "2024-04-01",
+      "expected_monthly": "2079.34"
+    },
+    {
+      "level_code": "1",
+      "as_of": "2025-01-01",
+      "expected_monthly": "2126.23"
+    },
+    {
+      "level_code": "1",
+      "as_of": "2025-11-01",
+      "expected_monthly": "2190.70"
+    },
+    {
+      "level_code": "1",
+      "as_of": "2026-04-01",
+      "expected_monthly": "2250.48"
+    },
+    {
+      "level_code": "2",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1903.55"
+    },
+    {
+      "level_code": "2",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1946.47"
+    },
+    {
+      "level_code": "2",
+      "as_of": "2025-11-01",
+      "expected_monthly": "2005.49"
+    },
+    {
+      "level_code": "2",
+      "as_of": "2026-04-01",
+      "expected_monthly": "2060.22"
+    },
+    {
+      "level_code": "3A",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1773.85"
+    },
+    {
+      "level_code": "3A",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1813.85"
+    },
+    {
+      "level_code": "3A",
+      "as_of": "2025-11-01",
+      "expected_monthly": "1868.85"
+    },
+    {
+      "level_code": "3A",
+      "as_of": "2026-04-01",
+      "expected_monthly": "1919.85"
+    },
+    {
+      "level_code": "3",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1677.81"
+    },
+    {
+      "level_code": "3",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1715.64"
+    },
+    {
+      "level_code": "3",
+      "as_of": "2025-11-01",
+      "expected_monthly": "1767.66"
+    },
+    {
+      "level_code": "3",
+      "as_of": "2026-04-01",
+      "expected_monthly": "1815.90"
+    },
+    {
+      "level_code": "4",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1609.38"
+    },
+    {
+      "level_code": "4",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1645.67"
+    },
+    {
+      "level_code": "4",
+      "as_of": "2025-11-01",
+      "expected_monthly": "1695.57"
+    },
+    {
+      "level_code": "4",
+      "as_of": "2026-04-01",
+      "expected_monthly": "1741.84"
+    },
+    {
+      "level_code": "5",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1535.06"
+    },
+    {
+      "level_code": "5",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1569.68"
+    },
+    {
+      "level_code": "5",
+      "as_of": "2025-11-01",
+      "expected_monthly": "1617.28"
+    },
+    {
+      "level_code": "5",
+      "as_of": "2026-04-01",
+      "expected_monthly": "1661.41"
+    },
+    {
+      "level_code": "6",
+      "as_of": "2024-04-01",
+      "expected_monthly": "1436.20"
+    },
+    {
+      "level_code": "6",
+      "as_of": "2025-01-01",
+      "expected_monthly": "1468.59"
+    },
+    {
+      "level_code": "6",
+      "as_of": "2025-11-01",
+      "expected_monthly": "1513.12"
+    },
+    {
+      "level_code": "6",
+      "as_of": "2026-04-01",
+      "expected_monthly": "1554.41"
     }
   ],
   "seniority_checks": [

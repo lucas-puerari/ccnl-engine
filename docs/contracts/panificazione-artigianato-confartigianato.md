@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 19 |
+| **Clausole con risposta** | 22 su 28 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -17,6 +17,14 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° novembre 2025 | Dal 1° aprile 2026 | Aumento dal 1° aprile 2026 | Errore? |
 |---|---:|---:|---:|---|
+| **1S** | 2.439,97 € | 2.506,56 € | +66,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=1S&shown=2439.97+from+2025-11-01%3B+2506.56+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **1** | 2.190,70 € | 2.250,48 € | +59,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=1&shown=2190.70+from+2025-11-01%3B+2250.48+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **2** | 2.005,49 € | 2.060,22 € | +54,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=2&shown=2005.49+from+2025-11-01%3B+2060.22+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **3A** | 1.868,85 € | 1.919,85 € | +51,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=3A&shown=1868.85+from+2025-11-01%3B+1919.85+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **3** | 1.767,66 € | 1.815,90 € | +48,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=3&shown=1767.66+from+2025-11-01%3B+1815.90+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **4** | 1.695,57 € | 1.741,84 € | +46,27 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=4&shown=1695.57+from+2025-11-01%3B+1741.84+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **5** | 1.617,28 € | 1.661,41 € | +44,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=5&shown=1617.28+from+2025-11-01%3B+1661.41+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
+| **6** | 1.513,12 € | 1.554,41 € | +41,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=6&shown=1513.12+from+2025-11-01%3B+1554.41+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **A1S** | 2.162,75 € | 2.212,14 € | +49,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=A1S&shown=2162.75+from+2025-11-01%3B+2212.14+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 2.116,88 € | 2.165,23 € | +48,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=B1&shown=2116.88+from+2025-11-01%3B+2165.23+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 2.010,58 € | 2.056,49 € | +45,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Alimentazione+e+Panificazione+%E2%80%94+Artigianato+%28Confartigianato%2FCNA%29&level=A1&shown=2010.58+from+2025-11-01%3B+2056.49+from+2026-04-01&details=contract+page%2C+rules+2026.2) |
@@ -83,11 +91,30 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Inquadramento e apprendistato: 2 clausole, 2 calcolate"
+??? note "Paga base: 3 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Art. 32 (PDF p. 73-75) | calcolata |
+    | Minimo tabellare | Parte II, art. 43 (PDF p. 267-273) | non ancora calcolata |
+    | Minimo tabellare | Parte II, tabelle retributive (PDF p. 244-248) | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 34 (PDF p. 80) | calcolata |
+
+??? note "Inquadramento e apprendistato: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 58 | calcolata |
+    | Apprendistato | Art. 58 (PDF p. 112-113) | calcolata |
     | Apprendistato | Art. 58 (PDF p. 113) | calcolata |
+
+??? note "Orario, straordinari e turni: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Art. 24 (PDF p. 64) | calcolata, lettura da confermare |
+    | Straordinario | Art. 24 (PDF p. 63) | calcolata, lettura da confermare |
 
 ??? note "Ferie, permessi e congedi: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -105,6 +132,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 20 (PDF p. 49) | calcolata |
     | Malattia (5 clausole) | Art. 46 | calcolata |
 
+??? note "Indennità, trasferte e rimborsi: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di funzione | Art. 65 (PDF p. 130) | calcolata |
+
 ??? note "Fondi, previdenza e welfare: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
@@ -116,6 +148,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta per assenza | Art. 31 | calcolata, lettura da confermare |
+
+??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Art. 56 (PDF p. 106) | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -180,11 +217,62 @@ La data di scadenza non è nei dati di questa pagina.
         | 18 | 30 | 95% del livello finale |
         | 30 | fine | 100% del livello finale |
 
+    ??? note "Per i livelli 1S, 1: alimentazione gruppo 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 42 | 84% del livello finale |
+        | 42 | 54 | 91% del livello finale |
+        | 54 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3A, 3, 4: alimentazione gruppo 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 30 | 90% del livello finale |
+        | 30 | 48 | 95% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5: alimentazione gruppo 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 1S, 1: alimentazione impiegati gruppo 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 84% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3A, 3, 4: alimentazione impiegati gruppo 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 30 | 90% del livello finale |
+        | 30 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5: alimentazione impiegati gruppo 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 173.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [CCNL area alimentazione-panificazione artigianato 2024 (FLAI)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf), p. 77-80.
+    **Fonte dei minimi:** [CCNL area alimentazione-panificazione artigianato 2024 (FLAI)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf), p. 73.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/panificazione-artigianato-confartigianato.md): fonti, controlli e limiti.

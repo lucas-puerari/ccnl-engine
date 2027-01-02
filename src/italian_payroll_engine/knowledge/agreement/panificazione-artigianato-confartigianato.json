@@ -48,7 +48,35 @@
     },
     "workers_estimate": "116360",
     "territorial_family": "panificazione-artigianato",
-    "territorial_coverage": "listed_provinces"
+    "territorial_coverage": "listed_provinces",
+    "main_subsector": {
+      "code": "panificazione",
+      "apart": {
+        "alimentazione": "the food crafts: levels 1S to 6, arts. 24, 32, 34, 56, 58 and 65"
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "13",
+          "section": "Sfera di applicazione",
+          "quote": "lavoratori dipendenti da imprese di panificazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "coverage": {
     "notes": [
@@ -83,7 +111,7 @@
       },
       {
         "kind": "simplification",
-        "text": "IND.FUNZIONE: the indennità di funzione of 36.15 EUR a month is owed from 1 April 1994 to the quadri of the settore alimentare (Art. 65, p. 79 of the signed text of 6 June 2024), not to a panificazione level: it is not in the base_salary of A1S. It was added from April 2026 only, citing an Art. 33-quater the text does not have; removed on 15 October 2026.",
+        "text": "IND.FUNZIONE: the indennità di funzione of 36.15 EUR a month is owed from 1 April 1994 to the quadri of the settore alimentare (Art. 65, p. 79 of the signed text of 6 June 2024), levels 1S and 1, not to a panificazione level: it is not in the base_salary of A1S.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -123,6 +151,10 @@
       {
         "kind": "info",
         "text": "OVERTIME (art. 24 bis, PDF p. 38): the premiums of the overtime (30%), the night (50%), the holiday (20%) and the Sunday (30%) add up to 55% at most. The 75% of the Sunday of the staff that makes, packs, delivers or sells bread is paid alone and takes the role 'addetto_pane'. SUNDAY: the ordinary hours take 75% (bread) or 30%, 55% at night. A Sunday night shift is stated as HolidayWorkEvent night_sunday, not as a night shift. Sunday work and overtime on the rest day need Employment.roles, an empty set for the others."
+      },
+      {
+        "kind": "info",
+        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I."
       }
     ]
   },
@@ -504,7 +536,321 @@
           }
         }
       }
-    ]
+    ],
+    "seniority_increments_by_subsector": {
+      "alimentazione": {
+        "cadence_months": 24,
+        "maximum_count": 5,
+        "amount_by_level": {
+          "1S": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "33.57",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "1° S € 33,57"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "28.92",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "1° € 28,92"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "24.79",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "2° € 24,79"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "3A": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "21.69",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "3° A € 21,69"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "19.11",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "3° € 19,11"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "17.56",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "4° € 17,56"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "16.01",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "5° € 16,01"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "14.46",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "80",
+                    "section": "Art. 34",
+                    "quote": "6° € 14,46"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "apprentice_amount": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "0.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "120",
+                  "section": "Art. 58",
+                  "quote": "L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 10 euro"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "10.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "120",
+                  "section": "Art. 58",
+                  "quote": "L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 10 euro"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2027,6 +2373,1243 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "6",
+      "order": 11,
+      "description": "Level 6: food crafts, simple tasks",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1436.20",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "6 1.387,62 48,58 1.436,20"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1468.59",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "6 1.436,20 32,39 1.468,59"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "1513.12",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "6 1.468,59 44,53 1.513,12"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "1554.41",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "6 1.387,62 166,79 1.554,41"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "6 1.387,62 166,79 1.554,41"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "5",
+      "order": 12,
+      "description": "Level 5: food crafts, ordinary tasks after a short training",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1535.06",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "5 1.483,14 51,92 1.535,06"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1569.68",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "5 1.535,06 34,62 1.569,68"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "1617.28",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "5 1.569,68 47,60 1.617,28"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "1661.41",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "5 1.483,14 178,27 1.661,41"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "5 1.483,14 178,27 1.661,41"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "4",
+      "order": 13,
+      "description": "Level 4: food crafts, skilled workers",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1609.38",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "4 1.554,94 54,44 1.609,38"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1645.67",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "4 1.609,38 36,29 1.645,67"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "1695.57",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "4 1.645,67 49,90 1.695,57"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "1741.84",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "4 1.554,94 186,90 1.741,84"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "4 1.554,94 186,90 1.741,84"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "3",
+      "order": 14,
+      "description": "Level 3: food crafts, specialised workers",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1677.81",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3 1.621,06 56,75 1.677,81"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1715.64",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3 1.677,81 37,83 1.715,64"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "1767.66",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3 1.715,64 52,02 1.767,66"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "1815.90",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3 1.621,06 194,84 1.815,90"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "3 1.621,06 194,84 1.815,90"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "3A",
+      "order": 15,
+      "description": "Level 3A: food crafts, highly specialised workers",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1773.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3A 1.713,85 60,00 1.773,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1813.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3A 1.773,85 40,00 1.813,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "1868.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3A 1.813,85 55,00 1.868,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "1919.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "3A 1.713,85 206,00 1.919,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "3A 1.713,85 206,00 1.919,85"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "2",
+      "order": 16,
+      "description": "Level 2: food crafts, staff with autonomy and initiative",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "1903.55",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "2 1.839,16 64,39 1.903,55"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "1946.47",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "2 1.903,55 42,92 1.946,47"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "2005.49",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "2 1.946,47 59,02 2.005,49"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "2060.22",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "2 1.839,16 221,06 2.060,22"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "2 1.839,16 221,06 2.060,22"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": []
+    },
+    {
+      "code": "1",
+      "order": 17,
+      "description": "Level 1: food crafts, executive staff",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "2079.34",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1 2.009,01 70,33 2.079,34"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "2126.23",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1 2.079,34 46,89 2.126,23"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "2190.70",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1 2.126,23 64,47 2.190,70"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "2250.48",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1 2.009,01 241,47 2.250,48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "1 2.009,01 241,47 2.250,48"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_FUNZIONE_QUADRI",
+          "description": "Indennità di funzione dei quadri (art. 65)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "eligible_categories": [
+            "quadro"
+          ],
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "absorbed_share": "0.50",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "130",
+              "section": "Art. 65",
+              "quote": "indennità di funzione di Euro 36,15"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "code": "1S",
+      "order": 18,
+      "description": "Level 1 Super: food crafts, quadri and managers",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": "2025-01-01",
+            "value": "2315.94",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1S 2.237,60 78,34 2.315,94"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-11-01",
+            "value": "2368.16",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1S 2.315,94 52,22 2.368,16"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-04-01",
+            "value": "2439.97",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "74",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1S 2.368,16 71,81 2.439,97"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "value": "2506.56",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "73",
+                "section": "Art. 32, tabelle settore alimentare",
+                "quote": "1S 2.237,60 268,96 2.506,56"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
+      },
+      "subsectors": [
+        "alimentazione"
+      ],
+      "ladder": "alimentazione",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "73",
+          "section": "Art. 32, tabelle settore alimentare",
+          "quote": "1S 2.237,60 268,96 2.506,56"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      },
+      "category_open_in": [],
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_FUNZIONE_QUADRI",
+          "description": "Indennità di funzione dei quadri (art. 65)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "eligible_categories": [
+            "quadro"
+          ],
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "absorbed_share": "0.50",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "130",
+              "section": "Art. 65",
+              "quote": "indennità di funzione di Euro 36,15"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     }
   ],
   "apprenticeship": [
@@ -2253,6 +3836,203 @@
           "percentage": "1.00"
         }
       ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_gruppo_1",
+      "destination_levels": [
+        "1S",
+        "1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": 42,
+          "percentage": "0.84"
+        },
+        {
+          "months_from": 42,
+          "months_until": 54,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 54,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_gruppo_2",
+      "destination_levels": [
+        "2",
+        "3A",
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 30,
+          "months_until": 48,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_gruppo_3",
+      "destination_levels": [
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 18,
+          "months_until": 36,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_impiegati_gruppo_1",
+      "destination_levels": [
+        "1S",
+        "1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.84"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_impiegati_gruppo_2",
+      "destination_levels": [
+        "2",
+        "3A",
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
+    },
+    {
+      "type": "percentage",
+      "name": "alimentazione_impiegati_gruppo_3",
+      "destination_levels": [
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 18,
+          "months_until": 36,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ]
     }
   ],
   "ruleset": {
@@ -2261,7 +4041,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "918f21810bb9dcedaabbc52c409d3e2cc09e8007ec94b5f5f32a7063fa4daa97",
+    "source_hash": "683d094e2fae71bf64b493892ae2deb727921bc408f3fbc7ec4c9ad95af5c89c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3424,6 +5204,38 @@
         },
         {
           "levels": [
+            "5"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "days": 28,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "days": 28,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
             "A1S",
             "A1"
           ],
@@ -3544,31 +5356,173 @@
             "resignation"
           ],
           "days": 15
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 120,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 90,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "3A",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "3A",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "starts": "first_or_sixteenth",
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-alimentazione-panificazione-artigianato-2024",
-            "title": "CCNL Area alimentazione-panificazione artigianato, 6 giugno 2024",
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
             "kind": "associazione",
-            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
           },
-          "page": "63-64",
-          "section": "Art. 55 (cessazione) e art. 56 (preavviso), Panificazione",
-          "quote": "Nel caso di licenziamento per cessazione o liquidazione di azienda (escluso il fallimento e la liquidazione forzata) il periodo di preavviso di cui all'art. 56 sarà portato a quattro settimane."
+          "page": "106",
+          "section": "Art. 55 (cessazione) and art. 56 (preavviso), Alimentazione and Panificazione",
+          "quote": "Nel caso di licenziamento per cessazione o liquidazione di azienda\n(escluso il fallimento e la liquidazione forzata) il periodo di preavviso di\ncui all’art. 56 sarà portato a quattro settimane"
         },
-        "transformation": "Art. 56 (p. 64, checked on the page image), Panificazione table, for either cause: A1S and A1 45 days, A2, A3 and A4 30, B1, B2 and B3S 45, B3 and B4 15; for the impiegati from the middle or the end of the month. Art. 55 (pp. 63-64): a dismissal on the cessation or voluntary liquidation of the company has four weeks (28 days), not on bankruptcy or compulsory liquidation. The closure ground does not tell them apart, so it takes the longer term: 28 days for B3 and B4, the ordinary 30 or 45 days for the other levels.",
+        "transformation": "Art. 56 (p. 64, checked on the page image), Panificazione table, for either cause: A1S and A1 45 days, A2, A3 and A4 30, B1, B2 and B3S 45, B3 and B4 15; for the impiegati from the middle or the end of the month. Art. 55 (pp. 63-64): a dismissal on the cessation or voluntary liquidation of the company has four weeks (28 days), not on bankruptcy or compulsory liquidation. The closure ground does not tell them apart, so it takes the longer term: 28 days for B3 and B4, the ordinary 30 or 45 days for the other levels. Food crafts (the same page of the print, settore Alimentazione): 1S 120 days, 1 90, 2, 3A and 3 45, 4 30, 5 15 for the operai and 30 for the impiegati, 6 15; 28 days on a closure for the operai of levels 5 and 6. The two sectors share one list because no level code is in both.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T00:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-16-ai-panificazione-notice"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
         }
       }
     },
@@ -3693,6 +5647,446 @@
           }
         ],
         "disabled_comporto_days": 455
+      }
+    },
+    "subsector_rules": {
+      "alimentazione": {
+        "time_supplements": {
+          "hourly_base_method": "gross_incl_allowances",
+          "hourly_base_provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "63, 71",
+              "section": "Art. 24; art. 31 (divisor 173)",
+              "quote": "sono corrisposte le seguenti maggiorazioni, in aggiunta alla nor-\nmale retribuzione, da calcolarsi sulla retribuzione globale di fatto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "overtime_bands": [
+            {
+              "code": "AL_OT_DIURNO",
+              "description": "Straordinario diurno",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro straordinario diurno 30%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_OT_NOTTURNO",
+              "description": "Straordinario notturno",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro straordinario notturno 50%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_OT_FESTIVO",
+              "description": "Straordinario festivo, domenicale o nel giorno di riposo",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "holiday",
+                "sunday",
+                "rest_day"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro straordinario festivo e domenicale 60%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_OT_FESTIVO_NOTTURNO",
+              "description": "Straordinario festivo notturno",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night_holiday",
+                "night_sunday"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro straordinario festivo notturno 60%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "supplement_bands": [
+            {
+              "code": "AL_NOTTE",
+              "description": "Lavoro notturno, dalle 22 alle 6",
+              "work": "night",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro notturno 30%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_FESTIVO",
+              "description": "Lavoro nei giorni festivi",
+              "work": "holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.40"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro compiuto nei giorni festivi 40%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_FESTIVO_NOTTE",
+              "description": "Lavoro festivo di notte, la maggiore assorbe la minore",
+              "work": "night_holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.40"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "intendendosi che la maggiore assorbe la minore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_DOMENICA",
+              "description": "Domenica con riposo compensativo",
+              "work": "sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro domenicale con riposo compensativo 10%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_DOMENICA_NOTTE",
+              "description": "Domenica di notte con riposo compensativo, la maggiore assorbe la minore",
+              "work": "night_sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "intendendosi che la maggiore assorbe la minore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "AL_TURNO_DIURNO",
+              "description": "Addetti alla produzione, otto ore consecutive tra le 6 e le 22 senza mezz'ora per il pasto",
+              "work": "day_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.065"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "69",
+                  "section": "Art. 27",
+                  "quote": "una maggiorazione del 6,50% sulla retribuzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "individual_elements": {
+            "in_hourly_base": "included",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "63, 71",
+                "section": "Art. 24 and art. 31",
+                "quote": "sono corrisposte le seguenti maggiorazioni, in aggiunta alla nor-\nmale retribuzione, da calcolarsi sulla retribuzione globale di fatto"
+              },
+              "transformation": "The retribuzione globale di fatto leaves nothing out: the superminimo and the other elements of the worker are in the hour and in the maggiorazione.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        }
       }
     }
   },

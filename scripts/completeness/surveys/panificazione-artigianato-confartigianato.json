@@ -69,6 +69,50 @@
       ]
     },
     {
+      "id": "apprenticeship",
+      "variant": "food_percentages",
+      "clause": "Art. 58",
+      "text": 1,
+      "page": 112,
+      "quote": "2°   70% 70% 75%   75% 90%   95% 95% 95% 100% 100%",
+      "requirement_ids": [
+        "apprenticeship_food_percentages"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "food_crafts",
+      "clause": "Art. 32",
+      "text": 1,
+      "page": 73,
+      "quote": "TABELLE RETRIBUTIVE DEL SETTORE ALIMENTARE",
+      "requirement_ids": [
+        "base_salary_food_crafts"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "restaurants_part_two",
+      "clause": "Parte II, art. 43",
+      "text": 1,
+      "page": 267,
+      "quote": "attività di preparazione e somministrazione diretta alla clientela di pasti e\nprodotti alimentari in attività di ristorazione",
+      "requirement_ids": [
+        "base_salary_restaurants_part_two"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "small_food_firms_part_two",
+      "clause": "Parte II, tabelle retributive",
+      "text": 1,
+      "page": 244,
+      "quote": "1   230   2.442,01   35,04   2.477,05",
+      "requirement_ids": [
+        "base_salary_small_food_firms_part_two"
+      ]
+    },
+    {
       "id": "bilateral_funds",
       "variant": "employer_contribution",
       "clause": "Art. 14",
@@ -88,6 +132,17 @@
       "quote": "pari a € 30,00 lordi mensili per 13 men-\nsilità",
       "requirement_ids": [
         "bilateral_funds_nonmember_ear"
+      ]
+    },
+    {
+      "id": "function_allowance",
+      "variant": "food_quadri",
+      "clause": "Art. 65",
+      "text": 1,
+      "page": 130,
+      "quote": "riconosciuta una indennità di funzione di Euro 36,15 con assorbimento\ndel superminimo individuale fino a concorrenza del 50% di tale importo",
+      "requirement_ids": [
+        "function_allowance_food_quadri"
       ]
     },
     {
@@ -113,6 +168,28 @@
       ]
     },
     {
+      "id": "hour_bank",
+      "variant": "food_crafts",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 64,
+      "quote": "riconosciuta, in aggiunta alla relativa maggiorazione contrattuale previ-\nsta nel presente articolo una ulteriore quota oraria pari al 4%",
+      "requirement_ids": [
+        "hour_bank_food_crafts"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "food_crafts",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 63,
+      "quote": "maggiorazioni, in aggiunta alla nor-\nmale retribuzione, da calcolarsi sulla retribuzione globale di fatto",
+      "requirement_ids": [
+        "overtime_food_crafts"
+      ]
+    },
+    {
       "id": "paid_leave",
       "variant": "abolished_holidays",
       "clause": "Art. 28",
@@ -132,6 +209,17 @@
       "quote": "avrà diritto a permessi retribuiti pari a 16 ore per anno solare",
       "requirement_ids": [
         "paid_leave_permits_16h"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "food_crafts",
+      "clause": "Art. 34",
+      "text": 1,
+      "page": 80,
+      "quote": "1° S   € 33,57",
+      "requirement_ids": [
+        "seniority_food_crafts"
       ]
     },
     {
@@ -193,6 +281,17 @@
       "quote": "periodo di aspettativa non superiore a 3 mesi",
       "requirement_ids": [
         "sickness_serious_illness_unpaid_leave"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "food_crafts",
+      "clause": "Art. 56",
+      "text": 1,
+      "page": 106,
+      "quote": "1° S   120 giorni",
+      "requirement_ids": [
+        "termination_notice_food_crafts"
       ]
     },
     {

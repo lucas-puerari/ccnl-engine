@@ -95,6 +95,76 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 58."
     },
     {
+      "id": "apprenticeship_food_percentages",
+      "institute": "apprenticeship",
+      "variant": "food_percentages",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 58 (PDF p. 112-113)"
+      },
+      "discriminant": "food_percentages",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_share_of_an_apprentice[group-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_share_of_an_apprentice[group-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_share_of_an_apprentice[group-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_share_of_an_apprentice[office-2]"
+      ],
+      "remediation": "The three tracks of the impiegati hold for contracts signed from 1 July 2024; the caller names the track where a level has two."
+    },
+    {
+      "id": "base_salary_food_crafts",
+      "institute": "base_salary",
+      "variant": "food_crafts",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 32 (PDF p. 73-75)"
+      },
+      "discriminant": "food_crafts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#levels[1S..6].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[1S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[3A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[6]"
+      ],
+      "remediation": "Recheck the eight levels and the four tranches against the three printed pages."
+    },
+    {
+      "id": "base_salary_restaurants_part_two",
+      "institute": "base_salary",
+      "variant": "restaurants_part_two",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Parte II, art. 43 (PDF p. 267-273)"
+      },
+      "discriminant": "restaurants_part_two",
+      "rule": "attività di preparazione e somministrazione diretta alla clientela di pasti e\nprodotti alimentari in attività di ristorazione",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Declared gap. Levels A to E (pp. 267-270, pay p. 270), their maggiorazioni and scatti (pp. 270-271), a fourteenth month (art. 28, p. 249) and the apprentices of pp. 183-184 follow Part II with art. 43. Never compute a restaurant with the levels or the rules of Part I: sickness, leave, hours, travel and pension fund differ."
+    },
+    {
+      "id": "base_salary_small_food_firms_part_two",
+      "institute": "base_salary",
+      "variant": "small_food_firms_part_two",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Parte II, tabelle retributive (PDF p. 244-248)"
+      },
+      "discriminant": "small_food_firms_part_two",
+      "rule": "1   230   2.442,01   35,04   2.477,05",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Declared gap. The food firms that are not artisan and have up to 15 employees: levels 1 to 8 with fourteen months (Part II). They share the codes 1 to 6 with the food crafts of Part I and another pay: never compute them as alimentazione."
+    },
+    {
       "id": "bilateral_funds_employer_contribution",
       "institute": "bilateral_funds",
       "variant": "employer_contribution",
@@ -132,6 +202,24 @@
         "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_funds_not_stated"
       ],
       "remediation": "Owed only by a firm that states it does not pay the quota."
+    },
+    {
+      "id": "function_allowance_food_quadri",
+      "institute": "function_allowance",
+      "variant": "food_quadri",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 65 (PDF p. 130)"
+      },
+      "discriminant": "food_quadri",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#levels[1S].fixed_allowances",
+      "calculation": "function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_allowance_of_a_quadro[no-superminimo]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_allowance_of_a_quadro[superminimo-100]"
+      ],
+      "remediation": "DECLARED READING: an absorbable superminimo lowers the allowance by 18.08 at most."
     },
     {
       "id": "health_fund_employer",
@@ -173,6 +261,36 @@
       "remediation": "Owed only by a firm that states it does not pay SAN.ARTI."
     },
     {
+      "id": "hour_bank_food_crafts",
+      "institute": "hour_bank",
+      "variant": "food_crafts",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 24 (PDF p. 64)"
+      },
+      "discriminant": "food_crafts",
+      "rule": "riconosciuta, in aggiunta alla relativa maggiorazione contrattuale previ-\nsta nel presente articolo una ulteriore quota oraria pari al 4%",
+      "calculation": "hour_bank",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine work: leave_rules.banked_overtime has no sub-sector, and the bakeries (art. 24 bis) have no bank. An hour banked at 30% is 1.34 hours, 13.49 at level 4, lost if paid as an hour."
+    },
+    {
+      "id": "overtime_food_crafts",
+      "institute": "overtime",
+      "variant": "food_crafts",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 24 (PDF p. 63)"
+      },
+      "discriminant": "food_crafts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The rates are in the data. The engine prices no hour until a second reader marks hourly_base_provenance as verified (art. 24 p. 63, art. 31 p. 71); until then it asks for OvertimeEvent.hourly_rate. Level 4, May 2026, by hand: two hours of overtime 26.18, a night of eight 24.16, a worked holiday of eight 32.22 on top of its hours."
+    },
+    {
       "id": "paid_leave_abolished_holidays",
       "institute": "paid_leave",
       "variant": "abolished_holidays",
@@ -209,6 +327,25 @@
         "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[operaio]"
       ],
       "remediation": "The hours not taken are paid by 31 January of the next year."
+    },
+    {
+      "id": "seniority_food_crafts",
+      "institute": "seniority",
+      "variant": "food_crafts",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 34 (PDF p. 80)"
+      },
+      "discriminant": "food_crafts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.seniority_increments_by_subsector.alimentazione",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[3A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[6]"
+      ],
+      "remediation": "Steps frozen ad personam on 1 July 1993 (p. 81) are a payslip fact the caller states."
     },
     {
       "id": "sickness_certified_disability",
@@ -313,6 +450,27 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[panificazione-artigianato-confartigianato]"
       ],
       "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 3 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use only for certified serious illness when the employer grants the written request. No automatic extension based on diagnosis."
+    },
+    {
+      "id": "termination_notice_food_crafts",
+      "institute": "termination_notice",
+      "variant": "food_crafts",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 56 (PDF p. 106)"
+      },
+      "discriminant": "food_crafts",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[1S-impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[4-operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[5-impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[5-operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[bakery]"
+      ],
+      "remediation": "The bands of the two sectors are in one list: no level code is in both, and a bakery that states no sub-sector keeps its indemnity."
     },
     {
       "id": "workplace_injury_clinical_retention",
