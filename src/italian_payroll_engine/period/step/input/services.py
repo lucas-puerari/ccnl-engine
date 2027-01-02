@@ -168,6 +168,11 @@ def variable_events(
             ctx.contract.ccnl,
             ctx.contract.level,
             part_time_ratio(ctx.request) or Decimal(1),
+            request.held_roles,
+            request.seniority,
+            request.level_started_on,
+            request.category,
+            ctx.contract.tctx.pay,
         ),
     )
     return _process_events(events, base_ctx, ctx.run_id, ctx.contract.date_ctx)

@@ -10,7 +10,7 @@
 | **Lavoratori** | 112.376 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 237 su 269 |
+| **Clausole con risposta** | 244 su 269 |
 
 [← Scheda del contratto](../legno-arredamento-federlegno.md)
 

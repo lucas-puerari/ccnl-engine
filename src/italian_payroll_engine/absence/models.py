@@ -193,6 +193,9 @@ class AbsenceRules(BaseModel):
     elements than the overtime hour (Alimentari art. 51: "la retribuzione
     mensile"): every monthly element but the allowances listed, ``None`` for
     the hourly base of the CCNL;
+    ``base_excluded_provenance`` the source of that choice, when the one of
+    ``provenance`` does not cover it: a rule read again only on its base keeps
+    the record of its first reading;
     ``service_prorated_allowances`` monthly allowances that the absence quota
     also deducts under their own service clause, even outside the hourly
     basis. A whole unpaid month loses their full employed-month amount.
@@ -212,11 +215,19 @@ class AbsenceRules(BaseModel):
     part_month_less_hours: bool = False
     part_month_thirtieths: RuleProvenance | None = None
     base_excluded: tuple[str, ...] | None = None
+    base_excluded_provenance: RuleProvenance | None = None
     service_prorated_allowances: tuple[str, ...] = ()
     unpaid_day: tuple[UnpaidDay, ...] = ()
     declared_reading: bool = False
     declared_day_provenance: RuleProvenance | None = None
     hospital_suspends_vacation: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _sourced_base(self) -> Self:
+        if self.base_excluded_provenance is not None and self.base_excluded is None:
+            msg = "base_excluded_provenance needs base_excluded"
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def _part_month_by_the_hour(self) -> Self:

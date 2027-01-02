@@ -23,7 +23,11 @@ from italian_payroll_engine.event.facade import AbsenceEvent
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
+from italian_payroll_engine.working_time.supplement.models import (
+    HourlyBaseMethod,
+    IndividualElementsRule,
+    IndividualInBase,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -396,3 +400,73 @@ def test_derived_hourly_fallback_passes_the_event_context() -> None:
             (_DAY, "AbsenceEvent.hourly_rate", "absence"),
             (_DAY, "AbsenceEvent.hourly_rate", "absence"),
         ]
+
+
+def _personal(code: str) -> Allowance:
+    return next(iter(_ALLOWANCES.values())).model_copy(
+        update={"code": code, "individual": True}
+    )
+
+
+def _with_codes(strike_codes: tuple[str, ...] | None) -> CCNL:
+    """Limit the hourly base to the element ``kept``, and strike on that base.
+
+    Returns:
+        The agreement of the tests with the two clauses.
+    """
+    work = present(_with_base((), HourlyBaseMethod.MINIMO_TABELLARE).work_rules)
+    rules, hours = present(work.absence_rules), present(work.time_supplements)
+    source = present(rules.provenance)
+    strike = AbsenceReason(
+        reason="strike",
+        hourly_base=True,
+        individual_codes=strike_codes,
+        provenance=source,
+    )
+    elements = IndividualElementsRule(
+        in_hourly_base=IndividualInBase.INCLUDED, codes=("kept",), provenance=source
+    )
+    return _with_base((), HourlyBaseMethod.MINIMO_TABELLARE).model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "absence_rules": rules.model_copy(update={"reasons": (strike,)}),
+                    "time_supplements": hours.model_copy(
+                        update={
+                            "hourly_base_method": HourlyBaseMethod.MINIMO_TABELLARE,
+                            "individual_elements": elements,
+                        }
+                    ),
+                }
+            )
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    ("codes", "held", "amount"),
+    [
+        (("kept", "ria"), {"kept": 26, "ria": 52, "duty": 78}, "63"),
+        (None, {"kept": 26, "ria": 52, "duty": 78}, "61"),
+        ((), {"kept": 26, "ria": 52, "duty": 78}, "60"),
+        (("kept", "ria"), {}, "60"),
+    ],
+    ids=["the-codes-of-the-strike", "those-of-the-base", "none", "no-element"],
+)
+def test_a_strike_holds_the_elements_its_clause_names(
+    codes: tuple[str, ...] | None, held: dict[str, int], amount: str
+) -> None:
+    """(1560 + 26 + 52) / 26 is 63; the codes of the base alone give 61."""
+    chain = replace(
+        _CHAIN,
+        base=Decimal(1560),
+        seniority=Decimal(0),
+        allowances=tuple(
+            (_personal(code), Decimal(value)) for code, value in held.items()
+        ),
+    )
+    terms = _terms(_with_codes(codes), chain=chain)
+
+    strike = resolve_absence(replace(_absence(1), reason="strike"), terms)
+
+    assert strike.amount == Decimal(amount)

@@ -31,8 +31,8 @@ _D = Decimal
 @pytest.mark.parametrize(
     ("year", "salary", "thirteenth", "base", "tfs", "tfr"),
     [
-        (2026, "2019.63", "497.99", "2039.74", "73.43", "124.42"),
-        (2027, "2055.86", "506.92", "2075.87", "74.73", "126.63"),
+        (2026, "2019.63", "497.99", "2014.10", "72.51", "122.86"),
+        (2027, "2055.86", "506.92", "2050.22", "73.81", "125.06"),
     ],
     ids=["2026", "2027"],
 )
@@ -48,7 +48,14 @@ def test_only_tranches_in_force_feed_the_end_of_service_base(
     tfr: str,
     regime: PublicEndOfService,
 ) -> None:
-    """INADEL is on 80% of tabellare plus 32.06 and 90/365 of tabellare."""
+    """INADEL is on 80% of the tabellare and of its 90/365 thirteenth.
+
+    The compartment allowance is out: "non è utile ai fini della
+    determinazione della base di calcolo dell'indennità di fine servizio"
+    (CCNL 22 January 2004 Art. 33(3), p. 19), nor is it in the TFR list of
+    the CCNL 14 September 2000 (Art. 49, pp. 58-59). 2026: (2,019.63 +
+    497.99) x .8 = 2,014.10; 2027: (2,055.86 + 506.92) x .8 = 2,050.22.
+    """
     is_tfs = regime is PublicEndOfService.TFS
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(

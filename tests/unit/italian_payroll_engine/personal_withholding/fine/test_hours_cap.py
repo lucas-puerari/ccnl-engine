@@ -37,3 +37,19 @@ def test_the_measure_is_one() -> None:
     for wrong in ({"daily_share": "0.5"}, {"hours": None}):
         with pytest.raises(ValidationError, match="exactly one measure"):
             FineCap.model_validate({**stated, **wrong})
+
+
+def test_an_amount_is_a_measure_with_a_minimum_under_it() -> None:
+    """A range in euro: 500 at most, and a minimum below that."""
+    work = load_ccnl("aziende-termali-federterme").work_rules
+    assert work is not None
+    stated = work.fine_caps[0].model_dump()
+    amount = {**stated, "hours": None, "amount": "500"}
+
+    FineCap.model_validate(amount)
+    FineCap.model_validate({**amount, "minimum_amount": "499.99"})
+    with pytest.raises(ValidationError, match="hours, thirtieths or amount"):
+        FineCap.model_validate({**stated, "amount": "500"})
+    for wrong in ({**amount, "minimum_amount": "500"}, {**stated, "minimum_amount": 1}):
+        with pytest.raises(ValidationError, match="is under its maximum amount"):
+            FineCap.model_validate(wrong)

@@ -8,7 +8,7 @@
 | **Codice CNEL** | F051 |
 | **Ultimo rinnovo** | 3 settembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 237 su 269 |
+| **Clausole con risposta** | 244 su 269 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -124,14 +124,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione in telelavoro | Telelavoro | non cambia la busta paga |
     | Retribuzione nel periodo di prova | Art. 101 | calcolata |
 
-??? note "Scatti e premi di anzianità: 7 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità (2 clausole) | Art. 40 | calcolata |
     | Scatti di anzianità | Art. 40 | non ancora calcolata |
     | Scatti di anzianità | Art. 40 | non cambia la busta paga |
-    | Scatti di anzianità | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Scatti di anzianità | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Scatti di anzianità | Parte VII | calcolata |
 
 ??? note "Inquadramento e apprendistato: 33 clausole, 11 calcolate"
@@ -244,7 +243,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita per malattia | Art. 76 | non cambia la busta paga |
-    | Carenza malattia | Art. 76 | calcolata, lettura da confermare |
+    | Carenza malattia | Art. 76 | calcolata |
     | Comporto di malattia a termine | Art. 30 | calcolata |
     | Infortunio sul lavoro | Art. 110 | calcolata |
     | Infortunio sul lavoro | Art. 110 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
@@ -261,20 +260,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 30 | calcolata |
     | Malattia | Art. 30.2.2 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Malattia | Art. 48 | calcolata |
-    | Malattia (3 clausole) | Art. 76 | calcolata |
-    | Malattia | Art. 76 | calcolata, lettura da confermare |
-    | Malattia (3 clausole) | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Malattia | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Malattia (4 clausole) | Art. 76 | calcolata |
+    | Malattia (4 clausole) | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Malattia | Art. 95 | calcolata |
     | Malattia | Art. 95 | non cambia la busta paga |
-    | Malattia (2 clausole) | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Malattia | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Malattia (3 clausole) | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Malattia | Parte VII | calcolata |
     | Malattia | Parte VIII, Art. 4 | non ancora calcolata |
     | Malattia dopo il 180° giorno | Art. 76 | calcolata |
     | Malattia nei contratti a termine | Art. 30 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 15 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 15 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 43 | calcolata |
@@ -282,7 +278,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo di paternità | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Congedo matrimoniale | Art. 42 | calcolata |
     | Congedo matrimoniale e unione civile | Art. 42 | calcolata |
-    | Congedo parentale | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Congedo parentale | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Congedo parentale: ferie e tredicesima | Art. 43 | non ancora calcolata |
     | Integrazione del congedo parentale | Art. 43 | non ancora calcolata |
     | Permessi retribuiti per genitori (2 clausole) | Art. 33 | non cambia la busta paga |
@@ -354,7 +350,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute sindacali | Art. 5 | calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 8 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 103 | calcolata |
@@ -362,7 +358,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 82 | calcolata |
     | Preavviso | Art. 85 | calcolata |
     | Preavviso | Art. 99 | calcolata |
-    | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | non ancora calcolata |
+    | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | calcolata |
     | Premio di risultato e TFR | Art. 39 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 100 | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 117 | non cambia la busta paga |
