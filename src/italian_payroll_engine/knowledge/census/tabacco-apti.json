@@ -803,6 +803,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[from-day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[past-six-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[third-month]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -820,6 +823,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-none]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -837,6 +843,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[over10-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[over10-half]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -854,6 +862,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-none]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -1023,7 +1034,9 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[4a]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[5]"
       ],
       "remediation": "Recheck the one-week operai notice on source or test change."
     },
@@ -1160,7 +1173,10 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[150]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[no-night]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[rounded]"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
