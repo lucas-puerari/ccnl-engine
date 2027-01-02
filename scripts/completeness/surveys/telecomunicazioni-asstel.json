@@ -991,6 +991,17 @@
     },
     {
       "id": "overtime",
+      "variant": "premium_on_superminimo",
+      "clause": "Art. 30 cc. 11-12",
+      "text": 0,
+      "page": 82,
+      "quote": "sovraminimi ad personam",
+      "requirement_ids": [
+        "overtime_premium_on_superminimo"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "schedule_shift_15",
       "clause": "Art. 26 comma 2",
       "text": 0,
@@ -1361,6 +1372,17 @@
       "quote": "Parte Generale         Parte Speciale                   Importo mensile lordo",
       "requirement_ids": [
         "seniority_crm_bpo_biennial"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "first_level_without_steps",
+      "clause": "Art. 41 c. 1",
+      "text": 0,
+      "page": 104,
+      "quote": "2°(A2) 2°(B1) 21,54",
+      "requirement_ids": [
+        "seniority_first_level_without_steps"
       ]
     },
     {

@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 170 su 183 |
+| **Clausole con risposta** | 181 su 185 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -46,7 +46,6 @@ Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
-| **A1** | 21,54 € | 1° gennaio 2026 |
 | **A2** | 21,54 € | 1° gennaio 2026 |
 | **B1** | 23,24 € | 1° gennaio 2026 |
 | **B2** | 24,38 € | 1° gennaio 2026 |
@@ -55,7 +54,6 @@ Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 | **C3** | 28,10 € | 1° gennaio 2026 |
 | **C4** | 30,73 € | 1° gennaio 2026 |
 | **D1** | 30,73 € | 1° gennaio 2026 |
-| **CRM-A1** | 21,54 € | 1° gennaio 2026 |
 | **CRM-B1** | 21,54 € | 1° gennaio 2026 |
 | **CRM-B2** | 23,24 € | 1° gennaio 2026 |
 | **CRM-B3** | 24,38 € | 1° gennaio 2026 |
@@ -102,12 +100,12 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 39 clausole, 34 calcolate"
+??? note "Paga base: 39 clausole, 35 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo (2 clausole) | Art. 56 | calcolata |
     | Elemento perequativo | Art. 56 | non cambia la busta paga |
-    | Elemento perequativo | Art. 56 cc. 1-2 | non ancora calcolata |
+    | Elemento perequativo | Art. 56 cc. 1-2 | calcolata |
     | Elemento retributivo di settore (2 clausole) | Allegato 1 | calcolata |
     | Minimi dei vecchi livelli | Allegato 1 | calcolata |
     | Minimi dei vecchi livelli (2 clausole) | Allegato 1 | non cambia la busta paga |
@@ -128,11 +126,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | calcolata |
     | Minimo tabellare (2 clausole) | Art. 40 | calcolata |
 
-??? note "Scatti e premi di anzianità: 5 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
+    | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 41 | calcolata |
+    | Scatti di anzianità | Art. 41 c. 1 | calcolata |
     | Scatti di anzianità | Art. 41 c. 3 | calcolata |
     | Scatti di anzianità | Art. 42 | calcolata |
 
@@ -155,7 +154,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Premio una tantum pregresso | Allegato 7 | non cambia la busta paga |
     | Tredicesima (2 clausole) | Art. 43 | calcolata |
 
-??? note "Orario, straordinari e turni: 27 clausole, 18 calcolate"
+??? note "Orario, straordinari e turni: 28 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 30 | calcolata |
@@ -163,16 +162,16 @@ La data di scadenza non è nei dati di questa pagina.
     | Flessibilità oraria CRM/BPO (2 clausole) | Art. 1 Parte speciale CRM/BPO | non cambia la busta paga |
     | Lavoro notturno (3 clausole) | Art. 30 | calcolata |
     | Lavoro notturno | Art. 30 | non cambia la busta paga |
-    | Lavoro notturno | Art. 30 c. 12 | non ancora calcolata |
+    | Lavoro notturno | Art. 30 c. 12 | calcolata |
     | Orario di lavoro | Art. 26 comma 1 | calcolata |
     | Pausa retribuita | Art. 26 comma 7 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 27 comma 4 | non cambia la busta paga |
-    | Straordinario | Art. 26 comma 2 | non ancora calcolata |
+    | Straordinario | Art. 26 comma 2 | calcolata |
     | Straordinario | Art. 26 comma 3 | calcolata |
     | Straordinario | Art. 26 comma 6 | calcolata |
     | Straordinario | Art. 26 nota a verbale | calcolata |
     | Straordinario (8 clausole) | Art. 30 | calcolata |
-    | Straordinario | Art. 30 cc. 11-12 | calcolata |
+    | Straordinario (2 clausole) | Art. 30 cc. 11-12 | calcolata |
     | Straordinario | Art. 37 | calcolata |
 
 ??? note "Domeniche e festività: 7 clausole, 7 calcolate"
@@ -185,7 +184,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 29 comma 2 | calcolata |
     | Domeniche e festività (2 clausole) | Art. 30 | calcolata |
 
-??? note "Ferie, permessi e congedi: 23 clausole, 18 calcolate"
+??? note "Ferie, permessi e congedi: 23 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 32 | calcolata |
@@ -197,28 +196,27 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 26 comma 12 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 26 comma 9 | calcolata |
     | Permessi retribuiti | Art. 28 comma 6 | calcolata |
-    | Permessi retribuiti | Art. 32 | calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 32 | non ancora calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 32 | calcolata |
     | Permessi retribuiti | Art. 32 | non cambia la busta paga |
     | Permessi retribuiti per studio | Art. 33 | calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 37 | calcolata |
-    | Malattia | Art. 16 c. 8 | non ancora calcolata |
+    | Malattia | Art. 16 c. 8 | calcolata |
     | Malattia (6 clausole) | Art. 36 | calcolata |
     | Malattia | Art. 36 | non cambia la busta paga |
     | Malattia | Art. 36 c. 10 | calcolata |
     | Malattia | Art. 36 c. 10 bis | non ancora calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 3 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 38 | calcolata |
-    | Congedo di paternità (2 clausole) | Art. 38 | non ancora calcolata |
+    | Congedo di paternità (2 clausole) | Art. 38 | calcolata |
     | Congedo parentale | Art. 38 | calcolata |
     | Permessi retribuiti legge 104 | Art. 39 | calcolata |
 

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -36,18 +37,26 @@ from italian_payroll_engine.events import (
 from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
     TerminationCause,
     WeeklyHours,
 )
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.working_time.models import WorkKind
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     cents,
     events_pay,
     run_tlc,
 )
 
+if TYPE_CHECKING:
+    from italian_payroll_engine.working_time.models import TimeSupplements
+
 pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 _CRM = {"subsector": "crm_bpo"}
+_DAY = date(2026, 4, 9)
 
 
 def _pay(result: PeriodResult) -> Decimal:
@@ -105,6 +114,38 @@ def test_a_step_of_the_third_level() -> None:
     assert cents(result, "seniority") == {"seniority": "23.24"}
 
 
+@pytest.mark.parametrize(
+    ("level", "employer", "paid"),
+    [
+        ("A1", {}, "0.00"),
+        ("CRM-A1", _CRM, "0.00"),
+        ("A2", {}, "21.54"),
+        ("CRM-B1", _CRM, "21.54"),
+    ],
+)
+def test_the_first_level_has_no_step(
+    level: str, employer: dict[str, str], paid: str
+) -> None:
+    """P. 104: the last row is "2°(A2)   2°(B1)   21,54"."""
+    result = run_tlc(4, level=level, employer=employer, hired=date(2023, 6, 1))
+
+    assert cents(result, "seniority") == {"seniority": paid}
+
+
+def test_the_steps_go_on_with_a_new_contractor() -> None:
+    """Art. 3 c. 4, p. 134: with the new firm from January, in the trade from 2023."""
+    since = SeniorityFact.since(date(2023, 6, 1), SenioritySource.EMPLOYER_RECORDS)
+    result = run_tlc(
+        4,
+        level="CRM-B2",
+        employer=_CRM,
+        hired=date(2026, 1, 1),
+        employment={"seniority": since},
+    )
+
+    assert cents(result, "seniority") == {"seniority": "23.24"}
+
+
 def test_an_apprentice_bound_for_the_third_level() -> None:
     """Art. 20 c. 12, p. 33: "inizialmente inquadrati al secondo livello"."""
     contract = {"contract_type": Apprentice(months_elapsed=0)}
@@ -114,8 +155,13 @@ def test_an_apprentice_bound_for_the_third_level() -> None:
 
 
 def test_two_supplementary_hours() -> None:
-    """1,938.73 over 173 is 11.2065 an hour: two with the 15%, 25.78."""
-    event = OvertimeEvent(date(2026, 4, 9), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY)
+    """P. 132: 1,938.73 over 173 is 11.2065 an hour, two with the 15%, 25.78."""
+    event = OvertimeEvent(
+        date(2026, 4, 9),
+        Decimal(2),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        hourly_rate=Decimal("1938.73") / 173,
+    )
     hours = {
         "weekly_hours": WeeklyHours(Decimal(20)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
@@ -125,6 +171,57 @@ def test_two_supplementary_hours() -> None:
     )
 
     assert events_pay(result) == ["25.78"]
+
+
+def _special() -> TimeSupplements:
+    work = bundled_repository().load_ccnl("telecomunicazioni-asstel").work_rules
+    assert work is not None
+    special = work.subsector_rules["crm_bpo"].time_supplements
+    assert special is not None
+    return special
+
+
+def test_the_hours_of_a_flexible_week_are_not_paid_at_once() -> None:
+    """P. 130: "non daranno luogo a compensi [...] sino a concorrenza"."""
+    rates = {
+        b.code: b.rate.value_at(_DAY)
+        for b in _special().overtime_bands
+        if WorkKind.PLURISETTIMANALE in b.applies_to_kinds
+    }
+
+    assert rates == {"OT_PLURI": Decimal(0), "OT_FUNZIONI_DIRETTIVE": Decimal(0)}
+
+
+def _rates(rules: TimeSupplements) -> dict[str, tuple[object, ...]]:
+    bands: dict[str, tuple[object, ...]] = {
+        b.code: (b.rate.value_at(_DAY), b.premium_base, b.applies_to_kinds)
+        for b in rules.overtime_bands
+    }
+    supplements: dict[str, tuple[object, ...]] = {
+        b.code: (b.rate.value_at(_DAY), b.base, b.work, b.service)
+        for b in rules.supplement_bands
+    }
+    return bands | supplements
+
+
+def test_the_premiums_are_those_of_the_general_part() -> None:
+    """P. 130: "si rinvia alle norme di carattere generale", but for two bands.
+
+    The supplementary hour has the 15% of p. 132 in place of 20%; the 15% past 45
+    hours a week is not there, the special part having flexible hours of its own.
+    """
+    work = bundled_repository().load_ccnl("telecomunicazioni-asstel").work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    special = _special()
+    own, shared = _rates(special), _rates(work.time_supplements)
+
+    assert own.pop("OT_SUPPLEMENTARE")[0] == Decimal("0.15")
+    assert shared.pop("OT_SUPPLEMENTARE")[0] == Decimal("0.20")
+    assert shared.pop("OT_PLURI_OLTRE_45")[0] == Decimal("0.15")
+    assert own == shared
+    assert special.overtime_bank_share == work.time_supplements.overtime_bank_share
+    assert special.supplementary_excess is None
 
 
 @pytest.mark.parametrize(

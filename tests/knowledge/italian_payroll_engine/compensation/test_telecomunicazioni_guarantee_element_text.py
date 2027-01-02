@@ -7,6 +7,9 @@ con riferimento a tanti dodicesimi quanti sono i mesi di servizio prestati dal
 lavoratore nell'anno precedente", in proportion to part time; to who leaves
 before, "all'atto della liquidazione delle competenze".
 
+C. 1: "ai dipendenti assunti a tempo indeterminato"; c. 2 leaves to the firm
+whether fixed-term staff have it.  An apprentice is a permanent worker.
+
 Hired on 1 July 2025 and out on 28 February 2026: six twelfths of 2025, 130.00.
 DECLARED READING: the twelfths of the current year are due too, two in
 February, 43.33, and six by 20 June, 130.00.
@@ -19,7 +22,13 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.inputs import RunKind, WeeklyHours
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    FixedTerm,
+    RunKind,
+    WeeklyHours,
+)
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     events_pay,
     run_tlc,
@@ -77,3 +86,33 @@ def test_who_leaves_is_paid_at_the_end(
     )
 
     assert events_pay(result) == paid
+
+
+@pytest.mark.parametrize(
+    ("contract", "paid"),
+    [
+        (FixedTerm(renewals=0, planned_months=18), []),
+        (Apprentice(months_elapsed=20), ["260.00"]),
+    ],
+    ids=["fixed-term", "apprentice"],
+)
+def test_the_element_is_of_the_permanent_staff(
+    contract: FixedTerm | Apprentice, paid: list[str]
+) -> None:
+    """In service for the whole of 2025, in a firm without a bonus."""
+    result = run_tlc(4, employment={"contract_type": contract}, employer=_NO_BONUS)
+
+    assert events_pay(result) == paid
+
+
+def test_a_fixed_term_worker_has_no_twelfths_at_the_end() -> None:
+    """Out on 20 June: nothing in place of the 130.00 of the permanent worker."""
+    result = run_tlc(
+        6,
+        kind=RunKind.TERMINATION,
+        period=EmploymentPeriod(date(2025, 1, 1), date(2026, 6, 20)),
+        employment={"contract_type": FixedTerm(renewals=0, planned_months=18)},
+        employer=_NO_BONUS,
+    )
+
+    assert events_pay(result) == []

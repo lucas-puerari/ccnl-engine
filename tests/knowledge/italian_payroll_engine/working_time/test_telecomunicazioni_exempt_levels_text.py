@@ -76,8 +76,10 @@ def _paid(level: str, kind: OvertimeKind) -> list[Decimal]:
         OvertimeKind.NIGHT,
         OvertimeKind.NIGHT_HOLIDAY,
         OvertimeKind.NIGHT_SUNDAY,
+        OvertimeKind.HOLIDAY_COMPENSATORY_REST,
+        OvertimeKind.NIGHT_HOLIDAY_COMPENSATORY_REST,
     ],
-    ids=["weekday", "sunday", "holiday", "night", "night_holiday", "night_sunday"],
+    ids=lambda kind: kind.value,
 )
 @pytest.mark.parametrize("level", ["C3", "C4", "D1"])
 def test_no_pay_past_the_normal_hours(level: str, kind: OvertimeKind) -> None:

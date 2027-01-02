@@ -95,11 +95,6 @@
   ],
   "seniority_checks": [
     {
-      "level_code": "A1",
-      "as_of": "2026-01-01",
-      "expected_amount": "21.54"
-    },
-    {
       "level_code": "A2",
       "as_of": "2026-01-01",
       "expected_amount": "21.54"

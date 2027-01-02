@@ -107,7 +107,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1) has no row: its workers pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio, so the A1 amount (21.54, as A2) is not paid at that level.",
+        "text": "SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1, CRM-A1) has no row, nor in the texts of 2000, 2020 and 2021: no amount is set for it. Its workers of before July 2026 pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio.",
         "capability": "seniority",
         "monetary_impact": "unknown",
         "limitation": {
@@ -142,7 +142,7 @@
       },
       {
         "kind": "info",
-        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector."
+        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Not paid by the run: the 18% in place of the 15% on the supplementary hours past a quarter of the week (p. 132), 0.34 an hour at C1, and the flexible hours still left after the second four-month period, with 15% (p. 131), 12.85 an hour at C1."
       }
     ]
   },
@@ -609,15 +609,6 @@
       "cadence_months": 24,
       "maximum_count": 7,
       "amount_by_level": {
-        "A1": {
-          "periods": [
-            {
-              "valid_from": "2026-01-01",
-              "valid_until": null,
-              "value": "21.54"
-            }
-          ]
-        },
         "A2": {
           "periods": [
             {
@@ -687,15 +678,6 @@
               "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "30.73"
-            }
-          ]
-        },
-        "CRM-A1": {
-          "periods": [
-            {
-              "valid_from": "2026-01-01",
-              "valid_until": null,
-              "value": "21.54"
             }
           ]
         },
@@ -787,7 +769,7 @@
           "section": "Art. 41 cc. 1-2",
           "quote": "5°(C1 e C2) 5°(C1 e C2) 25,56"
         },
-        "transformation": "A step every two years, seven at most, from the first day of the month after the two years. First column the general part, second the special part on CRM/BPO: 7th level and quadri 30.73, 6th 28.10, 5th and 5S 25.56, 4th (B2, CRM-B3) 24.38, 3rd (B1, CRM-B2) 23.24, 2nd (A2, CRM-B1) 21.54. The 1st level has no row.",
+        "transformation": "A step every two years, seven at most, from the first day of the month after the two years. First column the general part, second the special part on CRM/BPO: 7th level and quadri 30.73, 6th 28.10, 5th and 5S 25.56, 4th (B2, CRM-B3) 24.38, 3rd (B1, CRM-B2) 23.24, 2nd (A2, CRM-B1) 21.54. The 1st level (A1, CRM-A1) has no row, here and in the texts of 2000, 2020 and 2021, so nothing is paid on it. Who was hired there before July 2026 reaches the 2nd level after 18 months (p. 54), before the first two years.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1114,10 +1096,10 @@
             "published_on": "2025-11-11"
           },
           "page": "125",
-          "section": "Art. 56",
-          "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL"
+          "section": "Art. 56 cc. 1-4",
+          "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL"
         },
-        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. The clause is of permanent staff: a fixed-term worker is paid it too, no field tells them apart (census row equalisation_element_permanent_only).",
+        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1125,7 +1107,8 @@
           "effective_from": "2026-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "permanent_only": true
     }
   },
   "levels": [
@@ -5531,7 +5514,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "7507e3f837775cafbd179c52ab697ebafab339dcff61739cb9e26a5082d36378",
+    "source_hash": "d59d1d1bd742e05c2e3e1f206783346984eb85966c85041a354f1b401fc3de93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5701,7 +5684,8 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday"
+            "sunday",
+            "holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "derived",
@@ -6001,7 +5985,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "derived",
@@ -6051,7 +6036,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday"
+            "night_sunday",
+            "night_holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "derived",
@@ -6209,7 +6195,9 @@
             "holiday",
             "night_holiday",
             "plurisettimanale",
-            "plurisettimanale_sabato"
+            "plurisettimanale_sabato",
+            "holiday_compensatory_rest",
+            "night_holiday_compensatory_rest"
           ],
           "provenance": {
             "status": "derived",
@@ -6368,6 +6356,49 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "OT_ORE_SPOSTATE",
+          "description": "Ore non coincidenti con la collocazione ordinaria dell'orario",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "ore_spostate"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "73",
+              "section": "Art. 26 c. 2",
+              "quote": "Per le ore di lavoro non coincidenti con la collocazione ordinaria, verrà corrisposta una maggiorazione del 15% da calcolarsi sugli elementi della retribuzione di cui all’art. 30"
+            },
+            "transformation": "The 15% alone, the hour is in the month, on the elements of art. 30: the sector element is out. Never with another premium ('non è cumulabile'): the caller states the hours once. It is due at every level: the note of p. 74 takes from C3, C4 and D1 the pay of the hours past the normal ones, and these are not. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          },
+          "premium_base": "minimo_anzianita_e_contingenza",
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
@@ -6790,6 +6821,88 @@
             }
           },
           "base": "minimo_anzianita_e_contingenza"
+        },
+        {
+          "code": "U_NIGHT_COMPENSATORY_REST_10",
+          "description": "Lavoro notturno con riposo compensativo",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "compensatory_rest",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "83",
+              "section": "Art. 30 c. 12",
+              "quote": "Lavoro notturno con riposo 20% 20% compensativo"
+            },
+            "transformation": "The same 20% in the two columns. The caller states the rest on the event, service 'compensatory_rest'; without it the night takes the 15% of the shifts or the 32% of the others. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_COMPENSATORY_REST_11",
+          "description": "Lavoro notturno con riposo compensativo",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "compensatory_rest",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "83",
+              "section": "Art. 30 c. 12",
+              "quote": "Lavoro notturno con riposo 20% 20% compensativo"
+            },
+            "transformation": "The same 20% in the two columns. The caller states the rest on the event, service 'compensatory_rest'; without it the night takes the 15% of the shifts or the 32% of the others. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "overtime_bank_share": "0.50",
@@ -6844,6 +6957,33 @@
             "quote": "e del 24% per le prestazioni eccedenti nel mese tale limite"
           },
           "transformation": "24% on the hours past half of the agreed hours of the month. DECLARED READING: the limit is 'giornaliero ed annuo', but the hours past it are counted 'nel mese': the month is taken, which reaches the higher premium earlier than the year.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "82",
+            "section": "Art. 30 c. 11",
+            "quote": "composta da minimo contrattuale di categoria, sovraminimi ad personam, aumenti periodici di anzianità, ex indennità di contingenza"
+          },
+          "transformation": "The superminimo is in the base of the premiums by this clause, c. 12 (p. 83) the same, and in the hour by art. 40 c. 2 (p. 103), 'gli aumenti di merito, nonché gli altri compensi già eventualmente fissati a mese'.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7201,6 +7341,33 @@
             "verification_status": "unverified"
           },
           "transformation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
+        },
+        "fixed_term_comporto_share": {
+          "divisor": 4,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "26",
+              "section": "Art. 16 c. 8",
+              "quote": "è limitata a un periodo massimo pari a un quarto della durata del contratto e comunque non si estende oltre la scadenza del termine apposto al contratto stesso"
+            },
+            "transformation": "A fixed-term worker keeps the job, and the company sick pay with it, for a quarter of the planned length of the contract (FixedTerm.planned_months): 90 days of a contract of twelve months, of 30 days each. Past it INPS alone, when the worker is insured. C. 9: an extension counts from the first day of the contract, a renewal by itself.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       },
       "provenance": {
@@ -7313,6 +7480,54 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-telecomunicazioni-asstel-maternity-length"
           }
+        }
+      },
+      "paternity_full_pay": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "100",
+          "section": "Art. 38 c. 10",
+          "quote": "Per i giorni di fruizione del congedo è riconosciuta una indennità pari al 100% della retribuzione"
+        },
+        "transformation": "The ten days of the law, twenty for a multiple birth, at the whole pay: the employer adds what the INPS day leaves out of the day taken off.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
+          "effective_from": "2026-01-01",
+          "verification_status": "unverified"
+        }
+      },
+      "violence_maternity_floor": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "90",
+          "section": "Art. 32 c. 19",
+          "quote": "percepisce una indennità corrispondente all’ultima retribuzione e matura integralmente anzianità, ferie, tredicesima mensilità, Trattamento di Fine Rapporto (TFR)"
+        },
+        "transformation": "The days of the law at the last pay: the employer adds what the INPS day leaves out of the pay taken off, at the 100% of the maternity of art. 38 c. 2.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
+          "effective_from": "2026-01-01",
+          "verification_status": "unverified"
         }
       },
       "injury": {
@@ -8305,7 +8520,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario diurno prime due ore 25% 25%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8354,7 +8569,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario diurno ore successive nella stessa giornata 30% 30%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8404,7 +8619,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo 55% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8437,7 +8652,8 @@
                 ]
               },
               "applies_to_kinds": [
-                "sunday"
+                "sunday",
+                "holiday_compensatory_rest"
               ],
               "provenance": {
                 "status": "derived",
@@ -8453,7 +8669,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8502,7 +8718,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8552,7 +8768,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8602,7 +8818,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno ore successive 45% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8653,7 +8869,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo 65% 75%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8703,7 +8919,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo 65% 75%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8737,7 +8953,8 @@
                 ]
               },
               "applies_to_kinds": [
-                "night_sunday"
+                "night_sunday",
+                "night_holiday_compensatory_rest"
               ],
               "provenance": {
                 "status": "derived",
@@ -8753,7 +8970,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8787,7 +9004,8 @@
                 ]
               },
               "applies_to_kinds": [
-                "night_sunday"
+                "night_sunday",
+                "night_holiday_compensatory_rest"
               ],
               "provenance": {
                 "status": "derived",
@@ -8803,7 +9021,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8825,7 +9043,7 @@
             },
             {
               "code": "OT_PLURI",
-              "description": "Orario plurisettimanale: ore fino alla 45ª settimanale, nessuna maggiorazione",
+              "description": "Flessibilità oraria CRM/BPO: ore oltre l'orario normale, da compensare",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -8845,21 +9063,22 @@
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-tlc-2025-11-11",
-                    "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
                     "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "73",
-                  "section": "Art. 26 c. 3",
-                  "quote": "In tali casi, le prestazioni eccedenti il normale orario di lavoro giornaliero e settimanale non daranno luogo a compensi per lavoro supplementare/straordinario sino a concorrenza degli orari da compensare."
+                  "page": "130",
+                  "section": "Parte speciale CRM/BPO, art. 1 lett. B",
+                  "quote": "Nei periodi di maggiore attività, le prestazioni di lavoro eccedenti il normale orario di lavoro non daranno luogo a compensi per lavoro supplementare/straordinario sino a concorrenza degli orari da compensare"
                 },
-                "transformation": "The hours above the normal week are in the monthly pay and take nothing up to 45 a week. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Nothing is due while the hours can be given back. The special part rules the matter itself, so the 15% past 45 hours of art. 26 c. 3 is not paid here, as a reading: the text does not say 'in place of'. The hours still left after the second four-month period are paid with 15% (p. 131): the run does not know them, the caller adds them.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -8871,57 +9090,6 @@
                 "CRM-C1",
                 "CRM-C2"
               ],
-              "premium_base": "minimo_anzianita_e_contingenza"
-            },
-            {
-              "code": "OT_PLURI_OLTRE_45",
-              "description": "Orario plurisettimanale: ore oltre le 45 settimanali",
-              "kind": "percentage",
-              "rate": {
-                "periods": [
-                  {
-                    "valid_from": "2020-11-12",
-                    "valid_until": null,
-                    "value": "0.15"
-                  }
-                ]
-              },
-              "applies_to_kinds": [
-                "plurisettimanale",
-                "plurisettimanale_sabato"
-              ],
-              "provenance": {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "ccnl-tlc-2025-11-11",
-                    "title": "CCNL Telecomunicazioni 11 novembre 2025, testo coordinato (Fistel-CISL)",
-                    "kind": "associazione",
-                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
-                  },
-                  "page": "73",
-                  "section": "Art. 26 c. 3",
-                  "quote": "Per le prestazioni eventualmente eccedenti le 45 ore settimanali sarà riconosciuta una maggiorazione della retribuzione nella misura onnicomprensiva del 15% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario."
-                },
-                "transformation": "The 15% alone, on the hours of the week past 45 (OvertimeEvent.weekly_hours_before): the pay of the hour is in the month. The levels C3, C4 and D1 take nothing past the normal hours, by the note of p. 74. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
-                  "verification_status": "unverified"
-                }
-              },
-              "levels": [
-                "CRM-A1",
-                "CRM-B1",
-                "CRM-B2",
-                "CRM-B3",
-                "CRM-C1",
-                "CRM-C2"
-              ],
-              "hour_threshold_per_week": 45,
               "premium_base": "minimo_anzianita_e_contingenza"
             },
             {
@@ -8945,7 +9113,9 @@
                 "holiday",
                 "night_holiday",
                 "plurisettimanale",
-                "plurisettimanale_sabato"
+                "plurisettimanale_sabato",
+                "holiday_compensatory_rest",
+                "night_holiday_compensatory_rest"
               ],
               "provenance": {
                 "status": "derived",
@@ -8961,7 +9131,7 @@
                   "section": "Art. 26 - Orario di lavoro, nota a verbale",
                   "quote": "ai lavoratori inquadrati nei livelli 6° e 7°, dal 1° luglio 2026 appartenenti all’Area Professionale C, fasce retributive 3 e 4 in quanto personale con funzioni direttive e al personale Quadro inquadrato all’Area Professionale D, fascia retributiva 1, non spetta il compenso per le prestazioni eccedenti l'orario normale contrattuale. Restano salvi i trattamenti di miglior favore in essere."
                 },
-                "transformation": "The note names the levels themselves, so no duty has to be stated: C3 (6° until 30 June 2026), C4 and D1 (7°) take no pay for any overtime (rate 0, hour not paid). The premiums of art. 30 c. 12 for ordinary night and holiday work stay. A better treatment in place is stated as the multiplier of the event.",
+                "transformation": "The note names the levels themselves, so no duty has to be stated: C3 (6° until 30 June 2026), C4 and D1 (7°) take no pay for any overtime (rate 0, hour not paid). The premiums of art. 30 c. 12 for ordinary night and holiday work stay. A better treatment in place is stated as the multiplier of the event. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9050,7 +9220,7 @@
                   "section": "Art. 18 c. 7",
                   "quote": "maggiorazione del 15% della retribuzione oraria globale di fatto"
                 },
-                "transformation": "Hours moved in time by the employer: the 15% alone, the hour is in the month.",
+                "transformation": "Hours moved in time by the employer: the 15% alone, the hour is in the month. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9092,7 +9262,7 @@
                   "section": "Art. 18 c. 7",
                   "quote": "maggiorazione del 15% della retribuzione oraria globale di fatto"
                 },
-                "transformation": "Hours added by the employer: the hour and the 15%.",
+                "transformation": "Hours added by the employer: the hour and the 15%. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9101,32 +9271,73 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "OT_ORE_SPOSTATE",
+              "description": "Ore non coincidenti con la collocazione ordinaria dell'orario",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2026-01-01",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "ore_spostate"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
+                  },
+                  "page": "73",
+                  "section": "Art. 26 c. 2",
+                  "quote": "Per le ore di lavoro non coincidenti con la collocazione ordinaria, verrà corrisposta una maggiorazione del 15% da calcolarsi sugli elementi della retribuzione di cui all’art. 30"
+                },
+                "transformation": "The 15% alone, the hour is in the month, on the elements of art. 30: the sector element is out. Never with another premium ('non è cumulabile'): the caller states the hours once. It is due at every level: the note of p. 74 takes from C3, C4 and D1 the pay of the hours past the normal ones, and these are not. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2026-01-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "premium_base": "minimo_anzianita_e_contingenza",
+              "hour_paid": false
             }
           ],
           "hourly_base_provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                "title": "ccnl tlc testo definitivo finale 26042021 1",
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
               },
-              "page": "79",
+              "page": "103",
               "section": "Art. 40 c. 2",
-              "quote": "2. La retribuzione oraria dei lavoratori anche ai fini dei vari istituti contrattuali, salvo diverse indicazioni, si determina dividendo per 173 i minimi tabellari della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito, nonché gli altri compensi già eventualmente fissati a mese ed aggiungendo a tali valori gli altri elementi orari della retribuzione, quali incentivi, indennità varie, ecc."
+              "quote": "La retribuzione oraria dei lavoratori anche ai fini dei vari istituti contrattuali, salvo diverse indicazioni, si determina dividendo per 173"
             },
-            "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+            "transformation": "The hour is the whole monthly pay over 173; the premiums are on the smaller base of each band (premium_base). It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "supplement_bands": [
@@ -9148,22 +9359,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno 15% 32%"
                 },
-                "transformation": "Lavoro notturno ordinario dei lavoratori a turni avvicendati (22-7). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro notturno ordinario dei lavoratori a turni avvicendati (22-7). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9187,22 +9399,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno 15% 32%"
                 },
-                "transformation": "Lavoro notturno ordinario del restante personale (22-7). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro notturno ordinario del restante personale (22-7). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9226,22 +9439,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro festivo 50% 50%"
                 },
-                "transformation": "Lavoro festivo senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro festivo senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9266,22 +9480,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro festivo 50% 50%"
                 },
-                "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the month and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent).",
+                "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the month and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent). It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9306,22 +9521,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
-                  "quote": "Lavoro festivo con riposo 15% 15% compensativo"
+                  "quote": "Lavoro festivo con riposo 15% 15%"
                 },
-                "transformation": "Lavoro festivo con riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro festivo con riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9345,22 +9561,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
-                  "quote": "Lavoro festivo con riposo 15% 15% compensativo"
+                  "quote": "Lavoro festivo con riposo 15% 15%"
                 },
-                "transformation": "Domenica lavorativa con riposo compensativo in altro giorno The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Domenica lavorativa con riposo compensativo in altro giorno The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9384,22 +9601,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno e festivo 55% 60%"
                 },
-                "transformation": "Lavoro notturno e festivo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too.",
+                "transformation": "Lavoro notturno e festivo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9424,22 +9642,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno e festivo 55% 60%"
                 },
-                "transformation": "Lavoro notturno e festivo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too.",
+                "transformation": "Lavoro notturno e festivo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9464,22 +9683,23 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
-                  "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
+                  "quote": "Lavoro notturno festivo con 50% 55%"
                 },
-                "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
@@ -9503,26 +9723,109 @@
                 "status": "derived",
                 "location": {
                   "source_document": {
-                    "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                    "title": "ccnl tlc testo definitivo finale 26042021 1",
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                     "kind": "associazione",
-                    "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                    "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
                   },
-                  "page": "61",
+                  "page": "83",
                   "section": "Art. 30 c. 12",
-                  "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
+                  "quote": "Lavoro notturno festivo con 50% 55%"
                 },
-                "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+                "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2020-11-12",
+                  "effective_from": "2026-01-01",
                   "verification_status": "unverified"
                 }
               },
               "base": "minimo_anzianita_e_contingenza"
+            },
+            {
+              "code": "U_NIGHT_COMPENSATORY_REST_10",
+              "description": "Lavoro notturno con riposo compensativo",
+              "work": "night",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2026-01-01",
+                    "valid_until": null,
+                    "value": "0.20"
+                  }
+                ]
+              },
+              "base": "minimo_anzianita_e_contingenza",
+              "hours_paid_apart": false,
+              "service": "compensatory_rest",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
+                  },
+                  "page": "83",
+                  "section": "Art. 30 c. 12",
+                  "quote": "Lavoro notturno con riposo 20% 20% compensativo"
+                },
+                "transformation": "The same 20% in the two columns. The caller states the rest on the event, service 'compensatory_rest'; without it the night takes the 15% of the shifts or the 32% of the others. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2026-01-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "U_NIGHT_SHIFT_COMPENSATORY_REST_11",
+              "description": "Lavoro notturno con riposo compensativo",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2026-01-01",
+                    "valid_until": null,
+                    "value": "0.20"
+                  }
+                ]
+              },
+              "base": "minimo_anzianita_e_contingenza",
+              "hours_paid_apart": false,
+              "service": "compensatory_rest",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
+                  },
+                  "page": "83",
+                  "section": "Art. 30 c. 12",
+                  "quote": "Lavoro notturno con riposo 20% 20% compensativo"
+                },
+                "transformation": "The same 20% in the two columns. The caller states the rest on the event, service 'compensatory_rest'; without it the night takes the 15% of the shifts or the 32% of the others. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2026-01-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ],
           "overtime_bank_share": "0.50",
@@ -9547,6 +9850,33 @@
               "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
               "verification_status": "unverified"
+            }
+          },
+          "individual_elements": {
+            "in_hourly_base": "included",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
+                },
+                "page": "82",
+                "section": "Art. 30 c. 11",
+                "quote": "composta da minimo contrattuale di categoria, sovraminimi ad personam, aumenti periodici di anzianità, ex indennità di contingenza"
+              },
+              "transformation": "The superminimo is in the base of the premiums by this clause, c. 12 (p. 83) the same, and in the hour by art. 40 c. 2 (p. 103), 'gli aumenti di merito, nonché gli altri compensi già eventualmente fissati a mese'. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
+                "effective_from": "2026-01-01",
+                "verification_status": "unverified"
+              }
             }
           }
         }

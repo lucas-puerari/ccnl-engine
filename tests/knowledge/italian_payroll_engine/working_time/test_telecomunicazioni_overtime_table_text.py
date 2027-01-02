@@ -21,6 +21,10 @@ and two at 30%), 6.41, on a holiday half of 25.6210, 12.81.
 
 Multi-week schedule (art. 26 c. 3, p. 73): "Per le prestazioni eventualmente
 eccedenti le 45 ore settimanali [...] del 15%": two hours are 3.49, four 6.99.
+
+Moved hours (art. 26 c. 2, p. 73): "Per le ore di lavoro non coincidenti con la
+collocazione ordinaria, verrà corrisposta una maggiorazione del 15%", on the same
+elements: four hours are 6.99, at C3 (2,268.50 over 173, 13.1127) 7.87.
 """
 
 from __future__ import annotations
@@ -95,12 +99,15 @@ def _hours(
         ((_hours(_K.HOLIDAY),), ["73.17"]),
         ((_hours(_K.REST_DAY),), ["73.17"]),
         ((_hours(_K.SUNDAY),), ["63.86"]),
+        ((_hours(_K.HOLIDAY_COMPENSATORY_REST),), ["63.86"]),
         ((_hours(_K.NIGHT),), ["70.84"]),
         ((_hours(_K.NIGHT, shifts=True),), ["67.35"]),
         ((_hours(_K.NIGHT_HOLIDAY),), ["82.49"]),
         ((_hours(_K.NIGHT_HOLIDAY, shifts=True),), ["77.83"]),
         ((_hours(_K.NIGHT_SUNDAY),), ["73.17"]),
         ((_hours(_K.NIGHT_SUNDAY, shifts=True),), ["70.84"]),
+        ((_hours(_K.NIGHT_HOLIDAY_COMPENSATORY_REST),), ["73.17"]),
+        ((_hours(_K.NIGHT_HOLIDAY_COMPENSATORY_REST, shifts=True),), ["70.84"]),
     ],
     ids=[
         "day-first-two",
@@ -109,12 +116,15 @@ def _hours(
         "holiday",
         "rest-day",
         "sunday-with-rest",
+        "holiday-with-rest",
         "night",
         "night-shifts",
         "night-holiday",
         "night-holiday-shifts",
         "night-sunday-with-rest",
         "night-sunday-with-rest-shifts",
+        "night-holiday-with-rest",
+        "night-holiday-with-rest-shifts",
     ],
 )
 def test_four_overtime_hours(
@@ -169,6 +179,12 @@ def test_multi_week_hours(
     )
 
     assert _paid(event, level=level) == [Decimal(paid)]
+
+
+@pytest.mark.parametrize(("level", "paid"), [("C2", "6.99"), ("C3", "7.87")])
+def test_hours_moved_out_of_the_timetable(level: str, paid: str) -> None:
+    """The 15% alone, at C3 too: the hours are not past the normal ones."""
+    assert _paid(_hours(_K.MOVED_HOURS), level=level) == [Decimal(paid)]
 
 
 def test_multi_week_hours_without_the_week_ask_for_it() -> None:

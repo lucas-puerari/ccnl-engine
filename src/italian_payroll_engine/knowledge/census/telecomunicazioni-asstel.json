@@ -739,7 +739,7 @@
       "calculation": "crm_bpo_time_flex",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work: pay the hours left after the second four-month period with 15% on the base of the premiums (p. 131). Fact: the hours left. Ten hours at C1 are 128.53 in April 2026."
+      "remediation": "Engine work: pay the hours left after the second four-month period, with 15% on the base of the premiums (p. 131). Fact: the hours left. Eight hours at C1 are 102.82 in April 2026. The special part has this in place of the 15% past 45 hours a week of art. 26 c. 3, which is not paid to these levels, as a reading."
     },
     {
       "id": "disciplinary_deduction_fine_max_three_hours",
@@ -836,11 +836,15 @@
         "section": "Art. 56 cc. 1-2"
       },
       "discriminant": "permanent_only",
-      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a flag that leaves fixed-term staff out of the guarantee element. The run pays it to them too, up to 260.00 a year, unless the employer's bonus is stated."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_a_fixed_term_worker_has_no_twelfths_at_the_end",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_of_the_permanent_staff[apprentice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_of_the_permanent_staff[fixed-term]"
+      ],
+      "remediation": "Art. 56 c. 2 leaves fixed-term staff of more than six months to the firm"
     },
     {
       "id": "fixed_allowance_c4_59_39",
@@ -1199,11 +1203,14 @@
         "section": "Art. 30 c. 12"
       },
       "discriminant": "compensatory_rest_20",
-      "rule": "ccnl/telecomunicazioni-asstel:night_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a kind of night hours followed by a rest, 20% in place of 15% or 32%. Eight hours at C1 are 18.02; the run pays 13.52 on shifts and 28.84 to the others."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours_with_a_rest[others]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours_with_a_rest[shifts]"
+      ],
+      "remediation": "The caller states the rest on the event (service compensatory_rest)"
     },
     {
       "id": "night_work_night_22_to_07",
@@ -1368,24 +1375,33 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_level_c2_keeps_its_overtime",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-weekday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-weekday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_level_c2_keeps_its_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-weekday]"
       ],
-      "remediation": "The note names the levels. A better treatment in place is the multiplier of the event."
+      "remediation": "Better treatments in place are stated by the caller"
     },
     {
       "id": "overtime_flex_over_45",
@@ -1439,9 +1455,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
       ],
-      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+      "remediation": "The caller states that a rest is given. DECLARED READING for the Sunday of who works on shifts"
     },
     {
       "id": "overtime_night_holiday",
@@ -1456,12 +1473,14 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-shifts]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]"
       ],
-      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+      "remediation": "The caller states that a rest is given, and the shifts"
     },
     {
       "id": "overtime_night_other",
@@ -1532,6 +1551,24 @@
       "remediation": "The sector element is out of the base of every premium; the EDR stays in (DECLARED READING)"
     },
     {
+      "id": "overtime_premium_on_superminimo",
+      "institute": "overtime",
+      "variant": "premium_on_superminimo",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30 cc. 11-12"
+      },
+      "discriminant": "premium_on_superminimo",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.individual_elements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_the_superminimo_is_in_the_premium[minimum]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_the_superminimo_is_in_the_premium[superminimo]"
+      ],
+      "remediation": "The caller states the superminimo (Employment.individual_elements)"
+    },
+    {
       "id": "overtime_schedule_shift_15",
       "institute": "overtime",
       "variant": "schedule_shift_15",
@@ -1540,11 +1577,14 @@
         "section": "Art. 26 comma 2"
       },
       "discriminant": "schedule_shift_15",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a kind of hours for full-time staff moved by the firm, 15% alone on the base of art. 30, never added to another premium (art. 26 c. 2, p. 73). Four hours at C1 are 6.76. The kind elastica_collocazione is of part time and measures the sector element too, 6.90."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_hours_moved_out_of_the_timetable[C2-6.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_hours_moved_out_of_the_timetable[C3-7.87]"
+      ],
+      "remediation": "The caller states the hours (OvertimeKind.MOVED_HOURS), once, without another premium"
     },
     {
       "id": "overtime_shift_replacement",
@@ -1619,11 +1659,13 @@
         "section": "Art. 32"
       },
       "discriminant": "gender_violence_three_months",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.violence_maternity_floor",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a field for the employer to bring the statutory days to the whole pay. Art. 32 c. 19, p. 90: 'una indennità corrispondente all'ultima retribuzione'. Ten days at C1 lose 46.74. GenderViolenceRules has only days or months added after those of the law."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_violence_leave"
+      ],
+      "remediation": "The three more months of c. 20 are of a company agreement"
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -1651,11 +1693,13 @@
         "section": "Art. 32"
       },
       "discriminant": "violence_accrual",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 32 c. 19, p. 90: the ratei of the three months are kept by the statutory event. The pay itself is short of the 'ultima retribuzione': row paid_leave_gender_violence_three_months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_a_month_of_violence_leave_accrues_like_a_worked_one"
+      ],
+      "remediation": "Recheck art. 32 c. 19 at the next renewal"
     },
     {
       "id": "paid_study_leave_cap_150_hours_triennium",
@@ -1843,7 +1887,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours"
       ],
-      "remediation": "The 18% past 25% of the week is the row part_time_crm_bpo_supplement_18"
+      "remediation": "The 18% past 25% of the week is the row part_time_crm_bpo_supplement_18. The caller states the hour (OvertimeEvent.hourly_rate) as long as the record of the CRM/BPO hour is not checked"
     },
     {
       "id": "part_time_crm_bpo_supplement_18",
@@ -1858,7 +1902,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work: an excess share measured on the agreed week. P. 132: 15% 'nei limiti del 25% dell'orario settimanale' and 18% past it. OvertimeEvent.weekly_supplementary_hours_before exists, SupplementaryExcess knows the year and the month only. Until then the run pays 15%: 0.34 an hour less at C1."
+      "remediation": "Engine work: an excess share measured on the agreed week. P. 132: 15% 'nei limiti del 25% dell'orario settimanale' and 18% past it. OvertimeEvent.weekly_supplementary_hours_before exists, SupplementaryExcess knows the year and the month only. Until then the run pays 15%: 0.34 an hour less at C1, 1.68 in a week of 20 hours with ten more."
     },
     {
       "id": "part_time_elastic_hours",
@@ -1938,11 +1982,14 @@
         "section": "Art. 38"
       },
       "discriminant": "ten_days_full_pay",
-      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.paternity_full_pay",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a field for the employer to bring the statutory paternity days to the whole pay. Art. 38 c. 10, p. 100: 'una indennità pari al 100% della retribuzione'. The run takes off 1/26 a day and adds the INPS day of 1/30 of the month before with its share of the thirteenth: ten days at C1 lose 46.74. PaternityRules has only employer_days, days added after the ten of the law."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_paternity_leave[inps-pays-more]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_paternity_leave[topped-up]"
+      ],
+      "remediation": "Recheck art. 38 c. 10 at the next renewal"
     },
     {
       "id": "paternity_leave_twins_twenty_days",
@@ -1953,11 +2000,13 @@
         "section": "Art. 38"
       },
       "discriminant": "twins_twenty_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.paternity_full_pay",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "As paternity_leave_ten_days_full_pay, for twenty days: 93.48 at C1."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_twenty_days_for_a_multiple_birth"
+      ],
+      "remediation": "Recheck art. 38 c. 10 at the next renewal"
     },
     {
       "id": "pension_contribution_crm_bpo_employer_1_6_percent",
@@ -2086,11 +2135,13 @@
         "section": "Art. 3 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_appalto_continuity",
-      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Parte speciale art. 3 c. 4, p. 134: the contract goes on with the new contractor. The caller states the first day of hire in SeniorityFact. To prove with a payslip."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_steps_go_on_with_a_new_contractor"
+      ],
+      "remediation": "The caller states the day the seniority runs from (SeniorityFact.since)"
     },
     {
       "id": "seniority_crm_bpo_biennial",
@@ -2108,6 +2159,24 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_a_step_of_the_third_level"
       ],
       "remediation": "Recheck the second column of art. 41 at the next renewal"
+    },
+    {
+      "id": "seniority_first_level_without_steps",
+      "institute": "seniority",
+      "variant": "first_level_without_steps",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "first_level_without_steps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_first_level_has_no_step[A1-employer0-0.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_first_level_has_no_step[CRM-A1-employer1-0.00]"
+      ],
+      "remediation": "The table stops at the 2nd level, and so do the texts of 2000, 2020 and 2021: nothing is paid at A1 and CRM-A1. The Intersind text of 9 September 1996 had 32,700 lire (16.89) at its level A, for its own firms alone. Recheck at the next renewal"
     },
     {
       "id": "seniority_general_biennial",
@@ -2203,11 +2272,15 @@
         "section": "Art. 16 c. 8"
       },
       "discriminant": "fixed_term_quarter",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: end the company sick pay of a fixed-term worker with the kept job, a quarter of the contract. sickness_rules.fixed_term_comporto_share does not stop the pay: a twelve-month contract at C1 is paid up to 1,988.73 a month past its 91st day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[one-day-left]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[past-the-quarter]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[within-the-quarter]"
+      ],
+      "remediation": "The caller states the planned length of the contract (FixedTerm.planned_months); months of 30 days"
     },
     {
       "id": "sickness_full_180_half_185",

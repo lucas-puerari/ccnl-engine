@@ -7,11 +7,14 @@ aumenti periodici di anzianità, ex indennità di contingenza": at level C1 in
 hours worked on a holiday are paid "in aggiunta alla normale retribuzione, con
 la retribuzione oraria aumentata della maggiorazione": eight hours of 11.4956,
 91.96, with the premium on top.  The premiums of eight hours are 13.52 (15%),
-28.84 (32%), 45.06 (50%), 49.56 (55%) and 54.07 (60%).
+18.02 (20%), 28.84 (32%), 45.06 (50%), 49.56 (55%) and 54.07 (60%).
 
 The weekly rest day is a "giorno festivo" too (art. 28 c. 1).  DECLARED
 READING: with no rest after, the hours are beyond those of the month and are
 paid with the premium.
+
+A superminimo of 100.00 is in the hour, 2,088.73 over 173, and in the base of
+the premium, 2,048.73 over 173: two overtime hours are 30.07, not 28.62.
 """
 
 from __future__ import annotations
@@ -25,9 +28,11 @@ from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
+    OvertimeEvent,
     ShiftKind,
     ShiftWorkEvent,
 )
+from italian_payroll_engine.inputs import IndividualElement
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     events_pay,
     run_tlc,
@@ -80,3 +85,38 @@ def test_eight_night_hours_on_shifts() -> None:
     event = ShiftWorkEvent(date(2026, 3, 12), hours=Decimal(8), kind=ShiftKind.NIGHT)
 
     assert events_pay(run_tlc(events=(event,))) == ["13.52"]
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        NightShiftEvent(
+            date(2026, 3, 12), hours=Decimal(8), service="compensatory_rest"
+        ),
+        ShiftWorkEvent(
+            date(2026, 3, 12),
+            hours=Decimal(8),
+            kind=ShiftKind.NIGHT,
+            service="compensatory_rest",
+        ),
+    ],
+    ids=["others", "shifts"],
+)
+def test_eight_night_hours_with_a_rest(event: NightShiftEvent | ShiftWorkEvent) -> None:
+    """The two columns of "Lavoro notturno con riposo compensativo", 20%."""
+    assert events_pay(run_tlc(events=(event,))) == ["18.02"]
+
+
+@pytest.mark.parametrize(
+    ("elements", "paid"),
+    [((), "28.62"), ((IndividualElement("superminimo", Decimal(100)),), "30.07")],
+    ids=["minimum", "superminimo"],
+)
+def test_the_superminimo_is_in_the_premium(
+    elements: tuple[IndividualElement, ...], paid: str
+) -> None:
+    """Art. 30 c. 11: "sovraminimi ad personam"; two hours with the 25%."""
+    event = OvertimeEvent(date(2026, 3, 12), Decimal(2))
+    result = run_tlc(employment={"individual_elements": elements}, events=(event,))
+
+    assert events_pay(result) == [paid]
