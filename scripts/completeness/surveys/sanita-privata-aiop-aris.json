@@ -2247,6 +2247,18 @@
         "seniority_b4_educator_five_years",
         "seniority_c_educator_15_years"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "initial_qualifications",
+      "clause": "Arts. 23 and 52",
+      "text": 0,
+      "page": 27,
+      "quote": "L'apprendistato professionalizzante è ammesso per tutte le qualifiche e mansioni comprese nelle",
+      "requirement_ids": [
+        "apprenticeship_first_stage_85_percent",
+        "apprenticeship_second_stage_90_percent"
+      ]
     }
   ],
   "exclusions": [

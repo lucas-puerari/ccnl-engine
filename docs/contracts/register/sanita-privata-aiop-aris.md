@@ -302,7 +302,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     hourly_divisor=156 (Art. 58: paga giornaliera=monthly/26, oraria=giornaliera/6 for 36h/week). Levels D4, DS4, E, E1, E2 work 38h/week per Art. 18 (oraria=giornaliera/6.33): their divisor is 164.58.
     
-    Apprenticeship (Art. 23 §14, Art. 23 §2): destination levels are the four category entry positions A, B, C, D only. Horizontal-progression steps (A1-A4, B1-B4, C1-C4, D1-D4) are not apprenticeship destinations. DS and E categories excluded per Art. 23 §2. OSS and Albo-registered health professions excluded per Art. 23 §2 but per-qualification restriction not modellable at level granularity.
+    Art. 23(2) admits qualifications in A, B, C and D, not DS and E. Art. 52 places initial qualifications also at A2, B2, B3, C1, D2 and D4, which are selectable on their category’s track. Eligibility is by qualification, not grade: the caller must exclude OSS, Albo-registered nursing professions, midwives, radiographers, and technical health, rehabilitation and prevention professions under Art. 23(2).
     
     INPS: terziario sector, 2026-terziario.json: employee 9.36% (up to 5 employees), 9.46% (6-15), 9.76% (above 15); employer 29.31%, 29.51% and 30.11% on the same tiers. Private healthcare (AIOP/ARIS) is classified under terziario standard rates; no healthcare-specific INPS regime applies. INPS Circolare n. 6/2026 confirms the 9.19% IVS employee rate for private sector workers. (review of 2026-10-30)
     

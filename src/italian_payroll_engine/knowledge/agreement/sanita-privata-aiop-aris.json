@@ -8801,7 +8801,8 @@
         "A",
         "B",
         "C",
-        "D"
+        "D",
+        "A2"
       ],
       "periods": [
         {
@@ -8823,7 +8824,10 @@
         "A",
         "B",
         "C",
-        "D"
+        "D",
+        "B2",
+        "B3",
+        "C1"
       ],
       "periods": [
         {
@@ -8845,7 +8849,9 @@
         "A",
         "B",
         "C",
-        "D"
+        "D",
+        "D2",
+        "D4"
       ],
       "periods": [
         {
@@ -8925,7 +8931,7 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship (Art. 23 §14, Art. 23 §2): destination levels are the four category entry positions A, B, C, D only. Horizontal-progression steps (A1-A4, B1-B4, C1-C4, D1-D4) are not apprenticeship destinations. DS and E categories excluded per Art. 23 §2. OSS and Albo-registered health professions excluded per Art. 23 §2 but per-qualification restriction not modellable at level granularity."
+        "text": "Art. 23(2) admits qualifications in A, B, C and D, not DS and E. Art. 52 places initial qualifications also at A2, B2, B3, C1, D2 and D4, which are selectable on their category’s track. Eligibility is by qualification, not grade: the caller must exclude OSS, Albo-registered nursing professions, midwives, radiographers, and technical health, rehabilitation and prevention professions under Art. 23(2)."
       },
       {
         "kind": "info",
@@ -9032,7 +9038,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "e6be3ebae354164f050e94bf1d18db243cf463112b434242cb5b3eb180ab18be",
+    "source_hash": "7628be6d9f8561b0bec5c1b151764c54236175a5ea99d799da0c4f296312a2d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

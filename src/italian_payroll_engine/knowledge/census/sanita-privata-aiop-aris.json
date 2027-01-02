@@ -152,9 +152,15 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
       ],
-      "remediation": "85% for initial 9, 12, 18 months respectively."
+      "remediation": "85% for initial 9, 12, 18 months respectively. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
     },
     {
       "id": "apprenticeship_paid_training",
@@ -188,9 +194,15 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
       ],
-      "remediation": "90% after initial period, matches text."
+      "remediation": "90% after initial period, matches text. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
     },
     {
       "id": "base_salary_components",
