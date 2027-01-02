@@ -123,3 +123,9 @@ def test_ognissanti_on_a_sunday() -> None:
     November 2026, level C: (1,662.64 + 518.37 + 10.33) / 25 = 87.65.
     """
     assert _paid(_run("C", 11), "sunday_holiday") == [Decimal("87.65")]
+
+
+def test_one_hour_uses_the_article_10_monthly_divisor() -> None:
+    """Art. 10 p. 21: (1,582.64 + 518.37 + 10.33) / 174 = 12.13."""
+    result = _run("C", events=(AbsenceEvent(date(2026, 3, 10), Decimal(1)),))
+    assert result.unpaid_absence_deduction == Decimal("12.13")

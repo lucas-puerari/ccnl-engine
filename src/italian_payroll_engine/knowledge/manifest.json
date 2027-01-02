@@ -3878,7 +3878,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "0d5b86d58e23bc7027be14921e88402c8286b1188a3705726a4756c2569dbe4a",
+      "source_hash": "e4c4ff0d38a812e64a716ef4259b8ce5c1202f4d8d754a454d0cb1b1fc204c7b",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/lapidei-industria.json.gz",

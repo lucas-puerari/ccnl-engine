@@ -252,17 +252,18 @@
       "variant": "hourly_divisor_174",
       "source": {
         "document_id": "lapidei-industria-travel-source",
-        "section": "Art. 5"
+        "section": "Art. 10, p. 21"
       },
       "discriminant": "hourly_divisor_174",
       "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_one_hour_uses_the_article_10_monthly_divisor",
         "tests/knowledge/italian_payroll_engine/compensation/test_lapidei_clauses_text.py::test_eight_hours_of_unpaid_absence",
         "tests/unit/italian_payroll_engine/absence/test_lapidei_hourly_quota.py::test_a_day_of_absence_is_eight_hours_at_174"
       ],
-      "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+      "remediation": "Recheck the hourly divisor against Art. 10 at renewal."
     },
     {
       "id": "base_salary_hourly_divisor_local",
