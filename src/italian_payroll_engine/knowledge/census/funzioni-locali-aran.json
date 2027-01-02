@@ -119,14 +119,14 @@
       "variant": "hourly_regions",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 39(2)"
+        "section": "Art. 39(1-4)"
       },
       "discriminant": "hourly_regions",
-      "rule": "«202 ore, corrispondenti ai 28 giorni di ferie»: a conversion of days into hours (192 for 32, 187 for 26, 180 for 30 days); no additional pay.",
+      "rule": "Optional regional hourly annual leave. The annual balances are 202 hours for 28 days, 192 for 32, 187 for 26 and 180 for 30, prorated for part-time. The debit for a whole day is 'pari all’orario ordinario che il dipendente avrebbe dovuto effettuare nella stessa giornata'; no additional pay.",
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "State the balance in days, hours over 202/28 for a five-day week."
+      "remediation": "Where the regional option applies, debit the ordinary hours scheduled for the specific day, not the annual quota divided by the number of days (PDF p. 49)."
     },
     {
       "id": "annual_leave_part_time_horizontal",
@@ -307,7 +307,7 @@
       "calculation": "OvertimeEvent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_working_time_beyond_the_week_is_overtime[clothing]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_authorised_overtime_includes_qualifying_travel[clothing]"
       ],
       "remediation": "State as OvertimeEvent only the authorised minutes beyond the week."
     },
@@ -1101,16 +1101,16 @@
       "variant": "compartment_2027",
       "source": {
         "document_id": "aran-fl-2025-2027",
-        "section": "Art. 36-bis(1)"
+        "section": "Art. 36-bis(1-3)"
       },
       "discriminant": "compartment_2027",
-      "rule": "2025-2027 Art. 36-bis(1-3), PDF p. 49, Table C p. 56: the general rate rises in July 2027. Declare the required decree for employers covered by Art. 43.",
+      "rule": "2025-2027 Art. 36-bis(1-3), PDF p. 49, Table C p. 56: the general rate rises in July 2027, but the allocation decree 'costituisce presupposto per l’applicazione' for Art. 43 bodies.",
       "calculation": "levels.fixed_allowances",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_residual_compartment_allowance_and_july_2027_increase"
       ],
-      "remediation": "Cut over the four residual rates on 1 July 2027 and check the funding prerequisite separately for employers under Art. 43."
+      "remediation": "The standard table cuts over on 1 July 2027. The engine does not check the allocation decree; for Art. 43 bodies pending that prerequisite, keep the previous rate (Istruttori: 32.06 rather than 45.83)."
     },
     {
       "id": "maternity_full_pay",
@@ -1849,7 +1849,7 @@
       "variant": "licensed_functionary_200",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 102(1)"
+        "section": "Arts. 101-102"
       },
       "discriminant": "licensed_functionary_200",
       "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement: (1,600 + 200)/13 = 138.46",
@@ -1858,7 +1858,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[licensed-functionary]"
       ],
-      "remediation": "State 138.46 for each differential of a Funzionario whose duties need a professional register. It is part of the salary of Art. 73(1)(a), p. 94, so it is in the overtime hour too: the engine asks for OvertimeEvent.hourly_rate, (tabellare + differentials) x 13/12 / 156."
+      "remediation": "State 138.46 for each differential of a Funzionario whose duties need a professional qualification or registration with a professional body, register or special register (Arts. 101-102, p. 119: 'o l’abilitazione professionale o l’iscrizione ad albi o albi speciali'). It is part of the salary of Art. 73(1)(a), p. 94, so it is in the overtime hour too: the engine asks for OvertimeEvent.hourly_rate, (tabellare + differentials) x 13/12 / 156."
     },
     {
       "id": "seniority_licensed_instructor_150",
@@ -1866,7 +1866,7 @@
       "variant": "licensed_instructor_150",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 102(1)"
+        "section": "Arts. 101-102"
       },
       "discriminant": "licensed_instructor_150",
       "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement: (750 + 150)/13 = 69.23",
@@ -1875,7 +1875,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[licensed-instructor]"
       ],
-      "remediation": "State 69.23 for each differential of an Istruttore whose duties need a professional register. It is part of the salary of Art. 73(1)(a), p. 94, so it is in the overtime hour too: the engine asks for OvertimeEvent.hourly_rate, (tabellare + differentials) x 13/12 / 156."
+      "remediation": "State 69.23 for each differential of an Istruttore whose duties need a professional qualification or registration with a professional body, register or special register (Arts. 101-102, p. 119: 'o l’abilitazione professionale o l’iscrizione ad albi o albi speciali'). It is part of the salary of Art. 73(1)(a), p. 94, so it is in the overtime hour too: the engine asks for OvertimeEvent.hourly_rate, (tabellare + differentials) x 13/12 / 156."
     },
     {
       "id": "seniority_police_coordinator_350",
@@ -2578,7 +2578,7 @@
       "calculation": "OvertimeEvent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_working_time_beyond_the_week_is_overtime[between-offices]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_authorised_overtime_includes_qualifying_travel[between-offices]"
       ],
       "remediation": "State as OvertimeEvent only the authorised hours beyond the week."
     },
@@ -2624,16 +2624,17 @@
       "variant": "driver_time",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 57(2)"
+        "section": "Art. 57(1)(g), (2-3)"
       },
       "discriminant": "driver_time",
-      "rule": "Working time of the drivers alone: the trip and the custody of the vehicle. Beyond the week the authorised hours are overtime.",
+      "rule": "A driver’s working time includes travel and vehicle supervision or custody. Authorised excess is measured against that day’s ordinary hours: 'superiore al normale orario di lavoro previsto per la giornata'. Other employees’ travel can count under the conditions in paragraph 3.",
       "calculation": "OvertimeEvent",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_working_time_beyond_the_week_is_overtime[driver]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_authorised_overtime_includes_qualifying_travel[driver-below-weekly-limit]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_authorised_overtime_includes_qualifying_travel[driver]"
       ],
-      "remediation": "State as OvertimeEvent only the authorised hours beyond the week."
+      "remediation": "State authorised hours beyond the normal schedule for the day as OvertimeEvent (PDF p. 69), even when the week has no excess. The caller classifies travel and custody time."
     },
     {
       "id": "travel_interrupted_leave",

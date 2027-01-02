@@ -115,7 +115,12 @@ def test_compartment_incorporation_moves_pay_from_allowance_to_salary() -> None:
 
 
 def test_residual_compartment_allowance_and_july_2027_increase() -> None:
-    """Check the four monthly residuals and the exact July transition."""
+    """Art. 36-bis, p. 49 and Table C, p. 56: the general July 2027 rates.
+
+    For Istruttori, 32.06 + 13.77 = 45.83. An Art. 43 employer pending the
+    allocation decree is still at 32.06; this test prices the general case,
+    not the employer-specific prerequisite, which the engine cannot check.
+    """
     contract = load_ccnl(_AGREEMENT)
     table = (
         ("22.68", "32.42"),
