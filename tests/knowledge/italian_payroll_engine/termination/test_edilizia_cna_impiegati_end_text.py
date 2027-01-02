@@ -19,7 +19,22 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+    WorkerCategory,
+)
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
@@ -39,6 +54,41 @@ def test_the_premium_is_a_month_at_the_anniversary() -> None:
 
     premium = [i.amount for i in month.pay_items if i.kind == "loyalty_premium_earning"]
     assert premium == [Decimal("2242.03")]
+
+
+def test_the_dismissal_premium_counts_the_last_day_of_service() -> None:
+    """Art. 65 p. 93: March through August are six whole months of service.
+
+    Level 5: (1,646.04 + 522.91 + 10.33 + 5 x 12.55) x 6/12 = 1,121.02
+    rounded to cents. One day less gives 2,242.03 x 5/12 = 934.18.
+    """
+    hired = date(2006, 3, 1)
+    for day, expected in ((30, "934.18"), (31, "1121.02")):
+        result = PayrollEngine.bundled().calculate_period(
+            PeriodInput(
+                run=PayrollRun.regular(2026, 8),
+                payment_date=date(2026, 8, 31),
+                employment=Employment(
+                    ccnl_id=_ID,
+                    level_code="5",
+                    category=_CLERK,
+                    contract_type=Permanent(),
+                    seniority=SeniorityFact.since(
+                        hired, SenioritySource.EMPLOYER_RECORDS
+                    ),
+                    employment_period=EmploymentPeriod(
+                        hired,
+                        date(2026, 8, day),
+                        TerminationCause.DISMISSAL,
+                        disciplinary_dismissal=False,
+                    ),
+                ),
+                employer=EmployerProfile(headcount=Headcount(20)),
+            ),
+        )
+        assert [
+            i.amount for i in result.pay_items if i.kind == "loyalty_premium_earning"
+        ] == [Decimal(expected)]
 
 
 @pytest.mark.parametrize(
