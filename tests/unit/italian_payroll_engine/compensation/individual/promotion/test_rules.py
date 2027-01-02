@@ -7,8 +7,14 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual.promotion.rules import (
+    _overlap,
     _promotion,
     absorb_promotion,
 )
@@ -53,6 +59,59 @@ def test_grade_change_needs_a_price_for_each_grade_on_the_move_day() -> None:
     )
     assert _promotion(_CCNL, automatic, None, _DAY) == (_PRIME, Decimal("69.07"))
     assert _promotion(_CCNL, level, _credit(_DAY, "D2"), _DAY) == (_DAY, Decimal(0))
+
+
+def test_grade_change_cannot_use_an_unpriced_destination() -> None:
+    """The known former grade is insufficient until the destination is priced."""
+    level = _CCNL.level_by_code("D1").model_copy(
+        update={
+            "base_salary": TimeSeries(
+                periods=(
+                    ValidityPeriod(
+                        valid_from=_PRIME,
+                        valid_until=_DAY,
+                        gap_kind=SalaryGapKind.UNKNOWN,
+                    ),
+                    ValidityPeriod(
+                        valid_from=_DAY, valid_until=None, value=Decimal("2022.94")
+                    ),
+                )
+            ),
+        }
+    )
+    assert _promotion(_CCNL, level, _credit(_PRIME, "D"), _DAY) is None
+    assert _promotion(_CCNL, level, _credit(_DAY, "D"), _DAY) == (
+        _DAY,
+        Decimal("69.07"),
+    )
+
+
+@pytest.mark.parametrize("day", [date.min, date(2020, 7, 1), date(2020, 7, 2)])
+def test_a_single_tranche_has_no_renewal_overlap(day: date) -> None:
+    """Neither the first day of a table nor the next introduces a second rate."""
+    assert _overlap(
+        _CCNL.level_by_code("D"), _CCNL.level_by_code("D1"), day
+    ) == Decimal(0)
+
+
+def test_an_automatic_passage_prices_ordinary_pay_on_the_former_grade() -> None:
+    """A D to D1 passage takes precedence over a recorded move from C."""
+    level = _CCNL.level_by_code("D").model_copy(
+        update={
+            "transition_to": "D1",
+            "transition_by": _DAY,
+        }
+    )
+    cash = IndividualElement("superminimo", Decimal(100), as_of=_PRIME)
+    assert absorb_promotion(
+        _CCNL,
+        level,
+        (cash,),
+        {cash.code: cash.monthly},
+        _DAY,
+        _credit(_DAY, "C"),
+        ordinary_pricing=lambda *_: pytest.fail("ordinary pay used the former grade"),
+    ) == {cash.code: Decimal("30.93")}
 
 
 def test_absorption_ignores_undated_and_other_current_elements() -> None:

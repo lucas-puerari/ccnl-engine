@@ -7,7 +7,11 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual.rules import (
     individual_element_decisions,
@@ -71,13 +75,24 @@ def test_award_uses_request_roles_before_building_the_allowance() -> None:
     assert individual_element_decisions(ctx) == decisions
 
 
-def test_a_renewal_and_a_move_on_the_same_day_are_two_distinct_rises() -> None:
-    """The table raises D1 by 10, and D to D1 pays 79.07 at the current rates."""
+@pytest.mark.parametrize(
+    ("personal", "duties", "personal_paid", "duties_paid"),
+    [("100", "20", "40.93", "0.00"), ("5", "100", "0.00", "25.93")],
+)
+def test_a_recorded_move_does_not_spend_the_same_renewal_twice(
+    personal: str, duties: str, personal_paid: str, duties_paid: str
+) -> None:
+    """The 79.07 move includes the D1 rise; ordinary spends 10 or only 5."""
     level = _CCNL.level_by_code("D1")
     raised = level.model_copy(
         update={
             "base_salary": TimeSeries(
                 periods=(
+                    ValidityPeriod(
+                        valid_from=date(2026, 2, 1),
+                        valid_until=_MARCH,
+                        gap_kind=SalaryGapKind.UNKNOWN,
+                    ),
                     ValidityPeriod(
                         valid_from=_MARCH, valid_until=_DAY, value=Decimal("2022.94")
                     ),
@@ -96,9 +111,11 @@ def test_a_renewal_and_a_move_on_the_same_day_are_two_distinct_rises() -> None:
         }
     )
     elements = (
-        IndividualElement("superminimo", Decimal(100), absorbable=True, as_of=_MARCH),
         IndividualElement(
-            "higher_duties_monthly", Decimal(20), as_of=_MARCH, extra_months=False
+            "superminimo", Decimal(personal), absorbable=True, as_of=_MARCH
+        ),
+        IndividualElement(
+            "higher_duties_monthly", Decimal(duties), as_of=_MARCH, extra_months=False
         ),
         IndividualElement("frozen_ria", Decimal(50)),
     )
@@ -111,8 +128,8 @@ def test_a_renewal_and_a_move_on_the_same_day_are_two_distinct_rises() -> None:
     settled, decisions = price_individual_elements(ccnl, "D1", elements, _DAY, fact)
     assert decisions is not None
     assert [decision.amount for decision in decisions] == [
-        Decimal("30.93"),
-        Decimal(0),
+        Decimal(personal_paid),
+        Decimal(duties_paid),
         Decimal(50),
     ]
     policy = ccnl.parameters.promotion_absorption
@@ -124,10 +141,13 @@ def test_a_renewal_and_a_move_on_the_same_day_are_two_distinct_rises() -> None:
     ]
     lines = settled.level_by_code("D1").fixed_allowances[-3:]
     assert [(line.code, line.monthly.value_at(_DAY)) for line in lines] == [
-        ("superminimo", Decimal("30.93")),
-        ("higher_duties_monthly", Decimal(0)),
+        ("superminimo", Decimal(personal_paid)),
+        ("higher_duties_monthly", Decimal(duties_paid)),
         ("frozen_ria", Decimal(50)),
     ]
+    assert Decimal(personal) + Decimal(duties) - sum(
+        (line.monthly.value_at(_DAY) for line in lines[:2]), Decimal(0)
+    ) == Decimal("79.07")
 
 
 def test_a_relative_clause_keeps_its_source_alongside_awards() -> None:
