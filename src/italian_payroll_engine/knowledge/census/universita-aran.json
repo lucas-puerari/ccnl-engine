@@ -1795,9 +1795,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1397.49]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1528.12]"
       ],
-      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
+      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted. The same 2008 art. 35(15) reading includes Ateneo after day ten in the paid bands."
     },
     {
       "id": "sickness_full_reduced_bands",
