@@ -10,7 +10,6 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.individual.step import rules as step_rules
 from italian_payroll_engine.compensation.individual.step.rules import (
     _pay_dates,
     _payable_span,
@@ -96,8 +95,8 @@ def test_the_steps_count_the_service_at_the_first_of_each_month(
     asked: list[tuple[object, ...]] = []
     steps = iter((3, 5))
 
-    def count(*args: object) -> int:
-        asked.append(args)
+    def count(*args: object, worker_category: WorkerCategory | None) -> int:
+        asked.append((*args, worker_category))
         return next(steps)
 
     monkeypatch.setattr(_RULES + "_resolve_seniority_count", count)
@@ -114,14 +113,15 @@ def test_the_steps_count_the_service_at_the_first_of_each_month(
         date(2026, 3, 31),
     )
     assert value == Decimal(20)
-    assert asked == [("table", "QD3", None, service) for service in counted]
+    assert asked == [("table", "QD3", None, service, None) for service in counted]
 
 
 @pytest.mark.parametrize(
     ("count", "relative", "whole"),
     [
         (None, "53.76", "109.61"),
-        (0, "0", "0"),
+        (0, "53.76", "109.61"),
+        (6, "53.76", "109.61"),
         (7, "0", "0"),
     ],
 )
@@ -130,7 +130,7 @@ def test_absorption_uses_only_steps_paid_by_the_selected_clock(
     relative: str,
     whole: str,
 ) -> None:
-    """The restart matures in March, but stated awards use their own clock and cap."""
+    """The restart matures in March with or without a stated award."""
     ccnl = load_ccnl("bancari-abi")
     clause = ccnl.parameters.relative_individual_absorption
     assert clause is not None
@@ -331,7 +331,8 @@ def test_a_stated_award_counts_only_the_steps_matured_after_it(
 
 
 @pytest.mark.parametrize(
-    ("stated", "with_request"), [(True, True), (True, False), (False, True)]
+    ("stated", "with_request"),
+    [(True, True), (True, False), (False, True), (False, False)],
 )
 def test_the_category_maximum_limits_the_payable_steps(
     *, stated: bool, with_request: bool
@@ -472,14 +473,11 @@ def test_the_step_pay_dates_are_the_first_of_each_month_then_the_run(
     assert list(_pay_dates(granted, day)) == dates
 
 
-def test_a_walk_that_stops_short_keeps_only_the_steps_it_saw(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Artificial: the real walk ends on the run, where the latest step is held."""
-    monkeypatch.setattr(step_rules, "_pay_dates", lambda *_: iter((_FEB,)))
-    assert (
-        paid_step_increase(
-            _abi(), "3A4", _fact(47), _FEB, _MAR, request=None, category=None
-        )
-        == 0
-    )
+def test_the_walk_prices_a_step_on_the_run_but_not_before_it() -> None:
+    """A 49.54 step first paid in March counts once, including on the run."""
+    ccnl, fact = _abi(), _fact(47)
+    days = (date(2026, 2, 28), _MAR, date(2026, 4, 1))
+    assert [
+        paid_step_increase(ccnl, "3A4", fact, _FEB, day, request=None, category=None)
+        for day in days
+    ] == [Decimal(0), Decimal("49.54"), Decimal("49.54")]

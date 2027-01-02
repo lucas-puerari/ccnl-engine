@@ -10,7 +10,10 @@ from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
 from italian_payroll_engine.seniority.clock.services import service_clocks
 from italian_payroll_engine.seniority.maturation.rules import next_january_months
-from italian_payroll_engine.seniority.promotion.policies import promotion_months
+from italian_payroll_engine.seniority.promotion.policies import (
+    award_months,
+    promotion_months,
+)
 from italian_payroll_engine.seniority.repricing.rules import earned_increment_span
 from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
@@ -22,6 +25,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.individual.inputs import IndividualElement
     from italian_payroll_engine.compensation.individual.step.models import (
         RelativeAbsorption,
     )
@@ -145,7 +149,9 @@ def _payable_span(
         service = fact.service_months_on(at.replace(day=1)) or 0
         standalone = max(0, service + (fact.step_months_adjustment or 0))
         if fact.earned is None:
-            return 0, _resolve_seniority_count(rules, level, None, standalone)
+            return 0, _resolve_seniority_count(
+                rules, level, None, standalone, worker_category=category
+            )
         return earned_increment_span(
             rules, level, fact.earned, fact.months, service, worker_category=category
         )
@@ -157,23 +163,84 @@ def _payable_span(
         return 0, 0
     months, adjusted = service_clocks(ccnl, request, category, at, level)
     at_change = months_before_change(rules.cadence_change, fact)
+    hired = getattr(request.employment_period, "started_on", None)
+    reset = promotion_months(rules, level, fact, hired, at)
     if fact.earned is not None and months is not None:
+        then, now = award_months(rules, level, fact, hired, months, reset)
         return earned_increment_span(
             rules,
             level,
             fact.earned,
-            fact.months,
-            months,
+            then,
+            now,
             worker_category=category,
             months_at_change=at_change,
         )
-    reset = promotion_months(
-        rules, level, fact, getattr(request.employment_period, "started_on", None), at
-    )
     clock = reset if reset is not None else adjusted if adjusted is not None else months
     return 0, _resolve_seniority_count(
         rules, level, None, clock, worker_category=category, months_at_change=at_change
     )
+
+
+def shared_step_absorption(
+    ccnl: CCNL,
+    level: str,
+    elements: tuple[IndividualElement, ...],
+    day: date,
+    seniority: SeniorityFact | None,
+    request: PeriodCalculationRequest | None,
+    category: WorkerCategory | None,
+) -> dict[str, Decimal]:
+    """Allocate each step once when a relative guarantee and personal pay coexist.
+
+    Returns:
+        The step absorption per participating element. Personal amounts use
+        the step first, then the guarantee takes up to the bare differential
+        from what is left. Without both types, the ordinary rules apply.
+    """
+    relative = ccnl.parameters.relative_individual_absorption
+    if relative is None or level != relative.level:
+        return {}
+    claims = _step_claims(elements, relative)
+    if not claims:
+        return {}
+    absorbed = dict.fromkeys(claims, Decimal(0))
+    first = min(start for start, _, _ in claims.values())
+    for paid_on, amount in paid_steps(
+        ccnl, level, seniority, first, day, request=request, category=category
+    ):
+        available = amount
+        for code, (start, monthly, limit) in claims.items():
+            # This monthly relative clause pays a step from the first of its month.
+            if paid_on.replace(day=1) <= start:
+                continue
+            take = min(available, limit, monthly - absorbed[code])
+            absorbed[code] += take
+            available -= take
+    return absorbed
+
+
+def _step_claims(
+    elements: tuple[IndividualElement, ...], relative: RelativeAbsorption
+) -> dict[str, tuple[date, Decimal, Decimal]]:
+    """Gather the dated balances that share steps with the guarantee.
+
+    Returns:
+        Grant date, balance and per-step cap by element code, in priority
+        order; empty when there is no pair to coordinate.
+    """
+    personal: dict[str, tuple[date, Decimal, Decimal]] = {}
+    guarantee = None
+    for element in elements:
+        if (start := element.as_of) is None:
+            continue
+        if element.steps_only:
+            personal[element.code] = (start, element.monthly, element.monthly)
+        elif element.code == relative.code and element.absorbable:
+            guarantee = (start, element.monthly, relative.bare_step_difference)
+    if not personal or guarantee is None:
+        return {}
+    return {**personal, relative.code: guarantee}
 
 
 def paid_step_increase(
@@ -192,12 +259,36 @@ def paid_step_increase(
         The full amounts of the new steps when first paid, or zero when none
         are paid. A later change of their rate does not revalue absorption.
     """
+    return sum(
+        (
+            amount
+            for _, amount in paid_steps(
+                ccnl, level, fact, granted, day, request=request, category=category
+            )
+        ),
+        Decimal(0),
+    )
+
+
+def paid_steps(
+    ccnl: CCNL,
+    level: str,
+    fact: SeniorityFact | None,
+    granted: date,
+    day: date,
+    *,
+    request: PeriodCalculationRequest | None,
+    category: WorkerCategory | None,
+) -> Iterator[tuple[date, Decimal]]:
+    """Walk the newly payable schedule slots.
+
+    Yields:
+        The first pay date and value of each newly payable step.
+    """
     if fact is None or day <= granted:
-        return Decimal(0)
+        return
     _, held = _payable_span(ccnl, level, fact, granted, request, category)
     _, latest = _payable_span(ccnl, level, fact, day, request, category)
-    if latest <= held:
-        return Decimal(0)
 
     def value(count: int, paid_on: date) -> Decimal:
         """Price the schedule through this slot.
@@ -215,15 +306,14 @@ def paid_step_increase(
             seniority_months=None,
         )
 
-    total = Decimal(0)
-    for paid_on in _pay_dates(granted, day):
+    dates = _pay_dates(granted, day)
+    while held < latest:
+        # The last date is the run itself, at which payable equals latest.
+        paid_on = next(dates)
         start, payable = _payable_span(ccnl, level, fact, paid_on, request, category)
-        if payable > held:
-            total += value(start + payable, paid_on) - value(start + held, paid_on)
-            held = payable
-        if held >= latest:
-            break
-    return total
+        for slot in range(start + held + 1, start + payable + 1):
+            yield paid_on, value(slot, paid_on) - value(slot - 1, paid_on)
+        held = max(held, payable)
 
 
 def _pay_dates(granted: date, day: date) -> Iterator[date]:

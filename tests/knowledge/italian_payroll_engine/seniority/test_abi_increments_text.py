@@ -11,7 +11,6 @@ import pytest
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import (
-    EarnedIncrements,
     EmploymentPeriod,
     SeniorityPromotion,
     WeeklyHours,
@@ -75,7 +74,7 @@ def test_part_time_service_counts_in_full_but_the_increment_is_prorated() -> Non
     assert result.period_gross == Decimal("1395.94")  # 2742.34/2 + 49.54/2
 
 
-@pytest.mark.parametrize(("level", "prior"), [("QD3", "QD2"), ("QD4", "QD3")])
+@pytest.mark.parametrize(("level", "prior"), [("QD3", "QD2"), ("QD4", "QD2")])
 def test_nomination_restarts_the_first_four_years(level: str, prior: str) -> None:
     """Art. 94 p. 227: after 47 months zero; after 48 months EUR 109.61."""
     fact = replace(
@@ -93,38 +92,4 @@ def test_nomination_restarts_the_first_four_years(level: str, prior: str) -> Non
     )
     assert amounts(before, "seniority") == []
     assert amounts(after, "seniority") == [Decimal("109.61")]
-    assert all(
-        any(
-            i.fact == "earned" and "SeniorityFact.earned" in i.message and i.blocks
-            for i in r.issues
-        )
-        for r in (before, after)
-    )
-
-
-@pytest.mark.parametrize("count", [None, 0, 3], ids=["missing", "zero", "three"])
-def test_nomination_requires_the_converted_award_even_if_zero(
-    count: int | None,
-) -> None:
-    """Art. 107(2)(b): the latter case adds three times 109.61 to 4396.88."""
-    fact = replace(
-        new_hire(2000),
-        months=315,
-        as_of=date(2026, 4, 1),
-        promotion=SeniorityPromotion(date(2026, 2, 1), "QD2"),
-        earned=None
-        if count is None
-        else EarnedIncrements(count, Decimal("109.61") * count),
-    )
-    result = commercio_run(
-        ccnl_id="bancari-abi",
-        level_code="QD3",
-        month=4,
-        employment_period=EmploymentPeriod(date(2000, 1, 1)),
-        seniority=fact,
-    )
-    issues = [i for i in result.issues if i.fact == "earned"]
-    assert all("SeniorityFact.earned" in i.message for i in issues)
-    assert bool(issues) is (count is None)
-    assert all(i.blocks and i.code == "missing_fact" for i in issues)
-    assert result.period_gross == Decimal("4725.71" if count == 3 else "4396.88")
+    assert all(not any(i.fact == "earned" for i in r.issues) for r in (before, after))

@@ -9,7 +9,6 @@ from italian_payroll_engine.seniority.freeze.rules import (
     freezes_of_hire,
     months_without_freeze,
 )
-from italian_payroll_engine.seniority.rules import _resolve_seniority_count
 
 if TYPE_CHECKING:
     from datetime import date
@@ -44,31 +43,33 @@ def promotion_months(
     cutoff = rules.promotion_restart_hired_after
     if cutoff is not None and (hired is None or hired <= cutoff):
         return None
-    start = fact.promotion.effective_on
+    nomination = fact.promotion
+    while nomination.from_level in rules.restart_on_promotion:
+        if nomination.earlier is None:
+            return None
+        nomination = nomination.earlier
+    start = nomination.effective_on
     months = (day.year - start.year) * 12 + day.month - start.month
-    if fact.promotion.from_level == level or months < 0:
+    if months < 0:
         return None
     freezes = freezes_of_hire(freezes_at(rules, level), months, day, hired)
     return months_without_freeze(months, freezes, start.replace(day=1), day)
 
 
-def converted_award_missing(
+def award_months(
     rules: SeniorityIncrements,
     level: str,
-    fact: SeniorityFact | None,
+    fact: SeniorityFact,
     hired: date | None,
-    day: date,
-) -> bool:
-    """Check that a restart does not silently discard a possible award.
+    service: int,
+    reset: int | None,
+) -> tuple[int, int]:
+    """Choose the clocks used to price steps after a stated award.
 
     Returns:
-        True when the conversion clause applies and the service on nomination
-        could already have earned an increment at the previous level.
+        The months at the award and on the run, measured on the nomination
+        clock when it restarts, otherwise on the original service clock.
     """
-    if not rules.convert_steps_on_restart or fact is None or fact.earned is not None:
-        return False
-    promotion = fact.promotion
-    if promotion is None or promotion_months(rules, level, fact, hired, day) is None:
-        return False
-    months = fact.service_months_on(promotion.effective_on) or 0
-    return _resolve_seniority_count(rules, promotion.from_level, None, months) > 0
+    if reset is None:
+        return fact.months, service
+    return promotion_months(rules, level, fact, hired, fact.as_of) or 0, reset

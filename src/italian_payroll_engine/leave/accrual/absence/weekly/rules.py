@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
 from collections import defaultdict
 from datetime import timedelta
 from decimal import Decimal
@@ -22,6 +23,7 @@ from italian_payroll_engine.event.facade import (
     SickLeaveEvent,
     SicknessEpisode,
     StudyPermitEvent,
+    WageSupportEvent,
     WorkInjuryEvent,
 )
 
@@ -107,6 +109,25 @@ def _absence_days(
     return set()
 
 
+def _support_days(
+    event: WageSupportEvent, hours: tuple[Decimal, ...], days_off: frozenset[date]
+) -> set[date]:
+    """Place an undated wage-support suspension only when it covers the month.
+
+    Returns:
+        The scheduled dates in the claim month, or none for partial support.
+    """
+    if event.hours != event.scheduled_hours:
+        return set()
+    first = event.event_date.replace(day=1)
+    last = first.replace(day=monthrange(first.year, first.month)[1])
+    return {
+        day
+        for day in _span(first, last)
+        if hours[day.weekday()] and day not in days_off
+    }
+
+
 def whole_days(
     events: Iterable[object], hours: tuple[Decimal, ...], days_off: frozenset[date]
 ) -> frozenset[date]:
@@ -124,6 +145,8 @@ def whole_days(
             whole.update(_taken_days(event, hours, days_off))
         elif isinstance(event, AbsenceEvent):
             whole.update(_absence_days(event, hours, days_off))
+        elif isinstance(event, WageSupportEvent):
+            whole.update(_support_days(event, hours, days_off))
         else:
             whole.update(_dated_days(event))
             for day, used in _hourly_leave(event):

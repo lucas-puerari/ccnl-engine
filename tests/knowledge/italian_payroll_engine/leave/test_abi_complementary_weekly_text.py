@@ -20,6 +20,7 @@ from italian_payroll_engine.events import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     SickLeaveEvent,
+    WageSupportEvent,
     WorkInjuryEvent,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -70,6 +71,40 @@ def test_weekly_credit() -> None:
     assert _credit(5) == Decimal("157.4")
     assert _credit(4, frozenset()) == Decimal("7.4")
     assert _credit(4, None) == Decimal("7.4")
+
+
+@pytest.mark.parametrize(
+    ("hours", "twelfths"),
+    [("157.49", "127.4"), ("157.50", "37.4")],
+    ids=["partial", "full"],
+)
+def test_wage_support_identifies_only_a_full_month_of_unworked_days(
+    hours: str, twelfths: str
+) -> None:
+    """April: 21 x 7.5 scheduled hours. Full support leaves March 30-31 worked.
+
+    Those days credit one week, so 7.4 + 2.5 x 12 = 37.4 twelfths.
+    A partial monthly claim locates no days: all four weeks remain (127.4).
+    """
+    result = commercio_run(
+        WageSupportEvent(
+            date(2026, 4, 1),
+            Decimal(hours),
+            Decimal("157.50"),
+            Decimal("2742.34"),
+            Decimal("13.38"),
+            Decimal(0),
+        ),
+        month=4,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        roles=_ROLE,
+    )
+    assert next(
+        b.accrued_twelfths
+        for b in result.closing_state.accrual.leave.balances
+        if b.bucket is LeaveBucket.ROL
+    ) == Decimal(twelfths)
 
 
 def test_week_end_absence_and_exit() -> None:

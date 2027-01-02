@@ -33,7 +33,12 @@ from italian_payroll_engine.compensation.entry.rules import (
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.inputs import (
+    EarnedIncrements,
+    SeniorityFact,
+    SenioritySource,
+)
+from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 from tests.unit.italian_payroll_engine.compensation.element.rules import test_chain
 
 _DAY = date(2026, 3, 1)
@@ -106,6 +111,55 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
         Decimal({"bonus": 25, "zero": 0, "apprentice": 20}[mode]),
         None,
     )
+
+
+@pytest.mark.parametrize(
+    ("hire", "fact_on", "months", "day", "paid"),
+    [
+        (date(2000, 1, 1), date(2026, 2, 1), 83, date(2026, 2, 1), "80"),
+        (date(2000, 1, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
+        (date(2000, 1, 1), _DAY, 84, _DAY, "80"),
+        (date(2000, 1, 1), _DAY, 84, date(2029, 2, 1), "80"),
+        (date(2000, 1, 1), _DAY, 84, date(2029, 3, 1), "189.61"),
+        (date(1995, 7, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
+        (date(1995, 7, 2), date(2026, 2, 1), 46, _DAY, "189.61"),
+    ],
+)
+def test_stated_pay_uses_the_nomination_clock_only_for_new_steps(
+    hire: date, fact_on: date, months: int, day: date, paid: str
+) -> None:
+    """The EUR 80 award stays, and each later nomination step adds 109.61."""
+    ccnl = load_ccnl("bancari-abi")
+    fact = SeniorityFact(
+        months,
+        fact_on,
+        SenioritySource.PAYSLIP,
+        earned=EarnedIncrements(1, Decimal(80)),
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+    )
+    service = ChainSeniority(
+        months=fact.months_at(day),
+        increment_months=None,
+        level_started_on=None,
+        fact=fact,
+        career_months=None,
+    )
+    worker = ChainWorker(
+        roles=frozenset(),
+        category=None,
+        hired_on=hire,
+        weekly_hours=None,
+        full_time_weekly_hours=None,
+    )
+    chain, _ = _resolve_chain(
+        ccnl,
+        ccnl.level_by_code("QD3"),
+        Permanent(),
+        day,
+        worker=worker,
+        service=service,
+    )
+    assert chain.seniority == Decimal(paid)
 
 
 def _entry_rule() -> EntryPay:

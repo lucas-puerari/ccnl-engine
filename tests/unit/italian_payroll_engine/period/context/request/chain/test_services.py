@@ -333,23 +333,36 @@ def _base(ccnl_id: str, level: str) -> Decimal:
 
 
 def test_the_level_left_by_a_promotion_keeps_its_full_cadence() -> None:
-    """Bancari QD3, 120 months: 48 then 36 and 36 are three increments.
+    """120 months pay three QD2 steps; only the move to QD3 resets them."""
+    ctx = _context(
+        "bancari-abi",
+        "QD3",
+        employment_period=EmploymentPeriod(date(2016, 3, 1)),
+        seniority=_seniority(
+            120, promotion=SeniorityPromotion(date(2026, 3, 16), "QD2")
+        ),
+    )
+    (_, before), (_, after) = ctx.month_chains.stretches
+    assert (before.seniority, after.seniority) == (Decimal("148.62"), Decimal(0))
 
-    The move to QD4 restarts the cadence of QD4 alone.
-    """
+
+def test_qd4_inherits_the_qd3_clock_in_a_split_month() -> None:
+    """A 2022 QD3 nomination earns 109.61 on either side of the QD4 move."""
     ctx = _context(
         "bancari-abi",
         "QD4",
         employment_period=EmploymentPeriod(date(2016, 3, 1)),
         seniority=_seniority(
-            120, promotion=SeniorityPromotion(date(2026, 3, 16), "QD3")
+            120,
+            promotion=SeniorityPromotion(
+                date(2026, 3, 16),
+                "QD3",
+                earlier=SeniorityPromotion(date(2022, 3, 1), "QD2"),
+            ),
         ),
     )
     (_, before), (_, after) = ctx.month_chains.stretches
-    assert (before.seniority, after.seniority) == (
-        3 * _amount("bancari-abi", "QD3"),
-        Decimal(0),
-    )
+    assert (before.seniority, after.seniority) == (Decimal("109.61"),) * 2
 
 
 def test_the_ratei_of_a_capped_apprentice_are_paid_at_the_capped_pay() -> None:

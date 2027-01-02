@@ -32,7 +32,9 @@ from italian_payroll_engine.inputs import (
     SeniorityPromotion,
     WorkerCategory,
 )
+from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
@@ -353,6 +355,99 @@ def test_steps_only_pay_reads_the_request_clock_and_category(
     )
     line = changed.level_by_code("QD3").fixed_allowances[-1]
     assert line.monthly.value_at(_MAR) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("personal", "from_month", "paid"),
+    [
+        ("207.61", 2, "97.93"),
+        ("100", 2, "88.32"),
+        ("109.60", 2, "97.92"),
+        ("109.61", 2, "97.93"),
+        ("55.85", 2, "44.17"),
+        ("55.86", 2, "44.18"),
+        ("207.61", 3, "44.17"),
+    ],
+)
+def test_a_qd3_step_is_shared_only_up_to_its_value(
+    personal: str, from_month: int, paid: str
+) -> None:
+    """The guarantee absorbs 2.07 plus at most the unspent part of 109.61."""
+    ccnl = _abi()
+    elements = (
+        IndividualElement("protected", Decimal(10)),
+        IndividualElement("protected_dated", Decimal(12), as_of=_FEB),
+        IndividualElement("ex_intesa_2007", Decimal(100), absorbable=True, as_of=_FEB),
+        IndividualElement(
+            "own", Decimal(personal), as_of=date(2026, from_month, 1), steps_only=True
+        ),
+    )
+    request = replace(_QD3_REQUEST, individual_elements=elements)
+    changed = with_individual_elements(
+        ccnl, "QD3", elements, _MAR, _RESTARTED, request=request
+    )
+    level = changed.level_by_code("QD3")
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    personal_left = max(
+        Decimal(0), Decimal(personal) - (Decimal("109.61") if from_month == 2 else 0)
+    )
+    assert tuple(
+        line.monthly.value_at(_MAR) for line in level.fixed_allowances[-2:]
+    ) == (Decimal(paid), personal_left)
+    assert tuple(decision.amount for decision in individual_element_decisions(ctx)) == (
+        Decimal(10),
+        Decimal(12),
+        Decimal(paid),
+        personal_left,
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "category", "paid"),
+    [
+        (date(2029, 2, 1), None, ("197.93", "10.39")),
+        (date(2029, 3, 1), None, ("144.17", "0")),
+        (date(2029, 3, 1), WorkerCategory.OPERAIO, ("197.93", "120")),
+    ],
+)
+def test_only_the_unused_part_of_each_step_can_reduce_the_guarantee(
+    day: date, category: WorkerCategory | None, paid: tuple[str, str]
+) -> None:
+    """The second 109.61 step clears 10.39 then absorbs 53.76, not 99.22."""
+    elements = (
+        IndividualElement("ex_intesa_2007", Decimal(200), absorbable=True, as_of=_FEB),
+        IndividualElement("own", Decimal(120), as_of=_FEB, steps_only=True),
+    )
+    level = with_individual_elements(
+        _abi(),
+        "QD3",
+        elements,
+        day,
+        _RESTARTED,
+        request=_QD3_REQUEST,
+        category=category,
+    ).level_by_code("QD3")
+    assert tuple(
+        line.monthly.value_at(day) for line in level.fixed_allowances[-2:]
+    ) == (Decimal(paid[0]), Decimal(paid[1]))
+
+
+def test_a_balance_stated_midmonth_cannot_absorb_the_step_already_paid() -> None:
+    """The March 1 step reduces the February guarantee, not a March 15 award."""
+    ccnl = load_ccnl("bancari-abi")
+    day = date(2026, 3, 31)
+    elements = (
+        IndividualElement("ex_intesa_2007", Decimal(100), absorbable=True, as_of=_FEB),
+        IndividualElement(
+            "own", Decimal(200), as_of=date(2026, 3, 15), steps_only=True
+        ),
+    )
+    level = with_individual_elements(
+        ccnl, "QD3", elements, day, _RESTARTED, request=_QD3_REQUEST
+    ).level_by_code("QD3")
+    assert tuple(
+        line.monthly.value_at(day) for line in level.fixed_allowances[-2:]
+    ) == (Decimal("44.17"), Decimal(200))
 
 
 @pytest.mark.parametrize(

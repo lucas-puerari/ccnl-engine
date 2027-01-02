@@ -23,6 +23,7 @@ from italian_payroll_engine.events import (
     SicknessEpisode,
     StudyPermitEvent,
     StudyPermitKind,
+    WageSupportEvent,
     WorkInjuryEvent,
 )
 from italian_payroll_engine.leave.accrual.absence.weekly.rules import whole_days
@@ -33,6 +34,48 @@ _THURSDAY = date(2026, 4, 2)
 _FRIDAY = date(2026, 4, 3)
 _EASTER_MONDAY = date(2026, 4, 6)
 _TUESDAY = date(2026, 4, 7)
+
+
+@pytest.mark.parametrize("covered", ["167.99", "168"])
+def test_only_full_month_support_identifies_unworked_days(covered: str) -> None:
+    """April has 22 weekdays less Easter Monday: 21 x 8 = 168 hours."""
+    event = WageSupportEvent(
+        _THURSDAY,
+        Decimal(covered),
+        Decimal(168),
+        Decimal(2000),
+        Decimal(12),
+        Decimal(0),
+    )
+    expected = frozenset(
+        date(2026, 4, day)
+        for day in (
+            1,
+            2,
+            3,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            20,
+            21,
+            22,
+            23,
+            24,
+            27,
+            28,
+            29,
+            30,
+        )
+    )
+    assert whole_days((event,), _WEEK, frozenset({_EASTER_MONDAY})) == (
+        expected if covered == "168" else frozenset()
+    )
 
 
 def test_ferie_starts_on_its_date_and_skips_days_not_worked() -> None:

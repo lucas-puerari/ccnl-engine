@@ -28,6 +28,7 @@ from italian_payroll_engine.compensation.individual.inputs import FEATURE
 from italian_payroll_engine.compensation.individual.step.rules import (
     paid_step_increase,
     relative_reduction,
+    shared_step_absorption,
     step_increase,
 )
 from italian_payroll_engine.compensation.models import Allowance
@@ -141,9 +142,19 @@ def with_individual_elements(
         )
         for e in elements
     )
+    shared = shared_step_absorption(
+        ccnl, worker.code, elements, day, seniority, request, category
+    )
     amounts = {
         e.code: _amount_on(
-            ccnl, e, worker, day, seniority, request=request, category=category
+            ccnl,
+            e,
+            worker,
+            day,
+            seniority,
+            request=request,
+            category=category,
+            shared=shared.get(e.code),
         )[0]
         for e in elements
     }
@@ -163,6 +174,7 @@ def _amount_on(
     *,
     request: PeriodCalculationRequest | None = None,
     category: WorkerCategory | None = None,
+    shared: Decimal | None = None,
 ) -> tuple[Decimal, RelativeAbsorption | None]:
     """Value individual pay under the relative or ordinary absorption rule.
 
@@ -173,14 +185,18 @@ def _amount_on(
     if element.as_of is None:
         return element.monthly, None
     if element.steps_only:
-        steps = paid_step_increase(
-            ccnl,
-            level.code,
-            seniority,
-            element.as_of,
-            day,
-            request=request,
-            category=category,
+        steps = (
+            shared
+            if shared is not None
+            else paid_step_increase(
+                ccnl,
+                level.code,
+                seniority,
+                element.as_of,
+                day,
+                request=request,
+                category=category,
+            )
         )
         return monthly_on(element, level, day, steps=steps), None
     if not element.absorbable:
@@ -192,13 +208,13 @@ def _amount_on(
         absorbed = relative_reduction(
             ccnl,
             relative,
-            seniority,
+            seniority if shared is None else None,
             element.as_of,
             day,
             request=request,
             category=category,
         )
-        return max(_ZERO, element.monthly - absorbed), relative
+        return max(_ZERO, element.monthly - absorbed - (shared or _ZERO)), relative
     return monthly_on(
         element,
         level,
@@ -390,6 +406,15 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     day = contract.tctx.pay
     ccnl = contract.ccnl
     ruleset = ccnl.ruleset
+    shared = shared_step_absorption(
+        ccnl,
+        contract.level.code,
+        elements,
+        day,
+        ctx.request.seniority,
+        ctx.request,
+        ctx.worker_category,
+    )
     decisions = []
     for element in elements:
         paid, relative = _amount_on(
@@ -400,6 +425,7 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
             ctx.request.seniority,
             request=ctx.request,
             category=ctx.worker_category,
+            shared=shared.get(element.code),
         )
         absorbed = paid < element.monthly
         inputs: dict[str, Decimal | str] = {
