@@ -1713,9 +1713,11 @@
       "calculation": "sickness daily integration",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
+        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_assiv_net_text.py::test_the_sickness_keeps_the_normal_net[3-1439.51-1439.51]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_assiv_net_text.py::test_the_sickness_keeps_the_normal_net[4-1309.62-1313.56]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "remediation": "Recheck Art. 124 (PDF p. 82). DECLARED READING: the normal net is measured with the contributions of the ill month, where the top-up of the employer has no minimum base (INPS circ. 6/2026, par. 1): at level 4, below the minimum, it is 3.94 more than the month worked.",
       "origin": "text",
       "links": {
         "limitations": [],
