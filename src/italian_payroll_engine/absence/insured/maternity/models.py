@@ -181,9 +181,6 @@ class MaternityRules(BaseModel):
         if self.integration_categories and self.integration_rate is None:
             msg = "the categories of a maternity top-up require its rate"
             raise ValueError(msg)
-        if self.longest_absence_after_birth and self.integration_rate is None:
-            msg = "the longest absence of a maternity top-up requires its rate"
-            raise ValueError(msg)
         following = (self.next_integration_days, self.next_integration_months)
         lasts = sum(length is not None for length in following)
         if lasts != (self.next_integration_rate is not None):
@@ -205,5 +202,12 @@ class MaternityRules(BaseModel):
         others = (self.paternity_holiday, self.parental_holiday)
         if any(h is not None and h.categories for h in others):
             msg = "only the holiday of the compulsory leave goes by category"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_longest_absence(self) -> Self:
+        if self.longest_absence_after_birth and self.integration_rate is None:
+            msg = "the longest absence of a maternity top-up requires its rate"
             raise ValueError(msg)
         return self
