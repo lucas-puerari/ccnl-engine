@@ -34,4 +34,4 @@ Dopo aver modificato i dati, esegui `uv run python scripts/knowledge/manifest/bu
 
 ## Lettura dei dati { #reading-data }
 
-I loader e i lettori di `italian_payroll_engine.bundle` passano dal manifesto tramite `italian_payroll_engine.bundle.loaders`: non leggono percorsi assenti dal manifesto. Il wheel contiene ogni risorsa compressa sotto lo stesso percorso con estensione `.gz`. I loader validano il JSON con gli schemi pydantic del motore. Né il motore né i loader ricalcolano o memorizzano i dati da soli.
+I loader e i lettori di `italian_payroll_engine.bundle` passano dal manifesto tramite `italian_payroll_engine.bundle.loaders`: non leggono percorsi assenti dal manifesto. Il wheel contiene ogni risorsa compressa sotto lo stesso percorso con estensione `.gz`. I loader validano il JSON con gli schemi pydantic del motore. Il motore legge questi file e non li modifica.
