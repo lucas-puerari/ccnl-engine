@@ -287,7 +287,8 @@ def test_a_day_of_the_police_is_a_thirtieth() -> None:
     """D.P.R. 737/1981 art. 4, "trentesimi di una mensilità": five days.
 
     1,801.53 / 30 x 5 = 300.26 of stipend and 617.52 / 30 x 5 = 102.92 of
-    pensionable allowance are 403.18.  The police have no clause on a day without pay, so the leave has the notice.
+    pensionable allowance are 403.18.  The police have no clause on a day
+    without pay, so the leave has the notice.
     """
     leave = ExtraordinaryLeaveEvent(
         _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("2419.05")
