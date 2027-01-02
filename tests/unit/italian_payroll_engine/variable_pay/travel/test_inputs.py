@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import FuelMileage
 from italian_payroll_engine.variable_pay.travel.inputs import (
     DocumentedRefund,
     TravelAllowanceEvent,
@@ -15,6 +16,7 @@ from italian_payroll_engine.variable_pay.travel.inputs import (
 _D = Decimal
 _DAY = date(2026, 3, 10)
 _REFUND = DocumentedRefund("expense", _D(10), _D(5))
+_FUEL = FuelMileage(fuel_price=_D("1.8"), tolls=_D(6), exempt_limit=_D(50))
 
 
 @pytest.mark.parametrize(
@@ -27,6 +29,10 @@ _REFUND = DocumentedRefund("expense", _D(10), _D(5))
         ({"mileage_reimbursement": _D(0)}, "mileage_reimbursement"),
         ({"daily_amount": _D(1), "mileage_reimbursement": _D(1)}, "daily_amount"),
         ({"documented_refund": _REFUND, "daily_amount": _D(1)}, "documented_refund"),
+        ({"trasfertista": True}, "trasfertista"),
+        ({"fuel_mileage": _FUEL, "distance_km": _D(10), "days": 2}, "fuel_mileage"),
+        ({"fuel_mileage": _FUEL}, "distance_km"),
+        ({"fuel_mileage": _FUEL, "distance_km": _D(0)}, "distance_km"),
         ({"host_province": "invalid"}, "host_province"),
         ({"hours_away": _D(-1)}, "hours_away"),
         ({"hours_away": _D(25)}, "hours_away"),
