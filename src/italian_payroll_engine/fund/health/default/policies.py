@@ -4,7 +4,8 @@ A fund with an elemento distinto, or one way of a group, is a choice the
 employer states (``EmployerProfile.contractual_funds``): left unstated, it
 is a missing fact.  A fund ``default_paid`` is posted when the employer
 states no funds, with a notice that does not block the run, and only when
-named once the employer states them.  A fund ``on_statement``, whose
+named once the employer states them: unnamed, it owes the elemento distinto
+it may have (Farmacie art. 49).  A fund ``on_statement``, whose
 measure the CCNL leaves to other agreements (Commercio art. 259, with the rate
 in ``EmployerProfile.fund_rates``) or whose
 payment a worker may refuse (Turismo art. 249), is posted only when named,
@@ -70,12 +71,17 @@ def by_default(funds: _Funds, stated: frozenset[str] | None) -> _Funds:
 
     Returns:
         ``funds`` without those ``on_statement`` when the employer states
-        none; else without the funds of either kind it does not name.
+        none; else without the funds of either kind it does not name, but for
+        one that owes an element in its place.
     """
     if stated is None:
         return tuple(f for f in funds if not f.on_statement)
     return tuple(
-        f for f in funds if f.code in stated or not (f.default_paid or f.on_statement)
+        f
+        for f in funds
+        if f.code in stated
+        or f.alternative is not None
+        or not (f.default_paid or f.on_statement)
     )
 
 

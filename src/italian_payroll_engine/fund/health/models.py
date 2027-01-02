@@ -145,7 +145,8 @@ class ContractualFund(FundScope):
             for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
-            (Sanedil: unless the Cassa Edile collects it).
+            (Sanedil: unless the Cassa Edile collects it).  The ``alternative`` of
+            such a fund is owed once the employer states funds without it.
         on_statement: Whether only naming it posts the fund (Commercio art. 259).
         regular_only: Whether only a regular payroll can post the fund, even
             when other runs have the same competence month.
@@ -251,12 +252,15 @@ class ContractualFund(FundScope):
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        choice = bool(self.alternative or self.alternative_in or self.group)
+        shared = bool(self.alternative_in or self.group)
+        element = self.alternative is not None
         yearly, months = self.charged_yearly, self.charged_in_months
         whole_first = self.first_year_whole_from is not None
-        by_default = self.default_paid or self.on_statement
         refused = {
-            "a fund paid by default has no alternative or group": by_default and choice,
+            "a fund paid by default has no alternative_in or group": self.default_paid
+            and shared,
+            "a fund on_statement has no alternative or group": self.on_statement
+            and (shared or element),
             "a fund without a measure is posted on_statement": self.employer is None
             and not self.on_statement,
             "state charged_in_month or charged_in_months": bool(months)

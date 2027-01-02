@@ -61,7 +61,11 @@ def _ctx(
 
 
 def _fund(
-    fee: EnrolmentFee | None = _FEE, code: str = "quas", *, choice: bool = False
+    fee: EnrolmentFee | None = _FEE,
+    code: str = "quas",
+    *,
+    choice: bool = False,
+    default: bool = False,
 ) -> ContractualFund:
     return SimpleNamespace(  # type: ignore[return-value]
         enrolment_fee=fee,
@@ -69,6 +73,7 @@ def _fund(
         alternative=object() if choice else None,
         alternative_in=None,
         group=None,
+        default_paid=default,
     )
 
 
@@ -254,3 +259,16 @@ def test_a_fund_the_employer_does_not_pay_is_not_told(
     notices = first_enrolment_notice(funds, _ctx(pays=pays))
     assert len(notices) == told
     assert all("a fee, quas (340.00 EUR), at" in n.message for n in notices)
+
+
+@pytest.mark.parametrize(
+    ("pays", "told"),
+    [(None, 1), (frozenset(), 0), (frozenset({"quas"}), 1)],
+    ids=["unstated", "none", "named"],
+)
+def test_a_fund_paid_by_default_charges_its_fee_when_nothing_is_stated(
+    pays: frozenset[str] | None, told: int
+) -> None:
+    """With an element in its place, it is unpaid only for who leaves it out."""
+    fund = _fund(_FIRST, choice=True, default=True)
+    assert len(first_enrolment_notice((fund,), _ctx(pays=pays))) == told

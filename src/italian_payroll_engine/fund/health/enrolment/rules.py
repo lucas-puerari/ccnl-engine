@@ -32,7 +32,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.fund.health.alternative.rules import a_choice
+from italian_payroll_engine.fund.health.alternative.rules import paid_codes
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -80,10 +80,10 @@ def paid_by_employer(fund: ContractualFund, ctx: RunContext) -> bool:
     """Whether the employer pays ``fund``, and so its fee.
 
     Returns:
-        True for a fund the employer names, or with nothing in its place.
+        True for a fund the employer names, or with nothing in its place, or
+        paid by default when it names none.
     """
-    named = ctx.request.employer.contractual_funds or ()
-    return fund.code in named or not a_choice(fund)
+    return fund.code in paid_codes((fund,), ctx.request.employer.contractual_funds)
 
 
 def _hired(ctx: RunContext) -> date | None:

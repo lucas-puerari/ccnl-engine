@@ -29,9 +29,10 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
 from italian_payroll_engine.fund.health.alternative.pay.rules import element_pay
 from italian_payroll_engine.fund.health.alternative.rules import (
-    a_choice,
     element_holder,
     one_per_group,
+    paid_codes,
+    unstated,
 )
 from italian_payroll_engine.fund.health.coverage.rules import covers_worker
 from italian_payroll_engine.fund.health.default.policies import (
@@ -111,10 +112,10 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
     stated = ctx.request.employer.contractual_funds
     funds = by_default(one_per_group(covered, stated), stated)
     funds, unrated = with_stated_rates(funds, ctx.request.employer)
-    chosen = tuple(f for f in funds if a_choice(f))
-    if stated is None and chosen:
-        owed = tuple(f for f in funds if not a_choice(f))
-        posted = _post(ctx, owed, frozenset(f.code for f in owed))
+    paid = paid_codes(funds, stated)
+    if chosen := unstated(funds, stated):
+        owed = tuple(f for f in funds if f.code in paid)
+        posted = _post(ctx, owed, paid)
         outcome = FundOutcome(
             elements=posted.elements,
             settlement=posted.settlement,
@@ -123,9 +124,6 @@ def contractual_funds(ctx: RunContext, *, unpaid_leave: bool = False) -> FundOut
             issues=(unknown_issue(chosen),),
         )
     else:
-        paid = frozenset(stated or ()) | frozenset(
-            f.code for f in funds if not a_choice(f)
-        )
         outcome = with_opt_ins(ctx, funds, paid, _post)
     notice = (
         *fund_notices(ctx, funds, stated, outcome.settlement.items),
