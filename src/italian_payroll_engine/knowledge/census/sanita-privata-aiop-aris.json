@@ -339,6 +339,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
       ],
       "remediation": "Text 104 column D EUR 1467.45 matches bundle; test exercises both 2020 and 2026."
@@ -509,6 +510,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
       ],
       "remediation": "Text EUR 1803.61 matches bundle and test."
@@ -594,6 +596,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
       ],
       "remediation": "Text EUR 1953.87 matches bundle and test."
@@ -679,6 +682,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
       ],
       "remediation": "Text EUR 2101.08 matches bundle and test."
@@ -798,6 +802,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E2]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
       ],
       "remediation": "Text EUR 3554.39 matches bundle and test."
@@ -2553,7 +2558,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
-        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_three_shift_rotation_pays_each_day_of_service[auxiliary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_three_shift_rotation_pays_each_day_of_service[health-technical]"
       ],
       "remediation": "4.50 x 20 days=90 for both eligible role groups. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },

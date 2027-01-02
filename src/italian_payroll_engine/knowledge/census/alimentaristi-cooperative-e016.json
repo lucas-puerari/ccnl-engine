@@ -398,9 +398,11 @@
       "calculation": "src/italian_payroll_engine: cadre_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1A-120.00]",
         "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1-90.00]",
-        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_the_level_alone_does_not_pay_it"
+        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_a_quadro_of_level_1a_or_1_is_paid_the_allowance[1A-120.00]",
+        "tests/integration/italian_payroll_engine/compensation/test_e016_quadri.py::test_the_level_alone_does_not_pay_it",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_cooperatives_quadri_text.py::test_the_allowance_of_a_quadro[1A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_cooperatives_quadri_text.py::test_the_allowance_of_a_quadro[1]"
       ],
       "remediation": "None: collected E016 payroll nodes cover both quoted amounts and absence of quadro qualification."
     },
