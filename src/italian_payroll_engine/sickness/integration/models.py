@@ -142,6 +142,9 @@ class SicknessRules(BaseModel):
         net_basis: The rates are of the net daily pay (Commercio Art. 187):
             the INPS share, free of contributions, is grossed up by the
             worker's INPS rate before the company tops it up.
+        net_worked_month: The net target is the pay of the ordinary worked month,
+            including contributions on its statutory minimum. This is stronger
+            than using ``net_basis`` to gross up the insurer's daily indemnity.
         counted_indemnity: The part of the INPS share set against the target.
         apprentices_excluded: The company owes apprentices no integration
             and no carenza (Commercio Art. 187: "né agli apprendisti").
@@ -279,6 +282,7 @@ class SicknessRules(BaseModel):
     single_episode_comporto_provenance: RuleProvenance | None = None
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
+    net_worked_month: bool = False
     counted_indemnity: CountedIndemnity = CountedIndemnity.WHOLE
     apprentices_excluded: bool = False
     hospital_employer_share: Decimal | None = Field(default=None, gt=0, le=1)

@@ -27,6 +27,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.reference.minimum.rules import (
+        NetPayReference,
+    )
     from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 _PAID_KINDS = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
@@ -37,6 +40,9 @@ def _grossed(
     rules: SickPayRules,
     terms: SicknessTerms,
     counted: Decimal = Decimal(1),
+    *,
+    reference: NetPayReference | None = None,
+    target_delta: Decimal = _ZERO,
 ) -> Decimal:
     """Return the INPS share as gross pay, for a CCNL of the net daily pay.
 
@@ -47,9 +53,12 @@ def _grossed(
     Returns:
         The counted share on the gross basis, grossed up on the net one.
     """
+    share *= counted
     if not rules.ccnl.net_basis:
-        return money(share * counted)
-    return money(share * counted / (1 - terms.employee_rate))
+        return money(share)
+    if reference is not None and share > _ZERO:
+        return reference.grossed(share, terms.employee_rate, target_delta)
+    return money(share / (1 - terms.employee_rate))
 
 
 def _segment_pay(
@@ -64,6 +73,7 @@ def _segment_pay(
     insurer_quota: Decimal | None = None,
     adjustment: Decimal = _ZERO,
     rounding: Decimal = _ZERO,
+    reference: NetPayReference | None = None,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
@@ -105,7 +115,17 @@ def _segment_pay(
     own = share_integration(segment, rules[0], base, share)
     if own is not None:
         return advanced, own, _ZERO
-    insurer = share if gross else _grossed(share, *rules, counted)
+    insurer = (
+        share
+        if gross
+        else _grossed(
+            share,
+            *rules,
+            counted,
+            reference=reference,
+            target_delta=worker - base,
+        )
+    )
     reduced = reduced_integration(segment, rules[0].ccnl, base, insurer)
     if reduced is not None:
         return advanced, reduced, _ZERO

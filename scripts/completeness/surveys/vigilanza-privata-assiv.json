@@ -712,7 +712,7 @@
       "clause": "Art. 124",
       "text": 4,
       "page": 83,
-      "quote": "Il lavoratore assente per malattia regolarmente riconosciuta ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni, comprensiva dell’indennità di malattia a carico dell’INPS",
+      "quote": "ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni, comprensiva dell’indennità di malattia a carico dell’INPS",
       "requirement_ids": [
         "sickness_net_180_days"
       ]

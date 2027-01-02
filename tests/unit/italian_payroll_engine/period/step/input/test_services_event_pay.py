@@ -20,6 +20,7 @@ from italian_payroll_engine.events import (
     OvertimeEvent,
     PaternityLeaveEvent,
     PresenceWorkEvent,
+    SicknessEpisode,
     StandbyEvent,
     StandbyKind,
     TravelAllowanceEvent,
@@ -68,6 +69,41 @@ def _context(
         **facts,  # type: ignore[arg-type]
     )
     return build_context(request, bundled_repository(), bundled_policies())
+
+
+def test_the_worked_minimum_is_used_once_across_two_sickness_episodes() -> None:
+    """For ordinary net 1,313.72, each advance of 56.20 replaces contributory pay.
+
+    First: 1,393.43 less 135.91 (base 1,393) plus 56.20 = 1,313.72.
+    Second: 1,331.18 less 129.86 plus two advances = 1,313.72.
+    Each pair of indemnified days would pay 112.39; the gross offsets are
+    67.71, then 62.25, because the minimum is not applied a second time.
+    """
+    first, second = (
+        SicknessEpisode(name, date(2026, 3, start), date(2026, 3, end))
+        for name, start, end in (("one", 2, 6), ("two", 9, 13))
+    )
+    hired = date(2020, 1, 1)
+    ctx = _context(
+        first,
+        "vigilanza-privata-assiv",
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(60)),
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    totals, items, _ = variable_events(
+        replace(ctx, request=replace(ctx.request, events=(first, second)))
+    )
+    assert totals.inps_base == Decimal("-129.96")
+    assert [i.amount for i in items if i.item_id.endswith("_intg")] == [
+        Decimal("44.68"),
+        Decimal("50.14"),
+    ]
+    assert [i.amount for i in items if i.item_id.endswith("_inps")] == [
+        Decimal("56.20"),
+        Decimal("56.20"),
+    ]
 
 
 def test_a_trip_uses_the_stated_allowance_and_the_statutory_exemption() -> None:

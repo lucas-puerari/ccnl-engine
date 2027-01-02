@@ -202,6 +202,7 @@ def episode_pay(
         else sum(ordinary, _ZERO) + sum(adjustments, _ZERO)
     )
     historical = historical_gross(episode, terms)
+    reference = terms.net_reference if historical is None else None
     parts = zip(segments, units, bases, ordinary, adjustments, strict=True)
     for segment, unit, usual, base, adjustment in parts:
         paid = _segment_pay(
@@ -218,6 +219,7 @@ def episode_pay(
             counted=counted_part,
             insurer_quota=usual,
             adjustment=adjustment,
+            reference=reference,
             rounding=rounding_of(
                 advance, episode.episode_id, segment, inps_base, terms, unit
             ),
@@ -235,6 +237,10 @@ def episode_pay(
         paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
         paid = _without_accessory(paid, segment, episode, rules, quota, chain, unit)
         paid = site_allowance_pay(paid, segment, chain, rules.ccnl, quota.divisor)
+        reference = reference and reference.advance(
+            paid[1] + paid[2] - base - adjustment,
+            insured=segment.inps_rate > _ZERO,
+        )
         unpaid += unit if paid == (_ZERO, _ZERO, _ZERO) else _ZERO
         ratei += ratei_of(segment, inps_base, terms, paid[1], ratei_part)
         inps, integration, carenza = (

@@ -277,6 +277,7 @@ def _dated_context(
             employed=span,
             history=terms.history,
             counted=terms.counted,
+            net_reference=terms.net_reference,
         ),
         insured=replace(of_days.insured, employed=span),
     )

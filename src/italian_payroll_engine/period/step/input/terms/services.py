@@ -9,15 +9,19 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.compensation.polling_duty.rules import polling_duty_terms
 from italian_payroll_engine.compensation.sunday_holiday.services import sunday_holiday
+from italian_payroll_engine.contribution.minimum_base.services import run_minimum_base
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation.stretch.services import (
     DayTerms,
     StretchTerms,
 )
+from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.period.context.agreement.category.services import (
     with_premiums,
 )
 from italian_payroll_engine.period.context.agreement.services import load_contract
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.pay.reference.minimum.rules import NetPayReference
 from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
@@ -37,11 +41,13 @@ from italian_payroll_engine.working_time.supplement.models import HourlyBaseMeth
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.sickness.term.rules import SicknessTerms
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "availability_terms",
     "event_hourly_terms",
+    "event_sickness_terms",
     "presence_terms",
     "standby_terms",
     "stretch_terms",
@@ -58,6 +64,30 @@ def event_hourly_terms(ctx: RunContext) -> HourlyTerms:
     """
     paid = bool(sunday_holiday(ctx).amount)
     return replace(hourly_terms(ctx), holiday_paid=paid)
+
+
+def event_sickness_terms(ctx: RunContext) -> SicknessTerms:
+    """Supply the ordinary worked-month comparator to the sickness pricing.
+
+    Returns:
+        The sickness terms with the minimum from the ordinary pay run absent
+        the insured suspension, when it raises the contributory wage.
+    """
+    terms = sickness_terms(ctx)
+    inps, rules = ctx.contract.year_rules.inps, terms.rules
+    if (
+        inps is None
+        or rules is None
+        or not rules.ccnl.net_worked_month
+        or not any(isinstance(e, SicknessEpisode) for e in ctx.request.events)
+    ):
+        return terms
+    ordinary = replace(ctx, request=replace(ctx.request, events=()))
+    minimum = run_minimum_base(ordinary, _EventTotals(*(Decimal(0),) * 7))
+    if minimum is None or minimum.minimum is None:
+        return terms
+    reference = NetPayReference(minimum.actual, minimum.minimum, inps.base_whole_euro)
+    return replace(terms, net_reference=reference) if reference.raises_base() else terms
 
 
 def stretch_terms(ctx: RunContext) -> StretchTerms | None:
