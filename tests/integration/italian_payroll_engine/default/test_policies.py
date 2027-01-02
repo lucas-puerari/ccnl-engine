@@ -110,6 +110,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "derived when not stated; tests/integration/italian_payroll_engine/absence/"
         "insured/ratei/test_handlers.py shows it"
     ),
+    "WorkInjuryEvent.inail_recognized": (
+        "only a stated refusal produces the non-blocking injury_refused_by_inail "
+        "notice; test_distribuzione_coop_refused_injury_text.py exercises the "
+        "refused, recognized and unstated cases"
+    ),
     "WorkInjuryEvent.inail_ferie_pay": (
         "honoured by a non-blocking missing_fact notice; tests/integration/"
         "italian_payroll_engine/absence/insured/ratei/test_handlers.py shows it"
@@ -255,6 +260,15 @@ _NOT_EXERCISED: dict[str, str] = {
     "ParentalLeaveEvent.prolonged": (
         "honoured by the non-blocking parental_prolongation_unstated notice past "
         "the indemnified months, not a blocker; test_prolongation shows it"
+    ),
+    **dict.fromkeys(
+        (
+            "ParentalLeaveEvent.taken_by_father",
+            "HourlyParentalLeaveEvent.taken_by_father",
+        ),
+        "honoured by the non-blocking parental_parent_unknown notice where the "
+        "father has a different top-up; test_distribuzione_coop_family_leave_text.py "
+        "checks the stated and unstated pay and the notice for both event types",
     ),
     "HourlyParentalLeaveEvent.individual_income": (
         "read only past the indemnified months; tests/integration/"

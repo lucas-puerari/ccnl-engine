@@ -23,6 +23,8 @@ import pytest
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
+    HourlyParentalLeaveEvent,
+    LeaveHours,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
@@ -142,6 +144,31 @@ def test_the_extra_month_of_the_father_is_at_the_statutory_indemnity(
     An unstated parent is paid as the mother, with a notice that blocks nothing.
     """
     result = run(4, _parental(90, by_father=by_father))
+
+    assert amount(result, "_evt0_intg") == Decimal(pay)
+    notices = [i.blocks for i in result.issues if i.code == "parental_parent_unknown"]
+    assert notices == [False] * noticed
+
+
+@pytest.mark.parametrize(
+    ("by_father", "pay", "noticed"),
+    [(True, "20.58", False), (False, "17.64", False), (None, "17.64", True)],
+    ids=["father", "mother", "unstated"],
+)
+def test_the_extra_month_by_the_hour_uses_the_same_parent_rule(
+    by_father: bool | None, pay: str, *, noticed: bool
+) -> None:
+    """Two half-days give one day: 30% of 68.6008 or of 1,764.02 / 30."""
+    leave = HourlyParentalLeaveEvent(
+        hours=tuple(LeaveHours(date(2026, 4, day), Decimal(4)) for day in (1, 2)),
+        child_born_on=date(2025, 8, 1),
+        taken=ParentalLeaveTaken(own_days=90, enhanced_days=90, shared_days=90),
+        average_daily_hours=Decimal(8),
+        topped_up_days_before=Decimal(0),
+        local_hourly_agreement=False,
+        taken_by_father=by_father,
+    )
+    result = run(4, leave)
 
     assert amount(result, "_evt0_intg") == Decimal(pay)
     notices = [i.blocks for i in result.issues if i.code == "parental_parent_unknown"]

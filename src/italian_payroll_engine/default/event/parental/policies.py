@@ -80,8 +80,12 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "WorkInjuryEvent.serious_illness_kind": absence_is_fact(
         "No certified diagnosis extending the injury comporto was stated."
     ),
-    "WorkInjuryEvent.inail_recognized": absence_is_fact(
-        "No refusal by INAIL was stated: its indemnity is counted."
+    "WorkInjuryEvent.inail_recognized": requires_fact(
+        "workplace_injury",
+        "event.inail_recognized",
+        FactEnforcement.REPORTED,
+        "No refusal by INAIL was stated: its indemnity is counted. A stated "
+        "refusal has a non-blocking injury_refused_by_inail notice.",
     ),
     "WorkInjuryEvent.top_up_days_in_year": requires_fact(
         "workplace_injury",
