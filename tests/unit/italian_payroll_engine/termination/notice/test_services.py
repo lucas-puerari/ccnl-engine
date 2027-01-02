@@ -582,3 +582,17 @@ def test_the_shift_average_counts_in_monthly_pay_even_without_extra_months() -> 
 
     assert terms.monthly == Decimal(1320)
     assert terms.extra_unpaid == Decimal(240)
+
+
+def test_an_average_only_the_notice_holds_takes_no_ratei() -> None:
+    """Sanità privata art. 72: 1,200 and 90, the thirteenth on the 1,200 alone."""
+    facts = CommissionFacts(notice_average=Decimal(90))
+    hospital = "sanita-privata-aiop-aris"
+    stated = _with_closing_base(_context(hospital, level="C", commission=facts), 1200)
+    unstated = _with_closing_base(_context(hospital, level="C"), 1200)
+
+    terms, without = notice_terms(stated), notice_terms(unstated)
+
+    assert (terms.monthly, terms.extra_unpaid) == (Decimal(1290), Decimal(90))
+    assert (without.monthly, without.extra_unpaid) == (Decimal(1200), Decimal(0))
+    assert terms.monthly_with_ratei - without.monthly_with_ratei == Decimal(90)

@@ -924,6 +924,17 @@
     },
     {
       "id": "paid_leave",
+      "variant": "medical_visits_not_useful_for_allowances",
+      "clause": "Art. 34(8)",
+      "text": 0,
+      "page": 50,
+      "quote": "non sono riconosciuti utili ai fini dell'erogazione delle indennità di cui all'art. 61 e del premio di incentivazione di cui all'art. 65, salva la presenza in servizio per almeno due ore.",
+      "requirement_ids": [
+        "paid_leave_medical_visits_not_useful_for_allowances"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "personal_family_18_hours",
       "clause": "Art. 34(1)",
       "text": 0,
@@ -1745,6 +1756,17 @@
       "quote": "è fissato nella misura di giorni trenta di calendario per tutto il personale dipendente.",
       "requirement_ids": [
         "termination_notice_permanent_thirty_days"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "variable_pay_average",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 98,
+      "quote": "deve corrispondere all'altra un'indennità pari all'importo della retribuzione del periodo di mancato preavviso.",
+      "requirement_ids": [
+        "termination_notice_variable_pay_average"
       ]
     },
     {
