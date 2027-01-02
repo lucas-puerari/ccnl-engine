@@ -20,6 +20,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.compensation.hourly.inclusive.rules import all_inclusive
 from italian_payroll_engine.compensation.raccordo.services import erc_of
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -116,9 +117,11 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         level_code=ctx.request.level_code,
         first_enrolled_on=None if history is None else history.first_enrolled_on,
     )
-    extra = minimum_extra(ctx.chain, terms.fund) - minimum_left_out(
-        ctx.chain, terms.fund, contract.level, contract.tctx.competence
-    )
+    extra = minimum_extra(ctx.chain, terms.fund)
+    if not all_inclusive(contract.ccnl, ctx.request.roles, contract.level.code):
+        extra -= minimum_left_out(
+            ctx.chain, terms.fund, contract.level, contract.tctx.competence
+        )
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))

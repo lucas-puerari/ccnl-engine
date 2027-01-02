@@ -21,6 +21,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.hourly.inclusive.rules import (
     all_inclusive,
     inclusive_tfr_excluded,
+    supplement_chain,
     with_all_inclusive_rate,
 )
 from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
@@ -142,26 +143,24 @@ def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
 
 
 def test_the_hour_of_the_rate_can_price_the_supplements() -> None:
-    """Level 5 is worth 14.85 x 172 in May 2026; the others and the extras as before."""
+    """Level 5 is worth 14.85 on the divisor; others and plain rates are as before."""
     spec = _CCNL.parameters.hourly_pay
     assert spec is not None
     assert not spec.rates_price_supplements
     own = spec.model_copy(update={"rates_price_supplements": True})
-    parameters = _CCNL.parameters.model_copy(update={"hourly_pay": own})
-    ccnl = with_all_inclusive_rate(
-        _CCNL.model_copy(update={"parameters": parameters}), _EXTRA, "5"
+    priced = _CCNL.model_copy(
+        update={"parameters": _CCNL.parameters.model_copy(update={"hourly_pay": own})}
     )
+    no_pay = _CCNL.model_copy(
+        update={"parameters": _CCNL.parameters.model_copy(update={"hourly_pay": None})}
+    )
+    chain = MonthlyPayChain(base=Decimal(1500), seniority=Decimal(20), allowances=())
     may = date(2026, 5, 1)
     divisor = _CCNL.parameters.hourly_divisor.value_at(may)
 
-    paid = {lv.code: lv.base_salary for lv in ccnl.levels}
-    before = {lv.code: lv.base_salary for lv in _CCNL.levels}
-    assert paid["5"].value_at(may) == Decimal("14.85") * divisor
-    assert paid | {"5": before["5"]} == before
-    rate = next(r.rate for r in spec.rates if r.level == "5")
-    assert [(p.valid_from, p.provenance) for p in paid["5"].periods] == [
-        (p.valid_from, p.provenance) for p in rate.periods
-    ]
-    plain = with_all_inclusive_rate(_CCNL, _EXTRA, "5")
-    assert {lv.code: lv.base_salary for lv in plain.levels} == before
-    assert ccnl.parameters.additional_months == plain.parameters.additional_months
+    assert supplement_chain(priced, _EXTRA, "5", chain, may) == replace(
+        chain, base=Decimal("14.85") * divisor
+    )
+    assert supplement_chain(priced, frozenset(), "5", chain, may) is chain
+    assert supplement_chain(_CCNL, _EXTRA, "5", chain, may) is chain
+    assert supplement_chain(no_pay, _EXTRA, "5", chain, may) is chain

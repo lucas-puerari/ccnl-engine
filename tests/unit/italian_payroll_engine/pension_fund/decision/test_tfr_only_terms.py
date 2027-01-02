@@ -52,6 +52,7 @@ def test_tfr_only_has_no_employer_or_fixed_contribution() -> None:
         pension_fund=enrolment,
         contract_type=Permanent(),
         level_code="4",
+        roles=None,
         employment_period=None,
         seniority=None,
         erc_amount=None,

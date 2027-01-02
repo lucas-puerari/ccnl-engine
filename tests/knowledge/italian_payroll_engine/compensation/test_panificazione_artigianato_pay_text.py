@@ -267,3 +267,31 @@ def test_the_una_tantum_of_2024(
 
     assert sum(e.amount for e in events) == Decimal(paid)
     assert all(not e.in_tfr_base for e in events)
+
+
+@pytest.mark.parametrize(
+    ("kind", "month", "hired", "share"),
+    [
+        pytest.param("regular", 5, date(2026, 5, 18), "8.51", id="hired-in-month"),
+        pytest.param("thirteenth", 12, date(2026, 5, 1), "12.29", id="thirteenth"),
+    ],
+)
+def test_the_supplementary_pension_of_a_part_of_the_pay(
+    kind: RunKind, month: int, hired: date, share: str
+) -> None:
+    """A2, 1% of 1,843.54 for 12 days of 26, and for eight twelfths."""
+    enrolled = PensionFundEnrolment("FONTE", Decimal("0.01"), tfr_to_fund=True)
+    result = run(
+        kind,
+        month,
+        ccnl="panificazione-artigianato-confartigianato",
+        hired=hired,
+        employment={
+            "level_code": "A2",
+            "category": WorkerCategory.OPERAIO,
+            "pension_fund": enrolled,
+        },
+    )
+
+    assert amounts(result, "pension_fund_employee") == [Decimal(share)]
+    assert amounts(result, "pension_fund_employer") == [Decimal(share)]

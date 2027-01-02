@@ -11,6 +11,7 @@ import pytest
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
+    ContributableHours,
     EmploymentPeriod,
     IndividualElement,
     SeniorityFact,
@@ -227,3 +228,20 @@ def test_fonte_of_the_bakeries_is_on_the_tabellare() -> None:
 
     assert terms is not None
     assert round(terms.minimum_base, 10) == Decimal("1800.54")
+
+
+def test_a_rate_that_holds_every_institute_leaves_nothing_out() -> None:
+    """The hour of a relief baker is not made of the base salary of the level."""
+    ctx = run_context(
+        "panificazione-artigianato-confartigianato",
+        "A2",
+        month=5,
+        roles=frozenset({"turnista_panettiere"}),
+        ordinary_hours_worked=ContributableHours(Decimal(40)),
+        pension_fund=PensionFundEnrolment("FONTE", Decimal("0.01"), True),
+    )
+
+    terms = pension_terms(ctx, Decimal(0))
+
+    assert terms is not None
+    assert terms.minimum_base == Decimal("583.97")

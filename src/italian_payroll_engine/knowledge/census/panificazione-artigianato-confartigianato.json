@@ -711,9 +711,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[apprentice]",
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[bakery]",
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[food]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[part-time]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension_of_a_part_of_the_pay[hired-in-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension_of_a_part_of_the_pay[thirteenth]"
       ],
-      "remediation": "1% of the retribuzione tabellare for each side; the indennità speciale inside the pay of the bakeries is left out (minimum_leaves_out)."
+      "remediation": "1% of the retribuzione tabellare for each side; the indennità speciale inside the pay of the bakeries is left out (minimum_leaves_out). DECLARED READING: a relief baker takes 1% of the whole pay by the hour (5.84 for 40 hours at A2; on the tabellare alone 4.26)."
     },
     {
       "id": "relief_bakers_37_percent",

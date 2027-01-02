@@ -77,3 +77,11 @@ def test_the_37_percent_is_on_the_nights_and_the_overtime_too() -> None:
 
     assert amounts(night, "2026-05-regular_evt0") == [Decimal("58.40")]
     assert amounts(overtime, "2026-05-regular_evt0") == [Decimal("37.96")]
+
+
+def test_the_month_is_taxed_on_the_pay_of_the_level() -> None:
+    """A night adds its premium alone: the yearly income is that of the month."""
+    plain, night = _may("A2"), _may("A2", NightShiftEvent(_DAY, hours=Decimal(8)))
+
+    assert amounts(plain, "somma_esente") == [Decimal("25.38")]
+    assert amounts(night, "base_salary") == amounts(plain, "base_salary")

@@ -4398,7 +4398,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7cd12f7b7328cbb6650bd0f501e4d1d246b76211b8b4d4f6837cd4dd579968b3",
+      "source_hash": "ff143e8ef8c82cbec7ff1541f820fd80318b0befa6ce9aa6b925668d962b26bb",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/panificazione-artigianato-confartigianato.json.gz",
