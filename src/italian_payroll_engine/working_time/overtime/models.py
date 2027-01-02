@@ -113,6 +113,7 @@ class CCNLOvertimeBands:
     flex_hours: Decimal | None = None
     cash_after_hours: Decimal | None = None
     vertical_workdays: frozenset[int] | None = None
+    agreed_weekly: Decimal | None = None
 
     @classmethod
     def of(
@@ -195,7 +196,12 @@ class CCNLOvertimeBands:
         request = ctx.request
         vertical = is_vertical(request.work_pattern, request.full_time_week_days)
         bands = replace(
-            bands, patterned=vertical, vertical_workdays=_vertical_workdays(request)
+            bands,
+            patterned=vertical,
+            vertical_workdays=_vertical_workdays(request),
+            agreed_weekly=None
+            if request.weekly_hours is None
+            else request.weekly_hours.value,
         )
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements

@@ -58,7 +58,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 62/70 | 8 requisiti, 13 esame, 1 funzioni | 0 | 3 |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/register/dirigenza-sanitaria-area-sanita-aran.md#prove) | draft | 91/101 | 10 requisiti, 12 esame | 0 | 3 |
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 105/117 | 12 requisiti, 14 esame | 0 | 3 |
-| [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 184/188 | 4 requisiti, 4 esame, 1 periodo | 0 | 3 |
+| [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 204/212 | 8 requisiti, 8 esame, 1 periodo | 0 | 3 |
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
 | [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 263/531 | 268 requisiti, 268 esame | 0 | 3 |
 | [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 48/67 | 19 requisiti, 11 esame | 0 | 3 |

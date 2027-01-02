@@ -45,6 +45,7 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
+from italian_payroll_engine.period.services import bundled_repository
 
 _MULTI = "multiservizi-anip"
 _COOPERATIVES = "multiservizi-cooperative-confapi"
@@ -183,6 +184,46 @@ def test_telecomunicazioni() -> None:
     paid = _injury(_TLC, "C1", _OPERAIO)
     assert paid == ("229.47", "298.88", "83.57", "no", ())
     assert _injury(_TLC, "C1", _OPERAIO, date(2026, 7, 28)).top_up == "37.29"
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+def test_telecomunicazioni_continuous_injury_extension() -> None:
+    """Arts. 36 c. 10 p. 96 and 37 c. 3 p. 98: 'ulteriori 120 giorni di calendario'.
+
+    Injury 28 Feb 2026: 1 Mar 2027 is day 366. Half of EUR 2038.73 / 26
+    is EUR 39.21. INAIL is EUR 2038.73 / 173 x 40 / 6 x 13/12 x 75%,
+    EUR 63.83, so the positive difference is zero although the floor applies.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, 3),
+            payment_date=date(2027, 3, 27),
+            facts=PeriodFacts(
+                events=(WorkInjuryEvent(date(2026, 2, 28), date(2027, 3, 1)),)
+            ),
+            employment=Employment(
+                ccnl_id=_TLC,
+                level_code="C1",
+                category=_IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 6, 1)),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+        )
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["indemnity"] == Decimal("63.83")
+    assert decision.inputs["integration"] == Decimal(0)
+    work = bundled_repository().load_ccnl(_TLC).work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    assert [(b.day_from, b.rate) for b in injury.integration_bands] == [
+        (1, Decimal(1)),
+        (181, Decimal("0.5")),
+        (486, Decimal(0)),
+    ]
 
 
 @pytest.mark.census("telecomunicazioni-asstel")

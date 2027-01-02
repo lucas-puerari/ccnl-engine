@@ -34,7 +34,7 @@ Una regola pagabile è un valore del bundle letto durante l'esecuzione per calco
 | Altre voci di paga del CCNL | `agreement/*.json`: `parameters.hourly_pay`, `service_percentage`, `home_work`, `raccordo_element`, `work_rules.subsector_rules` | Per regola |
 | TFR, NASpI da licenziamento e assenze indennizzate | `severance/`, `termination/naspi/`, `absence/insured/rates.json` | Per blocco |
 
-Ogni tranche e indennità CCNL ha una propria riga e un proprio record. I parametri fiscali di uno stesso comma o articolo condividono la citazione per blocco: un record per aliquota la ripeterebbe, uno per file mescolerebbe fonti diverse, come l'esenzione sul tempo determinato nella PA tratta da un commento accanto alle aliquote IRPEF di legge. Una pubblicazione MEF sostiene ciascuna tabella di addizionali, quindi basta un record per tabella.
+Ogni tranche e indennità CCNL ha una propria riga e un proprio record. I parametri fiscali di uno stesso comma o articolo condividono la citazione, una per blocco. Un record per aliquota la ripeterebbe. Uno per file mescolerebbe fonti diverse: per esempio l'esenzione sul tempo determinato nella PA viene da un commento scritto accanto alle aliquote IRPEF di legge. Una pubblicazione MEF sostiene ciascuna tabella di addizionali, quindi basta un record per tabella.
 
 Un sottoblocco fiscale con record proprio, come minimo art. 13, IVS aggiuntiva TFR o IVS del lavoratore dell'1%, è una regola pagabile con le funzioni del blocco. L'inventario visita tutti i record annidati, non una lista fissa. Eccezione: per le addizionali conta una regola per tabella, mentre l'esecuzione mostra il record della riga letta.
 
@@ -110,13 +110,15 @@ Loader e controllo dello schema rifiutano `derived` o `verified` se:
 - l'insieme di regole del file dichiara `source_type: "estimated"`, cioè valori approssimati senza fonte primaria;
 - `note` o `transformation` indica una stima.
 
-`extraction.verification_status: "unverified"` non impedisce `derived`: significa valore letto da una fonte citata senza controllo registrato. Se il record non supera i requisiti diventa `assumed`, conserva posizione, citazione e trasformazione, e la nota spiega perché. Per riportarlo a `derived` dopo aver trovato la fonte, elimina la nota di stima: il controllo la legge ancora come tale.
+Un record con `extraction.verification_status: "unverified"` può essere `derived`: il valore è letto da una fonte citata, senza un controllo registrato. Se non supera i requisiti diventa `assumed`. Conserva posizione, citazione e trasformazione, e la nota spiega perché. Per riportarlo a `derived` dopo aver trovato la fonte, elimina la nota di stima: il controllo la legge ancora come tale.
 
 Per `verified` occorrono nome e data del revisore. In `verified_by` una persona è indicata per ruolo (`maintainer`), un modello AI per identificatore (`claude-opus-5-5`). Nei CCNL `extraction.review_id` collega anche la voce del [registro di revisione](../contributing/quality-and-review.md#review-log). Il solo `extraction.verification_status: "verified"` o una voce del registro non identifica chi ha controllato quale valore: quei record restano `derived`.
 
-Un blocco di legge comune ai settori sta in un file annuale separato con insieme di regole `official_primary`, non nei file settoriali, che possono essere `estimated`. La somma esente dell'art. 1 cc. 4-5 L. 207/2024 (`tax_credit/somma_esente/<year>.json`, insieme `tax/<year>/somma-esente`) è `verified` nel 2026 e `assumed` nella copia provvisoria del 2027. Il record cita i due commi della Gazzetta Ufficiale e `transformation` spiega le fasce. Il loader la unisce alle regole di ogni settore; una copia nel file settoriale impedisce il caricamento. Nei file del 2027 aliquote IRPEF, detrazione art. 13 e altri crediti restano `assumed` finché non viene citato il testo nello stesso modo.
+Un blocco di legge comune ai settori non sta nei file settoriali, che possono essere `estimated`. Sta in un file annuale separato, con insieme di regole `official_primary`.
 
-`scripts/provenance/assign.py` assegna gli stati in base ai record esistenti e riempie i blocchi fiscali dalle citazioni nelle note e nella fonte dell'insieme di regole. Se mancano, usa i docstring del modello di regola e lo dichiara in `transformation`. Puoi rieseguirlo senza cambiare il risultato; ricalcola gli hash dei file modificati.
+Per esempio, la somma esente dell'art. 1 cc. 4-5 L. 207/2024 (`tax_credit/somma_esente/<year>.json`, insieme `tax/<year>/somma-esente`) è `verified` nel 2026 e `assumed` nella copia provvisoria del 2027. Il record cita i due commi della Gazzetta Ufficiale e `transformation` spiega le fasce. Il loader la unisce alle regole di ogni settore; una copia nel file settoriale impedisce il caricamento. Nei file del 2027 aliquote IRPEF, detrazione art. 13 e altri crediti restano `assumed` finché non viene citato il testo nello stesso modo.
+
+`scripts/provenance/assign.py` assegna gli stati secondo i record esistenti. Riempie i blocchi fiscali con le citazioni trovate nelle note e nella fonte dell'insieme di regole. Se non ce ne sono, usa i docstring (i commenti nel codice) del modello di regola e lo dichiara in `transformation`. Puoi rieseguirlo senza cambiare il risultato; ricalcola gli hash dei file modificati.
 
 ### Conteggi attuali { #current-counts }
 

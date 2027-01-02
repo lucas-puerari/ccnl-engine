@@ -23,7 +23,13 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.inputs import TerminationCause
+from italian_payroll_engine.events import NoticeIndemnityEvent, TfrAdvanceEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
+    cents,
+    events_pay,
+    run_tlc,
+)
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     apprentice_until,
@@ -109,7 +115,9 @@ def test_the_worker_who_resigns_owes_the_same() -> None:
 
 @pytest.mark.census("telecomunicazioni-asstel")
 def test_the_end_of_an_apprenticeship_takes_fifteen_days() -> None:
-    """Fifteen days from the end of the training, 1 to 15 April.
+    """Art. 20 c. 8 p. 32: apprentice terms continue for 15 days of notice.
+
+    Fifteen days from the end of the training, 1 to 15 April.
 
     By hand: an apprentice for C1 is paid as B2 in the second half, 1841.94,
     with one increment of 24.38: 1866.32 x 13 / 12 = 2021.8467, half of it.
@@ -125,6 +133,84 @@ def test_the_end_of_an_apprenticeship_takes_fifteen_days() -> None:
     assert due.inputs["unworked_days"] == "15"
     assert due.inputs["notice_first_day"] == "2026-04-01"
     assert due.inputs["notice_last_day"] == "2026-04-15"
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+@pytest.mark.parametrize(("cause", "amount"), [(_D, "4308.92"), (_R, "0.00")])
+def test_notice_after_the_certified_protection_period(
+    cause: TerminationCause, amount: str
+) -> None:
+    """Arts. 36 c. 14 p. 96 and 37 c. 5 p. 98: pay on dismissal, not injury exit.
+
+    The employer states expiry of protection and dismissal with no worked
+    notice: July C1 owes 2 x EUR 1988.73 x 13 / 12 = EUR 4308.92. The
+    worker's injury withdrawal does not post a notice payment or deduction.
+    """
+    day = date(2026, 7, 31)
+    period = EmploymentPeriod(_WORKER.hired_on, day, cause, just_cause=False)
+    events = (NoticeIndemnityEvent(day),) if cause is _D else ()
+    result = run_tlc(7, period=period, events=events)
+    if cause is _D:
+        assert decision(result, "notice_indemnity_due").amount == Decimal(amount)
+    else:
+        assert not any("notice" in item.item_id for item in result.pay_items)
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+def test_precautionary_dismissal_uses_the_stated_effective_date() -> None:
+    """Art. 49 c. 2 p. 115: dismissal takes effect at the start of the hold.
+
+    A hold starts on 31 March; dismissal is notified in April, so 30 March
+    is the last paid day. Pay 25/26 x EUR 1988.73 = EUR 1912.24.
+    """
+    period = EmploymentPeriod(
+        date(2025, 1, 1),
+        date(2026, 3, 30),
+        _D,
+        just_cause=True,
+    )
+    result = run_tlc(period=period)
+    assert sum(
+        map(Decimal, cents(result, "base_salary", "allowance_ERS_SETTORE").values())
+    ) == Decimal("1912.24")
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+def test_the_violence_leave_advance_can_be_stated_before_eight_years() -> None:
+    """Art. 32 c. 18 p. 90: advance at most 70% of the approved TFR base.
+
+    Caller certifies EUR 1000 available after one year; 70% is EUR 700.
+    The engine pays the stated gross and records it as an advance, not salary.
+    """
+    event = TfrAdvanceEvent(date(2026, 3, 5), Decimal(700))
+    result = run_tlc(events=(event,))
+    assert events_pay(result) == ["700"]
+    (quota,) = result.closing_state.accrual.tfr_quotas
+    assert [advance.amount for advance in quota.advances] == [Decimal(700)]
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+@pytest.mark.parametrize(("until", "expected"), [(30, "165.72"), (31, "0.00")])
+def test_confirmed_probation_counts_in_the_thirteenth(
+    until: int, expected: str
+) -> None:
+    """Art. 42 cc. 3-4 p. 106: confirmed probation counts from hire.
+
+    The C1 twelfth rounds by element: EUR 1948.73 / 12 gives EUR 162.39
+    and EUR 40 / 12 gives EUR 3.33, total EUR 165.72. A part-year exit still
+    in probation has no contractual twelfth under the 'non in prova' clause.
+    """
+    period = EmploymentPeriod(
+        date(2026, 3, 1),
+        date(2026, 3, 31),
+        _D,
+        just_cause=False,
+        probation_until=date(2026, 3, until),
+    )
+    result = run_tlc(period=period)
+    assert cents(result, "extra_month_thirteenth") == {
+        "extra_month_thirteenth": expected
+    }
 
 
 @pytest.mark.census("telecomunicazioni-asstel")

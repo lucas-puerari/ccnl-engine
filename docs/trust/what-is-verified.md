@@ -49,7 +49,7 @@ La completezza dice quante clausole lette sono chiuse ([rapporto](completeness.m
 | 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->44<!-- /trust:readiness-ai --> |
 | 🧑 Verificato da una persona | `human_verified` | Gli stessi controlli e un nuovo controllo degli stessi valori da parte di una persona | <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> |
 
-Per alcuni CCNL verificati dall'AI il confronto riguarda contributi, imposta, netto e TFR calcolati su una retribuzione inserita da noi: la paga del contratto è confermata da una seconda lettura della tabella, non da un cedolino.
+Per alcuni CCNL verificati dall'AI il programma di confronto ha lavorato su una paga inserita da noi. Conferma quindi contributi, imposta, netto e TFR, ma non la paga, il lordo o il costo del datore. La paga del contratto è confermata da una seconda lettura della tabella, non da un cedolino.
 
 Il bundle comprende <!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> CCNL. Le [pagine dei contratti](../contracts/index.md) mostrano i livelli e le clausole. La CI applica i [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria).
 

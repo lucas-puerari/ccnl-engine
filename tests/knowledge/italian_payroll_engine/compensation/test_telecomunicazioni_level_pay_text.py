@@ -23,6 +23,7 @@ import pytest
 
 from italian_payroll_engine.inputs import (
     Apprentice,
+    IndividualElement,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
@@ -63,6 +64,30 @@ def test_the_apprentice_is_paid_at_the_level_of_the_period(
     paid = cents(result, "base_salary", "allowance_ERS_SETTORE")
 
     assert sum(Decimal(a) for a in paid.values()) == Decimal(pay)
+
+
+def test_prior_training_credit_moves_the_apprentice_across_the_pay_tier() -> None:
+    """Art. 20 c. 15 p. 33: qualifying prior training counts in full.
+
+    Seventeen elapsed months plus one eligible month puts C1 in the second
+    stage (c. 12): B2 EUR 1841.94 rather than B1 EUR 1702.98 (p. 154).
+    """
+    result = run_tlc(employment={"contract_type": Apprentice(months_elapsed=17 + 1)})
+    assert result.paid_gross == Decimal("1841.94")
+
+
+def test_merit_award_and_seniority_do_not_absorb_each_other() -> None:
+    """Art. 41 c. 4 p. 104: neither seniority nor merit absorbs the other.
+
+    C1 after two years: EUR 1988.73 + one EUR 25.56 step + EUR 20 merit
+    = EUR 2034.29. The full merit award is an individual monthly element.
+    """
+    merit = IndividualElement("merit", Decimal(20))
+    result = run_tlc(
+        hired=date(2024, 3, 1), employment={"individual_elements": (merit,)}
+    )
+    assert result.paid_gross == Decimal("2034.29")
+    assert cents(result, "seniority") == {"seniority": "25.56"}
 
 
 def test_the_steps_matured_before_a_promotion_keep_their_amount() -> None:

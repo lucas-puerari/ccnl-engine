@@ -52,15 +52,27 @@ Il confronto usa otto totali. `italian_payroll_engine.results.compare_totals` li
 
 Queste funzioni hanno un percorso attivo nella [matrice delle funzioni](../contracts/capability-matrix.md). Se dichiari il fatto, il motore le include: non sottrarle dai totali del fornitore o le conterai due volte. Ogni esecuzione registra la decisione sotto il nome della funzione.
 
-| Voce | Fatto richiesto | Totali modificati | Limite residuo |
-|---|---|---|---|
-| Premio INAIL (`inail`) | `EmployerProfile.inail_rate` per mille; per gli operai agricoli senza aliquota dichiarata vale quella di legge del settore | `employer_contributions`, `employer_cost` | Solo premio della posizione ordinaria sull'imponibile INPS dell'esecuzione, maturato mensilmente; niente autoliquidazione |
-| Esoneri contributivi (`contribution_exemption`) | `Employment.contribution_exemption` (`young`, `women`, `zes`, `mothers` per assunzioni), `Employment.mothers_exemption` (quota IVS di madri con almeno tre figli), `Employment.type_b_disadvantaged` o `type_b_detainee` (cooperativa sociale di tipo B, art. 4 L. 381/1991) | Assunzioni: `employer_contributions`, `employer_cost`; madri: `employee_contributions`, `tax`, `net`; tipo B: contributi di entrambi, `tax`, `net`, `employer_cost` | Altri incentivi e misure non documentate o non modellate negli [esoneri contributivi](../engine/pay-components-funds.md#contribution-exemptions) |
-| Una tantum contrattuale (`una_tantum`) | Nessuno per le rate presenti nei dati CCNL; `Employment.employment_period` determina i mesi dovuti, `Employment.una_tantum_reduced_months` quelli ridotti dalla clausola, `PriorYearTaxFacts.net_income_biennio` l'aliquota sulla quota degli anni precedenti | `gross`, contributi di entrambi, `tax`, `net`, `tfr`, `employer_cost` | Solo una tantum presente nel file CCNL (`una_tantum`); senza periodo di impiego o mesi ridotti la decisione è incompleta |
-| Trattenute personali (`personal_withholdings`) | `Employment.personal_withholdings`: pignoramenti, cessioni dello stipendio o deleghe di pagamento notificati | Solo `net` | Due trattenute dello stesso tipo condividono la misura nell'ordine di notifica (limite chiuso `personal_withholding_same_kind`); niente trattenuta sul TFR dell'ultima esecuzione ([pignoramenti e cessioni](../engine/personal-withholdings.md#garnishments-and-salary-assignments)) |
-| Conguaglio 730-4 (`fiscal_adjustment`), il risultato della dichiarazione dei redditi applicato in busta | `Employment.tax_returns`: righe e rate di ciascun prospetto, negli importi indicati | Trattenute: `tax`, `net`; rimborsi: solo `net`, come credito fuori dal totale `tax` | Importi del prospetto, non ricalcolati; rimborso intero nel primo cedolino ([conguaglio del 730-4](../engine/fiscal-adjustments.md#settlement-of-the-730-4-statement)) |
-| Redditi da altri sostituti (`additional_irpef_base`) | `CurrentYearTaxFacts.prior_employers`, uno per CU (certificazione unica dei redditi), con lo stesso reddito anche in `other_employment_income` | `tax`, `net` nell'esecuzione del conguaglio | Solo impieghi precedenti nello stesso anno per cui il lavoratore consegna la CU ([impieghi precedenti](../engine/fiscal-adjustments.md#earlier-employments-of-the-year-at-the-conguaglio)) |
-| Detrazioni art. 15 TUIR (`art15_deductions`) | `CurrentYearTaxFacts.art15_expenses`: spese trattenute o pagate dal datore in base a un accordo | `tax`, `net` nel conguaglio | Solo spese mediche (lettera c) e premi (lettera f); altre spese art. 15 e quelle non trattenute né pagate dal datore restano a tuo carico ([detrazioni art. 15](../engine/fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)) |
+| Voce | Fatto richiesto | Totali modificati |
+|---|---|---|
+| Premio INAIL (`inail`) | `EmployerProfile.inail_rate` per mille; per gli operai agricoli senza aliquota vale quella di legge del settore | `employer_contributions`, `employer_cost` |
+| Esoneri per assunzioni (`contribution_exemption`) | `Employment.contribution_exemption` (`young`, `women`, `zes`, `mothers`) | `employer_contributions`, `employer_cost` |
+| Esonero madri | `Employment.mothers_exemption` (quota IVS, la pensione, di madri con almeno tre figli) | `employee_contributions`, `tax`, `net` |
+| Cooperativa sociale di tipo B (art. 4 L. 381/1991) | `Employment.type_b_disadvantaged` o `type_b_detainee` | Contributi di entrambi, `tax`, `net`, `employer_cost` |
+| Una tantum contrattuale (`una_tantum`) | Nessuno per le rate nei dati CCNL | `gross`, contributi di entrambi, `tax`, `net`, `tfr`, `employer_cost` |
+| Trattenute personali (`personal_withholdings`) | `Employment.personal_withholdings`: pignoramenti, cessioni dello stipendio o deleghe di pagamento notificati | Solo `net` |
+| Conguaglio 730-4 (`fiscal_adjustment`): il risultato della dichiarazione dei redditi in busta | `Employment.tax_returns`: righe, rate e importi di ciascun prospetto | Trattenute: `tax`, `net`. Rimborsi: solo `net`, come credito fuori dal totale `tax` |
+| Redditi da altri sostituti (`additional_irpef_base`) | `CurrentYearTaxFacts.prior_employers`, uno per CU (certificazione unica dei redditi), con lo stesso reddito anche in `other_employment_income` | `tax`, `net` nell'esecuzione del conguaglio |
+| Detrazioni art. 15 TUIR (`art15_deductions`) | `CurrentYearTaxFacts.art15_expenses`: spese trattenute o pagate dal datore in base a un accordo | `tax`, `net` nel conguaglio |
+
+I limiti:
+
+- **INAIL:** solo il premio della posizione ordinaria sull'imponibile INPS dell'esecuzione, maturato mensilmente; niente autoliquidazione.
+- **Esoneri e cooperative:** restano fuori altri incentivi e misure non documentate o non modellate negli [esoneri contributivi](../engine/pay-components-funds.md#contribution-exemptions).
+- **Una tantum:** solo quella presente nel file CCNL (`una_tantum`). `Employment.employment_period` determina i mesi dovuti, `Employment.una_tantum_reduced_months` quelli ridotti dalla clausola, `PriorYearTaxFacts.net_income_biennio` l'aliquota sulla quota degli anni precedenti. Senza periodo di impiego o mesi ridotti la decisione è incompleta.
+- **Trattenute personali:** due dello stesso tipo si dividono la misura nell'ordine di notifica (limite chiuso `personal_withholding_same_kind`). Nessuna trattenuta sul TFR dell'ultima esecuzione ([pignoramenti e cessioni](../engine/personal-withholdings.md#garnishments-and-salary-assignments)).
+- **Conguaglio 730-4:** gli importi del prospetto non si ricalcolano; il rimborso è intero nel primo cedolino ([conguaglio del 730-4](../engine/fiscal-adjustments.md#settlement-of-the-730-4-statement)).
+- **Altri sostituti:** solo impieghi precedenti nello stesso anno per cui il lavoratore consegna la CU ([impieghi precedenti](../engine/fiscal-adjustments.md#earlier-employments-of-the-year-at-the-conguaglio)).
+- **Art. 15:** solo spese mediche (lettera c) e premi (lettera f). Le altre spese art. 15 e quelle non trattenute né pagate dal datore restano a tuo carico ([detrazioni art. 15](../engine/fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)).
 
 Senza `inail_rate` né aliquota settoriale, il motore non matura il premio INAIL e segnala `missing_fact` solo sul costo del datore: il netto resta pagabile. Se il datore non ha posizione INAIL, passa `InailCoverage.NOT_APPLICABLE`: il costo è completo senza premio.
 

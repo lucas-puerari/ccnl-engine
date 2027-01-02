@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 184 su 188 |
+| **Clausole con risposta** | 204 su 212 |
 | **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
@@ -100,7 +100,7 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 40 clausole, 36 calcolate"
+??? note "Paga base: 42 clausole, 37 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo (2 clausole) | Art. 56 | calcolata |
@@ -112,6 +112,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimi dei vecchi livelli (2 clausole) | Allegato 1 | non cambia la busta paga |
     | Minimo tabellare (4 clausole) | Allegato 1 | calcolata |
     | Minimo tabellare | Art. 15 comma 4 | calcolata |
+    | Minimo tabellare | Art. 20 c. 15 | calcolata |
+    | Minimo tabellare | Art. 20 c. 7 | non cambia la busta paga |
     | Minimo tabellare (3 clausole) | Art. 20 comma 12 | calcolata |
     | Minimo tabellare | Art. 23 area A | calcolata |
     | Minimo tabellare | Art. 23 area B | calcolata |
@@ -127,13 +129,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | calcolata |
     | Minimo tabellare (2 clausole) | Art. 40 | calcolata |
 
-??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
+??? note "Scatti e premi di anzianità: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 41 | calcolata |
     | Scatti di anzianità | Art. 41 c. 1 | calcolata |
     | Scatti di anzianità | Art. 41 c. 3 | calcolata |
+    | Scatti di anzianità | Art. 41 c. 4 | calcolata |
     | Scatti di anzianità | Art. 42 | calcolata |
 
 ??? note "Inquadramento e apprendistato: 7 clausole, 7 calcolate"
@@ -146,21 +149,25 @@ La data di scadenza non è nei dati di questa pagina.
     | Mansioni superiori | Art. 24 comma 3 | calcolata |
     | Mansioni superiori | Art. 24 comma 4 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 6 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 3 comma 10 | non cambia la busta paga |
     | Premio di risultato | Art. 45 | non cambia la busta paga |
     | Premio una tantum pregresso | Allegato 1 | non cambia la busta paga |
     | Premio una tantum pregresso | Allegato 7 | non cambia la busta paga |
-    | Tredicesima (2 clausole) | Art. 43 | calcolata |
+    | Tredicesima (2 clausole) | Art. 42 | calcolata |
+    | Tredicesima | Art. 42 cc. 3-4 | calcolata |
+    | Tredicesima | Art. 42 dichiarazione a verbale | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 28 clausole, 21 calcolate"
+??? note "Orario, straordinari e turni: 31 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 30 | calcolata |
-    | Flessibilità oraria CRM/BPO | Art. 1 Parte speciale CRM/BPO | non ancora calcolata |
+    | Banca ore | Art. 30 banca ore | non ancora calcolata |
+    | Flessibilità oraria CRM/BPO | Art. 1 Parte speciale CRM/BPO | calcolata |
     | Flessibilità oraria CRM/BPO (2 clausole) | Art. 1 Parte speciale CRM/BPO | non cambia la busta paga |
+    | Flessibilità oraria CRM/BPO | CRM/BPO Art. 1 B.1 | calcolata |
     | Lavoro notturno (3 clausole) | Art. 30 | calcolata |
     | Lavoro notturno | Art. 30 | non cambia la busta paga |
     | Lavoro notturno | Art. 30 c. 12 | calcolata |
@@ -171,21 +178,24 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 26 comma 3 | calcolata |
     | Straordinario | Art. 26 comma 6 | calcolata |
     | Straordinario | Art. 26 nota a verbale | calcolata |
+    | Straordinario | Art. 29 c. 2 | calcolata |
     | Straordinario (8 clausole) | Art. 30 | calcolata |
     | Straordinario (2 clausole) | Art. 30 cc. 11-12 | calcolata |
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Domeniche e festività: 7 clausole, 7 calcolate"
+??? note "Domeniche e festività: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Art. 28 c. 1 | calcolata |
+    | Domeniche e festività | Art. 28 c. 4 | non ancora calcolata |
     | Domeniche e festività | Art. 28 comma 3 | calcolata |
     | Domeniche e festività | Art. 28 comma 4 | calcolata |
     | Domeniche e festività | Art. 28 comma 7 | calcolata |
+    | Domeniche e festività | Art. 29 c. 2 | calcolata |
     | Domeniche e festività | Art. 29 comma 2 | calcolata |
     | Domeniche e festività (2 clausole) | Art. 30 | calcolata |
 
-??? note "Ferie, permessi e congedi: 25 clausole, 22 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 26 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 32 | calcolata |
@@ -194,30 +204,39 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo per studio non retribuito (3 clausole) | Art. 34 | calcolata |
     | Ferie (4 clausole) | Art. 31 | calcolata |
     | Ferie (2 clausole) | Art. 31 | non cambia la busta paga |
+    | Ferie | Art. 31 c. 1 | calcolata |
+    | Ferie | Art. 31 c. 6 | calcolata |
     | Permessi retribuiti | Art. 26 comma 12 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 26 comma 9 | calcolata |
     | Permessi retribuiti | Art. 28 comma 6 | calcolata |
     | Permessi retribuiti (3 clausole) | Art. 32 | calcolata |
     | Permessi retribuiti | Art. 32 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 32 c. 20 | non cambia la busta paga |
     | Permessi retribuiti (2 clausole) | Art. 32 c. 5 | calcolata |
     | Permessi retribuiti per studio | Art. 33 | calcolata |
+    | Permessi retribuiti per studio | Art. 33 cc. 2, 4, 7 | calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
+    | Permessi retribuiti per studio | Art. 34 c. 5 | calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
+??? note "Malattia e infortunio: 16 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 37 | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Artt. 36 c. 10 e 37 c. 3 | non ancora calcolata |
     | Malattia | Art. 16 c. 8 | calcolata |
     | Malattia (6 clausole) | Art. 36 | calcolata |
     | Malattia | Art. 36 | non cambia la busta paga |
     | Malattia | Art. 36 c. 10 | calcolata |
-    | Malattia | Art. 36 c. 10 bis | non ancora calcolata |
+    | Malattia | Art. 36 c. 10 bis | non cambia la busta paga |
+    | Malattia | Art. 36 c. 15 | calcolata |
+    | Malattia | Art. 36 c. 18 | non ancora calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
+??? note "Maternità, paternità e famiglia: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 38 | calcolata |
+    | Congedo di maternità | Art. 38 c. 3 | non ancora calcolata |
     | Congedo di paternità (2 clausole) | Art. 38 | calcolata |
     | Congedo parentale | Art. 38 | calcolata |
     | Permessi retribuiti legge 104 | Art. 39 | calcolata |
@@ -233,14 +252,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Rimborso spese di viaggio | Art. 44 | non cambia la busta paga |
     | Spese di telelavoro | Art. 22 comma 11 | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 6 clausole, 5 calcolate"
+??? note "Part-time e contratti a termine: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Part-time | Art. 18 c. 8 | non ancora calcolata |
     | Part-time | Art. 18 comma 5 | calcolata |
     | Part-time | Art. 18 comma 7 | calcolata |
     | Part-time (2 clausole) | Art. 18 comma 8 | calcolata |
-    | Part-time | Art. 2 Parte speciale CRM/BPO | calcolata |
-    | Part-time | Art. 2 Parte speciale CRM/BPO | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 2 Parte speciale CRM/BPO | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 21 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -256,25 +275,28 @@ La data di scadenza non è nei dati di questa pagina.
     | Fondo sanitario (3 clausole) | Art. 55 | calcolata |
     | Fondo sanitario | Art. 55 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 2 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Permessi sindacali retribuiti | Art. 10 comma 2 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 9 comma 2 | non cambia la busta paga |
     | Trattenuta disciplinare | Art. 46 | calcolata |
     | Trattenuta disciplinare | Art. 46 | non cambia la busta paga |
+    | Trattenuta disciplinare | Art. 49 cc. 1-2 | calcolata |
     | Trattenute sindacali | Art. 13 comma 2 | calcolata |
 
-??? note "Fine del rapporto e TFR: 12 clausole, 10 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 15 comma 3 | calcolata |
+    | Preavviso | Art. 20 c. 8 | calcolata |
     | Preavviso | Art. 20 comma 8 | calcolata |
     | Preavviso (2 clausole) | Art. 3 Parte speciale CRM/BPO | calcolata |
     | Preavviso | Art. 35 | non cambia la busta paga |
     | Preavviso | Art. 48 | calcolata |
     | Preavviso (3 clausole) | Art. 50 | calcolata |
-    | Trattamento di fine rapporto | Art. 32 | non ancora calcolata |
+    | Preavviso | Artt. 36 c. 14 e 37 c. 5 | calcolata |
+    | Trattamento di fine rapporto | Art. 32 c. 18 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 51 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

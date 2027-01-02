@@ -56,6 +56,16 @@ Senza una riga per il caso, paga solo il CCNL e segnala `provisional` `sickness_
 
 ## Regimi particolari
 
-`work_rules.sickness_rules.inps_regime` sostituisce le aliquote INPS, non carenza, massimo di 180 giorni e copertura. Il bundle contiene `pubblici_esercizi`: 80% dal giorno 4 al 180 per dipendenti di pubblici esercizi e laboratori di pasticceria, con contributo datoriale aggiuntivo 0,77% (pagina INPS e circ. 71/1985). Regime senza tabella è errore dati. `inps.sick_pay_supplements` dell'anno aggiunge il contributo `sick_pay_supplement_employer` sul relativo imponibile INPS; se manca è errore dati. `meta.insured_groups` del CCNL associa i livelli ai gruppi; `inps.insured_groups` dell'anno esclude contributi di categoria (proprietari di fabbricati: portiere con IVS ridotta e senza malattia, impiegato senza malattia, circ. INPS 194/2014 Tabella 7.20). Senza contributo non c'è indennità INPS; l'apprendista segue aliquote e copertura legali. `sickness_rules.entitlement` specifica anzianità minima `service_months` e primi giorni non pagati `short_unpaid_days` di una malattia breve.
+`work_rules.sickness_rules.inps_regime` sostituisce le aliquote INPS, non carenza, massimo di 180 giorni e copertura.
 
-Stabilimenti balneari e alberghi diurni sono esclusi dal regime dei pubblici esercizi: artt. 250 e 266 CCNL danno INPS al 50% e a due terzi; la circ. 71/1985 collega l'80% e lo 0,77% alla classificazione dell'azienda. Usa `EmployerProfile.subsector` `stabilimenti_balneari` o `alberghi_diurni`. Il bar o ristorante interno è pubblico esercizio (art. 1 c. 1, I g): elabora il personale senza `subsector`, con 80% e 0,77%. Non è stato trovato un testo INPS che specifichi l'aliquota del CSC 7.05.03 o degli alberghi diurni.
+Per esempio, il regime `pubblici_esercizi` paga l'80% dal giorno 4 al 180 per dipendenti di pubblici esercizi e laboratori di pasticceria, e il datore versa un contributo aggiuntivo dello 0,77% (pagina INPS e circ. 71/1985). Un regime senza tabella è un errore nei dati.
+
+`inps.sick_pay_supplements` dell'anno aggiunge il contributo `sick_pay_supplement_employer` sul relativo imponibile INPS; se manca è errore dati.
+
+`meta.insured_groups` del CCNL associa i livelli ai gruppi; `inps.insured_groups` dell'anno esclude contributi di categoria (proprietari di fabbricati: portiere con IVS ridotta e senza malattia, impiegato senza malattia, circ. INPS 194/2014 Tabella 7.20). Senza contributo non c'è indennità INPS; l'apprendista segue aliquote e copertura legali.
+
+`sickness_rules.entitlement` specifica anzianità minima `service_months` e primi giorni non pagati `short_unpaid_days` di una malattia breve.
+
+Stabilimenti balneari e alberghi diurni sono esclusi dal regime dei pubblici esercizi: artt. 250 e 266 CCNL danno INPS al 50% e a due terzi; la circ. 71/1985 collega l'80% e lo 0,77% alla classificazione dell'azienda.
+
+Usa `EmployerProfile.subsector` `stabilimenti_balneari` o `alberghi_diurni`. Il bar o ristorante interno è pubblico esercizio (art. 1 c. 1, I g): elabora il personale senza `subsector`, con 80% e 0,77%. Non è stato trovato un testo INPS che specifichi l'aliquota del CSC 7.05.03 o degli alberghi diurni.
