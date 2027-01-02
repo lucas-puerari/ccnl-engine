@@ -128,9 +128,11 @@ def test_a_paid_permit_takes_nothing_off(
 
 def test_unpaid_hours_are_taken_off_at_173() -> None:
     """Art. 31 (p. 71), B4, one day of eight hours: 1,589.36 / 173 x 8 = 73.50."""
-    day = AbsenceEvent(date(2026, 5, 5), Decimal(8))
+    day = AbsenceEvent(date(2026, 5, 5), Decimal(8), working_days=1)
+    result = _may("B4", day)
 
-    assert sum(amounts(_may("B4", day), _ITEM)) == Decimal("73.50")
+    assert sum(amounts(result, _ITEM)) == Decimal("73.50")
+    assert "absence_hour_without_clause" not in {i.code for i in result.issues}
 
 
 def test_the_study_hours_keep_the_month_whole() -> None:

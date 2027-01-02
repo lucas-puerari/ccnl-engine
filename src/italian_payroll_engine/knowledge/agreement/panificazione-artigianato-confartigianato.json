@@ -154,7 +154,7 @@
       },
       {
         "kind": "info",
-        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I."
+        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. The hourly base of the food crafts waits for a second reading: until then a run with worked or missed hours asks for the hourly rate."
       }
     ]
   },
@@ -5292,7 +5292,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "715cf7c5dafc5f81b1a63267e61ef4b128f370b5a1964ad4d2e676650ddfef30",
+    "source_hash": "45706bcf1822dac43388cdd7845bec75cbeca1291b06e26cd32a70f73d839fea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
