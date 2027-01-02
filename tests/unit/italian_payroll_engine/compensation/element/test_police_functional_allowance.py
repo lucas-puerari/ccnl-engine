@@ -24,7 +24,8 @@ def test_agent_functional_allowance_bands(
 ) -> None:
     """Agent: 1458.40/12=121.53 at 17y, 2949.83/12=245.82 at 27y.
 
-    At 32y, 3392.30/12=282.69. Before 17y the allowance is zero.
+    At 32y, 3392.30/12=282.69. Before 17y the allowance is zero.  The
+    pensionable allowance, 608.39 from 2024 (D.P.R. 53/2025 art. 4), is apart.
     """
     ccnl = load_ccnl("forze-polizia-ordinamento-civile")
     level = ccnl.level_by_code("AGENTE")
@@ -38,18 +39,26 @@ def test_agent_functional_allowance_bands(
         seniority_months=service_months,
     )
     assert chain.base == Decimal("1714.70")
-    assert sum((value for _, value in chain.allowances), Decimal(0)) == allowance
+    pensionable = Decimal("608.39")
+    assert (
+        sum((value for _, value in chain.allowances), Decimal(0)) - pensionable
+        == allowance
+    )
     assert chain.base + chain.seniority + allowance == monthly_total
     extra = chain.for_extra_month(13)
-    assert sum((value for _, value in extra.allowances), Decimal(0)) == allowance
+    assert (
+        sum((value for _, value in extra.allowances), Decimal(0)) - pensionable
+        == allowance
+    )
     assert all(item.months_per_year == 13 for item, _ in chain.allowances)
-    assert len(chain.allowances) == (0 if service_months < 204 else 1)
+    assert len(chain.allowances) == (1 if service_months < 204 else 2)
 
 
 def test_commissioner_requires_lower_rank_origin() -> None:
     """Vice commissioner from lower ranks: 2153.50/12 = 179.46 at 17 years.
 
-    Without lower-rank origin, the allowance is zero.
+    Without lower-rank origin, the allowance is zero.  The pensionable
+    allowance, 958.60 from 2026 (D.P.R. 226/2026 art. 4), is apart.
     """
     ccnl = load_ccnl("forze-polizia-ordinamento-civile")
     level = ccnl.level_by_code("VICE_COMM")
@@ -66,4 +75,6 @@ def test_commissioner_requires_lower_rank_origin() -> None:
             is_apprentice=False,
             seniority_months=204,
         )
-        assert sum((value for _, value in chain.allowances), Decimal(0)) == expected
+        assert sum(
+            (value for _, value in chain.allowances), Decimal(0)
+        ) == expected + Decimal("958.60")

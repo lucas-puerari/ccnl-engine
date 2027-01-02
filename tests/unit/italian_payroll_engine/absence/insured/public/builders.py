@@ -69,6 +69,20 @@ def clause(leave: PublicLeave, **values: Any) -> EmployerPaidLeave:  # noqa: ANN
     })
 
 
+def excluding(*codes: str) -> dict[str, Any]:
+    """Return the value of ``not_paid`` that leaves ``codes`` out of a leave.
+
+    Returns:
+        The codes with the source of one of the clauses of Comparto Sanità.
+    """
+    source = clause(PublicLeave.MATERNITY).provenance
+    return {"codes": codes, "provenance": source.model_dump()}
+
+
+#: An allowance of the nurse, 87.79 a month: a day of it is 3.38.
+NURSING = "IND_SPECIFICITA_INFERMIERISTICA"
+
+
 def section(rule: EmployerPaidLeave) -> str | None:
     """Return the article ``rule`` cites.
 

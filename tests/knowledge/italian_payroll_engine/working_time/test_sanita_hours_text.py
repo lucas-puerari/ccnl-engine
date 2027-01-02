@@ -35,6 +35,7 @@ A nurse has 2,076.58 of tabellare and, with the allowances, 2,298.21 a month.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
@@ -42,6 +43,7 @@ from typing import Any
 import pytest
 
 from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -370,6 +372,85 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
     assert paid(_with_a_differenziale(strike), "_evt0") == Decimal("83.42")
 
 
+_RIA = (IndividualElement("ria", Decimal(100)),)
+
+
+def _strike(hours: str, days: int | None) -> AbsenceEvent:
+    return AbsenceEvent(
+        _DAY,
+        Decimal(hours),
+        end_date=None if days is None else _DAY,
+        working_days=days,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason="strike",
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        # 2,076.58 x 13/12 / 156 x 1.15 x 10.
+        (OvertimeEvent(_DAY, Decimal(10)), "165.84"),
+        # 2,076.58 / 26, and / 156 x 2.
+        (_strike("7.2", 1), "79.87"),
+        (_strike("2", None), "26.62"),
+        # 2,076.58 / 156 x 4, our reading of "quattro ore di retribuzione".
+        (DisciplinaryFineEvent(_DAY, Decimal(60)), "53.25"),
+    ],
+    ids=["overtime", "strike-day", "strike-hours", "fine"],
+)
+def test_a_ria_is_out_of_the_overtime_and_strike_hour(
+    event: WorkEvent, amount: str
+) -> None:
+    """CCNL 2025 art. 59 c. 2 b), PDF p. 87: the tabellare and the differenziali.
+
+    Art. 47 c. 7 of 2022 (p. 70) and art. 57 of 2025 (p. 84) name that base.  A
+    RIA of 100.00 would add 7.98 to ten hours of overtime.
+    """
+    result = run(3, event, elements=_RIA)
+
+    if isinstance(event, DisciplinaryFineEvent):
+        (fine,) = (d for d in result.decisions if d.capability == "disciplinary_fine")
+        assert fine.amount == Decimal(amount)
+    else:
+        assert paid(result, "_evt0") == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        # 2,298.21 + 100.00 = 2,398.21: / 26, and / 156 x 2.
+        (replace(_strike("7.2", 1), no_pay_due=False, reason=None), "92.24"),
+        (replace(_strike("2", None), no_pay_due=False, reason=None), "30.75"),
+        # (2,398.21 + 2,274.27 / 12) / 156 x 3 x 1.15.
+        (
+            OvertimeEvent(
+                _DAY,
+                Decimal(3),
+                kind=_KIND.SUPPLEMENTARY,
+                supplementary_hours_before=Decimal(0),
+                agreed_monthly_hours=Decimal(80),
+            ),
+            "57.23",
+        ),
+    ],
+    ids=["unpaid-day", "unpaid-hours", "supplementary"],
+)
+def test_a_ria_stays_in_the_hours_of_the_whole_pay(
+    event: WorkEvent, amount: str
+) -> None:
+    """CCNL 2025 art. 59 cc. 2 c) and 4, PDF p. 87; CCNL 2022 art. 75 c. 5, p. 112.
+
+    An unpaid absence takes off the whole monthly pay and the supplementary
+    hour is of the "retribuzione globale di fatto": both hold the RIA.
+    """
+    week = (18, 36) if isinstance(event, OvertimeEvent) else None
+    result = run(3, event, elements=_RIA, week=week)
+
+    assert paid(result, "_evt0") == Decimal(amount)
+
+
 def _off(result: PeriodResult) -> list[Decimal]:
     return [i.amount for i in result.pay_items if i.kind == "absence_deduction"]
 
@@ -430,3 +511,48 @@ def test_a_strike_does_not_lower_the_limit_of_the_month() -> None:
 
     assert _off(run(3, strike, rest)) == [Decimal("79.87"), Decimal("2209.82")]
     assert _off(run(3, rest, strike)) == [Decimal("2209.82"), Decimal("79.87")]
+
+
+def test_the_hours_pay_between_the_two_signatures() -> None:
+    """CCNL 2.11.2022, in force until 27 October 2025.
+
+    - Art. 32 c. 6 (p. 52): the assignment "di complessità media ed elevata
+      assorbe il compenso per il lavoro straordinario", with no threshold.
+    - Art. 107 cc. 2 and 7 (pp. 150-151): 5.00 and 1.50 a day in the units "a
+      decorrere dall'1 gennaio 2023".
+    - Art. 44 c. 7 (p. 67): "una indennità oraria di euro 1,80 lorde", x 12 =
+      21.60, from the day after the signature (Art. 2 c. 2, p. 10).
+    """
+    rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
+    supplements, standby = rules.time_supplements, rules.standby_rules
+    assert supplements is not None
+    assert standby is not None
+    turn = standby.turn_rate
+    assert turn is not None
+    absorbed = [b for b in supplements.overtime_bands if b.role == "incarico_elevato"]
+    units = {
+        b.code: b.rate
+        for b in supplements.supplement_bands
+        if b.service == "unita_disagiata"
+    }
+    assert len(absorbed) == 4
+    for day in (date(2023, 1, 1), date(2025, 10, 27), date(2025, 10, 28)):
+        assert {b.rate.value_at(day) for b in absorbed} == {Decimal(0)}
+        assert units["U_UNIT_5"].value_at(day) == Decimal("5.00")
+        assert units["U_UNIT_6"].value_at(day) == Decimal("1.50")
+        assert turn.value_at(day) == Decimal("21.60")
+    assert turn.periods[0].valid_from == date(2022, 11, 3)
+
+
+def test_the_additional_services_start_the_day_after_the_signature() -> None:
+    """CCNL 27.10.2025 Art. 32 c. 2 (p. 49), 50 an hour, in force by Art. 2 c. 2 (p. 7).
+
+    "Gli effetti decorrono dal giorno successivo alla data di stipulazione".
+    """
+    rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
+    separate = rules.separate_work
+    assert separate is not None
+    (period,) = separate.rates[0].rate.periods
+    assert (period.valid_from, period.value) == (date(2025, 10, 28), Decimal(50))

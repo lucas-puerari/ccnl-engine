@@ -30,9 +30,11 @@ from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
     BORN,
+    NURSING,
     WEEK,
     clause,
     context,
+    excluding,
     no_hourly_base,
     run_handler,
 )
@@ -489,3 +491,57 @@ def test_partial_equivalent_day_requires_a_monthly_hours_clause(
         )
         assert [i.amount for i in effect.items] == [_HALF_DAY, Decimal("42.43")]
         assert not effect.issues
+
+
+_WITHOUT_NURSING = clause(
+    PublicLeave.PARENTAL, max_days=30, not_paid=excluding(NURSING)
+)
+
+
+@pytest.mark.parametrize(
+    ("before", "paid", "figurative"),
+    [(29, "85.02", "0.00"), (30, "70.72", "17.68")],
+)
+def test_the_allowance_is_out_of_the_first_days_alone(
+    before: int, paid: str, figurative: str
+) -> None:
+    """87.79 of 2,298.21 off the thirtieth day; the 80% is of the whole 88.40."""
+    effect = run_handler(handle_public_parental, _day(before), _WITHOUT_NURSING)
+
+    assert [str(i.amount) for i in effect.items] == ["88.40", paid]
+    assert effect.tfr_delta == 0
+    assert effect.figurative_pay == Decimal(figurative)
+    assert not effect.issues
+
+
+@pytest.mark.parametrize(
+    ("before", "paid", "figurative"),
+    [("29", "51.01", "0"), ("29.25", "46.72", "5.30"), ("29.5", "42.43", "10.61")],
+)
+def test_the_allowance_is_out_of_the_first_hours_alone(
+    before: str, paid: str, figurative: str
+) -> None:
+    """53.04 for half a day: a quarter of a day left loses half of 2.03."""
+    event = _hours(Decimal(before))
+
+    effect = run_handler(handle_public_parental_hours, event, _WITHOUT_NURSING)
+
+    assert [str(i.amount) for i in effect.items] == ["53.04", paid]
+    assert effect.tfr_delta == 0
+    assert effect.figurative_pay == Decimal(figurative)
+
+
+def test_first_hours_without_a_price_block_with_an_allowance_not_paid() -> None:
+    """They are not paid whole: the part of the allowance has no amount."""
+    effect = run_handler(
+        handle_public_parental_hours,
+        _hours(Decimal(0)),
+        _WITHOUT_NURSING,
+        ctx=no_hourly_base(),
+    )
+
+    assert [(i.code, i.blocks) for i in effect.issues] == [
+        ("parental_hours_underived", True)
+    ]
+    (decision,) = effect.decisions
+    assert decision.reason_code == "public_leave_hours_unpriced"

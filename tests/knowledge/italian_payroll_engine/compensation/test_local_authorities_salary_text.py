@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -45,10 +46,26 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     gross_before_public_tfr,
 )
 
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.allowance.models import Allowance
+
 pytestmark = pytest.mark.census("funzioni-locali-aran")
 
 _AGREEMENT = "funzioni-locali-aran"
 _LEVELS = ("OPERATORI", "OPERATORI_ESPERTI", "ISTRUTTORI", "FUNZIONARI_EQ")
+
+
+def _compartment(contract: CCNL, level: str) -> Allowance:
+    """Return the compartment allowance, the one owed without a role.
+
+    Returns:
+        The only allowance of the level every worker holds.
+    """
+    (allowance,) = (
+        a for a in contract.level_by_code(level).fixed_allowances if not a.role_gated
+    )
+    return allowance
 
 
 def test_2024_classification_monthly_tables() -> None:
@@ -81,8 +98,7 @@ def test_three_annual_salary_tranches() -> None:
 
 def test_compartment_incorporation_moves_pay_from_allowance_to_salary() -> None:
     """January 2026: 23,138.75/12 + 91.40 = 2,019.63, plus 32.06 only."""
-    level = load_ccnl(_AGREEMENT).level_by_code("ISTRUTTORI")
-    (allowance,) = level.fixed_allowances
+    allowance = _compartment(load_ccnl(_AGREEMENT), "ISTRUTTORI")
     assert allowance.monthly.value_at(date(2025, 12, 31)) == Decimal("45.80")
     result = commercio_run(
         ccnl_id=_AGREEMENT,
@@ -108,7 +124,7 @@ def test_residual_compartment_allowance_and_july_2027_increase() -> None:
         ("36.33", "51.94"),
     )
     for code, (before, after) in zip(_LEVELS, table, strict=True):
-        (allowance,) = contract.level_by_code(code).fixed_allowances
+        allowance = _compartment(contract, code)
         assert allowance.months_per_year == 12
         assert allowance.monthly.value_at(date(2026, 1, 1)) == Decimal(before)
         assert allowance.monthly.value_at(date(2027, 6, 30)) == Decimal(before)

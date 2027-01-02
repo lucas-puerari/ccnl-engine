@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 67 |
+| **Clausole con risposta** | 62 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,9 +51,18 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
-30 giorni di ferie all'anno, a tempo pieno.
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+| Dopo 15 anni | 32 |
+| Dopo 25 anni | 39 |
+
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni, dopo 15 anni 37 giorni, dopo 25 anni 45 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -77,13 +86,13 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 10 clausole, 4 calcolate"
+??? note "Paga base: 10 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assegno pensionabile | Art. 4 | non ancora calcolata |
+    | Assegno pensionabile | Art. 4 | calcolata |
     | Assegno pensionabile | Art. 4 | non cambia la busta paga |
-    | Assegno pensionabile | Art. 4(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Assegno pensionabile | Art. 4(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Assegno pensionabile | Art. 4(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Assegno pensionabile | Art. 4(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Minimo tabellare | Art. 2(1) | non cambia la busta paga |
     | Minimo tabellare | Art. 2(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Minimo tabellare | Art. 2(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
@@ -97,15 +106,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di anzianità | Art. 5 | calcolata |
     | Indennità di anzianità | Art. 8 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Tredicesima | Art. 3(1) | calcolata, lettura da confermare |
+    | Tredicesima | Art. 3(1) | calcolata |
+    | Tredicesima (2 clausole) | D.Lgs.C.P.S. 263/1946 art. 7 | calcolata |
 
 ??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Art. 14 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 14 | calcolata |
     | Straordinario | Art. 6 | calcolata |
     | Straordinario | Art. 6(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Straordinario | Art. 6(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
@@ -115,19 +125,19 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Domeniche e festività: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 15 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 14 | calcolata |
+    | Domeniche e festività | Art. 15 | calcolata |
 
-??? note "Ferie, permessi e congedi: 7 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze dal lavoro | D.P.R. 737/1981, Art. 4 (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 25 | calcolata |
     | Congedo straordinario | Art. 7 c. 1 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2026-10-13;226~art7) | non cambia la busta paga |
-    | Ferie | Art. 28 | non ancora calcolata |
+    | Ferie | Art. 28 | non cambia la busta paga |
     | Permessi brevi | Art. 10 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
-    | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Permessi per attività scientifica | Art. 27 | calcolata |
+    | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
 
 ??? note "Malattia e infortunio: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -136,57 +146,57 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Art. 17 | calcolata, lettura da confermare |
     | Malattia | Art. 29 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo parentale | Art. 19 | non ancora calcolata |
     | Congedo parentale | Art. 26 | non ancora calcolata |
-    | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Rimborso spese per asilo nido | Art. 20 | non ancora calcolata |
+    | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Rimborso spese per asilo nido | Art. 20 | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 29 clausole, 2 calcolate"
+??? note "Indennità, trasferte e rimborsi: 29 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità artificieri | Art. 20 | non ancora calcolata |
-    | Indennità di bilinguismo | Art. 12 | non ancora calcolata |
-    | Indennità di comando | Art. 14 | non ancora calcolata |
-    | Indennità di comando | Art. 15 | non ancora calcolata |
+    | Indennità artificieri | Art. 20 | calcolata |
+    | Indennità di bilinguismo | Art. 12 | calcolata |
+    | Indennità di comando | Art. 14 | calcolata |
+    | Indennità di comando | Art. 15 | calcolata |
     | Indennità di controllo del territorio | Art. 16 | calcolata |
-    | Indennità di missione | Art. 13 | non ancora calcolata |
-    | Indennità di missione | Art. 9 | calcolata, lettura da confermare |
-    | Indennità di missione | Art. 9 | non ancora calcolata |
-    | Indennità di pattuglia | Art. 9 | non ancora calcolata |
-    | Indennità di rischio | Art. 10 | non ancora calcolata |
-    | Indennità di rischio | Art. 11 | non ancora calcolata |
-    | Indennità di rischio | Art. 7 | non ancora calcolata |
-    | Indennità di soccorso alpino | Art. 21 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 11 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 12 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 13 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 16 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 14 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 23 | non ancora calcolata |
-    | Indennità istruttori di paracadutismo | Art. 15 | non ancora calcolata |
+    | Indennità di missione | Art. 13 | calcolata |
+    | Indennità di missione (2 clausole) | Art. 9 | calcolata |
+    | Indennità di pattuglia | Art. 9 | calcolata |
+    | Indennità di rischio | Art. 10 | non cambia la busta paga |
+    | Indennità di rischio | Art. 11 | calcolata |
+    | Indennità di rischio | Art. 7 | calcolata |
+    | Indennità di soccorso alpino | Art. 21 | calcolata |
+    | Indennità di specializzazione | Art. 11 | calcolata |
+    | Indennità di specializzazione | Art. 12 | calcolata |
+    | Indennità di specializzazione | Art. 13 | calcolata |
+    | Indennità di specializzazione | Art. 16 | calcolata |
+    | Indennità di trasferimento | Art. 14 | calcolata |
+    | Indennità di trasferimento | Art. 23 | calcolata |
+    | Indennità istruttori di paracadutismo | Art. 15 | calcolata |
     | Indennità operativa | Art. 11 | non ancora calcolata |
     | Indennità operativa | Art. 8 | non ancora calcolata |
-    | Indennità penitenziaria | Art. 10 | non ancora calcolata |
-    | Indennità per operazioni speciali | Art. 13 | non ancora calcolata |
-    | Indennità per operazioni speciali | Art. 9 | non ancora calcolata |
-    | Indennità per servizio penitenziario | Art. 18 | non ancora calcolata |
-    | Indennità per servizio penitenziario | Art. 19 | non ancora calcolata |
-    | Indennità per specialisti informatici | Art. 17 | non ancora calcolata |
-    | Maggiorazione fissa di polizia | Art. 11(4) | non ancora calcolata |
+    | Indennità penitenziaria | Art. 10 | calcolata |
+    | Indennità per operazioni speciali | Art. 13 | calcolata |
+    | Indennità per operazioni speciali | Art. 9 | non cambia la busta paga |
+    | Indennità per servizio penitenziario | Art. 18 | non cambia la busta paga |
+    | Indennità per servizio penitenziario | Art. 19 | calcolata |
+    | Indennità per specialisti informatici | Art. 17 | non cambia la busta paga |
+    | Maggiorazione fissa di polizia | Art. 11(4) | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Buoni pasto | Art. 7 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata, lettura da confermare |
+    | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata |
+    | Sospensione disciplinare | D.P.R. 3/1957 art. 82 | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.

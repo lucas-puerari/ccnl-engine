@@ -2,7 +2,9 @@
 
 One March 2026 day, in EUR (round the full quota and the cut separately):
 - Health, Art. 92: 87.60 - 103.29 / 26 = 83.63 (radiological risk);
-  86.71 - 80.00 / 26 = 83.63 (judicial police).
+  86.71 - 80.00 / 26 = 83.63 (judicial police);
+  95.17 - 300.00 / 26 = 83.63 (bilingual, B2), the day being the sum of the
+  rounded quotas 79.87 + 0.80 + 2.96 + 11.54.
 - Nurse, Art. 92: (2,076.58 + 20.77 + 76.92 + 87.79 + 36.15) / 26
   = 88.40. Nursing and specific professional allowances remain basic.
 - Local, Art. 74: 78.91 - 32.06 / 26 = 77.68 (compartment allowance).
@@ -92,6 +94,7 @@ def _case(
     [
         _case(_HEALTH, "PROFESSIONISTI", ("rischio_radiologico",), "87.60", "83.63"),
         _case(_HEALTH, "PROFESSIONISTI", ("polizia_giudiziaria",), "86.71", "83.63"),
+        _case(_HEALTH, "PROFESSIONISTI", ("bilingual_regional_b2",), "95.17", "83.63"),
         _case(_HEALTH, "PROFESSIONISTI", ("infermiere",), "88.40", "88.40"),
         _case("funzioni-locali-aran", "ISTRUTTORI", (), "78.91", "77.68"),
         _case("funzioni-centrali-aran", "FUNZIONARI", (), "74.27", "74.27"),
@@ -216,19 +219,72 @@ def test_protected_first_day_keeps_fixed_accessory(episode: SicknessEpisode) -> 
     assert _sum(_radiology(episode), "sickness_item") == Decimal("87.60")
 
 
-@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
-def test_variable_position_supplied_by_caller_is_accessory() -> None:
-    """Art. 60: add 260 / 26 = 10 to the full medical executive quota.
+@pytest.mark.census("sanita-aran")
+@pytest.mark.parametrize(
+    ("level", "roles", "withheld", "kept"),
+    [
+        ("PROFESSIONISTI", {"incarico_medio"}, "97.50", "92.50"),
+        ("ELEVATA_QUALIFICAZIONE", set(), "146.71", "141.71"),
+    ],
+    ids=["medium", "elevated-qualification"],
+)
+def test_the_variable_part_of_the_assignment_is_accessory(
+    level: str, roles: set[str], withheld: str, kept: str
+) -> None:
+    """2019-2021 Arts. 92 and 93 c. 1 b, PDF pp. 136-137: "di parte variabile".
 
-    Cut 858.23 / 26 = 33.01 for direction and 10.00 for variable position;
-    353.49 - 43.01 = 310.48, leaving fixed position and exclusivity intact.
+    130.00 a month of variable part, 130 / 26 = 5.00 a day, is not due on an
+    ordinary first day; the fixed part is fundamental pay and stays.
+    Medium assignment: (2,076.58 + 20.77 + 307.69 + 130.00) / 26 = 97.50.
+    Elevated qualification: (2,886.21 + 28.86 + 769.23 + 130.00) / 26, the sum
+    of 111.01 + 1.11 + 29.59 + 5.00 = 146.71.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", _MONDAY, _MONDAY),
-        ccnl_id="dirigenza-sanitaria-medico-veterinaria-aran",
-        level_code="DIRIGENTE",
-        roles=frozenset({"direttore_sc", "incarico_sc_chirurgica"}),
+        ccnl_id=_HEALTH,
+        level_code=level,
+        roles=frozenset(roles),
+        individual_elements=(IndividualElement("assignment_variable", Decimal(130)),),
+    )
+    assert _sum(result, "absence_deduction") == Decimal(withheld)
+    assert _sum(result, "sickness_item") == Decimal(kept)
+
+
+@pytest.mark.parametrize(
+    ("agreement", "level", "roles", "full", "basic"),
+    [
+        _case(
+            "dirigenza-sanitaria-medico-veterinaria-aran",
+            "DIRIGENTE",
+            ("direttore_sc", "incarico_sc_chirurgica"),
+            "353.49",
+            "310.48",
+        ),
+        _case(
+            "dirigenza-sanitaria-area-sanita-aran",
+            "DIRIGENTE",
+            ("direttore_sc", "incarico_sc_medica"),
+            "326.72",
+            "283.71",
+        ),
+    ],
+)
+def test_variable_position_supplied_by_caller_is_accessory(
+    agreement: str, level: str, roles: tuple[str, ...], full: str, basic: str
+) -> None:
+    """Art. 60(1)(b), pp. 96-97: 260 / 26 = 10 is cut in the first ten days.
+
+    Medical: 343.49 + 10 = 353.49. Health manager of a complex structure:
+    3,846.60 + 38.47 + 124.19 + 1,562.46 + 1,804.70 + 858.23 = 8,234.65,
+    so (8,234.65 + 260) / 26 = 326.72. Cut 858.23 / 26 = 33.01 for the
+    direction and 10.00 for the variable position: 310.48 and 283.71.
+    """
+    result = commercio_run(
+        SicknessEpisode("ordinary", _MONDAY, _MONDAY),
+        ccnl_id=agreement,
+        level_code=level,
+        roles=frozenset(roles),
         individual_elements=(IndividualElement("posizione_variabile", Decimal(260)),),
     )
-    assert _sum(result, "absence_deduction") == Decimal("353.49")
-    assert _sum(result, "sickness_item") == Decimal("310.48")
+    assert _sum(result, "absence_deduction") == Decimal(full)
+    assert _sum(result, "sickness_item") == Decimal(basic)
