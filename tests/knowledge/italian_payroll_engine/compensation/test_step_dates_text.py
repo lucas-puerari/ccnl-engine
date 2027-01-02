@@ -20,10 +20,17 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.pay_item.facade import SeniorityEarning
+from italian_payroll_engine.pay_item.facade import BaseSalaryEarning, SeniorityEarning
 
 
-def _scatti(slug: str, level: str, hired: date, year: int, month: int) -> Decimal:
+def _line(
+    slug: str,
+    level: str,
+    hired: date,
+    year: int,
+    month: int,
+    kind: type[BaseSalaryEarning] | type[SeniorityEarning] = SeniorityEarning,
+) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year, month),
@@ -41,13 +48,13 @@ def _scatti(slug: str, level: str, hired: date, year: int, month: int) -> Decima
         )
     )
     return sum(
-        (
-            item.amount
-            for item in result.pay_items
-            if isinstance(item, SeniorityEarning)
-        ),
+        (item.amount for item in result.pay_items if isinstance(item, kind)),
         Decimal(0),
     )
+
+
+def _scatti(slug: str, level: str, hired: date, year: int, month: int) -> Decimal:
+    return _line(slug, level, hired, year, month)
 
 
 @pytest.mark.parametrize(("day", "march"), [(15, "33.10"), (16, "0")])
@@ -84,3 +91,16 @@ def test_consorzi_art_34(hire_year: int, day: int, march: str, april: str) -> No
     hired = date(hire_year, 3, day)
     assert _scatti("consorzi-agrari-assocap", "1", hired, 2026, 3) == Decimal(march)
     assert _scatti("consorzi-agrari-assocap", "1", hired, 2026, 4) == Decimal(april)
+
+
+@pytest.mark.parametrize(
+    ("day", "march"), [(1, "3001.64"), (15, "3001.64"), (16, "2906.31")]
+)
+@pytest.mark.census("assicurazioni-ania")
+def test_ania_art_119(day: int, march: str) -> None:
+    """L7: class 2/B rises by EUR 95.33 (3001.64 - 2906.31) at 48 months."""
+    hired = date(2022, 3, day)
+    ania = "assicurazioni-ania"
+    assert _line(ania, "L7", hired, 2026, 3, BaseSalaryEarning) == Decimal(march)
+    assert _line(ania, "L7", hired, 2026, 4, BaseSalaryEarning) == Decimal("3001.64")
+    assert _line(ania, "L7", hired, 2026, 3) == Decimal(0)  # included in class pay

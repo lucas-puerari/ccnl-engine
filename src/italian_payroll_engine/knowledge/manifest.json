@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "4ec3206ff2391355160bfbbf405845bfa93d13631dfdb654c6190ace2113889a",
+      "source_hash": "584980e5888932b5c6ae0622c1f3747654f4b9fedcbddbb54372273028e9af5d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -2618,7 +2618,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cabe19bee31bb2d61adfa61d8506a2c827e8835d5c5e061fb10cd3a7455d42e6",
+      "source_hash": "a3cce1d73645899f43df159c152add20c5e34d8f112b0ae89735a3cd0b56a162",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/assicurazioni-ania.json.gz",
