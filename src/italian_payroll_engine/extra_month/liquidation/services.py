@@ -39,6 +39,11 @@ from italian_payroll_engine.extra_month.leave_share.rules import (
     leave_share,
     maternity_share,
 )
+from italian_payroll_engine.extra_month.liquidation.rules import (
+    disciplinary_exit,
+    disciplinary_on_or_after_exit,
+    excluding_thirteenth,
+)
 from italian_payroll_engine.extra_month.liquidation.weight.rules import (
     run_ratio,
     weighted_settlements,
@@ -102,7 +107,10 @@ def run_settlements(
     A standalone extra-month run cannot pay installments settled on termination.
     """
     if request.extra_month_settlements is not None:
-        return request.extra_month_settlements
+        return excluding_thirteenth(
+            request.extra_month_settlements,
+            disciplinary_on_or_after_exit(request, ccnl),
+        )
     month = request.period_id
     run_id = run_identifier(request.run, month.year, month.month)
     period = request.employment_period
@@ -139,10 +147,11 @@ def run_settlements(
     def days(kind: ExtraMonthKind) -> frozenset[date]:
         return non_accruing | own.get(kind, frozenset())
 
-    accruals = weighted_settlements(settled[str(regular)], request, days, share)
+    due = excluding_thirteenth(settled[str(regular)], disciplinary_exit(ccnl, period))
+    accruals = weighted_settlements(due, request, days, share)
     reduced_clause = ccnl.parameters.thirteenth_reduced_pay
     if reduced_clause is not None and reduced_clause.enabled:
-        shares = reduced_shares(ccnl, request.events)
+        shares = reduced_shares(ccnl, request.events, request.level_code)
         accruals = tuple(
             with_reduced_pay(
                 accrual,
@@ -208,6 +217,7 @@ def settlement_issues(
         pattern=request.work_pattern,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),
     ).get(str(regular), ())
+    settled = excluding_thirteenth(settled, disciplinary_exit(ccnl, period))
     run_id = run_identifier(request.run, month.year, month.month)
     if not settled or not _pays_month(request, run_id, regular):
         return ()

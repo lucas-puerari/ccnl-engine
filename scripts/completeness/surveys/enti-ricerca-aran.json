@@ -48,6 +48,12 @@
       "sha256": "d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea",
       "version": "CCNL Research management, researchers and technologists, 5 March 1998",
       "signed_on": "1998-03-05"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-RICERCA-2006-09_firma.pdf",
+      "sha256": "0d82017b1c53d8d588d493000abada181453f26986870594c3e86b2e1f56dbb6",
+      "version": "CCNL ricerca 2006-2009, biennio economico 2006-2007",
+      "signed_on": "2009-05-13"
     }
   ],
   "institutes": [
@@ -302,6 +308,17 @@
       "quote": "sospensione dal lavoro e dalla retribuzione fino ad un massimo di dieci",
       "requirement_ids": [
         "disciplinary_suspension_withheld_pay"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "cter_ivp",
+      "clause": "Art. 5, comma 1",
+      "text": 8,
+      "page": 3,
+      "quote": "nella misura di 150,00 euro lordi per dodici mensilità",
+      "requirement_ids": [
+        "fixed_allowance_cter_ivp"
       ]
     },
     {
@@ -1363,7 +1380,7 @@
     {
       "id": "base_salary",
       "variant": "research_2024",
-      "clause": "Art. 25",
+      "clause": "Art. 25; Tabelle C3 e C4",
       "text": 1,
       "page": 38,
       "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
@@ -1429,10 +1446,10 @@
     {
       "id": "termination_tfr",
       "variant": "research_2024",
-      "clause": "Art. 25",
+      "clause": "Art. 25; art. 26, comma 2",
       "text": 1,
-      "page": 36,
-      "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
+      "page": 39,
+      "quote": "si considerano solo gli aumenti maturati alla data di cessazione del rapporto di lavoro",
       "requirement_ids": [
         "termination_tfr_research_2024"
       ]

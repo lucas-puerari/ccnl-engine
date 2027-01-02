@@ -11,6 +11,7 @@ from italian_payroll_engine.validators import (
     require_bool,
     require_date,
     require_decimal,
+    require_instance,
     require_str,
 )
 
@@ -18,6 +19,7 @@ __all__ = [
     "PENSION_FEATURE",
     "PENSION_FUND_TYPES",
     "NoPensionFund",
+    "PaidAbsenceCashShares",
     "PensionFundEnrolment",
 ]
 
@@ -26,6 +28,26 @@ PENSION_FEATURE = "pension_fund"
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
+
+
+@dataclass(frozen=True, slots=True)
+class PaidAbsenceCashShares:
+    """Regular cash shares from the month before a qualifying paid absence.
+
+    Amounts exclude enrolment fees and any unrelated compulsory shares.
+    """
+
+    employer: Decimal
+    employee: Decimal
+
+    def __post_init__(self) -> None:  # noqa: D105
+        for name in ("employer", "employee"):
+            require_decimal(
+                getattr(self, name),
+                f"PaidAbsenceCashShares.{name}",
+                feature=PENSION_FEATURE,
+                minimum=_ZERO,
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,6 +116,13 @@ class PensionFundEnrolment:
             takes no ``pension_fund``.
         paper_enrolment: Confirm that the member joined on paper. Otherwise
             a paper-only enrolment fee is not charged.
+        cash_suspended: The fund-confirmed suspension of regular employee
+            and linked employer cash shares for this run. Keep the elected
+            rate and TFR destination; clear this flag when the fund resumes
+            collections. Use only with a fund that records this option.
+        paid_absence_cash_shares: Confirmed prior-month shares for a
+            qualifying paid absence in this run. ``None`` uses ordinary
+            contributions. Do not combine a carry with cash suspension.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``fund_code``
@@ -113,6 +142,8 @@ class PensionFundEnrolment:
     extra_deduction: Decimal | None = None
     enrolled_on: date | None = None
     paper_enrolment: bool = False
+    cash_suspended: bool = False
+    paid_absence_cash_shares: PaidAbsenceCashShares | None = None
 
     @property
     def tfr_only(self) -> bool:
@@ -138,6 +169,19 @@ class PensionFundEnrolment:
         require_bool(
             self.paper_enrolment, f"{owner}.paper_enrolment", feature=PENSION_FEATURE
         )
+        require_bool(
+            self.cash_suspended, f"{owner}.cash_suspended", feature=PENSION_FEATURE
+        )
+        require_instance(
+            self.paid_absence_cash_shares,
+            PaidAbsenceCashShares,
+            f"{owner}.paid_absence_cash_shares",
+            feature=PENSION_FEATURE,
+            optional=True,
+        )
+        if self.cash_suspended and self.paid_absence_cash_shares is not None:
+            msg = f"{owner} cannot suspend and carry cash shares in the same run"
+            raise InvalidInputError(msg, feature=PENSION_FEATURE)
         if self.tfr_only and not self.tfr_to_fund:
             msg = (
                 f"{owner} with employee_rate 0 confers the TFR alone: "

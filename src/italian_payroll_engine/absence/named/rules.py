@@ -15,7 +15,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.criminal.rules import REASON
+from italian_payroll_engine.absence.criminal.rules import REASON, applicable_rule
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.named.vacation.rules import (
     without_hospital_vacation,
@@ -128,7 +128,9 @@ def _suspended_leave(event: AbsenceEvent, clause: AbsenceReason) -> AbsenceEvent
     return replace(leave, suspends_accrual=True)
 
 
-def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEvent, ...]:
+def with_named_leaves(
+    events: Iterable[WorkEvent], ccnl: CCNL, level_code: str | None = None
+) -> tuple[WorkEvent, ...]:
     """Return ``events`` with the leaves the CCNL names suspending the accrual.
 
     Returns:
@@ -141,8 +143,7 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
         if (
             isinstance(event, AbsenceEvent)
             and event.reason == REASON
-            and ccnl.work_rules is not None
-            and ccnl.work_rules.criminal_suspension is not None
+            and applicable_rule(ccnl, level_code) is not None
         ):
             named.append(
                 replace(

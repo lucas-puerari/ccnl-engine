@@ -190,6 +190,37 @@ def test_arrears_follow_the_underlying_pays_tfr_treatment(
     assert _handle_arrears(event, arrears_context).tfr_delta == expected
 
 
+@pytest.mark.parametrize("included", [True, False])
+def test_recovery_reverses_cash_and_ordinary_bases_without_separate_tax(
+    arrears_context: _EventHandlerCtx,
+    included: bool,
+) -> None:
+    """An exact March overpayment of €90.01 is reversed in April."""
+    event = ArrearsEvent(
+        arrears_context.payment_date,
+        Decimal("90.01"),
+        reference_period=PeriodId(2026, 3),
+        in_tfr_base=included,
+        recover_overpayment=True,
+    )
+
+    effect = _handle_arrears(event, arrears_context)
+
+    expected = Decimal("-90.01")
+    (item,) = effect.items
+    (intent,) = effect.intents
+    (decision,) = effect.decisions
+    assert item.amount == intent.amount == decision.amount == expected
+    assert intent.account is AccountKind.CASH_EARNINGS
+    assert effect.inps_delta == effect.irpef_delta == expected
+    assert effect.tfr_delta == (expected if included else 0)
+    assert effect.apart_inps_delta == 0
+    assert effect.apart_arrears == ()
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.reason_code == "gross_pay_recovery"
+    assert decision.inputs["reference_period"] == "2026-03"
+
+
 def test_arrears_of_the_tax_year_enter_the_ordinary_bases(
     arrears_context: _EventHandlerCtx,
 ) -> None:

@@ -37,6 +37,8 @@ _NOTICE = CalculationIssue(
 class _Chain:
     """A pay chain that answers with the call it received."""
 
+    allowances: tuple[()] = ()
+
     @staticmethod
     def scaled(share: Decimal) -> tuple[str, Decimal]:
         """Return the share.

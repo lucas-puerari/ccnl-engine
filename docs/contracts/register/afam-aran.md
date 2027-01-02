@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 91 su 108 |
+| **Clausole con risposta** | 100 su 112 |
 
 [← Scheda del contratto](../afam-aran.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 26 verified / 21 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 26 verified / 22 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -142,7 +142,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
 | CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
 | CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
-| CCNI Scuola 31 August 1999 | associazione | — | [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) |
+| CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171 | amministrazione | — | [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) |
 | Fondo Scuola Espero, Scheda I costi, 17 December 2026 | altro | — | [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) |
 
 ??? note "Note di copertura"
@@ -153,6 +153,12 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PENSION FUND: the AFAM staff join the Fondo Scuola Espero ('compresi i dipendenti dell'AFAM'), 1% + 1% for public employees (employer_funds ESPERO), per the fund's scheda of 28/10/2026.
     
     ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker.
+    
+    AFAM DIRECTOR ALLOWANCE: the January–April 2024 EP1/EP2 fixed allowance is an annual EUR 2,794.57, assumed paid over twelve instalments as with successor position pay. This is a declared, non-blocking rate interpretation; any locally agreed variable quota is additional.
+    
+    AFAM READINGS: CCNL 2005 art. 11(8)(a) excludes academic RPD/RPR in ordinary sickness; art. 15(1) uses the same base for injury. Serious therapies under art. 11(9) and recognized service cause under art. 15(2) have distinct full-pay wording. Under art. 34(1) the 36-hour technical/administrative week supports the declared divisor 156 = 36 × 52 / 12; this is not a signed academic divisor (annual duties of 324/350 hours are not weekly rates). CTPS and no public life-insurance charge are retained as modelling assumptions.
+    
+    PUBLIC END-OF-SERVICE: the model starts with tabellare by band (IIS conglobated) and thirteenth plus fixed elements marked TFR-relevant in the pay data, including CIA, RPD/RPR and fixed director/position pay. No AFAM-specific clause establishing which of those allowances qualify for TFS was found. The TFS reduction currently does not distinguish them from TFR pay; the Espero cash contribution list is separate and excludes CIA.
     
     Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified.
     

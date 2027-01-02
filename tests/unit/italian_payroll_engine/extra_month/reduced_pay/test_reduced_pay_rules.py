@@ -76,7 +76,7 @@ def test_explicitly_disabled_clause_changes_nothing() -> None:
         reason="criminal_case_suspension",
         suspends_accrual=False,
     )
-    assert reduced_shares(disabled, (event,)) == {}
+    assert reduced_shares(disabled, (event,), "ASSISTENTE") == {}
 
 
 def test_prior_loss_is_bounded_by_earned_ratei() -> None:

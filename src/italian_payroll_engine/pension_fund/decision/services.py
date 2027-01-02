@@ -35,7 +35,12 @@ from italian_payroll_engine.pension_fund.compulsory.rules import beside_compulso
 from italian_payroll_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
-from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.pension_fund.decision.rules import (
+    carry_cash,
+    cash_rule,
+    minimum_extra,
+    suspend_cash,
+)
 from italian_payroll_engine.pension_fund.enrolment.fee.services import (
     fee_inputs,
     with_fee,
@@ -48,6 +53,7 @@ from italian_payroll_engine.pension_fund.rules import (
     NOT_ENROLLED,
     resolve_terms,
 )
+from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -80,6 +86,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     no contribution of either side and no fixed amount (``tfr_only``), save
     the increments converted: they left the pay and the employer owes them to
     the fund whatever the worker contributes (Previambiente art. 65 A bis).
+    A documented cash suspension stops voluntary shares without changing TFR.
 
     Args:
         ctx: Context of the run.
@@ -113,6 +120,14 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
     terms = beside_compulsory(ctx, with_fee(ctx, enrolment, terms))
+    if enrolment.cash_suspended:
+        return suspend_cash(terms)
+    if enrolment.paid_absence_cash_shares is not None:
+        return carry_cash(
+            terms,
+            enrolment.paid_absence_cash_shares,
+            regular=ctx.run_kind is RunKind.REGULAR,
+        )
     fixed = converted_seniority(ctx)
     if not enrolment.tfr_only:
         fixed += terms.enrolled_monthly
@@ -296,11 +311,11 @@ def pension_decision(
             source=None if source is None else source.location,
             amount=pension.employer,
         )
-    provenance = terms.rate_period.provenance or terms.fund.provenance
+    reason, provenance = cash_rule(terms)
     return CalculationDecision(
         capability=CAPABILITY,
         status=CalculationStatus.FINAL,
-        reason_code="enrolled",
+        reason_code=reason,
         rule=f"{rule}:employer_funds[{terms.fund.code}]",
         rule_version=version,
         inputs=_inputs(pension),

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
@@ -17,11 +18,72 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
 )
 from italian_payroll_engine.pension_fund.decision.services import pension_terms
-from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import (
+    PaidAbsenceCashShares,
+    PensionFundEnrolment,
+)
+from italian_payroll_engine.run.models import PayrollRun
 from tests.unit.italian_payroll_engine.builders import run_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
+
+
+def test_espero_terms_follow_confirmed_cash_suspension() -> None:
+    """The elected shares stop while the notional TFR destination remains."""
+    ctx = run_context(
+        "istruzione-ricerca-aran",
+        "DOCENTE_SECONDARIA",
+        pension_fund=PensionFundEnrolment(
+            "ESPERO",
+            Decimal("0.01"),
+            True,
+            cash_suspended=True,
+        ),
+    )
+
+    terms = pension_terms(ctx, Decimal(0))
+
+    assert terms is not None
+    assert terms.cash_suspended
+    assert terms.tfr_to_fund
+    assert terms.tfr_notional
+    assert (terms.employee_rate, terms.employer_rate, terms.enrolled_monthly) == (
+        Decimal(0),
+        Decimal(0),
+        Decimal(0),
+    )
+
+
+def test_espero_carry_is_only_applied_to_the_regular_run() -> None:
+    """March carries the two confirmed shares; a March extra run rejects them."""
+    shares = PaidAbsenceCashShares(Decimal("10.01"), Decimal("20.02"))
+    enrolment = PensionFundEnrolment(
+        "ESPERO",
+        Decimal("0.01"),
+        True,
+        paid_absence_cash_shares=shares,
+    )
+    ctx = run_context(
+        "istruzione-ricerca-aran", "DOCENTE_SECONDARIA", pension_fund=enrolment
+    )
+    terms = pension_terms(ctx, Decimal(0))
+
+    assert terms is not None
+    assert terms.carried_shares == shares
+    assert terms.tfr_to_fund
+    assert terms.tfr_notional
+
+    extra = run_context(
+        "istruzione-ricerca-aran",
+        "DOCENTE_SECONDARIA",
+        pension_fund=enrolment,
+        run=PayrollRun.thirteenth(2026, 3),
+    )
+    with pytest.raises(
+        InvalidInputError, match="regular run and a documented fund rule"
+    ):
+        pension_terms(extra, Decimal(0))
 
 
 def test_byblos_uses_the_erc_holder_rate() -> None:

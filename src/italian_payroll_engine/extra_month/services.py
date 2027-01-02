@@ -28,6 +28,9 @@ from italian_payroll_engine.extra_month.balance.rules import (
     window_matured,
     with_window_balance,
 )
+from italian_payroll_engine.extra_month.liquidation.rules import (
+    disciplinary_exit,
+)
 from italian_payroll_engine.extra_month.probation.rules import excludes_ordinary
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
@@ -76,7 +79,9 @@ def run_accrual(
     accrual = request.extra_month_accrual
     if accrual is None:
         accrual = _standalone_accrual(request, ccnl, competence, kind, run)
-    if excludes_ordinary(worker_probation_exit(request, ccnl), kind):
+    if _thirteenth_forfeited(request, ccnl, kind) or excludes_ordinary(
+        worker_probation_exit(request, ccnl), kind
+    ):
         return replace(
             accrual,
             months=0,
@@ -85,6 +90,24 @@ def run_accrual(
             undetermined=False,
         )
     return accrual
+
+
+def _thirteenth_forfeited(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: ExtraMonthKind
+) -> bool:
+    """Apply forfeiture only once the disciplinary dismissal has occurred.
+
+    Returns:
+        Whether the current extra-month payment is forfeited, not recovered.
+    """
+    period = request.employment_period
+    day = None if period is None else period.ended_on
+    return (
+        kind is ExtraMonthKind.THIRTEENTH
+        and day is not None
+        and day <= request.payment_date
+        and disciplinary_exit(ccnl, period) is True
+    )
 
 
 def _standalone_accrual(
@@ -156,7 +179,7 @@ def _standalone_accrual(
         return balanced
     return with_reduced_pay(
         balanced,
-        reduced_shares(ccnl, request.events),
+        reduced_shares(ccnl, request.events, request.level_code),
         stated | own,
         request.thirteenth_reduced_ratei or Decimal(0),
     )

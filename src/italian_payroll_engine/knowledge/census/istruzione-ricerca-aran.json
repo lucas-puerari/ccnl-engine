@@ -101,7 +101,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_temporary_ata_cia_partial_month",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]"
       ],
-      "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5."
+      "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5. Art. 82 c. 5 limits eligibility to annual vacancies and appointments through teaching activities; the Arts. 81/83 referral for RPD does not override the express CIA recipient list. Short ATA omitted; litigation-based variants are outside the clause."
     },
     {
       "id": "allowance_overseas_fixed_term_nonresident_site",
@@ -265,9 +265,11 @@
       "discriminant": "functionaries_98",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 74 c. 3 p. 92: \"98 Euro/mese\" replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50 (109.50); no computed month uses 98."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
+      ],
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "ata_allowance_school",
@@ -284,9 +286,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[ASSISTENTE-104.20]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
       ],
-      "remediation": "Art. 73 c. 1 lett. c p. 91: \"compenso individuale accessorio\"; current 2027 Tabella A5 p. 17 pays 94.60/104.20/116.60 monthly."
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "ata_allowance_school_2024_area",
@@ -299,9 +302,11 @@
       "discriminant": "school_2024_area",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Tabella E1.4 p. 255: \"Compenso Individuale Accessorio (CIA)\" at 98,00 for Funzionari; replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
+      ],
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "back_pay_reinstated_acquittal",
@@ -314,11 +319,11 @@
       "discriminant": "reinstated_acquittal",
       "rule": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "calculation": "back_pay",
-      "state": "absent",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_reinstatement_salary_arrears_from_court_and_past_period"
       ],
-      "remediation": "Have the employer supply eligible missed salary net of prior covered suspension payments. Keep the existing arrears posting scenario, but do not infer presence-linked items or amounts from the reinstatement date."
+      "remediation": "Use ArrearsEvent for reconciled missed fixed pay, less amounts already paid; exclude presence allowances and overtime rather than adding them back."
     },
     {
       "id": "base_salary_ata_part_time",
@@ -382,9 +387,11 @@
       "discriminant": "overseas_iis_offset",
       "rule": "una ritenuta sullo stipendio metropolitano",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Require proof of the qualifying overseas assignment and its preserved IIS baseline. Recover the confirmed amount from the metropolitan salary line, separate from absence deductions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_qualifying_school_overseas_iis_offset"
+      ],
+      "remediation": "For qualifying overseas workers, state the personal IIS at 31 December 2001; enter zero if no offset applies. Do not infer the reduction from the current grade."
     },
     {
       "id": "base_salary_precautionary_suspension",
@@ -465,7 +472,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 12 c. 2 p. 22: \"importi annui lordi degli stipendi tabellari\"; Tabella A2 p. 48 was replaced by 2027 Tabella A2 p. 15 from 1 January 2025; no 2024 payroll month is computable."
+      "remediation": "CCNL 2022-24 Art. 12 c. 2 and A2 set the 2024 contractual gross schedule; loaded from 1 January 2024. The bundled local tax/sector tables do not support a full 2024 public-sector net payslip."
     },
     {
       "id": "base_salary_school_assistants",
@@ -514,7 +521,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella C1 p. 243: \"Retribuzione tabellare dal 1.1.2021\"; superseded by \"con EP conglobato\" from 1 February 2023; no 2022 payroll month is computable."
+      "remediation": "Tabella B1 is not an independent extra payment. C1 PDF pp. 245-246 provides the tabellare effective in the historical schedule from January 2022; from February 2023 the schedule uses conglobated table pay and discontinues the separate EP."
     },
     {
       "id": "base_salary_school_ata_2024",
@@ -529,7 +536,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella E1.5 p. 254: \"decorrenti dalla data di entrata in vigore\"; Art. 59 p. 75 makes this 1 May 2024. Replaced by 2025 Tabella A2 p. 48 from 1 January 2024; no 2024 payroll month is computable."
+      "remediation": "E1.5 PDF p. 256 supplies the classification alignment from May (Art. 59 c. 1), not a separate increment. The historical 2024 tabellare is priced from the later 2022-24 A2, effective January 2024."
     },
     {
       "id": "base_salary_school_ata_2024_increment",
@@ -544,7 +551,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella A1 p. 46: \"Incrementi mensili della retribuzione tabellare\"; replaced by 2027 Tabella A1 p. 13 from 1 January 2025; no 2024 payroll month is computable."
+      "remediation": "2022-24 A1 PDF p. 48 is the uplift already included in 2024 A2 tabellare. Do not pay it twice, or infer the amount of the worker’s December 2023 advance from it."
     },
     {
       "id": "base_salary_school_ata_equalisation_embedded",
@@ -658,6 +665,23 @@
       "remediation": "Art. 71 p. 88: \"sono stati incrementati\" secondo A1 2019-2021; sostituito da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
+      "id": "base_salary_school_ivc_2022_2023",
+      "institute": "base_salary",
+      "variant": "school_ivc_2022_2023",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 12 c. 1"
+      },
+      "discriminant": "school_ivc_2022_2023",
+      "rule": "IVC 2022-2023 previously paid: add the three dated RGS columns by profile and salary band; not the December 2023 advance for 2024.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2022_2023_advances_text.py::test_2022_2023_school_advances"
+      ],
+      "remediation": "IVC 2022-2023 previously paid: add the three dated RGS columns by profile and salary band; not the December 2023 advance for 2024."
+    },
+    {
       "id": "base_salary_school_operators",
       "institute": "base_salary",
       "variant": "school_operators",
@@ -690,6 +714,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_school_part_time_tabellare"
       ],
       "remediation": "Art. 39 c. 10 p. 45: \"proporzionale alla prestazione lavorativa\"; 18/36 ore dimezzano la tabellare A2 p. 15."
+    },
+    {
+      "id": "base_salary_school_supplement_2023",
+      "institute": "base_salary",
+      "variant": "school_supplement_2023",
+      "source": {
+        "document_id": "mef-scuola-una-tantum-2023",
+        "section": "L. 197/2022 art. 1 c. 330"
+      },
+      "discriminant": "school_supplement_2023",
+      "rule": "2023 only; 1.5% for 13 months on the table, no TFS/TFR. Use MEF published amounts. Nonannual fixed-term rows use the entry band; a stated awarded salary band follows the modeled salary classification.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2022_2023_advances_text.py::test_2022_2023_school_advances"
+      ],
+      "remediation": "2023 only; 1.5% for 13 months on the table, no TFS/TFR. Use MEF published amounts. Nonannual fixed-term rows use the entry band; a stated awarded salary band follows the modeled salary classification."
     },
     {
       "id": "base_salary_school_teacher_increment",
@@ -843,9 +884,11 @@
       "discriminant": "transferred_ata_protected_iis",
       "rule": "assegno ad personam non riassorbibile",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "If the legacy transferred worker still qualifies, carry the employer-certified fixed residual as an individual element. A EUR 550 prior amount less EUR 530 equivalent gives EUR 20 per month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_ata_reinstatement_text.py::test_school_transferred_ata_retains_non_absorbable_iis_difference"
+      ],
+      "remediation": "Carry only the positive pre-transfer difference as a non-absorbable individual element; do not pay a second full IIS or recalculate the historical residual."
     },
     {
       "id": "bereavement_leave_fixed_term",
@@ -906,6 +949,25 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 21 p. 31 (2007): \"Il diritto alla fruizione del servizio di mensa gratuita\". Free meals are a service; no cash payroll sum is owed."
+    },
+    {
+      "id": "bonus_lump_sum_school_2022_23_service",
+      "institute": "bonus_lump_sum",
+      "variant": "school_2022_23_service",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "school_2022_23_service",
+      "rule": "di Euro 63,84 per i docenti e di Euro 44,11 per il personale ATA.",
+      "calculation": "bonus_lump_sum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[DOCENTE_SECONDARIA-impiegato-18-18-63.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[COLLABORATORE_SCOLASTICO-operaio-36-36-44.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[COLLABORATORE_SCOLASTICO-operaio-18-36-22.06]"
+      ],
+      "remediation": "The role attests eligible 2022-23 service (permanent or annual/through-June; fixed-term start by 31 December 2022 with no early cessation) and requests the outstanding award. No mandatory payment month is stated. Pay once, pro rata for part-time, outside indirect pay and TFR under arts. 72 and 75."
     },
     {
       "id": "bonus_lump_sum_school_2024_cohort",
@@ -1105,9 +1167,11 @@
       "discriminant": "paid_hold_final_sanction",
       "rule": "privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a caller-priced recovery for prior paid days included in the decision, without deducting those dates again. Two past days at EUR 90 plus one current day at EUR 90 total EUR 270."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_gross_recovery_text.py::test_final_sanction_recovers_only_the_day_paid_in_february"
+      ],
+      "remediation": "Count the hold in the sanction. Recover gross for paid days earlier this tax year once; use absence only for current unpaid days. Handle prior years separately."
     },
     {
       "id": "exam_leave_school",
@@ -1304,9 +1368,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired3-RPD_0-210.40]",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired4-RPD_15-258.70]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_short_substitute_rpd_text.py::test_short_substitute_rpd_uses_thirtieths"
       ],
-      "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027."
+      "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027. CCNL 2003 art. 81 c. 3 refers to CCNI 31.8.1999 art. 25 for modalities, not its recipient list (declared worker-favourable reading). In partial months, use calendar service days / 30 under c. 5. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
     },
     {
       "id": "fixed_allowance_school_rpd_dsga_cia",
@@ -1480,7 +1545,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
       ],
-      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. Art. 35 c. 1 includes fixed-term ATA: 18 hours per school year, capped by appointment dates and prorated for part time. Six hourly visit hours count as one sickness day; the employer states the used hours."
     },
     {
       "id": "medical_leave_ata_hourly",
@@ -1495,9 +1560,11 @@
       "calculation": "medical_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_school_fixed_term_protections_text.py::test_therapy_day_and_hourly_visit[school_annual_or_june_appointment-end0-1603.39]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_school_fixed_term_protections_text.py::test_therapy_day_and_hourly_visit[school_short_appointment-end1-1514.59]"
       ],
-      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. Art. 35 c. 1 includes fixed-term ATA: 18 hours per school year, capped by appointment dates and prorated for part time. Six hourly visit hours count as one sickness day; the employer states the used hours."
     },
     {
       "id": "medical_leave_illness_treatment",
@@ -1558,7 +1625,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
       ],
-      "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates."
+      "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "ordinary_unpaid_day_declared_quota",
@@ -1665,9 +1732,15 @@
       "discriminant": "remote_excluded",
       "rule": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio.",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pass the work-mode calendar to dated extra-pay validation and reject overtime, travel and hardship or risk on agile days. The present payroll input does not establish that day-level guard."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_agile_day_keeps_base_and_next_day_overtime_is_paid",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_formally_agile_day_rejects_incompatible_claim[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_formally_agile_day_rejects_incompatible_claim[travel]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_formally_agile_day_rejects_incompatible_claim[hardship]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_formally_agile_day_rejects_incompatible_claim[risk]"
+      ],
+      "remediation": "Report formal agile dates and split trip claims by day. Resolve conflicts before payroll; working remotely does not cut ordinary salary or valid on-site overtime."
     },
     {
       "id": "overtime_school_ata_approved",
@@ -1717,7 +1790,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
       ],
-      "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours."
+      "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "overtime_school_ata_recovery_cashout",
@@ -1753,7 +1826,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
       ],
-      "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band."
+      "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1787,7 +1860,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]"
       ],
-      "remediation": "Art. 45 p. 65: \"ore eccedenti d’insegnamento\" retain existing rules; approved additional teaching pays EUR 38.50/hour under E1.6."
+      "remediation": "Art. 45 preserves the earlier distinct ore eccedenti regimes; regular excess teaching hours are not inferred from E1.6. EUR 38.50 is only for the stated additional teaching activity, not a historical or ordinary excess-hour base."
     },
     {
       "id": "overtime_teacher_extra_activities",
@@ -1989,9 +2062,11 @@
       "discriminant": "recovery_without_certification",
       "rule": "vengono considerati come aspettativa senza assegni per motivi personali con relativo recupero delle somme indebitamente corrisposte.",
       "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "When required certification is missing, recategorize leave already taken as unpaid and recover the amount actually overpaid. The smallest input is the employer-confirmed original gross overpayment, not a guessed daily divisor or an automatic clawback of all study leave. If the confirmed gross overpayment for one worker was EUR 100, recover EUR 100 gross rather than EUR 0."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_gross_recovery_text.py::test_uncertified_study_leave_recovers_known_overpayment"
+      ],
+      "remediation": "Reclassify uncertified study leave and reverse the reconciled same-year gross overpayment; prior-year recovery and original accrual records need separate handling."
     },
     {
       "id": "paid_study_leave_school_150_hours",
@@ -2067,9 +2142,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-parental]",
-        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_school_hourly_parental_text.py::test_school_hourly_parental_leave_uses_average_scheduled_day"
       ],
-      "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
+      "remediation": "Art. 34 c. 3 (PDF p. 55) pays the first thirty days in full. Art. 34 c. 1 leaves hourly use to D.Lgs. 151/2001 art. 32(1-ter) in the absence of applicable bargaining; use half the average scheduled day. Art. 132 c. 8 is research only, not a school six-hour equivalent. State any local agreement separately."
     },
     {
       "id": "pension_fund_espero_base_per_component",
@@ -2084,7 +2160,7 @@
       "calculation": "pension_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reconcile all payroll components against later fund rules before treating tfr_base as a general proxy. The entry teacher example verifies tabellare and RPD only; statutory optant and other notional amounts are not cash deductions."
+      "remediation": "March 2001 agreement Art. 11(2), PDF p. 481, lists position pay, IIS and thirteenth; the current Espero information sheet note 4 adds RPD. The existing cash contribution still uses the broader TFR base and only has rates dated from 2026. A separate component base with actual event and thirteenth settlement attribution and the correct tax projection remains unimplemented; do not treat CIA, DSGA, positions or the separate EP as signed Espero cash bases."
     },
     {
       "id": "pension_fund_espero_cash_minimum",
@@ -2114,9 +2190,11 @@
       "discriminant": "espero_exit_transfer",
       "rule": "cessa a seguito della risoluzione del rapporto di lavoro.",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "End the employer obligation on confirmed termination; distinguish continued membership, lapse of eligibility and an approved transfer rather than automatically clearing the pension position."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_exit_ends_matching_but_does_not_transfer_member_assets"
+      ],
+      "remediation": "Pay the final eligible wages and rateo before stopping shares. Confirm loss of eligibility separately. The fund handles the member's position and any transfer."
     },
     {
       "id": "pension_fund_espero_joining_fee",
@@ -2133,7 +2211,7 @@
       "scenarios": [
         "tests/unit/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[istruzione-ricerca-aran]"
       ],
-      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
+      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector. Do not use the historical INPDAP startup payment as an employee fee."
     },
     {
       "id": "pension_fund_espero_member_election",
@@ -2146,9 +2224,13 @@
       "discriminant": "espero_member_election",
       "rule": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro.",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Translate a confirmed in-force election to zero cash rates while retaining notional TFR (later Espero statute Art. 8(7), p. 6). Zero employee rate gives that payroll outcome but does not track the notice, effective date or reactivation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_member_election_stops_and_resumption_restores_both_shares[2-False-23.11]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_member_election_stops_and_resumption_restores_both_shares[3-True-0]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_member_election_stops_and_resumption_restores_both_shares[4-False-23.11]"
+      ],
+      "remediation": "Use the confirmed collection status; an effective election pauses both shares without moving TFR. Restore the elected rate when collections resume."
     },
     {
       "id": "pension_fund_espero_paid_absence_carry",
@@ -2161,9 +2243,11 @@
       "discriminant": "espero_paid_absence_carry",
       "rule": "pari a quella versata al fondo nell’ultimo mese solare precedente",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow the employer to carry the last eligible cash contribution for qualifying paid sickness, injury and maternity; a lower current base must not cut either confirmed EUR 20 share."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_qualifying_paid_sickness_carries_both_previous_shares"
+      ],
+      "remediation": "Enter the two regular shares from the month before qualifying paid sickness, injury or maternity; exclude fees and confirm the treatment of split periods."
     },
     {
       "id": "pension_fund_espero_unpaid_suspension",
@@ -2176,9 +2260,11 @@
       "discriminant": "espero_unpaid_suspension",
       "rule": "sono sospese le contribuzioni al Fondo.",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep membership while stopping both cash amounts during a qualifying unpaid suspension; check cases with residual current earnings before using a zero base as the only trigger."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_unpaid_suspension_stops_both_cash_shares_even_with_residual_pay"
+      ],
+      "remediation": "Keep membership and report the unpaid dates plus effective cash suspension; residual earnings do not restart either share."
     },
     {
       "id": "performance_bonus_top_rated",
@@ -2287,9 +2373,12 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[COLLABORATORE_SCOLASTICO-ATA_POSITION_COLLABORATOR-46.15-58.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[ASSISTENTE-ATA_POSITION_FIRST-92.31-108.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[ASSISTENTE-ATA_POSITION_SECOND-138.46-166.67]"
       ],
-      "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month."
+      "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month. Until 30 April 2024 only an awarded Area A/B position is modeled: Sequenza 25 July 2008 art. 2 pays 600/1,200/1,800 in thirteen months, second instead of first. The E1.9 twelve-month division after the switch is a declared reading. No historical operator predecessor award or individualized protection is inferred; state any employer-awarded personal difference separately."
     },
     {
       "id": "position_allowance_ata_personal_protection",
@@ -2404,9 +2493,10 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_dsga_2024_text.py::test_2024_dsga_increase"
       ],
-      "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role."
+      "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role. 2022-24 A4, PDF p. 52: from January 2024 the fixed part is (2,764.20 + 110.50) / 12; 3,031.90 annually follows from 2025."
     },
     {
       "id": "role_allowance_dsga_interim",
@@ -2611,7 +2701,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_first_month_full",
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_second_and_fourth_months"
       ],
-      "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary."
+      "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary. Art. 35 c. 11 and 2007 art. 17 c. 9: certified therapy days are fully paid and excluded from both counts."
     },
     {
       "id": "sickness_fixed_term_short",
@@ -2629,7 +2719,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_first_month_half",
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_after_thirty_paid_days"
       ],
-      "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary."
+      "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary. Art. 35 c. 11 and 2007 art. 17 c. 9: certified therapy days are fully paid and excluded from both counts. Both ordinary pay and job protection reset on 1 September under art. 35 c. 6."
     },
     {
       "id": "sickness_overseas_site_allowance_45_days",
@@ -2732,7 +2822,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
       ],
-      "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated."
+      "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated. Art. 20 c. 3 specifically includes fixed terms within appointment dates and a further appointment conferred during the illness. State service cause only once recognised; the engine does not infer a further appointment."
     },
     {
       "id": "sunday_holiday_educational_shift",
@@ -2787,7 +2877,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-operaio-36-1514.59]"
       ],
-      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 757.30; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
+      "remediation": "CCNL 2019-2021 arts. 22 and 27 cc. 7-9 (PDF pp. 32 and 42) and CCNL 2007 art. 77: ATA only; halve the entire tabellare by salary band, not the RIA. State RIA and family allowance separately. Teaching staff remain outside this clause (art. 48 refers to the separate discipline); use employer-stated treatment. Record later judicial settlements as arrears. The ordinary rateo and accrual readings remain notified."
     },
     {
       "id": "suspension_allowance_school_precautionary_50_percent",
@@ -2920,7 +3010,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 12 p. 22 (2025) was replaced from 1 January 2025 by Art. 4 and Table A2 p. 15 (2027); no 2024 computed payroll month."
+      "remediation": "Art. 12 supplies the historical 2024 tabellare and Art. 13 governs its downstream effects. Read the contractual gross schedule even though the bundled full public-sector net calculation for 2024 lacks tax/sector tables; do not post A1 separately."
     },
     {
       "id": "termination_tfr_school_salary_increases",
@@ -2938,6 +3028,23 @@
         "tests/knowledge/italian_payroll_engine/termination/test_istruzione_school_notice_tfr_text.py::test_2027_increase_is_only_from_its_effective_date"
       ],
       "remediation": "Art. 5 c. 2 p. 4 (2027): only salary increases matured by cessation enter TFR, not TFS; A2 p. 15 changes the base on 1 January 2027."
+    },
+    {
+      "id": "termination_tfr_separate_perequativo",
+      "institute": "termination_tfr",
+      "variant": "separate_perequativo",
+      "source": {
+        "document_id": "servizi2-inps-it-messaggizip-messaggio-numero-3224-del-30-08-2018-pdf",
+        "section": "§3"
+      },
+      "discriminant": "separate_perequativo",
+      "rule": "non concorre alla determinazione della prestazione, né ai fini del TFS (Indennità di buonuscita e Indennità premio di servizio) né ai fini del TFR",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_school_perequativo_text.py::test_perequativo_remains_cash_but_never_enters_tfs_or_tfr"
+      ],
+      "remediation": "Pay the separate elemento perequativo in 12 months without accruing TFR or TFS on it. From February 2023 the signed table has folded it into the tabellare; do not strip it from tabellare."
     },
     {
       "id": "termination_tfr_teacher_rpd",
@@ -2967,9 +3074,11 @@
       "discriminant": "disciplinary_exit",
       "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "April 2018 Art. 1(10) p. 11 and January 2024 Art. 1(16) p. 13 preserve compatible, unreplaced clauses; neither text specifically replaces this exclusion. Confirm statutory compatibility before suppressing the exit accrual. If applicable: three months at EUR 1,500 annual thirteenth: EUR 375 to zero. No current dismissal-specific option was found."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_school_final_ratei[dismissal-True-0.00]"
+      ],
+      "remediation": "Art. 80 c. 5 excludes unpaid ratei on a stated disciplinary dismissal. Just cause alone is not discipline; when unstated retain the ratei with a nonblocking notice. Resignation remains payable under L. 656/1964 art. 10; do not recover previously paid ratei."
     },
     {
       "id": "thirteenth_month_probation_exit",

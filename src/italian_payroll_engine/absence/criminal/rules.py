@@ -22,8 +22,11 @@ from italian_payroll_engine.types import present
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.absence.criminal.models import CriminalSuspensionRule
     from italian_payroll_engine.absence.inputs import AbsenceEvent
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.extra_month.reduced_pay.models import ReducedPayRule
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
@@ -36,12 +39,25 @@ def named(event: AbsenceEvent, terms: HourlyTerms) -> bool:
     Returns:
         Whether a named rule is present for the absence.
     """
-    work = None if terms.ccnl is None else terms.ccnl.work_rules
     return (
         event.reason == REASON
-        and work is not None
-        and work.criminal_suspension is not None
+        and applicable_rule(terms.ccnl, terms.level_code) is not None
     )
+
+
+def applicable_rule(
+    ccnl: CCNL | None, level_code: str | None
+) -> CriminalSuspensionRule | None:
+    """Select the signed suspension rule for the worker.
+
+    Returns:
+        The rule, or None when absent or restricted to other levels.
+    """
+    work = None if ccnl is None else ccnl.work_rules
+    rule = None if work is None else work.criminal_suspension
+    if rule is not None and rule.level_codes and level_code not in rule.level_codes:
+        return None
+    return rule
 
 
 def _notice(code: str, message: str, work: CCNLWorkRules) -> CalculationIssue:
@@ -133,6 +149,18 @@ def _accrual_reading(clause: ReducedPayRule | None) -> str:
     )
 
 
+def _retained_table(rule: CriminalSuspensionRule, chain: MonthlyPayChain) -> Decimal:
+    """Price tabellare separately from the caller's RIA.
+
+    Returns:
+        The retained table pay, including any retained scale steps.
+    """
+    if rule.table_includes_seniority:
+        return money((chain.base + chain.seniority) * rule.table_share)
+    seniority = chain.seniority if rule.seniority_whole else Decimal(0)
+    return money(chain.base * rule.table_share) + seniority
+
+
 def price(
     event: AbsenceEvent, terms: HourlyTerms
 ) -> tuple[AbsenceEvent, tuple[CalculationDecision, ...], tuple[CalculationIssue, ...]]:
@@ -149,8 +177,8 @@ def price(
         InvalidInputError: When the rule, day quota or required salary is absent,
             or the caller contradicts a paid suspension.
     """
-    work = terms.ccnl.work_rules if terms.ccnl is not None else None
-    if work is None or work.criminal_suspension is None:
+    rule = applicable_rule(terms.ccnl, terms.level_code)
+    if rule is None:
         msg = "the agreement has no criminal-case suspension rule"
         raise InvalidInputError(msg, field="AbsenceEvent.reason", feature="absence")
     portion, count = named_suspension_quota(event, terms)
@@ -167,13 +195,12 @@ def price(
     if chain is None:
         msg = "the monthly salary table is required for the suspension"
         raise InvalidInputError(msg, field="AbsenceEvent.reason", feature="absence")
-    rule = work.criminal_suspension
+    work = present(present(terms.ccnl).work_rules)
     run_chain = terms.pay_chain or chain
     normal = run_chain.base + run_chain.seniority + run_chain.allowances_total
     monthly = chain.base + chain.seniority + chain.allowances_total
-    seniority = chain.seniority if rule.seniority_whole else Decimal(0)
     ria = event.ria_monthly or Decimal(0)
-    due = money(chain.base * rule.table_share) + seniority + ria
+    due = _retained_table(rule, chain) + ria
     difference = max(Decimal(0), monthly - due)
     amount = min(normal, money(difference * portion))
     settled = replace(event, hourly_rate=amount / event.hours, no_pay_due=False)

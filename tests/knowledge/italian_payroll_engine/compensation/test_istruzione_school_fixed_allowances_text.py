@@ -4,6 +4,8 @@ Tables A3-A5 pp. 49-50 (2025) and pp. 16-17 (2027) set the
 monthly RPD and CIA and the annual fixed DSGA allowance for twelve months.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -18,6 +20,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
@@ -101,6 +104,38 @@ def test_arts_fixed_allowances_all_school_components(
     direction = allowances(year, "FUNZIONARIO_ED_ESPERTO", frozenset({"dsga"}))
     assert direction["DSGA_FIXED"].quantize(Decimal("0.01")) == Decimal(dsga)
     assert direction["CIA"] == Decimal(0)
+
+
+def test_2024_ata_cia_increase_and_classification() -> None:
+    """2022-24 A5 p. 52: 79.40 + 4.90 = 84.30; 87.50 + 5.40 = 92.90.
+
+    CCNL 2019-21 art. 74(3-4), p. 92: functionary CIA begins with the
+    new classification; 98.00 + 6.00 = 104.00 when in that area.
+    """
+    for level, day, expected in (
+        ("COLLABORATORE_SCOLASTICO", date(2023, 12, 31), "79.40"),
+        ("COLLABORATORE_SCOLASTICO", date(2024, 1, 1), "84.30"),
+        ("OPERATORE", date(2024, 1, 1), "84.30"),
+        ("ASSISTENTE", date(2024, 1, 1), "92.90"),
+        ("FUNZIONARIO_ED_ESPERTO", date(2024, 4, 30), "0.00"),
+        ("FUNZIONARIO_ED_ESPERTO", date(2024, 5, 1), "104.00"),
+        ("FUNZIONARIO_ED_ESPERTO", date(2024, 12, 31), "104.00"),
+        ("FUNZIONARIO_ED_ESPERTO", date(2025, 1, 1), "109.50"),
+    ):
+        got = historical_allowance(level, "CIA", day)
+        assert got == Decimal(expected)
+
+
+def historical_allowance(level: str, code: str, day: date) -> Decimal | None:
+    """Read a historical contractual quota without unsupported tax tables.
+
+    Returns:
+        The monthly quota; None where the allowance is not applicable.
+    """
+    grid = load_ccnl("istruzione-ricerca-aran").level_by_code(level).fixed_allowances
+    period = next(a for a in grid if a.code == code).monthly.period_at(day)
+    assert period is not None
+    return period.value
 
 
 def test_telework_project_monthly_reimbursement_caller_amount() -> None:

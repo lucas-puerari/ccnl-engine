@@ -163,6 +163,8 @@ class CCNLParameters(BaseModel):
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None
     thirteenth_reduced_pay: ReducedPayRule | None = None
+    # A signed clause excluding unpaid ratei on a disciplinary dismissal only.
+    thirteenth_disciplinary_exit: RuleProvenance | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )

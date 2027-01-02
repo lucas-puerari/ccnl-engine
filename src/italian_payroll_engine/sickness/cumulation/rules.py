@@ -196,13 +196,14 @@ class CumulativeTreatment:
 
         Returns:
             The first day of the treatment chain for a comporto over the
-            chain, within the band's ``window_days``; else the start of the
-            band's own window, else of the ``window_years`` of the cumulation.
+            chain, else the band's fixed-year or rolling window.
         """
         if self.cumulation.comporto_over_chain:
             return lim.chain_window_first(self.chain[1], self.band, day)
         if self.cumulation.episode_window_provenance is not None:
             day = self.episode.started_on
+        if (month := self.band.comporto_year_start_month) is not None:
+            return date(day.year - (day.month < month), month, 1)
         if (days := self.band.window_days) is not None:
             return day - timedelta(days=days - 1)
         months = self.band.window_months
