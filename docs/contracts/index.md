@@ -89,7 +89,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | B254 | 36.172 | aprile&nbsp;2025 | 4 su 69 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | T241 | 35.484 | maggio&nbsp;2026 | 15 su 98 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | C01A | 34.141 | agosto&nbsp;2026 | 18 su 275 | 📝&nbsp;Bozza |
-| [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | IC35 | 33.077 | dicembre&nbsp;2025 | 16 su 99 | 📝&nbsp;Bozza |
+| [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | IC35 | 33.077 | dicembre&nbsp;2025 | 16 su 100 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | E018 | 31.744 | maggio&nbsp;2025 | 6 su 135 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | D111 | 29.482 | - | 28 su 181 | 📝&nbsp;Bozza |
 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | G016 | 28.659 | novembre&nbsp;2024 | 86 su 86 | 🤖&nbsp;AI |
@@ -108,7 +108,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | F021 | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | E016 | 15.290 | maggio&nbsp;2024 | 9 su 164 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | C021 | 14.074 | febbraio&nbsp;2026 | 12 su 100 | 📝&nbsp;Bozza |
-| [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | I192 | 13.687 | gennaio&nbsp;2023 | 9 su 77 | 📝&nbsp;Bozza |
+| [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | I192 | 13.687 | gennaio&nbsp;2023 | 9 su 78 | 📝&nbsp;Bozza |
 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | D0L1 | 13.251 | maggio&nbsp;2026 | 12 su 179 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | C016 | 13.145 | giugno&nbsp;2025 | 25 su 227 | 📝&nbsp;Bozza |
 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | G091 | 12.941 | gennaio&nbsp;2026 | da leggere | 📝&nbsp;Bozza |

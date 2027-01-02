@@ -5395,7 +5395,10 @@
         }
       },
       "apprentice_level_amount": true,
-      "apprentice_pct_scaled": true
+      "apprentice_pct_scaled": true,
+      "step_start": {
+        "default": 15
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -5686,7 +5689,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "a4369deb1c54731821311f1291c907956dac9f257c2d811a678171b95af28c7c",
+    "source_hash": "331e223e761e1c27cedf52a070ac5d2082998dfc3875753ba2a987321ebf7e37",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
