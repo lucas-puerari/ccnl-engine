@@ -7836,7 +7836,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "b5c42893362e140ed76d7003f539c6e87ca5c593bb81290a45244d82a4a569c9",
+    "source_hash": "26cc1c2354879dc210558e0c6ac0a0833216484b560a0009216119420329ac2e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -12179,7 +12179,24 @@
       "verification_status": "unverified",
       "effective_from": "2018-05-22"
     },
-    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is not priced: state it as arrears."
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is included; enter any amount settled separately in already_paid."
+  },
+  "reinstatement_thirteenth": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+        "kind": "amministrazione",
+        "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+        "published_on": "2025-10-27",
+        "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+      },
+      "page": "88",
+      "section": "Art. 60 cc. 2-4",
+      "quote": "la tredicesima è dovuta in ragione di\n  un dodicesimo per ogni mese intero di servizio prestato e, per le frazioni di mese,\n  in ragione di un trecentosessantacinquesimo per i giorni prestati nel mese"
+    },
+    "transformation": "The fixed thirteenth follows the pay restored under 2016-2018 Arts. 68 c. 8 and 69 c. 4 (PDF pp. 82-83). Exclude allowances paid only twelve times; use the last priced month in each restored calendar year as the reference rate. The event does not reprice service outside the restored span."
   },
   "reinstatement_individual_pay": true
 }

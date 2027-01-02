@@ -15,7 +15,12 @@ class ReinstatementBackpayEvent:
     """Fixed pay of days not worked, net of any indemnity already received.
 
     ``already_paid`` covers the entire span. If unknown, no sum is posted:
-    paying the full wage could pay the same days twice.
+    paying the full wage could pay the same days twice. Where the agreement
+    restores the thirteenth, include any amount of that thirteenth settled
+    separately in ``already_paid``, along with any suspension indemnity.
+    Only include the share attributable to this span, not ordinary accrual
+    for time worked outside it. Agreements without a sourced opt-in are
+    unchanged.
     """
 
     event_date: date
@@ -27,6 +32,9 @@ class ReinstatementBackpayEvent:
 
     def __post_init__(self) -> None:
         """Reject reversed spans and negative or out-of-range caller amounts.
+
+        Returns:
+            None after validating the supplied fields.
 
         Raises:
             InvalidInputError: When the span or an amount is invalid.

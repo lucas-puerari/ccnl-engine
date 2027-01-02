@@ -24,6 +24,7 @@ from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
     _handle_reinstatement,
     _priced_parts,
+    _thirteenth_parts,
     _tfr_share,
 )
 from italian_payroll_engine.variable_pay.reinstatement.inputs import (
@@ -300,6 +301,39 @@ def test_an_allowance_left_out_does_not_stop_the_next_one() -> None:
     """The pay of a role not held comes first; the 100 after it is restored."""
     other = _allowance(70, code="OTHER", role="head")
     assert _month(other, _allowance()) == 1100
+
+
+def test_thirteenth_uses_year_end_rate_and_fraction_of_restored_service() -> None:
+    """December earns 1/12 of 1,095; February earns 1/365 of 2,190.
+
+    January is unpriced, February's 12-payment allowance is out, and its
+    365 allowance is taxable but outside the TFR base.
+    """
+    monthly = _allowance(90, code="TWELVE", months_per_year=12)
+    outside = _allowance(365, code="OUT", role="post", tfr_relevant=False)
+    terms = _terms(monthly, outside, roles=frozenset({"post"}))
+    contract = terms.ccnl.model_copy(
+        update={"reinstatement_thirteenth": terms.ccnl.reinstatement_backpay}
+    )
+    level = terms.level.model_copy(
+        update={
+            "base_salary": _series((date(2025, 12, 1), 730), (date(2026, 2, 1), 1825))
+        }
+    )
+    terms = replace(terms, ccnl=contract, level=level)
+    event = ReinstatementBackpayEvent(
+        date(2026, 3, 10), date(2025, 12, 1), date(2026, 2, 1), Decimal(0)
+    )
+    december, february = date(2025, 12, 1), date(2026, 2, 1)
+
+    extras = _thirteenth_parts(
+        event, terms, [(december, Decimal(1185)), (february, Decimal("81.43"))]
+    )
+
+    assert extras == {
+        december: (Decimal("91.25"), Decimal("60.83")),
+        february: (Decimal("6.00"), Decimal("5.00")),
+    }
 
 
 def test_an_allowance_paid_more_times_to_a_role_is_restored_by_the_month() -> None:
