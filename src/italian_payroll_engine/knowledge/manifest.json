@@ -3898,7 +3898,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "916dc68d3bba6b7d96fad935aa1d0c0d96d1989a6b074dbad32edf1085dcaf15",
+      "source_hash": "efd7dbb03ce3cef6f50a8cac7fdc2b7c420c93ef48ee767007a48e57d476c8a2",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/laterizi-industria-f021.json.gz",
