@@ -2383,7 +2383,7 @@
           }
         },
         {
-          "code": "IND_AMMINISTRAZIONE",
+          "code": "IND_AMMINISTRAZIONE_TREDICI",
           "description": "Indennità di amministrazione, Ministero della giustizia - Dipartimento dell'amministrazione penitenziaria e per la giustizia minorile e di comunità",
           "monthly": {
             "periods": [
@@ -5219,7 +5219,7 @@
           }
         },
         {
-          "code": "IND_AMMINISTRAZIONE",
+          "code": "IND_AMMINISTRAZIONE_TREDICI",
           "description": "Indennità di amministrazione, Ministero della giustizia - Dipartimento dell'amministrazione penitenziaria e per la giustizia minorile e di comunità",
           "monthly": {
             "periods": [
@@ -8055,7 +8055,7 @@
           }
         },
         {
-          "code": "IND_AMMINISTRAZIONE",
+          "code": "IND_AMMINISTRAZIONE_TREDICI",
           "description": "Indennità di amministrazione, Ministero della giustizia - Dipartimento dell'amministrazione penitenziaria e per la giustizia minorile e di comunità",
           "monthly": {
             "periods": [
@@ -13253,7 +13253,7 @@
       },
       {
         "kind": "info",
-        "text": "CCNL Funzioni Centrali 2025-2027 (S005) firmato definitivamente il 2026-08-06; in vigore dal 2026-08-07. Incrementi retroattivi al 1/1/2025 e 1/1/2026 liquidati con gli stipendi di agosto/settembre 2026. Tre periodi aggiornati: 2025-01-01, 2026-01-01, 2027-01-01. Fonte: CISL FP (cislfp.it), testo ARAN definitivo non ancora pubblicato su aranagenzia.it al 2026-09-09."
+        "text": "CCNL 2025-2027 (S005), signed definitively on 6 August 2026 and in force from 7 August 2026. The increases due from 1 January 2025 and 1 January 2026 are arrears. Three pay tables: 1 January 2025, 2026 and 2027. Source: the text signed at ARAN, published on aranagenzia.it, Tabella 3, p. 66."
       },
       {
         "kind": "info",
@@ -13282,6 +13282,10 @@
       {
         "kind": "info",
         "text": "PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual."
+      },
+      {
+        "kind": "info",
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it. Salary differentials go in Employment.individual_elements and enter the hour of overtime and shifts. Individual seniority pay (RIA), personal and position allowances stated there would enter that hour too, which the text excludes: state the hourly rate on the event. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness, as the text says (c209278 art. 24(10)(a), p. 39)."
       }
     ]
   },
@@ -13291,7 +13295,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "2b84e0b56c5eea5d571195a8d3cf399bcf0bcc4605743f9c9f1c775cd8657a62",
+    "source_hash": "08b13aaf52406c093df91ace34f54413b13fcf1481cbaa40af7768de00ea30a1",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13477,6 +13481,56 @@
               "review_id": "2026-12-23-ai-funzioni-centrali-aran-sunday-rest"
             },
             "note": "The Sunday of who rests on another day is festive: art. 29 (PDF p. 35) 'Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo Stato'."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours, 15% (art. 29 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-12",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "hour_base": "gross_incl_allowances",
+          "rateo_base_excluded": [
+            "BILINGUAL_A2",
+            "BILINGUAL_B1",
+            "BILINGUAL_B2",
+            "BILINGUAL_C1",
+            "IND_AMMINISTRAZIONE",
+            "IND_ENTE",
+            "IND_QUALIFICAZIONE_PROFESSIONALE"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "41",
+              "section": "Art. 29(5)-(6)",
+              "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla\nretribuzione oraria globale di fatto"
+            },
+            "transformation": "15% on the global hour; 25% on the hours past a quarter of the agreed monthly hours, or yearly hours where the caller states them. Same text in c84769 art. 59(5)-(6), p. 68. The global hour holds the thirteenth share and the monthly allowances; the variable pay received in the year (art. 29(2)(c) of c209278) is not in it: the caller states the hourly rate when it matters.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
           }
         }
       ],
@@ -14334,7 +14388,94 @@
             "transformation": "Select only on a stated full-time 35-hour schedule under c84769 art. 18(1), p. 26, with no change to monthly pay."
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+              "published_on": "2025-01-27"
+            },
+            "page": "46",
+            "section": "Art. 29(2)(a)",
+            "quote": "retribuzione base mensile: è costituita dal valore economico mensile dello stipendio\ntabellare e dei differenziali stipendiali in godimento"
+          },
+          "transformation": "The salary differentials the caller states as individual elements enter the hour of overtime, shifts and unpaid hours. The hour leaves out the individual seniority pay and personal or position allowances (lett. b): this rule cannot tell them apart, so the caller states the hourly rate of a worker who has them.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "monthly": true,
+        "annual_when_stated": true,
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2018-02-12",
+              "valid_until": null,
+              "value": "0.25"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2025-2027",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+              "published_on": "2026-08-06"
+            },
+            "page": "41",
+            "section": "Art. 29(5)-(6)",
+            "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla\nretribuzione oraria globale di fatto"
+          },
+          "transformation": "15% on the global hour; 25% on the hours past a quarter of the agreed monthly hours, or yearly hours where the caller states them. Same text in c84769 art. 59(5)-(6), p. 68. The global hour holds the thirteenth share and the monthly allowances; the variable pay received in the year (art. 29(2)(c) of c209278) is not in it: the caller states the hourly rate when it matters.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-centrali-2016-2018",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+            "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+            "published_on": "2018-02-12"
+          },
+          "page": "33",
+          "section": "Art. 27(2)-(3)",
+          "quote": "da utilizzarsi entro l’anno successivo a quello di\nmaturazione"
+        },
+        "transformation": "The hours go to the account and their premium is paid in cash. DECLARED READING: the text does not say what becomes of hours not used by the end of the next year; they are hours worked, so they are paid with the pay of that December, the reading more favourable to the worker and the one of the healthcare agreement.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+          "verification_status": "unverified"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",
@@ -14364,7 +14505,7 @@
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
         },
-        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). This file holds no element past lett. b), the indennità di amministrazione being no part of it, so every reading takes off the same amount."
+        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). With the indennità di amministrazione in the file the two readings differ: see the reason strike."
       },
       "hours": {
         "method": "up_to_day",
@@ -14398,7 +14539,70 @@
             "review_id": "2026-12-25-ai-funzioni-centrali-aran-absence-hour"
           }
         }
-      }
+      },
+      "base_excluded": [],
+      "reasons": [
+        {
+          "reason": "paid_precautionary_suspension",
+          "shares": [
+            {
+              "valid_from": "2018-02-12",
+              "share": "1"
+            }
+          ],
+          "longest_days": 30,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2016-2018",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+                "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+                "published_on": "2018-02-12"
+              },
+              "page": "78",
+              "section": "Art. 63(1)",
+              "quote": "per\nun periodo di tempo non superiore a trenta giorni, con conservazione della\nretribuzione"
+            },
+            "transformation": "The suspension during a disciplinary procedure keeps the whole pay for at most thirty days. When it ends in a suspension without pay, the employer states that suspension apart (c. 2).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "strike",
+          "hourly_base": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2016-2018",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+                "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+                "published_on": "2018-02-12"
+              },
+              "page": "93",
+              "section": "Art. 81(1)",
+              "quote": "la trattenuta per ogni ora è\npari alla misura oraria della retribuzione di cui all’art. 70 comma 2, lett. b)"
+            },
+            "transformation": "A strike divides the individual monthly pay, without the administration allowance. DECLARED READING: any other unpaid day or hour divides the whole monthly pay, the administration or entity allowance in it, as in the other public agreements: c209278 art. 29(4), p. 46, divides 'la corrispondente retribuzione mensile', a whole month not worked loses every element, and the strike alone names lett. b).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -14441,6 +14645,44 @@
         "transformation": "28 days on a five-day week (c. 2); 26 for a worker hired for the first time in a public administration, for the first three years of service (cc. 4-5). From 1 January 2027 art. 21 of the CCNL 2025-2027 (p. 31: 'Il presente articolo entra in vigore il 1° gennaio 2027') gives 28 days to every worker: the 26-day tier ends on that day. The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
       },
       "week_days_annual_days": [
+        {
+          "days": 4,
+          "annual_days": "22.4",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20.8",
+              "valid_until": "2027-01-01"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "22.4"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+                "published_on": "2025-01-27"
+              },
+              "page": "30",
+              "section": "Art. 18(3)",
+              "quote": "riproporzionamento delle giornate di ferie annue"
+            },
+            "transformation": "Four days a week: 28 x 4/5 = 22.4 days, and 26 x 4/5 = 20.8 in the first three years until the end of 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
         {
           "days": 6,
           "annual_days": "32",
@@ -14597,6 +14839,35 @@
           },
           "transformation": "Use c209278 art. 29(4) p. 46 for the daily wage. Cash out only at cessation when the employer certifies involuntary inability, as in c209278 joint declaration 5 p. 34. Do not monetize recovery days."
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 12,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2016-2018",
+              "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+              "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+              "published_on": "2018-02-12"
+            },
+            "page": "33",
+            "section": "Art. 27(2)-(3)",
+            "quote": "da utilizzarsi entro l’anno successivo a quello di\nmaturazione"
+          },
+          "transformation": "The hours go to the account and their premium is paid in cash. DECLARED READING: the text does not say what becomes of hours not used by the end of the next year; they are hours worked, so they are paid with the pay of that December, the reading more favourable to the worker and the one of the healthcare agreement.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -14701,7 +14972,12 @@
           "verification_status": "unverified"
         },
         "transformation": "The stated service cause must qualify under paragraph 3, including recognition before the end of the former statutory coverage. Pay the full salary during the protected period, not the ordinary 90% or 50%."
-      }
+      },
+      "individual_accessory_pay_codes": [
+        "indennita_posizione_organizzativa",
+        "indennita_specifiche_responsabilita",
+        "retribuzione_di_posizione"
+      ]
     },
     "notice": {
       "bands": [
@@ -15396,6 +15672,196 @@
           "verification_status": "unverified"
         },
         "transformation": "All suspensions under this article lose regular salary but retain an indemnity of half tabellare and full acquired RIA. The employer states the family benefit where due."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "fixed_term_bank": {
+          "minimum_months": 6,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+                "published_on": "2025-01-27"
+              },
+              "page": "41",
+              "section": "Art. 26(2)",
+              "quote": "riproporzionata alla\ndurata temporale, nell’anno solare di riferimento, del contratto a tempo determinato"
+            },
+            "transformation": "150 hours times the days of the agreed term in the calendar year over the days of the year, for terms of at least six months with their extensions.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+              "published_on": "2025-01-27"
+            },
+            "page": "41",
+            "section": "Art. 26(1)",
+            "quote": "permessi retribuiti, nella misura massima individuale di 150 ore\nper ciascun anno solare"
+          },
+          "transformation": "Paid hours of each calendar year; the employer checks the quota of 3% of the staff and the enrolment. The hours of a horizontal part-timer follow art. 29(9)(b) of c246097, which the caller applies.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "rating_premium_floor": {
+      "valid_from": "2018-02-12",
+      "share": "0.30",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-centrali-2016-2018",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018, 12 febbraio 2018",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+            "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+            "published_on": "2018-02-12"
+          },
+          "page": "91",
+          "section": "Art. 78(2)",
+          "quote": "non potrà comunque essere inferiore al 30% del valore medio pro-capite dei premi\nattribuiti al personale valutato positivamente"
+        },
+        "transformation": "Floor of the increase for the best ratings; the local agreement sets the amount and the share of staff.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "mission_expenses": {
+        "special_daily": {
+          "periods": [
+            {
+              "valid_from": "2018-02-12",
+              "valid_until": "2026-08-07",
+              "value": "25.82"
+            },
+            {
+              "valid_from": "2026-08-07",
+              "valid_until": null,
+              "value": "28.40"
+            }
+          ]
+        },
+        "meal_caps": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2018-02-12",
+                  "valid_until": "2026-08-07",
+                  "value": "22.26"
+                },
+                {
+                  "valid_from": "2026-08-07",
+                  "valid_until": null,
+                  "value": "24.48"
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_from_exclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2018-02-12",
+                  "valid_until": "2026-08-07",
+                  "value": "44.26"
+                },
+                {
+                  "valid_from": "2026-08-07",
+                  "valid_until": null,
+                  "value": "48.68"
+                }
+              ]
+            }
+          }
+        ],
+        "continuous_limit": {
+          "days": 240,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "58",
+              "section": "Art. 39(10)",
+              "quote": "cessa di essere corrisposto dopo i primi 240 giorni di\ntrasferta continuativa nella medesima località"
+            },
+            "transformation": "Same limit in c84769 art. 82(10), p. 95.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-centrali-2025-2027",
+            "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+            "published_on": "2026-08-06"
+          },
+          "page": "56",
+          "section": "Art. 39(1)(c)-(d), (5)",
+          "quote": "nel limite di complessivi € 48,68"
+        },
+        "transformation": "Meal ceilings of 24.48 from eight to twelve hours and 48.68 for two meals beyond twelve, and the flat sum of 28.40 of c. 5 (p. 57), from 7 August 2026; before, 22.26, 44.26 and 25.82 (c84769 art. 82, pp. 94-95). The statutory daily allowance stays with the caller.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
+          "verification_status": "unverified"
+        }
       }
     }
   },

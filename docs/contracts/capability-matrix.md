@@ -119,7 +119,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `addizionale_comunale` | Addizionale comunale IRPEF | core | net | native | decided | decision | `facts.comune_belfiore` | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `family_deductions` | Detrazioni familiari a carico (Art. 12 TUIR) | core | net | native | decided | decision | `facts.family_composition`, `current_year` | children, other_dependants, sole_parent_first_child, spouse, spouse_increase_bands | semplificato | 4 / 0 / 4 / 0 |
 | `art15_deductions` | Detrazioni art. 15 TUIR al conguaglio per gli oneri trattenuti o erogati dal datore (art. 23 c. 3 DPR 600/1973): spese sanitarie e premi assicurativi | core | net | native | decided | decision | `current_year.art15_expenses` | nessuna | attuato | nessuna regola inclusa |
-| `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1142 / 165 / 0 / 0 |
+| `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1142 / 166 / 0 / 0 |
 | `night_work` | Lavoro notturno | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 381 / 5 / 0 / 0 |
 | `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 846 / 40 / 0 / 0 |
 | `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 410 / 34 / 0 / 0 |

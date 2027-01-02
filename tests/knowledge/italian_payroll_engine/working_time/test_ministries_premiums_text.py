@@ -192,3 +192,15 @@ def test_holiday_shift_rates_by_agreement(
     band = next(b for b in rules.time_supplements.supplement_bands if b.code == code)
     assert band.rate.value_at(date(2025, 1, 27)) == Decimal(until_january_2025)
     assert band.rate.value_at(date(2025, 1, 28)) == Decimal(after)
+
+
+def test_patron_saint_day_is_a_holiday() -> None:
+    """c84769 art. 29(1), p. 35, and art. 21: 8 x 11.76 x 20% = 18.82 in Rome."""
+    result = commercio_run(
+        HolidayWorkEvent(date(2026, 6, 29), hours=_HOURS, kind=HolidayWorkKind.HOLIDAY),
+        month=6,
+        ccnl_id="funzioni-centrali-aran",
+        level_code="ASSISTENTI",
+    )
+    (item,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
+    assert item.amount == Decimal("18.82")

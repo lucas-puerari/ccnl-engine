@@ -41,7 +41,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | B011 | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | E012 | 210.296 | marzo&nbsp;2024 | 65 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | H008 | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 82 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 146 su 169 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | F015 | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | B371 | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | D014 | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |

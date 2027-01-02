@@ -210,9 +210,9 @@
       "discriminant": "donated_days",
       "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Track donated days and receiving balance after own leave exhaustion."
+      "remediation": "c246097, PDF p. 31: \"Su base volontaria ed a titolo gratuito, il dipendente può cedere\". The days move between two balances and are paid as ordinary leave."
     },
     {
       "id": "annual_leave_five_day",
@@ -241,11 +241,13 @@
         "section": "Art. 30(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify partial-month fixed-term service and the 28/32-day ceiling under Art. 30(1)(a); the ordinary week-based balances are now present."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_fixed_term_leave_follows_the_service"
+      ],
+      "remediation": "c246097 art. 30(1)(a), p. 44: in proportion to the service, within the yearly days of the working week; a first hire has 26 days until the end of 2026."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -256,11 +258,15 @@
         "section": "Art. 18(3)"
       },
       "discriminant": "four_day_week",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the compressed four-day leave conversion; confirm how full weeks and fractions consume the balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_four_day_week_scales_the_leave[first-hire-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_four_day_week_scales_the_leave[first-hire]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_four_day_week_scales_the_leave[ordinary]"
+      ],
+      "remediation": "c209278 art. 18(3), p. 30: 28 x 4/5 days, 26 x 4/5 in the first three years until the end of 2026. The marriage leave is not reduced."
     },
     {
       "id": "annual_leave_holiday_recovery",
@@ -385,7 +391,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute shift allowance on leave using preceding year shifts /12/26 with €5 daily minimum."
+      "remediation": "Open. c246097 art. 21(1-bis), p. 29, from 2027: shift allowances of the year before / 12 / 26 for each leave day, nothing under 5.00 a day. It needs the shift allowances of the past year and a rule for the leave day."
     },
     {
       "id": "annual_leave_six_day",
@@ -431,11 +437,13 @@
         "section": "Art. 24(2)"
       },
       "discriminant": "late_unrecovered",
-      "rule": "ccnl/funzioni-centrali-aran:attendance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules",
       "calculation": "attendance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct unrecovered late time from base and supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_administration_allowance_in_an_unpaid_absence[late-hours]"
+      ],
+      "remediation": "c84769 art. 24(2), p. 30: the hours not made up by the end of the next month take off pay and accessory pay. The caller states them as unpaid hours."
     },
     {
       "id": "base_salary_agency_annual",
@@ -581,16 +589,18 @@
         "section": "Tabella 8"
       },
       "discriminant": "all_certificates_2024",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[BILINGUAL]",
       "calculation": "bilingualism",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-c1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-a2]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-b1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-a2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c209278 art. 35(2) and Table 8, pp. 52 and 60."
     },
     {
       "id": "bilingualism_all_certificates_2027",
@@ -601,16 +611,18 @@
         "section": "Tabella 6"
       },
       "discriminant": "all_certificates_2027",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[BILINGUAL]",
       "calculation": "bilingualism",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c246097 art. 42 and Table 6, pp. 61 and 68."
     },
     {
       "id": "bilingualism_bolzano_2027",
@@ -621,16 +633,18 @@
         "section": "Art. 42"
       },
       "discriminant": "bolzano_2027",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[BILINGUAL]",
       "calculation": "bilingualism",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
+      "remediation": "c246097 art. 42 and Table 6, pp. 61 and 68: the Ministries of the province take the same increase of 16.00 from 1 January 2027. The joint statement on p. 69 announces a later levelling of the amounts and sets none."
     },
     {
       "id": "bilingualism_by_certificate_2022",
@@ -641,16 +655,18 @@
         "section": "Tabella I"
       },
       "discriminant": "by_certificate_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[BILINGUAL]",
       "calculation": "bilingualism",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-c1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-a2]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-b1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-a2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c151362 art. 56(1)(b) and Table I, pp. 70 and 104."
     },
     {
       "id": "bilingualism_fiscal_agency_base",
@@ -680,7 +696,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "NOT FOUND: Keeps the previous Art. 39 values and rules; no base in the Ministry circular."
+      "remediation": "Open. Source not found: c151362 art. 58(1)(b), p. 71, keeps the amounts of art. 39 of the agreement of 14 February 2001."
     },
     {
       "id": "child_sickness_first_30_days",
@@ -731,7 +747,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Settle back pay on acquittal excluding presence-linked sums."
+      "remediation": "Open. c84769 art. 64(8), p. 79: the difference between the pay due and the indemnity received. Same limit as the reinstatement back pay: allowances chosen by a role and individual elements are left out."
     },
     {
       "id": "disciplinary_deduction_criminal_half_pay",
@@ -793,11 +809,13 @@
         "section": "Art. 63(1-2)"
       },
       "discriminant": "precautionary",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules/reasons[paid_precautionary_suspension]",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay precautionary suspension; offset pay if subsequently disciplinary suspension."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_precautionary_suspension_keeps_the_pay"
+      ],
+      "remediation": "c84769 art. 63, p. 78: thirty days with pay. If it ends in a suspension without pay, the employer states that suspension apart (c. 2)."
     },
     {
       "id": "disciplinary_deduction_reinstatement_backpay",
@@ -812,7 +830,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reinstate back pay excluding presence-linked allowances after overturned disciplinary dismissal."
+      "remediation": "Open. c84769 art. 65(4), p. 80: \"tutti gli assegni\" of the dismissal period, without presence pay. The back pay rule leaves out allowances chosen by a role and individual elements, so it would miss the administration allowance and the differentials: 468.61 a month for a Funzionario of the Revenue Agency."
     },
     {
       "id": "disciplinary_deduction_suspension_six_months",
@@ -891,11 +909,14 @@
         "section": "Art. 16(6)"
       },
       "discriminant": "appointed",
-      "rule": "ccnl/funzioni-centrali-aran:ep_position (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "ep_position",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the individual EP position award over thirteen installments; separate it from the employer-budget average range."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-position]"
+      ],
+      "remediation": "c151362 arts. 16(6), p. 24, and 45(3), p. 61: the administration sets 11,000 to 29,000 a year, thirteenth included; the caller states a thirteenth of it as retribuzione_di_posizione."
     },
     {
       "id": "ep_result_evaluated",
@@ -906,11 +927,13 @@
         "section": "Art. 16(8)"
       },
       "discriminant": "evaluated",
-      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "ep_result",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay evaluated EP result, absorbing other supplements and overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[executive-result]"
+      ],
+      "remediation": "The administration sets the sum from its fund and its rating; the caller states the award approved for the worker, which is ordinary pay. c151362 art. 16(8), p. 24: the result absorbs every other accessory pay, overtime included, so the caller states none."
     },
     {
       "id": "ep_result_interim",
@@ -921,11 +944,13 @@
         "section": "Art. 16(9)"
       },
       "discriminant": "interim",
-      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "ep_result",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate interim EP award up to 20% of substituted role position pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[interim-result]"
+      ],
+      "remediation": "The administration sets the sum from its fund and its rating; the caller states the award approved for the worker, which is ordinary pay. c151362 art. 16(9), p. 25: at most 20% of the position covered, which the engine does not check."
     },
     {
       "id": "ep_result_minimum_fund_share",
@@ -951,11 +976,13 @@
         "section": "Art. 27(2)"
       },
       "discriminant": "accrued",
-      "rule": "ccnl/funzioni-centrali-aran:hour_bank (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/banked_overtime",
       "calculation": "hour_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue authorised hours in bank until next year and show monthly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_banked_hours_pay_only_the_premium"
+      ],
+      "remediation": "c84769 art. 27(2), p. 33. DECLARED READING: hours left at the end of the next year are paid with that December's pay. Hours whose payment the worker asks for are stated as not banked."
     },
     {
       "id": "hour_bank_supplement_next_month",
@@ -970,7 +997,7 @@
       "calculation": "hour_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Post the overtime or supplementary premium in the month after earning banked hours, regardless of when the hours are redeemed."
+      "remediation": "Open. c84769 art. 27(3), p. 33: the premium of banked hours is paid in the month after the work. The engine pays it in the month of the work: same amount, one month earlier."
     },
     {
       "id": "hourly_divisor_reduced_151",
@@ -1037,7 +1064,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay whole maternity period for vertical part-time."
+      "remediation": "Open. c246097 art. 29(10)(d), p. 43: the leave is paid for its whole length, also in months without work. The engine refuses the event in a month without rostered days."
     },
     {
       "id": "meal_benefit_agile_day",
@@ -1050,9 +1077,9 @@
       "discriminant": "agile_day",
       "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Use scheduled hours in meal voucher eligibility on smart-work day."
+      "remediation": "c209278, PDF p. 24: \"Ai fini dell’erogazione del buono pasto le ore di lavoro\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "meal_benefit_assembly_eligibility",
@@ -1065,9 +1092,9 @@
       "discriminant": "assembly_eligibility",
       "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Count assembly up to three hours in eligibility for meal voucher."
+      "remediation": "c246097, PDF p. 19: \"nel limite di tre ore per ciascuna assemblea\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "meal_benefit_local_value",
@@ -1080,9 +1107,9 @@
       "discriminant": "local_value",
       "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Use employer-determined voucher value subject to legacy minimum."
+      "remediation": "c246097, PDF p. 60: \"in misura non inferiore al valore già previsto\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "meal_benefit_short_trip",
@@ -1095,9 +1122,9 @@
       "discriminant": "short_trip",
       "rule": "ccnl/funzioni-centrali-aran:meal_benefit (no bundle value/reader)",
       "calculation": "meal_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Voucher on trips <8h where ordinary criteria met."
+      "remediation": "c246097, PDF p. 56: \"il dipendente ha diritto al buono pasto\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "meal_voucher_seven_euros",
@@ -1110,9 +1137,9 @@
       "discriminant": "seven_euros",
       "rule": "ccnl/funzioni-centrali-aran:meal_voucher (no bundle value/reader)",
       "calculation": "meal_voucher",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the EUR 7 non-cash voucher when the administration uses vouchers and the inherited meal eligibility conditions are satisfied."
+      "remediation": "c84769, PDF p. 98: \"Il valore nominale del buono pasto è pari a Euro 7,00\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "meal_voucher_temporary_assignment",
@@ -1125,9 +1152,9 @@
       "discriminant": "temporary_assignment",
       "rule": "ccnl/funzioni-centrali-aran:meal_voucher (no bundle value/reader)",
       "calculation": "meal_voucher",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Host administration provides meal voucher or canteen to temporarily assigned worker."
+      "remediation": "c84769, PDF p. 98: \"ricevono il buono pasto o, alternativamente, fruiscono del servizio mensa\". A meal service or voucher, never money (c84769 art. 86(6), p. 98: \"E’ esclusa ogni forma di monetizzazione indennizzante\"). The caller states the vouchers handed out and their value."
     },
     {
       "id": "medical_leave_daily_reduction",
@@ -1142,7 +1169,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply first-ten-days accessory salary deduction for daily medical leave, not hourly."
+      "remediation": "Open. c246097 art. 23(6), p. 33: a whole day of medical leave loses the accessory pay of a first sickness day, 468.61 / 30 = 15.62 for a Funzionario of the Revenue Agency. The engine pays the day whole: the medical permit needs the accessory cut of the sickness rules."
     },
     {
       "id": "medical_leave_oncology_10_hours",
@@ -1153,11 +1180,13 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "oncology_10_hours",
-      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/insured_absence/employer_paid",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant annual ten hours to qualified oncology/chronic disability."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_medical_hours_keep_the_whole_pay"
+      ],
+      "remediation": "c246097 art. 27(5), p. 38: the hours are paid whole; the employer checks the illness and the ten hours a year."
     },
     {
       "id": "medical_leave_over_60",
@@ -1170,9 +1199,9 @@
       "discriminant": "over_60",
       "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
       "calculation": "medical_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add two hours from age 60."
+      "remediation": "c246097, PDF p. 32: \"ulteriori 2 ore annuali\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "medical_leave_part_time",
@@ -1185,9 +1214,9 @@
       "discriminant": "part_time",
       "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
       "calculation": "medical_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate hours for part-time."
+      "remediation": "c246097, PDF p. 33: \"si procede al riproporzionamento delle ore di permesso\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "medical_leave_standard",
@@ -1200,9 +1229,9 @@
       "discriminant": "standard",
       "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
       "calculation": "medical_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compute annual medical leave allowance 18 hours."
+      "remediation": "c246097, PDF p. 32: \"18 ore annuali, comprensive anche dei tempi di percorrenza\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "military_leave_differential",
@@ -1217,7 +1246,7 @@
       "calculation": "military_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay difference between usual and military salary where legal full treatment does not apply."
+      "remediation": "Open. c84769 art. 48(2), p. 52: the administration pays the difference between its salary and the military one. It needs the military pay as an input."
     },
     {
       "id": "mobility_incentive_assigned_temporary",
@@ -1230,9 +1259,9 @@
       "discriminant": "assigned_temporary",
       "rule": "ccnl/funzioni-centrali-aran:mobility_incentive (no bundle value/reader)",
       "calculation": "mobility_incentive",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay host administration accessory compensation for temporaries."
+      "remediation": "c84769, PDF p. 55: \"rimborsa all’amministrazione di appartenenza l’onere relativo al trattamento economico fondamentale\". A settlement between two administrations; the worker's pay follows the ordinary rules."
     },
     {
       "id": "mobility_incentive_territorial",
@@ -1243,11 +1272,13 @@
         "section": "Art. 33(2)(h)"
       },
       "discriminant": "territorial",
-      "rule": "ccnl/funzioni-centrali-aran:mobility_incentive (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "mobility_incentive",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate applicable negotiated relocation incentive."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[territorial-mobility]"
+      ],
+      "remediation": "The administration sets the sum from its fund and its rating; the caller states the award approved for the worker, which is ordinary pay. c209278 art. 33(2)(h), p. 50."
     },
     {
       "id": "night_work_non_shift_20",
@@ -1328,9 +1359,9 @@
       "discriminant": "agile_excluded",
       "rule": "ccnl/funzioni-centrali-aran:overtime (no bundle value/reader)",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Exclude overtime on smart-work days."
+      "remediation": "c209278, PDF p. 24: \"non è possibile effettuare lavoro straordinario\". A ban on the work, not a pay rule: no overtime is stated on those days."
     },
     {
       "id": "overtime_daytime_15",
@@ -1429,9 +1460,9 @@
       "discriminant": "bereavement",
       "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant three days bereavement for eligible relatives."
+      "remediation": "c151362, PDF p. 31: \"giorni tre per evento\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "paid_leave_disability_104",
@@ -1462,9 +1493,9 @@
       "discriminant": "exams",
       "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant eight paid exam/competition days yearly."
+      "remediation": "c151362, PDF p. 31: \"otto all'anno\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "paid_leave_family_18_hours",
@@ -1477,9 +1508,9 @@
       "discriminant": "family_18_hours",
       "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant 18 hours of paid personal/family leave at full salary."
+      "remediation": "c151362, PDF p. 32: \"18 ore di permesso retribuito nell'anno\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "paid_leave_family_part_time",
@@ -1492,9 +1523,9 @@
       "discriminant": "family_part_time",
       "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate family leave hours for part-time."
+      "remediation": "c151362, PDF p. 32: \"si procede al riproporzionamento delle ore di permesso\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1507,9 +1538,9 @@
       "discriminant": "fixed_term_six_months",
       "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Apply >=6 month eligibility and prorate paid leave on contract duration."
+      "remediation": "c246097, PDF p. 45: \"il numero massimo annuale dei permessi di cui alla lettera d) deve essere riproporzionato\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "paid_leave_marriage",
@@ -1538,11 +1569,13 @@
         "section": "Art. 34(3)"
       },
       "discriminant": "recoverable_hours",
-      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/absence_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold unrecovered recoverable leave of maximum 36h yearly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_administration_allowance_in_an_unpaid_absence[late-hours]"
+      ],
+      "remediation": "c84769 art. 34(3), p. 38: only the hours not made up in the next month take off pay; the caller states them as unpaid hours. The 36 hours a year are checked by the employer."
     },
     {
       "id": "parental_leave_first_30_days",
@@ -1593,7 +1626,7 @@
       "calculation": "park_guard",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute park guard allowance under preserved 2007 agreement."
+      "remediation": "Open. Source not found: the amount is in art. 37 of the non-economic public bodies agreement of 1 October 2007, kept by c151362 art. 58(1)(c), p. 71."
     },
     {
       "id": "part_time_fixed_pay",
@@ -1622,11 +1655,14 @@
         "section": "Art. 29(5)"
       },
       "discriminant": "supplementary_15",
-      "rule": "ccnl/funzioni-centrali-aran:part_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_SUPPLEMENTARE]",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 15% above global actual hourly wage on supplementary work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_supplementary_hours[with-allowance]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_supplementary_hours[within-a-quarter]"
+      ],
+      "remediation": "c246097 art. 29(5), p. 41: 15% on the global hour. Limit: the variable pay received in the year (c209278 art. 29(2)(c), p. 46) is not in the hour; the caller states the rate when it matters."
     },
     {
       "id": "part_time_supplementary_excess_25",
@@ -1637,11 +1673,13 @@
         "section": "Art. 29(6)"
       },
       "discriminant": "supplementary_excess_25",
-      "rule": "ccnl/funzioni-centrali-aran:part_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute excess supplementary hours at 25%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_supplementary_hours[past-a-quarter]"
+      ],
+      "remediation": "c246097 art. 29(6), p. 41: the hours past a quarter of the agreed monthly hours; the caller states those hours and the supplementary hours already worked in the month."
     },
     {
       "id": "pay_date_monthly_20_last",
@@ -1654,9 +1692,9 @@
       "discriminant": "monthly_20_last",
       "rule": "ccnl/funzioni-centrali-aran:pay_date (no bundle value/reader)",
       "calculation": "pay_date",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Schedule ordinary monthly pay on employer-selected day from 20th to month end; move weekends/holidays to preceding business day; add collected test."
+      "remediation": "c209278, PDF p. 46: \"compreso tra il giorno 20 e l'ultimo del mese\". The payment date is an input of the run; no amount depends on it."
     },
     {
       "id": "performance_pay_agency_workers",
@@ -1669,9 +1707,9 @@
       "discriminant": "temporary agency worker contributed to target",
       "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
       "calculation": "performance_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay eligible agency temporary worker performance/indemnity according to integrative agreement; add collected test."
+      "remediation": "c84769, PDF p. 64: \"hanno titolo a partecipare all’erogazione dei connessi trattamenti accessori\". The worker is on the payroll of the employment agency, which follows its own agreement."
     },
     {
       "id": "performance_pay_agid_ep",
@@ -1682,11 +1720,13 @@
         "section": "Art. 43"
       },
       "discriminant": "agid_ep",
-      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "performance_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate negotiated AGID EP result allowance based on fund allocation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[executive-result]"
+      ],
+      "remediation": "The administration sets the sum from its fund and its rating; the caller states the award approved for the worker, which is ordinary pay. c246097 art. 43, p. 61, sizes the fund of AGID, not the single award."
     },
     {
       "id": "performance_pay_individual",
@@ -1697,11 +1737,13 @@
         "section": "Art. 33(2)(b)"
       },
       "discriminant": "individual",
-      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "performance_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accept agreed award tied to individual assessment and fund."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[individual-performance]"
+      ],
+      "remediation": "The administration sets the sum from its fund and its rating; the caller states the award approved for the worker, which is ordinary pay. c209278 art. 33(2)(b), p. 49."
     },
     {
       "id": "performance_pay_sickness_discretionary",
@@ -1714,9 +1756,9 @@
       "discriminant": "sickness_discretionary",
       "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
       "calculation": "performance_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Use performance evaluation rather than automatic day prorating for sickness."
+      "remediation": "c209278, PDF p. 39: \"se e nella misura in cui sia valutato un positivo apporto del dipendente ai risultati\". A rating by the administration, with no formula; the award is stated as approved."
     },
     {
       "id": "performance_pay_top_bonus_min30",
@@ -1727,11 +1769,14 @@
         "section": "Art. 78(1-2)"
       },
       "discriminant": "top_bonus_min30",
-      "rule": "ccnl/funzioni-centrali-aran:performance_pay (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/rating_premium_floor",
       "calculation": "performance_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check the locally awarded top rating supplement against 30% of the mean individual award for positively rated staff."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_best_ratings_add_at_least_thirty_per_cent[floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_best_ratings_add_at_least_thirty_per_cent[local]"
+      ],
+      "remediation": "c84769 art. 78(2), p. 91: the caller states the mean award of the positively rated staff and the local increase; the higher of the local one and 30% of the mean is added."
     },
     {
       "id": "position_allowance_fiscal_agency_budget",
@@ -1746,7 +1791,7 @@
       "calculation": "position_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Handle fiscal agency position allowance funded over previous minimum 2500 up to 9000."
+      "remediation": "Open. c151362 art. 57(2)(b), p. 71, splits the cost of the allowance between the fund and the agency budget above 2,500 and up to 9,000; the text names no amount due to a worker. The caller states the amount awarded."
     },
     {
       "id": "position_allowance_functionary",
@@ -1757,11 +1802,15 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "functionary",
-      "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute position allowance 1200-3500 gross annually over thirteen months for appointed functionaries."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-organisational-position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-organisational-position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_position_pay_stops_in_the_first_ten_sickness_days[indennita_posizione_organizzativa-141.03]"
+      ],
+      "remediation": "c246097 art. 17(2), p. 25: 1,200 to 3,500 a year over thirteen months; the caller states a thirteenth of it as indennita_posizione_organizzativa. The engine does not check the two limits."
     },
     {
       "id": "position_allowance_negotiated_ceiling",
@@ -1776,7 +1825,7 @@
       "calculation": "position_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accept local negotiated ceiling and whether allowance absorbs overtime."
+      "remediation": "Open. c246097 art. 17(3), p. 25: local bargaining may raise the ceiling of 3,500 and let the allowance absorb overtime. The caller can state the higher amount (see position_allowance_functionary); the engine has no switch that stops overtime it absorbs."
     },
     {
       "id": "rehabilitation_leave_treatment",
@@ -1787,11 +1836,16 @@
         "section": "Art. 45(1)(a)"
       },
       "discriminant": "treatment",
-      "rule": "ccnl/funzioni-centrali-aran:rehabilitation_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "rehabilitation_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay sickness-scale wage during certified addiction recovery; unpaid beyond 18 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[beyond-protected-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-full-day]"
+      ],
+      "remediation": "c84769 art. 45(1)(a), p. 48: the pay of the sickness article, nothing past eighteen months. The caller states the recovery project as a sickness episode of its own."
     },
     {
       "id": "rehabilitation_leave_two_hours",
@@ -1804,9 +1858,9 @@
       "discriminant": "two_hours",
       "rule": "ccnl/funzioni-centrali-aran:rehabilitation_leave (no bundle value/reader)",
       "calculation": "rehabilitation_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide up to two paid daily hours during treatment."
+      "remediation": "c84769, PDF p. 49: \"permessi giornalieri orari retribuiti nel limite massimo di due ore\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "rest_day_non_shift_50",
@@ -1838,7 +1892,7 @@
       "calculation": "salary_base",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Thirteenth parameter exists; individual monthly pay and variable annual elements are not fully modelled; add them and exact test."
+      "remediation": "Open. c209278 art. 29(2)(c), p. 46: the global pay adds the variable pay received in the year. The hour of supplementary work holds the fixed part only; it needs an input for the variable pay of the year."
     },
     {
       "id": "salary_base_monthly_definition",
@@ -1849,11 +1903,16 @@
         "section": "Art. 29(2)(a)"
       },
       "discriminant": "monthly_definition",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_base",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Tabellare is computed but individual differentials are not included in this bundle; implement acquired differential inclusion and add exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_fine_cap_counts_the_differential",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-funzionari]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]"
+      ],
+      "remediation": "Tabellare plus the differentials the caller states. Limit: seniority pay, personal and position allowances stated as individual elements would enter the same hour, which art. 29(2)(a) excludes; the rule has no list of codes for overtime, so the caller states the hourly rate of those workers."
     },
     {
       "id": "salary_base_monthly_individual",
@@ -1864,11 +1923,14 @@
         "section": "Art. 29(2)(b)"
       },
       "discriminant": "monthly_individual",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "salary_base",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Tabellare component exists; RIA and continuing allowances are not bundled; add those components and exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
+      ],
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
     },
     {
       "id": "salary_differential_area",
@@ -1879,11 +1941,19 @@
         "section": "Art. 16(1)"
       },
       "discriminant": "area",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Select and cap awarded salary differentials by area; ordinary table pay does not price progression alone."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-assistenti]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-funzionari]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-operatori]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-assistenti]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-operatori]"
+      ],
+      "remediation": "The caller states the differentials awarded, each at a thirteenth of the annual amount of Table 1 (c151362, p. 78); they enter the hour of overtime and shifts (c209278 art. 29(2)(a), p. 46). The selection and the largest number of differentials are the administration's."
     },
     {
       "id": "salary_differential_assistants_1250",
@@ -1894,11 +1964,15 @@
         "section": "Tabella 1"
       },
       "discriminant": "assistants_1250",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay the EUR 1,250 annual differential per approved Assistenti progression; test monthly conversion and the thirteenth."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-assistenti]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-assistenti]"
+      ],
+      "remediation": "The caller states the differentials awarded, each at a thirteenth of the annual amount of Table 1 (c151362, p. 78); they enter the hour of overtime and shifts (c209278 art. 29(2)(a), p. 46). The selection and the largest number of differentials are the administration's."
     },
     {
       "id": "salary_differential_effective_january",
@@ -1909,11 +1983,13 @@
         "section": "Art. 16(3)"
       },
       "discriminant": "effective_january",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "caller input: BonusEvent",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply awarded progression retroactively to 1 January of integrated agreement year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_negotiated_awards_are_ordinary_pay[arrears-from-january]"
+      ],
+      "remediation": "c246097 art. 16(3), p. 25: from 1 January of the year the local agreement is signed. The caller states the months already elapsed as a single sum; arrears of an earlier year are an ArrearsEvent."
     },
     {
       "id": "salary_differential_functionaries_2250",
@@ -1924,11 +2000,15 @@
         "section": "Tabella 1"
       },
       "discriminant": "functionaries_2250",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Test EUR 2,250 annual for each approved Funzionari differential, separate from the table salary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-funzionari]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]"
+      ],
+      "remediation": "The caller states the differentials awarded, each at a thirteenth of the annual amount of Table 1 (c151362, p. 78); they enter the hour of overtime and shifts (c209278 art. 29(2)(a), p. 46). The selection and the largest number of differentials are the administration's."
     },
     {
       "id": "salary_differential_historical_position",
@@ -1943,7 +2023,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Keep 2022 conversion differences from pre-reform salary/allowances."
+      "remediation": "Open. c151362 art. 52(4), p. 67: the differential of the 2022 conversion depends on the old pay band, and its tables (old bands of every body) are not encoded. The caller can state the monthly amount as a differential, which is paid thirteen times and enters the overtime hour."
     },
     {
       "id": "salary_differential_historical_retention_promotion",
@@ -1958,7 +2038,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve enough historical differential on promotion to prevent reduction in annual fixed pay."
+      "remediation": "Open. c151362 art. 52(5), p. 67: on promotion the worker keeps the part of the differential needed not to lose fixed yearly pay, allowance included. The engine does not compute that part; the caller states it."
     },
     {
       "id": "salary_differential_operators_800",
@@ -1969,11 +2049,15 @@
         "section": "Tabella 1"
       },
       "discriminant": "operators_800",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price an approved Operatori progression at EUR 800 annually, apart from the table increase."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-operatori]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-operatori]"
+      ],
+      "remediation": "The caller states the differentials awarded, each at a thirteenth of the annual amount of Table 1 (c151362, p. 78); they enter the hour of overtime and shifts (c209278 art. 29(2)(a), p. 46). The selection and the largest number of differentials are the administration's."
     },
     {
       "id": "salary_differential_retain_ria_promotion",
@@ -1984,11 +2068,14 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "retain_ria_promotion",
-      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "salary_differential",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain RIA on promotion between areas."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
+      ],
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
     },
     {
       "id": "screening_leave_over_50_2027",
@@ -2001,9 +2088,9 @@
       "discriminant": "over_50_2027",
       "rule": "ccnl/funzioni-centrali-aran:screening_leave (no bundle value/reader)",
       "calculation": "screening_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Grant seven hours every five years from 2027 to eligible 50+ workers."
+      "remediation": "c246097, PDF p. 34: \"7 ore di permesso retribuito nel quinquennio\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "seniority_ria_acquired",
@@ -2014,11 +2101,14 @@
         "section": "Art. 44(2)"
       },
       "discriminant": "ria_acquired",
-      "rule": "ccnl/funzioni-centrali-aran:seniority (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Carry acquired RIA in monthly individual pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
+      ],
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
     },
     {
       "id": "shift_work_daytime",
@@ -2107,11 +2197,13 @@
         "section": "Art. 24(10)(d)"
       },
       "discriminant": "additional_unpaid",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish approved serious-case extension from ordinary comporto exhaustion: up to 18 more months at zero pay, preserving the job only."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_extra_months_of_a_serious_illness_are_unpaid"
+      ],
+      "remediation": "c209278 art. 24(2) and (10)(d), pp. 38-39: up to eighteen more months keep the job and pay nothing. Keeping the job is the employer's decision, outside pay."
     },
     {
       "id": "sickness_first_nine_months",
@@ -2212,7 +2304,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count only theoretical work days in sickness certificate."
+      "remediation": "Open. c246097 art. 29(10)(c), p. 42: only the rostered days in the certificate count towards the comporto, added to those of the three years before. The engine counts calendar days."
     },
     {
       "id": "sickness_recognized_service_cause",
@@ -2257,11 +2349,13 @@
         "section": "Art. 54(1)"
       },
       "discriminant": "assistants",
-      "rule": "ccnl/funzioni-centrali-aran:special_responsibility (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "special_responsibility",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay appointed assistants allowance up to 1000 per year per negotiated amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_specific_responsibility_pay_stops_in_a_short_sickness"
+      ],
+      "remediation": "c151362 art. 54(1), p. 68: up to 1,000 a year for the assistants, set by local bargaining, which also decides the instalments. The caller states the monthly amount as indennita_specifiche_responsabilita."
     },
     {
       "id": "strike_deduction_minimum_hour",
@@ -2289,11 +2383,14 @@
         "section": "Art. 26(1)"
       },
       "discriminant": "hours_150",
-      "rule": "ccnl/funzioni-centrali-aran:study_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/study_permits/right_to_study",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 150 paid study hours per year subject to employer 3% limit."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_study_hours_of_a_fixed_term",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_study_hours_stop_at_150_a_year"
+      ],
+      "remediation": "c209278 art. 26(1)-(2), p. 41: 150 hours a calendar year, in proportion for fixed terms of six months or more. The employer checks the quota of 3% of the staff."
     },
     {
       "id": "study_leave_part_time_student",
@@ -2306,9 +2403,9 @@
       "discriminant": "part_time_student",
       "rule": "ccnl/funzioni-centrali-aran:study_leave (no bundle value/reader)",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate hours for part-time university students."
+      "remediation": "c209278, PDF p. 42: \"i permessi per motivi di studio sono concessi in misura ridotta\". The reduced number of hours is approved by the employer, who states only the hours granted; paid hours or days: the monthly pay does not change, and the balance is the employer's."
     },
     {
       "id": "sunday_holiday_patron_saint",
@@ -2319,11 +2416,13 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "patron_saint",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sunday_holidays/holidays",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Patron-saint holiday is in the calendar; test the locally selected patron day for this CCNL."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_patron_saint_day_is_a_holiday"
+      ],
+      "remediation": "c84769 art. 29(1), p. 35: the patron day of the place of work, when it falls on a working day."
     },
     {
       "id": "termination_notice_death_or_incapacity",
@@ -2496,7 +2595,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Compute worked notice in theoretical full-time days and consume only attended vertical days; retain unscaled notice duration."
+      "remediation": "Open. c246097 art. 29(11), p. 43: the notice becomes working days and only attended days count. The indemnity in calendar months is paid; the worked notice is not tracked."
     },
     {
       "id": "termination_tfr_salary_increase",
@@ -2525,11 +2624,14 @@
         "section": "Art. 45(3)"
       },
       "discriminant": "ep_position",
-      "rule": "ccnl/funzioni-centrali-aran:thirteenth_month (no bundle value/reader)",
+      "rule": "caller input: Employment.individual_elements",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EP 13th based on December tabellare, RIA and position."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-position]"
+      ],
+      "remediation": "c151362 arts. 16(6), p. 24, and 45(3), p. 61: the administration sets 11,000 to 29,000 a year, thirteenth included; the caller states a thirteenth of it as retribuzione_di_posizione."
     },
     {
       "id": "thirteenth_month_salary_increase",
@@ -2558,11 +2660,13 @@
         "section": "Art. 82(5)"
       },
       "discriminant": "hardship_25_82",
-      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/travel_allowance/mission_expenses",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "25.82 EUR daily when food/lodging unavailable in designated operations."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_operations_without_meals_or_lodging[before]"
+      ],
+      "remediation": "c84769 art. 82(5), p. 95: until 6 August 2026, in place of the refunds."
     },
     {
       "id": "travel_allowance_hourly",
@@ -2577,7 +2681,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute 22.66 per 24h and proportional part hours."
+      "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
     },
     {
       "id": "travel_allowance_operational_flat_2840",
@@ -2588,11 +2692,14 @@
         "section": "Art. 39(5)"
       },
       "discriminant": "operational_flat_2840",
-      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/travel_allowance/mission_expenses",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate alternative operational flat 28.40 per day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_operations_without_meals_or_lodging[after]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_operations_without_meals_or_lodging[last-day-of-240]"
+      ],
+      "remediation": "c246097 art. 39(5), p. 57: from 7 August 2026, in place of the refunds and for at most 240 days in the same place."
     },
     {
       "id": "travel_allowance_reduced_70",
@@ -2607,7 +2714,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reduce eligible allowance 70% if meals/lodging or voucher reimbursed."
+      "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
     },
     {
       "id": "travel_allowance_statutory_20_60",
@@ -2622,7 +2729,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Statutorily eligible travel per diem, prorated by hour."
+      "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
     },
     {
       "id": "travel_allowance_statutory_eligible",
@@ -2637,7 +2744,7 @@
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Travel capability exists but eligibility/contractual daily amount is not bundled; add entitlement and exact test."
+      "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
     },
     {
       "id": "union_contributions_membership_delegated",
@@ -2668,9 +2775,9 @@
       "discriminant": "guarantee",
       "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
       "calculation": "union_detachment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement negotiated 60-90% guarantee on prior year eligible fund pay, including pre-2025 detachment cohort."
+      "remediation": "c246097, PDF p. 19: \"in una percentuale non inferiore al 60% e non superiore al 90%\". The percentage and the pay it applies to are set by local bargaining: the caller states the resulting monthly amount. The administration or entity allowance stays due and follows the body role."
     },
     {
       "id": "union_detachment_part_time",
@@ -2683,9 +2790,9 @@
       "discriminant": "part_time",
       "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
       "calculation": "union_detachment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate union detachment guarantee to fraction of detachment."
+      "remediation": "c246097, PDF p. 20: \"l’elemento di garanzia è riproporzionato\". The caller states the amount already reduced to the share of the secondment."
     },
     {
       "id": "violence_leave_days_90",
@@ -2733,9 +2840,9 @@
       "discriminant": "employer_negotiated",
       "rule": "ccnl/funzioni-centrali-aran:welfare (no bundle value/reader)",
       "calculation": "welfare",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement employer-negotiated welfare benefits where taxable wage benefits are due."
+      "remediation": "c209278, PDF p. 50: \"la concessione di benefici di natura assistenziale e sociale\". Benefits chosen by local bargaining, with no national amount."
     },
     {
       "id": "working_time_reduced_35",
