@@ -115,7 +115,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired0-162.81]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired0-160.84]",
         "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired1-169.59]"
       ],
       "remediation": "The tier starts at 120 months completed on the first day of the month: from that day the worker is beyond ten years."
