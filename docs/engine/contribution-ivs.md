@@ -65,7 +65,7 @@ L'INPS lo calcola mese per mese, la *mensilizzazione* (circ. 6/2026 par. 5, circ
 
 Lo stato conserva solo l'imponibile dell'ultimo mese. Dopo una rettifica di un mese precedente, sia la rettifica sia la nuova elaborazione del mese corrente ripartono da zero; il conguaglio corregge la differenza. Le due soglie pubblicate da INPS stanno nel blocco `employee_additional` delle regole annuali.
 
-Conguagliano l'anno le elaborazioni di dicembre, del mese di cessazione e di chiusura del rapporto (msg. 5327/2015 par. 2.3; circ. 156/2025 par. 5). Calcolano l'1% dell'imponibile annuo entro il massimale oltre la fascia annuale, meno l'1% già trattenuto. Se una prima elaborazione di dicembre ha già conguagliato, la successiva liquida solo il residuo. Un credito al lavoratore appare negativo nel componente `addizionale_1pct_conguaglio` e può rendere altrettanto negativi i contributi del lavoratore; il componente mensile è `addizionale_1pct`.
+Conguagliano l'anno le elaborazioni di competenza di dicembre, del mese di cessazione e di chiusura del rapporto (msg. 5327/2015 par. 2.3; circ. 156/2025 par. 5). Calcolano l'1% dell'imponibile annuo entro il massimale oltre la fascia annuale, meno l'1% già trattenuto. Se una prima elaborazione di dicembre ha già conguagliato, la successiva liquida solo il residuo. Un credito al lavoratore appare negativo nel componente `addizionale_1pct_conguaglio` e può rendere altrettanto negativi i contributi del lavoratore; il componente mensile è `addizionale_1pct`.
 
 `InpsBaseYtd.additional_ivs` conserva le trattenute per anno di competenza. Anche gli imponibili degli altri datori concorrono alla fascia: importa dalla Certificazione Unica (CU) anche quanto hanno trattenuto, in `InpsBaseYtd.other_employers_additional_ivs`.
 
