@@ -21,7 +21,11 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import ReinstatementBackpayEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    IndividualElement,
+    PublicEndOfService,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
@@ -105,3 +109,44 @@ def test_replacing_a_director_is_not_restored() -> None:
     roles = frozenset({"incarico_professionale", "sostituzione_sc_medica"})
     january = date(2026, 1, 1), date(2026, 1, 31)
     assert _restored(_MEDICAL, *january, roles=roles) == Decimal("6667.00")
+
+
+@pytest.mark.parametrize(
+    ("variable", "base"),
+    [
+        pytest.param(None, "13334.00", id="guarantee"),
+        pytest.param("300", "12979.84", id="variable-position"),
+    ],
+)
+def test_the_tfr_base_leaves_out_the_same_pay_as_every_month(
+    variable: str | None, base: str
+) -> None:
+    """January restored in March: two months of the same TFR base.
+
+    2 x 6,667.00 = 13,334.00, the 103.29 of a judicial police officer out. With
+    300.00 of variable position out and no guarantee, 2 x 6,489.92 = 12,979.84.
+    """
+    result = commercio_run(
+        ReinstatementBackpayEvent(
+            date(2026, 3, 10),
+            date(2026, 1, 1),
+            date(2026, 1, 31),
+            already_paid=Decimal(0),
+        ),
+        ccnl_id=_MEDICAL,
+        level_code="DIRIGENTE",
+        employment_period=EmploymentPeriod(date(2000, 1, 1)),
+        roles=frozenset({"incarico_professionale", "ufficiale_polizia_giudiziaria"}),
+        individual_elements=(
+            ()
+            if variable is None
+            else (
+                IndividualElement(
+                    "posizione_variabile", Decimal(variable), tfr_relevant=False
+                ),
+            )
+        ),
+        public_end_of_service=PublicEndOfService.TFR_INPS,
+    )
+    (tfr,) = (d for d in result.decisions if d.capability == "tfr")
+    assert tfr.inputs["base"] == Decimal(base)

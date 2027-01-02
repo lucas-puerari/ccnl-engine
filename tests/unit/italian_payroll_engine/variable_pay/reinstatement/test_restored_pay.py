@@ -14,14 +14,22 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.pay_item.facade import CompetencePeriod
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
+from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.repository.ports import BundledKnowledgeRepository
+from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
+from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
+    _handle_reinstatement,
     _priced_parts,
+    _tfr_share,
 )
 from italian_payroll_engine.variable_pay.reinstatement.inputs import (
     ReinstatementBackpayEvent,
 )
+from tests.unit.italian_payroll_engine.event.builders import event_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
@@ -55,26 +63,32 @@ def _allowance(amount: int = 100, **fields: object) -> Allowance:
     })
 
 
-def _month(
-    *allowances: Allowance,
-    month: date = _JANUARY,
-    individual: bool = False,
-    **terms: object,
-) -> Decimal:
-    """Price one whole month of a level paid 1,000 with ``allowances``.
+def _terms(
+    *allowances: Allowance, individual: bool = False, base: int = 1000, **terms: object
+) -> ReinstatementTerms:
+    """Return the terms of a level paid ``base`` with ``allowances``.
 
     Returns:
-        The pay restored for the month.
+        The terms of the worker.
     """
     contract = BundledKnowledgeRepository().load_ccnl("universita-aran")
     contract = contract.model_copy(update={"reinstatement_individual_pay": individual})
     level = contract.level_by_code("COLLABORATORE").model_copy(
         update={
-            "base_salary": _series((date(2020, 1, 1), 1000)),
+            "base_salary": _series((date(2020, 1, 1), base)),
             "fixed_allowances": allowances,
         }
     )
-    worker = replace(ReinstatementTerms(contract, level), **terms)  # type: ignore[arg-type]
+    return replace(ReinstatementTerms(contract, level), **terms)  # type: ignore[arg-type]
+
+
+def _month(*allowances: Allowance, month: date = _JANUARY, **terms: object) -> Decimal:
+    """Price one whole month of a level paid 1,000 with ``allowances``.
+
+    Returns:
+        The pay restored for the month.
+    """
+    worker = _terms(*allowances, **terms)  # type: ignore[arg-type]
     event = ReinstatementBackpayEvent(
         date(2026, 3, 10), month, month.replace(day=31), Decimal(0)
     )
@@ -219,3 +233,64 @@ def test_only_the_named_individual_elements_absorb() -> None:
         guarantee, other, named, month=december, individual=True, priced_on=_RUN
     )
     assert paid == 1150
+
+
+def test_the_share_for_the_tfr_leaves_out_what_does_not_count() -> None:
+    """Of 1,000 + 100 + 400 at full time, the 400 are out: 1,100 / 1,500."""
+    counts = _allowance()
+    out = _allowance(400, code="OUT", tfr_relevant=False)
+    share = Decimal(1100) / Decimal(1500)
+    assert _tfr_share(_terms(counts, out), _JANUARY) == share
+    assert _tfr_share(_terms(counts), _JANUARY) == 1
+
+
+def test_the_share_for_the_tfr_is_taken_at_the_hours_of_the_worker() -> None:
+    """Half of 1,000 over that and a whole 500 out of the base: one half."""
+    whole = _allowance(
+        500, code="WHOLE", tfr_relevant=False, part_time_proportionable=False
+    )
+    terms = _terms(whole, part_time_ratio=Decimal("0.5"))
+    assert _tfr_share(terms, _JANUARY) == Decimal("0.5")
+
+
+def test_the_share_for_the_tfr_follows_the_month_the_role_and_the_category() -> None:
+    """A dated allowance counts from its day, and not for a category left out."""
+    dated = _allowance(1000, tfr_relevant_from=_JANUARY)
+    assert _tfr_share(_terms(dated), date(2025, 12, 1)) == Decimal("0.5")
+    assert _tfr_share(_terms(dated), _JANUARY) == 1
+    clerks = _allowance(1000, tfr_excluded_categories=(WorkerCategory.IMPIEGATO,))
+    worker = _terms(clerks, category=WorkerCategory.IMPIEGATO)
+    assert _tfr_share(worker, _JANUARY) == Decimal("0.5")
+
+
+def test_a_month_without_pay_or_table_has_the_whole_share() -> None:
+    """Nothing to divide, and an allowance without a table adds nothing."""
+    assert _tfr_share(_terms(base=0), _JANUARY) == 1
+    later = _allowance(monthly=_series((date(2026, 2, 1), 100)), tfr_relevant=False)
+    assert _tfr_share(_terms(later), _JANUARY) == 1
+
+
+def test_only_the_share_of_the_month_enters_the_tfr_base() -> None:
+    """A month of 1,000 + 200 out of the base, 300 paid: 900 x 5/6 = 750.
+
+    The whole 900 is taxed and contributed on.
+    """
+    out = _allowance(200, tfr_relevant=False)
+    event = ReinstatementBackpayEvent(
+        date(2026, 3, 10), _JANUARY, date(2026, 1, 31), Decimal(300)
+    )
+    opening = event_context(
+        CompetencePeriod(year=2026, month=3),
+        date(2026, 3, 27),
+        load_policy_resolver(),
+        PolicyContext(year=2026, as_of=_RUN),
+        fringe_threshold_of(
+            load_variable_pay_rules(2026).fringe_benefit, 2026, with_children=False
+        ),
+    )
+    ctx = replace(opening, evt_id="back", backpay=_terms(out))
+
+    effect = _handle_reinstatement(event, ctx)
+
+    assert effect.tfr_delta == Decimal("750.00")
+    assert effect.irpef_delta == effect.inps_delta == Decimal(900)

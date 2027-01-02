@@ -8,7 +8,10 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.rules import _allowance_active
+from italian_payroll_engine.compensation.element.rules import (
+    _allowance_active,
+    allowance_in_month,
+)
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -148,6 +151,42 @@ def _month_amount(
     return max(_ZERO, period.value - absorbed)
 
 
+def _restored_lines(
+    terms: ReinstatementTerms, first: date
+) -> list[tuple[Decimal | None, bool]]:
+    """Return the restored allowances of a month at the hours of the worker.
+
+    Returns:
+        Each amount, ``None`` without a table, and whether it enters the TFR
+        base.
+    """
+    lines: list[tuple[Decimal | None, bool]] = []
+    for allowance in terms.level.fixed_allowances:
+        if not _restored(allowance, terms, first):
+            continue
+        value = _month_amount(allowance, terms, first)
+        if value is not None and allowance.part_time_proportionable:
+            value *= terms.part_time_ratio
+        as_of = allowance_in_month(allowance, first, terms.roles, terms.category)
+        lines.append((value, as_of.tfr_relevant))
+    return lines
+
+
+def _tfr_share(terms: ReinstatementTerms, first: date) -> Decimal:
+    """Return the share of a restored month that enters the TFR base.
+
+    Returns:
+        One when every allowance restored counts for the TFR.
+    """
+    inside = terms.level.base_salary.value_at(first) * terms.part_time_ratio
+    total = inside
+    for value, counts in _restored_lines(terms, first):
+        amount = value or _ZERO
+        total += amount
+        inside += amount if counts else _ZERO
+    return inside / total if total else Decimal(1)
+
+
 def _priced_parts(
     event: ReinstatementBackpayEvent, ctx: _EventHandlerCtx, terms: ReinstatementTerms
 ) -> tuple[list[tuple[date, Decimal]], list[CalculationIssue]]:
@@ -171,10 +210,7 @@ def _priced_parts(
             )
             continue
         fixed = period.value * terms.part_time_ratio
-        for allowance in terms.level.fixed_allowances:
-            if not _restored(allowance, terms, first):
-                continue
-            value = _month_amount(allowance, terms, first)
+        for value, _ in _restored_lines(terms, first):
             if value is None:
                 issues.append(
                     _notice(
@@ -184,8 +220,7 @@ def _priced_parts(
                     )
                 )
                 continue
-            scaled = allowance.part_time_proportionable
-            fixed += value * (terms.part_time_ratio if scaled else 1)
+            fixed += value
         days = monthrange(first.year, first.month)[1]
         amount = fixed * Decimal(covered) / Decimal(days)
         rounded = money(cumulative + amount) - money(cumulative)
@@ -211,6 +246,8 @@ def _handle_reinstatement(
     event: ReinstatementBackpayEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Price known months only, less earlier payments, using arrears taxation.
+
+    The TFR base takes of each month the share of the elements that count for it.
 
     Returns:
         Arrears effects and notices for months that could not be priced.
@@ -288,6 +325,7 @@ def _handle_reinstatement(
         )
         month_ctx = replace(ctx, evt_id=f"{ctx.evt_id}_{first:%Y%m}")
         part = _handle_arrears(arrears, month_ctx)
+        part.tfr_delta = money(part.tfr_delta * _tfr_share(terms, first))
         if event.unused_deductions is not None:
             part.apart_arrears = tuple(
                 replace(

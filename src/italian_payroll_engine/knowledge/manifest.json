@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bfe20924e01993b2737e165f3a3db3bd0d4e46a70bf4e63404dc9bcff0809911",
+      "source_hash": "ef787ffc68e1d9c993cd220b832eca19ab33d16be8494783662ac4848573a34f",
       "source_type": "institutional_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "3149d6ab4d08693e88dc566b01c1d696c01e2f002ce70c3aa529a0a28094cb26",
+      "source_hash": "4ea30d11a2339aec2aadab5eb0de23ec84dbbe89fef557ec31c033e2f92d4c5e",
       "source_type": "institutional_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"

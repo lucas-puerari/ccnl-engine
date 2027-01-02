@@ -4114,7 +4114,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "bfe20924e01993b2737e165f3a3db3bd0d4e46a70bf4e63404dc9bcff0809911",
+    "source_hash": "ef787ffc68e1d9c993cd220b832eca19ab33d16be8494783662ac4848573a34f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6774,7 +6774,7 @@
       "verification_status": "unverified",
       "effective_from": "2024-01-24"
     },
-    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held at the dismissal, the individual elements stated (the variable position pay among them) and the years of service of that month, less what was already paid (already_paid: the alimentary allowance). DECLARED READING: the clause leaves no allowance out, so the risk and judicial police allowances are restored; the pay for replacing a director, due for work really done, is not. The thirteenth of the restored months is not priced: state it as arrears."
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held at the dismissal, the individual elements stated (the variable position pay among them) and the years of service of that month, less what was already paid (already_paid: the alimentary allowance). DECLARED READING: the clause leaves no allowance out, so the risk and judicial police allowances are restored; the pay for replacing a director is not, the less favourable reading, because the replacement is a temporary assignment that ends by itself. What does not count for the TFR stays out of its base here too. The thirteenth of the restored months is not priced: state it as arrears."
   },
   "reinstatement_individual_pay": true
 }
