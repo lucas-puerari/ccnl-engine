@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 191 su 194 |
+| **Clausole con risposta** | 192 su 195 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -272,7 +272,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Trattenuta disciplinare | Art. 93 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 8 clausole, 6 calcolate"
+??? note "Fine del rapporto e TFR: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Cessazione del rapporto | Art. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | non cambia la busta paga |
@@ -283,6 +283,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto | Art. 56 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 82 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 83 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Trattamento di fine rapporto | §3 | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.

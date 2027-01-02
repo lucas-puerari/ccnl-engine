@@ -36,6 +36,12 @@
       "sha256": "b1d1cf50c4535852f8b202061679d00e8283129935349e395c00dae06210c077",
       "version": "School 2002-2005 signed agreement and annexed instruments",
       "signed_on": "2003-07-24"
+    },
+    {
+      "url": "https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf",
+      "sha256": "2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1",
+      "version": "INPS messaggio n. 3224 del 30 agosto 2018",
+      "signed_on": "2018-08-30"
     }
   ],
   "institutes": [
@@ -2149,6 +2155,17 @@
       "quote": "una quota di iscrizione al fondo nella misura prevista dal Consiglio di Amministrazione.",
       "requirement_ids": [
         "pension_fund_espero_joining_fee"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "separate_perequativo",
+      "clause": "§3",
+      "text": 6,
+      "page": 2,
+      "quote": "non concorre alla determinazione della prestazione, né ai fini del TFS (Indennità di buonuscita e Indennità premio di servizio) né ai fini del TFR",
+      "requirement_ids": [
+        "termination_tfr_separate_perequativo"
       ]
     }
   ],

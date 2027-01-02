@@ -2972,6 +2972,23 @@
       "remediation": "Art. 5 c. 2 p. 4 (2027): only salary increases matured by cessation enter TFR, not TFS; A2 p. 15 changes the base on 1 January 2027."
     },
     {
+      "id": "termination_tfr_separate_perequativo",
+      "institute": "termination_tfr",
+      "variant": "separate_perequativo",
+      "source": {
+        "document_id": "servizi2-inps-it-messaggizip-messaggio-numero-3224-del-30-08-2018-pdf",
+        "section": "§3"
+      },
+      "discriminant": "separate_perequativo",
+      "rule": "non concorre alla determinazione della prestazione, né ai fini del TFS (Indennità di buonuscita e Indennità premio di servizio) né ai fini del TFR",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_school_perequativo_text.py::test_perequativo_remains_cash_but_never_enters_tfs_or_tfr"
+      ],
+      "remediation": "Pay the separate elemento perequativo in 12 months without accruing TFR or TFS on it. From February 2023 the signed table has folded it into the tabellare; do not strip it from tabellare."
+    },
+    {
       "id": "termination_tfr_teacher_rpd",
       "institute": "termination_tfr",
       "variant": "teacher_rpd",

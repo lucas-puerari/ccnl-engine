@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 191 su 194 |
+| **Clausole con risposta** | 192 su 195 |
 
 [← Scheda del contratto](../istruzione-ricerca-aran.md)
 

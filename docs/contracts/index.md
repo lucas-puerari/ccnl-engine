@@ -13,7 +13,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | C011 | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 98 su 111 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 144 su 149 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 191 su 194 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 192 su 195 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 146 su 149 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 136 su 138 | 📝&nbsp;Bozza |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | H501 | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |

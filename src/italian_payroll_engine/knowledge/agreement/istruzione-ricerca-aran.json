@@ -8148,9 +8148,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -8195,9 +8196,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -8242,9 +8244,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "EP_21_27",
@@ -8289,9 +8292,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 336
+          "service_months_until": 336,
+          "tfr_relevant": false
         },
         {
           "code": "EP_28_34",
@@ -8336,9 +8340,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 420
+          "service_months_until": 420,
+          "tfr_relevant": false
         },
         {
           "code": "EP_da35",
@@ -8383,8 +8388,9 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
-          }
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
+          },
+          "tfr_relevant": false
         },
         {
           "code": "CIA",
@@ -8788,9 +8794,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -8835,9 +8842,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -8882,9 +8890,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "EP_21_27",
@@ -8929,9 +8938,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 336
+          "service_months_until": 336,
+          "tfr_relevant": false
         },
         {
           "code": "EP_28_34",
@@ -8976,9 +8986,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 420
+          "service_months_until": 420,
+          "tfr_relevant": false
         },
         {
           "code": "EP_da35",
@@ -9023,8 +9034,9 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
-          }
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
+          },
+          "tfr_relevant": false
         },
         {
           "code": "CIA",
@@ -9428,9 +9440,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -9475,9 +9488,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -9522,9 +9536,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "EP_21_27",
@@ -9569,9 +9584,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 336
+          "service_months_until": 336,
+          "tfr_relevant": false
         },
         {
           "code": "EP_28_34",
@@ -9616,9 +9632,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 420
+          "service_months_until": 420,
+          "tfr_relevant": false
         },
         {
           "code": "EP_da35",
@@ -9663,8 +9680,9 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
-          }
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
+          },
+          "tfr_relevant": false
         },
         {
           "code": "CIA",
@@ -10108,9 +10126,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -10155,9 +10174,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -10202,9 +10222,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "EP_21_27",
@@ -10249,9 +10270,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 336
+          "service_months_until": 336,
+          "tfr_relevant": false
         },
         {
           "code": "RPD_0",
@@ -10995,9 +11017,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -11042,9 +11065,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -11089,9 +11113,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "EP_21_27",
@@ -11136,9 +11161,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 336
+          "service_months_until": 336,
+          "tfr_relevant": false
         },
         {
           "code": "RPD_0",
@@ -11882,9 +11908,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -11929,9 +11956,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -11976,9 +12004,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "RPD_0",
@@ -12722,9 +12751,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -12769,9 +12799,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -12816,9 +12847,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "RPD_0",
@@ -13562,9 +13594,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 108
+          "service_months_until": 108,
+          "tfr_relevant": false
         },
         {
           "code": "EP_9_14",
@@ -13609,9 +13642,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 180
+          "service_months_until": 180,
+          "tfr_relevant": false
         },
         {
           "code": "EP_15_20",
@@ -13656,9 +13690,10 @@
               "verification_status": "unverified"
             },
             "transformation": "Column 'Elemento perequativo dal 1.1.2019' over 12, paid until 31.1.2023, then conglobated in the tabellare (CCNL 6/12/2022). 12 instalments, none with the tredicesima.",
-            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17."
+            "note": "Twelve monthly instalments, the tredicesima excluded, derived from three texts: INPS messaggio n. 3224 of 30 August 2018 (https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf, sha256 2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1, par. 1) reads arts. 37, 62, 88, 93 and 107 of the CCNL 19/04/2018 as an 'emolumento [...] erogato [...] con cadenza mensile'; Tabella D2 of the same CCNL (Università section, in the testo coordinato of the Università di Palermo) gives it 'per 10 mensilità dal 1° marzo al 31 dicembre 2018'; and Tabella C1 of this file's source prints the yearly amount as twelve times the monthly one (308,04 = 12 x 25,67). The text of art. 37 itself (Scuola section) was not read: derived, not verified. Re-read on 2026-10-17. INPS message 3224, §3 pp. 2-3: excluded from TFS and TFR until folded into table pay on 1 February 2023."
           },
-          "service_months_until": 252
+          "service_months_until": 252,
+          "tfr_relevant": false
         },
         {
           "code": "CIA",
@@ -13918,7 +13953,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "3f27c6324f7b37c38bdbc06781d79242733175afb19d9a4355da15127ac8ec43",
+    "source_hash": "7a5cb0bdc2baee5b6d622c65d0552b6f182363abf19b8ac4cd8036bab7a8f336",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
