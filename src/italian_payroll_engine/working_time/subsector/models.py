@@ -14,6 +14,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.absence.insured.injury.models import InjuryRules
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 from italian_payroll_engine.absence.models import AbsenceRules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.compensation.accrual_rule.models import (
@@ -68,6 +69,9 @@ class SubsectorRules(BaseModel):
             recovery); empty to keep them.
         injury_rules: Injury rules of every worker of the sub-sector, in
             place of the CCNL's and of its legacy section's.
+        maternity: The maternity top-up of the sub-sector, in place of the
+            CCNL's (Tessile-moda artigianato art. 65: the ceramica with a limit on
+            the absence after the birth, the chimica for the whole leave).
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
         sunday_holidays: The holidays the sub-sector pays on a Sunday, in
@@ -159,6 +163,7 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     injury_rules: InjuryRules | None = None
+    maternity: MaternityRules | None = None
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )

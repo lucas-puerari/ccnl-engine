@@ -51,17 +51,18 @@ def bonus_tfr(
 
     Returns:
         The amount in the base, with a notice when the CCNL puts it in and
-        the event does not say whether the agreement leaves it out.
+        the event does not say whether the agreement leaves it out; nothing
+        when the list of the CCNL has no such bonus.
     """
     if event.tfr_relevant is not None:
         return (amount if event.tfr_relevant else Decimal(0)), ()
     work = None if ccnl is None else ccnl.work_rules
     rule = None if work is None else work.supplement_tfr
-    if (
-        event.kind == "productivity_bonus"
-        and rule is not None
-        and rule.second_level_bonus is SupplementTfr.INCLUDED
-    ):
+    if event.kind != "productivity_bonus" or rule is None:
+        return policy, ()
+    if rule.second_level_bonus is SupplementTfr.EXCLUDED:
+        return Decimal(0), ()
+    if rule.second_level_bonus is SupplementTfr.INCLUDED:
         return amount, (BONUS_TFR_UNSTATED,)
     return policy, ()
 

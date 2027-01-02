@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 195 su 198 |
+| **Clausole con risposta** | 197 su 198 |
 
 [← Scheda del contratto](../istruzione-ricerca-aran.md)
 
@@ -191,7 +191,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     ATA: 156 is derived from 36 hours x 52 / 12 (2007 art. 51 c. 1). For teachers, retain 156 as the worker-favourable deduction reading, not a signed teacher divisor: D.Lgs. 297/1994 art. 595 fixes no numeric divisor. For hourly supplements requiring a derived base, the minimo_tabellare is a declared reading, not a verified ordinary rate (2007 art. 16 c. 4 only says retribuzione spettante). Scheduled school pay, not INAIL daily indemnity, covers eligible State-school injury.
     
-    Espero enrollment must be stated; the engine does not infer silent assent or fixed-term enrollment eligibility. 1% + 1% is sourced to Art. 11(2) and the information sheet. The still wider TFR-based cash contribution and pre-2026 rate gap are declared; the TFR conferred stays a notional INPS accrual.
+    Espero enrollment must be stated; the engine does not infer silent assent or fixed-term enrollment eligibility. 1% + 1% is sourced to Art. 11(2) and the information sheet. The cash shares count only the pay the agreement and the sheet name; the gap of rates before 2026 is declared; the TFR conferred stays a notional INPS accrual.
     
     Declared scope: State-school employers modeled here are outside ex ENPDEP. The bundle cites INPS circ. 104/2014 for the classification; that primary circular was not independently read for this review.
     

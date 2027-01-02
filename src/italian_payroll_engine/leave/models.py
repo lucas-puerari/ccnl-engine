@@ -22,6 +22,9 @@ from italian_payroll_engine.leave.deadline.models import PermitDeadline  # noqa:
 from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from italian_payroll_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from italian_payroll_engine.leave.permit.models import PermitRules  # noqa: TC001
+from italian_payroll_engine.leave.prior_year.models import (
+    PriorYearFerieAllowance,  # noqa: TC001
+)
 from italian_payroll_engine.leave.reduction.models import BankedReduction  # noqa: TC001
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -166,6 +169,8 @@ class LeaveRules(BaseModel):
     minimum for a worker with the ``disabled_law_68`` role. With a capped
     ``hire_year``, the disabled entitlement replaces the ordinary hire-year
     rate. An uncapped rule instead counts the first fraction as a full month.
+    ``prior_year_allowance`` adds to each day of ferie taken a share of the
+    variable pay of the year before.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -189,6 +194,7 @@ class LeaveRules(BaseModel):
     donated_ferie_annual_cap: int | None = Field(default=None, gt=0)
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
     hire_year: HireYearLeave | None = None
+    prior_year_allowance: PriorYearFerieAllowance | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:

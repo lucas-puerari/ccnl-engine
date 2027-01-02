@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
@@ -20,8 +21,10 @@ from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import (
     PublicPayer,
     day_units,
+    excluded_part,
     extraordinary_share,
     paid_back,
+    paid_share,
     parental_shares,
     part_shares,
     public_payer,
@@ -32,9 +35,13 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.types import present
-from tests.unit.italian_payroll_engine.absence.insured.public.builders import clause
+from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
+    clause,
+    excluding,
+)
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.models import Allowance
     from italian_payroll_engine.period.context.services import RunContext
 
 _DAYS = tuple(date(2026, 3, day) for day in range(2, 6))
@@ -240,3 +247,70 @@ def test_two_clauses_on_one_leave_are_refused() -> None:
     assert rules.employer_paid == both[:1]
     with pytest.raises(ValidationError, match="one clause for each leave"):
         InsuredAbsenceRules(employer_paid=both)
+
+
+def _with_allowances(*allowances: tuple[str, bool, bool, int]) -> MonthPay:
+    """Return a month of 1,000 of base with ``allowances``.
+
+    Args:
+        allowances: Code, whether an absence deducts it, whether it is in
+            kind, and amount of each.
+
+    Returns:
+        The pay of the month.
+    """
+    held = tuple(
+        (
+            cast(
+                "Allowance",
+                SimpleNamespace(code=code, absence_relevant=relevant, in_kind=in_kind),
+            ),
+            Decimal(value),
+        )
+        for code, relevant, in_kind, value in allowances
+    )
+    month = _month("1000")
+    return replace(month, chain=replace(month.chain, allowances=held))
+
+
+@pytest.mark.parametrize(
+    ("codes", "allowances", "part"),
+    [
+        (("risk",), (("risk", True, False, 250),), "0.2"),
+        (
+            ("risk", "harm"),
+            (("risk", True, False, 250), ("harm", True, False, 0)),
+            "0.2",
+        ),
+        (
+            ("risk", "harm"),
+            (("risk", True, False, 400), ("harm", True, False, 200)),
+            "0.375",
+        ),
+        (("risk",), (("other", True, False, 250),), "0"),
+        (("risk",), (("risk", False, False, 250),), "0"),
+        (("risk",), (("risk", True, True, 250),), "0"),
+        ((), (("risk", True, False, 250),), "0"),
+    ],
+)
+def test_the_allowances_a_leave_leaves_out(
+    codes: tuple[str, ...],
+    allowances: tuple[tuple[str, bool, bool, int], ...],
+    part: str,
+) -> None:
+    """Only those the days deduct: 250 of 1,250, 600 of 1,600."""
+    rule = clause(
+        PublicLeave.MATERNITY,
+        share=Decimal("0.5"),
+        not_paid=excluding(*codes) if codes else None,
+    )
+    month = _with_allowances(*allowances)
+
+    assert excluded_part(month, rule) == Decimal(part)
+    assert paid_share(month, rule) == (1 - Decimal(part)) / 2
+
+
+def test_a_list_of_allowances_names_one_at_least() -> None:
+    """An empty list would leave nothing out."""
+    with pytest.raises(ValidationError):
+        clause(PublicLeave.MATERNITY, not_paid=excluding())

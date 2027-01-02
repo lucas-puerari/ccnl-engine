@@ -36,6 +36,7 @@ from italian_payroll_engine.working_time.tfr.rules import (
     SUPPLEMENT_REGULARITY_UNSTATED,
     SUPPLEMENT_TFR_NOT_READ,
     TfrShare,
+    ordinary_pay,
     tfr_notices,
     tfr_share,
 )
@@ -103,13 +104,14 @@ def test_a_silent_ccnl_takes_the_regular_premiums(
 def test_the_hours_within_the_normal_week_follow_the_premiums(
     kind: OvertimeKind,
 ) -> None:
-    """Supplementary, elastic, multi-week and union hours are not overtime."""
+    """Supplementary, elastic, moved, multi-week, union hours are not overtime."""
     normal = (
         "supplementare",
         "elastica",
         "plurisettimanale",
         "assemblea",
         "formazione",
+        "ore_spostate",
     )
     within = kind.value.startswith(normal)
     found = tfr_share(_ccnl(_EXCLUDED, _INCLUDED), _overtime(kind), _100, None)
@@ -208,3 +210,72 @@ def test_the_band_of_an_amount_the_caller_states() -> None:
     assert stated_band(day_shift, staff) is None
     found = resolve_work_event(_night(), CCNLOvertimeBands(), staff)
     assert found.tfr == _IN
+
+
+def _two_parts(
+    hours: SupplementTfr | None, premiums: SupplementTfr = _EXCLUDED
+) -> CCNL:
+    """Return the CCNL with a value of its own for the ordinary hour.
+
+    Returns:
+        The CCNL, its overtime out of the base.
+    """
+    ccnl = _ccnl(_EXCLUDED, premiums)
+    work = present(ccnl.work_rules)
+    rule = present(work.supplement_tfr).model_copy(update={"ordinary_hours": hours})
+    return ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"supplement_tfr": rule})}
+    )
+
+
+@pytest.mark.parametrize(
+    ("hours", "premiums", "expected"),
+    [
+        (_INCLUDED, _EXCLUDED, TfrShare(included=Decimal(80))),
+        (_INCLUDED, _INCLUDED, _IN),
+        (_EXCLUDED, _INCLUDED, TfrShare(included=Decimal(20))),
+        (_IF_REGULAR, _EXCLUDED, TfrShare(unstated=Decimal(80))),
+        (None, _EXCLUDED, _OUT),
+        (None, _INCLUDED, _IN),
+    ],
+)
+def test_the_ordinary_hour_and_its_premium_are_told_apart(
+    hours: SupplementTfr | None, premiums: SupplementTfr, expected: TfrShare
+) -> None:
+    """Sanità privata arts. 22 and 73: 80.00 of hours and 20.00 of premium."""
+    event = _overtime(OvertimeKind.SUPPLEMENTARY)
+    ccnl = _two_parts(hours, premiums)
+    assert tfr_share(ccnl, event, _100, None, Decimal(80)) == expected
+
+
+def test_only_the_hours_within_the_normal_week_have_two_parts() -> None:
+    """Overtime follows its value, a band its own, a premium alone the premiums."""
+    ccnl = _two_parts(_INCLUDED)
+    within = _overtime(OvertimeKind.SUPPLEMENTARY)
+    assert tfr_share(ccnl, _overtime(), _100, None, Decimal(80)) == _OUT
+    assert tfr_share(ccnl, within, _100, _EXCLUDED, Decimal(80)) == _OUT
+    assert tfr_share(ccnl, within, _100, None) == _OUT
+    assert tfr_share(_ccnl(None), within, _100, None, Decimal(80)) == _NOT_READ
+
+
+@pytest.mark.parametrize(
+    ("rate", "multiplier", "expected"),
+    [
+        ("11.561", "1.15", "34.68"),
+        ("11.561", "1", "34.68"),
+        ("11.561", "0.99", "0"),
+        (None, "1.15", "0"),
+        ("11.561", None, "0"),
+    ],
+)
+def test_the_ordinary_pay_of_three_hours(
+    rate: str | None, multiplier: str | None, expected: str
+) -> None:
+    """3 x 11.561 = 34.68 to the cent; nothing when the premium is paid alone."""
+    event = OvertimeEvent(
+        _DAY,
+        Decimal(3),
+        hourly_rate=None if rate is None else Decimal(rate),
+        multiplier=None if multiplier is None else Decimal(multiplier),
+    )
+    assert ordinary_pay(event) == Decimal(expected)

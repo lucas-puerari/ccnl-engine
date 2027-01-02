@@ -10,7 +10,7 @@
 | **Lavoratori** | 143.396 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 6 su 14 |
+| **Clausole con risposta** | 36 su 45 |
 
 [← Scheda del contratto](../tessile-moda-artigianato-confartigianato.md)
 
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 89 verified / 8 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 87 verified / 100 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -234,9 +234,10 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 | `7` | Livello 7 (chimica, concia, gomma, plastica, vetro only) | € 2,282.09 | 2026-10-01 |
 | `6S` | Level 6S — senior manager / technical director (incl. function allowance EUR 20.66) | € 2,133.07 | 2026-10-01 |
 | `6` | Level 6 — skilled technician / senior clerical employee | € 1,978.15 | 2026-10-01 |
-| `5s` | Livello 5s (chimica, concia, gomma, plastica, vetro only) | € 2,012.99 | 2026-10-01 |
+| `5s` | Livello 5s (chimica, gomma, plastica, vetro only) | € 2,012.99 | 2026-10-01 |
 | `5` | Level 5 — specialist operator / clerical employee | € 1,813.56 | 2026-10-01 |
 | `4` | Level 4 — highly qualified operator | € 1,675.42 | 2026-10-01 |
+| `3s` | Livello 3 super (concia only) | € 1,768.42 | 2026-10-01 |
 | `3` | Level 3 — specialist operator | € 1,606.03 | 2026-10-01 |
 | `2` | Level 2 — qualified operator | € 1,538.39 | 2026-10-01 |
 | `1` | Level 1 — basic operator | € 1,454.41 | 2026-10-01 |
@@ -254,7 +255,7 @@ Nessun limite ancora valido registrato per questo contratto.
 Solo per memoria, non sono più limiti.
 
 !!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · effetto sugli importi: yes · chiuso con una fonte"
-    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.
+    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, gomma and plastica: levels 1-7 and 5s), concia (the same table without the 5s, which its classification does not have, and with a level 3s of its own), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, concia, vetro, ceramica and occhialeria, no 1-6 for ceramica). Occhialeria, chimica, concia, vetro and ceramica take their own increments, all but occhialeria their own apprenticeship groups; the other sectors keep the tessile ones. Art. 1 (p. 8) gives the concia the provisions of the chimica. The better terms a tannery applied before 16 July 2024 stay due (p. 8) and are the caller's.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
@@ -287,19 +288,19 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     TRANCHE DATES: four tranches — 2024-07-01 (retroactive from renewal 16 Jul 2024), 2025-01-01, 2025-10-01, 2026-10-01. Source: FEMCA CISL Bergamo salary sheet, cross-checked kitech.it.
     
-    HOURLY DIVISOR: 173, derived from 40-hour work week (Art. 9 CCNL tessile-moda artigianato). Formula: 40 h/week × 52/12 = 173.33 rounded to 173 per contract.
+    HOURLY DIVISOR: 173, derived from 40-hour work week (arts. 37 and 38, signed text of 16 July 2024, p. 74: 'dividendo la retribuzione mensile per 173'). Formula: 40 h/week × 52/12 = 173.33 rounded to 173 per contract.
     
-    ADDITIONAL MONTHS: 13 (tredicesima only). Source: ilccnl.it / CNA PDF art. mensilità aggiuntive.
+    ADDITIONAL MONTHS: 13, the tredicesima (arts. 35, 107 and 116, signed text of 16 July 2024, pp. 74, 126, 132). The ceramica also pays a July bonus of 50 hours of the minimo (art. 36, p. 74: subsector_rules.ceramica.holiday_bonus). A month counts for two weeks of it in the Area Tessile/Moda, for more than 15 days in the Area Chimica/Ceramica (art. 53, p. 84).
     
-    SENIORITY: biennale (every 24 months), maximum 4 scatti. Per-level amounts from Art. 67 CNA PDF 2017 (primary source): 6S=15.49, 6=12.91, 5=10.85, 4=9.30, 3=8.26, 2=7.75, 1=7.23 EUR. Unchanged in 2024 rinnovo.
+    SENIORITY (art. 67, signed text of 16 July 2024, pp. 88-90): four biennial increments in tessile, abbigliamento, calzaturiero, lavorazioni a mano and pulitintolavanderie (6S 15.49, 6 12.91, 5 10.85, 4 9.30, 3 8.26, 2 7.75, 1 7.23 EUR), five in occhialeria (6 21.69, 5 18.59, 4 16.53, 3 14.46, 2 13.43, 1 12.39), chimica, vetro and ceramica. On a change of level the Area Tessile/Moda keeps the amount matured, up to the maximum of the new level; the ceramica reprices the increments and the chimica text is silent.
     
-    APPRENTICE SENIORITY: raised from 5.16 to 6.00 EUR by 2024 rinnovo (Art. 25), effective 2025-01-01 for new hires after 17 Jul 2024. Modelled as uniform 6.00 from 2025-01-01 (pre-Jul-2024 hires staying at 5.16 not separately tracked — minor simplification for new engagements).
+    APPRENTICE SENIORITY, NEW HIRES: 6.00 EUR a biennium from 1 January 2025 (art. 68 point 14, signed text of 16 July 2024, p. 96), not scaled by the percentage of the apprentice.
     
-    APPRENTICESHIP: 3 gruppi (Art. 68 CNA PDF 2017, Section 7 retribution marked 'Omissis' in 2024 rinnovo = unchanged). Gruppo 1 (destination levels 4-6S, max 54 months), Gruppo 2 (destination level 3, max 42 months), Gruppo 3 (destination level 2, max 24 months). Level 1 has no apprenticeship track.
+    APPRENTICESHIP (art. 68 point 6, signed text of 16 July 2024, pp. 92-93): three groups in the Area Tessile/Moda, levels 4 to 6S for 5 years, level 3 for 5 years, level 2 for 3 years; the other sectors have groups of their own and the impiegati amministrativi 3 years. Level 1 has no apprenticeship track.
     
     Level 6S indennità di funzione (EUR 20.66) confirmed fixed across all four tranches. Verification 2026-09-09: web sources show L6S minimi (without indennità) as 1922.59/1975.32/2039.91/2112.41 (Jul 2024/Jan 2025/Oct 2025/Oct 2026); file stores 1943.25/1995.98/2060.57/2133.07 — difference exactly 20.66 EUR at every tranche (kitech.it Oct 2025 confirmation plus back-check against all 4 tranches). Indennità conglobata in base_salary (no separate fixed_allowances entry).
     
-    APPRENTICE SENIORITY: 5.16 EUR a biennium (Art. 67, p. 78) until 2024, 6.00 from 1 January 2025 (renewal of 16 July 2024, p. 23, 'non rapportato alla percentuale di progressione retributiva'); the apprentices in service on 16 July 2024 keep the 5.16 (apprentice_cohort), read from the hire date of the employment.
+    APPRENTICE SENIORITY: 5.16 EUR a biennium (Art. 67, p. 78) until 2024, 6.00 from 1 January 2025 (renewal of 16 July 2024, p. 23, 'non rapportato alla percentuale di progressione retributiva'); the apprentices in service on 16 July 2024 in tessile, abbigliamento, calzaturiero and pulitintolavanderie keep the 5.16 (apprentice_cohort), read from the hire date of the employment. The apprentices of occhialeria, chimica, vetro and ceramica matured none before 2025 and have the 6.00 whatever the hire.
     
     LEVEL CATEGORY (Art. 29, CCNL text 2017 p. 26; stesura 2024 p. 28): 'Ferma restando la ripartizione del personale nelle qualifiche "operai", "intermedi", "impiegati", "quadri"', levels 2-4 hold impiegati and operai, level 5 impiegati and intermedi, and the Occhialeria and Chimica/Ceramica scales are their own: the category is a fact of the worker the run reads from Employment.category (the INPS rate of the artigianato differs for the impiegati). Level 6S is the quadri (Level.category).
     
@@ -307,7 +308,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
-    SICKNESS WINDOW (Area Tessile/Moda, art. 97, PDF p. 99): the job is kept for 12 months, and the obligation ends 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months). The pay bands of arts. 109 and 118 name no window across episodes: they are counted on the episode and its relapses. The chimica and ceramica sub-sectors of the same CCNL have comporto rules of their own, not modelled (see the sub-sector note).
+    SICKNESS (signed text of 16 July 2024, pp. 116-119, 127, 132): in the Area Tessile/Moda the job is kept for 12 months, of one illness or of several 'nell'arco di 21 mesi'; art. 97 repeats the clause with 24 months, and 21 is kept as the worker-favourable reading. The pay follows the category and the sector: operai of tessile, abbigliamento and calzaturiero, of pulitintolavanderie and of occhialeria (art. 109), impiegati, intermedi and quadri of the area (art. 118). Chimica, vetro and ceramica have their own rules (art. 98, subsector_rules). The bands of arts. 109 and 118 name no window across episodes: they are counted on the episode and its relapses. The 12 more months without pay of an oncological or serious illness are not computed.
     
     TERMINATION NOTICE (art. 103 of the text of 16 July 2024), by sector: EmployerProfile.subsector selects the table and a run that states none is asked (tessile_abbigliamento for the textile and clothing companies). Not read: the notice may not overlap the ferie and, in the textile area, the marriage leave; in the chemical, glass and ceramics sectors the impiegato who leaves for age limits has a notice only past 20 years of service, the indemnity of piecework is on the mean of three months and that of a continuous shift takes a third of its percentage (pp. 122-123); the 10 days of the apprentices of occhialeria hold for a withdrawal during the training too, where the run takes the days of the level; a sickness does not interrupt the notice at the end of an apprenticeship (p. 97), which the run of the textile area suspends; an operaio of level 5 of the textile area has no term in the table.
     

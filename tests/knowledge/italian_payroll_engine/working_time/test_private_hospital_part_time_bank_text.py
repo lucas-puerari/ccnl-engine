@@ -280,3 +280,26 @@ def test_june_pays_last_years_unused_bank_at_current_base(
     )
     result = commercio_run(month=month, ccnl_id=_CCNL, level_code="A1", opening=opening)
     assert amounts(result, "leave_banca_ore") == expected
+
+
+def test_the_june_payment_of_the_bank_stays_out_of_the_tfr() -> None:
+    """Art. 73 (p. 99), a declared limit: 57.94 more of gross, the same base."""
+    unused = (LeaveBalance(LeaveBucket.BANCA_ORE, 2025, Decimal(72), Decimal(0)),)
+    paid, without = (
+        commercio_run(
+            month=6,
+            ccnl_id=_CCNL,
+            level_code="A1",
+            opening=fresh_tax_year(2026, leave_balances=balances),
+        )
+        for balances in (unused, ())
+    )
+    bases = [
+        decision.inputs["base"]
+        for run in (paid, without)
+        for decision in run.decisions
+        if decision.capability == "tfr"
+    ]
+    assert paid.period_gross - without.period_gross == Decimal("57.94")
+    assert len(bases) == 2
+    assert bases[0] == bases[1]

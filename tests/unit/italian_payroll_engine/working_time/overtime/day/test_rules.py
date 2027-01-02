@@ -79,6 +79,7 @@ def test_another_date_does_not_count() -> None:
         (OvertimeKind.MULTIWEEK_SATURDAY, 0),
         (OvertimeKind.MULTIWEEK_SUDDEN, 0),
         (OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY, 0),
+        (OvertimeKind.MOVED_HOURS, 0),
         (OvertimeKind.RECOVERY_COURSE, 0),
         (OvertimeKind.EXTRA_TEACHING, 0),
         (OvertimeKind.EXTRA_NON_TEACHING, 0),

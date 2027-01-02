@@ -90,6 +90,13 @@ class CCNL(BaseModel):
     entry_pay: EntryPay | None = None
     fixed_term_entry_pay: FixedTermEntryPay | None = None
     reinstatement_backpay: RuleProvenance | None = None
+    reinstatement_individual_pay: bool = Field(
+        default=False,
+        description=(
+            "Whether the pay restored by reinstatement_backpay includes the "
+            "individual elements the caller states."
+        ),
+    )
 
     @model_validator(mode="after")
     def _validate_cross_fields(self) -> Self:

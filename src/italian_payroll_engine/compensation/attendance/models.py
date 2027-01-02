@@ -36,7 +36,16 @@ class AnnualAttendance(BaseModel):
 
 
 class AttendanceAward(BaseModel):
-    """A gross annual sum adjusted per eligible day and constrained to a range."""
+    """A gross annual sum adjusted per eligible day and constrained to a range.
+
+    The award year ends with the month before ``pay_month``.
+
+    Attributes:
+        at_exit: Source of the right of a worker whose employment ends: the
+            last pay holds the award of the year running at the exit or, in
+            ``pay_month``, of the year just ended, with the same arithmetic.
+            ``None`` pays the award in its month only.
+    """
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -47,6 +56,7 @@ class AttendanceAward(BaseModel):
     target_amount: Decimal = Field(gt=0)
     daily_adjustment: Decimal = Field(gt=0)
     tfr_relevant: bool
+    at_exit: RuleProvenance | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

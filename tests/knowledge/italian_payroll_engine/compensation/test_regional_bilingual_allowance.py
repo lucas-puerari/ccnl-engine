@@ -45,13 +45,34 @@ pytestmark = pytest.mark.census("sanita-aran", "dirigenza-funzioni-locali-aran")
             "240.00",
         ),
         ("sanita-aran", "ASSISTENTI", {"bilingual_regional_a2"}, "200.00"),
+        ("sanita-aran", "RICERCATORE_SANITARIO", {"bilingual_regional_b2"}, "0.00"),
+        (
+            "sanita-aran",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            {"bilingual_regional_b2"},
+            "0.00",
+        ),
     ],
-    ids=["health", "pta", "outside-pta", "not-confirmed", "one-band-only", "a2"],
+    ids=[
+        "health",
+        "pta",
+        "outside-pta",
+        "not-confirmed",
+        "one-band-only",
+        "a2",
+        "researcher",
+        "research-support",
+    ],
 )
 def test_regional_allowance(
     agreement: str, level: str, roles: set[str], amount: str
 ) -> None:
-    """The employer-certified fallback band is paid once, or not at all."""
+    """The employer-certified fallback band is paid once, or not at all.
+
+    The health research staff have none: their section of 21 February 2024
+    excludes the whole Capo III of the indemnities but arts. 109 and 110
+    (art. 19 c. 1 g, PDF p. 29), and the allowance is art. 112 of that Capo.
+    """
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),

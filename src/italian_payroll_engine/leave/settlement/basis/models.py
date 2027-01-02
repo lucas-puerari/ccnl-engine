@@ -40,6 +40,9 @@ class LeaveTermination(BaseModel):
         excess_recovery: The clause that lets the employer withhold the ferie
             taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
             "avrà diritto di trattenere"); ``None`` when the text has none.
+        excluded: Codes of the allowances and individual elements the monthly
+            pay of the indemnity leaves out (Funzioni locali art. 28 c. 18, on
+            the pay of art. 74 c. 2 c: no indennità di comparto).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -53,6 +56,7 @@ class LeaveTermination(BaseModel):
     provenance: RuleProvenance | None = None
     excess_recovery: RuleProvenance | None = None
     requires_cashout_eligibility: bool = False
+    excluded: tuple[str, ...] = ()
 
     def of_roles(self, roles: frozenset[str] | None) -> LeaveTermination:
         """Return the basis of a worker with ``roles``.

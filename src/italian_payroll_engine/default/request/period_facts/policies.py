@@ -129,8 +129,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REPORTED,
         "the indemnity in place of the notice of a worker paid by "
         "commission pays the fixed part only, with a missing_fact "
-        "notice_average blocker; zero is none; a CCNL "
-        "without the clause rejects it",
+        "notice_average blocker; where the notice alone holds an average (Sanità "
+        "privata art. 72) the notice is notice_variable_average_unstated and does "
+        "not block; zero is none; a CCNL without either clause rejects it",
     ),
     "CommissionFacts.half_year_average": requires_fact(
         "overtime",
@@ -180,6 +181,16 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "ASSIV art. 61: None adds nothing; zero states none; with the clause "
         "the stated average enters both extra months and paid or residual ferie; "
         "without the clause a stated average is rejected",
+    ),
+    "PeriodFacts.prior_year_work_allowances": requires_fact(
+        "leave",
+        "facts.prior_year_work_allowances",
+        _PERIOD_REPORTED,
+        "unknown allowances of the year before that a CCNL pays on the ferie "
+        "(Funzioni locali 2025-2027 art. 30 c. 1-bis, Funzioni centrali 2025-2027 "
+        "art. 21 c. 1-bis, from 2027): a run with ferie pays none, with "
+        "a provisional prior_year_work_allowances notice that does not block; zero "
+        "states none; a CCNL without the clause rejects a total",
     ),
     "PeriodFacts.thirteenth_presence_average": requires_fact(
         "base_salary",
@@ -305,7 +316,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "base_salary",
         "facts.annual_attendance",
         _PERIOD_REPORTED,
-        "unknown worked and protected day counts for an award in its due pay month",
+        "unknown worked and protected day counts for an award in its due pay month, "
+        "or for the award year running at the end of the employment",
     ),
     "PeriodFacts.qualifying_presence_days": requires_fact(
         "base_salary",
