@@ -169,7 +169,7 @@ def test_the_two_scales_do_not_mix(level: str, subsector: str) -> None:
     ],
 )
 def test_the_hours_over_the_divisor_175(event: WorkEvent, amount: str) -> None:
-    """Oil point 9(5), p. 269: "nell’ intero arco settimanale di 7 giorni 46%".
+    """Oil point 9(5), p. 269: "intero arco settimanale di 7 giorni 46%".
 
     Point 16, p. 275: (1492.72 + 517.21) x 8/175 = 91.8825 for eight hours.
     The ordinary 34% pays EUR 31.24; the continuous 46% pays EUR 42.27.
@@ -267,7 +267,8 @@ def test_notice_credits_half_the_former_operaio_service(
     decisions = [d for d in result.decisions if d.reason_code == "notice_indemnity_due"]
     items = [i.amount for i in result.pay_items if i.kind == "notice_indemnity_item"]
     if amount is None:
-        assert not decisions and not items
+        assert not decisions
+        assert not items
         assert any(i.code == "notice_former_service_unknown" for i in result.issues)
     else:
         assert [d.inputs["unworked_days"] for d in decisions] == [days]
