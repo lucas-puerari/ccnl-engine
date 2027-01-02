@@ -46,6 +46,8 @@ class PermitExtraHours(BaseModel):
     include at least 15 weekly shifts with night and/or weekend shifts;
     ``min_weekly_shifts`` at least that many weekly shifts with the night
     shift (Federmeccanica art. 5: 18 from 2027, 21 from 2028).
+    ``assume_qualifying_at_weekly_shifts`` provisionally counts the hours
+    from that many stated shifts if the qualifying rotation is unstated.
     ``role`` reserves the hours to the workers holding that
     ``Employment.roles`` code, and ``hired_by`` to the workers in service on
     that day: a worker hired later never takes them, whatever the roles
@@ -64,6 +66,7 @@ class PermitExtraHours(BaseModel):
     subsectors: tuple[str, ...] = ()
     excluded_subsectors: tuple[str, ...] = ()
     qualifying_shifts: bool = False
+    assume_qualifying_at_weekly_shifts: int | None = Field(default=None, gt=0)
     min_weekly_shifts: int | None = Field(default=None, gt=0)
     role: str | None = None
     hired_by: date | None = None
@@ -165,6 +168,17 @@ class PermitExtraHours(BaseModel):
             )
         )
 
+    def _qualifying_rotation(self, shifts: bool | None, weekly: int | None) -> bool:
+        """Resolve the qualifying rotation from the worker's facts.
+
+        Returns:
+            The stated qualification or, when unstated, the opt-in estimate.
+        """
+        if shifts is not None:
+            return shifts
+        threshold = self.assume_qualifying_at_weekly_shifts
+        return threshold is not None and weekly is not None and weekly >= threshold
+
     def applies(
         self,
         day: date,
@@ -187,7 +201,9 @@ class PermitExtraHours(BaseModel):
                 not self.excluded_subsectors
                 or (subsector is not None and subsector not in self.excluded_subsectors)
             )
-            and (not self.qualifying_shifts or shifts is True)
+            and (
+                not self.qualifying_shifts or self._qualifying_rotation(shifts, weekly)
+            )
             and (
                 self.min_weekly_shifts is None
                 or (weekly is not None and weekly >= self.min_weekly_shifts)

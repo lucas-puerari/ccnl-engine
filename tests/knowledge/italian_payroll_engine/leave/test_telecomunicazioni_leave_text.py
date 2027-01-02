@@ -24,9 +24,20 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import OvertimeEvent
-from italian_payroll_engine.inputs import LeaveBalance, PeriodState
+from italian_payroll_engine.events import (
+    ArrearsEvent,
+    LeaveBucket,
+    LeaveTakenEvent,
+    OvertimeEvent,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    LeaveBalance,
+    PeriodState,
+    TerminationCause,
+)
 from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.run.types import PeriodId
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     cents,
     events_pay,
@@ -36,13 +47,8 @@ from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
 pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 
-def _accrued(month: int = 3, **options: int | None) -> dict[str, Decimal]:
-    shifts = options.get("weekly_shifts")
-    result = run_tlc(
-        month,
-        hired=date(options.get("hired_year") or 2025, 1, 1),
-        employment={"weekly_shifts": shifts},
-    )
+def _accrued(**employment: int | bool | None) -> dict[str, Decimal]:
+    result = run_tlc(employment=employment)
     return {
         b.bucket.value: round(b.accrued_twelfths / 12, 2) for b in result.leave_balances
     }
@@ -68,14 +74,123 @@ def test_a_month_accrues_a_twelfth_of_each_account() -> None:
     }
 
 
-def test_fifteen_shifts_a_week_accrue_eighty_hours() -> None:
-    """(72 + 8) / 12."""
-    assert _accrued(weekly_shifts=15)["rol"] == Decimal("6.67")
+@pytest.mark.parametrize(
+    ("qualifying", "hours"), [(None, "6.67"), (False, "6.00"), (True, "6.67")]
+)
+def test_fifteen_shifts_a_week_accrue_eighty_hours(
+    qualifying: bool | None, hours: str
+) -> None:
+    """Art. 26 c. 9 p. 75 requires a qualifying roster.
+
+    'comprendendo il turno notturno e/o quelli di sabato e domenica'.
+    72 / 12 = 6 hours without a qualifying roster; (72 + 8) / 12 = 6.67 with it.
+    Eight hours at 1988.73 / 173 are EUR 91.96 if paid out.
+    """
+    facts = {"weekly_shifts": 15}
+    if qualifying is not None:
+        facts["qualifying_shifts"] = qualifying
+    result = run_tlc(employment=facts)
+    (rol,) = [b for b in result.leave_balances if b.bucket.value == "rol"]
+    assert round(rol.accrued_twelfths / 12, 2) == Decimal(hours)
+    notices = [
+        i for i in result.issues if i.code == "leave_qualifying_rotation_assumed"
+    ]
+    if qualifying is None:
+        (notice,) = notices
+        assert not notice.blocks
+        assert "Employment.qualifying_shifts" in notice.message
+        assert not rol.exact
+    else:
+        assert not notices
+        assert rol.exact
 
 
-def test_twenty_five_days_over_ten_years() -> None:
-    """25 / 12."""
-    assert _accrued(hired_year=2014)["ferie"] == Decimal("2.08")
+@pytest.mark.parametrize(
+    ("hired", "paid"), [(date(2016, 4, 1), "160.84"), (date(2016, 3, 1), "169.59")]
+)
+def test_twenty_five_days_over_ten_years(hired: date, paid: str) -> None:
+    """Art. 31 c. 1 p. 84: 'oltre dieci anni'.
+
+    Ten years end on 1 March 2026 for the second worker: during March the
+    service is over ten years. Art. 41 p. 104 adds four or five EUR 25.56
+    steps: EUR 2090.97 or 2116.53 monthly. 24 / 12 x 2090.97 / 26 = 160.84;
+    25 / 12 x 2116.53 / 26 = 169.59.
+    """
+    result = run_tlc(hired=hired, ended=date(2026, 3, 31))
+    assert cents(result, "leave_ferie") == {"leave_ferie": paid}
+
+
+def test_five_day_vacation_uses_six_day_units() -> None:
+    """Art. 31 c. 1 p. 84: a five-day week's vacation days count for 1.2 each.
+
+    One day uses 1.2 of March's two days; the remaining 0.8 on exit is
+    0.8 x EUR 1988.73 / 26 = EUR 61.19, after EUR 91.79 of balance value used.
+    """
+    used = LeaveTakenEvent(date(2026, 3, 5), LeaveBucket.FERIE, Decimal("1.2"))
+    result = run_tlc(
+        ended=date(2026, 3, 31),
+        events=(used,),
+        employment={"full_time_week_days": 5},
+    )
+    assert cents(result, "leave_ferie") == {"leave_ferie": "61.19"}
+
+
+def test_exit_recovers_excess_vacation() -> None:
+    """Art. 31 c. 6 p. 84: recover the pay of excess vacation at exit.
+
+    Three six-day-account days used less the March twelfth (24 / 12 = 2)
+    leaves one to recover: EUR 1988.73 / 26 = EUR 76.49.
+    """
+    days = LeaveTakenEvent(date(2026, 3, 5), LeaveBucket.FERIE, Decimal(3))
+    period = EmploymentPeriod(
+        date(2026, 3, 1),
+        date(2026, 3, 31),
+        TerminationCause.DISMISSAL,
+        just_cause=False,
+        recover_excess_ferie=True,
+    )
+    result = run_tlc(period=period, events=(days,))
+    assert cents(result, "leave_ferie") == {"leave_ferie": "-76.49"}
+
+
+def test_noncreditable_absence_recovers_prior_excess_vacation() -> None:
+    """Art. 31 c. 6 p. 84: recover excess after a non-creditable absence.
+
+    One reconciled excess day paid in February was EUR 1988.73 / 26 = 76.49;
+    on the continuing employment March cash gross is EUR 1912.24.
+    """
+    recovered = ArrearsEvent(
+        date(2026, 3, 5),
+        Decimal("76.49"),
+        reference_period=PeriodId(2026, 2),
+        recover_overpayment=True,
+    )
+    result = run_tlc(events=(recovered,))
+    assert events_pay(result) == ["-76.49"]
+    assert result.paid_gross == Decimal("1912.24")
+
+
+def test_crm_flex_deficit_uses_stated_permit_hours() -> None:
+    """CRM Art. 1 B.1 p. 130: use ROL/ex-holiday hours for the certified deficit.
+
+    An eight-hour deficit covered by existing ROL consumes 8 hours, worth
+    8 x EUR 1938.73 / 173 = EUR 89.65 at April C1, without cutting pay.
+    """
+    deficit = LeaveTakenEvent(date(2026, 4, 8), LeaveBucket.ROL, Decimal(8))
+    result = run_tlc(
+        4,
+        level="CRM-C1",
+        employer={"subsector": "crm_bpo"},
+        opening=_opening("rol", 2025),
+        events=(deficit,),
+    )
+    (used,) = [
+        b
+        for b in result.leave_balances
+        if b.bucket == LeaveBucket.ROL and b.year == 2025
+    ]
+    assert used.taken_twelfths == 8 * 12
+    assert result.paid_gross == Decimal("1938.73")
 
 
 def test_the_last_payslip_pays_what_is_left() -> None:

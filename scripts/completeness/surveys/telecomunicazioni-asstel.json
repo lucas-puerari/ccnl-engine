@@ -45,6 +45,28 @@
     },
     {
       "id": "annual_leave",
+      "variant": "excess_used_recovery",
+      "clause": "Art. 31 c. 6 Agreement data: At exit state recover_excess_ferie and the vacation taken; on a continuing employment state the reconciled same-year gross overpayment as an ArrearsEvent. One C1 day is EUR 76.49.",
+      "text": 0,
+      "page": 84,
+      "quote": "si provvederà al recupero della retribuzione corrispondente",
+      "requirement_ids": [
+        "annual_leave_excess_used_recovery"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_conversion",
+      "clause": "Art. 31 c. 1 Payroll with stated facts: Declare each five-day-schedule vacation day as 1.2 units in the six-day account. One reported unit-and-a-fifth uses EUR 91.79 of balance at C1; the remaining 0.8 from the March twelfth pays EUR 61.19 at exit.",
+      "text": 0,
+      "page": 84,
+      "quote": "sono computati per 1,2 ciascuno, sia agli effetti del computo del periodo di ferie che agli effetti della retribuzione relativa",
+      "requirement_ids": [
+        "annual_leave_five_day_conversion"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "four_weeks",
       "clause": "Art. 31",
       "text": 0,
@@ -68,10 +90,10 @@
     {
       "id": "annual_leave",
       "variant": "over_ten_years",
-      "clause": "Art. 31",
+      "clause": "Art. 31 c. 1",
       "text": 0,
       "page": 84,
-      "quote": "un’anzianità di servizio oltre dieci anni avranno diritto ad un giorno in più rispetto alla misura di",
+      "quote": "anzianità di servizio oltre dieci anni avranno diritto ad un giorno in più",
       "requirement_ids": [
         "annual_leave_over_ten_years"
       ]
@@ -89,11 +111,22 @@
     },
     {
       "id": "base_salary",
-      "variant": "apprentice_first_18_months",
-      "clause": "Art. 20 comma 12",
+      "variant": "apprentice_documented_extension",
+      "clause": "Art. 20 c. 7 No national payroll calculation: The employer can elect the documented extension and must communicate the new training end in writing. Use Apprentice.training_ends_on for that date and state the actual credited months; no automatic change to the pay bands or duration is mandated.",
       "text": 0,
-      "page": 33,
-      "quote": "12. Nel primo periodo di apprendistato il lavoratore è inquadrato due livelli (due fasce retributive)",
+      "page": 32,
+      "quote": "Il prolungamento dovrà essere comunicato per iscritto all’apprendista con l’indicazione del nuovo termine",
+      "requirement_ids": [
+        "base_salary_apprentice_documented_extension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_first_18_months",
+      "clause": "Art. 20 c. 11",
+      "text": 0,
+      "page": 32,
+      "quote": "La durata massima del periodo di apprendistato professionalizzante",
       "requirement_ids": [
         "base_salary_apprentice_first_18_months"
       ]
@@ -101,21 +134,32 @@
     {
       "id": "base_salary",
       "variant": "apprentice_graduate_30_months",
-      "clause": "Art. 20 comma 12",
+      "clause": "Art. 20 c. 12",
       "text": 0,
       "page": 33,
-      "quote": "finale decorsi 30 mesi di apprendistato. Gli apprendisti con destinazione finale al terzo livello",
+      "quote": "inerente alle mansioni svolte oppure richiesta all’atto dell’assunzione",
       "requirement_ids": [
         "base_salary_apprentice_graduate_30_months"
       ]
     },
     {
       "id": "base_salary",
-      "variant": "apprentice_second_18_months",
-      "clause": "Art. 20 comma 12",
+      "variant": "apprentice_prior_service_credit",
+      "clause": "Art. 20 c. 15 Payroll with stated facts: Include the whole certified prior period in Apprentice.months_elapsed only for the same duties, coherent training and a gap no longer than 12 months. A credited 18th month moves the C1 apprentice from EUR 1702.98 to EUR 1841.94.",
       "text": 0,
       "page": 33,
-      "quote": "sotto quello di destinazione finale; nel secondo periodo un livello (una fascia retributiva) sotto",
+      "quote": "deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni",
+      "requirement_ids": [
+        "base_salary_apprentice_prior_service_credit"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_second_18_months",
+      "clause": "Art. 20 c. 11",
+      "text": 0,
+      "page": 32,
+      "quote": "La durata massima del periodo di apprendistato professionalizzante",
       "requirement_ids": [
         "base_salary_apprentice_second_18_months"
       ]
@@ -387,7 +431,7 @@
     {
       "id": "base_salary",
       "variant": "level_passages_until_june_2026",
-      "clause": "Art. 23 capitolo D",
+      "clause": "Art. 23 cap. D c. 1",
       "text": 0,
       "page": 54,
       "quote": "il 2° livello dopo 18 mesi di effettivo servizio",
@@ -475,12 +519,23 @@
     {
       "id": "crm_bpo_time_flex",
       "variant": "residual_15",
-      "clause": "Art. 1 Parte speciale CRM/BPO",
+      "clause": "Art. 1 Parte speciale CRM/BPO Payroll with stated facts: At the second four-month close state the residual hours and an explicit multiplier: 1 + 15% of the Art. 30 hourly premium base divided by ordinary hourly pay. This pays ordinary hours plus the premium, EUR 102.82 for eight April CRM-C1 hours. Do not book the premium during the balancing period.",
       "text": 0,
       "page": 131,
       "quote": "retribuzione di dette ore nella misura onnicomprensiva del 15% da computare sugli elementi utili",
       "requirement_ids": [
         "crm_bpo_time_flex_residual_15"
+      ]
+    },
+    {
+      "id": "crm_bpo_time_flex",
+      "variant": "second_period_deficit",
+      "clause": "CRM/BPO Art. 1 B.1 Payroll with stated facts: State the approved residual in hours as ROL or ex-holiday use. Eight April CRM-C1 hours use EUR 89.65 worth of the balance with no pay deduction. If there are no permits left, the employer plans recovery; there is no contractual cash deduction.",
+      "text": 0,
+      "page": 130,
+      "quote": "le stesse saranno considerate coperte a titolo di permessi ROL/Ex festività",
+      "requirement_ids": [
+        "crm_bpo_time_flex_second_period_deficit"
       ]
     },
     {
@@ -492,6 +547,17 @@
       "quote": "c. multa non superiore a tre ore della retribuzione base;",
       "requirement_ids": [
         "disciplinary_deduction_fine_max_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "precautionary_dismissal_backdate",
+      "clause": "Art. 49 cc. 1-2 Payroll with stated facts: State the last paid day before the precautionary hold when it legally becomes the effective dismissal date. Do not enter a generic 15-day deduction. At C1 a March close with 25 payable days is EUR 1912.24 in regular fixed pay.",
+      "text": 0,
+      "page": 115,
+      "quote": "Ove il licenziamento venga applicato, esso avrà effetto dal momento della disposta sospensione",
+      "requirement_ids": [
+        "disciplinary_deduction_precautionary_dismissal_backdate"
       ]
     },
     {
@@ -508,10 +574,10 @@
     {
       "id": "equalisation_element",
       "variant": "annual_260",
-      "clause": "Art. 56",
+      "clause": "Art. 56 c. 1",
       "text": 0,
       "page": 125,
-      "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di",
+      "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza",
       "requirement_ids": [
         "equalisation_element_annual_260"
       ]
@@ -547,6 +613,16 @@
       "quote": "ai dipendenti assunti a tempo indeterminato in forza",
       "requirement_ids": [
         "equalisation_element_permanent_only"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "unprotected_absence",
+      "clause": "Art. 56 c. 3",
+      "page": 125,
+      "quote": "La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero",
+      "requirement_ids": [
+        "equalisation_element_unprotected_absence"
       ]
     },
     {
@@ -640,10 +716,10 @@
     {
       "id": "health_fund",
       "variant": "long_fixed_term",
-      "clause": "Art. 55",
+      "clause": "Art. 55 c. 3(b)",
       "text": 0,
       "page": 123,
-      "quote": "apprendistato e con contratto a tempo determinato di durata non inferiore a 12 mesi a",
+      "quote": "di durata non inferiore a 12 mesi a decorrere dalla data di iscrizione",
       "requirement_ids": [
         "health_fund_long_fixed_term"
       ]
@@ -651,10 +727,10 @@
     {
       "id": "higher_duties",
       "variant": "higher_area",
-      "clause": "Art. 24 comma 3",
+      "clause": "Art. 24 c. 3",
       "text": 0,
       "page": 71,
-      "quote": "3. Al lavoratore comunque assegnato a compiere mansioni inerenti all’Area Professionale superiore",
+      "quote": "un compenso non inferiore alla differenza tra la sua normale retribuzione e la retribuzione minima contrattuale",
       "requirement_ids": [
         "higher_duties_higher_area"
       ]
@@ -662,10 +738,10 @@
     {
       "id": "higher_duties",
       "variant": "higher_band",
-      "clause": "Art. 24 comma 4",
+      "clause": "Art. 24 c. 4",
       "text": 0,
       "page": 71,
-      "quote": "4. Il lavoratore assegnato a svolgere le mansioni proprie del profilo professionale appartenente ad",
+      "quote": "ha diritto a ricevere il relativo trattamento economico",
       "requirement_ids": [
         "higher_duties_higher_band"
       ]
@@ -778,6 +854,17 @@
       "quote": "corrisposta la normale retribuzione, con deduzione di quanto la stessa abbia diritto di percepire",
       "requirement_ids": [
         "maternity_leave_full_pay_net_inps"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "more_favourable_sickness_overlap",
+      "clause": "Art. 38 c. 3 Open payroll gap: Compare the two actual statutory and employer treatments on the overlapping days under Art. 38 c. 3, p. 99; apply only the greater amount, with the correct payer and accruals. Both ordinary C1 targets are EUR 76.49/day, but different insured indemnities can leave a positive difference. The engine cannot elect the alternative treatment for a certified overlap.",
+      "text": 0,
+      "page": 99,
+      "quote": "sempreché dette disposizioni risultino più favorevoli alla lavoratrice interessata",
+      "requirement_ids": [
+        "maternity_leave_more_favourable_sickness_overlap"
       ]
     },
     {
@@ -969,6 +1056,17 @@
     },
     {
       "id": "overtime",
+      "variant": "ordinary_sunday_rotating_roster",
+      "clause": "Arts. 28 c. 5, 29 c. 2 and 30 cc. 8, 11-12. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
+      "text": 0,
+      "page": 80,
+      "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale.",
+      "requirement_ids": [
+        "overtime_ordinary_sunday_rotating_roster"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "over_40",
       "clause": "Art. 30",
       "text": 0,
@@ -1058,12 +1156,22 @@
     {
       "id": "paid_leave",
       "variant": "gender_violence_three_months",
-      "clause": "Art. 32",
+      "clause": "Art. 32 c. 19",
       "text": 0,
-      "page": 89,
-      "quote": "come previsto dall’art. 24 D.Lgs. n. 80/2015, un congedo retribuito della durata massima di tre",
+      "page": 90,
+      "quote": "una indennità corrispondente all’ultima retribuzione",
       "requirement_ids": [
         "paid_leave_gender_violence_three_months"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_clerk_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni consecutivi, da fruire di norma entro trenta giorni dalla celebrazione del matrimonio, con corresponsione della retribuzione.",
+      "requirement_ids": [
+        "paid_leave_marriage_clerk_in_probation"
       ]
     },
     {
@@ -1079,6 +1187,16 @@
     },
     {
       "id": "paid_leave",
+      "variant": "marriage_operaio_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
+      "requirement_ids": [
+        "paid_leave_marriage_operaio_in_probation"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "violence_accrual",
       "clause": "Art. 32",
       "text": 0,
@@ -1086,6 +1204,17 @@
       "quote": "19. Durante il periodo in cui la lavoratrice è in congedo percepisce una indennità corrispondente",
       "requirement_ids": [
         "paid_leave_violence_accrual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "violence_company_extension",
+      "clause": "Art. 32 c. 20 No national payroll calculation: The company may extend leave and its economic coverage if the conditions persist; the national article does not require the extension or give a separate default amount. Use the actual company agreement, not a general six-month entitlement.",
+      "text": 0,
+      "page": 90,
+      "quote": "la durata del congedo e la relativa copertura economica potrà essere prolungata di ulteriori 3 mesi",
+      "requirement_ids": [
+        "paid_leave_violence_company_extension"
       ]
     },
     {
@@ -1097,6 +1226,17 @@
       "quote": "2. I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite per triennio,",
       "requirement_ids": [
         "paid_study_leave_cap_150_hours_triennium"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "course_and_collective_pool",
+      "clause": "Art. 33 cc. 2, 4, 7 Payroll with stated facts: Send only approved paid hours. The employer checks the course length, 21 hours per prior December FTE for the triennium and the 2% simultaneous limit. A paid C1 study day preserves the whole monthly pay.",
+      "text": 0,
+      "page": 91,
+      "quote": "si svolga per un numero di ore doppio di quelle richieste come permesso retribuito",
+      "requirement_ids": [
+        "paid_study_leave_course_and_collective_pool"
       ]
     },
     {
@@ -1119,6 +1259,17 @@
       "quote": "spettanti per legge coincidenti con i giorni di ciascun esame, di ulteriori nove giorni lavorativi",
       "requirement_ids": [
         "paid_study_leave_university_nine_days"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "university_repeated_exam",
+      "clause": "Art. 34 c. 5 Payroll with stated facts: State paid exam hours only within the Art. 34 c. 5 repeat limit for that exam and academic year. If the time off is taken unpaid, state an AbsenceEvent; a full C1 day on the daily basis deducts EUR 76.49.",
+      "text": 0,
+      "page": 92,
+      "quote": "I permessi non saranno retribuiti per gli esami universitari che siano stati sostenuti per più di due volte nello stesso anno accademico",
+      "requirement_ids": [
+        "paid_study_leave_university_repeated_exam"
       ]
     },
     {
@@ -1157,10 +1308,10 @@
     {
       "id": "paid_time_off",
       "variant": "rotating_15_turns_extra_8",
-      "clause": "Art. 26 comma 9",
+      "clause": "Art. 26 c. 9. DECLARED READING for missing facts: when 15 or more shifts are stated without qualifying rotation confirmation, credit the eight annual hours provisionally with a nonblocking notice.",
       "text": 0,
       "page": 75,
-      "quote": "inoltre riconosciuto, a decorrere dal 1° dicembre 2004, un ulteriore permesso annuo retribuito di",
+      "quote": "15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica",
       "requirement_ids": [
         "paid_time_off_rotating_15_turns_extra_8"
       ]
@@ -1212,10 +1363,10 @@
     {
       "id": "part_time",
       "variant": "crm_bpo_supplement_18",
-      "clause": "Art. 2 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 2",
       "text": 0,
       "page": 132,
-      "quote": "18% comprensiva dell'incidenza della retribuzione delle ore supplementari sugli istituti retributivi",
+      "quote": "nei limiti del 25% dell’orario settimanale stabilito per ciascun lavoratore",
       "requirement_ids": [
         "part_time_crm_bpo_supplement_18"
       ]
@@ -1244,11 +1395,22 @@
     },
     {
       "id": "part_time",
-      "variant": "supplemental_over_half",
-      "clause": "Art. 18 comma 8",
+      "variant": "supplemental_daily_half",
+      "clause": "Art. 18 c. 8 Open payroll gap: Add the scheduled part-time hours on the actual day and the supplementary time already worked that day; split at half of those scheduled hours and apply 24% where the applicable threshold has already been crossed, without repeating the monthly/annual excess. Today an ordinary event pays 20%, short EUR 0.46 per January C1 excess hour. A caller can split and override the multiplier with 1.24, but the daily rule is not computed.",
       "text": 0,
       "page": 30,
-      "quote": "annuo stabilito per ciascun lavoratore a tempo pieno. Le ore di lavoro supplementare come",
+      "quote": "50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore",
+      "requirement_ids": [
+        "part_time_supplemental_daily_half"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_over_half",
+      "clause": "Art. 18 c. 8",
+      "text": 0,
+      "page": 30,
+      "quote": "50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore e del 24% per le prestazioni eccedenti nel mese tale limite",
       "requirement_ids": [
         "part_time_supplemental_over_half"
       ]
@@ -1409,6 +1571,17 @@
     },
     {
       "id": "seniority",
+      "variant": "non_absorption",
+      "clause": "Art. 41 c. 4 Payroll with stated facts: Declare the full individual merit or ad-personam element separately from SeniorityFact. C1 pays the EUR 25.56 step as well as a stated EUR 20 merit award, EUR 2034.29 total.",
+      "text": 0,
+      "page": 104,
+      "quote": "Gli assegni periodici di anzianità non potranno essere assorbiti da precedenti o successivi assegni",
+      "requirement_ids": [
+        "seniority_non_absorption"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "promotion_keeps_steps",
       "clause": "Art. 41 c. 3",
       "text": 0,
@@ -1432,7 +1605,7 @@
     {
       "id": "sickness",
       "variant": "disability_66_days_out_of_comporto",
-      "clause": "Art. 36 c. 10 bis",
+      "clause": "Art. 36 c. 10 bis No national payroll calculation: The certified disability-related days are excluded only from job protection, not reclassified or excluded from the economic count by this clause. The employer determines the protected end before declaring dismissal. Do not use the different intensive-support disability flag. No direct euro change to an ordinary payslip.",
       "text": 0,
       "page": 96,
       "quote": "non saranno conteggiati ai fini del calcolo del periodo di conservazione del posto",
@@ -1526,6 +1699,28 @@
       "quote": "periodo di tre anni precedente ogni nuovo ultimo episodio morboso.",
       "requirement_ids": [
         "sickness_rolling_three_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_excluded_lookback_pause",
+      "clause": "Art. 36 c. 18 Open payroll gap: Pause and extend the rolling three-year measurement for the specific non-seniority absences in Art. 36 c. 18, p. 97; reconstruct how many relevant older sickness days remain in the measured window. The absence accrual flag does not change the sickness lookback. One C1 day moved from full to half pay changes the target by EUR 38.24 before INPS.",
+      "text": 0,
+      "page": 97,
+      "quote": "Le assenze dal servizio non utili ai fini del riconoscimento dell’anzianità sospendono il periodo triennale",
+      "requirement_ids": [
+        "sickness_seniority_excluded_lookback_pause"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "unpaid_protection_extension",
+      "clause": "Art. 36 c. 15 Agreement data: Use the named approved continuous unpaid absence, with the existing 18-month limit and accrual suspension. Employer certifies the one-time grant. A full C1 month pays EUR 0 instead of EUR 1988.73 and earns no TFR or leave.",
+      "text": 0,
+      "page": 96,
+      "quote": "per una sola volta e per un periodo continuativo non frazionabile fino a 18 mesi",
+      "requirement_ids": [
+        "sickness_unpaid_protection_extension"
       ]
     },
     {
@@ -1673,6 +1868,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "ordinary_sunday_rotating_roster",
+      "clause": "Arts. 28 c. 5, 29 c. 2 and 30 cc. 8, 11-12. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
+      "text": 0,
+      "page": 80,
+      "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale.",
+      "requirement_ids": [
+        "sunday_holiday_ordinary_sunday_rotating_roster"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "substitute_rest_day",
       "clause": "Art. 29 comma 2",
       "text": 0,
@@ -1691,6 +1897,17 @@
       "quote": "4. Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla",
       "requirement_ids": [
         "sunday_holiday_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "weekly_hourly_quota",
+      "clause": "Art. 28 c. 4 Open payroll gap: Add a distinction for employees paid hourly rather than monthly; calculate the relevant Sunday holiday using the normal weekly hours divided by six times actual normal hourly pay (not all holidays, not a fixed workday length). At C1 with 40 hours, EUR 76.64 rather than EUR 76.49 per qualifying Sunday holiday.",
+      "text": 0,
+      "page": 78,
+      "quote": "ragguagliata ad 1/6 dell’orario settimanale normale per i lavoratori non retribuiti in misura fissa",
+      "requirement_ids": [
+        "sunday_holiday_weekly_hourly_quota"
       ]
     },
     {
@@ -1728,6 +1945,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "apprentice_notice_pay_basis",
+      "clause": "Art. 20 c. 8 Payroll with stated facts: Keep the Apprentice contract and its appropriate pay-band facts during notice; the existing notice calculation prices the 15 days from the apprentice salary. C1 target, EUR 1841.94 B2 pay plus EUR 24.38 step, gives EUR 1010.92 including the extra-month fraction.",
+      "text": 0,
+      "page": 32,
+      "quote": "Durante il periodo di preavviso continua ad applicarsi la disciplina del contratto di apprendistato",
+      "requirement_ids": [
+        "termination_notice_apprentice_notice_pay_basis"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "areas_a_b",
       "clause": "Art. 50",
       "text": 0,
@@ -1750,11 +1978,22 @@
     },
     {
       "id": "termination_notice",
+      "variant": "comporto_dismissal_and_withdrawal",
+      "clause": "Arts. 36 c. 14 and 37 c. 5 Payroll with stated facts: State dismissal and unpaid notice after certified protection expiry; July low-service C1 gets EUR 4308.92 including the extra-month fraction. For the worker withdrawal under Art. 37 c. 5 state the exit and TFR without a notice event.",
+      "text": 0,
+      "page": 96,
+      "quote": "l’indennità sostitutiva di preavviso previsti dal presente contratto",
+      "requirement_ids": [
+        "termination_notice_comporto_dismissal_and_withdrawal"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "crm_bpo_appalto_dismissal_15",
-      "clause": "Art. 3 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 3 c. 9",
       "text": 0,
       "page": 136,
-      "quote": "dal datore di lavoro, ai sensi dell’art. 3 della L. 604/66 con un preavviso di 15 giorni. In",
+      "quote": "in caso di accordo sottoscritto con le Organizzazioni Sindacali stipulanti, per le risorse che abbiano eventualmente rifiutato la proposta di assunzione",
       "requirement_ids": [
         "termination_notice_crm_bpo_appalto_dismissal_15"
       ]
@@ -1839,10 +2078,10 @@
     {
       "id": "termination_tfr",
       "variant": "violence_advance_70",
-      "clause": "Art. 32",
+      "clause": "Art. 32 c. 18 Payroll with stated facts: State the approved euro advance (up to 70% of available TFR) without a general tenure restriction. The engine posts and tracks the advance; the caller checks evidence and the cap. EUR 700 on EUR 1000 of certified available TFR.",
       "text": 0,
       "page": 90,
-      "quote": "un’anticipazione non superiore al 70 per cento sul trattamento cui avrebbe diritto nel caso di",
+      "quote": "un’anticipazione non superiore al 70 per cento",
       "requirement_ids": [
         "termination_tfr_violence_advance_70"
       ]
@@ -1867,6 +2106,39 @@
       "quote": "natalizia, una tredicesima mensilità di importo ragguagliato all’intera retribuzione mensile",
       "requirement_ids": [
         "thirteenth_month_annual_full_pay"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "insured_suspension_quota",
+      "clause": "Art. 42 dichiarazione a verbale Open payroll gap: Provide an independently configurable insurer ratei offset in the thirteenth for certified sickness, non-work injury and maternity, with explicit payer history. The existing sickness monthly-pay switch also changes regular sick pay and the injury switch covers occupational rather than non-work injury. Art. 42 p. 106 does not change the underlying monthly top-up basis. A C1 twelfth is EUR 165.73; for EUR 40 already insured the employer part is EUR 125.73.",
+      "text": 0,
+      "page": 106,
+      "quote": "è a carico dell’azienda esclusivamente ad integrazione della parte di tale quota indennizzata",
+      "requirement_ids": [
+        "thirteenth_month_insured_suspension_quota"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation_confirmation",
+      "clause": "Art. 42 cc. 3-4 Agreement data: Confirmed probation counts from hire. A part-year exit still in probation is excluded by Art. 42 c. 3. C1 March confirmed twelfth EUR 165.72 with component rounding; still in probation at exit EUR 0.",
+      "text": 0,
+      "page": 106,
+      "quote": "Il periodo di prova seguito da conferma è considerato utile per il calcolo dei dodicesimi",
+      "requirement_ids": [
+        "thirteenth_month_probation_confirmation"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "no_rest_election_cash_timing",
+      "clause": "Art. 30 banca ore Open payroll gap: Represent the pending rest election separately from elected banked hours; trigger unbanked overtime pay after the following month, using the earning-month pay and premium, unless the company agreement differs. A normal unbanked event pays immediately and a banked event changes the premium/account; neither supports this timed transition. One first daytime C1 overtime hour is EUR 14.31.",
+      "text": 0,
+      "page": 83,
+      "quote": "nel periodo di paga successivo al suddetto bimestre e con la retribuzione del mese dell’effettuazione della prestazione straordinaria",
+      "requirement_ids": [
+        "time_bank_no_rest_election_cash_timing"
       ]
     },
     {
@@ -1905,10 +2177,10 @@
     {
       "id": "union_dues",
       "variant": "delegated",
-      "clause": "Art. 13 comma 2",
+      "clause": "Art. 13 cc. 2, 4",
       "text": 0,
       "page": 22,
-      "quote": "cui l’azienda verserà l’importo della trattenuta mensile e del mese di decorrenza. Tale importo",
+      "quote": "è stabilito nella misura dell’1% da calcolare sul minimo tabellare ed ex indennità di contingenza",
       "requirement_ids": [
         "union_dues_delegated"
       ]
@@ -1982,10 +2254,10 @@
     {
       "id": "worker_category",
       "variant": "crm_bpo_areas",
-      "clause": "Art. 4 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 4",
       "text": 0,
-      "page": 137,
-      "quote": "In ragione di quanto precede il nuovo sistema di classificazione del personale, che sarà adottato a far",
+      "page": 151,
+      "quote": "A tali lavoratrici/tori è attribuita la qualifica di “Quadro”",
       "requirement_ids": [
         "worker_category_crm_bpo_areas"
       ]
@@ -2047,43 +2319,35 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "interrupted_extension",
+      "clause": "Arts. 36 c. 10 and 37 c. 3 Open payroll gap: Link injury spells for the same condition with a single return of at most two months without treating the return as insured absence; price the extra 120 days within the insured/clinical endpoint. The active continuous rule alone cannot do this. January C1 half-pay target EUR 38.24/day before direct INAIL.",
+      "text": 0,
+      "page": 96,
+      "quote": "interrotta da un’unica ripresa del lavoro per un periodo non superiore a due mesi",
+      "requirement_ids": [
+        "workplace_injury_interrupted_extension"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "lifesaving_extension",
+      "clause": "Arts. 36 c. 10 and 37 c. 3 Open payroll gap: Accept certified life-saving therapy for workplace injury or occupational illness and extend its own exhausted protection band by up to 120 half-pay days, within the clinical or insured endpoint, less direct INAIL. January C1 target EUR 38.24/day before INAIL; the ordinary sickness therapy flag does not select this injury band.",
+      "text": 0,
+      "page": 96,
+      "quote": "un ulteriore periodo di conservazione del posto di lavoro pari a 120 giorni di calendario, al 50% della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_lifesaving_extension"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "sick_pay_schedule",
-      "clause": "Art. 37",
+      "clause": "Art. 37 c. 3",
       "text": 0,
       "page": 98,
-      "quote": "determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art.",
+      "quote": "al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art. 36",
       "requirement_ids": [
         "workplace_injury_sick_pay_schedule"
-      ]
-    },
-    {
-      "id": "equalisation_element",
-      "variant": "unprotected_absence",
-      "clause": "Art. 56 c. 3",
-      "page": 125,
-      "quote": "La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero",
-      "requirement_ids": [
-        "equalisation_element_unprotected_absence"
-      ]
-    },
-    {
-      "id": "paid_leave",
-      "variant": "marriage_operaio_in_probation",
-      "clause": "Art. 32 c. 5",
-      "page": 88,
-      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
-      "requirement_ids": [
-        "paid_leave_marriage_operaio_in_probation"
-      ]
-    },
-    {
-      "id": "paid_leave",
-      "variant": "marriage_clerk_in_probation",
-      "clause": "Art. 32 c. 5",
-      "page": 88,
-      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni consecutivi, da fruire di norma entro trenta giorni dalla celebrazione del matrimonio, con corresponsione della retribuzione.",
-      "requirement_ids": [
-        "paid_leave_marriage_clerk_in_probation"
       ]
     }
   ],

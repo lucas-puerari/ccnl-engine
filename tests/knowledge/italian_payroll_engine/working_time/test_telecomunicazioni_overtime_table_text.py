@@ -47,6 +47,10 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
+    events_pay,
+    run_tlc,
+)
 
 pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
@@ -98,7 +102,7 @@ def _hours(
         ),
         ((_hours(_K.HOLIDAY),), ["73.17"]),
         ((_hours(_K.REST_DAY),), ["73.17"]),
-        ((_hours(_K.SUNDAY),), ["63.86"]),
+        ((_hours(_K.SUNDAY, shifts=True),), ["63.86"]),
         ((_hours(_K.HOLIDAY_COMPENSATORY_REST),), ["63.86"]),
         ((_hours(_K.NIGHT),), ["70.84"]),
         ((_hours(_K.NIGHT, shifts=True),), ["67.35"]),
@@ -130,8 +134,29 @@ def _hours(
 def test_four_overtime_hours(
     events: tuple[OvertimeEvent, ...], paid: list[str]
 ) -> None:
-    """Each row of the table, by the kind of the hours and the shifts."""
+    """Art. 30 c. 11 p. 82, by the kind of the hours and the shifts.
+
+    Sunday with weekly rest elsewhere uses the compensatory-rest row.
+    """
     assert _paid(*events) == [Decimal(p) for p in paid]
+
+
+@pytest.mark.parametrize(
+    ("kind", "paid"), [(_K.SUNDAY, "60.19"), (_K.NIGHT_SUNDAY, "66.78")]
+)
+def test_crm_ordinary_sunday_overtime(kind: OvertimeKind, paid: str) -> None:
+    """Art. 30 c. 11 p. 82: take the compensatory-rest premiums.
+
+    Four April CRM C1 hours: 4 x 1938.73 / 173 plus 1898.73 / 173 times
+    4 x 0.35 by day or 4 x 0.50 by night.
+    """
+    event = OvertimeEvent(
+        date(2026, 4, 12), Decimal(4), kind=kind, in_periodic_shift=True
+    )
+    result = run_tlc(
+        4, level="CRM-C1", employer={"subsector": "crm_bpo"}, events=(event,)
+    )
+    assert events_pay(result) == [paid]
 
 
 def test_supplementary_hours_take_the_same_table() -> None:

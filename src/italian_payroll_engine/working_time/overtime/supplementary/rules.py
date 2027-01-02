@@ -28,11 +28,16 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.overtime.week.rules import (
+    earlier_hours_unknown,
+    extra_hours_before,
+)
 from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.event.facade import OvertimeEvent
+    from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
 
 __all__ = [
     "SUPPLEMENTARY_UNKNOWN",
@@ -81,6 +86,7 @@ class SupplementaryExcess(BaseModel):
             of the base band, from its decorrenza.
         provenance: Source of the clause.
         monthly: Apply the share to agreed monthly rather than annual hours.
+        weekly: Apply the share to agreed weekly hours and count the event's week.
         annual_when_stated: In a monthly rule, accept annual hours without
             monthly hours for an approved schedule active only in some months.
         full_time_week: Hours of the full-time week the share is of, when the
@@ -97,6 +103,7 @@ class SupplementaryExcess(BaseModel):
     provenance: RuleProvenance
     monthly: bool = False
     annual_when_stated: bool = False
+    weekly: bool = False
     full_time_week: Decimal | None = Field(default=None, gt=0)
 
     def agreed_hours(self, event: OvertimeEvent) -> Decimal | None:
@@ -139,6 +146,11 @@ class SupplementaryExcess(BaseModel):
 
     @model_validator(mode="after")
     def _one_measure(self) -> Self:
+        if self.weekly and (
+            self.monthly or self.annual_when_stated or self.full_time_week is not None
+        ):
+            msg = "a weekly supplementary share cannot also use another measure"
+            raise ValueError(msg)
         if (self.share is None) != bool(self.daily_shares):
             msg = "supplementary_excess needs a share or daily_shares, not both"
             raise ValueError(msg)
@@ -206,7 +218,11 @@ class ExcessRate:
 
 
 def excess_rate(
-    event: OvertimeEvent, rule: SupplementaryExcess | None
+    event: OvertimeEvent,
+    rule: SupplementaryExcess | None,
+    *,
+    day: DayEvents | None = None,
+    agreed_weekly: Decimal | None = None,
 ) -> ExcessRate | None:
     """Return the hours of ``event`` past the share of ``rule``.
 
@@ -224,8 +240,16 @@ def excess_rate(
     if period is None or period.is_gap:
         return None
     rate = rule.rate.value_at(event.event_date)
-    before = rule.hours_before(event)
-    agreed = rule.agreed_hours(event)
+    if rule.weekly:
+        before = (
+            None
+            if day is None or earlier_hours_unknown(event, day)
+            else extra_hours_before(event, day)
+        )
+        agreed = agreed_weekly
+    else:
+        before = rule.hours_before(event)
+        agreed = rule.agreed_hours(event)
     if before is None or agreed is None:
         return ExcessRate(rate=rate, unknown=True)
     threshold = agreed * present(rule.share)
@@ -233,7 +257,9 @@ def excess_rate(
     return ExcessRate(hours=past, threshold=threshold, rate=rate)
 
 
-def missing_fact(code: str, fact: str) -> CalculationIssue:
+def missing_fact(
+    code: str, fact: str, *, owner: str = "OvertimeEvent"
+) -> CalculationIssue:
     """Return the issue of a fact the overtime rule of the year needs.
 
     Returns:
@@ -242,7 +268,7 @@ def missing_fact(code: str, fact: str) -> CalculationIssue:
     return CalculationIssue(
         code=code,
         message=(
-            f"state OvertimeEvent.{fact}: the CCNL supplementary rate depends on "
+            f"state {owner}.{fact}: the CCNL supplementary rate depends on "
             "it, and without it the base band is paid"
         ),
         status=CalculationStatus.INCOMPLETE,

@@ -10,7 +10,7 @@
 | **Lavoratori** | 132.714 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 184 su 188 |
+| **Clausole con risposta** | 204 su 212 |
 
 [← Scheda del contratto](../telecomunicazioni-asstel.md)
 
@@ -223,7 +223,7 @@ Nessun limite ancora valido registrato per questo contratto.
 Solo per memoria, non sono più limiti.
 
 !!! note "telecomunicazioni-asstel/seniority_adjacent_level_amounts · seniority · effetto sugli importi: unknown · chiuso con una fonte"
-    SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1, CRM-A1) has no row, nor in the texts of 2000, 2020 and 2021: no amount is set for it. Its workers of before July 2026 pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio.
+    SENIORITY: Art. 41 p. 104 gives up to seven steps, every two years, with no first-level row in the supplied text. The old classification passages in Art. 23 cap. D p. 54 require acquired skills and 18 or 36 months of effective service, not automatic calendar promotions.
 
     **Ambito registrato:** si applica `seniority`; livello: A1, C2, D1.
 
@@ -232,7 +232,7 @@ Solo per memoria, non sono più limiti.
 ### Senza effetto sugli importi
 
 !!! note ""
-    APPRENTICESHIP professionalizzante, under_classification (art. 20 c. 12 of the coordinated text, p. 33): 36 months, the first 18 two levels below the destination, the next 18 one level below, then the destination. Third level (B1): one level below for the whole time. Graduates whose degree is of the profile reach the destination after 30 months: the tracks professionalizzante_laureati and, for the third level, professionalizzante_laureati_terzo_livello, stated by the caller. A1, A2 and D1 (Quadri) are not destinations.
+    APPRENTICESHIP professionalizzante (Art. 20 cc. 11-12, pp. 32-33): at most 36 months, with 18 months two levels below, then one below. Third-level destinations are one below throughout. A degree relevant to the duties or required at hiring qualifies for target pay after 30 months. Select the corresponding named graduate track. Qualification dates and shorter individual programmes are not inferred from the maximum. A1, A2 and D1 are not destinations in the general part.
 
 ### Di tutto il motore
 
@@ -246,7 +246,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf | altro | 2020-11-12 | [↗](https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf) |
 
 ??? note "Note di copertura"
-    SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4956 an hour. The premiums of art. 30 leave the ERS out: 1,948.73 / 173 = 11.2644.
+    SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4955 an hour. The Art. 30 cc. 11-12 premiums exclude sector ERS; EDR stays as a declared reading: 1,948.73 / 173 = 11.2643.
     
     FIXED ALLOWANCES: besides the ERS of every level, C4 (7th level) has an 'elemento retributivo' of 59.39 a month and D1 (Quadri) an 'indennità di funzione' of 98.13 that includes it (p. 154). Both levels have parametro 228 and the same minimum.
     
@@ -260,9 +260,9 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti.
     
-    TERMINATION NOTICE: on a change of the CRM/BPO contractor the employer gives 15 days and the worker 3 (Parte speciale CRM/BPO, art. 3 c. 9, p. 136): role cambio_appalto at the levels CRM-A1 to CRM-D1. Not read by the run: the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94), the caller states no indemnity.
+    CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer. On resignation during military recall (Art. 35 c. 3 p. 94), no notice indemnity is due.
     
-    CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Not paid by the run: the 18% in place of the 15% on the supplementary hours past a quarter of the week (p. 132), 0.34 an hour at C1, and the flexible hours still left after the second four-month period, with 15% (p. 131), 12.85 an hour at C1.
+    CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period: use the employer-certified hours with an explicit blended multiplier (ordinary pay plus 15% on the Art. 30 base, p. 131). At April C1 the premium is EUR 1.65 per hour, separate from ordinary hourly pay.
     
 
 ## Prove { #prove }

@@ -36,6 +36,41 @@
       "remediation": "Art. 31 bis, p. 86: left to a company rule; the caller changes the balance."
     },
     {
+      "id": "annual_leave_excess_used_recovery",
+      "institute": "annual_leave",
+      "variant": "excess_used_recovery",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31 c. 6"
+      },
+      "discriminant": "excess_used_recovery",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.termination.excess_recovery",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_exit_recovers_excess_vacation",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_noncreditable_absence_recovers_prior_excess_vacation"
+      ],
+      "remediation": "Art. 31 c. 6, p. 84: \"si provvederà al recupero della retribuzione corrispondente\". At exit state recover_excess_ferie and the vacation taken; on a continuing employment state the reconciled same-year gross overpayment as an ArrearsEvent. One C1 day is EUR 76.49."
+    },
+    {
+      "id": "annual_leave_five_day_conversion",
+      "institute": "annual_leave",
+      "variant": "five_day_conversion",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 31 c. 1"
+      },
+      "discriminant": "five_day_conversion",
+      "rule": "LeaveTakenEvent.quantity",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_five_day_vacation_uses_six_day_units"
+      ],
+      "remediation": "Art. 31 c. 1, p. 84: \"sono computati per 1,2 ciascuno, sia agli effetti del computo del periodo di ferie che agli effetti della retribuzione relativa\". Declare each five-day-schedule vacation day as 1.2 units in the six-day account. One reported unit-and-a-fifth uses EUR 91.79 of balance at C1; the remaining 0.8 from the March twelfth pays EUR 61.19 at exit."
+    },
+    {
       "id": "annual_leave_four_weeks",
       "institute": "annual_leave",
       "variant": "four_weeks",
@@ -80,9 +115,10 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years"
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired0-160.84]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired1-169.59]"
       ],
-      "remediation": "Recheck art. 31 at the next renewal"
+      "remediation": "The tier starts at 120 months completed on the first day of the month: from that day the worker is beyond ten years."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -102,6 +138,21 @@
       "remediation": "Recheck art. 31 c. 8 and art. 40 c. 3 at the next renewal"
     },
     {
+      "id": "base_salary_apprentice_documented_extension",
+      "institute": "base_salary",
+      "variant": "apprentice_documented_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 c. 7"
+      },
+      "discriminant": "apprentice_documented_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 20 c. 7, p. 32: \"Il prolungamento dovrà essere comunicato per iscritto all’apprendista con l’indicazione del nuovo termine\". The employer can elect the documented extension and must communicate the new training end in writing. Use Apprentice.training_ends_on for that date and state the actual credited months; no automatic change to the pay bands or duration is mandated."
+    },
+    {
       "id": "base_salary_apprentice_first_18_months",
       "institute": "base_salary",
       "variant": "apprentice_first_18_months",
@@ -118,7 +169,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-0-None-1702.98]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C4-0-None-2056.60]"
       ],
-      "remediation": "Recheck art. 20 c. 12 at the next renewal"
+      "remediation": "The default pay schedule uses the 36-month maximum; a shorter individual programme is not inferred."
     },
     {
       "id": "base_salary_apprentice_graduate_30_months",
@@ -138,7 +189,24 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-20-professionalizzante_laureati-1841.94]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-34-professionalizzante_laureati-1988.73]"
       ],
-      "remediation": "The caller states the track of the graduates"
+      "remediation": "Degree relevant to the duties or required at hire: target pay after 30 months."
+    },
+    {
+      "id": "base_salary_apprentice_prior_service_credit",
+      "institute": "base_salary",
+      "variant": "apprentice_prior_service_credit",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 c. 15"
+      },
+      "discriminant": "apprentice_prior_service_credit",
+      "rule": "Apprentice.months_elapsed",
+      "calculation": "src/italian_payroll_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_prior_training_credit_moves_the_apprentice_across_the_pay_tier"
+      ],
+      "remediation": "Art. 20 c. 15, p. 33: \"deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni\". Include the whole certified prior period in Apprentice.months_elapsed only for the same duties, coherent training and a gap no longer than 12 months. A credited 18th month moves the C1 apprentice from EUR 1702.98 to EUR 1841.94."
     },
     {
       "id": "base_salary_apprentice_second_18_months",
@@ -158,7 +226,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-34-None-1841.94]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C4-20-None-2317.44]"
       ],
-      "remediation": "Recheck art. 20 c. 12 at the next renewal"
+      "remediation": "The default pay schedule uses the 36-month maximum; a shorter individual programme is not inferred."
     },
     {
       "id": "base_salary_area_a",
@@ -615,7 +683,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[first-level]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[second-level]"
       ],
-      "remediation": "The run warns after 18 and 36 months and does not move the worker"
+      "remediation": "Old routes: acquired skills plus 18 and 36 months of effective service. The advisory does not prove service or promote automatically."
     },
     {
       "id": "base_salary_novice_customer_care",
@@ -735,11 +803,30 @@
         "section": "Art. 1 Parte speciale CRM/BPO"
       },
       "discriminant": "residual_15",
-      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
-      "calculation": "crm_bpo_time_flex",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: pay the hours left after the second four-month period, with 15% on the base of the premiums (p. 131). Fact: the hours left. Eight hours at C1 are 102.82 in April 2026. The special part has this in place of the 15% past 45 hours a week of art. 26 c. 3, which is not paid to these levels, as a reading."
+      "rule": "OvertimeEvent.multiplier",
+      "calculation": "src/italian_payroll_engine: crm_bpo_time_flex",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_certified_residual_flexible_hours_are_paid"
+      ],
+      "remediation": "Art. 1 Parte speciale CRM/BPO, p. 131: \"retribuzione di dette ore nella misura onnicomprensiva del 15% da computare sugli elementi utili\". At the second four-month close state the residual hours and an explicit multiplier: 1 + 15% of the Art. 30 hourly premium base divided by ordinary hourly pay. This pays ordinary hours plus the premium, EUR 102.82 for eight April CRM-C1 hours. Do not book the premium during the balancing period."
+    },
+    {
+      "id": "crm_bpo_time_flex_second_period_deficit",
+      "institute": "crm_bpo_time_flex",
+      "variant": "second_period_deficit",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "CRM/BPO Art. 1 B.1"
+      },
+      "discriminant": "second_period_deficit",
+      "rule": "LeaveTakenEvent.quantity",
+      "calculation": "src/italian_payroll_engine: crm_bpo_time_flex",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_crm_flex_deficit_uses_stated_permit_hours"
+      ],
+      "remediation": "CRM/BPO Art. 1 B.1, p. 130: \"le stesse saranno considerate coperte a titolo di permessi ROL/Ex festività\". State the approved residual in hours as ROL or ex-holiday use. Eight April CRM-C1 hours use EUR 89.65 worth of the balance with no pay deduction. If there are no permits left, the employer plans recovery; there is no contractual cash deduction."
     },
     {
       "id": "disciplinary_deduction_fine_max_three_hours",
@@ -758,6 +845,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_fine_takes_three_hours_at_most[34.00-33.79]"
       ],
       "remediation": "DECLARED READING: 'retribuzione base' is the minimum without the sector element"
+    },
+    {
+      "id": "disciplinary_deduction_precautionary_dismissal_backdate",
+      "institute": "disciplinary_deduction",
+      "variant": "precautionary_dismissal_backdate",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 49 cc. 1-2"
+      },
+      "discriminant": "precautionary_dismissal_backdate",
+      "rule": "EmploymentPeriod.ended_on",
+      "calculation": "src/italian_payroll_engine: disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_precautionary_dismissal_uses_the_stated_effective_date"
+      ],
+      "remediation": "Art. 49 cc. 1-2, p. 115: \"Ove il licenziamento venga applicato, esso avrà effetto dal momento della disposta sospensione\". State the last paid day before the precautionary hold when it legally becomes the effective dismissal date. Do not enter a generic 15-day deduction. At C1 a March close with 25 payable days is EUR 1912.24 in regular fixed pay."
     },
     {
       "id": "disciplinary_deduction_suspension_three_days",
@@ -793,7 +897,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[after-april]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[before-april]"
       ],
-      "remediation": "DECLARED READING: who leaves is paid the months of the year too. Fixed-term staff: row equalisation_element_permanent_only"
+      "remediation": "Prior-year contributory amounts above the national scale reduce the guarantee; EUR 260 less EUR 100 leaves EUR 160 for a full year."
     },
     {
       "id": "equalisation_element_exception_crisis",
@@ -1016,7 +1120,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[eleven-months]",
         "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[twelve-months]"
       ],
-      "remediation": "Recheck the Regolamento of the fund"
+      "remediation": "Check 12 months from enrolment, not from hire. A twelve-month hire enrolled one month late falls short. The engine tests the original term; annual employer cost at stake is EUR 120."
     },
     {
       "id": "higher_duties_higher_area",
@@ -1027,13 +1131,16 @@
         "section": "Art. 24 comma 3"
       },
       "discriminant": "higher_area",
-      "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.higher_duties",
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[higher-area]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[higher-band]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[old-level]",
         "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[telecomunicazioni-asstel-area]"
       ],
-      "remediation": "Recheck art. 24 c. 3 (at least the difference from the minimum of the higher area, its first band when the profile has none) at the next renewal"
+      "remediation": "State the higher destination for first-day pay. The date-dependent promotion test and same-area confirmation remain caller-managed."
     },
     {
       "id": "higher_duties_higher_band",
@@ -1044,13 +1151,16 @@
         "section": "Art. 24 comma 4"
       },
       "discriminant": "higher_band",
-      "rule": "ccnl/telecomunicazioni-asstel:higher_duties",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.higher_duties",
       "calculation": "higher_duties",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[higher-area]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[higher-band]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_asstel_pays_from_the_first_day[old-level]",
         "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_stretch_text.py::test_the_month_pays_the_higher_level_for_its_days[telecomunicazioni-asstel]"
       ],
-      "remediation": "Recheck art. 24 c. 4 (the pay of the higher band from 1 July 2026, consolidated on confirmation after six months); the promotion after the months the clause sets is a new level the caller states"
+      "remediation": "State the higher destination for first-day pay. The date-dependent promotion test and same-area confirmation remain caller-managed."
     },
     {
       "id": "legacy_bonus_crm_225_twice_2021",
@@ -1213,6 +1323,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_whole_leave_maternity_text.py::test_a_late_birth_is_topped_up_to_its_end[telecomunicazioni-asstel]"
       ],
       "remediation": "100% for the whole compulsory leave, a late birth included."
+    },
+    {
+      "id": "maternity_leave_more_favourable_sickness_overlap",
+      "institute": "maternity_leave",
+      "variant": "more_favourable_sickness_overlap",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 38 c. 3"
+      },
+      "discriminant": "more_favourable_sickness_overlap",
+      "rule": "ccnl/telecomunicazioni-asstel:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 38 c. 3, p. 99: \"sempreché dette disposizioni risultino più favorevoli alla lavoratrice interessata\". Compare the two actual statutory and employer treatments on the overlapping days under Art. 38 c. 3, p. 99; apply only the greater amount, with the correct payer and accruals. Both ordinary C1 targets are EUR 76.49/day, but different insured indemnities can leave a positive difference. The engine cannot elect the alternative treatment for a certified overlap."
     },
     {
       "id": "night_work_compensatory_rest_20",
@@ -1478,7 +1603,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
       ],
-      "remediation": "The caller states that a rest is given. DECLARED READING for the Sunday of who works on shifts"
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_night_holiday",
@@ -1500,7 +1625,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]"
       ],
-      "remediation": "The caller states that a rest is given, and the shifts"
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_night_other",
@@ -1535,6 +1660,27 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-shifts]"
       ],
       "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+    },
+    {
+      "id": "overtime_ordinary_sunday_rotating_roster",
+      "institute": "overtime",
+      "variant": "ordinary_sunday_rotating_roster",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 29 c. 2"
+      },
+      "discriminant": "ordinary_sunday_rotating_roster",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[night_sunday-66.78]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[sunday-60.19]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
+      ],
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_over_40",
@@ -1685,7 +1831,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_violence_leave"
       ],
-      "remediation": "The three more months of c. 20 are of a company agreement"
+      "remediation": "Supply last pay for the INPS benefit. The maternity floor still uses current pay; last-pay employer comparison is not modelled. At C1 a EUR 100 increase changes a binding floor by EUR 3.85 per full day."
     },
     {
       "id": "paid_leave_marriage_clerk_in_probation",
@@ -1760,6 +1906,21 @@
       "remediation": "Recheck art. 32 c. 19 at the next renewal"
     },
     {
+      "id": "paid_leave_violence_company_extension",
+      "institute": "paid_leave",
+      "variant": "violence_company_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32 c. 20"
+      },
+      "discriminant": "violence_company_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 32 c. 20, p. 90: \"la durata del congedo e la relativa copertura economica potrà essere prolungata di ulteriori 3 mesi\". The company may extend leave and its economic coverage if the conditions persist; the national article does not require the extension or give a separate default amount. Use the actual company agreement, not a general six-month entitlement."
+    },
+    {
       "id": "paid_study_leave_cap_150_hours_triennium",
       "institute": "paid_study_leave",
       "variant": "cap_150_hours_triennium",
@@ -1776,6 +1937,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[right_to_study-8]"
       ],
       "remediation": "Recheck art. 33 at the next renewal"
+    },
+    {
+      "id": "paid_study_leave_course_and_collective_pool",
+      "institute": "paid_study_leave",
+      "variant": "course_and_collective_pool",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 33 cc. 2, 4, 7"
+      },
+      "discriminant": "course_and_collective_pool",
+      "rule": "StudyPermitEvent.hours",
+      "calculation": "src/italian_payroll_engine: paid_study_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_certified_course_hours_and_repeated_exam"
+      ],
+      "remediation": "Art. 33 cc. 2, 4, 7, p. 91: \"si svolga per un numero di ore doppio di quelle richieste come permesso retribuito\". Send only approved paid hours. The employer checks the course length, 21 hours per prior December FTE for the triennium and the 2% simultaneous limit. A paid C1 study day preserves the whole monthly pay."
     },
     {
       "id": "paid_study_leave_secondary_exams",
@@ -1813,6 +1991,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[university_exam-8]"
       ],
       "remediation": "Nine days are kept as 72 hours"
+    },
+    {
+      "id": "paid_study_leave_university_repeated_exam",
+      "institute": "paid_study_leave",
+      "variant": "university_repeated_exam",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 34 c. 5"
+      },
+      "discriminant": "university_repeated_exam",
+      "rule": "StudyPermitEvent.hours or AbsenceEvent",
+      "calculation": "src/italian_payroll_engine: paid_study_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_certified_course_hours_and_repeated_exam"
+      ],
+      "remediation": "Art. 34 c. 5, p. 92: \"I permessi non saranno retribuiti per gli esami universitari che siano stati sostenuti per più di due volte nello stesso anno accademico\". State paid exam hours only within the Art. 34 c. 5 repeat limit for that exam and academic year. If the time off is taken unpaid, state an AbsenceEvent; a full C1 day on the daily basis deducts EUR 76.49."
     },
     {
       "id": "paid_time_off_abolished_holidays_four_days",
@@ -1881,9 +2076,11 @@
       "calculation": "paid_time_off",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours"
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours[False-6.00]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours[None-6.67]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours[True-6.67]"
       ],
-      "remediation": "The caller states the shifts of the week"
+      "remediation": "Declare Employment.qualifying_shifts for the night or weekend rotation. At 15 or more stated shifts with qualification unstated, credit eight annual hours provisionally with a nonblocking notice. Explicit nonqualification gets 72 hours; qualification or the provisional reading gets 80. Company reductions can absorb the eight hours."
     },
     {
       "id": "paid_union_leave_small_unit_assembly",
@@ -1945,7 +2142,9 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[above]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[below]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[straddles]"
       ],
       "remediation": "The 18% past 25% of the week is the row part_time_crm_bpo_supplement_18. The caller states the hour (OvertimeEvent.hourly_rate) as long as the record of the CRM/BPO hour is not checked"
     },
@@ -1958,11 +2157,15 @@
         "section": "Art. 2 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_supplement_18",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.subsector_rules.crm_bpo.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: an excess share measured on the agreed week. P. 132: 15% 'nei limiti del 25% dell'orario settimanale' and 18% past it. OvertimeEvent.weekly_supplementary_hours_before exists, SupplementaryExcess knows the year and the month only. Until then the run pays 15%: 0.34 an hour less at C1, 1.68 in a week of 20 hours with ten more."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[above]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[below]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours[straddles]"
+      ],
+      "remediation": "The weekly split uses agreed weekly hours and hours already worked in the week. April C1: 1938.73 / 173 × 3% is EUR 0.34 per excess hour."
     },
     {
       "id": "part_time_elastic_hours",
@@ -2000,6 +2203,21 @@
       "remediation": "Recheck art. 18 c. 5 at the next renewal"
     },
     {
+      "id": "part_time_supplemental_daily_half",
+      "institute": "part_time",
+      "variant": "supplemental_daily_half",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 c. 8"
+      },
+      "discriminant": "supplemental_daily_half",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 18 c. 8, p. 30: \"50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore\". Add the scheduled part-time hours on the actual day and the supplementary time already worked that day; split at half of those scheduled hours and apply 24% where the applicable threshold has already been crossed, without repeating the monthly/annual excess. Today an ordinary event pays 20%, short EUR 0.46 per January C1 excess hour. A caller can split and override the multiplier with 1.24, but the daily rule is not computed."
+    },
+    {
       "id": "part_time_supplemental_over_half",
       "institute": "part_time",
       "variant": "supplemental_over_half",
@@ -2014,7 +2232,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[past-half]"
       ],
-      "remediation": "DECLARED READING: the half is counted on the month"
+      "remediation": "The monthly computation does not test the daily half-limit. Split and state 1.24 for daily excess not caught by the monthly calculation. At C1 the difference is EUR 0.46 per hour."
     },
     {
       "id": "part_time_supplemental_upto_half",
@@ -2275,6 +2493,23 @@
       "remediation": "The caller states the old steps as printed on the payslip (SeniorityFact.earned). The CCNL of 28 June 2000 has the amounts of today in lire (49,500 = 25.56 at the 5th level)"
     },
     {
+      "id": "seniority_non_absorption",
+      "institute": "seniority",
+      "variant": "non_absorption",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41 c. 4"
+      },
+      "discriminant": "non_absorption",
+      "rule": "Employment.individual_elements",
+      "calculation": "src/italian_payroll_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_merit_award_and_seniority_do_not_absorb_each_other"
+      ],
+      "remediation": "Art. 41 c. 4, p. 104: \"Gli assegni periodici di anzianità non potranno essere assorbiti da precedenti o successivi assegni\". Declare the full individual merit or ad-personam element separately from SeniorityFact. C1 pays the EUR 25.56 step as well as a stated EUR 20 merit award, EUR 2034.29 total."
+    },
+    {
       "id": "seniority_promotion_keeps_steps",
       "institute": "seniority",
       "variant": "promotion_keeps_steps",
@@ -2319,9 +2554,9 @@
       "discriminant": "disability_66_days_out_of_comporto",
       "rule": "ccnl/telecomunicazioni-asstel:sickness",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Engine work: a fact on the episode for the certified illness of a worker disabled at 66% or more, whose days are out of the 365 of the kept job. SicknessEpisode.intensive_support_disability_illness is of another condition of the law (art. 3 c. 3 L. 104/1992). The clause speaks of the kept job only and moves no pay in the first 365 days."
+      "remediation": "Art. 36 c. 10 bis, p. 96: \"non saranno conteggiati ai fini del calcolo del periodo di conservazione del posto\". The certified disability-related days are excluded only from job protection, not reclassified or excluded from the economic count by this clause. The employer determines the protected end before declaring dismissal. Do not use the different intensive-support disability flag. No direct euro change to an ordinary payslip."
     },
     {
       "id": "sickness_fixed_term_quarter",
@@ -2461,6 +2696,38 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_the_days_of_the_last_three_years_count[out-of-the-window]"
       ],
       "remediation": "The caller states the earlier episodes"
+    },
+    {
+      "id": "sickness_seniority_excluded_lookback_pause",
+      "institute": "sickness",
+      "variant": "seniority_excluded_lookback_pause",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36 c. 18"
+      },
+      "discriminant": "seniority_excluded_lookback_pause",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 36 c. 18, p. 97: \"Le assenze dal servizio non utili ai fini del riconoscimento dell’anzianità sospendono il periodo triennale\". Pause and extend the rolling three-year measurement for the specific non-seniority absences in Art. 36 c. 18, p. 97; reconstruct how many relevant older sickness days remain in the measured window. The absence accrual flag does not change the sickness lookback. One C1 day moved from full to half pay changes the target by EUR 38.24 before INPS."
+    },
+    {
+      "id": "sickness_unpaid_protection_extension",
+      "institute": "sickness",
+      "variant": "unpaid_protection_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36 c. 15"
+      },
+      "discriminant": "unpaid_protection_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules.reasons",
+      "calculation": "src/italian_payroll_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_approved_unpaid_sickness_extension"
+      ],
+      "remediation": "Art. 36 c. 15, p. 96: \"per una sola volta e per un periodo continuativo non frazionabile fino a 18 mesi\". Use the named approved continuous unpaid absence, with the existing 18-month limit and accrual suspension. Employer certifies the one-time grant. A full C1 month pays EUR 0 instead of EUR 1988.73 and earns no TFR or leave."
     },
     {
       "id": "solidarity_fund_earnings_80_percent",
@@ -2636,7 +2903,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[sunday-with-rest]"
       ],
-      "remediation": "Recheck art. 30 c. 12 at the next renewal"
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "sunday_holiday_festivo_worked",
@@ -2673,6 +2940,24 @@
       "remediation": "Recheck art. 28 c. 7 at the next renewal"
     },
     {
+      "id": "sunday_holiday_ordinary_sunday_rotating_roster",
+      "institute": "sunday_holiday",
+      "variant": "ordinary_sunday_rotating_roster",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 29 c. 2"
+      },
+      "discriminant": "ordinary_sunday_rotating_roster",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[C1-None-13.52-45.06]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[CRM-C1-crm_bpo-13.17-43.90]"
+      ],
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
+    },
+    {
       "id": "sunday_holiday_substitute_rest_day",
       "institute": "sunday_holiday",
       "variant": "substitute_rest_day",
@@ -2706,6 +2991,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_patron_saint_sunday_text.py::test_the_fourth_of_october_on_a_sunday_pays_a_day_more[telecomunicazioni-asstel]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
+    },
+    {
+      "id": "sunday_holiday_weekly_hourly_quota",
+      "institute": "sunday_holiday",
+      "variant": "weekly_hourly_quota",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 c. 4"
+      },
+      "discriminant": "weekly_hourly_quota",
+      "rule": "ccnl/telecomunicazioni-asstel:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 28 c. 4, p. 78: \"ragguagliata ad 1/6 dell’orario settimanale normale per i lavoratori non retribuiti in misura fissa\". Add a distinction for employees paid hourly rather than monthly; calculate the relevant Sunday holiday using the normal weekly hours divided by six times actual normal hourly pay (not all holidays, not a fixed workday length). At C1 with 40 hours, EUR 76.64 rather than EUR 76.49 per qualifying Sunday holiday."
     },
     {
       "id": "sunday_holiday_weekly_rest_day_without_rest",
@@ -2757,6 +3057,23 @@
       "remediation": "Art. 20 comma 8; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_apprentice_notice_pay_basis",
+      "institute": "termination_notice",
+      "variant": "apprentice_notice_pay_basis",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 20 c. 8"
+      },
+      "discriminant": "apprentice_notice_pay_basis",
+      "rule": "Apprentice and NoticeIndemnityEvent",
+      "calculation": "src/italian_payroll_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_end_of_an_apprenticeship_takes_fifteen_days"
+      ],
+      "remediation": "Art. 20 c. 8, p. 32: \"Durante il periodo di preavviso continua ad applicarsi la disciplina del contratto di apprendistato\". Keep the Apprentice contract and its appropriate pay-band facts during notice; the existing notice calculation prices the 15 days from the apprentice salary. C1 target, EUR 1841.94 B2 pay plus EUR 24.38 step, gives EUR 1010.92 including the extra-month fraction."
+    },
+    {
       "id": "termination_notice_areas_a_b",
       "institute": "termination_notice",
       "variant": "areas_a_b",
@@ -2795,6 +3112,24 @@
       "remediation": "Art. 50; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_comporto_dismissal_and_withdrawal",
+      "institute": "termination_notice",
+      "variant": "comporto_dismissal_and_withdrawal",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Arts. 36 c. 14 and 37 c. 5"
+      },
+      "discriminant": "comporto_dismissal_and_withdrawal",
+      "rule": "EmploymentPeriod and NoticeIndemnityEvent",
+      "calculation": "src/italian_payroll_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_notice_after_the_certified_protection_period[dismissal-4308.92]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_notice_after_the_certified_protection_period[resignation-0.00]"
+      ],
+      "remediation": "Arts. 36 c. 14 and 37 c. 5, p. 96: \"l’indennità sostitutiva di preavviso previsti dal presente contratto\". State dismissal and unpaid notice after certified protection expiry; July low-service C1 gets EUR 4308.92 including the extra-month fraction. For the worker withdrawal under Art. 37 c. 5 state the exit and TFR without a notice event."
+    },
+    {
       "id": "termination_notice_crm_bpo_appalto_dismissal_15",
       "institute": "termination_notice",
       "variant": "crm_bpo_appalto_dismissal_15",
@@ -2809,7 +3144,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_notice_on_a_change_of_contractor[dismissal]"
       ],
-      "remediation": "The caller states the role cambio_appalto"
+      "remediation": "CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer."
     },
     {
       "id": "termination_notice_crm_bpo_appalto_resignation_3",
@@ -2937,14 +3272,16 @@
       "variant": "violence_advance_70",
       "source": {
         "document_id": "ccnl-tlc-2025-11-11",
-        "section": "Art. 32"
+        "section": "Art. 32 c. 18"
       },
       "discriminant": "violence_advance_70",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 32 c. 18, p. 90: an advance of up to 70% of the TFR without the eight years of the law. The caller states the amount (TfrAdvanceEvent); the 70% is not tested, and work_rules.tfr_advance would give the right to every worker."
+      "rule": "TfrAdvanceEvent.amount",
+      "calculation": "src/italian_payroll_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_violence_leave_advance_can_be_stated_before_eight_years"
+      ],
+      "remediation": "Art. 32 c. 18, p. 90: \"un’anticipazione non superiore al 70 per cento\". State the approved euro advance (up to 70% of available TFR) without a general tenure restriction. The engine posts and tracks the advance; the caller checks evidence and the cap. EUR 700 on EUR 1000 of certified available TFR."
     },
     {
       "id": "thirteenth_month_accrual_more_than_15_days",
@@ -2952,7 +3289,7 @@
       "variant": "accrual_more_than_15_days",
       "source": {
         "document_id": "ccnl-tlc-2025-11-11",
-        "section": "Art. 43"
+        "section": "Art. 42"
       },
       "discriminant": "accrual_more_than_15_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.accrual_rule",
@@ -2970,7 +3307,7 @@
       "variant": "annual_full_pay",
       "source": {
         "document_id": "ccnl-tlc-2025-11-11",
-        "section": "Art. 43"
+        "section": "Art. 42"
       },
       "discriminant": "annual_full_pay",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.additional_months",
@@ -2980,6 +3317,54 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_thirteenth[whole-year]"
       ],
       "remediation": "Recheck art. 42 at the next renewal"
+    },
+    {
+      "id": "thirteenth_month_insured_suspension_quota",
+      "institute": "thirteenth_month",
+      "variant": "insured_suspension_quota",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 42 dichiarazione a verbale"
+      },
+      "discriminant": "insured_suspension_quota",
+      "rule": "ccnl/telecomunicazioni-asstel:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 42 dichiarazione a verbale, p. 106: \"è a carico dell’azienda esclusivamente ad integrazione della parte di tale quota indennizzata\". Provide an independently configurable insurer ratei offset in the thirteenth for certified sickness, non-work injury and maternity, with explicit payer history. The existing sickness monthly-pay switch also changes regular sick pay and the injury switch covers occupational rather than non-work injury. Art. 42 p. 106 does not change the underlying monthly top-up basis. A C1 twelfth is EUR 165.73; for EUR 40 already insured the employer part is EUR 125.73."
+    },
+    {
+      "id": "thirteenth_month_probation_confirmation",
+      "institute": "thirteenth_month",
+      "variant": "probation_confirmation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 42 cc. 3-4"
+      },
+      "discriminant": "probation_confirmation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.probation_exit_exclusion",
+      "calculation": "src/italian_payroll_engine: thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_confirmed_probation_counts_in_the_thirteenth[30-165.72]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_confirmed_probation_counts_in_the_thirteenth[31-0.00]"
+      ],
+      "remediation": "Art. 42 cc. 3-4, p. 106: \"Il periodo di prova seguito da conferma è considerato utile per il calcolo dei dodicesimi\". Confirmed probation counts from hire. A part-year exit still in probation is excluded by Art. 42 c. 3. C1 March confirmed twelfth EUR 165.72 with component rounding; still in probation at exit EUR 0."
+    },
+    {
+      "id": "time_bank_no_rest_election_cash_timing",
+      "institute": "time_bank",
+      "variant": "no_rest_election_cash_timing",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30 banca ore"
+      },
+      "discriminant": "no_rest_election_cash_timing",
+      "rule": "ccnl/telecomunicazioni-asstel:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 30 banca ore, p. 83: \"nel periodo di paga successivo al suddetto bimestre e con la retribuzione del mese dell’effettuazione della prestazione straordinaria\". Represent the pending rest election separately from elected banked hours; trigger unbanked overtime pay after the following month, using the earning-month pay and premium, unless the company agreement differs. A normal unbanked event pays immediately and a banked event changes the premium/account; neither supports this timed transition. One first daytime C1 overtime hour is EUR 14.31."
     },
     {
       "id": "time_bank_overtime_rest_choice",
@@ -3045,7 +3430,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_telecom_dues"
       ],
-      "remediation": "Recheck art. 13 c. 2 at the next renewal"
+      "remediation": "1% for 13 payments, with delegation. C1 January: (1948.73 less 10.33 EDR) × 1% = EUR 19.38. The prior text already has this rate."
     },
     {
       "id": "unpaid_absence_unjustified",
@@ -3162,6 +3547,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_d1_is_a_quadro",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
@@ -3172,7 +3558,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
       ],
-      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
+      "remediation": "CRM-D1 is quadro; the EUR 98.13 monthly function allowance is already in the pay table."
     },
     {
       "id": "worker_category_crm_bpo_confluence",
@@ -3285,6 +3671,36 @@
       "remediation": "The caller states the week of a part-time worker"
     },
     {
+      "id": "workplace_injury_interrupted_extension",
+      "institute": "workplace_injury",
+      "variant": "interrupted_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Arts. 36 c. 10 and 37 c. 3"
+      },
+      "discriminant": "interrupted_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Arts. 36 c. 10 and 37 c. 3, p. 96: \"interrotta da un’unica ripresa del lavoro per un periodo non superiore a due mesi\". Link injury spells for the same condition with a single return of at most two months without treating the return as insured absence; price the extra 120 days within the insured/clinical endpoint. The active continuous rule alone cannot do this. January C1 half-pay target EUR 38.24/day before direct INAIL."
+    },
+    {
+      "id": "workplace_injury_lifesaving_extension",
+      "institute": "workplace_injury",
+      "variant": "lifesaving_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Arts. 36 c. 10 and 37 c. 3"
+      },
+      "discriminant": "lifesaving_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Arts. 36 c. 10 and 37 c. 3, p. 96: \"un ulteriore periodo di conservazione del posto di lavoro pari a 120 giorni di calendario, al 50% della retribuzione\". Accept certified life-saving therapy for workplace injury or occupational illness and extend its own exhausted protection band by up to 120 half-pay days, within the clinical or insured endpoint, less direct INAIL. January C1 target EUR 38.24/day before INAIL; the ordinary sickness therapy flag does not select this injury band."
+    },
+    {
       "id": "workplace_injury_sick_pay_schedule",
       "institute": "workplace_injury",
       "variant": "sick_pay_schedule",
@@ -3297,9 +3713,10 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni_continuous_injury_extension"
       ],
-      "remediation": "Recheck arts. 36 and 37 at the next renewal"
+      "remediation": "The continuous event includes up to 120 more days at 50% (Art. 36 c. 10, p. 96), less INAIL. Separate spells after a short return and the certified life-saving-therapy extension remain caller-managed."
     }
   ]
 }
