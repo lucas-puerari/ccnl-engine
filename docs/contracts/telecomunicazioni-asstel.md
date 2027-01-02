@@ -8,24 +8,33 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 22 su 174 |
-| **Ultimo controllo** | 31 dicembre 2026 |
+| **Clausole con risposta** | 181 su 185 |
+| **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
-|---|---:|---:|---:|---:|---|
-| **D1** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C4** | 2.611,59 € | 2.680,26 € | 2.814,86 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2611.59+from+2026-12-01%3B+2680.26+from+2027-07-01%3B+2814.86+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C3** | 2.378,51 € | 2.439,58 € | 2.559,28 € | +119,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C3&shown=2378.51+from+2026-12-01%3B+2439.58+from+2027-07-01%3B+2559.28+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C2** | 2.108,93 € | 2.161,26 € | 2.263,82 € | +102,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C2&shown=2108.93+from+2026-12-01%3B+2161.26+from+2027-07-01%3B+2263.82+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C1** | 2.038,73 € | 2.088,73 € | 2.186,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=2038.73+from+2026-12-01%3B+2088.73+from+2027-07-01%3B+2186.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **B2** | 1.887,02 € | 1.932,10 € | 2.020,45 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1887.02+from+2026-12-01%3B+1932.10+from+2027-07-01%3B+2020.45+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **B1** | 1.743,34 € | 1.783,70 € | 1.862,81 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1743.34+from+2026-12-01%3B+1783.70+from+2027-07-01%3B+1862.81+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **A2** | 1.596,04 € | 1.631,58 € | 1.701,25 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1596.04+from+2026-12-01%3B+1631.58+from+2027-07-01%3B+1701.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **A1** | 1.429,80 € | 1.459,92 € | 1.518,96 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1429.80+from+2026-12-01%3B+1459.92+from+2027-07-01%3B+1518.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2027 | Dal 1° luglio 2028 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **CRM-D1** | 2.467,32 € | 2.467,32 € | 2.535,99 € | 2.604,66 € | 2.746,13 € | +141,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-D1&shown=2467.32+from+2026-12-01%3B+2467.32+from+2027-07-01%3B+2535.99+from+2027-12-01%3B+2604.66+from+2028-07-01%3B+2746.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C4** | 2.467,32 € | 2.467,32 € | 2.535,99 € | 2.604,66 € | 2.746,13 € | +141,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C4&shown=2467.32+from+2026-12-01%3B+2467.32+from+2027-07-01%3B+2535.99+from+2027-12-01%3B+2604.66+from+2028-07-01%3B+2746.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C3** | 2.250,18 € | 2.250,18 € | 2.311,25 € | 2.372,32 € | 2.498,13 € | +125,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C3&shown=2250.18+from+2026-12-01%3B+2250.18+from+2027-07-01%3B+2311.25+from+2027-12-01%3B+2372.32+from+2028-07-01%3B+2498.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C2** | 1.999,04 € | 1.999,04 € | 2.051,37 € | 2.103,70 € | 2.211,50 € | +107,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C2&shown=1999.04+from+2026-12-01%3B+1999.04+from+2027-07-01%3B+2051.37+from+2027-12-01%3B+2103.70+from+2028-07-01%3B+2211.50+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C1** | 1.933,73 € | 1.933,73 € | 1.983,73 € | 2.033,73 € | 2.136,73 € | +103,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C1&shown=1933.73+from+2026-12-01%3B+1933.73+from+2027-07-01%3B+1983.73+from+2027-12-01%3B+2033.73+from+2028-07-01%3B+2136.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B3** | 1.792,37 € | 1.792,37 € | 1.837,45 € | 1.882,53 € | 1.975,39 € | +92,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B3&shown=1792.37+from+2026-12-01%3B+1792.37+from+2027-07-01%3B+1837.45+from+2027-12-01%3B+1882.53+from+2028-07-01%3B+1975.39+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B2** | 1.658,39 € | 1.658,39 € | 1.698,75 € | 1.739,11 € | 1.822,25 € | +83,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B2&shown=1658.39+from+2026-12-01%3B+1658.39+from+2027-07-01%3B+1698.75+from+2027-12-01%3B+1739.11+from+2028-07-01%3B+1822.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B1** | 1.521,19 € | 1.521,19 € | 1.556,73 € | 1.592,27 € | 1.665,49 € | +73,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B1&shown=1521.19+from+2026-12-01%3B+1521.19+from+2027-07-01%3B+1556.73+from+2027-12-01%3B+1592.27+from+2028-07-01%3B+1665.49+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-A1** | 1.366,36 € | 1.366,36 € | 1.396,48 € | 1.426,60 € | 1.488,65 € | +62,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-A1&shown=1366.36+from+2026-12-01%3B+1366.36+from+2027-07-01%3B+1396.48+from+2027-12-01%3B+1426.60+from+2028-07-01%3B+1488.65+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 2.556,60 € | 2.625,27 € | 2.625,27 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2625.27+from+2027-12-01%3B+2625.27+from+2028-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C4** | 2.556,60 € | 2.625,27 € | 2.625,27 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2625.27+from+2027-12-01%3B+2625.27+from+2028-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 2.329,57 € | 2.390,64 € | 2.390,64 € | 2.390,64 € | 2.510,34 € | +119,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C3&shown=2329.57+from+2026-12-01%3B+2390.64+from+2027-07-01%3B+2390.64+from+2027-12-01%3B+2390.64+from+2028-07-01%3B+2510.34+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 2.067,07 € | 2.119,40 € | 2.119,40 € | 2.119,40 € | 2.221,96 € | +102,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C2&shown=2067.07+from+2026-12-01%3B+2119.40+from+2027-07-01%3B+2119.40+from+2027-12-01%3B+2119.40+from+2028-07-01%3B+2221.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.998,73 € | 2.048,73 € | 2.048,73 € | 2.048,73 € | 2.146,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=1998.73+from+2026-12-01%3B+2048.73+from+2027-07-01%3B+2048.73+from+2027-12-01%3B+2048.73+from+2028-07-01%3B+2146.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.850,97 € | 1.896,05 € | 1.896,05 € | 1.896,05 € | 1.984,40 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1850.97+from+2026-12-01%3B+1896.05+from+2027-07-01%3B+1896.05+from+2027-12-01%3B+1896.05+from+2028-07-01%3B+1984.40+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 1.710,86 € | 1.751,22 € | 1.751,22 € | 1.751,22 € | 1.830,33 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1710.86+from+2026-12-01%3B+1751.22+from+2027-07-01%3B+1751.22+from+2027-12-01%3B+1751.22+from+2028-07-01%3B+1830.33+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.567,39 € | 1.602,93 € | 1.602,93 € | 1.602,93 € | 1.672,59 € | +69,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1567.39+from+2026-12-01%3B+1602.93+from+2027-07-01%3B+1602.93+from+2027-12-01%3B+1602.93+from+2028-07-01%3B+1672.59+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 1.405,52 € | 1.435,64 € | 1.435,64 € | 1.435,64 € | 1.494,68 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1405.52+from+2026-12-01%3B+1435.64+from+2027-07-01%3B+1435.64+from+2027-12-01%3B+1435.64+from+2028-07-01%3B+1494.68+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -37,7 +46,6 @@ Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
-| **A1** | 21,54 € | 1° gennaio 2026 |
 | **A2** | 21,54 € | 1° gennaio 2026 |
 | **B1** | 23,24 € | 1° gennaio 2026 |
 | **B2** | 24,38 € | 1° gennaio 2026 |
@@ -46,6 +54,14 @@ Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 | **C3** | 28,10 € | 1° gennaio 2026 |
 | **C4** | 30,73 € | 1° gennaio 2026 |
 | **D1** | 30,73 € | 1° gennaio 2026 |
+| **CRM-B1** | 21,54 € | 1° gennaio 2026 |
+| **CRM-B2** | 23,24 € | 1° gennaio 2026 |
+| **CRM-B3** | 24,38 € | 1° gennaio 2026 |
+| **CRM-C1** | 25,56 € | 1° gennaio 2026 |
+| **CRM-C2** | 25,56 € | 1° gennaio 2026 |
+| **CRM-C3** | 28,10 € | 1° gennaio 2026 |
+| **CRM-C4** | 30,73 € | 1° gennaio 2026 |
+| **CRM-D1** | 30,73 € | 1° gennaio 2026 |
 
 ## Mensilità
 
@@ -84,180 +100,215 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 37 clausole, 12 calcolate"
+??? note "Paga base: 39 clausole, 35 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Elemento perequativo (3 clausole) | Art. 56 | non ancora calcolata |
-    | Elemento retributivo di settore (2 clausole) | Allegato 1 | non ancora calcolata |
-    | Minimi dei vecchi livelli (3 clausole) | Allegato 1 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Allegato 1 | calcolata, lettura da confermare |
-    | Minimo tabellare (2 clausole) | Allegato 1 | non ancora calcolata |
-    | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
-    | Minimo tabellare (3 clausole) | Art. 20 comma 12 | non ancora calcolata |
-    | Minimo tabellare | Art. 23 area A | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area B | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area B fascia 2 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area C | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area C fascia 2 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area C fascia 3 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area C fascia 4 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 area D fascia 1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 23 nota a verbale | non ancora calcolata |
-    | Minimo tabellare | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
-    | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
-    | Minimo tabellare | Art. 40 | calcolata |
-    | Minimo tabellare | Art. 40 | calcolata, lettura da confermare |
+    | Elemento perequativo (2 clausole) | Art. 56 | calcolata |
+    | Elemento perequativo | Art. 56 | non cambia la busta paga |
+    | Elemento perequativo | Art. 56 cc. 1-2 | calcolata |
+    | Elemento retributivo di settore (2 clausole) | Allegato 1 | calcolata |
+    | Minimi dei vecchi livelli | Allegato 1 | calcolata |
+    | Minimi dei vecchi livelli (2 clausole) | Allegato 1 | non cambia la busta paga |
+    | Minimo tabellare (4 clausole) | Allegato 1 | calcolata |
+    | Minimo tabellare | Art. 15 comma 4 | calcolata |
+    | Minimo tabellare (3 clausole) | Art. 20 comma 12 | calcolata |
+    | Minimo tabellare | Art. 23 area A | calcolata |
+    | Minimo tabellare | Art. 23 area B | calcolata |
+    | Minimo tabellare | Art. 23 area B fascia 2 | calcolata |
+    | Minimo tabellare | Art. 23 area C | calcolata |
+    | Minimo tabellare | Art. 23 area C fascia 2 | calcolata |
+    | Minimo tabellare | Art. 23 area C fascia 3 | calcolata |
+    | Minimo tabellare | Art. 23 area C fascia 4 | calcolata |
+    | Minimo tabellare | Art. 23 area D fascia 1 | calcolata |
+    | Minimo tabellare | Art. 23 capitolo D | calcolata |
+    | Minimo tabellare | Art. 23 nota a verbale | calcolata |
+    | Minimo tabellare | Art. 3 Parte speciale CRM/BPO | non cambia la busta paga |
+    | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 40 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
-    | Scatti di anzianità (2 clausole) | Art. 41 | non ancora calcolata |
-    | Scatti di anzianità | Art. 42 | non ancora calcolata |
+    | Scatti di anzianità | Art. 3 Parte speciale CRM/BPO | calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 41 | calcolata |
+    | Scatti di anzianità | Art. 41 c. 1 | calcolata |
+    | Scatti di anzianità | Art. 41 c. 3 | calcolata |
+    | Scatti di anzianità | Art. 42 | calcolata |
 
-??? note "Inquadramento e apprendistato: 7 clausole, 2 calcolate"
+??? note "Inquadramento e apprendistato: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento (2 clausole) | Allegato 9 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 23 comma 3 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 23 dal 1° luglio 2026 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Allegato 9 | calcolata |
+    | Categoria di inquadramento | Art. 23 comma 3 | calcolata |
+    | Categoria di inquadramento | Art. 23 dal 1° luglio 2026 | calcolata |
+    | Categoria di inquadramento | Art. 4 Parte speciale CRM/BPO | calcolata |
     | Mansioni superiori | Art. 24 comma 3 | calcolata |
     | Mansioni superiori | Art. 24 comma 4 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 6 clausole, 0 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Art. 3 comma 10 | non ancora calcolata |
-    | Premio di risultato | Art. 45 | non ancora calcolata |
-    | Premio una tantum pregresso | Allegato 1 | non ancora calcolata |
-    | Premio una tantum pregresso | Allegato 7 | non ancora calcolata |
-    | Tredicesima (2 clausole) | Art. 43 | non ancora calcolata |
+    | Premio di risultato | Art. 3 comma 10 | non cambia la busta paga |
+    | Premio di risultato | Art. 45 | non cambia la busta paga |
+    | Premio una tantum pregresso | Allegato 1 | non cambia la busta paga |
+    | Premio una tantum pregresso | Allegato 7 | non cambia la busta paga |
+    | Tredicesima (2 clausole) | Art. 43 | calcolata |
 
-??? note "Orario, straordinari e turni: 25 clausole, 14 calcolate"
+??? note "Orario, straordinari e turni: 28 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Banca ore | Art. 30 | calcolata, lettura da confermare |
-    | Flessibilità oraria CRM/BPO (3 clausole) | Art. 1 Parte speciale CRM/BPO | non ancora calcolata |
-    | Lavoro notturno (3 clausole) | Art. 30 | calcolata, lettura da confermare |
-    | Lavoro notturno | Art. 30 | non ancora calcolata |
-    | Orario di lavoro | Art. 26 comma 1 | non ancora calcolata |
-    | Pausa retribuita | Art. 26 comma 7 | non ancora calcolata |
-    | Reperibilità (2 clausole) | Art. 27 comma 4 | non ancora calcolata |
-    | Straordinario | Art. 26 comma 2 | non ancora calcolata |
+    | Banca ore | Art. 30 | calcolata |
+    | Flessibilità oraria CRM/BPO | Art. 1 Parte speciale CRM/BPO | non ancora calcolata |
+    | Flessibilità oraria CRM/BPO (2 clausole) | Art. 1 Parte speciale CRM/BPO | non cambia la busta paga |
+    | Lavoro notturno (3 clausole) | Art. 30 | calcolata |
+    | Lavoro notturno | Art. 30 | non cambia la busta paga |
+    | Lavoro notturno | Art. 30 c. 12 | calcolata |
+    | Orario di lavoro | Art. 26 comma 1 | calcolata |
+    | Pausa retribuita | Art. 26 comma 7 | non cambia la busta paga |
+    | Reperibilità (2 clausole) | Art. 27 comma 4 | non cambia la busta paga |
+    | Straordinario | Art. 26 comma 2 | calcolata |
     | Straordinario | Art. 26 comma 3 | calcolata |
-    | Straordinario | Art. 26 comma 6 | non ancora calcolata |
+    | Straordinario | Art. 26 comma 6 | calcolata |
     | Straordinario | Art. 26 nota a verbale | calcolata |
     | Straordinario (8 clausole) | Art. 30 | calcolata |
-    | Straordinario | Art. 37 | non ancora calcolata |
+    | Straordinario (2 clausole) | Art. 30 cc. 11-12 | calcolata |
+    | Straordinario | Art. 37 | calcolata |
 
-??? note "Domeniche e festività: 6 clausole, 4 calcolate"
+??? note "Domeniche e festività: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 28 comma 3 | non ancora calcolata |
+    | Domeniche e festività | Art. 28 c. 1 | calcolata |
+    | Domeniche e festività | Art. 28 comma 3 | calcolata |
     | Domeniche e festività | Art. 28 comma 4 | calcolata |
-    | Domeniche e festività | Art. 28 comma 7 | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 29 comma 2 | non ancora calcolata |
-    | Domeniche e festività (2 clausole) | Art. 30 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 28 comma 7 | calcolata |
+    | Domeniche e festività | Art. 29 comma 2 | calcolata |
+    | Domeniche e festività (2 clausole) | Art. 30 | calcolata |
 
-??? note "Ferie, permessi e congedi: 23 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 23 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 32 | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 39 | non ancora calcolata |
-    | Assenze non retribuite | Art. 32 | non ancora calcolata |
-    | Congedo per studio non retribuito (3 clausole) | Art. 34 | non ancora calcolata |
-    | Ferie (2 clausole) | Art. 31 | calcolata, lettura da confermare |
-    | Ferie (4 clausole) | Art. 31 | non ancora calcolata |
-    | Permessi retribuiti | Art. 26 comma 12 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 26 comma 9 | non ancora calcolata |
-    | Permessi retribuiti | Art. 28 comma 6 | non ancora calcolata |
-    | Permessi retribuiti (4 clausole) | Art. 32 | non ancora calcolata |
-    | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
-    | Permessi retribuiti per studio (2 clausole) | Art. 34 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 32 | calcolata |
+    | Aspettativa non retribuita | Art. 39 | calcolata |
+    | Assenze non retribuite | Art. 32 | calcolata |
+    | Congedo per studio non retribuito (3 clausole) | Art. 34 | calcolata |
+    | Ferie (4 clausole) | Art. 31 | calcolata |
+    | Ferie (2 clausole) | Art. 31 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 26 comma 12 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 26 comma 9 | calcolata |
+    | Permessi retribuiti | Art. 28 comma 6 | calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 32 | calcolata |
+    | Permessi retribuiti | Art. 32 | non cambia la busta paga |
+    | Permessi retribuiti per studio | Art. 33 | calcolata |
+    | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo per cure degli invalidi | Art. 39 | non ancora calcolata |
+    | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 37 | calcolata |
-    | Malattia (5 clausole) | Art. 36 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Art. 36 | non ancora calcolata |
+    | Malattia | Art. 16 c. 8 | calcolata |
+    | Malattia (6 clausole) | Art. 36 | calcolata |
+    | Malattia | Art. 36 | non cambia la busta paga |
+    | Malattia | Art. 36 c. 10 | calcolata |
+    | Malattia | Art. 36 c. 10 bis | non ancora calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 38 | calcolata |
-    | Congedo di paternità (2 clausole) | Art. 38 | non ancora calcolata |
-    | Congedo parentale | Art. 38 | calcolata, lettura da confermare |
-    | Permessi retribuiti legge 104 | Art. 39 | non ancora calcolata |
+    | Congedo di paternità (2 clausole) | Art. 38 | calcolata |
+    | Congedo parentale | Art. 38 | calcolata |
+    | Permessi retribuiti legge 104 | Art. 39 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 8 clausole, 4 calcolate"
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di trasferta | Art. 44 | calcolata, lettura da confermare |
-    | Indennità fissa contrattuale | Allegato 1 | calcolata, lettura da confermare |
-    | Indennità fissa contrattuale | Allegato 1 | non ancora calcolata |
-    | Indennità fissa contrattuale | Art. 23 C comma 5 | calcolata, lettura da confermare |
-    | Indennità fissa contrattuale | Art. 23 area D | calcolata, lettura da confermare |
-    | Indennità fissa contrattuale | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 44 | non ancora calcolata |
-    | Spese di telelavoro | Art. 22 comma 11 | non ancora calcolata |
+    | Indennità di trasferta | Art. 44 | non cambia la busta paga |
+    | Indennità fissa contrattuale (2 clausole) | Allegato 1 | calcolata |
+    | Indennità fissa contrattuale | Art. 23 C comma 5 | calcolata |
+    | Indennità fissa contrattuale | Art. 23 area D | calcolata |
+    | Indennità fissa contrattuale | Art. 4 Parte speciale CRM/BPO | calcolata |
+    | Rimborso spese di viaggio | Art. 44 | non cambia la busta paga |
+    | Spese di telelavoro | Art. 22 comma 11 | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 6 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 18 comma 5 | non ancora calcolata |
-    | Part-time | Art. 18 comma 7 | non ancora calcolata |
-    | Part-time (2 clausole) | Art. 18 comma 8 | non ancora calcolata |
-    | Part-time (2 clausole) | Art. 2 Parte speciale CRM/BPO | non ancora calcolata |
+    | Part-time | Art. 18 comma 5 | calcolata |
+    | Part-time | Art. 18 comma 7 | calcolata |
+    | Part-time (2 clausole) | Art. 18 comma 8 | calcolata |
+    | Part-time | Art. 2 Parte speciale CRM/BPO | calcolata |
+    | Part-time | Art. 2 Parte speciale CRM/BPO | non ancora calcolata |
 
-??? note "Fondi, previdenza e welfare: 21 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 21 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi al fondo Telemaco | Allegato 4 | non ancora calcolata |
-    | Contributi al fondo di solidarietà (3 clausole) | Allegato 5 | non ancora calcolata |
-    | Contributi alla previdenza complementare (2 clausole) | Allegato 1 | non ancora calcolata |
-    | Contributi alla previdenza complementare (2 clausole) | Allegato 10 | non ancora calcolata |
-    | Fondo di solidarietà (4 clausole) | Allegato 5 | non ancora calcolata |
-    | Fondo di solidarietà (5 clausole) | Allegato 6 | non ancora calcolata |
-    | Fondo sanitario (4 clausole) | Art. 55 | non ancora calcolata |
+    | Contributi al fondo Telemaco | Allegato 4 | non cambia la busta paga |
+    | Contributi al fondo di solidarietà (3 clausole) | Allegato 5 | non cambia la busta paga |
+    | Contributi alla previdenza complementare (2 clausole) | Allegato 1 | calcolata |
+    | Contributi alla previdenza complementare | Allegato 10 | calcolata |
+    | Contributi alla previdenza complementare | Allegato 10 | non cambia la busta paga |
+    | Fondo di solidarietà (4 clausole) | Allegato 5 | non cambia la busta paga |
+    | Fondo di solidarietà (2 clausole) | Allegato 6 | calcolata |
+    | Fondo di solidarietà (3 clausole) | Allegato 6 | non cambia la busta paga |
+    | Fondo sanitario (3 clausole) | Art. 55 | calcolata |
+    | Fondo sanitario | Art. 55 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Permessi sindacali retribuiti | Art. 10 comma 2 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 9 comma 2 | non ancora calcolata |
-    | Trattenuta disciplinare (2 clausole) | Art. 46 | non ancora calcolata |
-    | Trattenute sindacali | Art. 13 comma 2 | calcolata, lettura da confermare |
+    | Permessi sindacali retribuiti | Art. 10 comma 2 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 9 comma 2 | non cambia la busta paga |
+    | Trattenuta disciplinare | Art. 46 | calcolata |
+    | Trattenuta disciplinare | Art. 46 | non cambia la busta paga |
+    | Trattenute sindacali | Art. 13 comma 2 | calcolata |
 
-??? note "Fine del rapporto e TFR: 12 clausole, 6 calcolate"
+??? note "Fine del rapporto e TFR: 12 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 15 comma 3 | calcolata |
     | Preavviso | Art. 20 comma 8 | calcolata |
-    | Preavviso (2 clausole) | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
-    | Preavviso | Art. 35 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 3 Parte speciale CRM/BPO | calcolata |
+    | Preavviso | Art. 35 | non cambia la busta paga |
     | Preavviso | Art. 48 | calcolata |
     | Preavviso (3 clausole) | Art. 50 | calcolata |
     | Trattamento di fine rapporto | Art. 32 | non ancora calcolata |
-    | Trattamento di fine rapporto (2 clausole) | Art. 51 | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 51 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli B1, B2, C1, C2, C3"
+    ??? note "Per i livelli B2, C1, C2, C3, C4, CRM-B3, CRM-C1, CRM-C2, CRM-C3, CRM-C4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
+    ??? note "Per i livelli B1, CRM-B2: terzo"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli B2, C1, C2, C3, C4, CRM-B3, CRM-C1, CRM-C2, CRM-C3, CRM-C4: laureati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per i livelli B1, CRM-B2: laureati terzo"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 173.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
+    **Fonte dei minimi:** [CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 155-156.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.
