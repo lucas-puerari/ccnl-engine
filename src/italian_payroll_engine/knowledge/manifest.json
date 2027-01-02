@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "0fdfeafc52412932514c1e6dc5840dec868e5ba410696e58f7aff8b36ac1af4e",
+      "source_hash": "a1559946aa48145c430dea35aa2adf6326c772106b80bcdf2536af90e7f0d5cd",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"

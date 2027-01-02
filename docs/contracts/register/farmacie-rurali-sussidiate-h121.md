@@ -244,7 +244,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Contract expired 31/08/2024 (Art. 102). No successor signed as of 2026-09-09 (INPS-CNEL spreadsheet updated 25/07/2026 shows Periodo finale=null for H121). Tables valid open-ended under ultrattività.
     
-    SIMPLIFICATION resolved: The CCNL rinnovo 07/09/2021 (Tabella B confirmed from UILTUCS primary PDF) established ONE salary tranche from 01/11/2021 — not three separate tranches. Increases vs. Dec 2012 base in Tabella B: Q1=+86.37, Q2=+144.00, Q3=+76.80, L1=+76.80, L2=+68.14, L3=+64.70, L4=+60.15, L5=+55.41, L6=+51.74. These are fully modelled in this file. The '3 tranches / +113 EUR' figure cited in some secondary sources refers to the separate CCNL farmacie speciali/municipalizzate (Assofarm H122), not this contract.
+    SIMPLIFICATION resolved: The CCNL rinnovo 07/09/2021 (Tabella B confirmed from UILTUCS primary PDF) established ONE salary tranche from 01/11/2021, not three separate tranches. Increases vs. Dec 2012 base in Tabella B: Q1=+86.37, Q2=+144.00, Q3=+76.80, L1=+76.80, L2=+68.14, L3=+64.70, L4=+60.15, L5=+55.41, L6=+51.74. These are fully modelled in this file. The '3 tranches / +113 EUR' figure cited in some secondary sources refers to the separate CCNL farmacie speciali/municipalizzate (Assofarm H122), not this contract.
     
     Apprenticeship from Accordo 14 giugno 2012 (Allegato II). Farmacista collaboratore (dest 1o) stays at level 1o for all 36 months. Commesso/Magazziniere/Contabile (dest 4o): months 0-12 at level 6o, months 13-36 at level 5o.
     
