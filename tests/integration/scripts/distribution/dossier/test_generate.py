@@ -15,7 +15,7 @@ from scripts.distribution.dossier.generate import (
     mutation,
     render,
 )
-from scripts.quality.mutation.check import source_paths
+from scripts.quality.mutation.check import RECORD, source_paths
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -28,19 +28,10 @@ def _head() -> str:
 
 
 def _record(**changes: object) -> dict[str, Any]:
-    """Make a synthetic campaign; the checked-in record has its own gate.
-
-    Returns:
-        A current-shaped campaign with the supplied test overrides.
-    """
-    return {
-        "commit": _head(),
-        "date": "2026-01-01",
-        "min_score": 93.0,
-        "perimeter": list(source_paths()),
-        "scores": {"core": {"score": 97.0}},
-        **changes,
-    }
+    record: dict[str, Any] = json.loads(RECORD.read_text(encoding="utf-8"))
+    record |= {"commit": _head(), "perimeter": list(source_paths())}
+    record.update(changes)
+    return record
 
 
 def test_a_campaign_of_another_commit_is_refused() -> None:
@@ -74,7 +65,6 @@ def test_the_dossier_gathers_every_section() -> None:
     assert "generated_payslip_cases" in dossier["gold_cases"]
     page = render(dossier)
     assert page.startswith("# Validation dossier")
-    assert "core 97.0%" in page
     assert "| `metalmeccanico-federmeccanica` | provider output |" in page
 
 

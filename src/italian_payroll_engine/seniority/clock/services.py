@@ -144,10 +144,13 @@ def service_clocks(
     service_on = service_pay_date(pay, ccnl, period)
     rules = ccnl.parameters.seniority_increments
     timing = rules.step_start.for_category(worker_category)
-    # The legacy remaining-days clause keeps its existing service reference.
+    # The remaining-days clause uses its step cutoff for ordinary service too.
     ordinary = (
         seniority_months_at(
-            fact, service_on, timing if isinstance(timing, int) else "next_month"
+            fact,
+            service_on,
+            timing if isinstance(timing, int) else "next_month",
+            ended_on=getattr(period, "ended_on", None),
         )
         or 0
     )

@@ -296,17 +296,21 @@ def test_every_equivalent_mutant_names_its_module_and_a_reason() -> None:
         assert len(reason.split()) >= 5, name
 
 
-def test_the_versioned_record_covers_the_current_perimeter() -> None:
-    """The record measured every module mutated today, at the minimum of CI."""
+def test_the_versioned_record_is_a_whole_campaign_at_the_minimum_of_ci() -> None:
+    """Every module it measured reached the minimum; newer ones are not in it.
+
+    A pull request scores each module it adds or changes, and the release
+    runs the whole campaign on its own commit.
+    """
     entry = json.loads(RECORD.read_text(encoding="utf-8"))
     workflow = Path(".github/workflows/mutation.yml").read_text(encoding="utf-8")
 
-    assert entry["perimeter"] == list(source_paths())
     assert entry["min_score"] == pytest.approx(93.0)
     assert workflow.count("--min-score 93.0") == 2
-    assert set(entry["scores"]) == {"core"} | {
-        m for m in source_paths() if entry["scores"].get(m, {}).get("total")
-    }
+    assert len(set(entry["perimeter"])) == len(entry["perimeter"])
+    assert "core" in entry["scores"]
+    assert set(entry["scores"]) <= {"core", *entry["perimeter"]}
+    assert all(s["score"] >= entry["min_score"] for s in entry["scores"].values())
 
 
 @pytest.mark.parametrize(
