@@ -56,13 +56,16 @@ def test_ordinary_and_certified_therapy_days() -> None:
     assert _net(all_therapy) == Decimal("2132.25")
 
 
-def test_assigned_ep_ordinary_illness_restores_ateneo_after_ten_days() -> None:
+def test_assigned_ep_ordinary_illness_restores_fixed_pay_after_ten_days() -> None:
     """2008 art. 35(15) p. 29; 2000 art. 34(8)(a) pp. 51-52.
 
-    €2,502.56 tabellare and €298.10 Ateneo, subject to the statutory cut.
-    The €238.38 position stays outside the ordinary sickness base.
-    The virtual base €3,039.04 * .80 * .025 gives €60.78 in TFR reduction.
-    The segment settlement is €252.60 waiting and €2,456.49 integration.
+    "intera retribuzione fissa mensile, comprese le indennità pensionabili",
+    less the pay "legato alla effettiva prestazione".  Declared reading: the
+    EP position pay, monthly and fixed by the assignment (2024 art. 88(6)
+    p. 107), stays like the Ateneo.  €2,502.56 tabellare + €298.10 Ateneo
+    + €238.38 position = €3,039.04; the first ten of thirty days lose a
+    third of the two allowances, 536.48 / 3 = 178.83: sick pay 2,860.21.
+    The TFR reduction is 3,039.04 x .80 x .025 = 60.78.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", date(2026, 3, 1), date(2026, 3, 30)),
@@ -79,8 +82,8 @@ def test_assigned_ep_ordinary_illness_restores_ateneo_after_ten_days() -> None:
         (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
         Decimal(0),
     )
-    assert result.period_gross - deducted == Decimal("2648.31")
-    assert sick == Decimal("2709.09")
+    assert result.period_gross - deducted == Decimal("2799.43")
+    assert sick == Decimal("2860.21")
 
 
 def test_service_cause_restores_whole_pay_from_day_one() -> None:

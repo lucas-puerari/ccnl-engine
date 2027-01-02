@@ -6358,13 +6358,14 @@
               "section": "Table B, fixed base and row e)",
               "quote": "spettante in misura unica"
             },
-            "transformation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "transformation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. It is accessory pay (CCNL 16 February 2005 art. 64 c. 1, PDF p. 52: only the table pay and the personal allowances are 'trattamento fondamentale'), so the first ten days of an illness take it off (D.L. 112/2008 art. 71). After them it stays: art. 33 c. 6, GU p. 30, pays it for the 'situazioni di stato assimilate al servizio' and reduces it only where the salary is reduced.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
               "verification_status": "unverified"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "TEACHER_DIRECTION_ISIA",
@@ -6395,13 +6396,14 @@
               "section": "Table B, fixed base",
               "quote": "importo base in misura fissa 4.728.000"
             },
-            "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. It is accessory pay (CCNL 16 February 2005 art. 64 c. 1, PDF p. 52: only the table pay and the personal allowances are 'trattamento fondamentale'), so the first ten days of an illness take it off (D.L. 112/2008 art. 71). After them it stays: art. 33 c. 6, GU p. 30, pays it for the 'situazioni di stato assimilate al servizio' and reduces it only where the salary is reduced.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
               "verification_status": "unverified"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -6473,7 +6475,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "82cf39548b575f6222f2202f6a47f80875158c1c910a15bd9d5dd4e34b45e07a",
+    "source_hash": "d7c04b2103d96a50b9006c1de06c9cdb43a1e94a943caeca3b8fb2f25f0064b8",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6710,7 +6712,7 @@
           "section": "Art. 11(1), (8)-(9)",
           "quote": "intera retribuzione fissa mensile, con esclusione di ogni altro compenso accessorio, comunque denominato, per i primi nove mesi di assenza."
         },
-        "transformation": "Art. 11 c. 8(a), PDF p. 11: fixed continuous accessory pay of technical and administrative staff is due for illnesses shorter than 15 working days; for the first ten sick days art. 71 D.L. 112/2008 cuts accessory pay. CIA is restored on paid days after day ten of a qualifying short illness. Without a stated working pattern the calendar illness is counted on five weekdays; six-day schedules require caller verification. Other accessory pay stays excluded."
+        "transformation": "Art. 11 c. 8(a), PDF p. 11: fixed continuous accessory pay of technical and administrative staff is due for illnesses shorter than 15 working days; for the first ten sick days art. 71 D.L. 112/2008 cuts accessory pay. The CIA, the administration allowance and the professional allowance of accompanists and laboratory technicians (2024 art. 177 c. 1, PDF p. 206: 'avente natura accessoria', twelve months) are restored on paid days after day ten of a qualifying short illness. Without a stated working pattern the calendar illness is counted on five weekdays; six-day schedules require caller verification. Other accessory pay stays excluded."
       },
       "owed": {
         "excluded": [
@@ -6722,12 +6724,16 @@
           "RPD_0",
           "RPD_15",
           "RPD_28",
-          "IND_AMMINISTRAZIONE"
+          "IND_AMMINISTRAZIONE",
+          "PROF_ACCOMP",
+          "PROF_LAB"
         ],
         "short_illness_accessory_workdays": 15,
         "short_illness_accessory_codes": [
           "CIA",
-          "IND_AMMINISTRAZIONE"
+          "IND_AMMINISTRAZIONE",
+          "PROF_ACCOMP",
+          "PROF_LAB"
         ]
       },
       "first_days_without_accessory_pay": 10,
@@ -6838,12 +6844,16 @@
             "RPD_0",
             "RPD_15",
             "RPD_28",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ],
           "short_illness_accessory_workdays": 15,
           "short_illness_accessory_codes": [
             "CIA",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ]
         },
         "service_cause_full_pay": true,
@@ -6959,12 +6969,16 @@
             "RPD_0",
             "RPD_15",
             "RPD_28",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ],
           "short_illness_accessory_workdays": 15,
           "short_illness_accessory_codes": [
             "CIA",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ]
         },
         "service_cause_full_pay": true,

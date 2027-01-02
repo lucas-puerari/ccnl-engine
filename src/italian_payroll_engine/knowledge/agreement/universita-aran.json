@@ -1743,7 +1743,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "f2e72863d82afc5f9f4c47479efe82a6e5bc9ef548166152e4b7258f26c73bed",
+    "source_hash": "71c17443f7a8ae5ca2b24955efd042589950ad9ad72e277a379bf2aa68da00e2",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2656,13 +2656,8 @@
           "section": "Art. 35 c. 8; Art. 83 c. 1",
           "quote": "Il trattamento economico fondamentale spettante al dipendente assente per malattia è il seguente:"
         },
-        "note": "Art. 35(15) retains CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52 (https://www.uniroma1.it/sites/default/files/CCNL_univ_1998_2001.pdf). Declared reading: the fixed pensionable Ateneo is included after the statutory first ten days. The case-dependent EP position treatment is not inferred.",
-        "transformation": "Thirty-day months: 270 at full pay, 90 at 90%, 180 at 50%. The statutory first-ten-day cut applies only to unprotected days. The Ateneo follows the ordinary pay fractions from day eleven."
-      },
-      "owed": {
-        "excluded": [
-          "POSIZIONE_EP"
-        ]
+        "note": "Art. 35(15) retains CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52 (https://www.uniroma1.it/sites/default/files/CCNL_univ_1998_2001.pdf). It keeps the \"intera retribuzione fissa mensile, comprese le indennità pensionabili\" and leaves out only the pay tied to actual work (\"legato alla effettiva prestazione\"). DECLARED READING, favourable to the worker: after the statutory first ten days both the Ateneo and the EP position pay, monthly and fixed by the assignment (2024 art. 88(6), PDF p. 107), are paid.",
+        "transformation": "Thirty-day months: 270 at full pay, 90 at 90%, 180 at 50%. The statutory first-ten-day cut applies only to unprotected days. The Ateneo and the EP position pay follow the ordinary pay fractions from day eleven."
       },
       "first_days_without_accessory_pay": 10,
       "medical_visit_hours_limit": "18",
@@ -3000,11 +2995,8 @@
             "section": "Art. 39 c. 1",
             "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
           },
-          "transformation": "Declared reading: art. 39(1) refers to art. 35(8)(a) read with art. 35(15) and art. 31(2), which recognize fixed pensionable accessory pay. CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52, includes the fixed pensionable Ateneo. No national rule is inferred for locally assigned EP position pay. No separate INAIL indemnity is advanced."
+          "transformation": "Declared reading: art. 39(1) refers to art. 35(8)(a) read with art. 35(15) and art. 31(2), which recognize fixed pensionable accessory pay. CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52, keeps the \"intera retribuzione fissa mensile, comprese le indennità pensionabili\" and leaves out only the pay tied to actual work: the Ateneo and the EP position pay, monthly and fixed by the assignment (2024 art. 88(6), PDF p. 107), both stay. No separate INAIL indemnity is advanced."
         },
-        "excluded": [
-          "POSIZIONE_EP"
-        ],
         "inail_indemnity": false
       },
       "employer_paid": [

@@ -1402,9 +1402,14 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[DOCENTE_PRIMA_FASCIA-teacher_director-days4-2716.45]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-accompagnatore-days0-2187.06]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-accompagnatore-days2-1959.58]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-tecnico_laboratorio-days1-2187.06]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-tecnico_laboratorio-days3-1959.58]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[270-100]"
       ],
-      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years."
+      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years. The accessories of technical and administrative staff return after day ten only in illnesses under fifteen working days; the teacher-director allowance follows the salary after day ten (1999 CCNI art. 33 c. 6)."
     },
     {
       "id": "sickness_serious_pathology_full_pay",

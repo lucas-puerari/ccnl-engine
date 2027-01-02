@@ -555,7 +555,7 @@
         "section": "Art. 31 c. 5"
       },
       "discriminant": "under_three",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.employer_paid Ordinary illness takes IND_ATENEO and POSIZIONE_EP off in the first ten days alone (D.L. 112/2008 art. 71), then pays them: 2008 art. 35 c. 15 PDF p. 29.",
       "calculation": "child_sickness",
       "state": "implemented",
       "scenarios": [
@@ -1781,7 +1781,7 @@
         "section": "Art. 35 c. 2"
       },
       "discriminant": "extended_unpaid",
-      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo. Ordinary illness takes IND_ATENEO and POSIZIONE_EP off in the first ten days alone (D.L. 112/2008 art. 71), then pays them: 2008 art. 35 c. 15 PDF p. 29.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1819,10 +1819,11 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands",
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_service_cause_keeps_pay_in_the_fifty_percent_band"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_assigned_ep_ordinary_illness_restores_fixed_pay_after_ten_days",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_service_cause_keeps_pay_in_the_fifty_percent_band",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
       ],
-      "remediation": "CCNL 2008 art. 35(15) preserves 2000 art. 34(8)(a), fixed pensionable allowances. Ateneo is retained from day 11 and proportionately in reduced bands. 2008 art. 39(2) pays whole during protected service-cause illness. Locally assigned EP position pay on longer illness remains a declared residual; confirm whether it is covered by the fixed non-performance accessory clause."
+      "remediation": "CCNL 2008 art. 35(15) keeps 2000 art. 34(8)(a): \"intera retribuzione fissa mensile, comprese le indennità pensionabili\" less the pay tied to actual work. DECLARED READING: after the first ten days the Ateneo and the EP position pay (monthly, fixed by the assignment) are paid, in proportion in the reduced bands. 2008 art. 39(2) pays whole during protected service-cause illness."
     },
     {
       "id": "sickness_probation",
@@ -1833,7 +1834,7 @@
         "section": "Art. 94 cc. 3, 5"
       },
       "discriminant": "probation",
-      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia. Ordinary illness takes IND_ATENEO and POSIZIONE_EP off in the first ten days alone (D.L. 112/2008 art. 71), then pays them: 2008 art. 35 c. 15 PDF p. 29.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -1850,7 +1851,7 @@
         "section": "Art. 35 c. 14"
       },
       "discriminant": "serious_therapy",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.excluded_from_counts.therapy_in_full Ordinary illness takes IND_ATENEO and POSIZIONE_EP off in the first ten days alone (D.L. 112/2008 art. 71), then pays them: 2008 art. 35 c. 15 PDF p. 29.",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
@@ -2019,7 +2020,7 @@
         "section": "Art. 35 c. 4"
       },
       "discriminant": "sickness_incapacity",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso. Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.notice.bands — corrispondendo al dipendente l'indennità sostitutiva del preavviso. Ordinary illness takes IND_ATENEO and POSIZIONE_EP off in the first ten days alone (D.L. 112/2008 art. 71), then pays them: 2008 art. 35 c. 15 PDF p. 29.",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
@@ -2521,7 +2522,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_tabellare_and_ateneo"
       ],
-      "remediation": "2008 art. 39(1), art. 35(15) and art. 31(2) read with 2000 art. 34(8)(a): keep fixed pensionable Ateneo in work injury (declared). No nationally inferred local EP position restoration or separate INAIL advance."
+      "remediation": "2008 art. 39(1), art. 35(15) and art. 31(2) read with 2000 art. 34(8)(a): the fixed monthly pay stays in work injury, the Ateneo and the EP position pay included (declared reading). No separate INAIL advance."
     }
   ]
 }
