@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.apprenticeship.models import ApprenticeshipPercentage
 from italian_payroll_engine.compensation.ladder.rules import levels_for
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.working_time.overlap import rules as overlap
@@ -39,6 +40,7 @@ from italian_payroll_engine.working_time.subsector.validators import (
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
     from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.working_time.models import OvertimeBand
@@ -242,6 +244,22 @@ def _sector_level(level: Level, subsector: str) -> Level:
     return level.model_copy(update=changed) if changed else level
 
 
+def _in_sector(
+    track: ApprenticeshipTrack, subsector: str | None
+) -> ApprenticeshipTrack:
+    """Return ``track`` with the destination levels of the sub-sector.
+
+    Returns:
+        The track itself when the sub-sector has none of its own.
+    """
+    if not isinstance(track, ApprenticeshipPercentage):
+        return track
+    own = track.destinations_by_subsector.get(subsector or "")
+    if own is None:
+        return track
+    return track.model_copy(update={"destination_levels": own.levels})
+
+
 def _with_sector_rules(
     ccnl: CCNL,
     subsector: str | None,
@@ -263,7 +281,9 @@ def _with_sector_rules(
     named = [t for t in ccnl.apprenticeship if subsector in t.subsectors]
     plain = [t for t in ccnl.apprenticeship if not t.subsectors]
     everywhere = [t for t in plain if getattr(t, "named_only", False)]
-    tracks = tuple([*named, *everywhere] if named else plain)
+    tracks = tuple(
+        _in_sector(t, subsector) for t in ([*named, *everywhere] if named else plain)
+    )
     work = ccnl.work_rules
     rules = None if work is None else work.subsector_rules.get(subsector or "")
     if own is None and rules is None and tracks == ccnl.apprenticeship:

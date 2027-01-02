@@ -33,7 +33,7 @@ from italian_payroll_engine.events import (
     InsuredPermitKind,
     LeaveHours,
 )
-from italian_payroll_engine.inputs import ContributableHours
+from italian_payroll_engine.inputs import ContributableHours, EmploymentPeriod
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.unit.italian_payroll_engine.absence.insured.builders import event_context
@@ -201,6 +201,8 @@ def _wedding(
     hourly: bool = False,
     has_rules: bool = True,
     derived_hourly: bool = True,
+    probation: date | None = None,
+    after: tuple[WorkerCategory, ...] = (),
 ) -> EventEffect:
     """Build 15 days of leave and pass only the March span to the handler.
 
@@ -215,9 +217,20 @@ def _wedding(
         _req(3, event, slug=slug, level=level, category=category),
         employer=EmployerProfile(headcount=Headcount(50), inps_sector=sector),
         ordinary_hours_worked=ContributableHours(D(176)) if hourly else None,
+        employment_period=None
+        if probation is None
+        else EmploymentPeriod(date(2026, 1, 1), probation_until=probation),
     )
     ctx = event_context(req)
     terms = present(ctx.insured)
+    if after:
+        rules = present(terms.rules)
+        clause = present(rules.marriage_leave).model_copy(
+            update={"after_probation": after}
+        )
+        terms = replace(
+            terms, rules=rules.model_copy(update={"marriage_leave": clause})
+        )
     if not has_rules:
         terms = replace(terms, rules=None)
     if not derived_hourly:
@@ -356,3 +369,96 @@ def test_marriage_deducts_the_offset_when_hours_are_already_paid() -> None:
         "absence_deduction": allowance,
         "maternity_item": allowance,
     }
+
+
+_TEXTILE = "tessile-moda-artigianato-confartigianato"
+
+
+@pytest.mark.parametrize(
+    ("start", "category", "items", "cover"),
+    [
+        (
+            date(2026, 3, 2),
+            WorkerCategory.OPERAIO,
+            [("evt0_unpaid", "775.52"), ("evt0_inps", "417.59")],
+            DayCover.INSURER,
+        ),
+        (
+            date(2026, 3, 2),
+            WorkerCategory.IMPIEGATO,
+            [("evt0_unpaid", "775.52")],
+            DayCover.NOBODY,
+        ),
+        (
+            date(2026, 2, 20),
+            WorkerCategory.OPERAIO,
+            [("evt0_unpaid", "298.28")],
+            DayCover.NOBODY,
+        ),
+    ],
+    ids=["first-month", "clerk", "second-month"],
+)
+def test_in_the_probation_inps_alone_pays(
+    start: date,
+    category: WorkerCategory,
+    items: list[tuple[str, str]],
+    cover: DayCover,
+) -> None:
+    """Of 1,551.03, thirteen or five twenty-sixths off and seven of INPS."""
+    effect = _wedding(
+        start,
+        slug=_TEXTILE,
+        level="3",
+        category=category,
+        probation=_MARCH[1],
+        after=(WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO),
+    )
+    paid = D(items[1][1]) if len(items) > 1 else D(0)
+    assert [(i.item_id, i.amount) for i in effect.items] == [
+        (name, D(amount)) for name, amount in items
+    ]
+    assert effect.cover is cover
+    (decision,) = effect.decisions
+    assert (decision.amount, decision.inputs["deduction"]) == (paid, D(items[0][1]))
+    assert effect.issues == []
+
+
+@pytest.mark.parametrize(
+    ("start", "deducted", "cover"),
+    [
+        (date(2026, 3, 2), "489.31", DayCover.INSURER),  # 417.59 and 71.72
+        (date(2026, 2, 23), "71.72", DayCover.EMPLOYER),
+    ],
+)
+def test_the_hours_left_out_do_not_make_the_leave_unpaid(
+    start: date, deducted: str, cover: DayCover
+) -> None:
+    """Eighty hours of eighty-eight: eight of 173 are off in the last month."""
+    effect = _wedding(start, slug=_TEXTILE, level="3")
+    off = [i.amount for i in effect.items if i.kind == "absence_deduction"]
+    assert sum(off) == D(deducted)
+    assert effect.cover is cover
+    assert effect.decisions[0].inputs["deduction"] == D(deducted)
+
+
+def test_an_hourly_worker_in_probation_has_no_top_up() -> None:
+    """ANCE hours: the allowance of 530.85 alone, no pay taken off."""
+    effect = _wedding(
+        date(2026, 3, 2),
+        slug="edilizia-ance",
+        level="3",
+        hourly=True,
+        probation=_MARCH[1],
+        after=(WorkerCategory.OPERAIO,),
+    )
+    assert [(i.kind, i.amount) for i in effect.items] == [
+        ("maternity_item", D("530.85"))
+    ]
+
+
+def test_a_probation_not_stated_is_asked_once() -> None:
+    """The pay runs on with a notice."""
+    effect = _wedding(
+        date(2026, 3, 2), slug=_TEXTILE, level="3", after=(WorkerCategory.OPERAIO,)
+    )
+    assert [i.code for i in effect.issues] == ["marriage_leave_probation_unknown"]

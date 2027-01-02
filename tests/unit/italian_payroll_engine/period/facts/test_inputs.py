@@ -52,6 +52,16 @@ if TYPE_CHECKING:
             "must be",
         ),
         *[
+            (
+                "ferie_shift_share",
+                value,
+                "PeriodFacts.ferie_shift_share",
+                "must be a finite Decimal >= 0 and <= 1",
+            )
+            for value in (Decimal("-0.01"), Decimal("1.01"))
+        ],
+        ("ferie_shift_share", 1, "PeriodFacts.ferie_shift_share", "must be"),
+        *[
             (name, value, f"PeriodFacts.{name}", "must be")
             for name, value in (
                 ("meal_voucher_count", 32),
@@ -125,6 +135,12 @@ def test_decimal_facts_accept_zero(name: str) -> None:
     """Zero is an explicit known value, not missing data."""
     facts = PeriodFacts(**{name: Decimal(0)})  # type: ignore[arg-type]
     assert getattr(facts, name) == Decimal(0)
+
+
+@pytest.mark.parametrize("share", [Decimal(0), Decimal(1)])
+def test_the_share_of_the_ferie_goes_from_none_to_all(share: Decimal) -> None:
+    """A year never on shifts and one always on them."""
+    assert PeriodFacts(ferie_shift_share=share).ferie_shift_share == share
 
 
 @pytest.mark.parametrize(

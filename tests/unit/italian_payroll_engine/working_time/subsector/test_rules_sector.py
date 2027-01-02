@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 
 _CCNL = load_ccnl("tessile-moda-artigianato-confartigianato")
 _DAY = date(2026, 1, 1)
+_CLERKS = "impiegati_amministrativi"
 
 
 def _in(subsector: str | None, level: str) -> CCNL:
@@ -42,6 +43,23 @@ def test_chimica_takes_its_increments_and_tracks() -> None:
         "gruppo_3_chimica",
         "impiegati_amministrativi",
     ]
+
+
+@pytest.mark.parametrize(
+    ("subsector", "levels"),
+    [
+        ("concia", ("3s", "4", "5", "6", "7")),
+        ("chimica", None),
+        (None, None),
+    ],
+)
+def test_a_track_of_every_sector_may_open_fewer_levels_in_one(
+    subsector: str | None, levels: tuple[str, ...] | None
+) -> None:
+    """Concia clerks from the 3 super; the levels of the track elsewhere."""
+    (whole,) = (t for t in _CCNL.apprenticeship if t.name == _CLERKS)
+    (found,) = (t for t in _in(subsector, "4").apprenticeship if t.name == _CLERKS)
+    assert found.destination_levels == (levels or whole.destination_levels)
 
 
 def test_ceramica_takes_its_own() -> None:

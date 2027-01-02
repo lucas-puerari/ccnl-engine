@@ -27,6 +27,7 @@ def _share(
     *,
     paid: tuple[int, int] = (2026, 6),
     absent: int | None = None,
+    lost: int | None = None,
     **changes: Any,  # noqa: ANN401
 ) -> Decimal:
     """Return the share of an element paid in the month ``paid``.
@@ -48,7 +49,9 @@ def _share(
         if hired is None
         else EmploymentPeriod(hired, ended, cause),
         period_id=SimpleNamespace(year=paid[0], month=paid[1]),
-        prior_year=PriorYearTaxFacts(unpaid_absence_days=absent),
+        prior_year=PriorYearTaxFacts(
+            unpaid_absence_days=absent, unprotected_absence_months=lost
+        ),
     )
     element = _ELEMENT.model_copy(update={**fields, **changes})
     return served(element, cast("Any", request))
@@ -74,6 +77,25 @@ def test_the_months_of_the_year_before(
 ) -> None:
     """A month counts from 16 days; out before 1 January nothing is owed."""
     assert _share(hired, ended) == Decimal(months) / 12
+
+
+@pytest.mark.parametrize(
+    ("hired", "lost", "only", "months"),
+    [
+        (_OLD, 3, True, 9),
+        (_OLD, 3, False, 12),
+        (_OLD, None, True, 12),
+        (_OLD, 0, True, 12),
+        (date(2025, 11, 1), 2, True, 0),
+        (date(2025, 11, 1), 3, True, 0),
+    ],
+)
+def test_the_months_of_an_unprotected_absence_are_not_served(
+    hired: date, lost: int | None, only: bool, months: int
+) -> None:
+    """Only where the clause says so, and never below none."""
+    found = _share(hired, lost=lost, protected_months_only=only)
+    assert found == Decimal(months) / 12
 
 
 def test_the_days_that_make_a_month_are_those_of_the_element() -> None:

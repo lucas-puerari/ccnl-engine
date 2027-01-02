@@ -124,15 +124,19 @@ def _left(bucket: LeaveBucket, hours: int, year: int) -> LeaveBalance:
     ("subsector", "month", "paid"),
     [
         (None, 1, {}),
-        # 1,606.03 / 173 = 9.283410 an hour from October 2026.
-        (None, 12, {"rol": "148.53", "ex_festivita": "74.27"}),
+        # 1,606.03 from October 2026; x 13 / 12 = 1,739.87, over 173.
+        (None, 12, {"rol": "160.91", "ex_festivita": "80.46"}),
         ("chimica", 1, {"rol": "152.55"}),
     ],
 )
 def test_the_hours_of_2025_left(
     subsector: str | None, month: int, paid: dict[str, str]
 ) -> None:
-    """16 and 8 hours: textile by December 2026, the 16 of chimica by January."""
+    """16 and 8 hours: textile by December 2026, the 16 of chimica by January.
+
+    Art. 49 D) (p. 82) pays them "con la retribuzione globale di fatto", which
+    art. 33 (p. 74) says holds the "gratifica natalizia"; art. 50 names no pay.
+    """
     left = [_left(_ROL, 16, 2025)]
     if subsector is None:
         left.append(_left(_EX, 8, 2025))
