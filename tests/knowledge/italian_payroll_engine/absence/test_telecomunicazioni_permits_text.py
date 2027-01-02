@@ -78,6 +78,41 @@ def test_hours_past_the_limit_are_refused(kind: StudyPermitKind, taken: int) -> 
         run_tlc(events=(event,))
 
 
+def test_certified_course_hours_and_repeated_exam() -> None:
+    """Arts. 33 cc. 2, 4, 7 p. 91 and 34 c. 5 p. 92: the caller clears eligibility.
+
+    Eight paid hours for a certified 16-hour course within the pool, or for
+    a permitted exam day, retain C1 pay of EUR 1988.73. A full day of unpaid
+    leave for a further repeat costs EUR 1988.73 / 26 = EUR 76.49.
+    """
+    for kind in (StudyPermitKind.RIGHT_TO_STUDY, StudyPermitKind.UNIVERSITY_EXAM):
+        paid = run_tlc(events=(StudyPermitEvent(_DAY, kind, Decimal(8)),))
+        assert paid.paid_gross == Decimal("1988.73")
+    unpaid = run_tlc(events=(AbsenceEvent(_DAY, Decimal(8)),))
+    assert unpaid.paid_gross == Decimal("1912.24")
+
+
+def test_approved_unpaid_sickness_extension() -> None:
+    """Art. 36 c. 15 pp. 96-97: approved unpaid suspension up to 18 months.
+
+    A full March takes off EUR 1988.73, accrues no leave or TFR and is not
+    processed as sickness. The caller has already checked the one-time grant.
+    """
+    extension = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(173),
+        end_date=date(2026, 3, 31),
+        working_days=26,
+        reason="sickness_unpaid_extension",
+    )
+    result = run_tlc(events=(extension,))
+    assert result.unpaid_absence_deduction == Decimal("1988.73")
+    assert result.paid_gross == 0
+    assert all(balance.accrued_twelfths == 0 for balance in result.leave_balances)
+    assert Decimal(cents(result, "tfr")["tfr"]) == 0
+    assert not any(d.capability == "sickness" for d in result.decisions)
+
+
 _HALF = {
     "weekly_hours": WeeklyHours(Decimal(20)),
     "full_time_weekly_hours": WeeklyHours(Decimal(40)),

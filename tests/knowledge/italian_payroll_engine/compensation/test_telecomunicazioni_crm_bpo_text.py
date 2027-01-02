@@ -220,6 +220,24 @@ def test_the_hours_of_a_flexible_week_are_not_paid_at_once() -> None:
     assert rates == {"OT_PLURI": Decimal(0), "OT_FUNZIONI_DIRETTIVE": Decimal(0)}
 
 
+def test_the_certified_residual_flexible_hours_are_paid() -> None:
+    """CRM Art. 1 B.2 p. 131: hours left after the second four-month period.
+
+    Eight April C1 hours: 8 x (1938.73 + 15% x 1898.73) / 173 = EUR 102.82.
+    The declared multiplier applies 15% to TEM, not to the EUR 40 ERS.
+    """
+    tem, ordinary = Decimal("1898.73"), Decimal("1938.73")
+    event = OvertimeEvent(
+        date(2026, 4, 30),
+        Decimal(8),
+        kind=OvertimeKind.MULTIWEEK,
+        hourly_rate=ordinary / 173,
+        multiplier=1 + Decimal("0.15") * tem / ordinary,
+    )
+    result = run_tlc(4, level="CRM-C1", employer=_CRM, events=(event,))
+    assert events_pay(result) == ["102.82"]
+
+
 def _rates(rules: TimeSupplements) -> dict[str, tuple[object, ...]]:
     bands: dict[str, tuple[object, ...]] = {
         b.code: (b.rate.value_at(_DAY), b.premium_base, b.applies_to_kinds)

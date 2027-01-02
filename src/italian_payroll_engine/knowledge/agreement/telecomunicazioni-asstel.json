@@ -142,7 +142,7 @@
       },
       {
         "kind": "info",
-        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period are not automated: 15% on the Art. 30 base (p. 131), EUR 1.65 premium per April C1 hour, separate from ordinary hourly pay."
+        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period: use the employer-certified hours with an explicit blended multiplier (ordinary pay plus 15% on the Art. 30 base, p. 131). At April C1 the premium is EUR 1.65 per hour, separate from ordinary hourly pay."
       }
     ]
   },
@@ -1203,6 +1203,29 @@
       },
       "permanent_only": true,
       "protected_months_only": true
+    },
+    "probation_exit_exclusion": {
+      "kinds": [
+        "thirteenth"
+      ],
+      "valid_from": "2026-01-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "106",
+          "section": "Art. 42 cc. 3-4",
+          "quote": "il lavoratore non in prova ha diritto a tanti dodicesimi"
+        },
+        "transformation": "A stated part-year exit still in probation does not earn thirteenth-month twelfths. Confirmed probation counts from hire."
+      }
     }
   },
   "levels": [
@@ -5670,7 +5693,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "ff52f68fb63bc867ae40348720431240b69ee8aaff2d9d53ae808af4fd372526",
+    "source_hash": "35558466868573d115ca14cbe771a6befd38ee9f13e2c8b46a863234cfbf323d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7177,7 +7200,31 @@
           "review_id": "2026-12-31-ai-opus-unpaid-day"
         },
         "transformation": "The daily quota uses 26. Paragraph 2 distinguishes the monthly items divided by 173 from the separately defined hourly items."
-      }
+      },
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 18,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "96",
+              "section": "Art. 36 c. 15 (continues p. 97)",
+              "quote": "per una sola volta e per un periodo continuativo non frazionabile fino a 18 mesi"
+            },
+            "transformation": "The named absence certifies the approved one-time, continuous unpaid suspension. It does not accrue leave, seniority, the thirteenth or TFR (p. 97)."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "24",
@@ -7359,6 +7406,23 @@
             "effective_from": "2026-01-01",
             "verification_status": "unverified"
           }
+        },
+        "excess_recovery": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "84",
+            "section": "Art. 31 c. 6",
+            "quote": "si provvederà al recupero della retribuzione corrispondente"
+          },
+          "transformation": "Recover the corresponding pay of excess vacation. State the excess days and authorise recovery at termination; use the six-day account daily quota. A reconciled same-year overpayment on a continuing employment can be stated separately."
         }
       },
       "ferie_accrual": {

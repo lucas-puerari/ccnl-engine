@@ -10,7 +10,7 @@
 | **Lavoratori** | 132.714 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 187 su 212 |
+| **Clausole con risposta** | 204 su 212 |
 
 [← Scheda del contratto](../telecomunicazioni-asstel.md)
 
@@ -262,7 +262,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer. On resignation during military recall (Art. 35 c. 3 p. 94), no notice indemnity is due.
     
-    CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period are not automated: 15% on the Art. 30 base (p. 131), EUR 1.65 premium per April C1 hour, separate from ordinary hourly pay.
+    CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period: use the employer-certified hours with an explicit blended multiplier (ordinary pay plus 15% on the Art. 30 base, p. 131). At April C1 the premium is EUR 1.65 per hour, separate from ordinary hourly pay.
     
 
 ## Prove { #prove }
