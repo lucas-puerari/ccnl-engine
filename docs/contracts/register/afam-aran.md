@@ -142,7 +142,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
 | CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
 | CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
-| CCNI Scuola 31 August 1999 | associazione | — | [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) |
+| CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171 | amministrazione | — | [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) |
 | Fondo Scuola Espero, Scheda I costi, 17 December 2026 | altro | — | [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) |
 
 ??? note "Note di copertura"

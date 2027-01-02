@@ -170,7 +170,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di funzione | Art. 21 (PDF p. 20) | non ancora calcolata |
     | Indennità di funzione | Art. 40 (PDF p. 29) | non ancora calcolata |
     | Indennità di funzione | Tabella D5, nota 1 e 2 | calcolata |
-    | Indennità di funzione (2 clausole) | p. 62 [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) | calcolata, lettura da confermare |
+    | Indennità di funzione (2 clausole) | p. 80 [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) | calcolata, lettura da confermare |
     | Indennità di posizione | Art. 159(6) | calcolata |
     | Indennità di posizione | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità di responsabilità | Art. 149 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |

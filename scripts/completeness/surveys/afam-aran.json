@@ -50,9 +50,9 @@
       "signed_on": "2018-04-19"
     },
     {
-      "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
-      "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea",
-      "version": "CCNI Scuola 31 August 1999",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+      "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa",
+      "version": "CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171",
       "signed_on": "1999-08-31"
     },
     {
@@ -1218,8 +1218,8 @@
       "variant": "teacher_director_fixed",
       "clause": "Table B, fixed base",
       "text": 8,
-      "page": 62,
-      "quote": "importo base in misura 4.728.000",
+      "page": 80,
+      "quote": "importo base in misura fissa 4.728.000",
       "requirement_ids": [
         "role_allowance_teacher_director_fixed"
       ]
@@ -1229,8 +1229,8 @@
       "variant": "teacher_director_isia",
       "clause": "Table B, fixed base",
       "text": 8,
-      "page": 62,
-      "quote": "importo base in misura 4.728.000",
+      "page": 80,
+      "quote": "importo base in misura fissa 4.728.000",
       "requirement_ids": [
         "role_allowance_teacher_director_isia"
       ]

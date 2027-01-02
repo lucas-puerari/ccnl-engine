@@ -1262,7 +1262,7 @@
       "variant": "teacher_director_fixed",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base and row e), p. 62"
+        "section": "Table B, fixed base and row e), GU p. 80"
       },
       "discriminant": "teacher_director",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
@@ -1271,7 +1271,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
       ],
-      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "role_allowance_teacher_director_isia",
@@ -1279,7 +1279,7 @@
       "variant": "teacher_director_isia",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base, p. 62"
+        "section": "Table B, fixed base, GU p. 80"
       },
       "discriminant": "teacher_director_isia",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
@@ -1288,7 +1288,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
       ],
-      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",

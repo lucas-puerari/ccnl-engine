@@ -56,10 +56,10 @@
       },
       {
         "document_id": "ccni-scuola-1999-08-31",
-        "title": "CCNI Scuola 31 August 1999",
-        "kind": "associazione",
-        "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
-        "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+        "title": "CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171",
+        "kind": "amministrazione",
+        "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+        "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa"
       },
       {
         "document_id": "espero-cost-sheet-2026-12",
@@ -6335,12 +6335,12 @@
             "location": {
               "source_document": {
                 "document_id": "ccni-scuola-1999-08-31",
-                "title": "CCNI Scuola 31 August 1999",
-                "kind": "associazione",
-                "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
-                "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+                "title": "CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+                "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa"
               },
-              "page": "62",
+              "page": "80",
               "section": "Table B, fixed base and row e)",
               "quote": "spettante in misura unica"
             },
@@ -6372,14 +6372,14 @@
             "location": {
               "source_document": {
                 "document_id": "ccni-scuola-1999-08-31",
-                "title": "CCNI Scuola 31 August 1999",
-                "kind": "associazione",
-                "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
-                "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+                "title": "CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+                "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa"
               },
-              "page": "62",
+              "page": "80",
               "section": "Table B, fixed base",
-              "quote": "importo base in misura 4.728.000"
+              "quote": "importo base in misura fissa 4.728.000"
             },
             "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
             "extraction": {
@@ -6459,7 +6459,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "33b168cb4d9a32e33e093ea9ebc3f5c94b5d2c403c6eb63fb1328c5f63b5648f",
+    "source_hash": "09960d5feeed95bf7c54dafd263f7550bb8fe28a189a051039ca813088060eb8",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
