@@ -12,6 +12,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.equalisation.ratei.rules import (
     bargained_in,
+    open_to_contract,
     ratei_elements,
     ratei_share,
 )
@@ -23,7 +24,12 @@ from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+)
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.run.types import PeriodId
@@ -34,6 +40,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
+_PERMANENT = Permanent()
 _CCNL = load_ccnl("igiene-ambientale-utilitalia")
 _IGIENE = elements_of(_CCNL)
 _CRA = next(e for e in _IGIENE if e.code == "CRA")
@@ -58,12 +65,14 @@ def _request(
     period: bool = True,
     premium: bool | None = False,
     company: tuple[SecondLevelElement, ...] = (),
+    contract: Permanent | FixedTerm | Apprentice = _PERMANENT,
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=year, month=6),
             employment_period=EmploymentPeriod(hired, ended) if period else None,
+            contract_type=contract,
             employer=SimpleNamespace(
                 second_level_premium=premium, second_level_elements=company
             ),
@@ -202,3 +211,26 @@ def test_a_termination_in_february_pays_both_years() -> None:
         Decimal("12.50"),
         Decimal("18.00"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("contract", "permanent_only", "owed"),
+    [
+        (Permanent(), True, True),
+        (Apprentice(months_elapsed=3), True, True),
+        (FixedTerm(renewals=0), True, False),
+        (FixedTerm(renewals=0), False, True),
+    ],
+    ids=["permanent", "apprentice", "fixed-term", "fixed-term-of-an-open-element"],
+)
+def test_an_element_of_the_permanent_staff(
+    contract: Permanent | FixedTerm | Apprentice, permanent_only: bool, owed: bool
+) -> None:
+    """A fixed-term worker is out of it, in the month and in the ratei."""
+    element = _CRA.model_copy(update={"permanent_only": permanent_only})
+    request = _request(contract=contract)
+
+    assert open_to_contract(element, request) is owed
+    assert ratei_elements((element,), request, RunKind.TERMINATION) == (
+        (element,) if owed else ()
+    )
