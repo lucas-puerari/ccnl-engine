@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "76b67992313b46c662d77bd407b0e2c3b9799d5a155f9f958ad847f2601e108f",
+      "source_hash": "0863f6e650cbed901e53b2e607823761a6533a44ccfc8b540948827313f772ee",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2023,7 +2023,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "2338696760db099766879e2c3f781de055a3d5e914cd1eae2cdb7ce5cdbcb007",
+      "source_hash": "03748a289fd6808cddd128e574d26dd7c338cc344a74345ec6142328d8075815",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
