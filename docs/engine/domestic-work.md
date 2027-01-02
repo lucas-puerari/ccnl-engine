@@ -83,7 +83,7 @@ Per il convivente dell'art. 14 c. 1 la Tabella A dà minimi mensili, ma il CCNL 
 
 Dal 1 gennaio 2021 si pagano 0,06 € per ora retribuita a Cas.Sa.Colf e agli altri enti bilaterali (art. 54 c. 2 e chiarimento a verbale 6): 0,02 € li paga il lavoratore e 0,04 € il datore.
 
-INPS e Cas.Sa.Colf usano le stesse ore, `contributable_hours`. Registra la trattenuta in `bilateral_fund_employee`, il costo in `bilateral_fund_employer` e la decisione `assistance_contribution` con ore, aliquote e fonte.
+INPS e Cas.Sa.Colf usano le stesse ore, `contributable_hours`. Il motore registra la trattenuta in `bilateral_fund_employee`, il costo in `bilateral_fund_employer` e la decisione `assistance_contribution` con ore, aliquote e fonte.
 
 Con 0 ore sulla tredicesima non ci sono contributi. Il piano annuale usa `default_facts` anche per la tredicesima, se non passi ore specifiche. I dati inclusi non dicono se siano dovuti: il motore segnala `extra_month_hours`.
 ## Nessuna trattenuta fiscale in busta paga { #no-withholding-on-the-payslip }
