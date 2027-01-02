@@ -1198,6 +1198,163 @@
           }
         }
       }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_ADDENDUM_2026",
+        "covers_from": "2023-11-01",
+        "covers_until": "2024-03-31",
+        "installments": [
+          {
+            "paid_in": "2026-01-01",
+            "required_role": "una_tantum_addendum_2024",
+            "amounts": {
+              "Q": "301.04",
+              "1": "273.89",
+              "2": "238.47",
+              "3S": "212.50",
+              "3": "197.15",
+              "4S": "182.99",
+              "4": "170.00",
+              "5": "153.47",
+              "6": "118.06"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "73",
+            "section": "Addendum 29 marzo 2024",
+            "quote": "le imprese che da novembre 2023 a marzo 2024 non hanno aderito all'iniziativa datoriale di erogazione unilaterale salariale pari a € 30,00 mensili erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026."
+          },
+          "transformation": "The clause read as written."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "73",
+              "section": "Addendum 29 marzo 2024",
+              "quote": "erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026"
+            },
+            "transformation": "The addendum states no period and no reduction: the amount is paid whole to who is in service, the reading of the Autoscuole agreement, more favourable to the worker."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "71",
+              "section": "Erogazione Una Tantum",
+              "quote": "saranno riproporzionati per i lavoratori a part-time"
+            },
+            "transformation": "Reading: the rule of the 350 euro of the same renewal."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "73",
+              "section": "Addendum",
+              "quote": "le imprese che da novembre 2023 a marzo 2024 non hanno aderito all'iniziativa datoriale di erogazione unilaterale salariale pari a € 30,00 mensili erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026."
+            },
+            "transformation": "Pay of November 2023 to March 2024, arrears of earlier years."
+          }
+        },
+        "whole_in_service": true
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-29",
+        "tables_from": "2024-04-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "70",
+          "section": "Art. 185, Aumenti retributivi minimi tabellari",
+          "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti salariali"
+        },
+        "minimum_before": {
+          "6": "764.87",
+          "5": "994.33",
+          "4": "1101.43",
+          "4S": "1185.58",
+          "3": "1277.37",
+          "3S": "1376.79",
+          "2": "1545.06",
+          "1": "1774.53",
+          "Q": "1950.45"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "70",
+          "section": "Art. 185, Aumenti retributivi minimi tabellari",
+          "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti salariali"
+        },
+        "allowances": [
+          {
+            "code": "IND_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "reading": "Measured on the paga base, it rises with the renewal: the reading of the Confcommercio agreement, from Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5."
+          }
+        ]
+      }
     ]
   },
   "apprenticeship": [
@@ -1509,6 +1666,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "41.72"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "42.93"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "44.15"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "45.54"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -1772,6 +1975,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "54.23"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "55.81"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "57.39"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "59.20"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -2037,6 +2286,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "60.07"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "61.82"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "63.57"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "65.57"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -2300,6 +2595,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "64.66"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "66.54"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "68.43"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "70.58"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -2565,6 +2906,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "69.67"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "71.70"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "73.73"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "76.05"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -2828,6 +3215,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "75.09"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "77.28"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "79.46"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "81.96"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -3093,6 +3526,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "84.27"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "86.72"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "89.18"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "91.98"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -3356,6 +3835,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "96.78"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "99.60"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "102.42"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "105.64"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -3678,6 +4203,52 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "106.38"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "109.48"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "112.58"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "116.12"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -3706,7 +4277,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "52f8632b644045ebf5fab85ca6021393fc483be61601bf5a866bfe887bbed5b5",
+    "source_hash": "b163b135c7dbe228b1b1b7346bc2f0f8844ed4710de9f0164333afd3cef56d93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5493,6 +6064,51 @@
           "quote": "i compensi per lavoro straordinario e supplementare, per lavoro festivo e per il lavoro prestato in regime di flessibilità ed elasticità di cui all'art. 109"
         },
         "transformation": "Overtime and holiday work out; the ordinary night premium of art. 121 is not in the list and follows the law."
+      }
+    },
+    "higher_duties": {
+      "minimum_allowances": [
+        "CONTINGENZA",
+        "TERZO_ELEMENTO"
+      ],
+      "difference_between_minimums": true,
+      "passage_months": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "35",
+          "section": "Art. 45",
+          "quote": "Nel caso di assegnazione a mansioni superiori il lavoratore ha diritto al trattamento economico corrispondente all'attività svolta, e l'assegnazione stessa diviene definitiva, salva diversa volontà del lavoratore, ove la medesima non abbia avuto luogo per ragioni sostitutive di altro lavoratore in servizio dopo tre mesi continuativi."
+        },
+        "transformation": "The clause read as written."
+      }
+    },
+    "commission_guarantee": {
+      "share": "1.05",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+          },
+          "page": "156",
+          "section": "Allegato 9, Retribuzione a provvigione",
+          "quote": "una media mensile, riferita al periodo non eccedente l'anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata"
+        },
+        "transformation": "The clause read as written."
       }
     }
   }
