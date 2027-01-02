@@ -353,3 +353,7 @@ def test_the_average_only_the_notice_holds() -> None:
     assert notice_only_average(_COMMERCIO, _request("4", facts)) == 0
     assert notice_only_average(_COMMERCIO, _request("4")) == 0
     assert notice_only_average(_BARE, _request("4")) == 0
+    metal = load_ccnl("metalmeccanico-confapi")
+    assert not commission_worker(metal, _request("C2", facts))
+    assert notice_only_average(metal, _request("C2", facts)) == 0
+    assert notice_only_average(metal, _request("C2")) == 0

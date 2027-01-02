@@ -234,7 +234,7 @@ def test_the_average_of_the_notice_is_asked_without_blocking() -> None:
     assert issue.capability == "termination_notice"
     assert issue.fact == "notice_average"
     assert issue.status is CalculationStatus.PROVISIONAL
-    assert not issue.blocks
+    assert issue.blocks is False
     assert issue.message == (
         "the indemnity in place of the notice holds no average of the yearly award "
         "and of the continuous daily allowances (a yearly award of 450.00 is 37.50 "
