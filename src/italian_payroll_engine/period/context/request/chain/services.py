@@ -156,14 +156,18 @@ def with_change(
 ) -> MonthChains:
     """Return the chain and the full-time chain of a month split by a promotion.
 
-    The level before is priced with the seniority before the promotion, the
-    earlier one still in force.
+    The level before uses its own service clock, with the earlier
+    promotion (if any) still in force.
 
     Returns:
         Each chain shared between the level before and the level of the run,
         with the chain of each level.
     """
-    before = replace(request, seniority=before_promotion(request.seniority))
+    before = replace(
+        request,
+        level_code=change.from_level,
+        seniority=before_promotion(request.seniority),
+    )
     old = replace(contract, level=contract.ccnl.level_by_code(change.from_level))
     old_chain, _ = base_chain(before, old, worker_category)
     old_full, _ = base_chain(before, old, worker_category, part_time=False)
