@@ -366,7 +366,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier",
+        "tests/knowledge/italian_payroll_engine/working_time/test_wood_stone_premiums_text.py::test_wood_after_forty_four_weekday_hours"
       ],
       "remediation": "174 hourly divisor tested by exact collected test."
     },
@@ -400,7 +402,9 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::test_lapidei_tables_and_seniority"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::test_lapidei_tables_and_seniority",
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_tables_text.py::test_artisan_tables_of_2026_reach_the_payslip[stone-fourth-tranche]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_tables_text.py::test_artisan_tables_of_2026_reach_the_payslip[stone-third-tranche]"
       ],
       "remediation": "EUR 1718.71 then 1762.71, tested for level 5."
     },
@@ -487,7 +491,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_level_d_salary_jan2026"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_level_d_salary_jan2026",
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_tables_text.py::test_artisan_tables_of_2026_reach_the_payslip[wood-third-tranche]"
       ],
       "remediation": "EUR 1639.71 from 1 January 2026; collected loader test verifies this value."
     },
@@ -2074,7 +2079,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::test_lapidei_tables_and_seniority"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::test_lapidei_tables_and_seniority",
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_step_cohorts_text.py::test_new_biennium_uses_post_2025_level_amount[5-lapidei-12.75]"
       ],
       "remediation": "Level 5 new EUR 12.75 and old EUR 7.75 covered by collected test."
     },
@@ -2788,7 +2794,8 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_additional_months"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_additional_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_wood_stone_articles_45_47_text.py::test_confirmed_probation_counts_in_christmas_twelfths"
       ],
       "remediation": "13 total months, one additional monthly wage; explicit collected test."
     },
