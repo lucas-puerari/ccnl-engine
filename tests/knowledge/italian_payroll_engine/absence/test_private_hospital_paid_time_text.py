@@ -134,7 +134,7 @@ def test_an_apprentice_is_paid_for_approved_training_inside_the_shift() -> None:
     )
     contract = Apprentice(
         months_elapsed=2,
-        track="Apprendistato professionalizzante 36 mesi",
+        track="Apprendistato professionalizzante 18 mesi",
         hired_on_unemployment_benefit=False,
     )
     leave = commercio_run(event, ccnl_id=_CCNL, level_code="A", contract_type=contract)

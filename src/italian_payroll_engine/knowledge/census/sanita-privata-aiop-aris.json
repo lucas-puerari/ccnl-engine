@@ -201,9 +201,13 @@
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A2-1389.92-1544.35]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A2-1389.92-1544.35]"
       ],
-      "remediation": "90% after initial period, matches text. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
+      "remediation": "90% after initial period, matches text. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2). For A and A2, apply 90% only until the 12-month training end or the later end declared by the employer."
     },
     {
       "id": "base_salary_components",

@@ -131,6 +131,28 @@
       ]
     },
     {
+      "id": "apprenticeship",
+      "variant": "category_a_duration",
+      "clause": "Art. 23(14)",
+      "text": 0,
+      "page": 29,
+      "quote": "12 mesi per le qualifiche inquadrate nella categoria A;",
+      "requirement_ids": [
+        "apprenticeship_second_stage_90_percent"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "category_a_declared_extension",
+      "clause": "Art. 23(14)",
+      "text": 0,
+      "page": 30,
+      "quote": "Il periodo di apprendistato potrà essere prolungato in caso di malattia, infortunio o altra causa di sospensione involontaria del rapporto superiore a trenta giorni.",
+      "requirement_ids": [
+        "apprenticeship_second_stage_90_percent"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "components",
       "clause": "Art. 50",

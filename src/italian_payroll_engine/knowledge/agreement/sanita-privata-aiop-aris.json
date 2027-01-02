@@ -8938,9 +8938,6 @@
       "name": "Apprendistato professionalizzante 18 mesi",
       "destination_levels": [
         "A",
-        "B",
-        "C",
-        "D",
         "A2"
       ],
       "periods": [
@@ -8954,13 +8951,13 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 12
     },
     {
       "type": "percentage",
       "name": "Apprendistato professionalizzante 24 mesi",
       "destination_levels": [
-        "A",
         "B",
         "C",
         "D",
@@ -8985,7 +8982,6 @@
       "type": "percentage",
       "name": "Apprendistato professionalizzante 36 mesi",
       "destination_levels": [
-        "A",
         "B",
         "C",
         "D",
@@ -9101,7 +9097,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (CCNL 8 October 2020, apprendistato professionalizzante, point 14, p. 31): 85% of the pay of the qualifica da conseguire, then 90%, by the length of the contract: months 1-9 and 10-12 for up to 18 months (the text does not state months 13-18, which keep 90%), 1-12 and 13-24 for up to 24 months, 1-18 and 19-36 for up to 36 months. Three tracks: set Apprentice.track. Apprentices accrue no seniority 'a nessun fine'."
+        "text": "APPRENTICESHIP (Art. 23 points 9, 13 and 14, pp. 29–31): category A lasts 12 months. Pay 85% in months 1–9, 90% in months 10–12, and full pay once the training ends. The legacy track identifier “Apprendistato professionalizzante 18 mesi” is retained for A and A2; it does not set the duration. State Apprentice.training_ends_on for a declared extension for qualifying sickness, injury or involuntary suspension over thirty days. The other tracks keep the 85%/90% steps at 12 and 18 elapsed months. Apprentices accrue no seniority during training."
       },
       {
         "kind": "info",
@@ -9233,7 +9229,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "0a6364e4669489c30699f3d8b62da6185df9fada98bbc8d2f5dd9fef10fb52ed",
+    "source_hash": "e9ffe6f058dcd9f2a3a0438418fac726607e4424e59448238da2f5f45e43c38e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
