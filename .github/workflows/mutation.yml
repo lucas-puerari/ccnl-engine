@@ -31,10 +31,11 @@ env:
   COVERAGE_CORE: sysmon
 
 jobs:
-  # mutmut gives no mutant to a line its tests never run, and its score says
-  # nothing of it: this job names the line and fails.
+  # The unit tests cover every line and branch without the other folders.
+  # mutmut gives no mutant to a line they never run, and its score says nothing
+  # of it: this job names the line and fails.
   mutation-lines:
-    name: Mutation tests run every line
+    name: Unit tests cover everything alone
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -53,12 +54,14 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --group dev
 
-      - name: Run the mutation tests with coverage
+      - name: Run the unit tests alone, every line and branch
         run: >-
           uv run pytest tests/unit -q -n auto --cov=italian_payroll_engine
-          --cov-fail-under=0 --cov-report=json:coverage.json
+          --cov-fail-under=100 --cov-report=term-missing:skip-covered
+          --cov-report=json:coverage.json
 
       - name: Name the lines they never run
+        if: success() || failure()
         run: uv run python scripts/quality/mutation/lines.py coverage.json
 
   # The whole campaign takes longer than the six hours a job may run: the

@@ -32,6 +32,9 @@ Where a test goes depends on what it does, never on why it was written:
 `tests/unit/conftest.py` makes a payroll run fail in `unit/`, so a test in the
 wrong folder does not pass.
 
+The unit tests cover every line and every branch of the package alone; CI fails
+below 100%. The other two folders do not count towards it.
+
 Mutation testing is a measure, not a folder: a campaign changes the code on
 purpose and counts the changes that no unit test notices. Every module must reach
 the minimum score with its unit tests alone: a payslip would say that something
