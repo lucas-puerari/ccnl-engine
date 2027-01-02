@@ -46,7 +46,7 @@ Il confronto usa otto totali. `italian_payroll_engine.results.compare_totals` li
 | `tax` | IRPEF, addizionali, imposta sostitutiva e separata trattenute, meno i rimborsi IRPEF e delle addizionali |
 | `net` | `period_net` |
 | `tfr` | TFR maturato in azienda, nel fondo pensione e nel Fondo Tesoreria |
-| `employer_cost` | `period_employer_cost` |
+| `employer_cost` | `period_employer_cost`, al netto delle indennità anticipate per INPS, INAIL e altri istituti ([costo del datore](../engine/payroll-result.md#employer-cost)) |
 
 ### Importi calcolati se dichiari un fatto { #what-the-engine-computes-on-a-stated-fact }
 
