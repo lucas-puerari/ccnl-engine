@@ -257,7 +257,7 @@ class ContractualFund(FundScope):
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        shared = bool(self.alternative_in or self.group)
+        shared = any((self.alternative_in, self.group))
         element = self.alternative is not None
         yearly, months = self.charged_yearly, self.charged_in_months
         whole_first = self.first_year_whole_from is not None
