@@ -1332,7 +1332,44 @@
           "quote": "AE4 [...] AUMENTO DAL 01-09-2026 95,00 Paga base 1728,95"
         }
       }
-    ]
+    ],
+    "hardship": {
+      "items": [
+        {
+          "code": "lavori_nocivi_pericolosi",
+          "description": "Lavori nocivi e pericolosi dell'art. 73, locali oltre 40 gradi",
+          "rate": "0.10",
+          "tfr_relevant": false
+        }
+      ],
+      "base_allowances": [
+        "CONTINGENZA"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-ipotesi-2026-09-03",
+            "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "published_on": "2026-09-03",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          },
+          "page": "41",
+          "section": "Art. 73 Lavori nocivi e pericolosi",
+          "quote": "limitatamente alle ore di effettivo svolgimento dei [...] una indennità speciale del 10%, calcolata sulla retribuzione base (minimo tabellare più contingenza)"
+        },
+        "transformation": "10% of minimum and contingenza for the hours of the works the article lists (PDF pp. 40-41), and in places above 40 degrees, or 50 in the three summer months for works hot by nature. Out of the TFR: not in the closed list of art. 54.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2026-09-03",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -1648,6 +1685,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -1989,6 +2073,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": null,
@@ -2327,6 +2458,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": null,
@@ -2659,6 +2837,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2988,6 +3213,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -3328,6 +3600,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3665,6 +3984,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3993,6 +4359,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -4333,6 +4746,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4667,6 +5127,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -5007,6 +5514,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5344,6 +5898,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5678,6 +6279,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -6020,6 +6668,53 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -6356,6 +7051,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -6726,6 +7468,53 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T16:00:00Z",
               "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità maneggio di denaro 6% (art. 113)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "137",
+              "section": "Art. 113 Indennità maneggio di denaro",
+              "quote": "ha diritto ad una particolare indennità mensile pari al 6% del minimo contrattuale di stipendio mensile della categoria di appartenenza e della indennità di contingenza."
+            },
+            "transformation": "6% of minimum and contingenza for the impiegato whose main duty is handling money with liability for errors (role maneggio_denaro). In the TFR base: art. 54, PDF p. 98.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
           }
@@ -7256,7 +8045,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "954467107c9108b60145482657ea46cd1a3c41ac7145263dd227e9156023fe70",
+    "source_hash": "0f39d6397344624d64ca99f9a1113a7acaf0a43801cf443c5d29cb98495ea6c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7545,6 +8334,268 @@
           },
           "premium_base": "minimo_e_contingenza",
           "hour_base": "gross_incl_allowances"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_base": "gross_incl_allowances",
+          "hour_base": "gross_incl_allowances",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "33",
+              "section": "Art. 29 Lavoro a tempo parziale",
+              "quote": "saranno compensate con la quota oraria di retribuzione diretta, maggiorata del 20% per comprendervi i riflessi sull'insieme degli istituti indiretti e differiti."
+            },
+            "transformation": "Hours beyond the agreed part time, within 8 a day and 40 a week: the hour of the whole monthly pay and 20%. The 20% covers every indirect and deferred pay: out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA",
+          "description": "Clausole elastiche e flessibili",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento",
+            "elastica_collocazione"
+          ],
+          "premium_base": "gross_incl_allowances",
+          "hour_base": "gross_incl_allowances",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "32",
+              "section": "Art. 29 Lavoro a tempo parziale",
+              "quote": "Le eventuali ore di prestazione derivanti dalla suddetta modifica saranno retribuite con una quota oraria di retribuzione diretta, maggiorata del 20%, omnicomprensiva dei riflessi sull’insieme degli istituti indiretti e differiti."
+            },
+            "transformation": "Hours added or moved by an elastic or flexible clause: 20% on the hour of the whole monthly pay; for hours only moved the 20% alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA_1",
+          "description": "Flessibilità, 1° livello",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.14"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "premium_base": "minimo_e_contingenza",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "25",
+              "section": "Art. 19 Orario normale di lavoro in regime di flessibilità",
+              "quote": "1° livello: sino a 45 ore annuali 2° livello: da 46 a 80 ore annuali 3° livello: da 81 a 96 ore annuali 4° livello: da 97 a 112 ore annuali [...] 1° livello 14 %"
+            },
+            "transformation": "The hours above the normal week that a later rest gives back: the percentage alone, by the hours of the calendar year, as the monthly pay does not change ('percepiranno la retribuzione relativa all'orario contrattuale', PDF p. 26). The article names no base: minimum and contingenza, as art. 27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA_2",
+          "description": "Flessibilità, 2° livello",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "premium_base": "minimo_e_contingenza",
+          "hour_paid": false,
+          "hour_threshold_per_year": "45",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "25",
+              "section": "Art. 19 Orario normale di lavoro in regime di flessibilità",
+              "quote": "1° livello: sino a 45 ore annuali 2° livello: da 46 a 80 ore annuali 3° livello: da 81 a 96 ore annuali 4° livello: da 97 a 112 ore annuali [...] 2° livello 16 %"
+            },
+            "transformation": "The hours above the normal week that a later rest gives back: the percentage alone, by the hours of the calendar year, as the monthly pay does not change ('percepiranno la retribuzione relativa all'orario contrattuale', PDF p. 26). The article names no base: minimum and contingenza, as art. 27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA_3",
+          "description": "Flessibilità, 3° livello",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "premium_base": "minimo_e_contingenza",
+          "hour_paid": false,
+          "hour_threshold_per_year": "80",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "25",
+              "section": "Art. 19 Orario normale di lavoro in regime di flessibilità",
+              "quote": "1° livello: sino a 45 ore annuali 2° livello: da 46 a 80 ore annuali 3° livello: da 81 a 96 ore annuali 4° livello: da 97 a 112 ore annuali [...] 3° livello 18 %"
+            },
+            "transformation": "The hours above the normal week that a later rest gives back: the percentage alone, by the hours of the calendar year, as the monthly pay does not change ('percepiranno la retribuzione relativa all'orario contrattuale', PDF p. 26). The article names no base: minimum and contingenza, as art. 27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA_4",
+          "description": "Flessibilità, 4° livello",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "premium_base": "minimo_e_contingenza",
+          "hour_paid": false,
+          "hour_threshold_per_year": "96",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "25",
+              "section": "Art. 19 Orario normale di lavoro in regime di flessibilità",
+              "quote": "1° livello: sino a 45 ore annuali 2° livello: da 46 a 80 ore annuali 3° livello: da 81 a 96 ore annuali 4° livello: da 97 a 112 ore annuali [...] 4° livello 20 %"
+            },
+            "transformation": "The hours above the normal week that a later rest gives back: the percentage alone, by the hours of the calendar year, as the monthly pay does not change ('percepiranno la retribuzione relativa all'orario contrattuale', PDF p. 26). The article names no base: minimum and contingenza, as art. 27.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -8183,6 +9234,188 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "page": "81",
+            "section": "Art. 32 Ferie",
+            "quote": "per ogni mese di servizio prestato, un dodicesimo del periodo feriale. La frazione di mese superiore ai 15 giorni sarà considerata a questi effetti come mese intero."
+          },
+          "transformation": "A twelfth of the four weeks for each month; a fraction over 15 days is a whole month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2010-05-12",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "64"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "extra_hours": [
+            {
+              "hours": "8",
+              "role": "turni_3x8",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-federlegno-2020",
+                    "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                    "published_on": "2020-10-19",
+                    "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                  },
+                  "page": "27",
+                  "section": "Art. 20 Riduzione dell'orario di lavoro",
+                  "quote": "Per i lavoratori che prestano la loro opera in tre turni avvicendati, in aggiunta [...] 4 ore dal 01.01.2001 4 ore dal 01.01.2002"
+                },
+                "transformation": "Eight more hours a year for the workers on three shifts (role turni_3x8).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T16:00:00Z",
+                  "effective_from": "2002-01-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "27",
+              "section": "Art. 20 Riduzione dell'orario di lavoro",
+              "quote": "l'orario di lavoro su base annua é ridotto di 56 ore complessive. [...] verranno attribuite ulteriori 8 ore di riduzione in ragione d'anno."
+            },
+            "transformation": "56 + 8 = 64 hours a year, the former holiday of 4 November included. The article gives no rule for a part of the year: twelfths, a fraction over 15 days as a whole month, as art. 21 does for the former holidays (declared reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "1994-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "66",
+              "section": "Art. 21 Festività abolite",
+              "quote": "sono concessi a tutti i lavoratori quattro gruppi di 8 ore di permesso individuale retribuito. [...] un dodicesimo dei permessi di cui al primo comma del presente punto per ogni mese intero di anzianità. La frazione di mese superiore a 15 giorni sarà considerata a questo effetto come mese intero."
+            },
+            "transformation": "4 x 8 = 32 hours a year, by twelfths.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "21.75",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "page": "81",
+            "section": "Art. 32 Ferie",
+            "quote": "La risoluzione del rapporto per qualsiasi motivo dà diritto al compenso sostitutivo delle ferie maturate."
+          },
+          "transformation": "The days of leave not taken are paid at the normal pay. The article gives no divisor: 174 hours of a month over 8 hours a day = 21.75 days of a five-day week, as 'cinque giornate vengono considerate equivalenti ad una settimana' (PDF pp. 80-81): declared reading. Permits are in hours, paid at the hour of the agreement.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2010-05-12",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 12,
+        "buckets": [
+          "rol",
+          "ex_festivita"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-industria-2016",
+              "title": "CCNL Legno industria, signed 13 December 2016",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+              "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+            },
+            "page": "13",
+            "section": "Art. 25 Banca ore",
+            "quote": "Al 31 dicembre del suddetto nuovo anno solare, le eventuali ore che risultassero ancora accantonate, verranno retribuite con la retribuzione in atto in quel momento."
+          },
+          "transformation": "Hours not taken in their year go to the hour bank and, if still there on 31 December of the next year, are paid at the pay of that moment. A payment asked by the worker at the end of the first year is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2016-12-13",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -8411,6 +9644,89 @@
             "rate": "0"
           }
         ]
+      },
+      "gender_violence": {
+        "employer_days": 60,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "34",
+            "section": "Art. 33 G",
+            "quote": "hanno diritto ad astenersi dal lavoro per un ulteriore periodo di permesso retribuito della durata di due mesi."
+          },
+          "transformation": "After the three months of the law (D.Lgs. 80/2015 art. 24) two more months paid by the firm, counted as 60 days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2026-09-03",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-federlegno-2020",
+              "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+              "published_on": "2020-10-19",
+              "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+            },
+            "page": "47",
+            "section": "Art. 42 Congedo matrimoniale e Unione civile",
+            "quote": "consecutivi di calendario con decorrenza della normale retribuzione, dedotto quanto corrisposto dall'Istituto assicuratore competente."
+          },
+          "transformation": "16 calendar days at the normal pay, the INPS allowance deducted; also for a civil union.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2020-10-19",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "paternity": {
+        "employer_days": 2,
+        "effective_from": "2026-09-03",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "33",
+            "section": "Art. 33 F Paternità",
+            "quote": "10 giorni di congedo di paternità retribuito, a cui potranno essere aggiunti con le stesse modalità, ulteriori 2 giorni in casi di comprovate ed oggettive circostanze collegate all'evento."
+          },
+          "transformation": "The ten days of the law and two more paid by the firm, when the worker proves the circumstances.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2026-09-03",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -8467,6 +9783,140 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-legno-arredamento-federlegno-travel"
+        }
+      },
+      "by_category": {
+        "operaio": {
+          "daily_share": {
+            "rate": "0.30",
+            "base": "pay",
+            "divisor": "26",
+            "mission_from_hours": "24"
+          },
+          "long_mission_discount": "0.3333333333333333333333333333",
+          "habitual_discount": "0",
+          "outside_municipality_only": false,
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "110",
+              "section": "Art. 71 Trasferimenti, operai",
+              "quote": "speciale indennità di trasferimento nella misura corrispondente a 17/30 di retribuzione base (minimo tabellare e contingenza) se celibe e 34/30 di retribuzione base se con familiari viventi a carico."
+            },
+            "transformation": "A transfer of an operaio with a change of home: 17/30 or, with dependent family, 34/30 of a month of minimum and contingenza. The trasferta of the same record is that of 2026 art. YYY (PDF p. 51), the same for every category. Out of the TFR: not in the closed list of art. 54 (PDF pp. 97-98).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          },
+          "relocation_months": {
+            "alone": "0.5666666666666666666666666667",
+            "family": "1.133333333333333333333333333",
+            "excluded": [
+              "EDR",
+              "IND_FUNZIONE_AD3",
+              "EGR",
+              "MANEGGIO_DENARO",
+              "seniority"
+            ],
+            "superminimi": false,
+            "tfr_base": "none"
+          }
+        },
+        "impiegato": {
+          "daily_share": {
+            "rate": "0.30",
+            "base": "pay",
+            "divisor": "26",
+            "mission_from_hours": "24"
+          },
+          "long_mission_discount": "0.3333333333333333333333333333",
+          "habitual_discount": "0",
+          "outside_municipality_only": false,
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "133",
+              "section": "Art. 106 Trasferimenti, impiegati",
+              "quote": "se capo famiglia, una somma pari ad una mensilità di normale retribuzione, se senza congiunti a carico una somma pari a mezza mensilità di normale retribuzione. Nel caso in cui l’azienda metta a disposizione dell’impiegato nella nuova residenza l’alloggio in condizioni di abitabilità, dette indennità saranno ridotte alla metà."
+            },
+            "transformation": "A transfer of an impiegato or quadro with a change of home: half a month or a month of the normal pay, halved with a lodging of the firm. Intermedi have the same clause (art. 91, PDF p. 123): state the category impiegato for them. The trasferta of the same record is that of 2026 art. YYY (PDF p. 51), the same for every category. Out of the TFR: not in the closed list of art. 54 (PDF pp. 97-98).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          },
+          "relocation_months": {
+            "alone": "0.5",
+            "family": "1",
+            "lodged_share": "0.5",
+            "superminimi": true,
+            "tfr_base": "none"
+          }
+        },
+        "quadro": {
+          "daily_share": {
+            "rate": "0.30",
+            "base": "pay",
+            "divisor": "26",
+            "mission_from_hours": "24"
+          },
+          "long_mission_discount": "0.3333333333333333333333333333",
+          "habitual_discount": "0",
+          "outside_municipality_only": false,
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "133",
+              "section": "Art. 106 Trasferimenti, impiegati",
+              "quote": "se capo famiglia, una somma pari ad una mensilità di normale retribuzione, se senza congiunti a carico una somma pari a mezza mensilità di normale retribuzione. Nel caso in cui l’azienda metta a disposizione dell’impiegato nella nuova residenza l’alloggio in condizioni di abitabilità, dette indennità saranno ridotte alla metà."
+            },
+            "transformation": "A transfer of an impiegato or quadro with a change of home: half a month or a month of the normal pay, halved with a lodging of the firm. Intermedi have the same clause (art. 91, PDF p. 123): state the category impiegato for them. The trasferta of the same record is that of 2026 art. YYY (PDF p. 51), the same for every category. Out of the TFR: not in the closed list of art. 54 (PDF pp. 97-98).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          },
+          "relocation_months": {
+            "alone": "0.5",
+            "family": "1",
+            "lodged_share": "0.5",
+            "superminimi": true,
+            "tfr_base": "none"
+          }
         }
       }
     },
@@ -9321,6 +10771,147 @@
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2027-01-02T16:00:00Z",
           "effective_from": "2021-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "AE1",
+          "AE2",
+          "AE3",
+          "AE4",
+          "AS1",
+          "AC1",
+          "AS2",
+          "AS3",
+          "AC2",
+          "AC3",
+          "AS4",
+          "AC4",
+          "AC5",
+          "AD1",
+          "AD2",
+          "AD3"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "page": "117, 128, 138",
+            "section": "Artt. 79, 98 e 115",
+            "quote": "con la multa fino all’importo di tre quote orarie della retribuzione base; [...] multa non superiore all’importo di tre ore di retribuzione"
+          },
+          "transformation": "At most three hours: of minimum and contingenza for operai (art. 79); the same hours for intermedi and impiegati, whose articles say 'retribuzione' (0.18 euro more at AS1, EDR included): the lower cap is kept for all.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2010-05-12",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "page": "93",
+            "section": "Art. 45 Diritto allo studio, lavoratori studenti",
+            "quote": "per un massimo di 150 ore in un triennio, usufruibili anche in un solo anno"
+          },
+          "transformation": "150 paid hours in three years. The 250 hours for compulsory school are not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2010-05-12",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "damage_instalments": {
+      "monthly_share": "0.10",
+      "normal_pay": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-industria-2010-signed",
+            "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          "page": "96",
+          "section": "Art. 51 Trattenute per risarcimento danni",
+          "quote": "sarà ratealmente trattenuto nella misura massima del 10% della normale retribuzione di ogni periodo di paga."
+        },
+        "transformation": "At most 10% of the normal pay of each month; at the end of the employment the rest is withheld whole.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2010-05-12",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "dismissal_only": true,
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "first_months": 1,
+      "first_months_by_level": {
+        "AC5": 2,
+        "AD1": 2,
+        "AD2": 2,
+        "AD3": 2
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-industria-2010-signed",
+            "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          "page": "131",
+          "section": "Art. 101 Periodo di prova",
+          "quote": "qualora essa sia avvenuta per licenziamento durante i primi due mesi nel caso del Quadro e dell’impiegato di VII e VI categoria o durante il primo mese nel caso dell’impiegato di V , IV e III categoria. [...] In tutti gli altri casi l’azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso"
+        },
+        "transformation": "A dismissal in probation after the first month (two for quadri, AD1, AD2 and AC5, the former categories VII and VI, PDF p. 47) pays to the middle or the end of the month. Impiegati and quadri alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2010-05-12",
           "verification_status": "unverified"
         }
       }

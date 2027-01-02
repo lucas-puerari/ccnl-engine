@@ -41,11 +41,16 @@
         "section": "Art. 32"
       },
       "discriminant": "accrual_and_payout",
-      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/accrual_and_payout per Art. 32 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "src/italian_payroll_engine: ferie_accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "Four weeks, 20 days of a five-day week. DECLARED READING of the day paid at the end: 174 hours over 8, 21.75."
     },
     {
       "id": "annual_leave_apprentice_age",
@@ -71,11 +76,16 @@
         "section": "Art. 32"
       },
       "discriminant": "four_weeks",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for annual_leave_four_weeks; recheck source values."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "src/italian_payroll_engine: ferie_accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "Four weeks, 20 days of a five-day week. DECLARED READING of the day paid at the end: 174 hours over 8, 21.75."
     },
     {
       "id": "annual_leave_illness_hospital_interrupt",
@@ -409,11 +419,14 @@
         "section": "Art. 25"
       },
       "discriminant": "Year-end elected cash-out and mandatory payout of unused hours in following year.",
-      "rule": "ccnl/legno-arredamento-federlegno:banked_hours_settlement",
-      "calculation": "banked_hours_settlement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Year-end elected cash-out and mandatory payout of unused hours in following year. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "src/italian_payroll_engine: permit_deadline",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_the_hour_bank_ends_in_december[11-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_the_hour_bank_ends_in_december[12-paid1]"
+      ],
+      "remediation": "Paid with the December pay of the next year. The part the worker may ask for at the end of the first year, and overtime put in the bank, are not modelled: pay them as hours of their own."
     },
     {
       "id": "base_salary_composition_contingency",
@@ -744,11 +757,14 @@
         "section": "Art. 113"
       },
       "discriminant": "impiegati_6pct",
-      "rule": "ccnl/legno-arredamento-federlegno:cash_handling",
-      "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash_handling/impiegati_6pct per Art. 113 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels",
+      "calculation": "src/italian_payroll_engine: levels",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_cash_handling[impiegato-amount0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_cash_handling[operaio-amount1]"
+      ],
+      "remediation": "State the role maneggio_denaro with the category impiegato."
     },
     {
       "id": "damage_deduction_cap_10pct",
@@ -759,11 +775,14 @@
         "section": "Art. 51"
       },
       "discriminant": "cap_10pct",
-      "rule": "ccnl/legno-arredamento-federlegno:damage_deduction",
-      "calculation": "damage_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement damage_deduction/cap_10pct per Art. 51 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.damage_instalments",
+      "calculation": "src/italian_payroll_engine: damage_instalments",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_damage_by_instalments[employed]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_damage_by_instalments[leaving]"
+      ],
+      "remediation": "State the damage as a withholding with its claim; the consultation is a procedure of the firm."
     },
     {
       "id": "damage_deduction_unreturned_tools",
@@ -774,11 +793,14 @@
         "section": "Art. 52"
       },
       "discriminant": "unreturned_tools",
-      "rule": "ccnl/legno-arredamento-federlegno:damage_deduction",
-      "calculation": "damage_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement damage_deduction/unreturned_tools per Art. 52 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.damage_instalments",
+      "calculation": "src/italian_payroll_engine: damage_instalments",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_damage_by_instalments[employed]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_damage_by_instalments[leaving]"
+      ],
+      "remediation": "State the damage as a withholding with its claim; the consultation is a procedure of the firm."
     },
     {
       "id": "discipline_deduction_impiegati_three_hours",
@@ -789,11 +811,13 @@
         "section": "Art. 115"
       },
       "discriminant": "impiegati_three_hours",
-      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
-      "calculation": "discipline_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement discipline_deduction/impiegati_three_hours per Art. 115 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.fine_caps",
+      "calculation": "src/italian_payroll_engine: fine_caps",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_fine_of_three_hours"
+      ],
+      "remediation": "Three hours of minimum and contingenza for everybody: for impiegati and intermedi the article says 'retribuzione' without 'base', and the lower limit is the more favourable."
     },
     {
       "id": "discipline_deduction_intermedi_three_hours",
@@ -804,11 +828,13 @@
         "section": "Art. 98"
       },
       "discriminant": "intermedi_three_hours",
-      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
-      "calculation": "discipline_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement discipline_deduction/intermedi_three_hours per Art. 98 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.fine_caps",
+      "calculation": "src/italian_payroll_engine: fine_caps",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_fine_of_three_hours"
+      ],
+      "remediation": "Three hours of minimum and contingenza for everybody: for impiegati and intermedi the article says 'retribuzione' without 'base', and the lower limit is the more favourable."
     },
     {
       "id": "discipline_deduction_operai_three_hour_cap",
@@ -819,11 +845,13 @@
         "section": "Art. 79"
       },
       "discriminant": "operai_three_hour_cap",
-      "rule": "ccnl/legno-arredamento-federlegno:discipline_deduction",
-      "calculation": "discipline_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement discipline_deduction/operai_three_hour_cap per Art. 79 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.fine_caps",
+      "calculation": "src/italian_payroll_engine: fine_caps",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_legno_withholding_text.py::test_a_fine_of_three_hours"
+      ],
+      "remediation": "Three hours of minimum and contingenza for everybody: for impiegati and intermedi the article says 'retribuzione' without 'base', and the lower limit is the more favourable."
     },
     {
       "id": "equalisation_element_no_company_agreement_8_eur",
@@ -885,11 +913,16 @@
         "section": "Art. 19"
       },
       "discriminant": "Flexibility 45/80/96/112 h at 14/16/18/20 percent; 12-month recovery.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_flex_hour_tiers_14_16_18",
-      "calculation": "2020_flex_hour_tiers_14_16_18",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Flexibility 45/80/96/112 h at 14/16/18/20 percent; 12-month recovery. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
+      ],
+      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
     },
     {
       "id": "flex_unrecovered_overtime_trueup_2020",
@@ -915,11 +948,16 @@
         "section": "Art. 19 flexibility"
       },
       "discriminant": "Weekly hour banking, overtime only on reaching flexibility ceiling.",
-      "rule": "ccnl/legno-arredamento-federlegno:flexibility_ceiling_before_overtime",
-      "calculation": "flexibility_ceiling_before_overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Weekly hour banking, overtime only on reaching flexibility ceiling. and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
+      ],
+      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
     },
     {
       "id": "flexibility_hour_tiers_2016",
@@ -930,11 +968,16 @@
         "section": "Art. 19"
       },
       "discriminant": "Four annual hour bands 45/80/96/112 at 14/16/18/20%, overtime true-up after unrecouped hours.",
-      "rule": "ccnl/legno-arredamento-federlegno:flexibility_hour_tiers",
-      "calculation": "flexibility_hour_tiers",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Four annual hour bands 45/80/96/112 at 14/16/18/20%, overtime true-up after unrecouped hours. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
+      ],
+      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
     },
     {
       "id": "flexible_hours_annual_80h",
@@ -945,11 +988,16 @@
         "section": "Art. 19"
       },
       "discriminant": "annual_80h",
-      "rule": "ccnl/legno-arredamento-federlegno:flexible_hours",
-      "calculation": "flexible_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement flexible_hours/annual_80h per Art. 19 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
+      ],
+      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
     },
     {
       "id": "flexible_hours_over_45_week_10pct",
@@ -960,11 +1008,16 @@
         "section": "Art. 19"
       },
       "discriminant": "over_45_week_10pct",
-      "rule": "ccnl/legno-arredamento-federlegno:flexible_hours",
-      "calculation": "flexible_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement flexible_hours/over_45_week_10pct per Art. 19 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
+      ],
+      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
     },
     {
       "id": "former_holiday_fourth_november_absorbed",
@@ -975,11 +1028,16 @@
         "section": "Art. 20"
       },
       "discriminant": "fourth_november_absorbed",
-      "rule": "ccnl/legno-arredamento-federlegno:former_holiday",
-      "calculation": "former_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement former_holiday/fourth_november_absorbed per Art. 20 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[0]",
+      "calculation": "src/italian_payroll_engine: permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "56 + 8 hours, the former holiday of 4 November inside them. DECLARED READING of the twelfths, as art. 21 says for the former holidays."
     },
     {
       "id": "function_allowance_quadri_50000_lire",
@@ -1042,11 +1100,13 @@
         "section": "Art. 73"
       },
       "discriminant": "eligible_tasks_revised",
-      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
-      "calculation": "hazardous_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hazardous_work/eligible_tasks_revised per Art. 73 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hardship",
+      "calculation": "src/italian_payroll_engine: hardship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_unhealthy_work"
+      ],
+      "remediation": "State the hours of the works the article lists."
     },
     {
       "id": "hazardous_work_intermedi_8pct",
@@ -1061,7 +1121,7 @@
       "calculation": "hazardous_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement hazardous_work/intermedi_8pct per Art. 90 and collect a variant-specific pytest node."
+      "remediation": "2010 art. 90 (PDF p. 123): 8% for the intermedi. The engine has no category for them and one rate for the work: for an intermedio state the hours times 0.8. Engine work: a hardship rate by category."
     },
     {
       "id": "hazardous_work_operai_10pct",
@@ -1072,11 +1132,13 @@
         "section": "Art. 73"
       },
       "discriminant": "operai_10pct",
-      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
-      "calculation": "hazardous_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hazardous_work/operai_10pct per Art. 73 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hardship",
+      "calculation": "src/italian_payroll_engine: hardship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_unhealthy_work"
+      ],
+      "remediation": "State the hours of the works the article lists."
     },
     {
       "id": "hazardous_work_operai_10pct_2026",
@@ -1087,11 +1149,13 @@
         "section": "Art. 73"
       },
       "discriminant": "operai_10pct_2026",
-      "rule": "ccnl/legno-arredamento-federlegno:hazardous_work",
-      "calculation": "hazardous_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hazardous_work/operai_10pct_2026 per Art. 73 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hardship",
+      "calculation": "src/italian_payroll_engine: hardship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_unhealthy_work"
+      ],
+      "remediation": "State the hours of the works the article lists."
     },
     {
       "id": "health_fund_altea_2026_15_eur_2027_18_eur",
@@ -1279,11 +1343,13 @@
         "section": "Art. 42"
       },
       "discriminant": "Sixteen calendar days of normal pay less insurer amount for marriage or civil union.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_marriage_civil_union_16_calendar",
-      "calculation": "2020_marriage_civil_union_16_calendar",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sixteen calendar days of normal pay less insurer amount for marriage or civil union. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/italian_payroll_engine: marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_a_marriage_keeps_the_whole_pay"
+      ],
+      "remediation": "The days beyond those INPS pays stay inside the pay of the month. The caller counts the 16 calendar days."
     },
     {
       "id": "marriage_leave_16_days",
@@ -1294,11 +1360,13 @@
         "section": "Art. 42"
       },
       "discriminant": "days_16",
-      "rule": "ccnl/legno-arredamento-federlegno:marriage_leave",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement marriage_leave/16_days per Art. 42 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/italian_payroll_engine: marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_a_marriage_keeps_the_whole_pay"
+      ],
+      "remediation": "The days beyond those INPS pays stay inside the pay of the month. The caller counts the 16 calendar days."
     },
     {
       "id": "maternity_obligatory_net_full",
@@ -1723,11 +1791,14 @@
         "section": "Art. 33"
       },
       "discriminant": "father_birth_day",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_parental_leave",
-      "calculation": "paid_parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_parental_leave/father_birth_day per Art. 33 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.paternity",
+      "calculation": "src/italian_payroll_engine: paternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[0-0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[2-179.49]"
+      ],
+      "remediation": "Ten days of the law (D.Lgs. 151/2001 art. 27-bis), which took the place of the 7 days of 2020 and of the day of 2010, and two of the firm from 3 September 2026 when the worker proves the circumstances."
     },
     {
       "id": "paid_parental_leave_prenatal_visits",
@@ -1783,11 +1854,16 @@
         "section": "Art. 21"
       },
       "discriminant": "former_holidays_32h",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
-      "calculation": "paid_rest",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_rest/former_holidays_32h per Art. 21 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[1]",
+      "calculation": "src/italian_payroll_engine: permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "Four groups of 8 hours."
     },
     {
       "id": "paid_rest_former_holidays_prorata",
@@ -1798,11 +1874,16 @@
         "section": "Art. 21"
       },
       "discriminant": "former_holidays_prorata",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
-      "calculation": "paid_rest",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_rest/former_holidays_prorata per Art. 21 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[1]",
+      "calculation": "src/italian_payroll_engine: permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "Four groups of 8 hours."
     },
     {
       "id": "paid_rest_rol_64h",
@@ -1813,11 +1894,16 @@
         "section": "Art. 20"
       },
       "discriminant": "rol_64h",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
-      "calculation": "paid_rest",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_rest/rol_64h per Art. 20 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[0]",
+      "calculation": "src/italian_payroll_engine: permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_eleven_days_are_no_month",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[from-the-10th]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[one-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "56 + 8 hours, the former holiday of 4 November inside them. DECLARED READING of the twelfths, as art. 21 says for the former holidays."
     },
     {
       "id": "paid_rest_three_shifts_extra_8h",
@@ -1828,11 +1914,13 @@
         "section": "Art. 28"
       },
       "discriminant": "three_shifts_extra_8h",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_rest",
-      "calculation": "paid_rest",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_rest/three_shifts_extra_8h per Art. 28 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[0].extra_hours[0]",
+      "calculation": "src/italian_payroll_engine: extra_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "State the role turni_3x8 for the worker on three shifts."
     },
     {
       "id": "paid_study_leave_150h_or_250h",
@@ -1843,11 +1931,13 @@
         "section": "Art. 45"
       },
       "discriminant": "150h_or_250h",
-      "rule": "ccnl/legno-arredamento-federlegno:paid_study_leave",
-      "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_study_leave/150h_or_250h per Art. 45 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.study_permits.right_to_study",
+      "calculation": "src/italian_payroll_engine: right_to_study",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_150_hours_of_study"
+      ],
+      "remediation": "150 hours in three years. The 250 hours of compulsory school courses are not told apart: state no more than 150, or the rest as paid hours."
     },
     {
       "id": "paid_training_apprentice_120h_or_80h",
@@ -1933,11 +2023,14 @@
         "section": "Art. 29"
       },
       "discriminant": "elastic_20pct",
-      "rule": "ccnl/legno-arredamento-federlegno:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_20pct per Art. 29 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[elastica_aumento-62.26]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[elastica_collocazione-10.38]"
+      ],
+      "remediation": "Hours added take the hour and 20%; hours only moved the 20% alone."
     },
     {
       "id": "part_time_pro_rata",
@@ -1963,11 +2056,13 @@
         "section": "Art. 29"
       },
       "discriminant": "supplemental_20pct",
-      "rule": "ccnl/legno-arredamento-federlegno:part_time",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/supplemental_20pct per Art. 29 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[supplementare-62.26]"
+      ],
+      "remediation": "20% on the hour of the whole pay, out of the TFR because it covers the deferred pay."
     },
     {
       "id": "parttime_elastic_20pct_2020",
@@ -1978,11 +2073,14 @@
         "section": "Art. 29"
       },
       "discriminant": "Extra flexible hours direct hourly pay plus 20%, or credit hours and pay only 20%.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_parttime_elastic",
-      "calculation": "2020_parttime_elastic",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Extra flexible hours direct hourly pay plus 20%, or credit hours and pay only 20%. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[elastica_aumento-62.26]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[elastica_collocazione-10.38]"
+      ],
+      "remediation": "Hours added take the hour and 20%; hours only moved the 20% alone."
     },
     {
       "id": "parttime_supplementary_20pct_2020",
@@ -1993,11 +2091,13 @@
         "section": "Art. 29"
       },
       "discriminant": "Supplementary hours below 40 weekly/8 daily direct hourly pay plus 20%; alternative hour bank.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_parttime_supplementary",
-      "calculation": "2020_parttime_supplementary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Supplementary hours below 40 weekly/8 daily direct hourly pay plus 20%; alternative hour bank. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime_bands",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_part_time_hours[supplementare-62.26]"
+      ],
+      "remediation": "20% on the hour of the whole pay, out of the TFR because it covers the deferred pay."
     },
     {
       "id": "paternity_7_plus_2_days_2020",
@@ -2008,11 +2108,14 @@
         "section": "Art. 33"
       },
       "discriminant": "Seven paid days after birth/adoption plus two for documented exceptional circumstances.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_paternity_7_plus_2",
-      "calculation": "2020_paternity_7_plus_2",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Seven paid days after birth/adoption plus two for documented exceptional circumstances. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.paternity",
+      "calculation": "src/italian_payroll_engine: paternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[0-0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[2-179.49]"
+      ],
+      "remediation": "Ten days of the law (D.Lgs. 151/2001 art. 27-bis), which took the place of the 7 days of 2020 and of the day of 2010, and two of the firm from 3 September 2026 when the worker proves the circumstances."
     },
     {
       "id": "paternity_leave_ten_days_plus_two",
@@ -2023,11 +2126,14 @@
         "section": "Art. 33"
       },
       "discriminant": "ten_days_plus_two",
-      "rule": "ccnl/legno-arredamento-federlegno:paternity_leave",
-      "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paternity_leave/ten_days_plus_two per Art. 33 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.paternity",
+      "calculation": "src/italian_payroll_engine: paternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[0-0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[2-179.49]"
+      ],
+      "remediation": "Ten days of the law (D.Lgs. 151/2001 art. 27-bis), which took the place of the 7 days of 2020 and of the day of 2010, and two of the firm from 3 September 2026 when the worker proves the circumstances."
     },
     {
       "id": "pension_fund_arco_1_30pct",
@@ -2181,11 +2287,16 @@
         "section": "Art. 101"
       },
       "discriminant": "impiegati_termination_partial_month",
-      "rule": "ccnl/legno-arredamento-federlegno:probation_pay",
-      "calculation": "probation_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement probation_pay/impiegati_termination_partial_month per Art. 101 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.probation_exit",
+      "calculation": "src/italian_payroll_engine: probation_exit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_an_exit_in_probation[dismissed]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_an_exit_in_probation[operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_an_exit_in_probation[resigned]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_cash_and_probation_text.py::test_an_exit_in_probation[second-month]"
+      ],
+      "remediation": "A dismissal past the first month, or the second for AC5, AD1, AD2 and AD3 (former categories VI and VII)."
     },
     {
       "id": "result_bonus_excluded_tfr_2016",
@@ -2241,11 +2352,13 @@
         "section": "Art. 20"
       },
       "discriminant": "Annual 56+8 hours paid reductions, additional 8 for three shifts.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_rol_64_hours_plus",
-      "calculation": "2020_rol_64_hours_plus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Annual 56+8 hours paid reductions, additional 8 for three shifts. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permits[0].extra_hours[0]",
+      "calculation": "src/italian_payroll_engine: extra_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_twelfths_paid_at_the_end[three-shifts]"
+      ],
+      "remediation": "State the role turni_3x8 for the worker on three shifts."
     },
     {
       "id": "rsu_paid_leave_hour_pool_2020",
@@ -3438,11 +3551,14 @@
         "section": "Art. 25"
       },
       "discriminant": "cashout",
-      "rule": "ccnl/legno-arredamento-federlegno:time_bank",
-      "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement time_bank/cashout per Art. 25 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "src/italian_payroll_engine: permit_deadline",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_the_hour_bank_ends_in_december[11-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_legno_permits_text.py::test_the_hour_bank_ends_in_december[12-paid1]"
+      ],
+      "remediation": "Paid with the December pay of the next year. The part the worker may ask for at the end of the first year, and overtime put in the bank, are not modelled: pay them as hours of their own."
     },
     {
       "id": "tool_allowance_personally_owned_tools",
@@ -3468,11 +3584,15 @@
         "section": "Art. 106"
       },
       "discriminant": "impiegati_full_or_half",
-      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
-      "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement transfer_allowance/impiegati_full_or_half per Art. 106 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance.by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: impiegato",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+      ],
+      "remediation": "State the category. 'mensilità di normale retribuzione' holds the merit increases and no 13th month. Quadri as impiegati."
     },
     {
       "id": "transfer_allowance_intermedi_family_or_single",
@@ -3483,11 +3603,15 @@
         "section": "Art. 91"
       },
       "discriminant": "intermedi_family_or_single",
-      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
-      "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement transfer_allowance/intermedi_family_or_single per Art. 91 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance.by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: impiegato",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+      ],
+      "remediation": "The clause of the intermedi is word for word that of the impiegati: the engine has no category for them, state impiegato for the transfer."
     },
     {
       "id": "transfer_allowance_intermedi_housing_half",
@@ -3498,11 +3622,15 @@
         "section": "Art. 91"
       },
       "discriminant": "intermedi_housing_half",
-      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
-      "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement transfer_allowance/intermedi_housing_half per Art. 91 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance.by_category.impiegato",
+      "calculation": "src/italian_payroll_engine: impiegato",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+      ],
+      "remediation": "The clause of the intermedi is word for word that of the impiegati: the engine has no category for them, state impiegato for the transfer."
     },
     {
       "id": "transfer_allowance_operai_17_34_thirtieth",
@@ -3513,11 +3641,14 @@
         "section": "Art. 71"
       },
       "discriminant": "operai_17_34_thirtieth",
-      "rule": "ccnl/legno-arredamento-federlegno:transfer_allowance",
-      "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement transfer_allowance/operai_17_34_thirtieth per Art. 71 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.travel_allowance.by_category.operaio",
+      "calculation": "src/italian_payroll_engine: operaio",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[operaio-alone]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[operaio-family]"
+      ],
+      "remediation": "State the category: the allowance depends on it. The rent the firm repays for at most three months is a cost the firm states."
     },
     {
       "id": "transfer_allowance_operai_travel",
@@ -3657,7 +3788,7 @@
     {
       "id": "una_tantum_2023_600_eur",
       "institute": "una_tantum",
-      "variant": "2023_600_eur",
+      "variant": "eur_600_in_2023",
       "source": {
         "document_id": "federlegno-ipotesi-rinnovo-ccnl-2023-06-20",
         "section": "Trattamento economico"
@@ -3845,11 +3976,14 @@
         "section": "Art. 33"
       },
       "discriminant": "extra_two_months_paid",
-      "rule": "ccnl/legno-arredamento-federlegno:violence_leave",
-      "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement violence_leave/extra_two_months_paid per Art. 33 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/italian_payroll_engine: gender_violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_the_two_months_end",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_months_after_violence"
+      ],
+      "remediation": "Two months count as 60 days. Before 3 September 2026 the three months of the law alone: no run of an earlier month tells them apart, state only the days of the law."
     },
     {
       "id": "violence_leave_statutory_three_months",
@@ -3860,11 +3994,14 @@
         "section": "Art. 33"
       },
       "discriminant": "statutory_three_months",
-      "rule": "ccnl/legno-arredamento-federlegno:violence_leave",
-      "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement violence_leave/statutory_three_months per Art. 33 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.gender_violence",
+      "calculation": "src/italian_payroll_engine: gender_violence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_the_two_months_end",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_months_after_violence"
+      ],
+      "remediation": "Two months count as 60 days. Before 3 September 2026 the three months of the law alone: no run of an earlier month tells them apart, state only the days of the law."
     },
     {
       "id": "wage_increase_25_sep_and_jan_2020",

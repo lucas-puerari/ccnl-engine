@@ -13,6 +13,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,
@@ -44,6 +45,7 @@ def month(
     second_level: bool | None = True,
     category: WorkerCategory | None = WorkerCategory.OPERAIO,
     employment: dict[str, Any] | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``when`` (year, month) for a worker of ``level``.
 
@@ -71,6 +73,7 @@ def month(
             employment=Employment(ccnl_id=LEGNO, level_code=level, **facts),
             employer=replace(employer, second_level_premium=second_level),
             facts=PeriodFacts(events=events),
+            opening_state=opening or PeriodState.zero(),
         )
     )
 
