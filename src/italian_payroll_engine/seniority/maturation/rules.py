@@ -33,15 +33,14 @@ def step_service_date(
     """Find the last maturation date that can be paid in the pay month.
 
     Returns:
-        The first day for the usual clock, the strict cutoff for the legacy
-        remaining-days clause, or the end of the month (limited by the end
-        of employment) for a same-month rule.
+        The first day for the usual clock. For a remaining-days or same-month
+        rule, the calendar cutoff, no later than the last day of employment.
     """
     if timing == "next_month":
         return pay.replace(day=1)
     last = monthrange(pay.year, pay.month)[1]
     if isinstance(timing, int):
-        return pay.replace(day=max(1, last - timing - 1))
+        last = max(1, last - timing - 1)
     cutoff = pay.replace(day=last)
     return cutoff if ended_on is None else min(cutoff, ended_on)
 

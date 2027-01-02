@@ -208,6 +208,19 @@ def test_a_month_completed_by_mid_month_counts(
     assert _clocks(_abi(step_start=timing), request) == (ordinary, months)
 
 
+@pytest.mark.parametrize(("last_day", "months"), [(9, 23), (10, 24)])
+def test_remaining_days_clock_cannot_count_past_employment(
+    last_day: int, months: int
+) -> None:
+    """Both legacy references use 23 months before March 10 and 24 on it."""
+    start = date(2024, 3, 10)
+    request = replace(
+        _request(_fact(0, start)),
+        employment_period=EmploymentPeriod(start, date(2026, 3, last_day)),
+    )
+    assert _clocks(_abi(step_start=StepStart(default=15)), request) == (months, months)
+
+
 @pytest.mark.parametrize(
     ("category", "end", "steps"),
     [

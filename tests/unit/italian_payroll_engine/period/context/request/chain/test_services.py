@@ -365,6 +365,40 @@ def test_qd4_inherits_the_qd3_clock_in_a_split_month() -> None:
     assert (before.seniority, after.seniority) == (Decimal("109.61"),) * 2
 
 
+def test_each_portiere_profile_counts_service_from_its_own_floor() -> None:
+    """Art. 129: A5 counts from hire in 1995; A6 only from December 2003."""
+    hired = date(1995, 1, 1)
+    ctx = _context(
+        "portieri-fabbricati-confedilizia",
+        "A6",
+        employment_period=EmploymentPeriod(hired),
+        seniority=_seniority(
+            0, as_of=hired, promotion=SeniorityPromotion(date(2026, 3, 16), "A5")
+        ),
+    )
+    (_, before), (_, after) = ctx.month_chains.stretches
+    assert (before.seniority, after.seniority) == (Decimal("95.50"), Decimal("70.00"))
+    assert tuple(c.seniority for c in ctx.month_chains.full_stretches) == (
+        Decimal("95.50"),
+        Decimal("70.00"),
+    )
+
+
+def test_the_old_fipe_chain_does_not_apply_the_current_promotion() -> None:
+    """The March 10 anniversary earns no second payable step on level 5 in March."""
+    hired = date(2018, 3, 10)
+    ctx = _context(
+        "pubblici-esercizi-fipe-angem",
+        "4",
+        employment_period=EmploymentPeriod(hired),
+        seniority=_seniority(
+            0, as_of=hired, promotion=SeniorityPromotion(date(2026, 3, 16), "5")
+        ),
+    )
+    (_, before), _ = ctx.month_chains.stretches
+    assert before.seniority == Decimal("32.54")
+
+
 def test_the_ratei_of_a_capped_apprentice_are_paid_at_the_capped_pay() -> None:
     """Pulizia artigianato art. 58: the net cap holds on the leaver's ratei."""
     ctx = _context(
