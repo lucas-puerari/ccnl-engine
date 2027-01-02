@@ -305,6 +305,7 @@ def test_school_cia_requires_an_annual_or_through_june_appointment(
         assert issue.code == "fixed_term_appointment_allowance"
         assert issue.source is not None
         assert issue.source.source_document.document_id == "ccnl-ir-2025-2027"
+        assert "state the role (school_annual_or_june_appointment)" in issue.message
 
 
 def test_pieceworker_notice_needs_an_agreement_work_rule() -> None:
