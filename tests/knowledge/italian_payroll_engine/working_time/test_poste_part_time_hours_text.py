@@ -20,7 +20,12 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import OvertimeEvent, StandbyEvent
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    StandbyEvent,
+    StandbyKind,
+)
 from italian_payroll_engine.inputs import WeeklyHours
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
@@ -47,7 +52,7 @@ def test_ten_hours_of_a_part_time_worker(
     event = OvertimeEvent(
         _DAY,
         Decimal(10),
-        kind=kind,
+        kind=OvertimeKind(kind),
         weekly_hours_before=Decimal(18) if kind == "supplementare" else None,
     )
     result = run(
@@ -73,7 +78,7 @@ def test_ten_hours_of_a_part_time_worker(
 )
 def test_hours_of_a_full_time_worker(kind: str, hours: int, paid: str) -> None:
     """Art. 30 III: 10% in a long week; arts. 31 V and 33: a call of an hour."""
-    event = OvertimeEvent(_DAY, Decimal(hours), kind=kind)
+    event = OvertimeEvent(_DAY, Decimal(hours), kind=OvertimeKind(kind))
     result = run(
         "regular", 9, ccnl=_AGREEMENT, events=(event,), employment={"level_code": "C"}
     )
@@ -91,7 +96,9 @@ def test_hours_of_a_full_time_worker(kind: str, hours: int, paid: str) -> None:
 )
 def test_the_days_on_call(kind: str, day: date, quantity: int, paid: str) -> None:
     """Art. 33 IV: 2 x 15.49, 20.66, and 5 x 15.49 + 20.66 for six days."""
-    event = StandbyEvent(event_date=day, kind=kind, quantity=Decimal(quantity))
+    event = StandbyEvent(
+        event_date=day, kind=StandbyKind(kind), quantity=Decimal(quantity)
+    )
     result = run(
         "regular", 9, ccnl=_AGREEMENT, events=(event,), employment={"level_code": "C"}
     )

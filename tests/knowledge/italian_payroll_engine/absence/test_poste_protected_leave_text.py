@@ -32,6 +32,7 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     SicknessEpisode,
     StudyPermitEvent,
+    StudyPermitKind,
 )
 from italian_payroll_engine.inputs import (
     Apprentice,
@@ -84,7 +85,7 @@ def test_the_hours_of_study() -> None:
     def _paid(before: int) -> Decimal:
         hours = StudyPermitEvent(
             event_date=_FIRST,
-            kind="right_to_study",
+            kind=StudyPermitKind.RIGHT_TO_STUDY,
             hours=Decimal(7),
             hours_taken_before=Decimal(before),
         )
