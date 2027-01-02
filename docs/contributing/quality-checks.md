@@ -40,7 +40,7 @@ La CI richiede il 93% di mutazioni per ogni modulo con una modifica possibile, s
 
 ### Cedolini osservati
 
-Le schede in `tests/knowledge/italian_payroll_engine/period/observed_payslip/` sono:
+Le schede in `tests/knowledge/italian_payroll_engine/period/observed_payslip/` distinguono:
 
 - `full`: non ha fatti ignoti e confronta tutti i risultati completi salvo quelli dichiarati fuori perimetro;
 - `partial`: indica `unknown_inputs` e le voci in `affects`, che restano fuori dal confronto;
