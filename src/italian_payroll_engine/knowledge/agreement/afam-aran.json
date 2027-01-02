@@ -4618,10 +4618,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T16:30:00Z",
+            "extraction_timestamp": "2027-01-02T15:20:00Z",
             "verification_status": "unverified"
           },
-          "transformation": "For qualifying paid sickness, injury and paid maternity, carry the employer-confirmed ordinary employee and employer cash shares from the calendar month before the absence began. Exclude fees and unrelated compulsory contributions. Do not recalculate with current gross or change the notional TFR destination; borderline and split periods use confirmed fund treatment. AFAM takes the contributions of this agreement: CCNL 16 February 2005 art. 60, PDF p. 51; the fund sheet of 28 October 2026, p. 1, names the AFAM employees."
+          "transformation": "For qualifying paid sickness, injury and paid maternity, carry the employer-confirmed ordinary employee and employer cash shares from the calendar month before the absence began. Exclude fees and unrelated compulsory contributions. Do not recalculate with current gross or change the notional TFR destination; borderline and split periods use confirmed fund treatment. AFAM pays the amounts of arts. 11 and 16 of this agreement: CCNL 16 February 2005 art. 60(3), PDF p. 51."
         },
         "cash_suspension": {
           "status": "derived",
@@ -4641,10 +4641,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T16:30:00Z",
+            "extraction_timestamp": "2027-01-02T15:20:00Z",
             "verification_status": "unverified"
           },
-          "transformation": "Stop both voluntary cash shares without ending membership for a confirmed effective election or an unpaid suspension under Art. 13(3). Statute Art. 8(7), physical p. 6, preserves the TFR destination and allows resumption. The caller supplies the effective collection status and the unpaid dates where applicable; no filing deadline or split period is inferred. AFAM takes the contributions of this agreement: CCNL 16 February 2005 art. 60, PDF p. 51; the fund sheet of 28 October 2026, p. 1, names the AFAM employees."
+          "transformation": "Stop both voluntary cash shares without ending membership for a confirmed effective election or an unpaid suspension under Art. 13(3). Statute Art. 8(7), physical p. 6, preserves the TFR destination and allows resumption. The caller supplies the effective collection status and the unpaid dates where applicable; no filing deadline or split period is inferred. It binds the AFAM staff as members of the fund (fund sheet of 28 October 2026, p. 1); CCNL 16 February 2005 art. 60(3), PDF p. 51, refers only to arts. 11 and 16."
         }
       }
     ],
@@ -6521,7 +6521,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "8003d7d52f12f1670493fbedd9c66e3230d0358b76b82dc923320a12374a3638",
+    "source_hash": "1609404ec18fd4feab1a457cf2c70c88c6fbd90ea8c6b3ad54c71f18a19673b3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6718,7 +6718,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "extraction_timestamp": "2027-01-02T14:47:00Z",
             "verification_status": "unverified"
           },
           "transformation": "The days of leave left at the end of the employment are paid on the normal pay of art. 9 c. 1, overtime and pay tied to actual work left out. The employer states the eligibility: leave not taken for service needs, or a teacher leaving in the probation, whose days are due in any case (CCNL 4 August 2010 art. 10 c. 6, PDF p. 7). DECLARED READING: no AFAM text divides the month for a day of leave; the by-30 day of the absences (work_rules.absence_rules.daily_divisor_method) is used, as in the school, university and research sections. The four rest days of c. 6 are not paid."
@@ -7748,7 +7748,7 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2027-01-02T15:00:00Z",
+        "extraction_timestamp": "2027-01-02T14:47:00Z",
         "verification_status": "unverified"
       },
       "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."

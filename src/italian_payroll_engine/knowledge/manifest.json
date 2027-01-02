@@ -48,7 +48,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/afam-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "8003d7d52f12f1670493fbedd9c66e3230d0358b76b82dc923320a12374a3638",
+      "source_hash": "1609404ec18fd4feab1a457cf2c70c88c6fbd90ea8c6b3ad54c71f18a19673b3",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/afam-aran.json.gz"
@@ -864,7 +864,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/enti-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "31441ebf37de68fa338e4d27f2645b5bb13825f955f890430e6cb26602ec2cca",
+      "source_hash": "306ea226e7ec08ea3df58fc3641df869207ff464ce4be18f03f0464d702b8d54",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/enti-ricerca-aran.json.gz"
@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f7bdf0bf9f443d1eb952f0dd1cd586e46d7d40ab6f38de17936bedcfd064879f",
+      "source_hash": "955658904cb91ce09247286a6aab87fee8be3dd4acd3816d23fa748ff07fed6d",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-aran.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-tecnologi-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ba9bb4cf0c197add3911ed28a90a74b61eb9956d6bf818cb6b5b251229983a54",
+      "source_hash": "8951abca33a9efeb6db85cae2fe0004bc3a524eb926419778e90e55cf6b6c32b",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/universita-tecnologi-aran.json.gz"
@@ -2458,7 +2458,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "35543d0065fc3babb2420113d4969129b682d7c6e63bff81685c9672a8d16b00",
+      "source_hash": "aafe4f08d991d3635712697e7e1d6a6a93ef56a5a17f4d5d813376da172593e2",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/afam-aran.json.gz",

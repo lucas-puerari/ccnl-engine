@@ -97,7 +97,9 @@ def test_espero_counts_the_thirteenth_settled_with_the_last_pay(
 def test_espero_shares_in_illness_and_while_suspended(
     event: str | None, suspended: bool, carried: str | None, each: str
 ) -> None:
-    """2001 accord, which 2005 art. 60 p. 51 applies: arts. 11(3), 13(3), 14(3).
+    """2001 accord arts. 11(3), 13(3), 14(3): AFAM staff are members of the fund.
+
+    2005 art. 60 c. 3 p. 51 takes its amounts from arts. 11 and 16.
 
     A teacher pays 1% of 2,523.41 + 231.28 RPD = 27.55 in February.
 

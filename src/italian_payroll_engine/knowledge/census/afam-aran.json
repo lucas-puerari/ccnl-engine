@@ -66,6 +66,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[five-days]",
         "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[refused]",
         "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[service-needs]",
         "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[unknown]"

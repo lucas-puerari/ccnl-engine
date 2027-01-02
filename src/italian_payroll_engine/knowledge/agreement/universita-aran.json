@@ -1743,7 +1743,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "f7bdf0bf9f443d1eb952f0dd1cd586e46d7d40ab6f38de17936bedcfd064879f",
+    "source_hash": "955658904cb91ce09247286a6aab87fee8be3dd4acd3816d23fa748ff07fed6d",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -3367,7 +3367,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "extraction_timestamp": "2027-01-02T14:47:00Z",
             "verification_status": "unverified"
           },
           "transformation": "Reimburse the documented travel back to the office and back to the place of the holiday, and the approved costs of the leave not used, in full, with the exempt portion the employer states. The clause also names a mission allowance for the travel time: it has no rate and L. 266/2005 art. 1 c. 213 suppressed the analogous allowances of the collective agreements."
@@ -3392,7 +3392,7 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2027-01-02T15:00:00Z",
+        "extraction_timestamp": "2027-01-02T14:47:00Z",
         "verification_status": "unverified"
       },
       "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."
