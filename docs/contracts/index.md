@@ -30,7 +30,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | I100 | 531.762 | dicembre&nbsp;2024 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | C030 | 513.858 | novembre&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | C018 | 383.068 | giugno&nbsp;2026 | 185 su 185 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | S105 | 382.820 | ottobre&nbsp;2026 | 109 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | S105 | 382.820 | ottobre&nbsp;2026 | 155 su 169 | 📝&nbsp;Bozza |
 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | T151 | 370.134 | gennaio&nbsp;2024 | 117 su 117 | 🤖&nbsp;AI |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | K511 | 368.373 | giugno&nbsp;2021 | 78 su 81 | 📝&nbsp;Bozza |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | K511 | 368.373 | giugno&nbsp;2025 | 78 su 78 | 🤖&nbsp;AI |

@@ -15,6 +15,7 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     HolidayWorkEvent,
     OvertimeEvent,
@@ -200,3 +201,37 @@ def test_electoral_overtime_of_a_position_holder() -> None:
     )
     paid = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
     assert sum(paid) == Decimal("175.06")
+
+
+def test_overtime_hour_of_a_worker_with_a_differential() -> None:
+    """Art. 74(2)(b), p. 94: the salary includes the differential.
+
+    (2,019.63 + 57.69) x 13/12/156 = 14.4258, x 1.15 x 10 = 165.90.
+    """
+    result = commercio_run(
+        OvertimeEvent(
+            _MARCH,
+            hours=Decimal(10),
+            kind=OvertimeKind.WEEKDAY,
+            hourly_rate=Decimal("14.4258"),
+        ),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        individual_elements=(IndividualElement("differenziale", Decimal("57.69")),),
+    )
+    paid = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
+    assert sum(paid) == Decimal("165.90")
+
+
+def test_overtime_asks_for_the_hour_of_a_worker_with_personal_pay() -> None:
+    """Art. 74(2)(b), p. 94: a differential is in the hour, the RIA is not.
+
+    The engine does not tell them apart, so it does not guess the hour.
+    """
+    with pytest.raises(MissingRuleError, match="hourly_rate"):
+        commercio_run(
+            OvertimeEvent(_MARCH, hours=Decimal(10), kind=OvertimeKind.WEEKDAY),
+            ccnl_id="funzioni-locali-aran",
+            level_code="ISTRUTTORI",
+            individual_elements=(IndividualElement("ria", Decimal(40)),),
+        )

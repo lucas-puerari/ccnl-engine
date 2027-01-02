@@ -11,11 +11,11 @@
         "section": "Art. 28(18)"
       },
       "discriminant": "cashout_basis",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/cashout_basis identified (checked Art. 28(18)).",
+      "rule": "Not computed. Art. 28(18), PDF p. 41, prices a day on Art. 74(2)(c) of 2019-2021 over 26: tabellare, differentials, RIA, position pay and continuing personal items, without the compartment allowance. March 2026 Istruttore: 2,019.63/26 = 77.68.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Price eligible residual days by vintage at one twenty-sixth of individual monthly pay, excluding the separate compartment allowance."
+      "remediation": "Engine: an exclusion list by allowance code in the leave termination basis, which takes the whole fixed pay (78.91 a day), and the pay of the year in which the days were not used, by balance year."
     },
     {
       "id": "annual_leave_donated",
@@ -166,11 +166,11 @@
         "section": "Art. 30(1-bis)"
       },
       "discriminant": "prior_allowance_3_euro",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/prior_allowance_3_euro identified (checked Art. 30(1-bis)).",
+      "rule": "Not computed. 2025-2027 Art. 30(1-bis), PDF p. 38, from 1 January 2027: shift, external service and working conditions pay of the calendar year before, over 12 and over 26, for each day of ferie, only if at least EUR 3.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "From January 2027 divide the prior calendar year's three eligible allowances by 312, then pay the result per leave day only at EUR 3 or above."
+      "remediation": "Engine: one optional input with the total of the year before, times the days of ferie taken. A total of 1,200 gives 3.85 a day, 107.69 for 28 days; 900 gives 2.88 and nothing."
     },
     {
       "id": "annual_leave_six_day",
@@ -199,11 +199,11 @@
         "section": "Art. 28(6)"
       },
       "discriminant": "suppressed_holidays",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/suppressed_holidays identified (checked Art. 28(6)).",
+      "rule": "Not computed. Art. 28(6), PDF p. 39; 2025-2027 Art. 30(4), p. 38: four days within the calendar year. Not used, they are paid as a day of ferie (2019-2021 Art. 74(5), p. 95).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Keep four replacement rest days in a distinct bucket and use the same eligible cashout basis as ferie for days still unspent."
+      "remediation": "Engine: a bucket of four days in the year, apart from the ferie that carry over, priced by annual_leave_cashout_basis. Four days of an Istruttore are 310.71."
     },
     {
       "id": "annual_leave_termination_proration",
@@ -232,11 +232,11 @@
         "section": "Art. 28(11)"
       },
       "discriminant": "unused_exit",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/unused_exit identified (checked Art. 28(11)).",
+      "rule": "Not computed. Art. 28(11), PDF p. 40: days left are paid only at the end of the employment, within the limits of the law.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Require an employer declaration of legally eligible unused days at exit before paying the applicable vintage of the leave balance."
+      "remediation": "Set leave_rules.termination with ferie_divisor 26 and requires_cashout_eligibility once the day is priced by annual_leave_cashout_basis; setting it before would pay 1.23 a day too much."
     },
     {
       "id": "base_salary_2024_levels",
@@ -630,11 +630,11 @@
         "section": "2022-2024 Art. 50(8), PDF p. 67"
       },
       "discriminant": "acquittal_reconciliation",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
+      "rule": "Not computed. Art. 50(8-9), PDF p. 67: what was owed in service, less the allowance paid, without pay tied to presence or overtime.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute restored fixed pay less the amount already paid and any later sanction; keep attendance premiums and overtime out of the settlement."
+      "remediation": "Until the engine settles it, the difference can be stated as ArrearsEvent. Istruttore, one whole month of 2026: 2,051.69 - 1,009.82 = 1,041.87. Engine: the months suspended and the amounts paid, kept in the state, less any later sanction."
     },
     {
       "id": "disciplinary_suspension_fines",
@@ -1123,11 +1123,11 @@
         "section": "Art. 53(2)"
       },
       "discriminant": "salary_difference",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for military_leave/salary_difference identified (checked Art. 53(2)).",
+      "rule": "Not computed. Art. 53(2), PDF p. 64: beyond the cases paid whole, the difference between the salary held and the military one.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Take the positive difference between the qualifying civilian salary and the military salary actually paid for the same dates."
+      "remediation": "Engine: accept MilitaryRecallEvent for this agreement and pay the salary of the days less the military pay stated, never below zero."
     },
     {
       "id": "night_work_holiday_shift",
@@ -1223,11 +1223,15 @@
         "section": "Art. 32(4)"
       },
       "discriminant": "hourly_basis",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor: the tabellare with its thirteenth share over 156, without the compartment, police and education allowances",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Extend the tested tabular-only example to the Art. 74(2)(b) base with qualifying differentials and personal elements, but not compartment pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_asks_for_the_hour_of_a_worker_with_personal_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_a_differential",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[daytime]"
+      ],
+      "remediation": "With individual elements the engine asks for OvertimeEvent.hourly_rate: (tabellare + differentials + personal allowances of Art. 74(2)(b), p. 94) x 13/12 / 156, without RIA and position pay. To compute it, the rule of the individual elements needs a list of codes for the overtime hour."
     },
     {
       "id": "overtime_midweek_holiday",
@@ -1376,11 +1380,11 @@
         "section": "Art. 33(1)"
       },
       "discriminant": "time_bank",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/time_bank identified (checked Art. 33(1)).",
+      "rule": "Not computed. Art. 33, PDF pp. 43-44: the hours go to the account on request, for use within the next year, as rest or as pay; the premium is paid the month after.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Credit authorised banked overtime on request and schedule the premium in the following month; keep the hours available through the next year."
+      "remediation": "Engine: pay a banked hour asked as pay at the overtime hour without premium, 14.03 for an Istruttore in March 2026; the bank now pays the ordinary hour with the compartment allowance, 13.15. Until then post the premium alone when it is due."
     },
     {
       "id": "paid_assembly_all",
@@ -1536,11 +1540,11 @@
         "section": "Art. 34(2)"
       },
       "discriminant": "study_fixed_term",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_fixed_term identified (checked Art. 34(2)).",
+      "rule": "Not computed. Art. 34(2), PDF p. 47: the 150 hours are scaled to a term of at least six months.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Require at least six continuous months on the agreed term, then scale 150 study hours by the time contracted in the reference calendar year."
+      "remediation": "Engine: scale study_permits by the months of the term in the year. The hours within the quota change no pay: 8 months of 12 give 100 hours."
     },
     {
       "id": "paid_leave_study_part_time_student",
@@ -1551,11 +1555,11 @@
         "section": "Art. 34(10)"
       },
       "discriminant": "study_part_time_student",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study_part_time_student identified (checked Art. 34(10)).",
+      "rule": "Not computed. Art. 34(10), PDF p. 48: a part-time student has fewer hours, by the ordinary length of the course over the part-time one.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Scale the approved study bank by ordinary degree duration over part-time degree duration, independently of the employee's weekly hours."
+      "remediation": "Engine: one optional input with the two lengths, to scale the 150 hours: three years over six give 75. The hours within the quota change no pay."
     },
     {
       "id": "parental_leave_child_sick",
@@ -1638,11 +1642,11 @@
         "section": "Art. 98(1)(a)"
       },
       "discriminant": "police_road_fines",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for pension_contribution/police_road_fines identified (checked Art. 98(1)(a)).",
+      "rule": "Not computed. Art. 98(1)(a), PDF p. 117: a contribution of the employer to Perseo-Sirio paid from the road fines. The agreement states no amount.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Load the employer's allocated Perseo-Sirio contribution from traffic proceeds as a separate amount and avoid duplicating ordinary pension funding."
+      "remediation": "Engine: one optional input with the amount the authority assigns, an employer cost beside the ordinary contribution, outside the pay of the worker."
     },
     {
       "id": "police_function_functionary",
@@ -2096,11 +2100,11 @@
         "section": "Art. 55(9-bis)(c)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/part_time_vertical identified (checked Art. 55(9-bis)(c)).",
+      "rule": "Not computed. Art. 55(9-bis)(c), PDF p. 78: only the days of theoretical work count in the protected period, whose length is scaled to them.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Scale job protection by theoretical working days, not weekly hours; count only rostered days on certificates and preserve the three-year history."
+      "remediation": "Engine: for a vertical week count the rostered days and scale the 18 months and the nine, three and six months of pay by days worked over full-time days."
     },
     {
       "id": "sickness_probation",
@@ -2355,11 +2359,11 @@
         "section": "2022-2024 Art. 55(9-ter), (9-quater), PDF p. 78"
       },
       "discriminant": "part_time_vertical",
-      "rule": "A full-time theoretical day count must be worked out on the actual vertical or mixed schedule. Ordinary calendar bands do not represent that conversion.",
+      "rule": "Not computed. Art. 55(9-ter) and (9-quater), PDF p. 78: the notice is not shortened, and its days are counted on the days worked of the vertical or mixed week.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add a notice clock that converts the full-time term to theoretical workdays, then counts only days worked on the vertical or mixed schedule."
+      "remediation": "Engine: turn the notice into full-time working days, then count only the days worked. The indemnity does not change, only the last day."
     },
     {
       "id": "termination_notice_probation",
@@ -2443,11 +2447,11 @@
         "section": "Art. 75(6)"
       },
       "discriminant": "eq_position",
-      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode the EQ appointment-specific daily accrual.",
+      "rule": "Not computed. Art. 75(6), PDF p. 96: the position pay enters the thirteenth by the days of the appointment, over 365.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add thirteenth_month/eq_position clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+      "remediation": "Engine: start and end of an individual element, for the share of its thirteenth. 1,000 a month held for 184 days gives 504.11; today the whole 1,000 is paid if the element is stated in December. State the December element reduced to that share."
     },
     {
       "id": "thirteenth_month_part_year",
@@ -2475,11 +2479,11 @@
         "section": "Art. 75(9)"
       },
       "discriminant": "reduced_absence",
-      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: 365ths general service accrual does not encode proportional reduction by reduced pay.",
+      "rule": "Not computed. Art. 75(9), PDF p. 96: the daily share is cut as the pay is; c. 7: none for the days without pay. 2025-2027 Art. 29(2-bis), PDF p. 37, keeps it whole in parental leave.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reduce thirteenth accrual for ordinary reduced-pay dates; add an exception to preserve full accrual for parental leave under the later agreement."
+      "remediation": "Set parameters.thirteenth_reduced_pay for this agreement when the shared public sector rule covers 90% and 50% sickness, the suspension and the parental leave exception. A month at 50% costs 2,019.63 x 31/365 x 0.5 = 85.76."
     },
     {
       "id": "travel_between_offices_work_time",
