@@ -836,7 +836,7 @@
           "scenario": "ordinary_month",
           "level": "3A1",
           "period": "2026-03",
-          "provider": "PagheOpen 02.80.34",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
           "matched": [],
           "explained": [
             "employee_contributions",

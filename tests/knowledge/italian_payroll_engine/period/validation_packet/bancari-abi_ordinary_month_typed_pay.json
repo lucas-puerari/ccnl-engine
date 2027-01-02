@@ -129,7 +129,7 @@
   "versions": {
     "engine": "0.1.0",
     "bundle": "bundled",
-    "provider": "PagheOpen 02.80.34"
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
   },
   "provider_status": "reconciled",
   "provider": {
@@ -169,6 +169,6 @@
     "reason": "PagheOpen independently computed deductions, tax, net and TFR on typed pay; the signed-table worksheet remains separate.",
     "closure_evidence": "Engine minus provider: 1.85 employee and 3.68 employer solidarity; -2.28 tax from the contribution and annual projection; +0.43 net; -1.59 TFR from the guarantee perimeter. All five are explained differences, not matches.",
     "artifact_sha256": "b4d4bff3423458f2db60cb17102faceebb6ad59fea22b86fc3494c956569a276",
-    "provider_version": "PagheOpen 02.80.34"
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }
 }
