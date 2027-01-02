@@ -91,7 +91,7 @@ Questa è la quota d'iscrizione, in euro:
 
 `EmployerFund.minimum_service_months` indica l'anzianità continuativa necessaria: per Fon.Te. nelle farmacie private sono sei mesi (art. 81). Prima si conferisce solo il TFR. Nel mese in cui i sei mesi maturano si paga l'intero contributo e, se già iscritto, la quota d'iscrizione.
 
-L'anzianità parte da `EmploymentPeriod.uninterrupted_service_started_on`, altrimenti dall'assunzione; se manca anche questa, segnala `pension_fund_service_unknown`. 
+L'anzianità parte da `EmploymentPeriod.uninterrupted_service_started_on`, altrimenti dall'assunzione; se manca anche questa, segnala `pension_fund_service_unknown`.
 
 Se `EmployerFund.extra_months` è false, le mensilità aggiuntive separate hanno base zero. Byblos negli Esercizi cinematografici (art. 43) versa 1% datore e 1% lavoratore solo per 12 mensilità annue.
 
