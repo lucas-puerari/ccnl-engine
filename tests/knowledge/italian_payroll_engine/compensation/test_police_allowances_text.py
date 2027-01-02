@@ -59,6 +59,15 @@ def _run(
     )
 
 
+def _role_pay(role: str, level: str, years: int) -> Decimal:
+    since = date(2026 - years, 1, 1)
+    month = PayrollRun.regular(2026, 9)
+    return (
+        _run(month, level, role, since=since).period_gross
+        - _run(month, level, since=since).period_gross
+    )
+
+
 @pytest.mark.parametrize(
     ("year", "level", "since", "gross"),
     [
@@ -97,3 +106,76 @@ def test_the_allowance_is_out_of_the_end_of_service_base() -> None:
     result = _run(PayrollRun.regular(2026, 9))
     (accrual,) = (i for i in result.pay_items if i.item_id.startswith("tfr_"))
     assert accrual.amount == Decimal("133.45")
+
+
+@pytest.mark.parametrize(
+    ("role", "level", "amount"),
+    [
+        ("bomb_disposal", "AGENTE", "100.00"),
+        ("uopi_operator", "AGENTE", "50.00"),
+        ("dog_handler", "AGENTE", "50.00"),
+        ("police_negotiator", "AGENTE", "50.00"),
+        ("prison_negotiator", "AGENTE", "50.00"),
+        ("prison_unit_commander", "ISPETTORE", "100.00"),
+        ("commissariat_head", "COMMISSARIO", "100.00"),
+        ("bilingual_a", "COMMISSARIO", "227.91"),
+        ("bilingual_b", "ISPETTORE", "189.94"),
+        ("bilingual_c", "AGENTE", "151.97"),
+        ("bilingual_d", "AGENTE", "136.85"),
+        ("nocs_operator", "AGENTE", "114.00"),
+        ("nocs_operator", "ISPETTORE", "171.72"),
+        ("nocs_operator", "COMM_CAPO", "316.46"),
+        ("flight_duty", "AGENTE", "220.00"),
+        ("flight_duty", "SOVRINTENDENTE", "215.00"),
+    ],
+)
+def test_the_allowance_of_a_duty_is_added_to_the_month(
+    role: str, level: str, amount: str
+) -> None:
+    """Monthly amounts of the decrees, out of the thirteenth month.
+
+    D.P.R. 57/2022 art. 20 p. 42; D.P.R. 53/2025 artt. 11-15 pp. 49-50; D.P.R.
+    51/2009 art. 12 c. 3 p. 17 and table 2 p. 38.  NOCS, D.P.R. 57/2022 art. 13 p. 40: half the
+    table, as the pensionable allowance is the larger of the two (L. 505/1978
+    art. 1): 228.00 / 2 = 114.00; 343.44 / 2 = 171.72; 632.91 / 2 = 316.46.
+    """
+    month, extra = PayrollRun.regular(2026, 9), PayrollRun.thirteenth(2026, 12)
+    with_role, without = _run(month, level, role), _run(month, level)
+    assert with_role.period_gross - without.period_gross == Decimal(amount)
+    assert _run(extra, level, role).period_gross == _run(extra, level).period_gross
+
+
+@pytest.mark.parametrize(
+    ("level", "years", "amount"),
+    [
+        ("ASSISTENTE_CAPO", 20, "130.00"),
+        ("ASSISTENTE_CAPO_5A", 26, "105.00"),
+        ("SOV_CAPO", 30, "100.00"),
+        ("ISP_SUP_8A", 30, "75.00"),
+    ],
+)
+def test_the_flight_supplement_follows_rank_and_service(
+    level: str, years: int, amount: str
+) -> None:
+    """D.P.R. 51/2009 table 2 p. 38: +17, +25 and the two steps of a rank."""
+    assert _role_pay("flight_duty", level, years) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("level", "years", "amount"),
+    [
+        ("ASSISTENTE_CAPO", 20, "225.69"),
+        ("ASSISTENTE_CAPO_5A", 26, "245.32"),
+        ("SOV_CAPO", 30, "291.23"),
+        ("ISP_SUP_8A", 30, "326.27"),
+    ],
+)
+def test_the_nocs_allowance_grows_with_the_service(
+    level: str, years: int, amount: str
+) -> None:
+    """D.P.R. 57/2022 art. 13 p. 40, halved.
+
+    Assistente capo +17 451.38 and +25 490.64, sovrintendente capo +29 582.45
+    (291.225), ispettore superiore +29 652.54.
+    """
+    assert _role_pay("nocs_operator", level, years) == Decimal(amount)

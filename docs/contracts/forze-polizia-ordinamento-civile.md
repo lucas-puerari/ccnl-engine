@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 29 su 67 |
+| **Clausole con risposta** | 50 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -145,37 +145,37 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
     | Rimborso spese per asilo nido | Art. 20 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 29 clausole, 4 calcolate"
+??? note "Indennità, trasferte e rimborsi: 29 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità artificieri | Art. 20 | non ancora calcolata |
-    | Indennità di bilinguismo | Art. 12 | non ancora calcolata |
-    | Indennità di comando | Art. 14 | non ancora calcolata |
-    | Indennità di comando | Art. 15 | non ancora calcolata |
+    | Indennità artificieri | Art. 20 | calcolata |
+    | Indennità di bilinguismo | Art. 12 | calcolata |
+    | Indennità di comando | Art. 14 | calcolata |
+    | Indennità di comando | Art. 15 | calcolata |
     | Indennità di controllo del territorio | Art. 16 | calcolata |
     | Indennità di missione | Art. 13 | non ancora calcolata |
     | Indennità di missione (2 clausole) | Art. 9 | calcolata |
-    | Indennità di pattuglia | Art. 9 | non ancora calcolata |
-    | Indennità di rischio | Art. 10 | non ancora calcolata |
-    | Indennità di rischio | Art. 11 | non ancora calcolata |
-    | Indennità di rischio | Art. 7 | non ancora calcolata |
-    | Indennità di soccorso alpino | Art. 21 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 11 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 12 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 13 | non ancora calcolata |
-    | Indennità di specializzazione | Art. 16 | non ancora calcolata |
+    | Indennità di pattuglia | Art. 9 | calcolata |
+    | Indennità di rischio | Art. 10 | non cambia la busta paga |
+    | Indennità di rischio | Art. 11 | calcolata |
+    | Indennità di rischio | Art. 7 | calcolata |
+    | Indennità di soccorso alpino | Art. 21 | calcolata |
+    | Indennità di specializzazione | Art. 11 | calcolata |
+    | Indennità di specializzazione | Art. 12 | calcolata |
+    | Indennità di specializzazione | Art. 13 | calcolata |
+    | Indennità di specializzazione | Art. 16 | calcolata |
     | Indennità di trasferimento | Art. 14 | non ancora calcolata |
     | Indennità di trasferimento | Art. 23 | calcolata |
-    | Indennità istruttori di paracadutismo | Art. 15 | non ancora calcolata |
+    | Indennità istruttori di paracadutismo | Art. 15 | calcolata |
     | Indennità operativa | Art. 11 | non ancora calcolata |
     | Indennità operativa | Art. 8 | non ancora calcolata |
-    | Indennità penitenziaria | Art. 10 | non ancora calcolata |
-    | Indennità per operazioni speciali | Art. 13 | non ancora calcolata |
-    | Indennità per operazioni speciali | Art. 9 | non ancora calcolata |
-    | Indennità per servizio penitenziario | Art. 18 | non ancora calcolata |
-    | Indennità per servizio penitenziario | Art. 19 | non ancora calcolata |
-    | Indennità per specialisti informatici | Art. 17 | non ancora calcolata |
-    | Maggiorazione fissa di polizia | Art. 11(4) | non ancora calcolata |
+    | Indennità penitenziaria | Art. 10 | calcolata |
+    | Indennità per operazioni speciali | Art. 13 | calcolata |
+    | Indennità per operazioni speciali | Art. 9 | non cambia la busta paga |
+    | Indennità per servizio penitenziario | Art. 18 | non cambia la busta paga |
+    | Indennità per servizio penitenziario | Art. 19 | calcolata |
+    | Indennità per specialisti informatici | Art. 17 | non cambia la busta paga |
+    | Maggiorazione fissa di polizia | Art. 11(4) | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
