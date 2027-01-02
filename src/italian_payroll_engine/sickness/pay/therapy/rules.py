@@ -34,11 +34,7 @@ def therapy_monthly_pay(ctx: RunContext, rules: SicknessRules | None) -> Decimal
         return None
     month = ctx.request.period_id
     terms = replace(hourly_terms(ctx), chain=ctx.regular_chain)
-    return terms.base(
-        date(month.year, month.month, 1),
-        "SicknessEpisode.excluded_comporto_days",
-        "sickness",
-    ).monthly
+    return terms.base(date(month.year, month.month, 1), None, "sickness").monthly
 
 
 def alternate_basis_days(

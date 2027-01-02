@@ -55,7 +55,7 @@ def holiday_rest_pay(
             "the CCNL has no holiday rest settlement",
             "omit the settlement event",
         )
-    base = terms.base(day, _FIELD, _FEATURE)
+    base = terms.base(day, None, _FEATURE)
     amount = money(hours * base.rate)
     decision = CalculationDecision(
         capability=_FEATURE,

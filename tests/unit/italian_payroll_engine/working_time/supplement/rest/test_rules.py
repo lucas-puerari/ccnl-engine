@@ -1,5 +1,7 @@
 """AIOP/ARIS Art. 31: holiday hours left without rest are paid at the hour."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -67,3 +69,13 @@ def test_without_the_clause_the_hours_field_is_named() -> None:
     ) in str(error.value)
     assert error.value.remediation is not None
     assert error.value.remediation.endswith(" omit the settlement event")
+
+
+def test_stated_unrested_hours_cannot_replace_the_missing_hourly_base() -> None:
+    """The clause prices four stated hours, but no verified rate is available."""
+    terms = HourlyTerms(ccnl=load_ccnl("sanita-privata-aiop-aris"))
+    with pytest.raises(MissingRuleError) as error:
+        holiday_rest_pay(_EVENT, Decimal(4), terms)
+    assert (error.value.feature, error.value.as_of) == ("holiday_work", _DUE)
+    assert str(error.value).endswith(": the CCNL (ccnl) has no verified hourly base")
+    assert error.value.remediation is None
