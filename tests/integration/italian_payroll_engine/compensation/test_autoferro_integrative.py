@@ -122,8 +122,9 @@ def test_paid_leave_pays_no_cash() -> None:
 def test_it_is_out_of_the_tfr_and_in_the_inps_base() -> None:
     """Out of the TFR base; the INPS base takes the 40 EUR.
 
-    Parametro 250, above the INPS minimum base: 40 x (9.19% IVS + a third of
-    the 0.50% of the TPL solidarity fund) = 3.74 more employee INPS.  The
+    Parametro 250, above the INPS minimum base, 9.19% IVS and a third of the
+    0.50% of the TPL solidarity fund: 2,539 x 9.35667% = 237.57 with the 40
+    euro and 2,499 x 9.35667% = 233.82 without, 3.75 more employee INPS.  The
     TFR accrual does not grow; the 0.50% of the INPS base it is reduced by
     (L. 297/1982 art. 3) takes 40 x 0.50% = 0.20 off it.
     """
@@ -132,7 +133,7 @@ def test_it_is_out_of_the_tfr_and_in_the_inps_base() -> None:
 
     assert _amount(leave, "tfr_") - _amount(agreed, "tfr_") == Decimal("0.20")
     assert _amount(agreed, "inps_employee_") - _amount(leave, "inps_employee_") == (
-        Decimal("3.74")
+        Decimal("3.75")
     )
 
 

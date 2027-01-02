@@ -6,21 +6,25 @@ Autoscuole art. 41 c. 14: a third of the contract, at least 60 days.
 from __future__ import annotations
 
 from datetime import date
-from typing import TYPE_CHECKING
+from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.cumulation.dependants.models import (
+    DependantsRate,
+)
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
 )
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.integration.cumulation.models import (
-        SicknessCumulation,
-    )
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 
 
 def _cumulation(ccnl_id: str) -> SicknessCumulation:
@@ -124,3 +128,27 @@ def test_a_ccnl_without_a_paid_period_keeps_its_bands() -> None:
     assert _AUTOSCUOLE.for_paid_period(90, date(2026, 1, 1), date(2026, 1, 9)) is (
         _AUTOSCUOLE
     )
+
+
+@pytest.mark.parametrize(
+    ("dependants", "rate"),
+    [(None, "0.5"), (0, "0.5"), (2, "0.5"), (3, "0.6")],
+)
+def test_the_reduced_rate_goes_by_the_dependants(
+    dependants: int | None, rate: str
+) -> None:
+    """More than two of them raise it; unstated, the ordinary rate."""
+    rule = SicknessCumulation(
+        window_years=4,
+        reduced_integration_rate=Decimal("0.5"),
+        dependants_rate=DependantsRate(more_than=2, rate=Decimal("0.6")),
+        bands=(
+            SicknessSeniorityBand(
+                seniority_months_from=0, full_pay_days=180, comporto_days=540
+            ),
+        ),
+    )
+
+    assert rule.reduced_rate(dependants) == Decimal(rate)
+    plain = rule.model_copy(update={"dependants_rate": None})
+    assert plain.reduced_rate(dependants) == Decimal("0.5")

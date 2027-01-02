@@ -122,6 +122,8 @@ class SicknessTerms:
         thermal_cure: The clause on the thermal cures, if the CCNL has one.
         notice_sickness: The clause on an illness of the notice, if any.
         notice_due: Whether the employment ends by an act that opens a notice.
+        reduced_monthly_exclusion: Amount to take out of the reduced employer
+            target per whole month, already scaled to the contracted hours.
     """
 
     employed: tuple[date, date] | None = None
@@ -155,4 +157,5 @@ class SicknessTerms:
     thermal_cure: ThermalCure | None = None
     notice_sickness: NoticeSickness | None = None
     notice_due: bool = False
+    reduced_monthly_exclusion: Decimal = Decimal(0)
     roles: frozenset[str] = frozenset()

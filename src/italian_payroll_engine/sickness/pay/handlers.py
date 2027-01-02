@@ -45,6 +45,7 @@ from italian_payroll_engine.sickness.pay.month.rules import (
     segment_adjustments,
     within_month,
 )
+from italian_payroll_engine.sickness.pay.reduced.rules import reduced_exclusion
 from italian_payroll_engine.sickness.pay.reference.historical.rules import (
     comparator_amount,
     historical_gross,
@@ -233,7 +234,13 @@ def episode_pay(
             else _ZERO,
             counted=counted_part,
             insurer_quota=usual,
-            adjustment=adjustment,
+            adjustment=adjustment
+            - reduced_exclusion(
+                segment,
+                recognised.ccnl.full_pay_integration_rate,
+                terms.reduced_monthly_exclusion,
+                fraction,
+            ),
             rounding=rounding_of(
                 advance, episode.episode_id, segment, inps_base, terms, unit
             ),

@@ -6,11 +6,11 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 794 | 2970 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 780 | 2976 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 1253 | 334 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1863 | 4796 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1468 | 4796 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 280 694 | 0 | 219 | 819 | 1 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 280 694 | 0 | 218 | 820 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 54 | 529 | 0 | `bancari-abi` |
@@ -32,10 +32,10 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | 🤖 AI | 0 | 24 | 173 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | 🤖 AI | 0 | 35 | 60 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | 🤖 AI | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
-| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | 🤖 AI | 0 | 88 | 45 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
+| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | 📝 Bozza | 0 | 88 | 45 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | 🤖 AI | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | 📝 Bozza | 0 | 45 | 16 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | 📝 Bozza | 0 | 45 | 16 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | 📝 Bozza | 0 | 47 | 28 | aggregatore | nessuno | nessuno |
 | [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 65 227 | 🤖 AI | 0 | 7 | 129 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | 📝 Bozza | 0 | 66 | 46 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -95,14 +95,14 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`logistica-trasporto-confetra-viaggiante`](../contracts/logistica-trasporto-confetra-viaggiante.md) | 531 762 | 🤖 AI | 0 | 29 | 183 | parte firmataria o fonte ufficiale | maintainer | 2027-06-01 |
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 383 068 | 🤖 AI | 0 | 15 | 106 | parte firmataria o fonte ufficiale | maintainer | 2027-05-01 |
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 215 950 | 🤖 AI | 0 | 3 | 429 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
-| [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | 📝 Bozza | 0 | 237 | 274 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
+| [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | 📝 Bozza | 0 | 11 | 290 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | 🤖 AI | 0 | 0 | 137 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | 🤖 AI | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | 📝 Bozza | 0 | 179 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | 📝 Bozza | 0 | 130 | 124 | aggregatore | nessuno | nessuno |
-| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | 📝 Bozza | 0 | 156 | 26 | aggregatore | nessuno | nessuno |
-| [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | 📝 Bozza | 0 | 138 | 115 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 109 180 | 📝 Bozza | 0 | 130 | 15 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | 📝 Bozza | 0 | 56 | 125 | aggregatore | nessuno | nessuno |
+| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | 📝 Bozza | 0 | 99 | 36 | aggregatore | nessuno | nessuno |
+| [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | 📝 Bozza | 0 | 181 | 81 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 109 180 | 📝 Bozza | 0 | 49 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`trasporto-ferroviario-agens`](../contracts/trasporto-ferroviario-agens.md) | 71 518 | 📝 Bozza | 0 | 28 | 59 | aggregatore | nessuno | nessuno |
 | [`grafica-editoria-aieg`](../contracts/grafica-editoria-aieg.md) | 65 528 | 📝 Bozza | 0 | 114 | 11 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 735 | 📝 Bozza | 0 | 1 | 123 | aggregatore | nessuno | nessuno |
@@ -152,7 +152,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`metalmeccanico-artigianato`](../contracts/metalmeccanico-artigianato.md) (riferimento) | 513 858 | 🤖 AI | 0 | 41 | 177 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 178 173 | 🤖 AI | 0 | 17 | 117 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 101 | 86 | aggregatore | nessuno | nessuno |
+| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 100 | 87 | aggregatore | nessuno | nessuno |
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | 🤖 AI | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | 📝 Bozza | 0 | 51 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | 🤖 AI | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |

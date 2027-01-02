@@ -128,37 +128,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
     for name in ("short_absence_exempt", "during_notice", "in_wage_guarantee"):
         if getattr(episode, name) is not None:
             require_bool(getattr(episode, name), f"{_OWNER}.{name}", feature=_FEATURE)
-    require_int(
-        episode.daily_contributions,
-        f"{_OWNER}.daily_contributions",
-        feature=_FEATURE,
-        minimum=0,
-        maximum=1000,
-        optional=True,
-    )
-    require_int(
-        episode.prior_worked_days,
-        f"{_OWNER}.prior_worked_days",
-        feature=_FEATURE,
-        minimum=0,
-        maximum=366,
-        optional=True,
-    )
-    require_int(
-        episode.prior_inps_days_in_year,
-        f"{_OWNER}.prior_inps_days_in_year",
-        feature=_FEATURE,
-        minimum=0,
-        maximum=366,
-        optional=True,
-    )
-    require_int(
-        episode.continuous_work_days_before,
-        f"{_OWNER}.continuous_work_days_before",
-        feature=_FEATURE,
-        minimum=0,
-        optional=True,
-    )
+    _validate_counts(episode)
     for flag in (
         "serious_illness",
         "service_cause",
@@ -206,6 +176,25 @@ def validate_episode(episode: SicknessEpisode) -> None:
         feature=_FEATURE,
         optional=True,
     )
+
+
+def _validate_counts(episode: SicknessEpisode) -> None:
+    """Validate the whole numbers the episode states, zero or more."""
+    for name, maximum in (
+        ("daily_contributions", 1000),
+        ("prior_worked_days", 366),
+        ("prior_inps_days_in_year", 366),
+        ("continuous_work_days_before", None),
+        ("dependants", None),
+    ):
+        require_int(
+            getattr(episode, name),
+            f"{_OWNER}.{name}",
+            feature=_FEATURE,
+            minimum=0,
+            maximum=maximum,
+            optional=True,
+        )
 
 
 def _validate_checks(episode: SicknessEpisode) -> None:

@@ -47,6 +47,7 @@ _TRAVEL_FLAGS = (
     "abroad",
     "trasfertista",
     "habitual_travel",
+    "company_dormitory",
     "relocation",
     "not_travelled",
     "harsh_site",
@@ -226,6 +227,17 @@ class TravelAllowanceEvent:
         overnight: Whether the day, or the mission, has an overnight stay
             away: the overnight quota with ``meals``, or the fact a CCNL
             diaria depends on.
+        company_dormitory: Whether an overnight stay uses a company dormitory.
+            The default leaves the ordinary overnight share in place. This
+            fact does not determine the fiscal treatment of lodging.
+        reduced_diaria: A qualifying on-shift absence of ASSTRA train, navigation
+            or extra-urban bus travelling staff: ``"continuous"`` or
+            ``"non_continuous"`` (no uninterrupted stay of at least two hours
+            at the residence). State ``hours_away`` net of any hours between
+            01:00 and 05:00 when an eligible ``overnight`` is stated. Report
+            at most one reduced diaria and overnight per 24-hour period and
+            use ordinary travel events from the second continuous period.
+            ``None`` keeps the ordinary travel rule.
         breakfast: Whether each day includes an eligible breakfast, separate
             from the lunch and dinner count.
         agreed_at_hiring: Whether the hiring letter provides for the duty to
@@ -357,6 +369,8 @@ class TravelAllowanceEvent:
     special_mission: bool = False
     breakfast: bool = False
     fuel_mileage: FuelMileage | None = None
+    company_dormitory: bool = False
+    reduced_diaria: Literal["continuous", "non_continuous"] | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -430,13 +444,7 @@ class TravelAllowanceEvent:
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
             require_bool(getattr(self, flag), f"{name}.{flag}", feature=feature)
         check_mission_payment(self)
-        require_choice(
-            self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature
-        )
-        if self.tfr_base is not None:
-            require_choice(
-                self.tfr_base, _TFR_BASES, f"{name}.tfr_base", feature=feature
-            )
+        self._check_choices(name, feature)
         check_relocation(self)
         if self.not_travelled and (self.outside_municipality or self.relocation):
             msg = "days not travelled are neither outside the comune nor of a transfer"
@@ -448,3 +456,20 @@ class TravelAllowanceEvent:
                 "TUIR), not supported; pass it as a bonus with its taxable half"
             )
             raise InvalidInputError(msg, field=f"{name}.trasfertista", feature=feature)
+
+    def _check_choices(self, name: str, feature: str) -> None:
+        """Validate the choices supplied on the event."""
+        require_choice(
+            self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature
+        )
+        if self.tfr_base is not None:
+            require_choice(
+                self.tfr_base, _TFR_BASES, f"{name}.tfr_base", feature=feature
+            )
+        if self.reduced_diaria is not None:
+            require_choice(
+                self.reduced_diaria,
+                ("continuous", "non_continuous"),
+                f"{name}.reduced_diaria",
+                feature=feature,
+            )

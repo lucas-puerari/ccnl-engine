@@ -12,7 +12,10 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
-from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.band.models import (
+    FrozenPayRises,
+    TravelAllowanceBand,
+)
 from italian_payroll_engine.working_time.travel.hours.models import (
     TravelHourlyService,
     TravelHoursTiers,
@@ -62,6 +65,15 @@ class TravelMealDay(BaseModel):
     whole_day: TimeSeries
 
 
+class ReducedDiaria(BaseModel):
+    """Current-pay bands for an eligible on-shift absence, by continuity."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    continuous: tuple[TravelAllowanceBand, ...]
+    non_continuous: tuple[TravelAllowanceBand, ...]
+
+
 class CcnlTravelAllowance(BaseModel):
     """CCNL amounts of the daily travel allowance (indennità di trasferta).
 
@@ -89,9 +101,18 @@ class CcnlTravelAllowance(BaseModel):
         bands_excluded: Codes of the allowances that monthly pay leaves out
             (Autoferrotranvieri: the EDR 2024 'non rientra nella retribuzione
             normale', intesa 11 dicembre 2024); empty for none.
+        bands_frozen: The rises since a freeze of the diaria, left out of
+            that monthly pay too; ``None`` without a freeze.
+        bands_full_time: Clause retaining the full-time base for part-timers;
+            ``None`` keeps the worker's actual monthly pay.
+        reduced_diaria: Alternate duration bands on current monthly pay, only
+            for travel expressly declared eligible; the overnight share still
+            uses the ordinary (possibly frozen) travel base.
         overnight_share: Share of that daily pay added to a band paid on a
             day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
             and 11: the pernottazione, 40%); ``None`` without one.
+        dormitory_overnight_share: Overnight share instead when the event
+            states a company dormitory; ``None`` keeps the ordinary share.
         habitual_discount: Share the diaria drops by for travel habitual to
             the job; ``long_mission_discount`` for a mission over a calendar
             month, ``two_month_mission_discount`` past its second month
@@ -216,7 +237,11 @@ class CcnlTravelAllowance(BaseModel):
     mission_day_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_excluded: tuple[str, ...] = ()
+    bands_frozen: FrozenPayRises | None = None
+    bands_full_time: RuleProvenance | None = None
+    reduced_diaria: ReducedDiaria | None = None
     overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    dormitory_overnight_share: Decimal | None = Field(default=None, ge=0, le=5)
     bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))
     long_mission_discount: Decimal = Field(

@@ -22,7 +22,10 @@ class DailyPresenceAllowance(BaseModel):
     codes are supplied by the agreement.
     ``day_kind`` selects days at work, at the work site, or days the caller
     counts under a contractual rule that may include absences; ``declared``
-    reads the days, fractions included, stated for this allowance code.
+    reads the days, fractions included, stated for this allowance code;
+    ``ferie`` pays the days of ``ferie_from`` alone (Autoferrotranvieri, 10
+    May 2022 art. 4: "esclusivamente nelle giornate di ferie"), which the
+    run reads from its events, and asks for no count.
     ``exclusive_group`` prevents simultaneously paying incompatible brackets.
     ``ferie_from`` also pays the rate on each working day of ferie taken
     from that date (Assaeroporti G24 c. 4: from 1 July 2025 the allowance
@@ -49,7 +52,7 @@ class DailyPresenceAllowance(BaseModel):
     rate: TimeSeries
     role: str | None = None
     excluded_role: str | tuple[str, ...] | None = None
-    day_kind: Literal["work", "site", "eligible", "declared"] = "work"
+    day_kind: Literal["work", "site", "eligible", "declared", "ferie"] = "work"
     exclusive_group: str | None = None
     tfr_relevant: bool = True
     ferie_from: date | None = None
@@ -73,6 +76,9 @@ class DailyPresenceAllowance(BaseModel):
             self.ferie_from is not None or self.tabellare_divisors
         ):
             msg = "daily duty has no ferie or tabellare divisor"
+            raise ValueError(msg)
+        if self.day_kind == "ferie" and self.ferie_from is None:
+            msg = f"daily allowance {self.code}: paid on the ferie from no date"
             raise ValueError(msg)
         if self.tabellare_divisors and self.ferie_from is not None:
             msg = f"daily allowance {self.code}: a share of the tabellare has no ferie"
