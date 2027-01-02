@@ -17,6 +17,7 @@ from italian_payroll_engine.event.facade import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.working_time.types import (
     HolidayWorkKind,
     OvertimeKind,
@@ -139,3 +140,55 @@ def test_supplements_are_paid_on_monthly_base_only(
     assert [
         d.amount for d in result.decisions if d.reason_code == "ccnl_supplement_applied"
     ] == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("day", "kind", "service", "amount"),
+    [
+        pytest.param(
+            date(2026, 3, 8), ShiftKind.DAY, "rotating_holiday", "28.22", id="sunday"
+        ),
+        pytest.param(
+            date(2026, 6, 2), ShiftKind.DAY, "midweek_holiday", "94.08", id="june-day"
+        ),
+        pytest.param(
+            date(2026, 6, 2),
+            ShiftKind.NIGHT,
+            "midweek_holiday",
+            "94.08",
+            id="june-night",
+        ),
+    ],
+)
+def test_holiday_shifts_before_the_renewal(
+    day: date, kind: ShiftKind, service: str, amount: str
+) -> None:
+    """c209278 art. 20(5) pp. 31-32: 8 x 11.76 x 30% on a Sunday, x 100% on 2 June."""
+    result = commercio_run(
+        ShiftWorkEvent(day, hours=_HOURS, kind=kind, service=service),
+        month=day.month,
+        ccnl_id="funzioni-centrali-aran",
+        level_code="ASSISTENTI",
+    )
+    assert [
+        d.amount for d in result.decisions if d.reason_code == "ccnl_supplement_applied"
+    ] == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("code", "until_january_2025", "after"),
+    [
+        ("ROTATING_HOLIDAY", "0.30", "0.30"),
+        ("MIDWEEK_HOLIDAY_DAY", "0.40", "1.00"),
+        ("MIDWEEK_HOLIDAY_NIGHT", "0.60", "1.00"),
+        ("MIDWEEK_HOLIDAY_NIGHT_SHIFT", "0.60", "1.00"),
+    ],
+)
+def test_holiday_shift_rates_by_agreement(
+    code: str, until_january_2025: str, after: str
+) -> None:
+    """c84769 art. 19(5) p. 27: 30% + 10 and 50% + 10 points; then c209278 p. 32."""
+    rules = bundled_repository().load_ccnl("funzioni-centrali-aran").work_rules
+    band = next(b for b in rules.time_supplements.supplement_bands if b.code == code)
+    assert band.rate.value_at(date(2025, 1, 27)) == Decimal(until_january_2025)
+    assert band.rate.value_at(date(2025, 1, 28)) == Decimal(after)

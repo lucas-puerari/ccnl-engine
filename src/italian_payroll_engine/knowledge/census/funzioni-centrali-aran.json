@@ -1999,11 +1999,16 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shift_rates_by_agreement[MIDWEEK_HOLIDAY_DAY-0.40-1.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shift_rates_by_agreement[MIDWEEK_HOLIDAY_NIGHT-0.60-1.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shift_rates_by_agreement[MIDWEEK_HOLIDAY_NIGHT_SHIFT-0.60-1.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shifts_before_the_renewal[june-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shifts_before_the_renewal[june-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night-holiday-event]",
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night-holiday-event]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday]"
       ],
-      "remediation": "Price actual midweek holiday rotation at 100%; use that rate for night hours instead of the narrower 50% band."
+      "remediation": "Midweek holiday shifts pay 100% from 28 January 2025 (c209278 art. 20(5)(d), p. 32). Until then c84769 art. 19(5)(d), p. 27, adds ten points to the 30% and the 50%: DECLARED READING, points and not ten percent of the premium."
     },
     {
       "id": "shift_work_night_holiday",
@@ -2035,10 +2040,12 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-night]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shift_rates_by_agreement[ROTATING_HOLIDAY-0.30-0.30]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_holiday_shifts_before_the_renewal[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-night]"
       ],
-      "remediation": "Test both ordinary night rotation and the explicit rotating holiday service at the same 30% rate."
+      "remediation": "Night and holiday shifts pay 30% from 12 February 2018 (c84769 art. 19(5)(b), p. 27; c209278 art. 20(5)(b), p. 31). The caller names the service rotating_holiday for a day shift on a holiday."
     },
     {
       "id": "sickness_additional_unpaid",
@@ -2276,11 +2283,14 @@
         "section": "Art. 28(8)"
       },
       "discriminant": "death_or_incapacity",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify death indemnity and add explicit absolute-incapacity eligibility; bind any unused leave to employer certification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_death_and_incapacity_pay_the_whole_notice[death]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_death_and_incapacity_pay_the_whole_notice[incapacity]"
+      ],
+      "remediation": "c209278 art. 28(8), p. 45: the whole notice indemnity at the death or the certified absolute incapacity. The leave left is paid when the employer certifies it can be (art. 21(14))."
     },
     {
       "id": "termination_notice_fixed_term",
@@ -2309,11 +2319,13 @@
         "section": "Art. 54(10)"
       },
       "discriminant": "fixed_term_expiry_zero",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/exempt_endings/fixed_term_expiry",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No notice pay when fixed-term contract naturally expires or substitute returns."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_automatic_ends_owe_no_notice[term-expiry]"
+      ],
+      "remediation": "c84769 art. 54(10), p. 60: the contract ends at its term, or at the return of the replaced worker, with no notice."
     },
     {
       "id": "termination_notice_indemnity_basis",
@@ -2343,9 +2355,11 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[over-ten-years]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[over-ten-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_notice_of_the_agency_levels[inspector]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_notice_of_the_agency_levels[professional]"
       ],
-      "remediation": "Pay four months of indemnity when service has crossed ten years."
+      "remediation": "Four months for every level. DECLARED READING for the professionals and specialist inspectors of ENAC, ANSFISA and ANSV: c209278 art. 28(1), p. 44, applies \"in tutti i casi\" and leaves no level out."
     },
     {
       "id": "termination_notice_probation",
@@ -2373,11 +2387,13 @@
         "section": "Art. 68(2)"
       },
       "discriminant": "statutory_retirement_zero",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/exempt_endings/mandatory_retirement",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No notice for mandatory statutory retirement. Add collected variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_automatic_ends_owe_no_notice[retirement]"
+      ],
+      "remediation": "c84769 art. 68(2), p. 84: no notice at the compulsory age or length of service."
     },
     {
       "id": "termination_notice_up_to_10_years",

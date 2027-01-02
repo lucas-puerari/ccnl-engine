@@ -7,8 +7,14 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.events import NoticeIndemnityEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, TerminationCause
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+    TerminationCause,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("funzioni-centrali-aran")
@@ -39,6 +45,94 @@ def test_dismissal_notice_by_service(hire: date, duration: int, amount: str) -> 
     due = next(d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert due.inputs["indemnity_months"] == Decimal(duration)
     assert due.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("level", "amount"),
+    [
+        pytest.param("PII4", "15297.71", id="professional"),
+        pytest.param("ISPETTORE_SPECIALISTA", "12013.69", id="inspector"),
+    ],
+)
+def test_notice_of_the_agency_levels(level: str, amount: str) -> None:
+    """c209278 art. 28(1)(c) p. 44: four months "in tutti i casi", no level left out.
+
+    c246097 Table 4 p. 67 over 12: 3530.24 and 2772.39, each x 13/12 x 4.
+    """
+    end = date(2026, 3, 10)
+    result = commercio_run(
+        NoticeIndemnityEvent(end),
+        ccnl_id=_CCNL,
+        level_code=level,
+        employer=EmployerProfile(
+            headcount=Headcount(20), subsector="enac_ansfisa_ansv"
+        ),
+        employment_period=EmploymentPeriod(date(2016, 2, 10), end, _DISMISSAL, False),
+    )
+    due = next(d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("cause", "contract"),
+    [
+        pytest.param(
+            TerminationCause.FIXED_TERM_EXPIRY,
+            FixedTerm(term_ends_on=date(2026, 3, 10)),
+            id="term-expiry",
+        ),
+        pytest.param(
+            TerminationCause.MANDATORY_RETIREMENT, Permanent(), id="retirement"
+        ),
+    ],
+)
+def test_automatic_ends_owe_no_notice(
+    cause: TerminationCause, contract: FixedTerm | Permanent
+) -> None:
+    """c84769 art. 54(10) p. 60 and art. 68(2) p. 84: the contract ends by itself."""
+    end = date(2026, 3, 10)
+    result = commercio_run(
+        NoticeIndemnityEvent(end),
+        ccnl_id=_CCNL,
+        level_code=_LEVEL,
+        contract_type=contract,
+        employment_period=EmploymentPeriod(date(2025, 2, 10), end, cause),
+    )
+    assert not [i for i in result.issues if i.code == "notice_exemption_missing"]
+    assert sum(d.amount for d in result.decisions if "notice" in d.reason_code) == 0
+
+
+@pytest.mark.parametrize(
+    "period",
+    [
+        pytest.param(
+            EmploymentPeriod(
+                date(2016, 2, 10), date(2026, 3, 10), TerminationCause.DEATH
+            ),
+            id="death",
+        ),
+        pytest.param(
+            EmploymentPeriod(
+                date(2016, 2, 10),
+                date(2026, 3, 10),
+                _DISMISSAL,
+                False,
+                permanent_incapacity=True,
+            ),
+            id="incapacity",
+        ),
+    ],
+)
+def test_death_and_incapacity_pay_the_whole_notice(period: EmploymentPeriod) -> None:
+    """c209278 art. 28(8) p. 45: over ten years, 4 x 1834.56 x 13/12 = 7949.76."""
+    result = commercio_run(
+        NoticeIndemnityEvent(date(2026, 3, 10)),
+        ccnl_id=_CCNL,
+        level_code=_LEVEL,
+        employment_period=period,
+    )
+    due = next(d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.amount == Decimal("7949.76")
 
 
 @pytest.mark.parametrize(
