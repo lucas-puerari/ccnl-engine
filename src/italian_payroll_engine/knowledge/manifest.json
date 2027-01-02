@@ -4158,7 +4158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2999f8fc2f809f55cf92199c7359d9727f2f75b32a607ec1aed27f6c9f572986",
+      "source_hash": "8b6bd23ffea87edb4d0bd64c874857d6ffb4005aeafe82b01da9254ed9fdc535",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confapi.json.gz",

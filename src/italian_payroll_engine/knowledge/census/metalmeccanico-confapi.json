@@ -2397,6 +2397,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_days_not_worked_suspend_a_dismissal[sickness]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_indemnity_of_category_and_service[1-five-to-ten]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_indemnity_of_category_and_service[3-five-to-ten]",
+        "tests/knowledge/italian_payroll_engine/termination/test_confapi_notice_text.py::test_the_indemnity_of_category_and_service[8-over-ten-years]",
         "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-1-60-0-7-0.24]",
         "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-6-121-2-15-2.5]",
         "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_monthly_pay_tables_of_the_metalworkers[dismissal-metalmeccanico-confapi-9-60-2-0-2]"

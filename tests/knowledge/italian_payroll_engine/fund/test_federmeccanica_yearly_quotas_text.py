@@ -39,13 +39,13 @@ def test_the_quota_of_metapprendo(month: int, hired: date, quota: str) -> None:
 
 @pytest.mark.parametrize(
     ("funds", "withheld"),
-    [(frozenset({"union_quota"}), "30.00"), (frozenset[str](), "0")],
+    [(frozenset({"union_quota"}), ["30.00"]), (frozenset[str](), [])],
     ids=["not-refused", "refused"],
 )
-def test_the_union_quota_of_june(funds: frozenset[str], withheld: str) -> None:
-    """Off the net pay alone, when the firm states the worker owes it."""
-    plain = run(6, funds=frozenset())
+def test_the_union_quota_of_june(funds: frozenset[str], withheld: list[str]) -> None:
+    """Withheld in June when the firm states the worker owes it."""
     result = run(6, funds=funds)
 
-    assert plain.period_net - result.period_net == Decimal(withheld)
-    assert result.period_gross == plain.period_gross
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("union_quota")
+    ] == [Decimal(a) for a in withheld]

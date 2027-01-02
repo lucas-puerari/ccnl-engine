@@ -52,8 +52,8 @@ def test_the_residual_notice_of_art_130_pays_the_diaria(
 def test_the_function_allowance_of_a_quadro() -> None:
     """Art. 132 (2026 text, PDF p. 169) and the signed tables: 260.76 a month.
 
-    The tables print the total of the increases of art. 132 in the "altri el."
-    column of the quadro.
+    The increases worded in art. 132 add up to 260.77; the signed tables print
+    260.76 in the "altri el." column of the quadro, and the table prevails here.
     """
     result = commercio_run(level_code="Q", category=WorkerCategory.QUADRO)
 
