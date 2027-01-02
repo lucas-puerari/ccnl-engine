@@ -90,10 +90,10 @@
     {
       "id": "base_salary",
       "variant": "apprentice_first_18_months",
-      "clause": "Art. 20 comma 12",
+      "clause": "Art. 20 c. 11",
       "text": 0,
-      "page": 33,
-      "quote": "12. Nel primo periodo di apprendistato il lavoratore è inquadrato due livelli (due fasce retributive)",
+      "page": 32,
+      "quote": "La durata massima del periodo di apprendistato professionalizzante",
       "requirement_ids": [
         "base_salary_apprentice_first_18_months"
       ]
@@ -101,10 +101,10 @@
     {
       "id": "base_salary",
       "variant": "apprentice_graduate_30_months",
-      "clause": "Art. 20 comma 12",
+      "clause": "Art. 20 c. 12",
       "text": 0,
       "page": 33,
-      "quote": "finale decorsi 30 mesi di apprendistato. Gli apprendisti con destinazione finale al terzo livello",
+      "quote": "inerente alle mansioni svolte oppure richiesta all’atto dell’assunzione",
       "requirement_ids": [
         "base_salary_apprentice_graduate_30_months"
       ]
@@ -112,10 +112,10 @@
     {
       "id": "base_salary",
       "variant": "apprentice_second_18_months",
-      "clause": "Art. 20 comma 12",
+      "clause": "Art. 20 c. 11",
       "text": 0,
-      "page": 33,
-      "quote": "sotto quello di destinazione finale; nel secondo periodo un livello (una fascia retributiva) sotto",
+      "page": 32,
+      "quote": "La durata massima del periodo di apprendistato professionalizzante",
       "requirement_ids": [
         "base_salary_apprentice_second_18_months"
       ]
@@ -661,10 +661,10 @@
     {
       "id": "higher_duties",
       "variant": "higher_area",
-      "clause": "Art. 24 comma 3",
+      "clause": "Art. 24 c. 3",
       "text": 0,
       "page": 71,
-      "quote": "3. Al lavoratore comunque assegnato a compiere mansioni inerenti all’Area Professionale superiore",
+      "quote": "un compenso non inferiore alla differenza tra la sua normale retribuzione e la retribuzione minima contrattuale",
       "requirement_ids": [
         "higher_duties_higher_area"
       ]
@@ -672,10 +672,10 @@
     {
       "id": "higher_duties",
       "variant": "higher_band",
-      "clause": "Art. 24 comma 4",
+      "clause": "Art. 24 c. 4",
       "text": 0,
       "page": 71,
-      "quote": "4. Il lavoratore assegnato a svolgere le mansioni proprie del profilo professionale appartenente ad",
+      "quote": "ha diritto a ricevere il relativo trattamento economico",
       "requirement_ids": [
         "higher_duties_higher_band"
       ]
@@ -2034,10 +2034,10 @@
     {
       "id": "worker_category",
       "variant": "crm_bpo_areas",
-      "clause": "Art. 4 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 4",
       "text": 0,
-      "page": 137,
-      "quote": "In ragione di quanto precede il nuovo sistema di classificazione del personale, che sarà adottato a far",
+      "page": 151,
+      "quote": "A tali lavoratrici/tori è attribuita la qualifica di “Quadro”",
       "requirement_ids": [
         "worker_category_crm_bpo_areas"
       ]

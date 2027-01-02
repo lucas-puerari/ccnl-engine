@@ -127,7 +127,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP professionalizzante, under_classification (art. 20 c. 12 of the coordinated text, p. 33): 36 months, the first 18 two levels below the destination, the next 18 one level below, then the destination. Third level (B1): one level below for the whole time. Graduates whose degree is of the profile reach the destination after 30 months: the tracks professionalizzante_laureati and, for the third level, professionalizzante_laureati_terzo_livello, stated by the caller. A1, A2 and D1 (Quadri) are not destinations.",
+        "text": "APPRENTICESHIP professionalizzante (Art. 20 cc. 11-12, pp. 32-33): at most 36 months, with 18 months two levels below, then one below. Third-level destinations are one below throughout. A degree relevant to the duties or required at hiring qualifies for target pay after 30 months. Select the corresponding named graduate track. Qualification dates and shorter individual programmes are not inferred from the maximum. A1, A2 and D1 are not destinations in the general part.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -5477,19 +5477,13 @@
             "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
             "published_on": "2025-11-11"
           },
-          "page": "203",
-          "section": "Allegato 9, tabella di confluenza",
-          "quote": "Parte Speciale CRM/BPO"
+          "page": "151",
+          "section": "CRM/BPO Art. 4",
+          "quote": "A tali lavoratrici/tori è attribuita la qualifica di “Quadro”"
         },
-        "transformation": "Quadri is D1 in the special part and D1 in the general one: the codes carry the prefix CRM because B1, B2 and B3 are other levels here.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2027-01-02T14:00:00Z",
-          "effective_from": "2026-01-01",
-          "verification_status": "unverified"
-        }
-      }
+        "transformation": "Area D, fascia 1 of the special part is the quadro classification."
+      },
+      "category": "quadro"
     }
   ],
   "apprenticeship": [
@@ -5524,7 +5518,24 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "32",
+          "section": "Art. 20 c. 11",
+          "quote": "La durata massima del periodo di apprendistato professionalizzante"
+        },
+        "transformation": "The standard pay progression represents the 36-month maximum, not a mandatory individual training term."
+      }
     },
     {
       "type": "under_classification",
@@ -5544,7 +5555,24 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "32",
+          "section": "Art. 20 c. 11",
+          "quote": "La durata massima del periodo di apprendistato professionalizzante"
+        },
+        "transformation": "The standard pay progression represents the 36-month maximum, not a mandatory individual training term."
+      }
     },
     {
       "type": "under_classification",
@@ -5578,7 +5606,24 @@
           "levels_below": 0
         }
       ],
-      "named_only": true
+      "named_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "33",
+          "section": "Art. 20 c. 12",
+          "quote": "inerente alle mansioni svolte oppure richiesta all’atto dell’assunzione"
+        },
+        "transformation": "Target pay after 30 months for a qualifying degree; does not state an earlier end to training."
+      }
     },
     {
       "type": "under_classification",
@@ -5599,7 +5644,24 @@
           "levels_below": 0
         }
       ],
-      "named_only": true
+      "named_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "33",
+          "section": "Art. 20 c. 12",
+          "quote": "inerente alle mansioni svolte oppure richiesta all’atto dell’assunzione"
+        },
+        "transformation": "Target pay after 30 months for a qualifying degree; does not state an earlier end to training."
+      }
     }
   ],
   "ruleset": {
@@ -5608,7 +5670,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "0af5a8c4f488650b9ad6774dafe5b4e481dd339522f2c7ac5f8aef55f7875130",
+    "source_hash": "0e6e0f1f36662c6532faeb92d936a663a2e8fbfdb1a9fdce8abb3ab624936476",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10192,6 +10254,30 @@
           }
         }
       }
-    ]
+    ],
+    "higher_duties": {
+      "minimum_allowances": [
+        "ERS",
+        "ERS_SETTORE",
+        "IND_FUN"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "71",
+          "section": "Art. 24 cc. 1-4",
+          "quote": "un compenso non inferiore alla differenza tra la sua normale retribuzione e la retribuzione minima contrattuale"
+        },
+        "transformation": "From the first day, including temporary replacements, pay the higher contractual minimum less normal pay. Through 30 June use the higher level. From 1 July use the higher area and relevant band (first band if unspecified), or the higher band within the same area. Caller selects the destination. The promotion test changes from 9 months at level 6 or 6 elsewhere to 9 months in Area C or 6 elsewhere, within 3 years, for qualifying non-continuous duties. Protected replacements generally do not count. A higher band within the same area requires express confirmation after six continuous months. The promotion tests are not automated."
+      }
+    }
   }
 }

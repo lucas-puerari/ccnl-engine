@@ -28,7 +28,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import InvalidInputError, PeriodResult
+from italian_payroll_engine import InvalidInputError, PayrollEngine, PeriodResult
 from italian_payroll_engine.events import (
     NoticeIndemnityEvent,
     OvertimeEvent,
@@ -41,6 +41,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     TerminationCause,
     WeeklyHours,
+    WorkerCategory,
 )
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.working_time.models import WorkKind
@@ -97,6 +98,23 @@ def test_a_level_of_the_other_part_is_refused(
     """B1 is the 3rd level in the general part and the 2nd in the special one."""
     with pytest.raises(InvalidInputError, match="crm_bpo"):
         run_tlc(4, level=level, employer=employer)
+
+
+def test_d1_is_a_quadro() -> None:
+    """CRM Art. 4 p. 151: 'attribuita la qualifica di “Quadro”', EUR 98.13.
+
+    April p. 156: 2419.25 + 54.99 + 98.13 = EUR 2572.37, even without
+    stating the category separately.
+    """
+    levels = PayrollEngine.bundled().list_levels(
+        "telecomunicazioni-asstel", subsector="crm_bpo"
+    )
+    assert (
+        next(level for level in levels if level.code == "CRM-D1").category
+        is WorkerCategory.QUADRO
+    )
+    result = run_tlc(4, level="CRM-D1", employer=_CRM, employment={"category": None})
+    assert _pay(result) == Decimal("2572.37")
 
 
 def test_an_unstated_activity_is_paid_by_the_general_part_with_a_notice() -> None:
