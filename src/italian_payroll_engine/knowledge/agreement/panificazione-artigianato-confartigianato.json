@@ -158,7 +158,7 @@
       },
       {
         "kind": "info",
-        "text": "RELIEF BAKERS (art. 21 quinquies, p. 61): the role 'turnista_panettiere' on levels A1 to A4 (the operai bakers) is paid the hours worked at the retribuzione tabellare plus 37%, which stands for the thirteenth, the indennità speciale, the holidays, the leave and the TFR. DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is among the sums it stands for."
+        "text": "RELIEF BAKERS (art. 21 quinquies, p. 61): the role 'turnista_panettiere' on levels A1 to A4 (the operai bakers) is paid the hours worked at the retribuzione tabellare plus 37%, which stands for the thirteenth, the indennità speciale, the holidays, the leave and the TFR. DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is among the sums it stands for; and it is on the hour of the nights, the overtime and the holidays too."
       },
       {
         "kind": "info",
@@ -6132,7 +6132,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "e57d563a157931c3e4ce5b9a7d85bb89907886219013ed0b0d6d36ac78866f97",
+    "source_hash": "0bf04e67fdaee9e896783e1ac111b957194d3a6ff2ab56dfd236bcbb96ff2f80",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

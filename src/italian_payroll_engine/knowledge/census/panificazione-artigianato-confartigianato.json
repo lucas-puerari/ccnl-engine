@@ -734,7 +734,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_forty_hours_with_the_37_percent[A4]",
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_the_37_percent_is_on_the_nights_and_the_overtime_too"
       ],
-      "remediation": "DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is one of the sums it stands for; on the whole pay A2 would take 610.14 for 40 hours, not 583.97. The role turnista_panettiere on levels A1 to A4 and the hours worked in PeriodFacts.ordinary_hours_worked. The TFR stays inside the 37%, as the clause says: confirm with a lawyer a TFR paid by the month (art. 2120 c.c.)."
+      "remediation": "DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is one of the sums it stands for; on the whole pay A2 would take 610.14 for 40 hours, not 583.97. It is also on the hour of the nights, overtime and holidays: eight hours at night take 58.40, on the plain hour of art. 24 bis 44.54. The role turnista_panettiere on levels A1 to A4 and the hours worked in PeriodFacts.ordinary_hours_worked. The TFR stays inside the 37%, as the clause says: confirm with a lawyer a TFR paid by the month (art. 2120 c.c.)."
     },
     {
       "id": "rest_day_moved_without_notice",

@@ -57,9 +57,8 @@ def test_role_selection_and_hourly_divisor_share() -> None:
     assert hourly_ratio(twenty, None) == 1
 
 
-@pytest.mark.parametrize("field", ["subsector_rise", "rates_price_supplements"])
-def test_what_acts_on_the_rates_needs_them(field: str) -> None:
-    """A pay by category with no rate has nothing to raise nor to price with."""
+def test_the_supplements_are_priced_on_rates_alone() -> None:
+    """A pay by the hour with no selected rate has no such hour."""
     spec = load_ccnl("turismo-federalberghi-alberghi-minori").parameters.hourly_pay
     assert spec is not None
     bare = spec.model_dump() | {
@@ -68,9 +67,7 @@ def test_what_acts_on_the_rates_needs_them(field: str) -> None:
         "subsector_rise": None,
     }
     assert HourlyPay.model_validate(bare).rates == ()
-    stated = {"subsector_rise": spec.subsector_rise, "rates_price_supplements": True}
     with pytest.raises(
-        ValueError,
-        match="Value error, a sub-sector rise or a supplement hour needs rates",
+        ValueError, match="Value error, the supplements need rates to be priced on"
     ):
-        HourlyPay.model_validate(bare | {field: stated[field]})
+        HourlyPay.model_validate(bare | {"rates_price_supplements": True})

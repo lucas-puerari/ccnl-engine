@@ -248,8 +248,11 @@ class HourlyPay(BaseModel):
         ):
             msg = "a minimum per service requires its own provenance"
             raise ValueError(msg)
-        if not self.rates and (self.subsector_rise or self.rates_price_supplements):
-            msg = "a sub-sector rise or a supplement hour needs rates"
+        if self.subsector_rise is not None and not self.rates:
+            msg = "a sub-sector rise needs rates to raise"
+            raise ValueError(msg)
+        if self.rates_price_supplements and not self.rates:
+            msg = "the supplements need rates to be priced on"
             raise ValueError(msg)
         if not (self.categories or self.levels or self.every_worker or self.rates):
             msg = "hourly_pay needs categories, levels, every_worker or rates"
