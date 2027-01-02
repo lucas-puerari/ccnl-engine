@@ -15,7 +15,8 @@
       "calculation": "additional_services",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[additional-service]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[additional-service]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_additional_services_start_the_day_after_the_signature"
       ],
       "remediation": "Price approved hours at EUR 50 for eligible full-time healthcare professionals; declare any more favourable local amount separately."
     },
@@ -742,9 +743,10 @@
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[nurse]"
       ],
-      "remediation": "State actual shifts in qualifying units (Art. 68 c. 2, PDF p. 93) for sanitary."
+      "remediation": "State actual shifts in qualifying units (Art. 68 c. 2, PDF p. 93) for sanitary. Same 5.00 from 1 January 2023 (2022 signature, Art. 107 cc. 2 and 7, pp. 150-151), the prison health service only from 28 October 2025."
     },
     {
       "id": "hazardous_unit_allowance_technical_support",
@@ -759,6 +761,7 @@
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[ota]"
       ],
       "remediation": "Recheck art. 68 c. 2 (PDF p. 93). The caller states the days of presence as shifts of the service unita_disagiata."
@@ -920,9 +923,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[4910-a-year]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[5300-a-year]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures"
       ],
-      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately."
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. Until 27 October 2025 every high and medium assignment absorbed it (2022 signature, Art. 32 c. 6, p. 52): the medium one is not dated here, and no public payslip before 2026 is computed."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -2324,10 +2328,11 @@
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[half-turn]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[turn]"
       ],
-      "remediation": "Recheck art. 31 c. 7 (PDF p. 48)."
+      "remediation": "PDF p. 48: 1.80 an hour; the same from 3 November 2022 (2022 signature, Art. 44 c. 7, p. 67)."
     },
     {
       "id": "strike_deduction_daily",

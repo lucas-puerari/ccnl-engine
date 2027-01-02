@@ -7864,7 +7864,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "a9e1a334e6312dbcb43f20ad9447556c14fe1a7a7259a64a3b70303d38109093",
+    "source_hash": "196bea4001c1d471c7a6e656eaf6274dde5cb0436e6f94394d38efd427ca46fa",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8744,6 +8744,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "0"
@@ -8793,6 +8822,35 @@
           "kind": "percentage",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
               {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
@@ -8844,6 +8902,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "0"
@@ -8894,6 +8981,35 @@
           "kind": "percentage",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
               {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
@@ -9217,6 +9333,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "5.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "150-151",
+                    "section": "Art. 107 cc. 2 and 7",
+                    "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Same amounts of the 2025 text, from 1 January 2023 (c. 7). The units of the prison health service enter only with the 2025 signature: Art. 107 c. 2 does not list them."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "5.00"
@@ -9266,6 +9411,35 @@
           "work": "day_shift",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "1.50",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "150-151",
+                    "section": "Art. 107 cc. 2 and 7",
+                    "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Same amounts of the 2025 text, from 1 January 2023 (c. 7). The units of the prison health service enter only with the 2025 signature: Art. 107 c. 2 does not list them."
+                }
+              },
               {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
@@ -10964,6 +11138,35 @@
       "turn_rate": {
         "periods": [
           {
+            "valid_from": "2022-11-03",
+            "valid_until": "2025-10-28",
+            "value": "21.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2019-2021",
+                  "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                },
+                "page": "67",
+                "section": "Art. 44 c. 7",
+                "quote": "La pronta disponibilità ha durata di norma di dodici ore; essa dà diritto ad una indennità oraria di euro 1,80 lorde"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2022-11-03"
+              },
+              "transformation": "1.80 x 12 = 21.60 a turn. In force from the day after the signature (Art. 2 c. 2, PDF p. 10)."
+            }
+          },
+          {
             "valid_from": "2025-10-28",
             "valid_until": null,
             "value": "21.60"
@@ -11214,7 +11417,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2025-10-27",
+                "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "50"
               }
@@ -11241,9 +11444,9 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:01.678073+00:00",
               "verification_status": "unverified",
-              "effective_from": "2025-10-27"
+              "effective_from": "2025-10-28"
             },
-            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings."
+            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings. In force from the day after the signature (Art. 2 c. 2, PDF p. 7)."
           }
         },
         {

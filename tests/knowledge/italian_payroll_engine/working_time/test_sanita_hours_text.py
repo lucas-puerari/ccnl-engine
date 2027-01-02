@@ -42,6 +42,7 @@ from typing import Any
 import pytest
 
 from italian_payroll_engine import PayrollRun, PeriodResult
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -411,3 +412,43 @@ def test_a_strike_does_not_lower_the_limit_of_the_month() -> None:
 
     assert _off(run(3, strike, rest)) == [Decimal("79.87"), Decimal("2209.82")]
     assert _off(run(3, rest, strike)) == [Decimal("2209.82"), Decimal("79.87")]
+
+
+def test_the_hours_pay_between_the_two_signatures() -> None:
+    """CCNL 2.11.2022, in force until 27 October 2025.
+
+    - Art. 32 c. 6 (p. 52): the assignment "di complessità media ed elevata
+      assorbe il compenso per il lavoro straordinario", with no threshold.
+    - Art. 107 cc. 2 and 7 (pp. 150-151): 5.00 and 1.50 a day in the units "a
+      decorrere dall'1 gennaio 2023".
+    - Art. 44 c. 7 (p. 67): "una indennità oraria di euro 1,80 lorde", x 12 =
+      21.60, from the day after the signature (Art. 2 c. 2, p. 10).
+    """
+    rules = load_ccnl("sanita-aran").work_rules
+    supplements, standby = rules.time_supplements, rules.standby_rules
+    assert supplements is not None
+    assert standby is not None
+    absorbed = [b for b in supplements.overtime_bands if b.role == "incarico_elevato"]
+    units = {
+        b.code: b.rate
+        for b in supplements.supplement_bands
+        if b.service == "unita_disagiata"
+    }
+    assert len(absorbed) == 4
+    for day in (date(2023, 1, 1), date(2025, 10, 27), date(2025, 10, 28)):
+        assert {b.rate.value_at(day) for b in absorbed} == {Decimal(0)}
+        assert units["U_UNIT_5"].value_at(day) == Decimal("5.00")
+        assert units["U_UNIT_6"].value_at(day) == Decimal("1.50")
+        assert standby.turn_rate.value_at(day) == Decimal("21.60")
+    assert standby.turn_rate.periods[0].valid_from == date(2022, 11, 3)
+
+
+def test_the_additional_services_start_the_day_after_the_signature() -> None:
+    """CCNL 27.10.2025 Art. 32 c. 2 (p. 49), 50 an hour, in force by Art. 2 c. 2 (p. 7).
+
+    "Gli effetti decorrono dal giorno successivo alla data di stipulazione".
+    """
+    separate = load_ccnl("sanita-aran").work_rules.separate_work
+    assert separate is not None
+    (period,) = separate.rates[0].rate.periods
+    assert (period.valid_from, period.value) == (date(2025, 10, 28), Decimal(50))
