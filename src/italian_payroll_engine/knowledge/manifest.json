@@ -3178,7 +3178,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "240f2a71c62af0a27209f297a1fba67b02f2ed7ad09906305f9a24a7402d9c89",
+      "source_hash": "7695a9cba6d386729861806cf410f2bcdb0b20f66f4330929bd6e26ed3c9216e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/dirigenza-funzioni-locali-aran.json.gz",
