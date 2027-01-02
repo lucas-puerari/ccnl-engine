@@ -73,16 +73,22 @@ Scegli livello e contratto dal [catalogo](../contracts/index.md). Per il non con
 
 `hourly_divisor_weekly_hours` fissa le 40 ore contrattuali, non quelle della famiglia. Senza `full_time_weekly_hours`, B a 20 ore riceve 1.215,07 € × 20 / 40 = 607,54 €. Se indichi un tempo pieno, resta quello; oltre 40 ore settimanali il motore richiede `full_time_weekly_hours`, perché l'eccedenza può essere straordinario o un altro accordo.
 
-Per il convivente dell'art. 14 c. 2 la Tabella B vale a qualsiasi orario entro 30 ore, con vitto e alloggio interi: B super riceve 737,39 € sia a 20 sia a 30 ore. `flat_pay_max_weekly_hours` vale 30: niente proporzione o tempo pieno da indicare; oltre il limite ottieni `InvalidInputError`. Gli scatti sono il 4% del minimo Tabella B (art. 37). Per fascia INPS, straordinari e proporzioni, la paga oraria è la mensile divisa per le ore mensili (`weekly_hours` × 52 / 12): B super a 10 ore vale 17,02 € all'ora, terza fascia INPS.
+Per il convivente dell'art. 14 c. 2 la Tabella B vale a qualsiasi orario entro 30 ore, con vitto e alloggio interi: B super riceve 737,39 € sia a 20 sia a 30 ore. Non devi indicare proporzione o tempo pieno (`flat_pay_max_weekly_hours` vale 30). Oltre le 30 ore ottieni `InvalidInputError`.
+
+Gli scatti sono il 4% del minimo Tabella B (art. 37). Per fascia INPS, straordinari e proporzioni, la paga oraria è la mensile divisa per le ore mensili (`weekly_hours` × 52 / 12): B super a 10 ore vale 17,02 € all'ora, terza fascia INPS.
 
 Per il convivente dell'art. 14 c. 1 la Tabella A dà minimi mensili, ma il CCNL non dice come proporzionarli sotto 54 ore. Il motore usa il tempo pieno dichiarato: C super a 40 ore su 54 riceve 884,33 €.
 
 ## Contributo Cas.Sa.Colf { #cassacolf-contribution }
 
-L'art. 54 c. 2 e il chiarimento a verbale 6 prevedono 0,06 € per ora retribuita dal 1 gennaio 2021: 0,02 € a carico del lavoratore e 0,04 € del datore, per Cas.Sa.Colf e altri enti bilaterali. Il motore usa `contributable_hours`: registra la trattenuta in `bilateral_fund_employee`, il costo in `bilateral_fund_employer` e la decisione `assistance_contribution` con ore, aliquote e fonte. INPS e Cas.Sa.Colf usano le ore dichiarate. Con 0 ore sulla tredicesima non ci sono contributi. Il piano annuale usa `default_facts` anche per la tredicesima, se non passi ore specifiche. Il bundle non stabilisce se siano dovute: segnala `extra_month_hours`.
+Dal 1 gennaio 2021 si pagano 0,06 € per ora retribuita a Cas.Sa.Colf e agli altri enti bilaterali (art. 54 c. 2 e chiarimento a verbale 6): 0,02 € li paga il lavoratore e 0,04 € il datore.
+
+INPS e Cas.Sa.Colf usano le stesse ore, `contributable_hours`. Registra la trattenuta in `bilateral_fund_employee`, il costo in `bilateral_fund_employer` e la decisione `assistance_contribution` con ore, aliquote e fonte.
+
+Con 0 ore sulla tredicesima non ci sono contributi. Il piano annuale usa `default_facts` anche per la tredicesima, se non passi ore specifiche. I dati inclusi non dicono se siano dovuti: il motore segnala `extra_month_hours`.
 ## Nessuna trattenuta fiscale in busta paga { #no-withholding-on-the-payslip }
 
-Una famiglia privata non è sostituto d'imposta. L'art. 23 c. 1 DPR 600/1973, valido fino al 31 dicembre 2026, e dal 1 gennaio 2027 l'art. 33 c. 1 del testo unico D.Lgs. 33/2025 (art. 243, modificato dal D.L. 200/2025 art. 4) elencano enti, società, imprese individuali, professionisti e condomìni, non la famiglia. Quindi il cedolino domestico non applica:
+Una famiglia privata non è sostituto d'imposta. La legge elenca enti, società, imprese individuali, professionisti e condomìni, ma non la famiglia. È l'art. 23 c. 1 DPR 600/1973, valido fino al 31 dicembre 2026, e dal 1 gennaio 2027 l'art. 33 c. 1 del testo unico D.Lgs. 33/2025 (art. 243, modificato dal D.L. 200/2025 art. 4). Quindi il cedolino domestico non applica:
 
 | Voce | Fonte |
 |---|---|
