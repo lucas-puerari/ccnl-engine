@@ -41,7 +41,7 @@ Un episodio di malattia può durare più mesi e avere ricadute.
 
 ### Episodio certificato { #sicknessepisode }
 
-Invia un `SicknessEpisode` con `episode_id` stabile e date dei certificati. Per una ricaduta usa `relapse_of`. Ripeti identificativo e inizio in ogni elaborazione ordinaria interessata; puoi prolungare `ended_on`. Solo l'elaborazione che registra il mensile, ordinaria o di cessazione senza ordinaria chiusa, accetta l'episodio. I giorni non vengono pagati due volte.
+Invia un `SicknessEpisode` con `episode_id` stabile e date dei certificati. Per una ricaduta usa `relapse_of`. Ripeti identificativo e inizio in ogni esecuzione ordinaria interessata; puoi prolungare `ended_on`. Solo l'esecuzione che registra il mensile, ordinaria o di cessazione senza ordinaria chiusa, accetta l'episodio. I giorni non vengono pagati due volte.
 
 Il numero del giorno nell'episodio prosegue dopo una ricaduta:
 
@@ -78,11 +78,11 @@ Turismo e Pubblici Esercizi non prevedono l'anticipo (`seasonal_advanced: false`
 
 Per tempo determinato, INPS copre al massimo i giorni lavorati presso qualsiasi datore nei 12 mesi precedenti (`SicknessEpisode.prior_worked_days`, art. 5 c. 1 D.L. 463/1983). Con 30 giorni o meno, copre al massimo 30 giorni nell'anno solare e paga direttamente (c. 3).
 
-Il datore anticipa solo entro i giorni di calendario di impiego nei 12 mesi: i successivi sono pagati direttamente da INPS (c. 5), non nel cedolino.
+Il datore anticipa solo entro i giorni di calendario di impiego nei 12 mesi: i successivi sono pagati direttamente da INPS (c. 5), non nel cedolino. Il cambio d'anno non riavvia i limiti del c. 1 o del c. 3 nello stesso episodio (circ. INPS 160/1983). Oltre il limite (anche agricolo), i giorni sono malattia non pagata `fixed_term_limit`, con trattenuta.
 
-Senza `prior_worked_days` il motore non applica il limite e segnala `provisional` `sickness_fixed_term_prior_work_unknown`. Nei CCNL pubblici proporzionali al servizio conta [solo i giorni minimi certi](work-rules-sickness-history.md#sickness-counted-over-several-episodes).
+Senza `prior_worked_days` il motore non applica il limite e segnala `provisional` `sickness_fixed_term_prior_work_unknown`. Nei CCNL pubblici proporzionali conta [solo i giorni minimi certi](work-rules-sickness-history.md#sickness-counted-over-several-episodes).
 
-Gli operai agricoli a termine (`inps_regime` `agricoltura`, operai agricoli e florovivaisti) sono pagati direttamente dal primo giorno indennizzato, senza il limite del c. 1. Servono almeno 51 giorni negli elenchi (`SicknessEpisode.agricultural_days`), nell'anno precedente o, se la malattia passa al nuovo anno, nell'anno iniziale (circ. INPS 157/1984 punto 2.4). Contano anche i giorni non pagati. Il cambio d'anno non riavvia i limiti del c. 1 o del c. 3 nello stesso episodio (circ. INPS 160/1983). Oltre il limite, i giorni sono malattia non pagata `fixed_term_limit`, con trattenuta.
+Gli operai agricoli a termine (`inps_regime` `agricoltura`, operai agricoli e florovivaisti) sono pagati direttamente dal primo giorno indennizzato, senza il limite del c. 1. Servono almeno 51 giorni negli elenchi (`SicknessEpisode.agricultural_days`), nell'anno precedente o, se la malattia passa al nuovo anno, nell'anno iniziale (circ. INPS 157/1984 punto 2.4). Contano anche i giorni non pagati.
 
 INPS indennizza al massimo 180 giorni di malattia per anno solare, inclusi carenza, domeniche e festivi di tutti gli episodi registrati (circ. INPS 120/2004 allegato 2); non vede gli altri. L'episodio che attraversa l'anno conserva carenza e fascia, ma può ottenere altri 180 giorni (circ. INPS 9/1983 punto 1 e 145/1993 punto 6):
 
@@ -100,9 +100,7 @@ Il motore ordina gli episodi per inizio e scarta i giorni che superano la paga m
 
 Registra `absence_deduction`, indennità `sickness_inps_item` fuori dall'imponibile contributivo (contributi figurativi), integrazione e carenza `sickness_item`. Il TFR conserva il mensile pieno (art. 2120 c. 3 c.c.).
 
-Alcuni CCNL imputano al mensile soltanto la parte mensile dell'indennità e recuperano i ratei della 13ª e 14ª quando le pagano (`counted_indemnity: monthly_pay`, Autoscuole art. 23 D cc. 3-6). Il mese di malattia registra `ExtraMonthWindow.insurer_ratei`; l'elaborazione della mensilità aggiuntiva o l'ultima del rapporto trattiene `insurer_ratei_<run>`, fuori dagli imponibili INPS e IRPEF, non dalla base TFR.
-
-Se la malattia segue il pagamento della mensilità, trattiene nella propria elaborazione. Senza quota nota, `insurer_ratei_unknown` e nessuna trattenuta. La maternità usa analogamente `extra_months_withheld`.
+Alcuni CCNL imputano al mensile soltanto la parte mensile dell'indennità e recuperano i ratei della 13ª e 14ª quando le pagano (`counted_indemnity: monthly_pay`, Autoscuole art. 23 D cc. 3-6). Il mese di malattia registra `ExtraMonthWindow.insurer_ratei`; l'esecuzione della mensilità aggiuntiva o l'ultima del rapporto trattiene `insurer_ratei_<run>`, fuori dagli imponibili INPS e IRPEF, non dalla base TFR. Se la malattia segue il pagamento della mensilità, trattiene nella propria esecuzione. Senza quota nota, `insurer_ratei_unknown` e nessuna trattenuta. La maternità usa analogamente `extra_months_withheld`.
 
 Lo stato chiuso salva gli episodi fino all'ultimo giorno elaborato in `EmploymentAccrualState.sickness_episodes`; `OpeningBalances` importa le stesse registrazioni da un altro fornitore. Ogni episodio produce una decisione `sickness` con giorni classificati negli input.
 
