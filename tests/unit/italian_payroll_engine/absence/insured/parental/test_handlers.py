@@ -617,3 +617,37 @@ def test_parental_uncertain_cohort_reports_the_missing_protection_end() -> None:
         "protection_ended_on",
         CalculationStatus.PROVISIONAL,
     )
+
+
+@pytest.mark.parametrize(
+    ("month", "before", "paid", "days"),
+    [(8, 50, "993.46", 31), (9, 70, "371.91", 19), (9, 120, None, 0)],
+    ids=["both-months", "earlier-month", "used"],
+)
+def test_the_company_months_after_the_top_up(
+    month: int, before: int, paid: str | None, days: int
+) -> None:
+    """Poste art. 43 IX B: August and September 2026, past the months of the law.
+
+    August, 1,906.42: ten days at 80% of 2,224.16 / 30, 593.11, then 21 at 30%
+    of 1,906.42 / 30, 400.35.  September, 1,957.42: with 70 days before and the
+    31 of August, 19 are left of the 120, at 19.5742 a day.
+    """
+    event = ParentalLeaveEvent(
+        date(2026, 8, 1),
+        date(2026, 9, 30),
+        date(2024, 5, 1),
+        ParentalLeaveTaken(own_days=90, enhanced_days=60, shared_days=90),
+        topped_up_days_before=before,
+        individual_income=Decimal(30_000),
+    )
+    effect = _handle_parental_leave(
+        event, event_context(_req(month, slug="poste-italiane-k700", level="C"))
+    )
+
+    found = [
+        (i.amount, i.absence_days)
+        for i in effect.items
+        if i.kind == "absence_integration_item"
+    ]
+    assert found == ([] if paid is None else [(Decimal(paid), Decimal(days))])

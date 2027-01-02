@@ -28,8 +28,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 __all__ = [
+    "CompanyParentalMonths",
     "ParentalRateStep",
     "ParentalTopUp",
+    "company_integration",
     "rule_for_child",
     "sixth_month_days",
     "sixth_month_integration",
@@ -57,6 +59,32 @@ class ParentalRateStep(BaseModel):
     provenance: RuleProvenance | None = None
 
 
+class CompanyParentalMonths(BaseModel):
+    """Months of leave the employer alone pays, after those of the top-up.
+
+    Poste art. 43 IX B.2: "un'indennità pari al 30% della retribuzione per
+    ulteriori due mesi di congedo [...] qualora i periodi in questione non
+    rientrino tra i mesi indennizzati per legge".
+
+    Attributes:
+        rate: Share of a thirtieth of the monthly pay due for each day.
+        max_days: Days of the child paid, past ``ParentalTopUp.max_days``.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
+    max_days: int = Field(ge=1)
+
+    def due(self, pay: MonthPay) -> Decimal:
+        """Return the pay of one day.
+
+        Returns:
+            The unrounded share of a thirtieth of the monthly pay.
+        """
+        return self.rate * pay.monthly / _MONTH_DAYS
+
+
 class ParentalTopUp(BaseModel):
     """Employer supplement, capped by previous days when the agreement says so.
 
@@ -70,14 +98,17 @@ class ParentalTopUp(BaseModel):
     January 2024, 60% "Dal 1°marzo 2026") unless the step sets its own
     (Materiali da costruzione PMI art. 52: 100% for six months from 1
     January 2027).  A leave of ``only_standard_rate`` is one of art. 32 c. 1
-    a) and b): a single parent, of letter c), takes no step either.
+    a) and b): a single parent, of letter c), takes no step either, unless
+    ``single_parent`` says so (Poste art. 43 IX B: "a ciascun dipendente").
     ``added_to_insurer`` pays ``rate`` on top of the INPS indemnity, up to the
     whole base together, instead of up to ``rate`` (Legno art. 43: "pari al 30%
     della retribuzione", the sum "non potrà superare il 100%").
     ``child_age_years`` ends the clause on that birthday ("fino al sesto anno di
     vita"), which :func:`rule_for_child` writes in ``valid_until``, the first
-    day out.  ``earlier_clause_open`` says that the days before ``valid_from``
-    have another clause, not modelled: their leave is reported so.
+    day out.  ``company_months`` follow the days of the cap, on the days the
+    law leaves unpaid; such a day within the cap has the top-up itself.
+    ``earlier_clause_open`` says that the days before ``valid_from`` have
+    another clause, not modelled: their leave is reported so.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -93,6 +124,8 @@ class ParentalTopUp(BaseModel):
     valid_until: date | None = None
     earlier_clause_open: bool = False
     later_rates: tuple[ParentalRateStep, ...] = ()
+    single_parent: bool = False
+    company_months: CompanyParentalMonths | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -102,6 +135,9 @@ class ParentalTopUp(BaseModel):
             starts and self.valid_from is not None and starts[0] <= self.valid_from
         ):
             msg = f"later parental rates must follow valid_from in order; got {starts}"
+            raise ValueError(msg)
+        if self.company_months is not None and self.max_days is None:
+            msg = "the company months follow the max_days of the top-up"
             raise ValueError(msg)
         return self
 
@@ -141,7 +177,8 @@ class ParentalTopUp(BaseModel):
 
         Returns:
             True from ``valid_from`` to ``valid_until`` on an indemnified day,
-            at the standard rate only where the terms of the day say so.
+            at the standard rate only where the terms of the day say so, and
+            with company months on a day known to be paid nothing.
         """
         if rate is None and not self.covers_unindemnified:
             return False
@@ -149,11 +186,23 @@ class ParentalTopUp(BaseModel):
             return False
         if self.valid_until is not None and day >= self.valid_until:
             return False
+        if rate == 0 and self.company_months is not None:
+            return True
         step = self._step_on(day)
         only = self.only_standard_rate
         if step is not None and step.only_standard_rate is not None:
             only = step.only_standard_rate
         return not only or rate == standard
+
+    def takes(self, event: ParentalLeaveEvent | HourlyParentalLeaveEvent) -> bool:
+        """Return whether the clause is of the parent of ``event``.
+
+        Returns:
+            False for a single parent out of the months of letters a) and b).
+        """
+        return not (
+            event.single_parent and self.only_standard_rate and not self.single_parent
+        )
 
     def due(
         self, day: date, insurer_rate: Decimal, daily: Decimal, pay: MonthPay
@@ -203,6 +252,40 @@ def stated_rule(rule: ParentalTopUp | None, first: date) -> ParentalTopUp | None
     if rule is None or rule.valid_from is None or not rule.earlier_clause_open:
         return rule
     return None if first < rule.valid_from else rule
+
+
+def company_integration(
+    covered: list[tuple[date, Decimal | None]],
+    before: int | None,
+    first: date,
+    rules: ParentalTopUp | None,
+    pay: MonthPay,
+) -> tuple[int, Decimal]:
+    """Return the pay of the company months, past the days of the top-up.
+
+    A day INPS pays past the cap of the top-up counts for neither.
+
+    Args:
+        covered: The days the clause covers and the rate INPS pays on each.
+        before: The days the clause paid before the first of them; without it
+            no day is covered.
+        first: First day of the run.
+        rules: The clause, ``None`` without one.
+        pay: The pay of the month.
+
+    Returns:
+        The days of the run between the two caps, and their pay in cents.
+    """
+    if rules is None or rules.company_months is None or rules.max_days is None:
+        return 0, Decimal(0)
+    used, days, months = before or 0, 0, rules.company_months
+    for day, rate in covered:
+        if used < rules.max_days:
+            used += 1
+        elif rate == 0 and used < rules.max_days + months.max_days:
+            used += 1
+            days += day >= first
+    return days, money(days * months.due(pay))
 
 
 def sixth_month_days(

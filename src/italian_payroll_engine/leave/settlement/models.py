@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import CompetencePeriod, PayItem
     from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
+    from italian_payroll_engine.working_time.hourly.policies import HourlyBase
 
 __all__ = [
     "PERMIT_DEADLINE",
@@ -73,6 +74,8 @@ class SettlementTerms:
         full_time_hours_outside_tfr: Its elements excluded from the TFR.
         vertical_ferie_pay: Full-time monthly basis for residual ferie whose
             days were prorated by the vertical schedule.
+        hour_bases: The hour the permits of a bucket are paid at, when not
+            the monthly pay over the divisor (``OvertimeBank.overtime_hour``).
     """
 
     leave: LeaveTerms
@@ -95,6 +98,7 @@ class SettlementTerms:
     full_time_hours_pay: Decimal = Decimal(0)
     full_time_hours_outside_tfr: Decimal = Decimal(0)
     vertical_ferie_pay: Decimal | None = None
+    hour_bases: Mapping[LeaveBucket, HourlyBase] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

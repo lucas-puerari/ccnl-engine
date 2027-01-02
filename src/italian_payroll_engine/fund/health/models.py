@@ -286,17 +286,27 @@ class ContractualFund(FundScope):
                 and (self.opt_in_from is None or self.default_opt_in)
             ),
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
+        }
+        self._refuse(refused)
+        return self
+
+    @model_validator(mode="after")
+    def _check_alternative(self) -> Self:
+        own = self.alternative is not None and not self.alternative_in_pay
+        refused = {
             "alternative_in_pay needs an alternative": self.alternative_in_pay
             and self.alternative is None,
             "alternative_short_terms needs an alternative of its own": (
-                self.alternative_short_terms is not None
-                and (self.alternative is None or self.alternative_in_pay)
+                self.alternative_short_terms is not None and not own
             ),
         }
+        self._refuse(refused)
+        return self
+
+    def _refuse(self, refused: dict[str, bool]) -> None:
         if why := next((text for text, wrong in refused.items() if wrong), None):
             msg = f"{self.code}: {why}"
             raise ValueError(msg)
-        return self
 
     @property
     def charged_yearly(self) -> bool:

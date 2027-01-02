@@ -21,11 +21,13 @@ from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalan
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.services import leave_terms
 from italian_payroll_engine.leave.settlement.valuation.services import (
     _exit_hours_shares,
     _proportional_chain,
     _settlement_terms,
     _vertical_ferie_pay,
+    bank_hour,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.working_time.types import OvertimeKind
@@ -333,3 +335,45 @@ def test_a_vertical_week_values_its_days_by_their_hours(
         lambda run, chain, used: read[chain] if (run, used) == (ctx, rules) else None,
     )
     assert _vertical_ferie_pay(cast("RunContext", ctx), rules) == expected
+
+
+_ACCOUNT = LeaveBucket.BANCA_ORE
+_TEN_HOURS = LeaveBalance(
+    _ACCOUNT, 2026, _D(120), _D(0), premium_twelfths=_D(18), accrual_month=8
+)
+
+
+def test_the_bank_is_valued_at_the_overtime_hour() -> None:
+    """Poste level C: 1,957.42 x 14 / 12 over 156, the rateo in the hour."""
+    ctx = run_context("poste-italiane-k700", "C", month=12)
+    account = LeaveAccount((_TEN_HOURS,))
+    terms = leave_terms(ctx)
+
+    found = bank_hour(ctx, account, terms.rules)
+
+    assert list(found) == [_ACCOUNT]
+    assert found[_ACCOUNT].divisor == 156
+    assert found[_ACCOUNT].monthly.quantize(_D("0.01")) == _D("2283.66")
+    settled = _settlement_terms(ctx, terms, account)
+    assert settled.hour_bases == found
+    assert _settlement_terms(ctx, terms).hour_bases == {}
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "balance"),
+    [
+        ("poste-italiane-k700", "C", replace(_TEN_HOURS, taken_twelfths=_D(120))),
+        ("poste-italiane-k700", "C", LeaveBalance(_FERIE, 2026, _D(120), _D(0))),
+        ("autoscuole-unasca", "4", _TEN_HOURS),
+        ("poste-italiane-k700", None, _TEN_HOURS),
+    ],
+    ids=["nothing-left", "other-bucket", "plain-hour", "no-rules"],
+)
+def test_no_hour_of_its_own(
+    ccnl: str, level: str | None, balance: LeaveBalance
+) -> None:
+    """Without hours left, the clause or the rules, the monthly pay stands."""
+    ctx = run_context(ccnl, level or "C", month=12)
+    rules = None if level is None else leave_terms(ctx).rules
+
+    assert bank_hour(ctx, LeaveAccount((balance,)), rules) == {}

@@ -30,6 +30,7 @@ from italian_payroll_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     SupplementBand,
 )
+from italian_payroll_engine.working_time.supplement.policies import SupplementPay
 from italian_payroll_engine.working_time.week.rules import with_week_days
 
 if TYPE_CHECKING:
@@ -274,3 +275,16 @@ def test_a_quota_not_derived_says_why_on_the_day(
 
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "holiday_work")
     assert "HolidayWorkEvent.supplement_amount" in (raised.value.remediation or "")
+
+
+@pytest.mark.parametrize(
+    ("apart", "due"), [(True, "59.09"), (False, "0")], ids=["paid", "in-the-pay"]
+)
+def test_the_hours_of_a_day_are_paid_at_its_elements(apart: bool, due: str) -> None:
+    """Eight hours at 1277.86 / 173 = 7.386474 are 59.09 when due apart."""
+    amount, quota = day_pay(_EVENT, _band(), Decimal("0.10"), _terms(), _WHERE)
+    band = _band().model_copy(update={"hours_paid_apart": apart})
+    pay = SupplementPay(amount, band, Decimal("0.10"), Decimal(8), None, quota)
+
+    assert pay.apart == Decimal(due)
+    assert pay.posted
