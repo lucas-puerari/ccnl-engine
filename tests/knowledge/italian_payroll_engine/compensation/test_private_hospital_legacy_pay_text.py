@@ -72,6 +72,28 @@ def test_table_two_is_repriced_by_destination_grade(
     assert _tfr_base(run) == run.period_gross
 
 
+@pytest.mark.parametrize(("grade", "salary"), [("D4", "2209.98"), ("DS", "2101.08")])
+def test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice(
+    grade: str, salary: str
+) -> None:
+    """Table 2 ends at D3: do not infer another amount for D4 or DS."""
+    employment = EmploymentPeriod(date(1999, 1, 1))
+    award = commercio_run(
+        ccnl_id=_CCNL, level_code=grade, roles=_COHORT, employment_period=employment
+    )
+    plain = commercio_run(ccnl_id=_CCNL, level_code=grade, employment_period=employment)
+    listed = commercio_run(
+        ccnl_id=_CCNL, level_code="D3", roles=_COHORT, employment_period=employment
+    )
+    variant = "legacy_personal_award_unlisted_grade"
+    assert award.period_gross == plain.period_gross == Decimal(salary)
+    assert any(limit.variant == variant for limit in award.limitations)
+    assert all(
+        limit.variant != variant for limit in (*plain.limitations, *listed.limitations)
+    )
+    assert listed.period_gross == Decimal("2150.43")
+
+
 def test_fundamental_pay_separates_earned_and_deferred_components() -> None:
     """March D: 1,953.87 + 100 RIA + 51.60 Table 2 + 129.11 coordination.
 

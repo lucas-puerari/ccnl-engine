@@ -33,10 +33,10 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ✅ |
-| **Limiti di questo contratto** | — |
+| **Calcolo di base** | ⚠️ |
+| **Limiti di questo contratto** | base_salary |
 
-Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -246,7 +246,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-Nessun limite ancora valido registrato per questo contratto.
+!!! warning "sanita-privata-aiop-aris/legacy_personal_award_unlisted_grade · base_salary · effetto sugli importi: unknown · unsourced"
+    Art. 51 and Table 2 (pp. 72–73, 105): no personal award amount is published for D4 or DS. The table stops at D3. Do not infer either forfeiture of an individual undertaking or a contractual rate for either grade.
+
+    **Quando:** si applica `base_salary`; livello: D4, DS; ruolo: legacy_health_profession.
+
+    **Come si risolve:** Check the documented individual carry-over. State it separately as an IndividualElement if it exists; no contractual rate is inferred.
 
 ### Voci chiuse
 

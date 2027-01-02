@@ -1642,9 +1642,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D1]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D2]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[D4-2209.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[DS-2101.08]"
       ],
-      "remediation": "Load all four stated annual awards; a bare C-to-D entry has no printed amount."
+      "remediation": "Load all four stated annual awards; a bare C-to-D entry has no printed amount. D4 and DS have no published amount: show the scoped limitation for a worker with the documented cohort role."
     },
     {
       "id": "personal_allowance_legacy_health_professions",

@@ -9029,6 +9029,58 @@
             "effective_from": "2020-10-09"
           }
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "Art. 51 and Table 2 (pp. 72–73, 105): no personal award amount is published for D4 or DS. The table stops at D3. Do not infer either forfeiture of an individual undertaking or a contractual rate for either grade.",
+        "capability": "base_salary",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "legacy_personal_award_unlisted_grade",
+          "applies_when": {
+            "trigger": "run",
+            "levels": [
+              "D4",
+              "DS"
+            ],
+            "roles": [
+              "legacy_health_profession"
+            ]
+          },
+          "remediation": "Check the documented individual carry-over. State it separately as an IndividualElement if it exists; no contractual rate is inferred.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08-10-2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442",
+              "title": "Signed 8 October 2020 CCNL: Art. 51 refers personal award amounts to Table 2, which ends at D3. Art. 52 classifies D4 and DS but sets no Table 2 amount for either."
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "105",
+            "section": "Tabella 2",
+            "quote": "C4            D3              39,77"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:40:23Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Art. 51 and Table 2 (pp. 72–73, 105): no personal award amount is published for D4 or DS. The table stops at D3. Do not infer either forfeiture of an individual undertaking or a contractual rate for either grade."
+        }
       }
     ]
   },
@@ -9038,7 +9090,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "7628be6d9f8561b0bec5c1b151764c54236175a5ea99d799da0c4f296312a2d4",
+    "source_hash": "0240e885cb05ddcd159c73a5c2687fb6e7bcacb64058d6793971d0c72acb5501",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

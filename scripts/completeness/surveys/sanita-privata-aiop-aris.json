@@ -2259,6 +2259,17 @@
         "apprenticeship_first_stage_85_percent",
         "apprenticeship_second_stage_90_percent"
       ]
+    },
+    {
+      "id": "personal_allowance",
+      "variant": "legacy_personal_award_unlisted_grade",
+      "clause": "Art. 51 and Tabella 2",
+      "text": 0,
+      "page": 105,
+      "quote": "C4            D3              39,77",
+      "requirement_ids": [
+        "personal_allowance_legacy_c_to_d_transitions"
+      ]
     }
   ],
   "exclusions": [
