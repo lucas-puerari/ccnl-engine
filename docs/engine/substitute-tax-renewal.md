@@ -48,11 +48,15 @@ Passa il rinnovo come `BonusEvent`, con `kind="contract_renewal"` e data di firm
 
 ### Incrementi nel minimo { #increments-paid-inside-the-minimo }
 
-Di solito il rinnovo aumenta il minimo tabellare mensile, non una voce separata. Il motore tassa al 5% l'incremento del minimo se il CCNL indica rinnovo e tabella precedente. Negli altri casi decide solo ciò che i dati del lavoratore permettono.
+Di solito il rinnovo aumenta il minimo tabellare mensile, non una voce separata. Il motore tassa al 5% l'incremento del minimo se il CCNL indica rinnovo e tabella precedente. Se mancano, non può misurarlo: non applica il 5% sul minimo e decide solo in base ai dati del lavoratore, come nella tabella sotto.
 
-Nelle esecuzioni 2026 di un sostituto d'imposta valuta il minimo se il livello ha una tabella con data nella finestra di firma, non successiva alla competenza. Se il CCNL elenca i rinnovi in `parameters.renewals` (data di firma, prima tranche, fonte citata), aspetta l'avvio di un rinnovo firmato nella finestra. Le tabelle precedenti, anche se datate nella finestra, non bastano: gli adeguamenti IPCA di Metalmeccanico di giugno 2024 e 2025 non sono rinnovi. La decisione `rinnovo_substitute_tax` indica `paid_in="minimum"` e in `table_from` la prima data tabellare nella finestra.
+Il motore valuta il minimo nelle esecuzioni 2026 di un sostituto d'imposta, se il livello ha una tabella con data nella finestra di firma, non successiva alla competenza. Se il CCNL elenca i rinnovi in `parameters.renewals` (data di firma, prima tranche, fonte citata), serve anche che sia partito un rinnovo firmato nella finestra. Fino ad allora le tabelle, anche se datate nella finestra, non bastano: gli adeguamenti IPCA di Metalmeccanico di giugno 2024 e 2025 non sono rinnovi.
 
-La circolare Agenzia delle Entrate 2/E del 24 febbraio 2026, par. 1, misura l'incremento rispetto alla tabella precedente al rinnovo. Comprende ogni tranche pagata nel 2026 di rinnovi firmati nel 2024-2026, anche tranche iniziate nel 2024 o 2025: paga diretta per dodici mesi, 13ª e 14ª, ma non scatti di anzianità. Il motore sottrae al minimo a tempo pieno della data dell'esecuzione quello in vigore il giorno prima della prima tranche del primo rinnovo ammesso. Riproporziona come il minimo (tempo parziale, frazioni di periodo, mensilità aggiuntive). Come per l'evento, tassa l'incremento lordo. La circolare non cita le ferie godute: il motore mantiene il 5% sull’incremento.
+La decisione `rinnovo_substitute_tax` indica `paid_in="minimum"` e in `table_from` la prima data tabellare nella finestra.
+
+La circolare Agenzia delle Entrate 2/E del 24 febbraio 2026, par. 1, misura l'incremento rispetto alla tabella precedente al rinnovo. Comprende ogni tranche pagata nel 2026 di rinnovi firmati nel 2024-2026, anche tranche iniziate nel 2024 o 2025: paga diretta per dodici mesi, 13ª e 14ª, ma non scatti di anzianità.
+
+Il motore sottrae al minimo a tempo pieno della data dell'esecuzione quello in vigore il giorno prima della prima tranche del primo rinnovo ammesso. Riproporziona come il minimo (tempo parziale, frazioni di periodo, mensilità aggiuntive). Come per l'evento, tassa l'incremento lordo. La circolare non cita le ferie godute: il motore mantiene il 5% sull’incremento.
 
 Con assenze, tassa al 5% solo la quota di paga a carico del datore. La circolare include «le assenze, per la sola parte integrata dal datore di lavoro, che danno diritto alla conservazione del posto di lavoro (malattia, maternità/paternità, infortunio)»:
 
@@ -62,7 +66,7 @@ Con assenze, tassa al 5% solo la quota di paga a carico del datore. La circolare
 - dalla tredicesima o quattordicesima esclude la parte già pagata da INPS o INAIL;
 - la quota non supera mai l'imponibile dell'esecuzione.
 
-Nessuna fonte assegna a specifici euro dell'integrazione l'incremento. Il motore lo distribuisce proporzionalmente: un'integrazione pari a un decimo della paga giornaliera contiene un decimo dell'incremento. Un'altra lettura include tutto l'incremento nell'integrazione, perché l'ente paga sulla retribuzione precedente. La decisione conserva l'incremento mensile in `increment` e la quota tassata in `eligible_amount`.
+Nessuna fonte dice quali euro dell'integrazione sono incremento. Il motore lo distribuisce in proporzione: un'integrazione pari a un decimo della paga giornaliera contiene un decimo dell'incremento. Un'altra lettura include tutto l'incremento nell'integrazione, perché l'ente paga sulla retribuzione precedente. La decisione conserva l'incremento mensile in `increment` e la quota tassata in `eligible_amount`.
 
 Per chi è pagato a ore non si sottraggono giorni: l'integrazione del datore aggiunge la propria quota di incremento a quella delle ore lavorate, in proporzione alla paga mensile di riferimento. Il motore valuta anche un mese senza ore lavorate ma con integrazione.
 

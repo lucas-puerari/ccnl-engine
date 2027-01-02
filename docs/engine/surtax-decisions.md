@@ -47,7 +47,16 @@ In ogni esecuzione di un sostituto d'imposta trovi in `result.decisions` una `Ca
 | `table_unknown` | `incomplete` | `None` | Codice ben formato, ma senza riga nella tabella dell'anno fiscale. |
 | `residence_unknown` | `incomplete` | `None` | `regione` o `comune_belfiore` è `None`: non si conoscono giurisdizione e importo dovuto. `inputs["fact"]` e il blocco `requirement_unresolved` indicano `facts.regione` o `facts.comune_belfiore`. `rule` vale `dlgs446-1997-art50-c5` o `dlgs360-1998-art1-c4`; `rule_version` è l'anno fiscale. Mai `not_applicable`: residenza ignota non esclude l'addizionale. |
 
-`table_unknown` produce a ogni esecuzione, non solo al conguaglio, una `CalculationIssue` `regional_surtax_unknown` o `municipal_surtax_unknown`. Non determina l'addizionale; periodo e anno sono `incomplete` e **non pagabili così**. Anche `residence_unknown` rende l'esecuzione `incomplete`, con `calculation_issue`, `capability_not_computed` e `requirement_unresolved`. Non determina, trattiene, rimborsa né rinvia l'addizionale dell'anno, neppure al conguaglio, e non carica la tabella annua. Trattiene comunque le rate già importate, che conservano la giurisdizione originaria. Al conguaglio non registra una rata di acconto comunale dell'anno: la assorbirebbe il saldo, che qui non può calcolare. Non apre obblighi per l'anno dopo; lo stato finale ha `history_known=False`. Ogni esecuzione successiva, anche la prima dell'anno fiscale seguente, ha il blocco `missing_fact opening_state` finché ricalcoli il conguaglio con la residenza. Vedi [Stato iniziale](opening-state.md).
+`table_unknown` produce a ogni esecuzione, non solo al conguaglio, una `CalculationIssue` `regional_surtax_unknown` o `municipal_surtax_unknown`. Non determina l'addizionale; periodo e anno sono `incomplete` e **non pagabili così**.
+
+Anche `residence_unknown` rende l'esecuzione `incomplete`, con `calculation_issue`, `capability_not_computed` e `requirement_unresolved`. In questo caso il motore:
+
+- non determina, trattiene, rimborsa né rinvia l'addizionale dell'anno, neppure al conguaglio, e non carica la tabella annua;
+- trattiene comunque le rate già importate, che conservano la giurisdizione originaria;
+- al conguaglio non registra una rata di acconto comunale dell'anno: la assorbirebbe il saldo, che qui non può calcolare;
+- non apre obblighi per l'anno dopo, e lo stato finale ha `history_known=False`.
+
+Ogni esecuzione successiva, anche la prima dell'anno fiscale seguente, ha il blocco `missing_fact opening_state` finché ricalcoli il conguaglio con la residenza. Vedi [Stato iniziale](opening-state.md).
 
 Il conguaglio e ogni rata aggiungono una decisione per componente, con la stessa funzione, `inputs["component"]` (`regional_balance`, `municipal_balance`, `municipal_advance`), `inputs["reference_year"]` e `inputs["jurisdiction"]`:
 
@@ -82,13 +91,20 @@ Il motore applica le agevolazioni legate solo al reddito:
 
 Le detrazioni regionali non generano credito: il minimo è zero. Il motore verifica le soglie sull'imponibile IRPEF del rapporto, anche se la norma regionale parla di *reddito complessivo* (Valle d'Aosta) o include redditi tassati separatamente (Bolzano).
 
-Il motore non applica le detrazioni per figlio (Bolzano, Campania, Piemonte, Puglia, Sardegna, Trento) né le aliquote ridotte per contribuente o familiare disabile (Marche, Veneto). La riga le descrive in `dependent_provisions`. Se `family_composition` dichiara un figlio o un familiare disabile, la decisione regionale è `provisional`, con `regional_surtax_dependent_provisions_not_applied`; la trattenuta può essere troppo alta. Non c'è un input per la disabilità del lavoratore: senza familiari a carico, l'aliquota veneta per il contribuente disabile non viene segnalata.
+Il motore non applica le detrazioni per figlio (Bolzano, Campania, Piemonte, Puglia, Sardegna, Trento) né le aliquote ridotte per contribuente o familiare disabile (Marche, Veneto). La riga le descrive in `dependent_provisions`.
+
+Se `family_composition` dichiara un figlio o un familiare disabile, la decisione regionale è `provisional`, con `regional_surtax_dependent_provisions_not_applied`; la trattenuta può essere troppo alta. Non c'è un input per la disabilità del lavoratore: senza familiari a carico, l'aliquota veneta per il contribuente disabile non viene segnalata.
 
 ### Aliquote comunali dell'anno fiscale { #municipal-rates-of-the-tax-year }
 
 Le tabelle 2026 usano gli elenchi MEF 2026, 2025 e 2024, recuperati dopo la chiusura dell’elenco 2026.
 
-Le aliquote dei 7.011 comuni che le hanno pubblicate o confermate per il 2026 sono `final`. Gli 882 comuni con `0*` nell'elenco chiuso non hanno mai istituito l'addizionale: hanno una riga ad aliquota zero. Per Bova, Campana e Palizzi la delibera 2026 è inapplicabile perché adottata dopo la scadenza. Restano le aliquote 2025 (art. 1 c. 169 L. 296/2006), con `rates_year: 2025` e stato `final`. Castegnero Nanto (`M439`), nato da fusione, applica aliquote diverse ai residenti dei due ex comuni: il codice non basta, quindi non ha una riga, risulta sconosciuto e impedisce il pagamento.
+Le aliquote dei 7.011 comuni che le hanno pubblicate o confermate per il 2026 sono `final`. Gli 882 comuni con `0*` nell'elenco chiuso non hanno mai istituito l'addizionale: hanno una riga ad aliquota zero.
+
+Casi particolari:
+
+- Per Bova, Campana e Palizzi la delibera 2026 è inapplicabile perché adottata dopo la scadenza. Restano le aliquote 2025 (art. 1 c. 169 L. 296/2006), con `rates_year: 2025` e stato `final`.
+- Castegnero Nanto (`M439`), nato da fusione, applica aliquote diverse ai residenti dei due ex comuni: il codice non basta, quindi non ha una riga, risulta sconosciuto e impedisce il pagamento.
 
 Finché l'elenco dell'anno resta aperto, fino al 20 dicembre, un comune senza delibera corrente conserva provvisoriamente le aliquote precedenti con riga `assumed`. La decisione è `provisional`, con `municipal_surtax_prior_year_rates`, finché non aggiorni la tabella.
 

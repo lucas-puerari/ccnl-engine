@@ -57,7 +57,15 @@ Il datore di lavoro versa le imposte trattenute e compensa i crediti pagati con 
 | `CREDIT_RECOVERIES` | trattamento integrativo recuperato e ulteriore detrazione di anni precedenti | nessuno |
 | `CREDIT_RECOVERY_SHORTFALL` | recupero non coperto dal cedolino, restituito e riportato | nessuno |
 
-Fonti: allegato 1 al provvedimento AdE del 31 gennaio 2025 (1001, 1002, 1012, 1053, 1701, 1704, 3802, 3847, 3848; gli ultimi due istituiti dalla risoluzione 368/E/2007); risoluzioni 35/E/2020 (1701), 6/E/2021 (1066), 9/E/2025 (1704, «importi a credito compensati» per il pagato e «importi a debito versati» per quanto «già erogata e poi recuperata»), 3/E/2026 (1075), 2/E/2026 (1076), 51/E/2023, 26/E/2024 e 8/E/2025 (1702: per il 2026 la compensazione in F24 resta, art. 1 c. 21 L. 199/2025, e non risulta una nuova denominazione). I codici sono in `italian_payroll_engine.ledger.remittance.models`; ogni `LedgerEntry.remittance_code` contiene il proprio codice.
+Fonti:
+
+- allegato 1 al provvedimento AdE del 31 gennaio 2025: 1001, 1002, 1012, 1053, 1701, 1704, 3802, 3847, 3848 (gli ultimi due istituiti dalla risoluzione 368/E/2007);
+- risoluzioni 35/E/2020 (1701) e 6/E/2021 (1066);
+- risoluzione 9/E/2025 (1704): «importi a credito compensati» per il pagato e «importi a debito versati» per quanto «già erogata e poi recuperata»;
+- risoluzioni 3/E/2026 (1075) e 2/E/2026 (1076);
+- risoluzioni 51/E/2023, 26/E/2024 e 8/E/2025 (1702): per il 2026 la compensazione in F24 resta, art. 1 c. 21 L. 199/2025, e non risulta una nuova denominazione.
+
+I codici sono in `italian_payroll_engine.ledger.remittance.models`; ogni `LedgerEntry.remittance_code` contiene il proprio codice.
 
 Se un codice non è verificato, il motore non lo inventa:
 
@@ -66,7 +74,9 @@ Se un codice non è verificato, il motore non lo inventa:
 - l'ulteriore detrazione recuperata nell'anno fiscale successivo è IRPEF dell'anno precedente dopo il conguaglio;
 - usa i codici nazionali, senza scegliere le varianti per Sicilia, Sardegna e Valle d'Aosta.
 
-Se il netto non copre le addizionali, il motore trattiene prima il residuo precedente (riga senza codice `surtax_{run}`), poi regionale, saldo comunale e acconto comunale. Riporta il resto all'esecuzione seguente. Il residuo di un recupero credito non distingue il credito: un recupero somma esente con 1704 può quindi tornare in parte sulla riga senza codice dello stesso cedolino.
+Se il netto non copre le addizionali, il motore trattiene prima il residuo precedente (riga senza codice `surtax_{run}`), poi regionale, saldo comunale e acconto comunale. Riporta il resto all'esecuzione seguente.
+
+Anche la parte di un recupero non coperta dal netto non distingue il credito. Un recupero somma esente con 1704 può tornare in parte, sullo stesso cedolino, sulla riga senza codice `CREDIT_RECOVERY_SHORTFALL`.
 
 `PeriodResult.remittance_summary()` restituisce un `RemittanceLine` per conto e codice dell'esecuzione (conto, codice, colonna F24, importo). `CompetenceYearResult.remittance_summary()` e `TaxYearResult.remittance_summary()` restituiscono i totali annui. L'F24 segue il mese del pagamento: usa i riepiloghi delle singole esecuzioni per compilarlo.
 

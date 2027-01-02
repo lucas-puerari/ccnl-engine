@@ -66,10 +66,27 @@ Imposta `Employment.work_pattern` con un `WorkPattern`. Se le ore sono distribui
 | `weekday_hours` | Ore dei sette giorni, da lunedì. Devono sommare `weekly_hours`. | Per esempio 8 ore da lunedì a mercoledì. Se `weekly_hours=None`, la somma diventa l'orario: (4, 4, 4, 4, 4, 0, 0) dà 20 ore. |
 | `months` | Mesi di calendario lavorati, per esempio `frozenset(range(1, 7))` da gennaio a giugno. Da soli non indicano ore. | `weekly_hours` descrive la settimana nei mesi lavorati (40 per una settimana piena), non la media annua: altrimenti dimezzi due volte retribuzione e ferie. |
 
-Il rapporto del part time dipende sempre da `weekly_hours`: 24 ore su tre giorni pagano quanto 24 su cinque. In un mese fuori da `months`, il cedolino ordinario o di cessazione non paga il mese. La decisione `base_salary` indica `vertical_part_time_month_not_worked`, con `month_worked=false`; il minimo INPS indica `month_not_worked`. Non è dovuto il fondo contrattuale del mese, ma resta dovuto quello sanitario ([Fondi del datore di lavoro](pay-components-funds.md)). In un mese non lavorato il motore rifiuta un `SicknessEpisode` (`InvalidInputError`). Un `SickLeaveEvent` paga invece l'importo che passi, e il cedolino non è pagabile. I mesi non lavorati non maturano ratei delle mensilità aggiuntive: da gennaio a giugno maturi metà tredicesima, calcolata sulla paga del mese di pagamento. La previsione annua usata per le trattenute IRPEF lascia fuori i mesi futuri non lavorati. Le mensilità aggiuntive pagate in quei mesi restano, con i ratei dei mesi lavorati.
+Il rapporto del part time dipende sempre da `weekly_hours`: 24 ore su tre giorni pagano quanto 24 su cinque.
 
-Se cambi orario con `EmploymentChange`, anche durante il mese, ciascun rateo usa le ore del proprio mese di maturazione, compresi quelli liquidati alla cessazione. Nei mesi non lavorati il fondo sanitario resta dovuto senza trattenere la quota del lavoratore (`contractual_fund_share_not_withheld`).
+In un mese fuori da `months`, il cedolino ordinario o di cessazione non paga il mese. La decisione `base_salary` indica `vertical_part_time_month_not_worked`, con `month_worked=false`; il minimo INPS indica `month_not_worked`.
+
+In quel mese:
+
+- il fondo contrattuale non è dovuto;
+- quello sanitario resta dovuto, senza trattenere la quota del lavoratore (`contractual_fund_share_not_withheld`, vedi [Fondi del datore di lavoro](pay-components-funds.md));
+- un `SicknessEpisode` è rifiutato (`InvalidInputError`);
+- un `SickLeaveEvent` paga invece l'importo che passi, e il cedolino non è pagabile.
+
+I mesi non lavorati non maturano ratei delle mensilità aggiuntive: da gennaio a giugno maturi metà tredicesima, calcolata sulla paga del mese di pagamento. La previsione annua usata per le trattenute IRPEF lascia fuori i mesi futuri non lavorati. Le mensilità aggiuntive pagate in quei mesi restano, con i ratei dei mesi lavorati.
+
+Se cambi orario con `EmploymentChange`, anche durante il mese, ciascun rateo usa le ore del proprio mese di maturazione, compresi quelli liquidati alla cessazione.
 
 ## Cosa non calcola
 
-Il motore non ripartisce i mesi parziali per assunzione, cessazione o assenza non retribuita secondo `weekday_hours`: usa le quote giornaliere CCNL del calendario. Non gestisce ore variabili senza una modifica dichiarata (clausola elastica), né i giorni di detrazione dell'art. 13 TUIR nei mesi non lavorati: conta i giorni di calendario del rapporto. Non calcola il fondo contrattuale sui ratei delle mensilità aggiuntive liquidati in un mese non lavorato, il minimo contributivo settimanale INPS per l'accredito pensionistico (per nessun lavoratore), né clausole CCNL che pagano diversamente il part time verticale, per esempio ratei calcolati sulle ore dell'anno.
+Per chi è pagato a mese, i mesi parziali (assunzione, cessazione, assenza non retribuita) seguono le quote giornaliere CCNL del calendario, non `weekday_hours`. `weekday_hours` decide però se il mese di assunzione o cessazione è [pagato intero](employment-period.md). Per chi è pagato a ore, dà le ore di ogni giorno.
+
+Il motore non gestisce ore variabili senza una modifica dichiarata (clausola elastica), né i giorni di detrazione dell'art. 13 TUIR nei mesi non lavorati: conta i giorni di calendario del rapporto. Non calcola:
+
+- il fondo contrattuale sui ratei delle mensilità aggiuntive liquidati in un mese non lavorato;
+- il minimo contributivo settimanale INPS per l'accredito pensionistico (per nessun lavoratore);
+- le clausole CCNL che pagano diversamente il part time verticale, per esempio ratei calcolati sulle ore dell'anno.
