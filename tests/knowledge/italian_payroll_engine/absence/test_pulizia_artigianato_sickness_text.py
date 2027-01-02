@@ -45,7 +45,7 @@ _ID = "pulizia-artigianato-confartigianato"
 
 
 def _run(*events: WorkEvent, **worker: Any) -> PeriodResult:  # noqa: ANN401
-    fields = {"category": WorkerCategory.OPERAIO} | worker
+    fields: dict[str, Any] = {"category": WorkerCategory.OPERAIO} | worker
     return commercio_run(*events, ccnl_id=_ID, level_code="5", **fields)
 
 

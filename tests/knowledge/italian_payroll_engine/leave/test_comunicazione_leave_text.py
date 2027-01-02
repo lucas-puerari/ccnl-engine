@@ -65,7 +65,10 @@ def _run(
     end: date | None = None,
     **worker: Any,  # noqa: ANN401
 ) -> PeriodResult:
-    fields = {"category": WorkerCategory.OPERAIO} | worker
+    fields: dict[str, Any] = {
+        "roles": frozenset(),
+        "category": WorkerCategory.OPERAIO,
+    } | worker
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -77,7 +80,7 @@ def _run(
                 employment_period=EmploymentPeriod(hired, end),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
-                **{"roles": frozenset(), **fields},
+                **fields,
             ),
             employer=EmployerProfile(headcount=Headcount(10)),
             facts=PeriodFacts(),

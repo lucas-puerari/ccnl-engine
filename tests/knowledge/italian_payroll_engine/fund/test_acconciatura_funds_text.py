@@ -46,7 +46,10 @@ _ID = "acconciatura-estetica-confartigianato"
 
 def _run(funds: tuple[str, ...], *events: WorkEvent, **worker: Any) -> PeriodResult:  # noqa: ANN401
     firm = EmployerProfile(headcount=Headcount(20), contractual_funds=frozenset(funds))
-    fields = {"level_code": "3", "category": WorkerCategory.OPERAIO} | worker
+    fields: dict[str, Any] = {
+        "level_code": "3",
+        "category": WorkerCategory.OPERAIO,
+    } | worker
     return commercio_run(*events, ccnl_id=_ID, employer=firm, **fields)
 
 
