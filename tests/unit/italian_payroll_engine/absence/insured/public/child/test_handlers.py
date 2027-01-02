@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -12,7 +13,9 @@ from italian_payroll_engine.absence.insured.public.child.handlers import (
     handle_public_absence,
 )
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import PublicPayer
 from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
@@ -81,6 +84,7 @@ def test_only_days_before_the_birthday_and_within_the_allowance_are_paid(
     assert decision.source == _RULE.provenance.location
     assert decision.rule == PAID_BY_CLAUSE
     assert decision.amount == 0
+    assert decision.status is CalculationStatus.FINAL
     assert not effect.issues
     if is_paid:
         assert not effect.items
@@ -135,6 +139,22 @@ def test_an_unknown_family_fact_blocks_the_provisional_deduction(
         True,
     )
     assert f"(AbsenceEvent.{fact})" in issue.message
+    assert issue.status is CalculationStatus.INCOMPLETE
+
+
+def test_a_missing_fact_keeps_the_notice_on_the_day() -> None:
+    """Both are said: the deducted day is a reading and may even be paid."""
+    effect = run_handler(
+        handle_public_absence,
+        _leave(None, 0),
+        _RULE,
+        public=PublicPayer(day_unsettled=True),
+    )
+
+    assert [issue.code for issue in effect.issues] == [
+        "public_leave_day_unsettled",
+        "child_sickness_facts_unknown",
+    ]
 
 
 @pytest.mark.parametrize("missing", ["clause", "quota"])
@@ -176,15 +196,16 @@ def _rule_without(code: str) -> EmployerPaidLeave:
 
 
 def test_a_paid_day_leaves_out_the_allowance_not_paid() -> None:
-    """Two days of 88.40, rounded by element, lose 87.79 / 26 x 2 = 6.75."""
+    """Three days of 88.40, rounded by element, lose 87.79 / 26 x 3 = 10.13."""
     rule = _rule_without(NURSING)
-    effect = run_handler(handle_public_absence, _leave(BORN, 28, two_days=True), rule)
+    event = replace(_leave(BORN, 27), end_date=WEEK[2], working_days=3)
+    effect = run_handler(handle_public_absence, event, rule)
 
     assert [(i.item_id, str(i.amount)) for i in effect.items] == [
-        ("evt0_abs", "176.79"),
-        ("evt0_own", "170.04"),
+        ("evt0_abs", "265.19"),
+        ("evt0_own", "255.06"),
     ]
-    assert [getattr(i, "absence_days", None) for i in effect.items] == [2, 2]
+    assert [getattr(i, "absence_days", None) for i in effect.items] == [3, 3]
     assert effect.tfr_delta == effect.figurative_pay == 0
     assert effect.cover is DayCover.EMPLOYER
     (decision,) = effect.decisions
@@ -195,7 +216,7 @@ def test_a_paid_day_leaves_out_the_allowance_not_paid() -> None:
     )
     assert decision.source == rule.provenance.location
     assert decision.inputs["first_day"] == WEEK[0].isoformat()
-    assert decision.inputs["last_day"] == WEEK[1].isoformat()
+    assert decision.inputs["last_day"] == WEEK[2].isoformat()
     assert not effect.issues
 
 
@@ -216,8 +237,8 @@ def test_an_allowance_not_paid_needs_the_daily_quota() -> None:
     )
 
     assert not effect.items
-    assert [issue.code for issue in effect.issues] == [
-        "insured_absence_without_daily_quota"
+    assert [(issue.code, issue.capability) for issue in effect.issues] == [
+        ("insured_absence_without_daily_quota", "absence")
     ]
 
 
