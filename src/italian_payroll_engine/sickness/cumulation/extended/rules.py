@@ -138,6 +138,9 @@ def continuous_extension(treatment: CumulativeTreatment, day: date, limit: int) 
     """
     rule = treatment.cumulation
     extra = relapse_protection(treatment, day, limit)
+    if rule.continuous_extension_event_days is not None:
+        running = _running_event(treatment, limit, rule.continuous_extension_event_days)
+        return extra + rule.continuous_extension_days * running
     if treatment.worker.fixed_term:
         return extra
     if rule.continuous_extension_days and _long_event(treatment, day, limit):
@@ -149,6 +152,26 @@ def continuous_extension(treatment: CumulativeTreatment, day: date, limit: int) 
     ):
         extra += rule.certified_extension_days
     return extra
+
+
+def _running_event(
+    treatment: CumulativeTreatment, limit: int, longer_than: int
+) -> bool:
+    """Whether the illness running was in course as the comporto ended.
+
+    The whole length of the illness counts, as the episodes state it.  The
+    extension is of the ordinary comporto: a serious illness has its own.
+
+    Returns:
+        ``True`` when the continuous event started within the comporto and
+        lasts more than ``longer_than`` days.
+    """
+    if treatment.special_eligible():
+        return False
+    events = continuous_events((*treatment.earlier, treatment.episode))
+    first = events[-1][0].started_on
+    length = (events[-1][-1].ended_on - first).days + 1
+    return length > longer_than and treatment.comporto_count(first) <= limit
 
 
 def _long_event(treatment: CumulativeTreatment, day: date, limit: int) -> bool:

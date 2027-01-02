@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.events import (
+    DocumentedRefund,
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
@@ -30,6 +31,9 @@ from tests.knowledge.italian_payroll_engine.agens_cases import added, run
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
     from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.working_time.travel.relocation.models import (
+        RelocationScope,
+    )
 
 pytestmark = pytest.mark.census("trasporto-ferroviario-agens")
 _DAY = date(2026, 9, 8)
@@ -240,3 +244,110 @@ def test_the_hours_of_a_quadro_of_2012() -> None:
     event = OvertimeEvent(_DAY, hours=Decimal(3))
 
     assert added("Q1", events=(event,)) == Decimal("69.81")
+
+
+def test_the_hours_of_a_train_driver_beyond_the_month() -> None:
+    """Art. 28 point 3.2 (p. 76): the hour and "la maggiorazione convenzionale del 20%".
+
+    Six hours at (2,286.99 + 208.96) / 160 x 1.20 = 112.32.
+    """
+    event = OvertimeEvent(_DAY, hours=Decimal(6), kind=OvertimeKind.MULTIWEEK)
+
+    paid = added("B1", events=(event,), roles={"train_driver"})
+    assert paid == Decimal("112.32")
+
+
+def _away(
+    service: str, days: int, hours: str, *, abroad: bool = False
+) -> TravelAllowanceEvent:
+    return TravelAllowanceEvent(
+        _DAY,
+        days=days,
+        outside_municipality=True,
+        meals_lodging="none",
+        hourly_service=service,
+        mission_hours=Decimal(hours),
+        abroad=abroad,
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "paid"),
+    [
+        (_away("residence_absence", 16, "80"), "128.00"),
+        (_away("residence_absence", 16, "80.5"), "128.00"),
+        (_away("residence_absence", 16, "80.6"), "129.60"),
+        (_away("residence_absence_with_rest", 12, "60"), "156.00"),
+        (_away("night_escort", 10, "90"), "90.00"),
+        (_away("residence_absence", 5, "20", abroad=True), "40.00"),
+        (_away("residence_absence_with_rest", 3, "20", abroad=True), "64.00"),
+        (_away("night_escort", 7, "20", abroad=True), "32.00"),
+    ],
+    ids=[
+        "no-rest",
+        "half-an-hour",
+        "over-half-an-hour",
+        "with-rest",
+        "escort",
+        "no-rest-abroad",
+        "with-rest-abroad",
+        "escort-abroad",
+    ],
+)
+def test_the_hours_away_from_the_residence(
+    event: TravelAllowanceEvent, paid: str
+) -> None:
+    """Art. 77 points 2.1-2.4 (pp. 126-127): by the hour, exempt as a trasferta."""
+    roles = {"train_driver"}
+    net = run("B1", events=(event,), roles=roles).period_net
+
+    assert added("B1", events=(event,), roles=roles) == Decimal(paid)
+    assert net - run("B1", roles=roles).period_net == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("scope", "alone", "family"),
+    [
+        ("province", "3376.49", "3901.49"),
+        ("region", "3901.49", "7277.99"),
+        ("next_region", "7277.99", "13505.97"),
+        ("further", "11704.48", "21308.96"),
+    ],
+)
+def test_the_allowance_of_a_transfer(
+    scope: RelocationScope, alone: str, family: str
+) -> None:
+    """Art. 78 points 1 b, 1 c and 2 (p. 128), C2 at 2,138.62.
+
+    Days of 35.00: 15, 30, 45 or 90 alone, 30, 45, 60 or 120 with the family.  Months:
+    4/3 (2,851.49), doubled out of the province with the family, doubled for all to
+    the next region and tripled beyond, 8/3, 16/3, 4 and 8.
+    """
+    for dependants, paid in ((0, alone), (1, family)):
+        event = TravelAllowanceEvent(
+            _DAY,
+            days=1,
+            outside_municipality=True,
+            meals_lodging="none",
+            relocation=True,
+            relocation_scope=scope,
+            dependants=dependants,
+        )
+        assert added(events=(event,)) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    "code", ["transfer_costs", "transfer_lease_and_utilities", "transfer_housing"]
+)
+def test_the_documented_costs_of_a_transfer(code: str) -> None:
+    """Art. 78 points 1 a, 6 and 7 (pp. 128-129): refunded as the caller approves."""
+    refund = DocumentedRefund(code, Decimal(350), Decimal(0))
+    event = TravelAllowanceEvent(
+        _DAY,
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        documented_refund=refund,
+    )
+
+    assert added(events=(event,)) == Decimal("350.00")

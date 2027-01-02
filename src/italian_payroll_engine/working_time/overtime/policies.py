@@ -205,6 +205,19 @@ def _has_threshold(band: OvertimeBand) -> bool:
     )
 
 
+def _hour_paid(event: OvertimeEvent, band: OvertimeBand | None) -> bool:
+    """Whether ``band`` pays the hour of ``event`` besides its premium.
+
+    Returns:
+        ``True`` for an hour outside the pay of the schedule, unless the band
+        pays the premium alone; for one of a kind in that pay, only when the
+        band says that its hours are beyond it.
+    """
+    if event.kind in PREMIUM_ONLY:
+        return band is not None and band.multiweek_hour_paid
+    return band is None or band.hour_paid
+
+
 def resolve_overtime_rate(
     event: OvertimeEvent, bands: CCNLOvertimeBands
 ) -> OvertimeRate:
@@ -229,7 +242,7 @@ def resolve_overtime_rate(
     band, supplement = (None, None) if base is None else base
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
-    paid = Decimal(event.kind not in PREMIUM_ONLY and (band is None or band.hour_paid))
+    paid = Decimal(_hour_paid(event, band))
     position = tier_position(event, matching, bands.day)
     if position is not None:
         multiplier, slices = tier_rate(event, matching, position)

@@ -16,6 +16,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import (
     CalculationStatus,
@@ -31,7 +32,11 @@ from italian_payroll_engine.event.facade import (
 from italian_payroll_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from italian_payroll_engine.working_time.models import TimeSupplementKind
+from italian_payroll_engine.working_time.models import (
+    OvertimeBand,
+    TimeSupplementKind,
+    WorkKind,
+)
 from italian_payroll_engine.working_time.overtime.policies import (
     CALLER_MULTIPLIER_DIFFERS,
     TIER_NOT_APPLIED,
@@ -194,3 +199,44 @@ def test_gross_needs_every_value_resolved(
     """A rate or supplement left to the CCNL must be resolved first."""
     with pytest.raises(ValueError, match="must be resolved"):
         _standard_event_gross(event)
+
+
+@pytest.mark.parametrize(
+    ("kind", "flags", "multiplier"),
+    [
+        (OvertimeKind.MULTIWEEK, {}, "0.20"),
+        (OvertimeKind.MULTIWEEK, {"multiweek_hour_paid": True}, "1.20"),
+        (OvertimeKind.WEEKDAY, {}, "1.20"),
+        (OvertimeKind.WEEKDAY, {"hour_paid": False}, "0.20"),
+        (
+            OvertimeKind.WEEKDAY,
+            {"hour_paid": False, "multiweek_hour_paid": True},
+            "0.20",
+        ),
+    ],
+    ids=["in-the-pay", "beyond-it", "overtime", "premium-alone", "not-a-schedule"],
+)
+def test_the_hour_of_a_schedule_is_paid_when_it_is_beyond_the_pay(
+    kind: OvertimeKind, flags: dict[str, bool], multiplier: str
+) -> None:
+    """Mobilità art. 28.3.2: the hours beyond the month take the hour and 20%."""
+    bands = CCNLOvertimeBands.of(load_ccnl(_METAL), 2026)
+    rate = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal("0.20")
+            ),
+        )
+    )
+    band = OvertimeBand(
+        code="X",
+        description="x",
+        kind=TimeSupplementKind.PERCENTAGE,
+        rate=rate,
+        applies_to_kinds=(WorkKind(kind.value),),
+        **flags,  # type: ignore[arg-type]
+    )
+
+    found = resolve_overtime_rate(_overtime(kind=kind), replace(bands, bands=(band,)))
+
+    assert found.multiplier == Decimal(multiplier)

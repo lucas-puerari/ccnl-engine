@@ -16080,7 +16080,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "c468141d2135523f1d8b7d7e14c63a3766cadfe2d7b3505b27ea63fb0cb0353d",
+    "source_hash": "17e7b2db8ee24f30ae1eb9da000edb37e88e2dd8818e8414527a7a37cc26ddb1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16503,6 +16503,48 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_MOBILE_ECCEDENZA_MENSILE",
+          "description": "Personale mobile: ore del mese oltre quelle ragguagliate",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "multiweek_hour_paid": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "76 (printed 75)",
+              "section": "Art. 28, punto 3.2",
+              "quote": "Sarà inoltre retribuita su base mensile, con la maggiorazione convenzionale del 20% della quota della retribuzione oraria di cui al punto 2 dell’art. 74 del presente CCNL, la differenza positiva tra i due seguenti valori: a) somma delle prestazioni giornaliere effettivamente rese da ogni lavoratore, al netto delle eventuali eccedenze già riconosciute in applicazione del precedente capoverso; b) ore ragguagliate al periodo di riferimento, calcolate come segue: orario settimanale ordinario x il n° di settimane compreso nel mese di riferimento."
+            },
+            "transformation": "DECLARED READING: the hour and 20%, as these hours are beyond those the month pays. The caller states the difference of letters a and b.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:21:39Z",
               "effective_from": "2025-05-22",
               "verification_status": "unverified"
             }
@@ -17632,7 +17674,7 @@
             "section": "Art. 31, punto 6",
             "quote": "Qualora l’ultimo evento morboso in atto al termine del periodo di comporto risulti di durata superiore a 40 giorni, il periodo di comporto sarà pari a 15 mesi e durante tale prolungamento il lavoratore ha diritto ad un’integrazione di quanto lo stesso percepisce da parte degli Enti previdenziali in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del 50% del trattamento economico complessivo netto, prendendo a riferimento la retribuzione di cui al punto 1.1 ed alle lettere c) e d) del punto 1.2 dell’art. 68 (Retribuzione) del presente CCNL."
           },
-          "transformation": "From 12 to 15 months, 91 days, at 50% of the whole net. The run adds the three months for one continuous illness that reaches the twelve months; the sum of several illnesses with the last one over 40 days is not computed.",
+          "transformation": "From 12 to 15 months, 91 days, at 50% of the whole net, when the illness in course at the end of the twelve months lasts more than 40 days, whatever the earlier ones. DECLARED READING: the days are those of the whole illness, those after the end of the twelve months too.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -17640,7 +17682,8 @@
             "effective_from": "2025-05-22",
             "verification_status": "unverified"
           }
-        }
+        },
+        "continuous_extension_event_days": 40
       },
       "provenance": {
         "status": "derived",
@@ -17665,7 +17708,7 @@
           "effective_from": "2025-05-22",
           "verification_status": "unverified"
         },
-        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Points 6 and 7 were read again on 2026-10-31. Added on 2 January 2027 and not yet checked by a second reading, so the rule is derived again: serious illnesses of point 8 (p. 83, 'il periodo di comporto di cui al precedente punto 6 sarà elevato a 30 mesi nell’arco temporale di 36 mesi consecutivi'), 913 days kept, the whole net for 18 months (548 days) and 70% of the pay for the next 12. Still not modelled: the extension to 15 months when several illnesses reach the limit and the last one lasts more than 40 days; the exclusion of organ donation and of pregnancy and childbirth (point 10)."
+        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Points 6 and 7 were read again on 2026-10-31. Added on 2 January 2027 and not yet checked by a second reading, so the rule is derived again: serious illnesses of point 8 (p. 83, 'il periodo di comporto di cui al precedente punto 6 sarà elevato a 30 mesi nell’arco temporale di 36 mesi consecutivi'), 913 days kept, the whole net for 18 months (548 days) and 70% of the pay for the next 12. Still not modelled: the exclusion of organ donation and of pregnancy and childbirth (point 10)."
       }
     },
     "notice": {
@@ -17792,6 +17835,7 @@
         "06-02"
       ],
       "rest_day_banked": true,
+      "sunday_banked": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -17866,23 +17910,6 @@
         }
       ],
       "tfr_base": "none",
-      "provenance": {
-        "status": "derived",
-        "location": {
-          "source_document": {
-            "document_id": "agens-rinnovo-2025-05-22",
-            "title": "CCNL Mobilità/Area AF, accordo di rinnovo 22 maggio 2025, testo firmato (Agens)",
-            "kind": "associazione",
-            "url": "https://www.agens.it/wp-content/uploads/2026/02/Testo-firmato-Accordo-di-rinnovo-22-maggio-2025.pdf",
-            "sha256": "91729afaa4fe8f3d4059afd40b52d83f3d6015c085c1d747460b045ce92c4952"
-          },
-          "page": "124",
-          "section": "Art. 77 punti 1.1 d), 1.2 c), 1.5; art. 85",
-          "quote": "d) un’indennità di trasferta giornaliera che, a partire dal 1° agosto 2025, sarà pari a € 35,00, se la durata della trasferta è superiore alle 12 ore."
-        },
-        "transformation": "Over 12 hours away, EUR 35.00 a day (1.1 d); over 4 and up to 12 hours, a flat refund of EUR 16.00 (1.2 c); abroad 30% more (1.5): 45.50 and 20.80; outside the TFR (art. 85). The residual fraction of a mission over 24 hours is paid in proportion to the daily allowance (1.1 d): that day's amount is the caller's daily_amount.",
-        "note": "Scanned PDF: the quote is read from the OCR of the page."
-      },
       "by_role": {
         "infrastructure_line": {
           "bands": [
@@ -18043,6 +18070,312 @@
             }
           }
         }
+      },
+      "hourly_services": {
+        "residence_absence": {
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "1.60"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "126 (printed 125)",
+              "section": "Art. 77, punti 2.1-2.4",
+              "quote": "le aziende corrisponderanno un compenso per assenza dalla residenza di lavoro, nelle misure orarie di seguito indicate, per ogni ora di assenza dalla residenza calcolata dall’ora di partenza del treno, secondo l’orario stabilito, all’ora reale di arrivo nella residenza di lavoro, quando effettua per conto dell’unità produttiva presso cui è in forza servizi che comportano complessivamente, per ciascuna giornata di turno, un’assenza di durata non inferiore a 3 ore: a) per servizi senza riposo fuori residenza: € 1,60 b) per servizi con riposo fuori residenza: € 2,60 c) per servizi di accompagnamento notte: € 1,00."
+            },
+            "transformation": "Services without a rest away from home: 1.60 an hour in Italy and 2.00 abroad (point 2.2, p. 127), on turns of three hours or more. In the tax regime of the trasferta (2.3) and out of every institute (2.4). The caller states the hours of the month of each kind in one event; the fractions of thirty minutes or less that together pass thirty minutes, one more hour at 1.60, are the caller's.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:21:39Z",
+              "effective_from": "2025-08-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "residence_absence_with_rest": {
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "2.60"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "3.20"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "126 (printed 125)",
+              "section": "Art. 77, punti 2.1-2.4",
+              "quote": "le aziende corrisponderanno un compenso per assenza dalla residenza di lavoro, nelle misure orarie di seguito indicate, per ogni ora di assenza dalla residenza calcolata dall’ora di partenza del treno, secondo l’orario stabilito, all’ora reale di arrivo nella residenza di lavoro, quando effettua per conto dell’unità produttiva presso cui è in forza servizi che comportano complessivamente, per ciascuna giornata di turno, un’assenza di durata non inferiore a 3 ore: a) per servizi senza riposo fuori residenza: € 1,60 b) per servizi con riposo fuori residenza: € 2,60 c) per servizi di accompagnamento notte: € 1,00."
+            },
+            "transformation": "Services with a rest away from home: 2.60 an hour in Italy and 3.20 abroad (point 2.2, p. 127), on turns of three hours or more. In the tax regime of the trasferta (2.3) and out of every institute (2.4). The caller states the hours of the month of each kind in one event; the fractions of thirty minutes or less that together pass thirty minutes, one more hour at 1.60, are the caller's.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:21:39Z",
+              "effective_from": "2025-08-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "night_escort": {
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "1.60"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "126 (printed 125)",
+              "section": "Art. 77, punti 2.1-2.4",
+              "quote": "le aziende corrisponderanno un compenso per assenza dalla residenza di lavoro, nelle misure orarie di seguito indicate, per ogni ora di assenza dalla residenza calcolata dall’ora di partenza del treno, secondo l’orario stabilito, all’ora reale di arrivo nella residenza di lavoro, quando effettua per conto dell’unità produttiva presso cui è in forza servizi che comportano complessivamente, per ciascuna giornata di turno, un’assenza di durata non inferiore a 3 ore: a) per servizi senza riposo fuori residenza: € 1,60 b) per servizi con riposo fuori residenza: € 2,60 c) per servizi di accompagnamento notte: € 1,00."
+            },
+            "transformation": "Night escort services: 1.00 an hour in Italy and 1.60 abroad (point 2.2, p. 127), on turns of three hours or more. In the tax regime of the trasferta (2.3) and out of every institute (2.4). The caller states the hours of the month of each kind in one event; the fractions of thirty minutes or less that together pass thirty minutes, one more hour at 1.60, are the caller's.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:21:39Z",
+              "effective_from": "2025-08-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      },
+      "relocation_months": {
+        "alone": "1.333333333333333333333333333",
+        "family": "1.333333333333333333333333333",
+        "superminimi": true,
+        "diaria": {
+          "periods": [
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": null,
+              "value": "35.00"
+            }
+          ]
+        },
+        "days_alone": 15,
+        "days_family": 30,
+        "tfr_base": "none",
+        "by_scope": {
+          "province": {
+            "alone": "1.333333333333333333333333333",
+            "family": "1.333333333333333333333333333",
+            "superminimi": true,
+            "diaria": {
+              "periods": [
+                {
+                  "valid_from": "2025-08-01",
+                  "valid_until": null,
+                  "value": "35.00"
+                }
+              ]
+            },
+            "days_alone": 15,
+            "days_family": 30,
+            "tfr_base": "none"
+          },
+          "region": {
+            "alone": "1.333333333333333333333333333",
+            "family": "2.666666666666666666666666667",
+            "superminimi": true,
+            "diaria": {
+              "periods": [
+                {
+                  "valid_from": "2025-08-01",
+                  "valid_until": null,
+                  "value": "35.00"
+                }
+              ]
+            },
+            "days_alone": 30,
+            "days_family": 45,
+            "tfr_base": "none"
+          },
+          "next_region": {
+            "alone": "2.666666666666666666666666667",
+            "family": "5.333333333333333333333333333",
+            "superminimi": true,
+            "diaria": {
+              "periods": [
+                {
+                  "valid_from": "2025-08-01",
+                  "valid_until": null,
+                  "value": "35.00"
+                }
+              ]
+            },
+            "days_alone": 45,
+            "days_family": 60,
+            "tfr_base": "none"
+          },
+          "further": {
+            "alone": "4",
+            "family": "8",
+            "superminimi": true,
+            "diaria": {
+              "periods": [
+                {
+                  "valid_from": "2025-08-01",
+                  "valid_until": null,
+                  "value": "35.00"
+                }
+              ]
+            },
+            "days_alone": 90,
+            "days_family": 120,
+            "tfr_base": "none"
+          }
+        }
+      },
+      "documented_refunds": {
+        "transfer_costs": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "128 (printed 127)",
+            "section": "Art. 78, punto 1 a",
+            "quote": "a) il rimborso delle spese documentate di trasporto per sé e per i familiari conviventi nonché per il mobilio, l'arredamento e il bagaglio, previ opportuni accordi da prendersi con l’azienda;"
+          },
+          "transformation": "The documented cost of moving the worker, the family and the furniture.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:21:39Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        },
+        "transfer_lease_and_utilities": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "129 (printed 128)",
+            "section": "Art. 78, punto 6",
+            "quote": "6 mensilità del canone di affitto, nonché il rimborso delle spese relative alla disdetta delle utenze precedenti e all'intestazione delle nuove utenze per il nuovo alloggio."
+          },
+          "transformation": "The documented penalty of the lease, at most six months of rent, and the cost of the utilities: the caller checks the limit.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:21:39Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        },
+        "transfer_housing": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "129 (printed 128)",
+            "section": "Art. 78, punto 7",
+            "quote": "7. Quando il trasferimento determini il cambio di domicilio, debitamente documentato, al di fuori del territorio della Provincia della sede di lavoro originaria, l'azienda attribuirà al lavoratore, a partire dall'effettivo trasloco nella nuova abitazione, una indennità mensile per contribuire alle spese per la stessa abitazione, per un periodo massimo di 12 mesi, di importo non superiore ad € 350,00."
+          },
+          "transformation": "At most 350.00 a month for twelve months out of the province, doubled to a neighbouring region and tripled beyond; eighteen months at once for a purchase. The caller checks the limits.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:21:39Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "agens-rinnovo-2025-05-22",
+            "title": "CCNL Mobilità/Area AF, accordo di rinnovo 22 maggio 2025, testo firmato (Agens)",
+            "kind": "associazione",
+            "url": "https://www.agens.it/wp-content/uploads/2026/02/Testo-firmato-Accordo-di-rinnovo-22-maggio-2025.pdf",
+            "sha256": "91729afaa4fe8f3d4059afd40b52d83f3d6015c085c1d747460b045ce92c4952"
+          },
+          "page": "124",
+          "section": "Art. 77 punti 1.1 d), 1.2 c), 1.5; art. 85",
+          "quote": "d) un’indennità di trasferta giornaliera che, a partire dal 1° agosto 2025, sarà pari a € 35,00, se la durata della trasferta è superiore alle 12 ore."
+        },
+        "transformation": "Over 12 hours away, EUR 35.00 a day (1.1 d); over 4 and up to 12 hours, a flat refund of EUR 16.00 (1.2 c); abroad 30% more (1.5): 45.50 and 20.80; outside the TFR (art. 85). The residual fraction of a mission over 24 hours is paid in proportion to the daily allowance (1.1 d): that day's amount is the caller's daily_amount.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page. Transfers, art. 78 points 1, 2 and 10 (p. 128): the diaria of 35.00 for 15 to 120 days and 4/3 of the last monthly pay, doubled or tripled by distance; 'c) un’indennità una tantum all’atto del trasferimento pari ai 4/3 dell'ultima retribuzione mensile globale percepita nel mese precedente il trasferimento.' Out of every institute."
       }
     },
     "insured_absence": {

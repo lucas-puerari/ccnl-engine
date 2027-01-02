@@ -101,6 +101,9 @@ class SundayHolidayPay(BaseModel):
         rest_day_banked: A listed holiday on a weekly rest day other than
             Sunday gives a banked day of rest and no pay (:mod:`~.banked.rules`;
             UNEBA art. 54).  Not with ``on_rest_day``.
+        sunday_banked: With ``rest_day_banked``, so does a listed holiday on a
+            Sunday that ``sunday_paid`` leaves out (Mobilità Area AF art.
+            29.2.4: "coincida con la domenica o con il diverso giorno").
         on_saturday: The clause also pays listed holidays falling on Saturday.
         on_coincident_holiday: The clause also pays a listed holiday falling
             on another national holiday, regardless of weekday.
@@ -183,6 +186,7 @@ class SundayHolidayPay(BaseModel):
     ex_november_fourth: ExHolidayPay | None = None
     on_rest_day: bool = False
     rest_day_banked: bool = False
+    sunday_banked: bool = False
     on_saturday: bool = False
     on_coincident_holiday: bool = False
     exclude_compensatory_rest_day: bool = False

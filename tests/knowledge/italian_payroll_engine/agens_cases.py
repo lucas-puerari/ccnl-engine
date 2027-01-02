@@ -22,6 +22,7 @@ from italian_payroll_engine import (
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
+    PeriodState,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -50,11 +51,13 @@ def run(
     ended: date | None = None,
     worker: dict[str, Any] | None = None,
     facts: dict[str, Any] | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     """Run one payslip of a permanent, full-time worker.
 
     ``roles`` holds the professional figure; ``None`` leaves it unstated.
-    ``worker`` and ``facts`` add to the employment and to the month.
+    ``worker`` and ``facts`` add to the employment and to the month; ``opening`` is
+    the state the earlier months leave.
 
     Returns:
         The result of the run.
@@ -81,6 +84,7 @@ def run(
             employment=Employment(**{**employment, **(worker or {})}),
             employer=EmployerProfile(headcount=Headcount(50)),
             facts=PeriodFacts(events=events, **(facts or {})),
+            opening_state=opening or PeriodState.zero(),
         )
     )
 

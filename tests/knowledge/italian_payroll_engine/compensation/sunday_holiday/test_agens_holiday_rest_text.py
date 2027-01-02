@@ -94,3 +94,15 @@ def test_a_rest_lost_after_a_call_on_a_holiday_is_overtime() -> None:
     event = OvertimeEvent(date(2026, 11, 30), hours=Decimal("7.6"))
 
     assert added("C2", 11, events=(event,)) == Decimal("119.87")
+
+
+def test_the_rest_of_a_sunday_holiday_is_named() -> None:
+    """Art. 29 point 2.4 (p. 78): a rest in ninety days, named until it is stated.
+
+    1 November 2026 is a Sunday; so is 25 April 2027, which L. 260/1949 pays.
+    """
+    lost = HolidayWorkEvent(date(2026, 11, 1), unrested_hours=_DAY)
+
+    assert "holiday_rest_day_banked" in notices(run(month=11))
+    assert "holiday_rest_day_banked" not in notices(run(month=11, events=(lost,)))
+    assert "holiday_rest_day_banked" not in notices(run(month=4, year=2027))

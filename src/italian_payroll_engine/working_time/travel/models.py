@@ -13,7 +13,10 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
-from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
+from italian_payroll_engine.working_time.travel.hours.models import (
+    TravelHourlyService,
+    TravelHoursTiers,
+)
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.quota.models import (
     FuelMileageRule,
@@ -123,6 +126,9 @@ class CcnlTravelAllowance(BaseModel):
             pays all the stated hours.
         travel_hours_absorbed: Whether a paid daily amount absorbs the hours
             of travel (Unionchimica art. 37: "assorbe [...] il tempo di viaggio").
+        hourly_services: Amounts of an hour away by the kind of service
+            (``TravelAllowanceEvent.hourly_service``), in place of the daily
+            one for the events that state it.
         meal_day: Amounts of a day by the meal taken away, in place of bands
             (:class:`TravelMealDay`); ``None`` without them.
         quotas: Amounts by meals and lodging in place of the bands of hours
@@ -223,6 +229,7 @@ class CcnlTravelAllowance(BaseModel):
     travel_hours_tiers: TravelHoursTiers | None = None
     replaced: TravelReplacement | None = None
     travel_hours_absorbed: bool = False
+    hourly_services: dict[str, TravelHourlyService] = Field(default_factory=dict)
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     mission_diaria: MissionDiaria | None = None

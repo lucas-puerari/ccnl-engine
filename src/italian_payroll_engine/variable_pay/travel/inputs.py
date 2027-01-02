@@ -16,10 +16,19 @@ from italian_payroll_engine.validators import (
     require_decimal,
     require_int,
 )
+from italian_payroll_engine.variable_pay.travel.validators import (
+    check_mission_payment,
+    check_relocation,
+    check_trips,
+)
 from italian_payroll_engine.working_time.travel.quota.models import FuelMileage
 
 if TYPE_CHECKING:
     from datetime import date
+
+    from italian_payroll_engine.working_time.travel.relocation.models import (
+        RelocationScope,
+    )
 
 __all__ = ["DocumentedRefund", "TravelAllowanceEvent"]
 
@@ -47,19 +56,6 @@ _TRAVEL_FLAGS = (
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
-
-
-def _check_trips(event: TravelAllowanceEvent) -> None:
-    """Reject an agreed pay of the trips without the trasferta it holds.
-
-    Raises:
-        InvalidInputError: When ``daily_amount`` is missing.
-    """
-    if event.trip_pay is not None and event.daily_amount is None:
-        msg = "the agreed pay of the trips needs the flat trasferta it holds"
-        raise InvalidInputError(
-            msg, field="TravelAllowanceEvent.daily_amount", feature="travel_allowance"
-        )
 
 
 def _check_mileage(event: TravelAllowanceEvent) -> None:
@@ -173,26 +169,6 @@ def _check_documented_refund(event: TravelAllowanceEvent) -> None:
         )
 
 
-def _check_mission_payment(event: TravelAllowanceEvent) -> None:
-    """Reject incompatible payment modes for the same mission event.
-
-    Raises:
-        InvalidInputError: When the caller states competing payment modes.
-    """
-    modes = (
-        event.special_mission,
-        event.eligible_meal_expenses is not None,
-        event.daily_amount is not None
-        or event.mileage_reimbursement is not None
-        or event.documented_refund is not None,
-    )
-    if sum(modes) > 1:
-        msg = "state a special mission, meal receipts or a separate payment, not both"
-        raise InvalidInputError(
-            msg, field="TravelAllowanceEvent", feature="travel_allowance"
-        )
-
-
 @dataclass(frozen=True)
 class TravelAllowanceEvent:
     """Daily travel allowance (indennità di trasferta) of a block of days.
@@ -295,6 +271,9 @@ class TravelAllowanceEvent:
             the day, read by a CCNL that pays a share of the hourly pay for
             each (Legno-lapidei artigianato art. 48 A 4: 15%), and any day
             with a ``host_province``.
+        hourly_service: Kind of service a CCNL pays by the hour away (Mobilità
+            Area AF art. 77.2); ``days`` are then the days of that service in
+            the month and ``mission_hours`` the total of their hours.
         host_province: Province the days are worked in (ISO 3166-2:IT), for a
             CCNL that keeps the pay at the one there (Edilizia ANCE art. 21).
         harsh_site: Whether the place is in the high mountains or underground,
@@ -308,6 +287,10 @@ class TravelAllowanceEvent:
             work (trasferimento, Commercio art. 186), paid the CCNL diaria
             "per il tempo strettamente necessario al trasloco" and taxed as
             art. 51 c. 7 TUIR: half exempt up to a yearly total.
+        relocation_scope: How far the transfer goes, read by a CCNL that pays
+            by the distance (Mobilità Area AF art. 78), which rejects ``None``:
+            in the same province, in the same region, to a neighbouring region
+            or further.
         dependants: Eligible family members other than children moving with
             the worker, each paid the applicable share of the transfer diaria.
         dependent_children: Dependent children moving with the worker, each
@@ -354,6 +337,7 @@ class TravelAllowanceEvent:
     night_overlap: bool | None = None
     worked_hours: Decimal | None = None
     relocation: bool = False
+    relocation_scope: RelocationScope | None = None
     dependants: int = 0
     dependent_children: int = 0
     relocation_exempt_used: Decimal = _ZERO
@@ -363,6 +347,7 @@ class TravelAllowanceEvent:
     sick_days_before: int = 0
     trip_pay: Decimal | None = None
     host_province: str | None = None
+    hourly_service: str | None = None
     destination_population: int | None = None
     documented_refund: DocumentedRefund | None = None
     eligible_meal_expenses: Decimal | None = None
@@ -395,7 +380,7 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
-        _check_trips(self)
+        check_trips(self)
         check_province_code(self.host_province, f"{name}.host_province", feature)
         for hours, most in _TRAVEL_SPANS:
             require_decimal(
@@ -441,7 +426,7 @@ class TravelAllowanceEvent:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
             require_bool(getattr(self, flag), f"{name}.{flag}", feature=feature)
-        _check_mission_payment(self)
+        check_mission_payment(self)
         require_choice(
             self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature
         )
@@ -449,11 +434,7 @@ class TravelAllowanceEvent:
             require_choice(
                 self.tfr_base, _TFR_BASES, f"{name}.tfr_base", feature=feature
             )
-        if not self.relocation and (
-            self.dependants or self.dependent_children or self.relocation_exempt_used
-        ):
-            msg = "the family and the used exemption are facts of a transfer"
-            raise InvalidInputError(msg, field=f"{name}.relocation", feature=feature)
+        check_relocation(self)
         if self.not_travelled and (self.outside_municipality or self.relocation):
             msg = "days not travelled are neither outside the comune nor of a transfer"
             raise InvalidInputError(msg, field=f"{name}.not_travelled", feature=feature)

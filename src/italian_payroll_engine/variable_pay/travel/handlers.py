@@ -20,6 +20,7 @@ from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.agreed.rules import paid_share
 from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
 from italian_payroll_engine.variable_pay.travel.hours.rules import (
+    hourly_service_daily,
     travel_hours_pay,
     travel_wage,
     unstated_hours,
@@ -212,7 +213,11 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     ):
         return _ZERO
     level = None if terms.hourly is None else terms.hourly.level_code
-    special = fixed_amount(event, rules, terms.ruleset, level)
+    special = (
+        fixed_amount(event, rules, terms.ruleset, level)
+        if event.hourly_service is None
+        else hourly_service_daily(event, rules, terms.ruleset)
+    )
     if special is not None:
         return special
     if rules.daily_share is not None:

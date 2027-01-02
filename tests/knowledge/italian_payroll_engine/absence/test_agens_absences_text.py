@@ -6,6 +6,7 @@ is 82.2546.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -23,7 +24,7 @@ from italian_payroll_engine.events import (
     NursingRestEvent,
     SicknessEpisode,
 )
-from italian_payroll_engine.inputs import Weekday
+from italian_payroll_engine.inputs import PeriodState, Weekday
 from tests.knowledge.italian_payroll_engine.agens_cases import run
 
 if TYPE_CHECKING:
@@ -201,3 +202,41 @@ def test_the_leaves_of_the_law_are_advanced_for_inps(
     (paid,) = [i.amount for i in result.pay_items if i.item_id.endswith("_inps")]
     assert paid == Decimal(inps)
     assert not [i for i in result.pay_items if i.item_id.endswith("_intg")]
+
+
+@pytest.mark.parametrize(
+    ("before", "last", "pay"),
+    [
+        ((date(2025, 8, 1), date(2026, 6, 30)), (date(2026, 7, 15), 30), "1142.94"),
+        ((date(2025, 8, 1), date(2026, 6, 30)), (date(2026, 8, 2), 10), "70.33"),
+        ((date(2025, 8, 1), date(2026, 6, 30)), (date(2026, 8, 2), 11), "465.97"),
+        ((date(2025, 8, 1), date(2026, 7, 31)), (date(2026, 8, 3), 30), "0.00"),
+    ],
+    ids=["over-forty", "forty", "forty-one", "begun-after-the-end"],
+)
+def test_the_last_of_several_illnesses(
+    before: tuple[date, date], last: tuple[date, int], pay: str
+) -> None:
+    """Art. 31 point 6 (p. 83): fifteen months "di durata superiore a 40 giorni".
+
+    The first illness has 334 days, so the twelve months end on 14 August or on 1
+    September.  September at 2,285.87: a whole month at 50%; 2,285.87 / 26 x 80% for
+    the 1st alone, when the illness ends on its fortieth day; with one day more, nine
+    working days at 50% too, 87.92 x (0.8 + 4.5).  An illness begun after the twelve
+    months was not in course as they ended.
+    """
+    first, until = last
+    opening = PeriodState.zero()
+    past = (SicknessEpisode("old", *before, hospital_stays=()),)
+    episode = SicknessEpisode("last", first, date(2026, 9, until), hospital_stays=())
+    result = run(
+        hired=date(2015, 1, 1),
+        events=(episode,),
+        worker={"weekly_rest_day": Weekday.SUNDAY},
+        opening=replace(
+            opening, accrual=replace(opening.accrual, sickness_episodes=past)
+        ),
+    )
+
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.amount == Decimal(pay)

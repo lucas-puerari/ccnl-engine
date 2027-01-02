@@ -164,6 +164,12 @@ class SicknessCumulation(BaseModel):
             può sommarsi all'indennità INPS e pertanto opererà esclusivamente
             per i periodi [...] non coperti dall'intervento economico
             dell'INPS"); ``False`` tops the INPS share up to the rate.
+        continuous_extension_event_days: Days the illness in course at the end
+            of the comporto must pass for ``continuous_extension_days``,
+            whatever the earlier ones (Mobilità Area AF art. 31.6: "Qualora
+            l'ultimo evento morboso in atto al termine del periodo di comporto
+            risulti di durata superiore a 40 giorni"); ``None`` asks that the
+            illness reach the comporto alone, in a permanent contract.
         extra_months_within_comporto: Whether the extra months accrue only
             for the sick days within the comporto (Lavoro domestico art. 39
             c. 3: "nei limiti del periodo di conservazione del posto";
@@ -201,6 +207,7 @@ class SicknessCumulation(BaseModel):
     continuous_extension_days: int = Field(default=0, ge=0)
     hospital_relapse: HospitalRelapseProtection | None = None
     continuous_extension_gap_months: int = Field(default=0, ge=0)
+    continuous_extension_event_days: int | None = Field(default=None, ge=1)
     certified_extension_days: int = Field(default=0, ge=0)
     extension_provenance: RuleProvenance | None = None
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)

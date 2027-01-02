@@ -1140,11 +1140,13 @@
         "section": "Art. 28 punto 3.2"
       },
       "discriminant": "mobile_monthly",
-      "rule": "ccnl/trasporto-ferroviario-agens:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "DECLARED READING: the hour and 20%, as the hours are outside the month paid. The kind plurisettimanale of the engine pays the 20% alone, so no band is in the data. Engine work: a multi-week band that pays the hour. Money: B1 train driver, 6 hours, 112.32 a month; the premium alone is 18.72."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_of_a_train_driver_beyond_the_month"
+      ],
+      "remediation": "State the difference of letters a and b as an OvertimeEvent of kind MULTIWEEK. DECLARED READING: the hour and 20%."
     },
     {
       "id": "overtime_monthly_rounding",
@@ -2079,11 +2081,17 @@
         "section": "Art. 31 punto 6"
       },
       "discriminant": "long_event",
-      "rule": "ccnl/trasporto-ferroviario-agens:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "One continuous illness of more than twelve months is computed, 50% in months 13-15 (test_a_month_of_a_long_illness). Open: several illnesses that reach the twelve months with the last one over 40 days. Engine work: the extension must look at the length of the last illness alone, not at its reaching the limit. Money: 1,142.94 a month at C2 with five increments, for three months, where the run pays nothing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agens_absences_text.py::test_a_month_of_a_long_illness[thirteenth-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agens_absences_text.py::test_the_last_of_several_illnesses[begun-after-the-end]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agens_absences_text.py::test_the_last_of_several_illnesses[forty-one]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agens_absences_text.py::test_the_last_of_several_illnesses[forty]",
+        "tests/knowledge/italian_payroll_engine/absence/test_agens_absences_text.py::test_the_last_of_several_illnesses[over-forty]"
+      ],
+      "remediation": "State the earlier illnesses in the opening state. The illness in course at the end of the twelve months must last more than 40 days, all its days counted (declared reading); one begun later gives nothing."
     },
     {
       "id": "sickness_next_three_months",
@@ -2279,9 +2287,10 @@
         "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_all_saints_on_a_sunday_gives_rest_and_no_pay[q1]",
         "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_the_civil_holidays_on_a_sunday_stay_paid_by_the_law",
         "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_the_hour_of_a_quadro_leaves_the_function_allowance_out[holiday]",
-        "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_the_hour_of_a_quadro_leaves_the_function_allowance_out[overtime]"
+        "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_the_hour_of_a_quadro_leaves_the_function_allowance_out[overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/sunday_holiday/test_agens_holiday_rest_text.py::test_the_rest_of_a_sunday_holiday_is_named"
       ],
-      "remediation": "The day of rest is not paid. 25 April, 1 May and 2 June on a Sunday are paid by L. 260/1949 art. 5, and the rest adds to the pay. For a rest not given in 90 days state HolidayWorkEvent.unrested_hours 6.153846. A holiday on a weekly rest day other than Sunday gives the notice holiday_rest_day_banked; on a Sunday the run gives no notice (engine work, no money)."
+      "remediation": "The day of rest is not paid. 25 April, 1 May and 2 June on a Sunday are paid by L. 260/1949 art. 5, and the rest adds to the pay. For a rest not given in 90 days state HolidayWorkEvent.unrested_hours 6.153846. The notice holiday_rest_day_banked names the day until an event states the rest lost."
     },
     {
       "id": "sunday_holiday_sunday",
@@ -2544,11 +2553,16 @@
         "section": "Art. 78 punti 1 b, 1 c e 2"
       },
       "discriminant": "general",
-      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.relocation_months",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: days and months of pay by distance and by family. Until then state the amounts. Money, once: C2 beyond the next region 11,704.48 alone and 21,308.96 with the family."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[further-11704.48-21308.96]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[next_region-7277.99-13505.97]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[province-3376.49-3901.49]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[region-3901.49-7277.99]"
+      ],
+      "remediation": "State relocation and relocation_scope: province, region, next_region or further. The days of leave are in the row paid_leave_relocation."
     },
     {
       "id": "transfer_allowance_household",
@@ -2559,26 +2573,35 @@
         "section": "Art. 78 punti 1 c e 2"
       },
       "discriminant": "household",
-      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.relocation_months",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: days and months of pay by distance and by family. Until then state the amounts. Money, once: C2 beyond the next region 11,704.48 alone and 21,308.96 with the family."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[further-11704.48-21308.96]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[next_region-7277.99-13505.97]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[province-3376.49-3901.49]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_allowance_of_a_transfer[region-3901.49-7277.99]"
+      ],
+      "remediation": "State relocation and relocation_scope: province, region, next_region or further. The days of leave are in the row paid_leave_relocation. State the dependants or the children."
     },
     {
       "id": "transfer_allowance_housing",
       "institute": "transfer_allowance",
       "variant": "housing",
       "source": {
-        "document_id": "agens-rinnovo-2025-05-22",
-        "section": "art. 78"
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 78 punto 7"
       },
       "discriminant": "housing",
-      "rule": "ccnl/trasporto-ferroviario-agens:transfer_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.documented_refunds",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The housing help of art. 78 (PDF pp. 128-129) is documented, up to 350.00 a month for twelve months, doubled or tripled by distance. Engine work: days and months of pay by distance and by family. Until then state the amounts. Money, once: C2 beyond the next region 11,704.48 alone and 21,308.96 with the family."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_documented_costs_of_a_transfer[transfer_costs]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_documented_costs_of_a_transfer[transfer_housing]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_documented_costs_of_a_transfer[transfer_lease_and_utilities]"
+      ],
+      "remediation": "State a DocumentedRefund with the code transfer_housing each month, and its exempt part. The caller checks the limits: 350.00 for twelve months, doubled or tripled by distance."
     },
     {
       "id": "transfer_allowance_internal_move",
@@ -2712,11 +2735,15 @@
         "section": "Art. 77 punto 2.2"
       },
       "discriminant": "foreign_residence",
-      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.hourly_services",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2.00, 3.20 and 1.60 an hour. Engine work: hours away from the residence by kind of service, in Italy and abroad, in the tax regime of the trasferta and out of every institute. Until then state TravelAllowanceEvent.daily_amount. Money: 284.00 a month with 80 hours at 1.60 and 60 at 2.60 (the hours are an assumption)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[escort-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[no-rest-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[with-rest-abroad]"
+      ],
+      "remediation": "State one TravelAllowanceEvent a month for each kind, with hourly_service, mission_hours and the days; the fractions left over that together pass thirty minutes are the caller's. State abroad."
     },
     {
       "id": "travel_allowance_infrastructure_line",
@@ -2779,11 +2806,20 @@
         "section": "Art. 77 punto 2.1"
       },
       "discriminant": "mobile_residence",
-      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.hourly_services",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: hours away from the residence by kind of service, in Italy and abroad, in the tax regime of the trasferta and out of every institute. Until then state TravelAllowanceEvent.daily_amount. Money: 284.00 a month with 80 hours at 1.60 and 60 at 2.60 (the hours are an assumption)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[escort-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[escort]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[half-an-hour]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[no-rest-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[no-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[over-half-an-hour]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[with-rest-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[with-rest]"
+      ],
+      "remediation": "State one TravelAllowanceEvent a month for each kind, with hourly_service, mission_hours and the days; the fractions left over that together pass thirty minutes are the caller's."
     },
     {
       "id": "travel_allowance_overnight_train",
@@ -2794,11 +2830,14 @@
         "section": "Art. 77 punto 2.1 c"
       },
       "discriminant": "overnight_train",
-      "rule": "ccnl/trasporto-ferroviario-agens:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.hourly_services",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "1.00 an hour. Engine work: hours away from the residence by kind of service, in Italy and abroad, in the tax regime of the trasferta and out of every institute. Until then state TravelAllowanceEvent.daily_amount. Money: 284.00 a month with 80 hours at 1.60 and 60 at 2.60 (the hours are an assumption)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[escort-abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agens_day_amounts_text.py::test_the_hours_away_from_the_residence[escort]"
+      ],
+      "remediation": "State one TravelAllowanceEvent a month for each kind, with hourly_service, mission_hours and the days; the fractions left over that together pass thirty minutes are the caller's."
     },
     {
       "id": "union_dues_delegated",
