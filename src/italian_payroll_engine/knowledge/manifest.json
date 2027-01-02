@@ -3098,7 +3098,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ab35e7d3867f3b498f6083cf7a54d8d797487ac8b2476233caaa8a61533c9e23",
+      "source_hash": "b75ea4a3dd0f89595e43f48e8802f0486e1bad8afc26f4392cd5850a8b672ef0",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/contoterzismo-caiagromec.json.gz",

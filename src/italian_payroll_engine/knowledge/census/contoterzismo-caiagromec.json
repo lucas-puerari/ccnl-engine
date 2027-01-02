@@ -612,7 +612,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[impiegato-2024.95]",
+        "tests/knowledge/italian_payroll_engine/termination/test_contoterzismo_notice_text.py::test_the_indemnity_of_level_4[impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_contoterzismo_notice_text.py::test_the_months_of_an_impiegato_by_service[3-to-1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_contoterzismo_notice_text.py::test_the_months_of_an_impiegato_by_service[5-and-4]"
       ],
       "remediation": "work_rules.notice; impiegato level-four test; remaining bands untested."
     },
@@ -629,7 +632,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_contoterzismo.py::test_the_category_selects_the_ladder_of_level_4[operaio-4116.30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_contoterzismo_notice_text.py::test_the_indemnity_of_level_4[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_contoterzismo_notice_text.py::test_the_months_of_an_operaio[4]"
       ],
       "remediation": "work_rules.notice; operaio level-four collected test."
     },
