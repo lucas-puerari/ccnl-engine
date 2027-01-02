@@ -1940,6 +1940,17 @@
       "requirement_ids": [
         "bilingual_allowance_special_region_fallback"
       ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "research_staff",
+      "clause": "Art. 19 c. 1 g",
+      "text": 2,
+      "page": 29,
+      "quote": "g) il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022",
+      "requirement_ids": [
+        "bilingual_allowance_research_staff"
+      ]
     }
   ],
   "exclusions": [

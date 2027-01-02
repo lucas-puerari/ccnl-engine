@@ -496,6 +496,21 @@
       "remediation": "Price both research profiles from Table 2b, independently of the ordinary compartment classification."
     },
     {
+      "id": "bilingual_allowance_research_staff",
+      "institute": "bilingual_allowance",
+      "variant": "research_staff",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 19 c. 1 g"
+      },
+      "discriminant": "research_staff",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "bilingual_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "PDF p. 29: «il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 [...] e 110» is excluded, so Art. 112 is not due; Art. 14 (p. 25) omits it too."
+    },
+    {
       "id": "bilingual_allowance_special_region",
       "institute": "bilingual_allowance",
       "variant": "special_region",
