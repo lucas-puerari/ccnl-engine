@@ -19,6 +19,7 @@ from italian_payroll_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WorkerCategory,
 )
 from italian_payroll_engine.pay_item.facade import BaseSalaryEarning, SeniorityEarning
 
@@ -30,6 +31,9 @@ def _line(
     year: int,
     month: int,
     kind: type[BaseSalaryEarning] | type[SeniorityEarning] = SeniorityEarning,
+    *,
+    category: WorkerCategory | None = None,
+    subsector: str | None = None,
 ) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -39,12 +43,13 @@ def _line(
                 ccnl_id=slug,
                 level_code=level,
                 contract_type=Permanent(),
+                category=category,
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact(0, hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
         )
     )
     return sum(
@@ -156,3 +161,47 @@ def test_assofarm_art_23(
     assert _scatti(
         "farmacie-municipalizzate-assofarm", "1Q", hired, year, month
     ) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    "slug",
+    [
+        pytest.param(
+            "alimentari-federalimentare",
+            id="industria",
+            marks=pytest.mark.census("alimentari-federalimentare"),
+        ),
+        pytest.param(
+            "alimentaristi-cooperative-e016",
+            id="cooperative",
+            marks=pytest.mark.census("alimentaristi-cooperative-e016"),
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    ("category", "day", "march"),
+    [
+        (WorkerCategory.IMPIEGATO, 31, "26.83"),
+        (WorkerCategory.OPERAIO, 1, "26.83"),
+        (WorkerCategory.OPERAIO, 15, "14.71"),
+        (WorkerCategory.OPERAIO, 16, "13.85"),
+        (WorkerCategory.OPERAIO, 31, "0.87"),
+    ],
+)
+def test_only_sugar_uses_annex_decorrenza(
+    slug: str,
+    category: WorkerCategory,
+    day: int,
+    march: str,
+) -> None:
+    """Level 4: 26.83 for the clerks; from the anniversary day for workers."""
+    hired = date(2024, 3, day)
+    assert _line(
+        slug, "4", hired, 2026, 3, category=category, subsector="saccarifero"
+    ) == Decimal(march)
+    assert _line(
+        slug, "4", hired, 2026, 4, category=category, subsector="saccarifero"
+    ) == Decimal("26.83")
+    assert _line(slug, "4", hired, 2026, 3, category=category) == Decimal(
+        "26.83" if day == 1 else "0"
+    )

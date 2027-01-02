@@ -11,11 +11,15 @@ from italian_payroll_engine.compensation.element.models import (
     ChainWorker,
 )
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.seniority.maturation.fortnight.rules import (
-    fortnight_discount,
-    half_month_seniority,
+from italian_payroll_engine.seniority.maturation.proration.rules import (
+    anniversary_fraction,
+    new_step_discount,
+    prorated_seniority,
 )
-from italian_payroll_engine.seniority.maturation.rules import step_service_date
+from italian_payroll_engine.seniority.maturation.rules import (
+    seniority_months_at,
+    step_service_date,
+)
 from italian_payroll_engine.seniority.models import (
     SeniorityIncrements,
     StepStart,
@@ -76,9 +80,9 @@ def test_only_a_new_step_is_halved(
 ) -> None:
     """Preexisting and capped steps are not prorated."""
     fact = SeniorityFact.since(date(year, 3, day), SenioritySource.EMPLOYER_RECORDS)
-    assert fortnight_discount(_RULES, "1", fact, clock, _PAY, Decimal(rate)) == Decimal(
-        discount
-    )
+    assert new_step_discount(
+        _RULES, "1", fact, clock, _PAY, Decimal(rate), paid_fraction=Decimal("0.5")
+    ) == Decimal(discount)
 
 
 @pytest.mark.parametrize(
@@ -90,6 +94,8 @@ def test_only_a_new_step_is_halved(
         ("half_month", True, None, "106.40", "106.40"),
         ("half_month", False, 48, "106.40", "106.40"),
         ("next_month", True, 48, "106.40", "106.40"),
+        ("maturation_day", True, 48, "106.40", "82.37"),
+        ("maturation_day", True, 47, "53.20", "53.20"),
     ],
 )
 def test_fortnight_prices_only_an_eligible_new_step(
@@ -117,6 +123,49 @@ def test_fortnight_prices_only_an_eligible_new_step(
         weekly_hours=None,
         full_time_weekly_hours=None,
     )
-    assert half_month_seniority(
+    assert prorated_seniority(
         rules, "1", service, worker, _PAY, Decimal(full)
     ) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("pay", "day", "ended", "num", "den"),
+    [
+        (_PAY, 1, None, 31, 31),
+        (_PAY, 15, None, 17, 31),
+        (_PAY, 31, None, 1, 31),
+        (date(2026, 2, 1), 29, None, 1, 28),
+        (_PAY, 15, date(2026, 3, 14), 0, 14),
+        (_PAY, 15, date(2026, 3, 15), 1, 15),
+        (_PAY, 15, date(2026, 3, 20), 6, 20),
+        (_PAY, 15, date(2026, 4, 14), 17, 31),
+    ],
+)
+def test_calendar_share_at_maturation(
+    pay: date,
+    day: int,
+    ended: date | None,
+    num: int,
+    den: int,
+) -> None:
+    """The anniversary and the end date count, even in a short month."""
+    assert anniversary_fraction(pay, day, ended) == Decimal(num) / den
+
+
+@pytest.mark.parametrize(
+    ("ended", "months"),
+    [
+        (date(2026, 2, 27), 23),
+        (date(2026, 2, 28), 24),
+        (None, 24),
+    ],
+)
+def test_leap_day_anniversary_is_the_last_day_of_february(
+    ended: date | None,
+    months: int,
+) -> None:
+    """A leaver before the last day has not yet completed the first step."""
+    fact = SeniorityFact.since(date(2024, 2, 29), SenioritySource.EMPLOYER_RECORDS)
+    assert (
+        seniority_months_at(fact, date(2026, 2, 27), "maturation_day", ended) == months
+    )

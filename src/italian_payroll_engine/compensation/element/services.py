@@ -30,8 +30,8 @@ from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipPr
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
-from italian_payroll_engine.seniority.maturation.fortnight.rules import (
-    half_month_seniority,
+from italian_payroll_engine.seniority.maturation.proration.rules import (
+    prorated_seniority,
 )
 from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
@@ -222,7 +222,7 @@ def _resolve_chain(
             chain = replace(chain, seniority=chain.seniority + bonus)
     chain = replace(
         chain,
-        seniority=half_month_seniority(
+        seniority=prorated_seniority(
             rules, level.code, service, worker, as_of, chain.seniority
         ),
     )

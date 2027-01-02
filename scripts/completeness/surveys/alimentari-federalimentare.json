@@ -2036,13 +2036,13 @@
     {
       "id": "seniority",
       "variant": "sugar_biennium_impiegati_operai",
-      "clause": "Sugar Art. 53",
-      "requirement_ids": [
-        "seniority_sugar_biennium_impiegati_operai"
-      ],
+      "clause": "Saccarifero 15 (sostituisce Art. 53)",
       "text": 0,
       "page": 214,
-      "quote": "Impiegati: dal mese in cui si compie il biennio."
+      "quote": "Impiegati: dal mese in cui si compie il biennio.",
+      "requirement_ids": [
+        "seniority_sugar_biennium_impiegati_operai"
+      ]
     },
     {
       "id": "shift_work",

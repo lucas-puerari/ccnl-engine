@@ -77,7 +77,7 @@ def seniority_months_at(
     """
     if fact is None:
         return None
-    if timing == "same_month":
+    if timing in {"same_month", "maturation_day"}:
         month = step_month(competence, fact.as_of, ended_on)
         return (
             replace(fact, as_of=fact.as_of.replace(day=1)).service_months_on(month) or 0
