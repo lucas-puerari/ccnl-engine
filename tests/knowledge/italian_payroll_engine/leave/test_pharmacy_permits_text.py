@@ -15,10 +15,19 @@ import pytest
 
 from italian_payroll_engine import (
     CompetenceYearPlan,
+    Headcount,
     PayrollEngine,
 )
-from italian_payroll_engine.events import AbsenceEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    LeaveBucket,
+    LeaveTakenEvent,
+    TravelAllowanceEvent,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+)
 from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     BOTH,
     EMPLOYER,
@@ -29,6 +38,10 @@ from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     pharmacist,
     pharmacy_run,
     total,
+)
+
+_EACH = pytest.mark.parametrize(
+    "ccnl", [pytest.param(URBAN, marks=BOTH[0]), pytest.param(RURAL, marks=BOTH[1])]
 )
 
 
@@ -58,9 +71,7 @@ def test_the_permits_of_the_year_are_paid_in_december(
     assert _december(ccnl, carried=True) == 0
 
 
-@pytest.mark.parametrize(
-    "ccnl", [pytest.param(URBAN, marks=BOTH[0]), pytest.param(RURAL, marks=BOTH[1])]
-)
+@_EACH
 @pytest.mark.parametrize("reason", ["disciplinary_suspension", "unjustified_absence"])
 def test_a_holiday_in_a_suspension_is_not_paid(ccnl: str, reason: str) -> None:
     """Art. 23: "Nulla è dovuto" for 1 November 2026, a Sunday, and 4 November."""
@@ -84,9 +95,7 @@ def test_two_holidays_of_november_fall_on_the_same_sunday(
     assert total(result, "sunday_holiday") == amount
 
 
-@pytest.mark.parametrize(
-    "ccnl", [pytest.param(URBAN, marks=BOTH[0]), pytest.param(RURAL, marks=BOTH[1])]
-)
+@_EACH
 def test_the_fourth_of_october_is_not_in_the_list(ccnl: str) -> None:
     """Art. 23 names twelve holidays and 4 November: a closed list."""
     assert total(pharmacy_run(pharmacist(ccnl), 10), "sunday_holiday") == 0
@@ -116,3 +125,59 @@ def test_the_leave_paid_at_the_end_is_out_of_the_tfr(
     assert total(result, "leave_ferie") > 0
     (tfr,) = (d for d in result.decisions if d.capability == "tfr")
     assert tfr.inputs["base"] == amount
+
+
+@_EACH
+@pytest.mark.parametrize(
+    ("heads", "hired", "rol"),
+    [
+        (10, date(2024, 1, 1), 0),
+        (10, date(2022, 11, 1), 20),
+        (41, date(2024, 1, 1), 40),
+        (10, date(2021, 10, 1), 40),
+    ],
+    ids=["small", "small-after-3-years", "over-40", "hired-before-november-2021"],
+)
+def test_the_forty_hours_of_a_small_pharmacy(
+    ccnl: str, heads: int, hired: date, rol: int
+) -> None:
+    """Art. 24 (p. 16): "50%, decorsi tre anni dall'assunzione"; 100% after six.
+
+    Up to 40 employees and for a hire from 1 November 2021 only; the 32 hours of the
+    abolished holidays and the 26 days of ferie (art. 26) are whole for everyone.
+    """
+    employer = replace(EMPLOYER, headcount=Headcount(heads))
+    result = pharmacy_run(pharmacist(ccnl, hired=hired), 3, employer=employer)
+    accrued = {b.bucket: b.accrued * 12 for b in result.leave_balances}
+
+    assert accrued[LeaveBucket.FERIE] == 26
+    assert accrued[LeaveBucket.EX_FESTIVITA] == 32
+    assert accrued.get(LeaveBucket.ROL, Decimal(0)) == rol
+
+
+@both("1542.75", "1502.06")
+def test_the_ferie_have_the_pay_of_work(ccnl: str, amount: Decimal) -> None:
+    """Art. 28: "la retribuzione di fatto percepita in servizio"."""
+    days = LeaveTakenEvent(date(2026, 3, 2), LeaveBucket.FERIE, Decimal(6))
+    result = pharmacy_run(pharmacist(ccnl), 3, days)
+
+    assert result.period_gross == amount
+    assert result.unpaid_absence_deduction == 0
+
+
+@both("200.00", "200.00")
+def test_a_recall_from_the_ferie_refunds_the_journey(
+    ccnl: str, amount: Decimal
+) -> None:
+    """Art. 30: "rimborso delle spese sostenute" for the return, 200.00 on paper."""
+    journey = TravelAllowanceEvent(
+        date(2026, 3, 10),
+        1,
+        outside_municipality=True,
+        meals_lodging="none",
+        mileage_reimbursement=Decimal(200),
+    )
+    worked = pharmacy_run(pharmacist(ccnl), 3)
+    recalled = pharmacy_run(pharmacist(ccnl), 3, journey)
+
+    assert recalled.period_net - worked.period_net == amount

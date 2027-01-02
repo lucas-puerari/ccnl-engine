@@ -1012,7 +1012,34 @@
         },
         "default_paid": true
       }
-    ]
+    ],
+    "fourteenth_prior_extra_offset": {
+      "entry_on": "2021-09-07",
+      "notice_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 63",
+          "page": "25",
+          "quote": "i lavoratori hanno diritto alla differenza tra l'ammontare della quattordicesima mensilità e l'importo in atto percepito"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Employment.prior_extra_month_amount."
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -2356,7 +2383,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "source_hash": "5598e945ff6b2ef9704c0a7296a3b037d71bacbf9dc0b05234732691a3b09f32",
+    "source_hash": "0fdfeafc52412932514c1e6dc5840dec868e5ba410696e58f7aff8b36ac1af4e",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -2539,6 +2566,174 @@
               "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_on_actual_pay": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 15 c. 4",
+              "page": "12",
+              "quote": "la percentuale di maggiorazione forfetaria ed omnicomprensiva sulla singola ora di lavoro supplementare è pari al 25% della quota oraria della normale retribuzione di cui al successivo art. 54"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "The hour plus 25% of the normal hour."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_NOTTE",
+          "description": "Part-time supplementary hours in the night service",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare_notturno"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 15 c. 5",
+              "page": "12",
+              "quote": "verranno compensate con le sole maggiorazioni, rispettivamente, del 30% e del 40%. Tali maggiorazioni sono forfetarie ed omnicomprensive e devono essere calcolate sulla quota oraria della retribuzione di cui al successivo art. 55"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Declared reading: the hour is paid and 'sole' excludes the other premiums, not the hour."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Hours moved under an elastic clause",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 15 c. 8",
+              "page": "13",
+              "quote": "una maggiorazione, limitatamente alle ore che sono state oggetto di variazione o di incremento, forfetaria ed omnicomprensiva pari al 10% della quota oraria della retribuzione di cui al successivo art. 55 per i primi quattro mesi successivi ad ogni intervenuto incremento o variazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "The caller posts the hours of the first four months only."
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Hours added under an elastic clause",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 15 c. 8",
+              "page": "13",
+              "quote": "una maggiorazione, limitatamente alle ore che sono state oggetto di variazione o di incremento, forfetaria ed omnicomprensiva pari al 10% della quota oraria della retribuzione di cui al successivo art. 55 per i primi quattro mesi successivi ad ogni intervenuto incremento o variazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "The caller posts the hours of the first four months only."
+          },
+          "tfr": "excluded"
         }
       ],
       "hourly_base_provenance": {
@@ -2960,7 +3155,222 @@
           "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "note": "Art. 33 p. 18 specifies the actual daily wage for unjustified absence. Art. 57 also gives 173 hours at 40 hours per week. The derived day rule is cited but will not auto-post."
-      }
+      },
+      "reasons": [
+        {
+          "reason": "marriage_leave",
+          "shares": [
+            {
+              "valid_from": "2021-11-01",
+              "share": "1"
+            }
+          ],
+          "longest_days": 15,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 34",
+              "page": "18",
+              "quote": "compete un congedo straordinario di giorni 15 di calendario durante il quale decorre la normale retribuzione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Paid whole."
+          }
+        },
+        {
+          "reason": "bereavement_leave",
+          "shares": [
+            {
+              "valid_from": "2021-11-01",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 35",
+              "page": "18",
+              "quote": "il lavoratore ha diritto ad un permesso retribuito di 4 giorni lavorativi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Paid whole; the caller states at most four working days."
+          }
+        },
+        {
+          "reason": "union_leave",
+          "shares": [
+            {
+              "valid_from": "2021-11-01",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 93",
+              "page": "32",
+              "quote": "avrà diritto a permessi retribuiti nella misura massima di 50 ore annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Paid whole; also the delegate of art. 90."
+          }
+        },
+        {
+          "reason": "employer_suspension",
+          "shares": [
+            {
+              "valid_from": "2021-11-01",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 38",
+              "page": "19",
+              "quote": "questi ha diritto all'ordinaria retribuzione per tutto il periodo della sospensione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Paid whole, out of force majeure."
+          }
+        },
+        {
+          "reason": "personal_leave",
+          "suspends_accrual": true,
+          "approved_leave_months": 3,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 39",
+              "page": "19",
+              "quote": "un'aspettativa non retribuita e senza decorso dell'anzianità per un periodo massimo di tre mesi, non frazionabile"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Out of the seniority."
+          }
+        },
+        {
+          "reason": "leave_after_comporto",
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "longest_days": 120,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 45",
+              "page": "21",
+              "quote": "il periodo stesso è considerato utile ai fini dell'anzianità di servizio in caso di prosecuzione del rapporto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Unpaid, seniority kept, no ratei (art. 62 c. 4)."
+          }
+        },
+        {
+          "reason": "criminal_proceeding",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "farmacie-private-h121-ccnl-testo",
+                "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+                "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+              },
+              "section": "Art. 88",
+              "page": "31",
+              "quote": "il periodo di sospensione non sarà computato agli effetti dell'anzianità del lavoratore"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2021-11-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "Unpaid, out of the seniority."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -3578,6 +3988,307 @@
           "transformation": "The months of compulsory maternity leave give 20% of their ratei of the tredicesima, the INPS indemnity holding the rest (D.Lgs. 151/2001 art. 23).",
           "note": "Art. 63, last paragraph, p. 26, owes no quattordicesima for the same months: 'Nessun obbligo incombe al datore di lavoro'. The engine has one share for every extra month, so the quattordicesima keeps 20% of their ratei too, 129.42 for five months at level 4 with one increment."
         }
+      }
+    },
+    "higher_duties": {
+      "difference_between_minimums": true,
+      "minimum_allowances": [
+        "contingenza",
+        "isq"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 3, Primo livello",
+          "page": "8",
+          "quote": "per tutto il periodo della sostituzione formale ha diritto, in aggiunta alla normale retribuzione, ad una indennità di funzione pari alla differenza retributiva tra l'Area Q1 ed il primo livello"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Q1 total less level 1 total, on top of the whole pay."
+      }
+    },
+    "commission_levels": {
+      "levels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "role": "commission_paid",
+      "runs": [
+        "thirteenth",
+        "fourteenth",
+        "leave"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 62 c. 3",
+          "page": "25",
+          "quote": "il calcolo dell'importo della tredicesima mensilità dovrà essere effettuato sulla base della media delle provvigioni o delle percentuali maturate nell'anno corrente"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Also arts. 61 and 63."
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 79",
+          "page": "29",
+          "quote": "i compensi per lavoro straordinario e per lavoro festivo; [...] i corrispettivi e le maggiorazioni per servizio notturno del lavoratore laureato e non laureato sempre che non si tratti di servizio notturno permanente (tutte le notti)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "The night service in the base only when permanent.",
+        "note": "DECLARED READING: art. 19 c. 2 (p. 14) counts the premiums of the night service in the TFR without a limit; art. 79, made for the TFR, keeps out those of the nights by turns and lets in the permanent ones ('tutte le notti'). State NightShiftEvent.regular for the permanent nights."
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 86 n. 3",
+            "page": "30",
+            "quote": "multa in misura non eccedente l'importo di 4 ore della normale retribuzione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "Four hours at 1/173."
+        }
+      }
+    ],
+    "absence_fine_cap": {
+      "bands": [
+        {
+          "days_to": 3,
+          "share": "0.10"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 33 a",
+          "page": "18",
+          "quote": "per assenze non giustificate fino a 3 giorni, trattenuta della retribuzione giornaliera di fatto e multa non eccedente un importo pari al 10% della retribuzione normale"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Declared reading: 10% of the pay of the days lost."
+      }
+    },
+    "study_permits": {
+      "exam_preparation": {
+        "hours": "40",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 36",
+            "page": "18",
+            "quote": "altri cinque giorni retribuiti (pari a 40 ore lavorative) all'anno per la relativa preparazione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "Part time in proportion (art. 14)."
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 94",
+          "page": "32",
+          "quote": "La lettera di delega conterrà l'indicazione dell'ammontare del contributo da trattenere"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "The amount is of the delegation (Employment.union_dues_amount)."
+      }
+    },
+    "late_tfr_interest": {
+      "within_days": 1,
+      "legal_from_end": true,
+      "points": "0",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 80",
+          "page": "29",
+          "quote": "sarà conteggiato interesse legale con decorrenza dal giorno dell'effettiva cessazione dal servizio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "The TFR is due on the day of the end."
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": false,
+      "hour_shares": {
+        "workday": {
+          "periods": [
+            {
+              "valid_from": "2021-11-01",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
+        },
+        "holiday": {
+          "periods": [
+            {
+              "valid_from": "2021-11-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+          },
+          "section": "Art. 20 c. 2",
+          "page": "15",
+          "quote": "viene elevata al 12% se il servizio notturno con reperibilità fuori farmacia viene svolto nella giornata della domenica o in quella del riposo settimanale"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Periods under a month only.",
+        "note": "The fee of each call (art. 20 c. 1, the amount of the national tariff) and the 10% of a whole month on call are not computed: the engine has no monthly share and no fee beside the hourly shares."
       }
     }
   }

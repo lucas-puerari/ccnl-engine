@@ -10,8 +10,9 @@ subsidised rural one.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
-from typing import TYPE_CHECKING
+from decimal import Decimal
 
 from italian_payroll_engine import (
     CompetenceYearPlan,
@@ -20,6 +21,7 @@ from italian_payroll_engine import (
     PeriodFacts,
 )
 from italian_payroll_engine.events import MaternityLeaveEvent
+from italian_payroll_engine.inputs import CommissionFacts
 from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     EMPLOYER,
     STEPPED,
@@ -27,9 +29,6 @@ from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     pharmacist,
     pharmacy_run,
 )
-
-if TYPE_CHECKING:
-    from decimal import Decimal
 
 
 @both("1563.40", "1522.71")
@@ -77,3 +76,61 @@ def test_the_months_of_maternity_give_a_fifth_of_the_thirteenth(
     )
 
     assert thirteenth.period_gross == amount
+
+
+@both("1683.40", "1642.71")
+def test_the_commissions_are_in_the_thirteenth(ccnl: str, amount: Decimal) -> None:
+    """Art. 62 c. 3: the average of the year, 120.00 a month, 1,563.40 + 120.00."""
+    worker = replace(
+        pharmacist(ccnl, hired=STEPPED), roles=frozenset({"commission_paid"})
+    )
+    result = pharmacy_run(
+        worker,
+        12,
+        run=PayrollRun.thirteenth(2026, 12),
+        commission=CommissionFacts(twelve_month_average=Decimal(120)),
+    )
+
+    assert result.period_gross == amount
+
+
+@both("1673.07", "1632.38")
+def test_the_commissions_are_in_the_fourteenth(ccnl: str, amount: Decimal) -> None:
+    """Art. 63: the average of the last twelve months, 1,553.07 + 120.00."""
+    worker = replace(
+        pharmacist(ccnl, hired=STEPPED), roles=frozenset({"commission_paid"})
+    )
+    result = pharmacy_run(
+        worker,
+        6,
+        run=PayrollRun.fourteenth(2026, 6),
+        paid_on=date(2026, 7, 1),
+        commission=CommissionFacts(twelve_month_average=Decimal(120)),
+    )
+
+    assert result.period_gross == amount
+
+
+@both("994.37", "953.68")
+def test_an_older_extra_month_is_taken_off_the_fourteenth(
+    ccnl: str, amount: Decimal
+) -> None:
+    """Art. 63: "la differenza" for who had it "alla data dell'entrata in vigore".
+
+    Hired in 2020, three increments: 1,594.37 less the 600.00 of the older month;
+    nothing is taken off for a hire after 1 November 2021.
+    """
+    older, newer = (
+        pharmacy_run(
+            replace(
+                pharmacist(ccnl, hired=hired), prior_extra_month_amount=Decimal(600)
+            ),
+            6,
+            run=PayrollRun.fourteenth(2026, 6),
+            paid_on=date(2026, 7, 1),
+        )
+        for hired in (date(2020, 1, 1), STEPPED)
+    )
+
+    assert older.period_gross == amount
+    assert newer.period_gross > 1500
