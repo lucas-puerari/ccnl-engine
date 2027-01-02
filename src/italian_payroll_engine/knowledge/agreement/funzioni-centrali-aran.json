@@ -13285,21 +13285,7 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it, with any other role it does not. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
-      },
-      {
-        "kind": "simplification",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "text": "Overtime counts every individual element the caller states. The text counts the differentials alone (c209278 art. 29(2)(a), p. 46), so individual seniority pay, personal and position allowances raise the overtime hour: 100.00 a month of them add 7.99 to ten hours at 15%.",
-        "limitation": {
-          "variant": "overtime_counts_seniority_and_position_pay",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "status": "open",
-          "remediation": "Let an overtime band name the individual elements of its hour, as the supplement bands do. Until then state OvertimeEvent.hourly_rate for a worker who has those elements."
-        }
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it, with any other role it does not. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39). OPEN: overtime counts every individual element, while the text counts the differentials alone (c209278 art. 29(2)(a), p. 46): 100.00 a month of seniority, personal or position pay add 7.99 to ten hours at 15%. State OvertimeEvent.hourly_rate for a worker who has them."
       }
     ]
   },
@@ -13309,7 +13295,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "307b408826b314739a5ee80998c8bd3c7b8da4ba286a677e97b9c3939a954e8e",
+    "source_hash": "f5d37b82a99af5fe95ffff2de96f6bb81609ca3415c04a7e98050a118b2a5e00",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

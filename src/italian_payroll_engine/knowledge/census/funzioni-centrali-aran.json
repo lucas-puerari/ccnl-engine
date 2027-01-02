@@ -1365,22 +1365,6 @@
       "remediation": "c209278, PDF p. 24: \"non è possibile effettuare lavoro straordinario\". A ban on the work, not a pay rule: no overtime is stated on those days."
     },
     {
-      "id": "overtime_counts_seniority_and_position_pay",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Overtime counts every individual element the caller states. The text counts the differentials alone (c209278 art. 29(2)(a), p. 46), so individual seniority pay, personal and position allowances raise the overtime hour: 100.00 a month of them add 7.99 to ten hours at 15%.",
-      "calculation": "ccnl/funzioni-centrali-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Let an overtime band name the individual elements of its hour, as the supplement bands do. Until then state OvertimeEvent.hourly_rate for a worker who has those elements.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "funzioni-centrali-aran/overtime_counts_seniority_and_position_pay"
-        ]
-      }
-    },
-    {
       "id": "overtime_daytime_15",
       "institute": "overtime",
       "variant": "daytime_15",
