@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -10,10 +11,12 @@ import pytest
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.injury.refusal.rules import (
+    injury_cover,
     refusal_issues,
     refused_pay,
 )
 from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
@@ -83,6 +86,42 @@ def test_a_top_up_tied_to_the_indemnity_falls_with_it() -> None:
         carenza=Decimal(210),
         carenza_units=Decimal(3),
     )
+
+
+@pytest.mark.parametrize(
+    ("days", "topped_up", "integration", "cover"),
+    [
+        (7, 0, "0", DayCover.NOBODY),
+        (2, 1, "90", DayCover.NOBODY),
+        (1, 1, "0", DayCover.NOBODY),
+        (1, 1, "90", DayCover.EMPLOYER),
+        (0, 0, "0", DayCover.EMPLOYER),
+    ],
+    ids=["no-top-up", "one-day-without", "empty-top-up", "all-paid", "waiting-alone"],
+)
+def test_the_refused_days_without_pay_are_paid_by_nobody(
+    days: int, topped_up: int, integration: str, cover: DayCover
+) -> None:
+    """The waiting days alone do not make the others paid."""
+    pay = replace(
+        _PAY,
+        indemnity=Decimal(0),
+        days=days,
+        topped_up=frozenset({_DAY}) if topped_up else frozenset(),
+        integration=Decimal(integration),
+    )
+
+    assert injury_cover(pay, _event(recognized=False)) is cover
+
+
+@pytest.mark.parametrize("recognized", [None, True])
+def test_an_injury_not_refused_keeps_its_payer(recognized: bool | None) -> None:
+    """INAIL with an indemnity, the employer without one."""
+    event = _event(recognized=recognized)
+    unpaid = replace(_PAY, indemnity=Decimal(0), topped_up=frozenset())
+
+    assert injury_cover(_PAY, event) is DayCover.INSURER
+    assert injury_cover(unpaid, event) is DayCover.EMPLOYER
 
 
 def test_the_refusal_is_noticed() -> None:

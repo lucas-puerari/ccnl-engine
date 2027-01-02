@@ -42,6 +42,10 @@ def test_a_refused_injury_keeps_the_waiting_days_alone() -> None:
     assert waiting == Decimal("203.55")
     assert amount(result, "_abs") - waiting == Decimal("1492.63")
     assert not items(result, "_intg")
+    # Of the 1,764.02 stay 271.39; the worker pays 9.75667% of 271 on them, 26.44,
+    # and not of a month at the INPS daily minimum (1,511).
+    assert amount(result, "inps_employee_2026-03-regular") == Decimal("26.44")
+    assert result.period_net == Decimal("244.95")
     codes = {i.code: i.blocks for i in result.issues}
     assert codes["injury_refused_by_inail"] is False
 

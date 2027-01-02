@@ -45,6 +45,7 @@ from italian_payroll_engine.absence.insured.injury.integration.rules import (
 )
 from italian_payroll_engine.absence.insured.injury.payer.rules import injury_payer
 from italian_payroll_engine.absence.insured.injury.refusal.rules import (
+    injury_cover,
     refusal_issues,
     refused_pay,
 )
@@ -324,7 +325,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.decisions = [
         _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
-    effect.cover = day_cover(pay)
+    effect.cover = injury_cover(pay, event)
     effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     fund = None if rules is None else rules.direct_fund_offset

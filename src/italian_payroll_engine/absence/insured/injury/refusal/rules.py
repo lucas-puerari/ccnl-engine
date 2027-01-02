@@ -15,6 +15,8 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.absence.payer.rules import day_cover
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
@@ -22,7 +24,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.absence.insured.rules import InsuredPay
 
-__all__ = ["refusal_issues", "refused_pay"]
+__all__ = ["injury_cover", "refusal_issues", "refused_pay"]
 
 _ZERO = Decimal(0)
 
@@ -42,6 +44,22 @@ def refused_pay(
     if rules is None or not rules.integration_follows_indemnity:
         return pay
     return replace(pay, integration=_ZERO, topped_up=frozenset())
+
+
+def injury_cover(pay: InsuredPay, event: WorkInjuryEvent) -> DayCover:
+    """Return who pays the days of the injury in the run.
+
+    The waiting days the employer pays do not make the refused ones paid: the
+    INPS minimum of a day is not due on a day without pay.
+
+    Returns:
+        Nobody for a refused injury with a day past the waiting period the
+        employer pays nothing for, as for an illness INPS refuses; else
+        :func:`.day_cover`.
+    """
+    refused = event.inail_recognized is False
+    unpaid = pay.days > len(pay.topped_up) or (pay.days > 0 and not pay.integration)
+    return DayCover.NOBODY if refused and unpaid else day_cover(pay)
 
 
 def refusal_issues(event: WorkInjuryEvent) -> tuple[CalculationIssue, ...]:

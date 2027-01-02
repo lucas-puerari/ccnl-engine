@@ -76,6 +76,12 @@ def test_no_sum_outside_the_clause(
     )
 
 
+def test_the_sum_bears_its_own_contributions_alone() -> None:
+    """July 2026: 15.49 less 9.75667% of 15, 1.46; no minimum base of a month."""
+    assert run(7, _ill()).period_net == Decimal("14.03")
+    assert run(7, _ill(None)).period_net == Decimal(0)
+
+
 def test_a_discharge_keeps_the_job_six_months_more() -> None:
     """Discharged on 20 March 2027: to 20 September, 15.49 x 20 / 30 = 10.33."""
     ill = _ill(discharged=date(2027, 3, 20))
