@@ -19263,7 +19263,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "d04a2e1dff95220fbc676a3b6783dd4bacd79ad9f3f5eccc7295dc4bf214d795",
+    "source_hash": "9e7bd41e80a84c2a74918bab8596b0fa655aa88849dea550f41a391bec80f748",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -21125,6 +21125,33 @@
         "verification_status": "unverified"
       },
       "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."
+    },
+    "travel_allowance": {
+      "documented_refunds": {
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2006-2009-aran",
+              "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+              "published_on": "2007-11-29",
+              "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            },
+            "page": "24",
+            "section": "Art. 13 c. 12",
+            "quote": "il dipendente ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno al luogo di svolgimento delle ferie medesime"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Reimburse the documented travel back to the office and back to the place of the holiday, and the approved costs of the leave not used, in full, with the exempt portion the employer states."
+        }
+      }
     }
   },
   "verification": {

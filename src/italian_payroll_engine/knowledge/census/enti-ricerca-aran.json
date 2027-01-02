@@ -2129,11 +2129,13 @@
         "section": "Art. 6, comma 11"
       },
       "discriminant": "interrupted_leave",
-      "rule": "ccnl/enti-ricerca-aran:travel_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.travel_allowance.documented_refunds.recalled_from_leave",
       "calculation": "travel_reimbursement",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2002 art. 6 c. 11 p. 11: \"rimborso delle spese documentate\" and \"spese anticipate\"; no payroll wage is owed for documented expenses; mission allowance suppressed from 2006."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_leave_recall_text.py::test_recall_from_leave_repays_the_approved_receipts[enti-ricerca-aran]"
+      ],
+      "remediation": "Art. 6 c. 11, PDF p. 11: the approved travel receipts and the costs of the unused leave are repaid in full through the documented refund recalled_from_leave; the exempt part is the employer's fact. The clause also names a mission allowance without a rate; L. 266/2005 art. 1 c. 213 suppressed it, so none is added."
     },
     {
       "id": "travel_reimbursement_remote_shift_km",

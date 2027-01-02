@@ -4562,7 +4562,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "5d721957f3ffc72fea9f21f81c41c3cc8bd283c60df10439d9a90610f8c5030f",
+    "source_hash": "9901e865852ede7b4b9fcf450f1c1d95fd6e4973ef09ff8a1d1fb466da3207f9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -5582,6 +5582,32 @@
           "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
         "transformation": "Half of the whole tabellare of the level, seniority step included; individual seniority pay (RIA) and the family allowance are kept whole and stated by the caller. Art. 22 c. 1 (PDF p. 32) names the staff of the research bodies; Table C4 gives one stipendio tabellare for each seniority band."
+      }
+    },
+    "travel_allowance": {
+      "documented_refunds": {
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ricerca-1998-2001",
+              "title": "CCNL ricerca 1998-2001, signed 21 February 2002",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+              "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+            },
+            "page": "11",
+            "section": "Art. 6 c. 11",
+            "quote": "il dipendente ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno nella località dalla quale è stato richiamato"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Reimburse the documented travel back to the office and back to the place of the holiday, and the approved costs of the leave not used, in full, with the exempt portion the employer states. The clause also names a mission allowance for the travel time: it has no rate and L. 266/2005 art. 1 c. 213 suppressed the analogous allowances of the collective agreements."
+        }
       }
     }
   },

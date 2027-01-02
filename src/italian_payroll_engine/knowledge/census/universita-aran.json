@@ -145,11 +145,13 @@
         "section": "Art. 95 c. 11"
       },
       "discriminant": "recall_expenses",
-      "rule": "spese documentate per il viaggio di rientro in sede",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.travel_allowance.documented_refunds.recalled_from_leave",
       "calculation": "annual_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 95(11), PDF p. 114, reimburses documented return and resumption travel and unused holiday costs; it also names a mission allowance for the travel time. Law 266/2005 art. 1(213) suppresses analogous public allowances. Do not infer a rate or convert the claim into leave cashout. A documented, applicable amount can be supplied separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_leave_recall_text.py::test_recall_from_leave_repays_the_approved_receipts[universita-aran]"
+      ],
+      "remediation": "Art. 95 c. 11, PDF p. 114: the approved travel receipts and the costs of the unused leave are repaid in full through the documented refund recalled_from_leave; the exempt part is the employer's fact. The clause also names a mission allowance without a rate; L. 266/2005 art. 1 c. 213 suppressed it, so none is added."
     },
     {
       "id": "annual_leave_termination",

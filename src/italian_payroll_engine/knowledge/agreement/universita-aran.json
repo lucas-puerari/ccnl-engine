@@ -1743,7 +1743,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "8e7f1e43af0d1fd99c835dffe1714739bc7d120239b3c41fb550a9ccc92d9f20",
+    "source_hash": "f2e72863d82afc5f9f4c47479efe82a6e5bc9ef548166152e4b7258f26c73bed",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -3354,7 +3354,34 @@
         },
         "derived_annual_hours": "500"
       }
-    ]
+    ],
+    "travel_allowance": {
+      "documented_refunds": {
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "114",
+            "section": "Art. 95 c. 11",
+            "quote": "il dipendente ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno nella località dalla quale è stato richiamato"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Reimburse the documented travel back to the office and back to the place of the holiday, and the approved costs of the leave not used, in full, with the exempt portion the employer states. The clause also names a mission allowance for the travel time: it has no rate and L. 266/2005 art. 1 c. 213 suppressed the analogous allowances of the collective agreements."
+        }
+      }
+    }
   },
   "verification": {
     "readiness": "draft",

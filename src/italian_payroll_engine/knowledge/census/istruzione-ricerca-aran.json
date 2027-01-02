@@ -1227,11 +1227,13 @@
         "section": "Art. 13"
       },
       "discriminant": "recalled_school",
-      "rule": "ccnl/istruzione-ricerca-aran:expense_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.travel_allowance.documented_refunds.recalled_from_leave",
       "calculation": "expense_reimbursement",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 13 p. 24 (2007): \"rimborso delle spese documentate\"; nothing is owed by the payroll as remuneration for documented costs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_leave_recall_text.py::test_recall_from_leave_repays_the_approved_receipts[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Art. 13 c. 12, PDF p. 24: the approved travel receipts and the costs of the unused leave are repaid in full through the documented refund recalled_from_leave; the exempt part is the employer's fact."
     },
     {
       "id": "expense_reimbursement_retraining_mobility",
