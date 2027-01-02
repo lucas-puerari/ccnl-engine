@@ -4038,7 +4038,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2d398a2787bda50e812ed30a2b7329bc355bd034cc641707c601e99bb8299197",
+      "source_hash": "f4f189b41abedf2f7dbaa0469cf4d939bf680a0c2951cf48df0987a61bd1da3a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra-viaggiante.json.gz",
