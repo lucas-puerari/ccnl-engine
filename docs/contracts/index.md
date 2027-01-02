@@ -125,7 +125,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Gruppo ANAS](anas.md) | T511 | 6.753 | dicembre&nbsp;2025 | 4 su 110 | 📝&nbsp;Bozza |
 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | G211 | 6.427 | gennaio&nbsp;2025 | 10 su 71 | 📝&nbsp;Bozza |
 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | I911 | 6.364 | maggio&nbsp;2025 | 8 su 102 | 📝&nbsp;Bozza |
-| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | S025 | 6.169 | ottobre&nbsp;2025 | 11 su 112 | 📝&nbsp;Bozza |
+| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | S025 | 6.169 | ottobre&nbsp;2025 | 12 su 112 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | H124 | 5.401 | luglio&nbsp;2022 | 2 su 36 | 📝&nbsp;Bozza |
 | [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | V925 | 5.272 | gennaio&nbsp;2023 | 5 su 91 | 📝&nbsp;Bozza |
 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | I481 | 5.018 | settembre&nbsp;2024 | 8 su 90 | 📝&nbsp;Bozza |

@@ -10,7 +10,7 @@
 | **Lavoratori** | 6.169 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 112 |
+| **Clausole con risposta** | 12 su 112 |
 
 [← Scheda del contratto](../dirigenza-funzioni-centrali-aran.md)
 
@@ -159,7 +159,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Valori mensili arrotondati: prima fascia 60.102,87/13 = 4.623,299 → 4.623,30€; dopo rinnovo 63.807,87/13 = 4.908,298 → 4.908,30€. Seconda fascia: 47.015,77/13 = 3.616,598 → 3.616,60€; dopo rinnovo 50.005,77/13 = 3.846,598 → 3.846,60€. Tutti derivano aritmeticamente dai valori annui certificati nel testo CCNL.
     
-    OVERTIME SCOPE. Art. 71 c. 1 of the CCNL of 9 March 2020 reserves overtime to 'i soli dirigenti di cui all'art. 56', the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (Titolo V Capo I, art. 55). The bands OT_DIURNO, OT_NOTTURNO_O_FESTIVO and OT_NOTTURNO_FESTIVO hold its rates (15%, 30%, 50%); art. 71 c. 4 values the hour at the stipendio tabellare plus the rateo of the tredicesima divided by 156, not by the hourly divisor 165 of this bundle. The levels of this bundle are the dirigenti of prima and seconda fascia, who are owed no overtime (D.Lgs. 165/2001 art. 24 c. 3, capability_basis); the dirigenti sanitari and their stipendio tabellare (art. 66: 45.260,77 euro a year for 13 months from the month after the signing) are not stored, so the bands derive no hourly rate: for a dirigente sanitario the caller states the hourly rate of art. 71 c. 4.
+    OVERTIME SCOPE. Art. 71 c. 1 of the CCNL of 9 March 2020 reserves overtime to 'i soli dirigenti di cui all'art. 56', the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (Titolo V Capo I, art. 55). The bands OT_DIURNO, OT_NOTTURNO_O_FESTIVO and OT_NOTTURNO_FESTIVO hold its rates (15%, 30%, 50%); art. 71 c. 4 values the hour at the stipendio tabellare plus the rateo of the tredicesima divided by 156, not by the hourly divisor 165 of this bundle. The DIRIGENTE_SANITARIO level derives this hourly base; the prima and seconda fascia levels are owed no overtime (D.Lgs. 165/2001 art. 24 c. 3, capability_basis).
     
     Malattia: 100% mesi 1-9, 90% mesi 10-12, 50% mesi 13-18, comporto max 18 mesi (540 gg) — Art. 19 CCNL FC 09/03/2020. Modellato con SicknessTier; il tasso si applica giorno per giorno secondo il mese di malattia (mesi di 30 giorni), anche nei periodi di paga a cavallo di soglia (review of 2026-10-30).
     

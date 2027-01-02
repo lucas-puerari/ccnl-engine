@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ac2a603a1f15ca83b5d1a21110ffe584b2410e4703344c643e6b3101ad0935e1",
+      "source_hash": "9a30827a1dc7a8aeb1c194cacce41ab33f042722c7f2a9b8594a05eb02344994",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -3158,7 +3158,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4fe4e5e307d22ffa6b4e70c0f992e7a66af0e64ff34dadda3ceff1e5ad475d4c",
+      "source_hash": "8224543f286a60e1287893a15583755d121eb5ca15c24ec0614296dabab6a597",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/dirigenza-funzioni-centrali-aran.json.gz",

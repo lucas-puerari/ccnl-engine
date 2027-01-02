@@ -132,7 +132,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [anas](../contracts/register/anas.md#prove) | draft | 4/110 | 106 requisiti, 102 esame | 0 | 3 |
 | [esercizi-cinematografici-anec](../contracts/register/esercizi-cinematografici-anec.md#prove) | draft | 10/71 | 61 requisiti, 62 esame | 0 | 3 |
 | [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 93 esame | 0 | 3 |
-| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/112 | 101 requisiti, 103 esame, 1 funzioni | 0 | 3 |
+| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 12/112 | 100 requisiti, 102 esame, 1 funzioni | 0 | 3 |
 | [farmacie-municipalizzate-assofarm](../contracts/register/farmacie-municipalizzate-assofarm.md#prove) | draft | 2/36 | 34 requisiti, 35 esame | 0 | 3 |
 | [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 5/91 | 86 requisiti, 77 esame | 0 | 3 |
 | [agenzie-marittime-i481](../contracts/register/agenzie-marittime-i481.md#prove) | draft | 8/90 | 82 requisiti, 81 esame | 0 | 3 |

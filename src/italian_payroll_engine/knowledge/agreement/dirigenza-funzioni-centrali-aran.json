@@ -276,7 +276,33 @@
           "section": "Art. 71 cc. 1, 4",
           "quote": "determinata dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive:"
         },
-        "transformation": "Art. 71 c. 1 applies only to art. 56 healthcare managers without a complex-structure appointment. Art. 71 c. 4 includes the monthly tabellare and its thirteenth-month accrual; callers supplying an hourly rate must include that accrual."
+        "transformation": "Art. 71 c. 1 applies only to art. 56 healthcare managers without a complex-structure appointment. Art. 71 c. 4 includes the monthly tabellare and its thirteenth-month accrual."
+      },
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-fc-2016-2018",
+            "title": "CCNL Area Funzioni Centrali 2016-2018",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          },
+          "page": "71",
+          "section": "Art. 71 c. 4",
+          "quote": "dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive: a) stipendio tabellare, comprensivo della indennità integrativa speciale conglobata; b) rateo di tredicesima mensilità della precedente voce."
+        },
+        "transformation": "Use the level divisor of 156 and only the tabellare, including its thirteenth-month accrual for overtime. The 2019–2021 and 2022–2024 renewals increase the tabellare without replacing art. 71.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2027-01-02T10:30:41Z",
+          "effective_from": "2020-03-09",
+          "verified_by": "ai",
+          "verified_at": "2026-12-10",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-dirigenza-fc-healthcare-scope"
+        }
       },
       "fixed_allowances": [
         {
@@ -708,7 +734,7 @@
       },
       {
         "kind": "info",
-        "text": "OVERTIME SCOPE. Art. 71 c. 1 of the CCNL of 9 March 2020 reserves overtime to 'i soli dirigenti di cui all'art. 56', the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (Titolo V Capo I, art. 55). The bands OT_DIURNO, OT_NOTTURNO_O_FESTIVO and OT_NOTTURNO_FESTIVO hold its rates (15%, 30%, 50%); art. 71 c. 4 values the hour at the stipendio tabellare plus the rateo of the tredicesima divided by 156, not by the hourly divisor 165 of this bundle. The levels of this bundle are the dirigenti of prima and seconda fascia, who are owed no overtime (D.Lgs. 165/2001 art. 24 c. 3, capability_basis); the dirigenti sanitari and their stipendio tabellare (art. 66: 45.260,77 euro a year for 13 months from the month after the signing) are not stored, so the bands derive no hourly rate: for a dirigente sanitario the caller states the hourly rate of art. 71 c. 4."
+        "text": "OVERTIME SCOPE. Art. 71 c. 1 of the CCNL of 9 March 2020 reserves overtime to 'i soli dirigenti di cui all'art. 56', the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (Titolo V Capo I, art. 55). The bands OT_DIURNO, OT_NOTTURNO_O_FESTIVO and OT_NOTTURNO_FESTIVO hold its rates (15%, 30%, 50%); art. 71 c. 4 values the hour at the stipendio tabellare plus the rateo of the tredicesima divided by 156, not by the hourly divisor 165 of this bundle. The DIRIGENTE_SANITARIO level derives this hourly base; the prima and seconda fascia levels are owed no overtime (D.Lgs. 165/2001 art. 24 c. 3, capability_basis)."
       },
       {
         "kind": "info",
@@ -731,13 +757,14 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "source_hash": "ac2a603a1f15ca83b5d1a21110ffe584b2410e4703344c643e6b3101ad0935e1",
+    "source_hash": "9a30827a1dc7a8aeb1c194cacce41ab33f042722c7f2a9b8594a05eb02344994",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
+      "hourly_base_yearly_payments": 13,
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
