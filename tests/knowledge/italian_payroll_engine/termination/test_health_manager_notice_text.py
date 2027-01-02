@@ -9,6 +9,10 @@ Dismissed on 31 March 2026.  Tabellare 3,846.60, specificità 124.19 and
 anticipation 38.47 are 4,009.26; exclusivity 166.86 up to 5 years, 565.09
 from 5 to 15.
 
+Lett. c) lists monthly items: the rateo of the thirteenth is added by art.
+2121 c.c., the declared reading of this agreement, and the advance of the
+2025-2027 renewal is counted with the tabellare.
+
 - 14 months of service: 8 months of 4,176.12 x 13/12 = 36,193.04;
 - 3 years and 7 months count 4: 9 months of the same, 40,717.17;
 - 10 years: the ceiling of 12 months of 4,574.35 x 13/12 = 59,466.55.

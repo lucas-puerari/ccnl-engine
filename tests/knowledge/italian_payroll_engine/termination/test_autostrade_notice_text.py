@@ -3,7 +3,7 @@
 c. 1 lett. c 2): "per i lavoratori che hanno superato il decimo anno di
 anzianità ... mesi 2 e giorni 15 per il personale di livello B1, B"; c. 3:
 from the 1st or the 16th; c. 4: an indemnity equal to the pay of the notice
-not given.
+not given; the ratei of the 13th and 14th are in it by art. 2121 c.c.
 
 Level B in March 2026, hired in January 2015 (five biennial steps of 30.68):
 2,388.35 + 153.40 + 529.40 + 81.34 + 31.25 = 3,183.74 for 14 months and the

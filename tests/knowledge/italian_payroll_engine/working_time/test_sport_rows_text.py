@@ -14,15 +14,17 @@
   days, 1,476.82 x 13/12 x 2/3 = 1,066.59; over ten years (hired in January
   2016, after the superminimo of art. 116 lett. b), level I, 120 days,
   8,446.32;
-- art. 105: an apprentice is brought to 60% on the three days after the
-  injury day and to 80%, not 90%, from the fifth day.  A V apprentice paid
-  as VI, 1,310.16, injured from 2 to 21 March: the daily pay by the INAIL
-  criteria of art. 106 is counted over 26 (art. 119), 50.391; waiting days
-  3-5 March 90.70; INAIL 60% of 1,310.16 / 173 x 40 / 6 x 13 / 12 for the
-  16 calendar days 6-21 March, 525.07; 80% of the 14 days of 26 in them,
-  564.38, less 525.07 grossed by the 6.4067% the apprentice pays (5.84%,
-  0.30% CIGS and a third of the 0.80% FIS): 561.01, top-up 3.36.  A VI
-  worker: 90%, 634.92 less 581.84 (9.7567%): 53.08.
+- art. 105 (pp. 84-85): the integration reaches, with INAIL, 60% of the net
+  daily pay on the waiting days, then 90%, 80% for an apprentice.  Art. 106:
+  the daily quota by the criteria of INPS and INAIL; art. 119: over 26.
+  A V apprentice paid as VI, 1,310.16, injured from Thursday 5 to Saturday
+  14 March, so every indemnified day is a paid one (9-14 March): waiting
+  days, the paid 6 and 7 March, 60% x 2 x 50.3908 = 60.47; INAIL 60% of
+  1,310.16 / 173 x 40 / 6 x 13 / 12 for 6 days, 196.90; 80% x 6 x 50.3908 =
+  241.88 less 196.90 grossed by the 6.4067% the apprentice pays (5.84%,
+  0.30% CIGS, a third of the 0.80% FIS): the six days are 302.34 in cents,
+  80% less 196.90 / 0.935933 = 31.49.  A VI worker: 90% less 196.90 /
+  0.902433 (9.7567%): 53.92.
 """
 
 from __future__ import annotations
@@ -128,8 +130,8 @@ def test_the_notice_not_given(level: str, hired: date, amount: str) -> None:
 @pytest.mark.parametrize(
     ("level", "contract", "top_up"),
     [
-        ("V", Apprentice(0, "apprendistato_V_36mesi_semplificato"), "3.36"),
-        ("VI", Permanent(), "53.08"),
+        ("V", Apprentice(0, "apprendistato_V_36mesi_semplificato"), "31.49"),
+        ("VI", Permanent(), "53.92"),
     ],
     ids=["apprentice", "qualified"],
 )
@@ -141,7 +143,7 @@ def test_the_injury_top_up(
         "regular",
         3,
         ccnl=_CCNL,
-        events=(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 21)),),
+        events=(WorkInjuryEvent(date(2026, 3, 5), date(2026, 3, 14)),),
         employment={
             "level_code": level,
             "category": WorkerCategory.IMPIEGATO,
@@ -153,4 +155,4 @@ def test_the_injury_top_up(
         decision.inputs["carenza"],
         decision.inputs["indemnity"],
         decision.inputs["integration"],
-    ) == (Decimal("90.70"), Decimal("525.07"), Decimal(top_up))
+    ) == (Decimal("60.47"), Decimal("196.90"), Decimal(top_up))
