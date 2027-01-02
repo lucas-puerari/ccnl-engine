@@ -62,7 +62,7 @@ def _run(
         category=category,
         employment_period=EmploymentPeriod(date(2025, 1, 1)),
         employer=EmployerProfile(headcount=Headcount(80), subsector=subsector),
-        **worker,
+        **worker,  # type: ignore[arg-type]
     )
 
 

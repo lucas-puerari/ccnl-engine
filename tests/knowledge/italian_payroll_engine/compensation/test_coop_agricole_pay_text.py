@@ -54,7 +54,6 @@ from italian_payroll_engine.inputs import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.types import WorkEvent
-    from italian_payroll_engine.inputs import ContractType
     from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("cooperative-consorzi-agricoli")
@@ -70,7 +69,7 @@ def _run(
     *events: WorkEvent,
     year: int = 2026,
     month: int = 3,
-    contract: ContractType | None = None,
+    contract: Permanent | FixedTerm | Apprentice | None = None,
     hired: date | None = None,
     hours: int | None = None,
 ) -> PeriodResult:

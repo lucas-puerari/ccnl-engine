@@ -49,7 +49,7 @@ def _run(*events: WorkEvent, month: int = 3, **worker: object) -> PeriodResult:
         ccnl_id=_SF,
         level_code="D",
         employment_period=_HIRED,
-        **worker,
+        **worker,  # type: ignore[arg-type]
     )
 
 
