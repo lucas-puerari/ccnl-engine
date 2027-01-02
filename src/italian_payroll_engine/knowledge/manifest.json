@@ -2598,7 +2598,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "32109a8f616fdee8a79220469dc9c4a30bad56057f4cea29947352e63a3d9b52",
+      "source_hash": "c3d42cb6523bf8e7e3d269eae3bbd1075b44b73631ed8a7251851774ed4f5836",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/anas.json.gz",
