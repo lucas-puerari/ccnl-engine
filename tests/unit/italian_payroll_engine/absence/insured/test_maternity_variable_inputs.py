@@ -29,6 +29,15 @@ def test_variable_pay_rejection_identifies_the_fact(field: str, value: object) -
     )
 
 
+@pytest.mark.parametrize("variable_pay", [[_PAY], ("work_performed",)])
+def test_the_rejection_names_the_type_to_build(variable_pay: object) -> None:
+    """A list or a bare kind: the caller reads the class the tuple holds."""
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31))
+    changes: dict[str, Any] = {"variable_pay": variable_pay}
+    with pytest.raises(InvalidInputError, match=MaternityVariablePay.__name__):
+        replace(leave, **changes)
+
+
 @pytest.mark.parametrize(
     "variable_pay",
     [[_PAY], ("work_performed",), (_PAY, _PAY)],
