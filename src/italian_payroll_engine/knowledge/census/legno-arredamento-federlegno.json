@@ -2209,11 +2209,17 @@
         "section": "Art. 43"
       },
       "discriminant": "30pct_company_integration",
-      "rule": "ccnl/legno-arredamento-federlegno:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 43 (PDF p. 36): the firm adds up to 30% of the pay to the parental leave, 225.70 euro for 10 days at AS1. Missing: a limit of the sum with the INPS allowance at 100% of the pay and the age of the child; the top-up of the engine, with the months INPS pays at 80%, gives more than the whole pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.parental",
+      "calculation": "src/italian_payroll_engine: parental",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_parental_leave_text.py::test_half_days_by_the_hour",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_parental_leave_text.py::test_ten_days_of_leave[birthday]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_parental_leave_text.py::test_ten_days_of_leave[inps-30]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_parental_leave_text.py::test_ten_days_of_leave[inps-80]",
+        "tests/knowledge/italian_payroll_engine/absence/test_legno_parental_leave_text.py::test_ten_days_of_leave[six-years]"
+      ],
+      "remediation": "From 3 September 2026, until the sixth birthday; INPS and the firm together up to the whole pay. DECLARED READING: the days INPS does not pay have the 30% too."
     },
     {
       "id": "parental_leave_excludes_13th_holiday_2016",
@@ -2243,7 +2249,7 @@
       "calculation": "2020_parental_leave_first_three_months",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 43 (PDF p. 36): the firm adds up to 30% of the pay to the parental leave, 225.70 euro for 10 days at AS1. Missing: a limit of the sum with the INPS allowance at 100% of the pay and the age of the child; the top-up of the engine, with the months INPS pays at 80%, gives more than the whole pay."
+      "remediation": "Engine work needed. 2020 art. 43 (PDF p. 48): 30% of the pay of the firm in the first three calendar months right after the compulsory leave, until 2 September 2026: 225.70 euro for 10 days at AS1. Missing: a window of the top-up counted from the end of the compulsory leave. The leave of those days is reported as not modelled. From 3 September 2026 the row parental_leave_30pct_company_integration."
     },
     {
       "id": "part_time_elastic_20pct",
