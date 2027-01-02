@@ -9507,7 +9507,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "3be4f2cc1c93f38b45ecb5d6f4472ab1027c7cbee798bd4e426648f02304779b",
+    "source_hash": "764623887344921e7e2225872ffd627292f695878675842ad5b4a2de14459123",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11993,6 +11993,7 @@
   "verification": {
     "readiness": "draft",
     "verified_cases": 0,
+    "generated_cases": 1,
     "owner": "maintainer",
     "review_due": "2027-06-30",
     "reviews": [

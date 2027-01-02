@@ -11,6 +11,8 @@
   "source": {
     "kind": "provider_output",
     "path": "tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_ordinary_month_typed_pay.json",
+    "verified_by": "claude-opus-5-6",
+    "verified_at": "2027-01-02",
     "independence": "Payroll software with its own INPS row, tax and TFR rules, not derived from italian-payroll-engine. The pay was typed by us from the signed table, as the program holds amounts of this CCNL only up to 2011: the gross proves nothing about the pay table and is pending in the packet."
   },
   "tolerance": "0.01",
