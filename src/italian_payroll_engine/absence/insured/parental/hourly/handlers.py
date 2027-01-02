@@ -40,6 +40,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.rules import (
 from italian_payroll_engine.absence.insured.parental.income.rules import (
     income_check,
 )
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+    rule_for_child,
+)
 from italian_payroll_engine.absence.insured.posting.services import post_lines
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.payer.rules import day_cover
@@ -116,7 +119,7 @@ def _handle_hourly_parental(
     hours = event.hours_within(*span)
     in_span = [day for day in days.pieces if span[0] <= day <= span[1]]
     deduction = _deduction(event, span, terms, ctx)
-    rule = None if terms.rules is None else terms.rules.parental
+    rule = rule_for_child(None if terms.rules is None else terms.rules.parental, event)
     stated = _stated(terms, rule)
     issues: list[CalculationIssue] = [
         *([] if stated else [not_modelled(PARENTAL)]),

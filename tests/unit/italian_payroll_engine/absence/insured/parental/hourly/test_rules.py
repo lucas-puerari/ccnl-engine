@@ -232,12 +232,12 @@ def test_the_company_months_by_the_hour(before: str, due: tuple[str, str]) -> No
     """One day at 80% of 100, then two at 30% of 2400 / 30, 24 a day.
 
     With half a day used: half at 80 is 40, and a day and a half at 24 is 36.
-    1 June is the first birthday of the child.
+    1 June is the first day out of the clause.
     """
     rule = ParentalTopUp.model_validate({
         "rate": "0.8",
         "max_days": 1,
-        "child_age_years": 1,
+        "valid_until": "2026-06-01",
         "company_months": {"rate": "0.3", "max_days": 2},
         "provenance": {"status": "missing"},
     })

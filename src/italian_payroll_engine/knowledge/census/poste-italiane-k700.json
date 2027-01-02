@@ -1701,7 +1701,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; art. 39 c. III, p. 106, applies the same rules to a collective transfer."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; art. 39 c. III, p. 106, applies the same rules to a collective transfer."
     },
     {
       "id": "relocation_f_to_b_30_50_km",
@@ -1716,7 +1716,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; between 30 and 50 km 4 months, 7,829.68 (art. 38 A, p. 103)."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; between 30 and 50 km 4 months, 7,829.68 (art. 38 A, p. 103)."
     },
     {
       "id": "relocation_f_to_b_50_100_km",
@@ -1731,7 +1731,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; 85% when only the worker moves, 13,310.46 (art. 38 A, p. 103)."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; 85% when only the worker moves, 13,310.46 (art. 38 A, p. 103)."
     },
     {
       "id": "relocation_quadri_100_200_km",
@@ -1746,7 +1746,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 8 months, in the table of art. 38 B, p. 104."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 8 months, in the table of art. 38 B, p. 104."
     },
     {
       "id": "relocation_quadri_200_300_km",
@@ -1761,7 +1761,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 12 months, in the table of art. 38 B, p. 104."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 12 months, in the table of art. 38 B, p. 104."
     },
     {
       "id": "relocation_quadri_30_100_km",
@@ -1776,7 +1776,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 4 months, in the table of art. 38 B, p. 104."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; for an A2 4 months, in the table of art. 38 B, p. 104."
     },
     {
       "id": "relocation_quadri_recovery",
@@ -1791,7 +1791,7 @@
       "calculation": "relocation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The engine needs the months of a transfer by distance and household. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; over 200 km, when the move ends within 12 months through the worker, the months missing to 12 are taken back (art. 38 B, note, p. 105)."
+      "remediation": "The months of a transfer the engine pays (RelocationMonths) have one value with a family and one without: this clause needs them by distance, level and who moves. Example, level C over 50 km with the household: 8 x 1,957.42 = 15,659.36 euro once; over 200 km, when the move ends within 12 months through the worker, the months missing to 12 are taken back (art. 38 B, note, p. 105)."
     },
     {
       "id": "sickness_apprentice_one_third",

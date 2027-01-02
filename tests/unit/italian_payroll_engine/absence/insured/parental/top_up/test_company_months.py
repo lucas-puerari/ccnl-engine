@@ -5,6 +5,7 @@ Monthly pay 3000, 100 a day: a company day at 30% is 30.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -18,11 +19,13 @@ from italian_payroll_engine.absence.insured.parental.inputs import (
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     ParentalTopUp,
     company_integration,
+    rule_for_child,
 )
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.types import present
 
 _PAY = MonthPay(
     MonthlyPayChain(Decimal(3000), Decimal(0), ()),
@@ -155,9 +158,19 @@ def test_the_parent_of_the_clause(
 
 
 def test_the_age_of_the_child() -> None:
-    """Six years from 29 February 2020 end before 28 February 2026."""
-    rule, born = _rule(child_age_years=6), date(2020, 2, 29)
+    """Six years from 29 February 2020, or from the entry on 10 March 2021."""
+    rule = _rule(child_age_years=6)
+    born = ParentalLeaveEvent(
+        _FIRST, _FIRST, date(2020, 2, 29), ParentalLeaveTaken(0, 0, 0)
+    )
+    entered = replace(born, entered_family_on=date(2021, 3, 10))
 
-    assert rule.young_enough(date(2026, 2, 27), born)
-    assert not rule.young_enough(date(2026, 2, 28), born)
-    assert _rule().young_enough(date(2040, 1, 1), born)
+    ended = present(rule_for_child(rule, born))
+
+    assert ended.valid_until == date(2026, 2, 28)
+    assert ended.covers(date(2026, 2, 27), _PAID, _PAID)
+    assert not ended.covers(date(2026, 2, 28), _PAID, _PAID)
+    assert present(rule_for_child(rule, entered)).valid_until == date(2027, 3, 10)
+    ageless = _rule()
+    assert rule_for_child(ageless, born) is ageless
+    assert rule_for_child(None, born) is None

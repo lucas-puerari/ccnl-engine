@@ -9,9 +9,12 @@ from typing import TYPE_CHECKING, Annotated, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.absence.insured.maternity.base.rules import maternity_offset
+from italian_payroll_engine.absence.insured.parental.rules import (
+    add_years,
+    reference_day,
+)
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.models import MaternityRules
@@ -29,13 +32,13 @@ __all__ = [
     "ParentalRateStep",
     "ParentalTopUp",
     "company_integration",
+    "rule_for_child",
     "sixth_month_days",
     "sixth_month_integration",
     "top_up_integration",
 ]
 
 _MONTH_DAYS = 30
-_MONTHS = 12
 
 
 class ParentalRateStep(BaseModel):
@@ -96,10 +99,10 @@ class ParentalTopUp(BaseModel):
     January 2027).  A leave of ``only_standard_rate`` is one of art. 32 c. 1
     a) and b): a single parent, of letter c), takes no step either, unless
     ``single_parent`` says so (Poste art. 43 IX B: "a ciascun dipendente").
-    ``child_age_years`` ends the clause at that birthday of the child, or as
-    many years from the entry into the family.  ``company_months`` follow the
-    days of the cap, on the days the law leaves unpaid; such a day within
-    the cap has the top-up itself.
+    ``child_age_years`` ends the clause on that birthday ("fino al sesto anno di
+    vita"), which :func:`rule_for_child` writes in ``valid_until``, the first
+    day out.  ``company_months`` follow the days of the cap, on the days the
+    law leaves unpaid; such a day within the cap has the top-up itself.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -113,6 +116,7 @@ class ParentalTopUp(BaseModel):
     later_rates: tuple[ParentalRateStep, ...] = ()
     single_parent: bool = False
     child_age_years: int | None = Field(default=None, ge=1)
+    valid_until: date | None = None
     company_months: CompanyParentalMonths | None = None
     provenance: RuleProvenance
 
@@ -164,13 +168,15 @@ class ParentalTopUp(BaseModel):
         """Return whether the clause tops up a day INPS pays at ``rate``.
 
         Returns:
-            True from ``valid_from`` on an indemnified day, at the standard
-            rate only where the terms of the day say so, and with company
-            months on a day known to be paid nothing.
+            True from ``valid_from`` to ``valid_until`` on an indemnified day,
+            at the standard rate only where the terms of the day say so, and
+            with company months on a day known to be paid nothing.
         """
         if rate is None and not self.covers_unindemnified:
             return False
         if self.valid_from is not None and day < self.valid_from:
+            return False
+        if self.valid_until is not None and day >= self.valid_until:
             return False
         if rate == 0 and self.company_months is not None:
             return True
@@ -190,19 +196,6 @@ class ParentalTopUp(BaseModel):
             event.single_parent and self.only_standard_rate and not self.single_parent
         )
 
-    def young_enough(self, day: date, counted_from: date) -> bool:
-        """Return whether ``day`` is within the child's age of the clause.
-
-        Args:
-            day: The day of leave.
-            counted_from: The birth, or the entry into the family.
-
-        Returns:
-            True before the birthday of ``child_age_years``, or without one.
-        """
-        years = self.child_age_years
-        return years is None or day < months_after(counted_from, _MONTHS * years)
-
     def due(
         self, day: date, insurer_rate: Decimal, daily: Decimal, pay: MonthPay
     ) -> Decimal:
@@ -219,6 +212,23 @@ class ParentalTopUp(BaseModel):
         """
         base = pay.monthly / _MONTH_DAYS if self.of_monthly_pay else daily
         return max(self.rate_on(day) * base - insurer_rate * daily, Decimal(0))
+
+
+def rule_for_child(
+    rule: ParentalTopUp | None,
+    event: ParentalLeaveEvent | HourlyParentalLeaveEvent,
+) -> ParentalTopUp | None:
+    """Return the top-up with the last day the age of the child allows.
+
+    Returns:
+        ``rule``, ended on the birthday of ``child_age_years`` when it has one;
+        for an adopted or fostered child the years run from the entry into the
+        family, as those of the leave (art. 36 D.Lgs. 151/2001).
+    """
+    if rule is None or rule.child_age_years is None:
+        return rule
+    end = add_years(reference_day(event), rule.child_age_years)
+    return rule.model_copy(update={"valid_until": end})
 
 
 def company_integration(
