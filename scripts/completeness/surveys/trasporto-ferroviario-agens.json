@@ -1504,10 +1504,10 @@
     {
       "id": "transfer_allowance",
       "variant": "housing",
-      "clause": "art. 78",
-      "text": 0,
-      "page": 128,
-      "quote": "impianti almeno 15 gg. prima della loro operatività ed avranno durata almeno trimestrale,",
+      "clause": "Art. 78 punto 7",
+      "text": 3,
+      "page": 129,
+      "quote": "7. Quando il trasferimento determini il cambio di domicilio, debitamente documentato, al di fuori del territorio della Provincia della sede di lavoro originaria, l'azienda attribuirà al lavoratore, a partire dall'effettivo trasloco nella nuova abitazione, una indennità mensile per contribuire alle spese per la stessa abitazione, per un periodo massimo di 12 mesi, di importo non superiore ad € 350,00.",
       "requirement_ids": [
         "transfer_allowance_housing"
       ]

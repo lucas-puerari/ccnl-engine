@@ -8,7 +8,7 @@
 | **Codice CNEL** | I320 |
 | **Ultimo rinnovo** | 22 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 152 |
+| **Clausole con risposta** | 140 su 152 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -148,7 +148,7 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Tredicesima | Art. 68 punto 2 | calcolata |
     | Tredicesima | Art. 70 punti 1-3 | calcolata |
 
-??? note "Orario, straordinari e turni: 26 clausole, 24 calcolate"
+??? note "Orario, straordinari e turni: 26 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Flessibilità oraria | Art. 83 punto 1 | calcolata |
@@ -168,7 +168,7 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Straordinario | Art. 20 punto 6 | calcolata |
     | Straordinario | Art. 28 punto 3 | non ancora calcolata |
     | Straordinario | Art. 28 punto 3.1 | calcolata |
-    | Straordinario | Art. 28 punto 3.2 | non ancora calcolata |
+    | Straordinario | Art. 28 punto 3.2 | calcolata |
     | Straordinario | Art. 28 punto 4 | calcolata |
     | Straordinario (2 clausole) | Art. 74 | calcolata |
     | Straordinario | artt. 73-75 | calcolata |
@@ -205,12 +205,11 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Permessi retribuiti | Art. 78 punti 3-5 | calcolata |
     | Permessi retribuiti | Art. 8 punto 1 | calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 32 punto 3 | calcolata |
-    | Malattia (3 clausole) | Art. 31 punto 6 | calcolata |
-    | Malattia | Art. 31 punto 6 | non ancora calcolata |
+    | Malattia (4 clausole) | Art. 31 punto 6 | calcolata |
     | Malattia | Art. 31 punto 8 | calcolata |
     | Malattia | Art. 31 punto 9 | calcolata |
 
@@ -220,25 +219,25 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Congedo di maternità | Art. 33 punto 3.1 | calcolata |
     | Congedo di maternità | Art. 46 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 27 clausole, 14 calcolate"
+??? note "Indennità, trasferte e rimborsi: 27 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Art. 80 punto 1 | calcolata |
     | Indennità di flessibilità | Art. 83 punti 4.1 e 4.2 | calcolata |
     | Indennità di funzione | Art. 71 | calcolata |
     | Indennità di trasferimento (2 clausole) | Art. 51 punto 4 | calcolata |
-    | Indennità di trasferimento | Art. 78 punti 1 b, 1 c e 2 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 78 punti 1 c e 2 | non ancora calcolata |
-    | Indennità di trasferimento | art. 78 | non ancora calcolata |
+    | Indennità di trasferimento | Art. 78 punti 1 b, 1 c e 2 | calcolata |
+    | Indennità di trasferimento | Art. 78 punti 1 c e 2 | calcolata |
+    | Indennità di trasferimento | Art. 78 punto 7 | calcolata |
     | Indennità di trasferta | Art. 75 punto 3 | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 77 | calcolata |
     | Indennità di trasferta | Art. 77 punto 1.1 c | non cambia la busta paga |
     | Indennità di trasferta | Art. 77 punto 1.1 d | calcolata |
     | Indennità di trasferta | Art. 77 punto 1.1 d | non ancora calcolata |
     | Indennità di trasferta | Art. 77 punto 1.4 | calcolata |
-    | Indennità di trasferta | Art. 77 punto 2.1 | non ancora calcolata |
-    | Indennità di trasferta | Art. 77 punto 2.1 c | non ancora calcolata |
-    | Indennità di trasferta | Art. 77 punto 2.2 | non ancora calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.1 | calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.1 c | calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.2 | calcolata |
     | Indennità di trasferta | Art. 77 punto 3 | calcolata |
     | Indennità per lavori disagiati | Art. 82 punto 1.1 | calcolata |
     | Indennità per lavori disagiati | Art. 82 punto 1.2 | calcolata |

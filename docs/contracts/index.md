@@ -65,7 +65,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 14 su 91 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 12 su 70 | 📝&nbsp;Bozza |
 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | H016 | 72.740 | marzo&nbsp;2024 | 4 su 77 | 📝&nbsp;Bozza |
-| [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | I320 | 71.518 | maggio&nbsp;2025 | 132 su 152 | 📝&nbsp;Bozza |
+| [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | I320 | 71.518 | maggio&nbsp;2025 | 140 su 152 | 📝&nbsp;Bozza |
 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | F018 | 69.707 | aprile&nbsp;2025 | 126 su 126 | 🤖&nbsp;AI |
 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | G011 | 65.528 | dicembre&nbsp;2023 | 22 su 167 | 📝&nbsp;Bozza |
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | H012 | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
