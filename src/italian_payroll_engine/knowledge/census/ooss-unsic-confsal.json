@@ -1093,11 +1093,13 @@
         "section": "Art. 71, V"
       },
       "discriminant": "employee_omission",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 71, V termination_notice/employee_omission; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ooss_notice_text.py::test_level_five_eight_years_for_both_causes"
+      ],
+      "remediation": "Art. 71(V), PDF p. 40: the omitted resignation period is withheld. Interruptions to worked notice are not covered by this test."
     },
     {
       "id": "termination_notice_employer_omission",
@@ -1110,9 +1112,11 @@
       "discriminant": "employer_omission",
       "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Dismissal bands are read by termination/notice indemnity settlement; add a collected ooss-unsic-confsal Art. 71(III) test of the actual omitted notice and the 2026 band."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ooss_notice_text.py::test_level_five_eight_years_for_both_causes"
+      ],
+      "remediation": "Art. 71(III), PDF p. 40: employer owes the equivalent indemnity for the omitted dismissal period; recheck on renewal."
     },
     {
       "id": "termination_notice_good_cause",
@@ -1142,6 +1146,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ooss_notice_text.py::test_the_calendar_days_of_a_dismissal[level-1-eight-years]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-1-61-dismissal-0-55-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
@@ -1159,6 +1164,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ooss_notice_text.py::test_the_calendar_days_of_a_dismissal[level-6-twelve-years]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_third_batch_of_tables[ooss-unsic-confsal-6-121-dismissal-0-30-None]"
       ],
       "remediation": "Recheck the 2026 notice band on renewal."
@@ -1169,14 +1175,16 @@
       "variant": "levels_tenure",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Art. 71"
+        "section": "Art. 71, I"
       },
       "discriminant": "levels_tenure",
       "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The engine selects tenure bands, but level V still uses the obsolete V–VI 20/25/30 days rather than the 2026 IV–V 30/35/40 days, and resignation bands are missing; correct both and collect ooss-unsic-confsal tests across levels and tenures."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ooss_notice_text.py::test_level_five_eight_years_for_both_causes"
+      ],
+      "remediation": "Art. 71(I), PDF p. 39: both causes use the 2026 table from 1 January. Recheck the tenure table on renewal."
     },
     {
       "id": "termination_notice_probation_exempt",

@@ -123,7 +123,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [materiali-costruzione-lapidei-confapi](../contracts/register/materiali-costruzione-lapidei-confapi.md#prove) | draft | 17/133 | 116 requisiti, 110 esame | 0 | 3 |
 | [rsa-aiop](../contracts/register/rsa-aiop.md#prove) | draft | 26/132 | 106 requisiti, 107 esame, 1 periodo | 0 | 3 |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/register/istituzioni-servizi-socio-assistenziali-anaste.md#prove) | ai_verified | 99/99 | 0 | 0 | 3 |
-| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/170 | 158 requisiti, 152 esame | 0 | 3 |
+| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 13/170 | 157 requisiti, 151 esame | 0 | 3 |
 | [ortofrutticoli-agrumari](../contracts/register/ortofrutticoli-agrumari.md#prove) | draft | 15/137 | 122 requisiti, 120 esame | 0 | 3 |
 | [autoscuole-unasca](../contracts/register/autoscuole-unasca.md#prove) | ai_verified | 84/84 | 0 | 0 | 3 |
 | [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/150 | 139 requisiti, 129 esame, 1 funzioni | 0 | 3 |
@@ -132,9 +132,9 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [anas](../contracts/register/anas.md#prove) | draft | 4/110 | 106 requisiti, 102 esame | 0 | 3 |
 | [esercizi-cinematografici-anec](../contracts/register/esercizi-cinematografici-anec.md#prove) | draft | 10/71 | 61 requisiti, 62 esame | 0 | 3 |
 | [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 93 esame | 0 | 3 |
-| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/112 | 101 requisiti, 103 esame, 1 funzioni | 0 | 3 |
+| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 12/112 | 100 requisiti, 102 esame, 1 funzioni | 0 | 3 |
 | [farmacie-municipalizzate-assofarm](../contracts/register/farmacie-municipalizzate-assofarm.md#prove) | draft | 2/36 | 34 requisiti, 35 esame | 0 | 3 |
-| [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 2/91 | 89 requisiti, 80 esame | 0 | 3 |
+| [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 5/91 | 86 requisiti, 77 esame | 0 | 3 |
 | [agenzie-marittime-i481](../contracts/register/agenzie-marittime-i481.md#prove) | draft | 8/90 | 82 requisiti, 81 esame | 0 | 3 |
 | [consorzi-di-bonifica-snebi](../contracts/register/consorzi-di-bonifica-snebi.md#prove) | draft | 12/217 | 205 requisiti, 206 esame | 0 | 3 |
 | [contoterzismo-caiagromec](../contracts/register/contoterzismo-caiagromec.md#prove) | draft | 7/59 | 52 requisiti, 51 esame | 0 | 3 |

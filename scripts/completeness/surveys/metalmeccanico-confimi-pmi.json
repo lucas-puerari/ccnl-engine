@@ -311,10 +311,10 @@
     {
       "id": "base_salary",
       "variant": "hourly_divisor_173",
-      "clause": "Allegato 9 - Art. 10",
-      "text": 4,
-      "page": 31,
-      "quote": "I livelli retributivi indicati sono ragguagliati a mese (173 ore).",
+      "clause": "Art. 34 - Mensilizzazione",
+      "text": 0,
+      "page": 149,
+      "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica",
       "requirement_ids": [
         "base_salary_hourly_divisor_173"
       ]

@@ -17,6 +17,10 @@ Testo ufficiale of April 2026 (sha256 35cc1ec44a28...), PDF pages.
 
 By hand, level 3, hired in January 2020: 1,706.37 + 2 x 22 = 1,750.37 a month;
 / 26 = 67.3219; / 170 = 10.2963.
+
+Art. 56 (p. 40 of the 2024 text): the entry pay is two levels below for the
+first 9 months and one for the next 6.  For level 3 that is level 4, 1,595.42,
+then level 4S, 1,654.70, then 1,706.37.
 """
 
 from __future__ import annotations
@@ -354,3 +358,23 @@ def test_a_year_of_two_schedules() -> None:
         paid.append(result.period_gross)
 
     assert (paid[6], paid[-1]) == (Decimal("639.89"), Decimal("1078.99"))
+
+
+@pytest.mark.parametrize(
+    ("hired", "month", "gross"),
+    [
+        (date(2026, 1, 1), 3, "1595.42"),
+        (date(2025, 3, 1), 3, "1654.70"),
+        (date(2025, 1, 1), 5, "1706.37"),
+    ],
+    ids=["two-below", "one-below", "own-level"],
+)
+def test_the_entry_pay_climbs_to_the_level(hired: date, month: int, gross: str) -> None:
+    """The over 50 or long-term unemployed hired with the entry pay."""
+    result = _run(
+        month=month,
+        contract_type=Permanent(entry_pay=True),
+        employment_period=EmploymentPeriod(hired),
+    )
+
+    assert result.period_gross == Decimal(gross)

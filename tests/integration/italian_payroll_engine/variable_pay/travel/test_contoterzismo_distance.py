@@ -1,6 +1,6 @@
 """Hand oracle: the Contoterzismo trasferta, a daily amount by distance.
 
-Art. 25: "fino a 5 km, euro 16,00; dal 6 a 30 km, euro 28,00; da 31 a 50 km,
+Art. 25: "fino a 15 km, euro 16,00; da 16 a 30 km, euro 28,00; da 31 a 50 km,
 euro 38,00; oltre 50 km, euro 44,00", for each day of effective work.
 """
 
@@ -57,7 +57,9 @@ def _daily(km: str | None) -> object:
     [
         ("0", "16.00"),
         ("5", "16.00"),
-        ("6", "28.00"),
+        ("6", "16.00"),
+        ("15", "16.00"),
+        ("16", "28.00"),
         ("30", "28.00"),
         ("31", "38.00"),
         ("50", "38.00"),

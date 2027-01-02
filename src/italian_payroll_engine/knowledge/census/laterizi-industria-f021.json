@@ -1546,7 +1546,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[14h]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[no-travel]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[no-travel]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_laterizi_travel_text.py::test_the_hours_of_travel_and_the_long_day[over-twelve-only]"
       ],
       "remediation": "Recheck the collected test against the cited signed text on renewal."
     },
@@ -1563,7 +1564,8 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[10h]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_laterizi_travel_hours.py::test_the_hours_of_travel_on_top_of_the_daily_share[10h]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_laterizi_travel_text.py::test_the_hours_of_travel_and_the_long_day[travel-only]"
       ],
       "remediation": "Recheck the collected test against the cited signed text on renewal."
     },

@@ -10,7 +10,7 @@
 | **Lavoratori** | 9.963 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 170 |
+| **Clausole con risposta** | 13 su 170 |
 
 [← Scheda del contratto](../cemento-calce-gesso-industria.md)
 

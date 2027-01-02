@@ -3938,7 +3938,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "source_hash": "5c56570b8e95596aae161697b5bc80d89d4f12f5eb679592f73365545b125d22",
+    "source_hash": "f920ce61c9c760b12e94848701e5a455a9b82aeb02ed3428345e4ef79efe0fb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5181,6 +5181,122 @@
             "dismissal"
           ],
           "months": 4
+        },
+        {
+          "levels": [
+            "AE1",
+            "AQ1",
+            "AQ2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 10
+        },
+        {
+          "levels": [
+            "AE1",
+            "AQ1",
+            "AQ2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 20
+        },
+        {
+          "levels": [
+            "AE1",
+            "AQ1",
+            "AQ2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "AS1",
+            "AS2",
+            "AS3",
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "AS1",
+            "AS2",
+            "AS3",
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 10
+        },
+        {
+          "levels": [
+            "AS1",
+            "AS2",
+            "AS3",
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "AD1",
+            "AD2",
+            "AD3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 40
+        },
+        {
+          "levels": [
+            "AD1",
+            "AD2",
+            "AD3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "AD1",
+            "AD2",
+            "AD3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 20
         }
       ],
       "starts": "day_after",
@@ -5200,7 +5316,7 @@
           "section": "Art. 76, Preavviso di licenziamento e di dimissioni",
           "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle parti senza un preavviso i cui termini sono stabiliti come segue a seconda dell’anzianità di servizio e della Area professionale cui appartiene il lavoratore."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice. Art. 76 (p. 185) pays the 'retribuzione globale di fatto che il lavoratore avrebbe percepito' in the period and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay. Art. 50 (pp. 141-142) composes the TFR pay 'esclusivamente' of a list without the indemnity: tfr_base false read from that list.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. For resignation art. 76 (p. 185) reduces the term by one third: keep two thirds of the days and of the months, retaining whole calendar months with any fraction of a month expressed on a 30-day basis. The period is counted from the day after the act is received. Art. 76 (p. 185) pays the 'retribuzione globale di fatto che il lavoratore avrebbe percepito' in the period and does not name the 13th. The run adds its rateo: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th is such pay. Art. 50 (pp. 141-142) composes the TFR pay 'esclusivamente' of a list without the indemnity: tfr_base false read from that list.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

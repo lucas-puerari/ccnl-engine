@@ -24,6 +24,11 @@ are paid "con la retribuzione in atto al momento della scadenza entro il mese
 di aprile successivo".  At level 3 an hour is 1,946.84 / 168 (1,916.84 and
 30.00; the EDR of 2021 is out) = 11.588333: 24 hours of ROL are 278.12, 32 of
 ex festività 370.83.
+
+Art. 60 c. 7 (p. 85): the employer may replace the patron saint holiday of the
+travelling staff with 10 hours of permits, maturing on the day and paid as art.
+9 c. 14 says.  Level C3, gone on 30 September 2026: 10 x 2,021.61 / 168 =
+120.33.
 """
 
 from __future__ import annotations
@@ -36,7 +41,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
@@ -50,6 +62,7 @@ from italian_payroll_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WorkerCategory,
 )
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -203,3 +216,38 @@ def test_the_study_permits_leave_the_pay_whole(
         _run(6, _FULL, _state(5), past)
     with pytest.raises(InvalidInputError):
         _run(6, _HALF, _state(5), half)
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+@pytest.mark.parametrize(
+    ("choice", "paid"),
+    [("permits", [Decimal("120.33")]), ("holiday", [])],
+    ids=["replaced", "kept"],
+)
+def test_the_ten_hours_in_place_of_the_patron(choice: str, paid: list[Decimal]) -> None:
+    """The run of the end pays the hours matured on 19 September."""
+    hired = date(2025, 1, 2)
+    result = ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 9),
+            payment_date=date(2026, 9, 27),
+            employment=replace(
+                _FULL,
+                ccnl_id="logistica-trasporto-confetra-viaggiante",
+                level_code="C3",
+                category=WorkerCategory.OPERAIO,
+                employment_period=EmploymentPeriod(hired, date(2026, 9, 30)),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                legacy_section_applicable=False,
+                patron_saint_day="09-19",
+                options={"patron_permits": choice},
+            ),
+        )
+    )
+
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("leave_patrono_")
+    ] == paid

@@ -470,7 +470,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_second_reading_text.py::test_the_ordinary_night_adds_half"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1017,7 +1018,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[italy]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[italy]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_second_reading_text.py::test_the_daily_allowance_of_a_trasferta[italy]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1034,7 +1036,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[abroad]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_impiegati_agricoli.py::test_the_daily_allowance_outside_the_comune[abroad]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_agri_staff_second_reading_text.py::test_the_daily_allowance_of_a_trasferta[abroad]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
     },
@@ -1083,6 +1086,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_agricoli_first_level_by_school_year[qualifica-2-0-0.45]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
@@ -1100,6 +1105,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_third_level_apprentice_pay[long]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_third_level_apprentice_pay[short]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[impiegati-tecnici-agricoli-3-3-13-0-0.70]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."

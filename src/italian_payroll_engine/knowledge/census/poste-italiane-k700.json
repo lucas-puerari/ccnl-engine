@@ -1795,11 +1795,12 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-middle]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[1-1-0]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[60-1-0]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[61-1-15]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[120-1-15]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[121-2-0]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[121-2-0]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[60-1-0]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_poste_halves_the_notice_of_a_resignation[61-1-15]"
       ],
       "remediation": "No additional implementation required for the tested clause."
     },
@@ -1816,11 +1817,14 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-long]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-middle]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-short]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-poste-italiane-k700-D]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-poste-italiane-k700-D]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-poste-italiane-k700-D]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-poste-italiane-k700-D]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-poste-italiane-k700-D]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-poste-italiane-k700-D]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-poste-italiane-k700-D]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-poste-italiane-k700-D]"
       ],
       "remediation": "No additional implementation required for the tested clause."
     },

@@ -8,6 +8,12 @@ for a level 4.
 Hired on 1 January 2020, died on 10 June 2026: 1509.81 and three increments of
 16.01 = 1557.84; with the ratei of the 13th and 14th, 1557.84 x 14 / 12 x 2 =
 3634.96.
+
+Art. 32 cc. 1, 3 and 4 (p. 34): four months for the quadri, two for the others,
+halved on the resignation of an impiegato; who leaves without it owes the pay of
+the period.  Hired on 1 January 2025, gone on 10 June 2026 without increments,
+the ratei of the 13th and 14th included (x 14 / 12): level 1 1236.50, level 3
+1437.20, quadro 2066.16.
 """
 
 from __future__ import annotations
@@ -36,25 +42,44 @@ def test_the_death_of_the_worker_owes_the_notice() -> None:
     assert decision(result, "notice_indemnity_due").amount == Decimal("3634.96")
 
 
+_DISMISSAL = TerminationCause.DISMISSAL
+_RESIGNATION = TerminationCause.RESIGNATION
+_DUE, _OWED = "notice_indemnity_due", "notice_withheld_from_worker"
+
+
 @pytest.mark.census("autoscuole-unasca")
 @pytest.mark.parametrize(
-    ("cause", "reason", "amount"),
+    ("level", "category", "cause", "reason", "amount"),
     [
-        (TerminationCause.DISMISSAL, "notice_indemnity_due", "9642.08"),
-        (TerminationCause.RESIGNATION, "notice_withheld_from_worker", "4821.04"),
+        ("3", WorkerCategory.IMPIEGATO, _RESIGNATION, _OWED, "1676.73"),
+        ("1", WorkerCategory.OPERAIO, _RESIGNATION, _OWED, "2885.17"),
+        ("3", WorkerCategory.IMPIEGATO, _DISMISSAL, _DUE, "3353.47"),
+        ("Q", WorkerCategory.QUADRO, _DISMISSAL, _DUE, "9642.08"),
+        ("Q", WorkerCategory.QUADRO, _RESIGNATION, _OWED, "4821.04"),
     ],
-    ids=["dismissal", "resignation"],
+    ids=[
+        "impiegato-resigns-one-month",
+        "operaio-resigns-two-months",
+        "dismissal-two-months",
+        "quadro-dismissal-four-months",
+        "quadro-resigns-two-months",
+    ],
 )
-def test_the_quadro_notice_is_halved_on_resignation_under_the_declared_reading(
-    cause: TerminationCause, reason: str, amount: str
+def test_the_months_owed_without_notice(
+    level: str,
+    category: WorkerCategory,
+    cause: TerminationCause,
+    reason: str,
+    amount: str,
 ) -> None:
-    """Art. 32 c. 3 names impiegati only; L. 190/1985 art. 2 c. 3 extends it.
+    """Months of pay with the ratei.
 
-    June 2026: 1,577.20 + 452.81 + 10.33 + 25.82 = 2,066.16;
-    x 14 / 12 gives 2,410.52 per month, for four or two months.
+    Art. 32 c. 3 halves the notice of an impiegato who resigns. The halved
+    notice of a quadro is a DECLARED READING: L. 190/1985 art. 2 c. 3 applies
+    the rules on impiegati to quadri unless stated otherwise.
     """
-    worker = Leaver("autoscuole-unasca", "Q", date(2026, 1, 1), WorkerCategory.QUADRO)
+    worker = Leaver("autoscuole-unasca", level, date(2025, 1, 1), category)
 
-    assert decision(terminate(worker, date(2026, 6, 16), cause), reason).amount == (
-        Decimal(amount)
-    )
+    result = terminate(worker, date(2026, 6, 10), cause)
+
+    assert decision(result, reason).amount == Decimal(amount)
