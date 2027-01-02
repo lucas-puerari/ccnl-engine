@@ -214,6 +214,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     thirteenth_shift_months: int | None = None
     thirteenth_reduced_ratei: Decimal | None = None
     fourteenth_shift_months: int | None = None
+    ferie_shift_share: Decimal | None = None
     piecework_hourly_average: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None

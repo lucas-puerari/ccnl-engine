@@ -1210,6 +1210,27 @@ def _shift_months(months: int | None) -> PeriodInput:
     )
 
 
+def _ferie_share(share: Decimal | None) -> PeriodInput:
+    """Return the March run of a night worker of the textile crafts on ferie.
+
+    Returns:
+        The run, the part of the year at night given.
+    """
+    ferie = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(5))
+    run = _operatore(PeriodFacts())
+    return replace(
+        run,
+        facts=PeriodFacts(events=(ferie,), ferie_shift_share=share),
+        employment=replace(
+            run.employment,
+            ccnl_id="tessile-moda-artigianato-confartigianato",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset({"lavoro_notturno"}),
+        ),
+    )
+
+
 def _june_shift_months(months: int | None) -> PeriodInput:
     """Return the quattordicesima of a D of the Lubrificanti on the 3x7.
 
@@ -1760,6 +1781,9 @@ def sickness_cases[C](
         ),
         "PeriodFacts.thirteenth_shift_months": (
             case(_shift_months(6), _shift_months(None)),
+        ),
+        "PeriodFacts.ferie_shift_share": (
+            case(_ferie_share(Decimal("0.5")), _ferie_share(None)),
         ),
         "PeriodFacts.fourteenth_shift_months": (
             case(_june_shift_months(6), _june_shift_months(None)),

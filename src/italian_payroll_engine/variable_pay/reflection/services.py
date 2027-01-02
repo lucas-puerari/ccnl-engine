@@ -37,7 +37,9 @@ from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
 from italian_payroll_engine.variable_pay.shift_average.rules import (
     extra_month_average,
     extra_month_shift_pay,
+    ferie_average,
     monthly_average,
+    notice_average,
     with_days_off,
 )
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
@@ -209,7 +211,8 @@ def ferie_day_extra(ctx: RunContext) -> Decimal:
     daily = ferie_day_rate(
         ccnl.parameters.daily_presence_allowances, competence, request.held_roles
     )
-    average = run_shift_average(ctx) + role_leave_average(ccnl, request)
+    average = ferie_average(ctx.regular_chain, ccnl, request)
+    average += role_leave_average(ccnl, request)
     return daily + day_off_pay(
         ccnl,
         request,
@@ -238,7 +241,7 @@ def notice_shift_pay(
         of a year leave out of it: all of it but the part of the tredicesima.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
-    average = monthly_average(chain, ccnl, request)
+    average = notice_average(chain, ccnl, request)
     thirteenth, _ = extra_month_shift_pay(chain, ccnl, request, "thirteenth")
     return average, average * (payments - 12) - thirteenth
 

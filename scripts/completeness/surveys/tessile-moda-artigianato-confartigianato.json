@@ -468,6 +468,36 @@
       "requirement_ids": [
         "sunday_work_ceramica"
       ]
+    },
+    {
+      "id": "night_work",
+      "variant": "premium_in_ferie_and_thirteenth",
+      "clause": "Art. 43",
+      "page": 77,
+      "quote": "la percentuale di maggiorazione relativa verrà computata agli effetti del trattamento per ferie o gratifica natalizia",
+      "requirement_ids": [
+        "night_work_premium_in_ferie_and_thirteenth"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ceramica_in_retribuzione_di_fatto",
+      "clause": "Arts. 33, 43",
+      "page": 73,
+      "quote": "eventuale percentuale di maggiorazione per lavoro notturno per il Settore Ceramica",
+      "requirement_ids": [
+        "night_work_ceramica_in_retribuzione_di_fatto"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ceramica_nights_in_rotation",
+      "clause": "Arts. 33, 43",
+      "page": 78,
+      "quote": "lavoro notturno compreso in turni avvicendati 10%",
+      "requirement_ids": [
+        "night_work_ceramica_nights_in_rotation"
+      ]
     }
   ],
   "perimeter_verified": false,

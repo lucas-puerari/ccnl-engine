@@ -79,6 +79,7 @@ def _with_rest_day(day: date) -> PeriodInput:
         ("thirteenth_shift_months", 2),
         ("thirteenth_reduced_ratei", Decimal(2)),
         ("fourteenth_shift_months", 2),
+        ("ferie_shift_share", Decimal("0.5")),
         ("service_percentage_pay", Decimal("12.50")),
         ("solidarity_lost_tfr_pay", Decimal("12.50")),
         ("piecework_hourly_average", Decimal("12.50")),

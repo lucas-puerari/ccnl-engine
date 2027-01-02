@@ -75,11 +75,13 @@ def shift_request(
     period: EmploymentPeriod | None = None,
     patron: str | None = None,
     months: int | None = None,
+    share: str | None = None,
 ) -> PeriodCalculationRequest:
     """Return the facts of a request the shift average reads.
 
     Returns:
-        A stand-in for the request; ``months`` on shifts of either extra month.
+        A stand-in for the request; ``months`` on shifts of either extra month,
+        ``share`` of the year of the ferie on them.
     """
     return cast(
         "PeriodCalculationRequest",
@@ -90,6 +92,7 @@ def shift_request(
             events=events,
             thirteenth_shift_months=months,
             fourteenth_shift_months=months,
+            ferie_shift_share=None if share is None else Decimal(share),
             employment_period=period,
             weekly_hours=None,
             full_time_weekly_hours=None,

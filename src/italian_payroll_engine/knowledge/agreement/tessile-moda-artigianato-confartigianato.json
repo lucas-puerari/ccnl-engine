@@ -12274,7 +12274,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "e4820cecc86209fc3daf11eeb6ac11e02cd9e0878ba7eb21e3e5e1d3bdd0603e",
+    "source_hash": "0401bfdd9cbc8cc81fe23bf3c18ed06c7c6ce4c5121ce83e3bcb18899baeecd6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21339,10 +21339,18 @@
     "shift_averages": [
       {
         "rates": {
-          "lavoro_a_squadre": "0.0105"
+          "lavoro_a_squadre": "0.0105",
+          "lavoro_notturno_a_squadre": "0.0105"
         },
         "thirteenth_rates": {
-          "lavoro_a_squadre": "0.0105"
+          "lavoro_a_squadre": "0.0105",
+          "lavoro_notturno": "0.33",
+          "lavoro_notturno_a_squadre": "0.343965"
+        },
+        "ferie_rates": {
+          "lavoro_a_squadre": "0.0105",
+          "lavoro_notturno": "0.33",
+          "lavoro_notturno_a_squadre": "0.343965"
         },
         "excluded_subsectors": [
           "ceramica",
@@ -21361,15 +21369,50 @@
               "published_on": "2024-07-16",
               "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
             },
-            "page": "73, 80, 128",
-            "section": "Arts. 33, 46, 111",
-            "quote": "Art. 33: Retribuzione di fatto: [...] eventuale percentuale di maggiorazione per lavoro a squadre. Art. 46: Tale maggiorazione verrà computata agli effetti del trattamento di ferie, gratifica natalizia e TFR in ragione di tanti dodicesimi quanti sono stati i mesi nei quali vi è stata la corresponsione della percentuale del lavoro a squadre, nell'anno solare. Art. 111: 8 ore della retribuzione di fatto ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell'1,05%."
+            "page": "73, 77, 80, 128",
+            "section": "Arts. 33, 43, 46, 111",
+            "quote": "Art. 33: Retribuzione di fatto: [...] eventuale percentuale di maggiorazione per lavoro a squadre. Art. 43: Per i lavoratori addetti a lavoro notturno, la percentuale di maggiorazione relativa verrà computata agli effetti del trattamento per ferie o gratifica natalizia, in ragione di tanti dodicesimi quanti sono stati - nell'anno di maturazione dei rispettivi istituti - i mesi nei quali vi è stata la corresponsione della percentuale di lavoro notturno. Le frazioni di ogni singolo mese non inferiori a due settimane verranno considerate come mese intero. Art. 46: Tale maggiorazione verrà computata agli effetti del trattamento di ferie, gratifica natalizia e TFR in ragione di tanti dodicesimi quanti sono stati i mesi nei quali vi è stata la corresponsione della percentuale del lavoro a squadre, nell'anno solare. Art. 111: 8 ore della retribuzione di fatto ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell'1,05%."
           },
-          "transformation": "The role lavoro_a_squadre puts 1.05% in what is measured on the retribuzione di fatto: ferie, holidays, sickness, injury, maternity, notice. In the thirteenth it is a twelfth for each month on teams (PeriodFacts.thirteenth_shift_months). DECLARED READING: the ferie have it whole while the worker is on teams, and not by twelfths of the year.",
+          "transformation": "The role is that of the work: lavoro_notturno 33%; lavoro_a_squadre 1.05%; lavoro_notturno_a_squadre 1.05% and 33% of the pay with it, 34.3965%. In the thirteenth and in the ferie, taken or left, a twelfth for each month with the percentage (PeriodFacts.thirteenth_shift_months; PeriodFacts.ferie_shift_share, its part of the months the ferie matured in). The 1.05% alone is in what is measured on the retribuzione di fatto (art. 33): holidays, sickness, injury, maternity. The notice indemnity has the premium of the ferie, as a continuous one (art. 2121 c.c.). One count of months serves a worker with both percentages: who is at night for fewer months than in teams counts those at night.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "extraction_timestamp": "2027-01-02T18:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "rates": {
+          "lavoro_notturno": "0.30"
+        },
+        "thirteenth_rates": {
+          "lavoro_notturno": "0.30"
+        },
+        "subsectors": [
+          "ceramica"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "73-74, 78, 84",
+            "section": "Arts. 33, 35, 43 (Settore Ceramica, point 4), 52",
+            "quote": "Art. 33: Retribuzione di fatto: [...] eventuale percentuale di maggiorazione per lavoro notturno per il Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle. Art. 35: una tredicesima mensilità di importo pari alla retribuzione mensile di fatto. Art. 43: 4) lavoro notturno non compreso in turni avvicendati 30%. Art. 52: un periodo di ferie con la corresponsione della retribuzione di fatto"
+          },
+          "transformation": "The role lavoro_notturno puts the 30% of who works at night outside the shifts in rotation in what is measured on the retribuzione di fatto: thirteenth, ferie, holidays, sickness, injury, maternity, notice. DECLARED READING: a thirteenth of a year only in part at night has it by twelfths (PeriodFacts.thirteenth_shift_months). Not counted: the 10% of the nights of a shift in rotation (point 5), whose average depends on the cycle, which the text does not state.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T18:00:00Z",
             "effective_from": "2024-07-16",
             "verification_status": "unverified"
           }

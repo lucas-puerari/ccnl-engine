@@ -143,6 +143,12 @@ class PeriodFacts:
         fourteenth_shift_months: The same for the quattordicesima, of the twelve
             months it is of, for a CCNL that puts a monthly shift indemnity in it
             (Chimica, Lubrificanti e GPL artt. 9/10), whole months only.
+        ferie_shift_share: Part of the months in which the ferie of the run matured
+            that were on the shifts or on the night work, 0 to 1: nine months of
+            twelve are 0.75.  For a CCNL that puts the premium in the ferie by
+            twelfths of that year (Tessile-moda artigianato arts. 43 and 46; a month
+            with two weeks of it counts whole).  ``None`` is unknown: the whole
+            premium is paid, with a notice.
         piecework_hourly_average: Average hourly profit (utile di cottimo) over
             the paga base of the quarter before, of a worker paid by piecework
             (Federmeccanica, Confapi).  The engine pays it in the CCNL pay of
@@ -235,6 +241,7 @@ class PeriodFacts:
     thirteenth_shift_months: int | None = None
     thirteenth_reduced_ratei: Decimal | None = None
     fourteenth_shift_months: int | None = None
+    ferie_shift_share: Decimal | None = None
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
@@ -323,6 +330,14 @@ class PeriodFacts:
             "PeriodFacts",
             (("foreign_service", self.foreign_service, bool, False),),
             feature=feature,
+        )
+        require_decimal(
+            self.ferie_shift_share,
+            "PeriodFacts.ferie_shift_share",
+            feature=feature,
+            minimum=Decimal(0),
+            maximum=Decimal(1),
+            optional=True,
         )
         require_decimal(
             self.thirteenth_reduced_ratei,

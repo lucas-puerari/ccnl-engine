@@ -74,6 +74,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "average shift premium in it (Chimica art. 10) takes every matured month, with "
         "a provisional thirteenth_shift_months notice; no other run reads them",
     ),
+    "PeriodFacts.ferie_shift_share": requires_fact(
+        "base_salary",
+        "facts.ferie_shift_share",
+        _PERIOD_REPORTED,
+        "unknown part of the year on shifts: the ferie of a CCNL that counts the "
+        "premium in them by twelfths (Tessile-moda artigianato arts. 43 and 46) hold "
+        "it whole, with a provisional ferie_shift_share notice; no other run reads it",
+    ),
     "PeriodFacts.fourteenth_shift_months": requires_fact(
         "base_salary",
         "facts.fourteenth_shift_months",

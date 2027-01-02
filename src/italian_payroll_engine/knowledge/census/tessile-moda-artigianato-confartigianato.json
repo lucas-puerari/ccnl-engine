@@ -382,6 +382,38 @@
       "remediation": "The rule is derived: another model still has to read art. 65, pp. 86-87. In the ceramica the caller states MaternityLeaveEvent.long_absence_after_birth; what earlier runs topped up is not taken back."
     },
     {
+      "id": "night_work_ceramica_in_retribuzione_di_fatto",
+      "institute": "night_work",
+      "variant": "ceramica_in_retribuzione_di_fatto",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 33, 43"
+      },
+      "discriminant": "ceramica_in_retribuzione_di_fatto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ceramica_has_the_night_in_its_pay"
+      ],
+      "remediation": "The role lavoro_notturno: 30% in the thirteenth, the ferie and the sickness. Another model still has to read pp. 73 and 78."
+    },
+    {
+      "id": "night_work_ceramica_nights_in_rotation",
+      "institute": "night_work",
+      "variant": "ceramica_nights_in_rotation",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 33, 43"
+      },
+      "discriminant": "ceramica_nights_in_rotation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open: the 10% of the nights in a shift in rotation is in the retribuzione di fatto too, and no role counts it, the cycle being nowhere in the text. On three shifts, a night week in three, level D: 10% x 1,680.80 / 3 = 56.03 in the thirteenth and about 52 in the ferie, some 108 euro a year."
+    },
+    {
       "id": "night_work_ordinary_hours",
       "institute": "night_work",
       "variant": "ordinary_hours",
@@ -400,6 +432,32 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[occhialeria-23.99]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 43, pp. 77-78, on the night supplement."
+    },
+    {
+      "id": "night_work_premium_in_ferie_and_thirteenth",
+      "institute": "night_work",
+      "variant": "premium_in_ferie_and_thirteenth",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 43"
+      },
+      "discriminant": "premium_in_ferie_and_thirteenth",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno-0.5-59.17]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno-1-118.34]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno_a_squadre-1-123.35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_left_at_the_end_hold_it_too",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_months_not_stated_are_asked",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_night_percentage_is_not_in_a_sickness",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-0-0.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-12-529.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-6-264.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno_a_squadre-12-552.42]"
+      ],
+      "remediation": "The role lavoro_notturno (33%) or lavoro_notturno_a_squadre (34.3965%), by twelfths: about 1,020 euro a year at level 3 for a year at night. The caller states the months (PeriodFacts.thirteenth_shift_months, PeriodFacts.ferie_shift_share). Another model still has to read p. 77."
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -579,6 +637,9 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[0-0.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[0.5-1.88]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[1-3.77]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_a_holiday_on_a_saturday_holds_the_team_percentage",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-day-15.06]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-night-493.41]",

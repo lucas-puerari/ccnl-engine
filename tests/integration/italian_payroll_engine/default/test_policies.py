@@ -557,6 +557,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking thirteenth_shift_months_unknown notice, not a "
         "blocker; test_shift_months_issue shows the notice"
     ),
+    "PeriodFacts.ferie_shift_share": (
+        "honoured by the non-blocking ferie_shift_share_unknown notice, not a "
+        "blocker; the months test of the shift facts shows the notice"
+    ),
     "PeriodFacts.fourteenth_shift_months": (
         "honoured by the non-blocking fourteenth_shift_months_unknown notice, not a "
         "blocker; test_shift_months_issue shows the notice"
