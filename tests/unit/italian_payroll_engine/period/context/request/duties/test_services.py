@@ -274,8 +274,8 @@ def test_the_monthly_difference_includes_the_workers_seniority_at_each_level(
 
 
 def test_a_higher_base_with_less_cash_adds_nothing() -> None:
-    """A D2 coordinator earns 2,213.88, more than the 2,101.08 of DS."""
-    ctx = _clinic("D2", roles=frozenset({"healthcare_coordinator"}))
+    """D2 with Table 2 earns 2,113.95, more than the 2,101.08 of DS."""
+    ctx = _clinic("D2", roles=frozenset({"legacy_health_profession"}))
     assert _premium(_priced(ctx, ("DS", 1))) == Decimal("0.00")
 
 
