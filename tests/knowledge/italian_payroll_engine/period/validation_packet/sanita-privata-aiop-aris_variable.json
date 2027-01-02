@@ -141,7 +141,7 @@
     },
     {
       "limit": "The INPS rates are those of the tertiary sector: no INPS table read names private hospitals.",
-      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. Another payroll program uses the same rates in its row 'Ospedali e case di cura (con CUAF)', without CIGS and FIS."
+      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. The row 'Ospedali e case di cura (con CUAF)' of another payroll program has the same totals, 9.19% and 28.98%, without CIGS and FIS."
     }
   ],
   "review": {

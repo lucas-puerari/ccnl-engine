@@ -3,7 +3,7 @@
   "artifact": {
     "id": "sanita-privata-aiop-aris/c-2026-03-hand-worksheet",
     "kind": "hand_oracle",
-    "sha256": "e695455be8c1816f7e93cc5569d5557683e3b981f50b60f10b341f9a7447a271"
+    "sha256": "1d44d9f79ea2b7aa0f2f0f767b32136d1d98809647628f4d7574b4ded248a455"
   },
   "provenance": {
     "source": "March 2026 worksheet for position C: CCNL of 8 October 2020, Table 1 pp. 103-104, art. 51 p. 72, art. 65 pp. 95-96, art. 66 p. 96, art. 73 p. 99; INPS Circular 117/2022 annex 1 p. 1 and Circular 5/2025 par. 2.1; TUIR arts. 11, 13 and 51; Civil Code art. 2120, L. 297/1982 art. 3.",
@@ -87,7 +87,7 @@
     },
     {
       "limit": "The INPS rates are those of the tertiary sector: no INPS table read names private hospitals.",
-      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. Another payroll program uses the same rates in its row 'Ospedali e case di cura (con CUAF)', without CIGS and FIS."
+      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. The row 'Ospedali e case di cura (con CUAF)' of another payroll program has the same totals, 9.19% and 28.98%, without CIGS and FIS."
     }
   ],
   "review": {
