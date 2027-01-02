@@ -152,7 +152,7 @@ def _month_amount(
 
 
 def _restored_lines(
-    terms: ReinstatementTerms, first: date
+    terms: ReinstatementTerms, first: date, *, thirteenth: bool = False
 ) -> list[tuple[Decimal | None, bool]]:
     """Return the restored allowances of a month at the hours of the worker.
 
@@ -168,6 +168,8 @@ def _restored_lines(
         if value is not None and allowance.part_time_proportionable:
             value *= terms.part_time_ratio
         as_of = allowance_in_month(allowance, first, terms.roles, terms.category)
+        if thirteenth and (as_of.months_per_year or 13) < 13:
+            continue
         lines.append((value, as_of.tfr_relevant))
     return lines
 
@@ -227,6 +229,50 @@ def _priced_parts(
         cumulative += amount
         parts.append((first, rounded))
     return parts, issues
+
+
+def _thirteenth_parts(
+    event: ReinstatementBackpayEvent,
+    terms: ReinstatementTerms,
+    parts: list[tuple[date, Decimal]],
+) -> dict[date, tuple[Decimal, Decimal]]:
+    """Put each year's restored thirteenth on its last priced month.
+
+    Use that month's eligible wage. Whole months earn 1/12 and partial
+    months earn 1/365 per restored day; unpriced months do not accrue.
+
+    Returns:
+        By reference month, the rounded thirteenth and its TFR base.
+    """
+    if terms.ccnl.reinstatement_thirteenth is None:
+        return {}
+    covered_by_month = dict(_months(event.first_day, event.last_day))
+    years: dict[int, tuple[date, int]] = {}
+    for first, _ in parts:
+        covered = covered_by_month[first]
+        whole = covered == monthrange(first.year, first.month)[1]
+        _, units = years.get(first.year, (first, 0))
+        years[first.year] = (first, units + (365 if whole else 12 * covered))
+    return {
+        first: _thirteenth_amount(terms, first, Decimal(units) / (12 * 365))
+        for first, units in years.values()
+    }
+
+
+def _thirteenth_amount(
+    terms: ReinstatementTerms, first: date, fraction: Decimal
+) -> tuple[Decimal, Decimal]:
+    """Price the eligible portion of a month's restored fixed pay.
+
+    Returns:
+        Gross and TFR amounts at the restored fraction of the year.
+    """
+    inside = total = terms.level.base_salary.value_at(first) * terms.part_time_ratio
+    for value, counts in _restored_lines(terms, first, thirteenth=True):
+        amount = value or _ZERO
+        total += amount
+        inside += amount if counts else _ZERO
+    return money(total * fraction), money(inside * fraction)
 
 
 def _add_arrears(effect: EventEffect, part: EventEffect) -> None:
@@ -303,14 +349,19 @@ def _handle_reinstatement(
             ]
         )
     parts, issues = _priced_parts(event, ctx, terms)
-    due = sum((amount for _, amount in parts), _ZERO)
+    extras = _thirteenth_parts(event, terms, parts)
+    due = sum((amount for _, amount in parts), _ZERO) + sum(
+        (amount for amount, _ in extras.values()), _ZERO
+    )
     if event.already_paid > due:
         issues.append(
             _notice(ctx, "reinstatement_overpaid", "already_paid exceeds priced pay")
         )
     remaining = min(event.already_paid, due)
     effect = EventEffect(issues=issues)
-    for first, gross in parts:
+    for first, monthly in parts:
+        extra, extra_tfr = extras.get(first, (_ZERO, _ZERO))
+        gross = monthly + extra
         paid = min(remaining, gross)
         remaining -= paid
         net = gross - paid
@@ -325,7 +376,8 @@ def _handle_reinstatement(
         )
         month_ctx = replace(ctx, evt_id=f"{ctx.evt_id}_{first:%Y%m}")
         part = _handle_arrears(arrears, month_ctx)
-        part.tfr_delta = money(part.tfr_delta * _tfr_share(terms, first))
+        tfr_share = (monthly * _tfr_share(terms, first) + extra_tfr) / gross
+        part.tfr_delta = money(part.tfr_delta * tfr_share)
         if event.unused_deductions is not None:
             part.apart_arrears = tuple(
                 replace(

@@ -213,6 +213,14 @@ def test_the_specific_allowance(level: str, role: str, expected: str) -> None:
     [
         pytest.param("PROFESSIONISTI", "infermiere", "87.79", "0", id="nurse"),
         pytest.param("ASSISTENTI", "puericultrice", "78.27", "0", id="childcare-sr"),
+        pytest.param(
+            "ASSISTENTI",
+            "assistente_infermiere",
+            "0",
+            "46.40",
+            id="certified-assistant",
+        ),
+        pytest.param("ASSISTENTI", "", "0", "0", id="no-certified-profile"),
         pytest.param("OPERATORI", "infermiere", "73.41", "0", id="general-nurse"),
         pytest.param("OPERATORI", "puericultrice", "73.41", "0", id="childcare"),
         pytest.param(
@@ -231,8 +239,13 @@ def test_the_specific_allowance(level: str, role: str, expected: str) -> None:
 def test_the_nursing_and_tutela_allowances(
     level: str, role: str, nursing: str, tutela: str
 ) -> None:
-    """Tabelle 3 and 4 from 2025, one or the other."""
-    result = run(3, level=level, roles=frozenset({role}))
+    """Tabelle 3 and 4 (pp. 107-108): profile pay after caller certification.
+
+    Art. 17 c. 2 (p. 24): Assistente Infermiere requires the adopting DPCM.
+    Table 4's 40.52 in the 2024 column does not confer eligibility in 2024.
+    At the later tariff an eligible role gets 46.40; without it, zero.
+    """
+    result = run(3, level=level, roles=frozenset({role}) if role else frozenset())
 
     assert _allowance(result, "IND_SPECIFICITA_INFERMIERISTICA") == Decimal(nursing)
     assert _allowance(result, "IND_TUTELA_MALATO") == Decimal(tutela)
@@ -297,6 +310,7 @@ _COLLABORATOR = "COLLABORATORE_RICERCA_SANITARIA"
         pytest.param("research_junior", None, "353.92", id="ds3"),
         pytest.param(None, None, "92.31", id="ds"),
         pytest.param("research_middle", (18, 36), "326.93", id="ds6-half-time"),
+        pytest.param("research_junior", (18, 36), "176.96", id="ds3-half-time"),
     ],
 )
 def test_the_researcher_of_the_old_bands(
@@ -306,7 +320,9 @@ def test_the_researcher_of_the_old_bands(
 
     Ds6 has the fixed part of a Middle, 8,500 / 13; Ds3 that of a Junior, 4,601 /
     13; Ds that of a Base, 1,200 / 13. A part-timer keeps the base assignment with
-    the same fixed part "ridotta in proporzione": 653.85 x 18/36.
+    the same fixed part "ridotta in proporzione": 653.85 x 18/36 = 326.93,
+    or 4,601 / 13 x 18/36 = 176.96 for Ds3. The supplied higher role here
+    is a proxy for the fixed rate only; the award and variable part are Base.
     """
     roles = frozenset() if role is None else frozenset({role})
     result = run(3, level=_RESEARCHER, roles=roles, week=week)

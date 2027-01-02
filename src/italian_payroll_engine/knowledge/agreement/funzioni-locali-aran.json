@@ -1911,7 +1911,7 @@
       },
       {
         "kind": "simplification",
-        "text": "RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Every month from January 2025 is computed on the new tables, so a run of those months holds the increase already. Arrears are a caller event (ArrearsEvent) only for a month really paid on the old table, and net of the anticipation paid in it (art. 35 c. 3, p. 48: 'devono intendersi comprensivi dell’anticipazione'). Istruttore, one month of 2026 paid 1,928.23 with 17.83 of anticipation: 2,019.63 - 1,946.06 = 73.57. For 2024 take off the payment of December 2023 too (2022-2024 art. 56 c. 3, p. 79).",
+        "text": "RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the general indennità di comparto from 1 July 2027 are modelled. For Art. 43 bodies the allocation decree is a prerequisite (Art. 36-bis(3), p. 49: 'costituisce presupposto per l’applicazione del presente articolo'). The engine applies the general table and cannot check that decree; before it applies, use the prior residual rate for those bodies. Every month from January 2025 is computed on the new tables, so a run of those months holds the increase already. Arrears are a caller event (ArrearsEvent) only for a month really paid on the old table, and net of the anticipation paid in it (art. 35 c. 3, p. 48: 'devono intendersi comprensivi dell’anticipazione'). Istruttore, one month of 2026 paid 1,928.23 with 17.83 of anticipation: 2,019.63 - 1,946.06 = 73.57. For 2024 take off the payment of December 2023 too (2022-2024 art. 56 c. 3, p. 79).",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -2300,7 +2300,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "5195b428857c1084ec7925153c203ace086882af62783910e8be647700a36247",
+    "source_hash": "c9a412d5fb060a4d0848357308b0ab953de35e8fee39c995f2c84a45299effb7",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

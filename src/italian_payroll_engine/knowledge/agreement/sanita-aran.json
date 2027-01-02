@@ -2937,7 +2937,7 @@
                     "section": "Tabella I, nota (2)",
                     "quote": "L'indennità è corrisposta a: M assaggiatore o massofisioterapista senior, Operatore socio-sanitario senior."
                   },
-                  "transformation": "Assistente infermiere is absent from the 2022 footnote (2); introduced in the 2025 agreement footnote (3) from 2024.",
+                  "transformation": "Assistente infermiere is absent from the 2022 footnote (2). The 2025 agreement's Tabella 4 footnote (3) includes the profile, but its 2024 tariff column is not an eligibility date: Art. 17 c. 2 (p. 24) requires the adopting DPCM.",
                   "extraction": {
                     "method": "ai",
                     "model": "pi",
@@ -7800,7 +7800,7 @@
       },
       {
         "kind": "info",
-        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
+        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (only from the date of adoption by specific DPCM: 2022-2024 Art. 17 c. 2, PDF p. 24, 'entra in vigore dalla data di recepimento dei predetti Accordi con specifico DPCM'; the 2024 rate column does not confer eligibility), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
       },
       {
         "kind": "info",
@@ -7836,7 +7836,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "b5c42893362e140ed76d7003f539c6e87ca5c593bb81290a45244d82a4a569c9",
+    "source_hash": "a46654e3b79f9932f5b45bc91fdd9192fac832f05ca7e0d1f05b197991409773",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -9933,7 +9933,519 @@
           },
           "note": "Monthly agreed hours and earlier supplementary hours in that month select the threshold. For vertical work active only in some months the text instead uses annual agreed hours; state the applicable blended multiplier explicitly for this variant. Hours beyond ordinary full time are overtime, not supplementary."
         }
-      }
+      },
+      "role_overtime_bands": [
+        {
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "code": "OT_MEDIO_STORICO_WEEKDAY",
+          "description": "Straordinario assorbito dall’incarico medio fino al 27 ottobre 2025",
+          "role": "incarico_medio",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0"
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "52",
+              "section": "Art. 32 c. 6",
+              "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+            },
+            "transformation": "A medium assignment absorbs cash overtime without a minimum value. Certified standby call-outs remain payable under Art. 31 c. 7."
+          }
+        },
+        {
+          "code": "OT_DIURNO_MEDIO",
+          "description": "Straordinario feriale diurno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "value": 0.15,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Use the ordinary overtime rate from 28 October 2025 when the medium assignment does not absorb it under 2022-2024 Art. 23 c. 6 (PDF p. 34). A dated role band replaces the ordinary band, so its successor carries the same tariff as the ordinary band."
+          },
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "code": "OT_DIURNO_MEDIO_ALTRE_AREE",
+          "description": "Straordinario feriale diurno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-02",
+                "value": 0.15,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Preserve the ordinary overtime tariff for other areas when the medium assignment role selects a role table. The absorption in Art. 32 c. 6 concerns only Professionisti."
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "night"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "code": "OT_MEDIO_STORICO_NIGHT",
+          "description": "Straordinario assorbito dall’incarico medio fino al 27 ottobre 2025",
+          "role": "incarico_medio",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0"
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "52",
+              "section": "Art. 32 c. 6",
+              "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+            },
+            "transformation": "A medium assignment absorbs cash overtime without a minimum value. Certified standby call-outs remain payable under Art. 31 c. 7."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_MEDIO",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "value": 0.3,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Use the ordinary overtime rate from 28 October 2025 when the medium assignment does not absorb it under 2022-2024 Art. 23 c. 6 (PDF p. 34). A dated role band replaces the ordinary band, so its successor carries the same tariff as the ordinary band."
+          },
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "code": "OT_NOTTURNO_MEDIO_ALTRE_AREE",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-02",
+                "value": 0.3,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Preserve the ordinary overtime tariff for other areas when the medium assignment role selects a role table. The absorption in Art. 32 c. 6 concerns only Professionisti."
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "code": "OT_MEDIO_STORICO_HOLIDAY",
+          "description": "Straordinario assorbito dall’incarico medio fino al 27 ottobre 2025",
+          "role": "incarico_medio",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0"
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "52",
+              "section": "Art. 32 c. 6",
+              "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+            },
+            "transformation": "A medium assignment absorbs cash overtime without a minimum value. Certified standby call-outs remain payable under Art. 31 c. 7."
+          }
+        },
+        {
+          "code": "OT_FESTIVO_MEDIO",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "value": 0.3,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Use the ordinary overtime rate from 28 October 2025 when the medium assignment does not absorb it under 2022-2024 Art. 23 c. 6 (PDF p. 34). A dated role band replaces the ordinary band, so its successor carries the same tariff as the ordinary band."
+          },
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "code": "OT_FESTIVO_MEDIO_ALTRE_AREE",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-02",
+                "value": 0.3,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "La maggiorazione di cui al comma 7 è pari al 15% per lavoro straordinario diurno, al 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno"
+            },
+            "transformation": "Preserve the ordinary overtime tariff for other areas when the medium assignment role selects a role table. The absorption in Art. 32 c. 6 concerns only Professionisti."
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "kind": "percentage",
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "exception": "the hours of a call during the pronta disponibilità (art. 31 c. 6)",
+          "code": "OT_MEDIO_STORICO_NIGHT_HOLIDAY",
+          "description": "Straordinario assorbito dall’incarico medio fino al 27 ottobre 2025",
+          "role": "incarico_medio",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0"
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "52",
+              "section": "Art. 32 c. 6",
+              "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+            },
+            "transformation": "A medium assignment absorbs cash overtime without a minimum value. Certified standby call-outs remain payable under Art. 31 c. 7."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_MEDIO",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-28",
+                "value": 0.5,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "ed al 50% per quello prestato in orario notturno festivo."
+            },
+            "transformation": "Use the ordinary overtime rate from 28 October 2025 when the medium assignment does not absorb it under 2022-2024 Art. 23 c. 6 (PDF p. 34). A dated role band replaces the ordinary band, so its successor carries the same tariff as the ordinary band."
+          },
+          "levels": [
+            "PROFESSIONISTI"
+          ],
+          "role": "incarico_medio"
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_MEDIO_ALTRE_AREE",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-02",
+                "value": 0.5,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "70",
+              "section": "Art. 47 cc. 7-8 (lavoro straordinario)",
+              "quote": "ed al 50% per quello prestato in orario notturno festivo."
+            },
+            "transformation": "Preserve the ordinary overtime tariff for other areas when the medium assignment role selects a role table. The absorption in Art. 32 c. 6 concerns only Professionisti."
+          },
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "incarico_medio"
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -12179,7 +12691,24 @@
       "verification_status": "unverified",
       "effective_from": "2018-05-22"
     },
-    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is not priced: state it as arrears."
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is included; enter any amount settled separately in already_paid."
+  },
+  "reinstatement_thirteenth": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+        "kind": "amministrazione",
+        "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+        "published_on": "2025-10-27",
+        "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+      },
+      "page": "88",
+      "section": "Art. 60 cc. 2-4",
+      "quote": "la tredicesima è dovuta in ragione di\n  un dodicesimo per ogni mese intero di servizio prestato e, per le frazioni di mese,\n  in ragione di un trecentosessantacinquesimo per i giorni prestati nel mese"
+    },
+    "transformation": "The fixed thirteenth follows the pay restored under 2016-2018 Arts. 68 c. 8 and 69 c. 4 (PDF pp. 82-83). Exclude allowances paid only twelve times; use the last priced month in each restored calendar year as the reference rate. The event does not reprice service outside the restored span."
   },
   "reinstatement_individual_pay": true
 }
