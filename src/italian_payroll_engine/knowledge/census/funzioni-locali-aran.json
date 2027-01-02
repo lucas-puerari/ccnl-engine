@@ -693,11 +693,17 @@
         "section": "Art. 94(2)"
       },
       "discriminant": "educator_plus_200",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/educator_plus_200 identified (checked Art. 94(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Identify the preserved educator allowance and add the EUR 200 annual increment on its contractual payment schedule."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/2/fixed_allowances/3 and /4: the professional allowance of 1995 and 2001 with the EUR 200 of Art. 94(2), 83.81 a month, and the 61.97 of the nursery educators in the school months",
+      "calculation": "fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[nursery-school-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[teacher]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_of_the_end_of_service_base[nursery-school-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_of_the_end_of_service_base[teacher]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_stay_out_of_the_thirteenth[teacher]"
+      ],
+      "remediation": "State the role personale_educativo_docente and, for a nursery educator in the ten school months, educatore_nido_mese_scolastico too."
     },
     {
       "id": "education_allowance_enhanced_time",
@@ -708,11 +714,14 @@
         "section": "Art. 94(3)"
       },
       "discriminant": "enhanced_time",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/enhanced_time identified (checked Art. 94(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Carry the enhanced-time educator allowance separately from the ordinary annual supplement and identify its existing rate."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/2/fixed_allowances/5: 200,000 lire a month for the ten months of the school year, 103.29",
+      "calculation": "fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[kindergarten-school-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_of_the_end_of_service_base[kindergarten-school-month]"
+      ],
+      "remediation": "State the role insegnante_materna_mese_scolastico in the ten school months, besides personale_educativo_docente."
     },
     {
       "id": "education_allowance_kindergarten_reduced_hours",
@@ -723,11 +732,13 @@
         "section": "Art. 86(5)"
       },
       "discriminant": "kindergarten_reduced_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for education_allowance/kindergarten_reduced_hours identified (checked Art. 86(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce the enhanced-time award by the qualifying reduction in kindergarten assignment hours, not the entire salary."
+      "rule": "Art. 86(5), PDF p. 107: «viene proporzionalmente ridotta l’indennità di tempo potenziato». IndividualElement(extra_months=False, tfr_relevant=False) takes the reduced amount, in place of the school-month role.",
+      "calculation": "IndividualElement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_reduced_teaching_week_cuts_only_the_enhanced_time_allowance"
+      ],
+      "remediation": "State the allowance times the teaching hours kept over 30, never below 25/30, as an IndividualElement, and omit the role insegnante_materna_mese_scolastico."
     },
     {
       "id": "educational_incentive_kindergarten_extra_weeks",
@@ -2742,11 +2753,18 @@
         "section": "Art. 99(1)"
       },
       "discriminant": "plus_200",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for vigilance_allowance/plus_200 identified (checked Art. 99(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the yearly EUR 200 to the applicable existing police vigilance allowance without recreating the missing legacy amount."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/2/fixed_allowances/1 and /2: the whole police allowance, the base of 1995 and 2004 with the EUR 200 of Art. 99(1), 109.24 or 81.69 a month for twelve months",
+      "calculation": "fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_police_allowance_enters_the_supplementary_hour_without_a_rateo",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_police_allowance_is_withheld_in_the_first_ten_days_of_sickness",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[police-l65]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[police-other]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_of_the_end_of_service_base[police-l65]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowances_stay_out_of_the_thirteenth[police-l65]"
+      ],
+      "remediation": "State the role polizia_locale_funzioni_l65 or polizia_locale_senza_funzioni_l65."
     },
     {
       "id": "welfare_employer_program",

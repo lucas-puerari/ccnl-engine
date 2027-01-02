@@ -740,6 +740,90 @@
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA",
+          "description": "Indennità di vigilanza, funzioni di cui all'art. 5 L. 65/1986, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "109.24"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 1,310.84 over 12 = 109.24. Art. 99(1) names the whole chain: Art. 37(1)(b), first period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: '1.570.000 annue lorde ripartite per 12 mesi' = EUR 810.84; Art. 16(1) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), p. 9: plus 25 a month, 'rideterminata in 1.110,84 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth (Art. 75(2), p. 95) nor in the overtime hour (Art. 32(4), p. 43). In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the staff of the vigilance area with the requirements of, and performing, the duties of Art. 5 L. 65/1986. An EQ holder keeps it (2025-2027 Art. 22(1)(a), PDF p. 30). Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_funzioni_l65",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA_SENZA_L65",
+          "description": "Indennità di vigilanza, restante personale dell'area, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "81.69"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 980.30 over 12 = 81.69. Art. 37(1)(b), second period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: 'L. 930.000 per 12 mesi' = EUR 480.30; Art. 16(2) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), pp. 9-10: plus 25 a month, 'rideterminata in 780,30 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth nor in the overtime hour. In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the other staff of the vigilance area. Art. 22(1)(a) of 2025-2027 does not name it among the pay an EQ holder keeps: do not state the role with an EQ appointment. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_senza_funzioni_l65",
+          "uncommon_role": true
         }
       ],
       "provenance": {
@@ -1006,6 +1090,220 @@
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA",
+          "description": "Indennità di vigilanza, funzioni di cui all'art. 5 L. 65/1986, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "109.24"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 1,310.84 over 12 = 109.24. Art. 99(1) names the whole chain: Art. 37(1)(b), first period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: '1.570.000 annue lorde ripartite per 12 mesi' = EUR 810.84; Art. 16(1) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), p. 9: plus 25 a month, 'rideterminata in 1.110,84 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth (Art. 75(2), p. 95) nor in the overtime hour (Art. 32(4), p. 43). In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the staff of the vigilance area with the requirements of, and performing, the duties of Art. 5 L. 65/1986. An EQ holder keeps it (2025-2027 Art. 22(1)(a), PDF p. 30). Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_funzioni_l65",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA_SENZA_L65",
+          "description": "Indennità di vigilanza, restante personale dell'area, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "81.69"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 980.30 over 12 = 81.69. Art. 37(1)(b), second period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: 'L. 930.000 per 12 mesi' = EUR 480.30; Art. 16(2) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), pp. 9-10: plus 25 a month, 'rideterminata in 780,30 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth nor in the overtime hour. In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the other staff of the vigilance area. Art. 22(1)(a) of 2025-2027 does not name it among the pay an EQ holder keeps: do not state the role with an EQ appointment. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_senza_funzioni_l65",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_PROFESSIONALE_EDUCATIVA",
+          "description": "Indennità professionale del personale educativo, docente ed insegnante, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "83.81"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "113",
+              "section": "Art. 94(1-2)",
+              "quote": "incrementate di un importo pari ad euro 200 annui lordi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 1,005.67 over 12 = 83.81. Art. 94(1) names the whole chain: Art. 37(1)(c) and (d) of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: '900.000 annue lorde' = EUR 464.81; Art. 6(1) of the CCNL of 5 October 2001 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%205.10.2001.pdf, sha256 4ac1ef8367dffb6cd92efbc93659e890500dd7f2a9635de308709d159a0660a5), p. 4: plus 'L. 660.000 annue lorde' = EUR 340.86; plus 200 from 1 April 2023. DECLARED READING: the clause states a yearly amount and no number of months, paid here in twelve equal parts. Not in the thirteenth nor in the overtime hour. In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "Only for staff who do exclusively and permanently educational or teaching work (1995 Art. 37(3), p. 63). Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "personale_educativo_docente",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_NIDO_MESE_SCOLASTICO",
+          "description": "Indennità del personale educativo degli asili nido, mesi dell'anno scolastico",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "61.97"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-2000-so196-fl",
+                "title": "CCNL Regioni e autonomie locali 14 settembre 2000, G.U. 27.11.2000 n. 277, S.O. n. 196",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf",
+                "published_on": "2000-11-27",
+                "sha256": "f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6"
+              },
+              "page": "46",
+              "section": "Art. 31(7)",
+              "quote": "L.120.000 mensili lorde, per 10 mesi di anno scolastico"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-09-14"
+            },
+            "transformation": "120,000 lire over 1,936.27 = EUR 61.97 a month. Confirmed by 2019-2021 Art. 94(1), PDF p. 113, 'secondo la disciplina ivi prevista'; the EUR 200 of Art. 94(2) is one yearly increase, already in INDENNITA_PROFESSIONALE_EDUCATIVA. Out of the TFR, the thirteenth and the notice: 'non è valutabile ai fini del trattamento di fine rapporto e non incide su altri istituti di carattere economico'.",
+            "note": "Besides INDENNITA_PROFESSIONALE_EDUCATIVA. State the role only in the ten months of the school year: the engine does not know them. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness. DECLARED LIMIT: after the tenth day of sickness Art. 36(11)(a) of 2022-2024 restores only allowances paid for twelve months; omit the role for a longer illness."
+          },
+          "accessory_pay": true,
+          "role": "educatore_nido_mese_scolastico",
+          "uncommon_role": true,
+          "tfr_relevant": false,
+          "indemnity_relevant": false
+        },
+        {
+          "code": "INDENNITA_TEMPO_POTENZIATO",
+          "description": "Indennità di tempo potenziato, insegnanti delle scuole materne, mesi dell'anno scolastico",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-1995-so110-fl",
+                "title": "CCNL Regioni e autonomie locali 6 luglio 1995, G.U. 9.9.1995 n. 211, S.O. n. 110",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf",
+                "published_on": "1995-09-09",
+                "sha256": "f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249"
+              },
+              "page": "63",
+              "section": "Art. 37(2)",
+              "quote": "nella misura di L. 200.000\nlorde mensili e per 10 mesi di anno scolastico."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1995-12-01"
+            },
+            "transformation": "200,000 lire over 1,936.27 = EUR 103.29 a month. Confirmed by 2019-2021 Art. 94(3), PDF p. 114: 'È inoltre confermata l’indennità di tempo potenziato di cui all’art. 37, comma 2, del CCNL del 6.7.1995'. Out of the TFR: 'non utile ai fini previdenziali e pensionistici', and not in the list of Art. 49 of the CCNL of 14 September 2000.",
+            "note": "Besides INDENNITA_PROFESSIONALE_EDUCATIVA. State the role only in the ten months of the school year: the engine does not know them. When the teaching week is cut from 30 to 25 hours (Art. 86(4-5), PDF p. 107) do not state the role: give the reduced amount as an IndividualElement. It pays contributions: L. 335/1995 art. 2 c. 9, later than the clause, puts all the pay of public staff in the pension base. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness. After the tenth day of sickness Art. 36(11)(a) of 2022-2024 restores only allowances paid for twelve months; omit the role for a longer illness."
+          },
+          "accessory_pay": true,
+          "role": "insegnante_materna_mese_scolastico",
+          "uncommon_role": true,
+          "tfr_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1272,6 +1570,220 @@
             "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA",
+          "description": "Indennità di vigilanza, funzioni di cui all'art. 5 L. 65/1986, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "109.24"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 1,310.84 over 12 = 109.24. Art. 99(1) names the whole chain: Art. 37(1)(b), first period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: '1.570.000 annue lorde ripartite per 12 mesi' = EUR 810.84; Art. 16(1) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), p. 9: plus 25 a month, 'rideterminata in 1.110,84 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth (Art. 75(2), p. 95) nor in the overtime hour (Art. 32(4), p. 43). In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the staff of the vigilance area with the requirements of, and performing, the duties of Art. 5 L. 65/1986. An EQ holder keeps it (2025-2027 Art. 22(1)(a), PDF p. 30). Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_funzioni_l65",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_VIGILANZA_SENZA_L65",
+          "description": "Indennità di vigilanza, restante personale dell'area, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "81.69"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "117",
+              "section": "Art. 99(1)",
+              "quote": "sono ulteriormente incrementate di € 200,00 annui lordi, dalla data di\ndecorrenza del nuovo inquadramento"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 980.30 over 12 = 81.69. Art. 37(1)(b), second period, of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: 'L. 930.000 per 12 mesi' = EUR 480.30; Art. 16(2) of the CCNL of 22 January 2004 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55), pp. 9-10: plus 25 a month, 'rideterminata in 780,30 annui lordi'; plus 200 from 1 April 2023. Not in the thirteenth nor in the overtime hour. In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "For the other staff of the vigilance area. Art. 22(1)(a) of 2025-2027 does not name it among the pay an EQ holder keeps: do not state the role with an EQ appointment. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "polizia_locale_senza_funzioni_l65",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_PROFESSIONALE_EDUCATIVA",
+          "description": "Indennità professionale del personale educativo, docente ed insegnante, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "83.81"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2019-2021",
+                "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "113",
+              "section": "Art. 94(1-2)",
+              "quote": "incrementate di un importo pari ad euro 200 annui lordi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-04-01"
+            },
+            "transformation": "Annual 1,005.67 over 12 = 83.81. Art. 94(1) names the whole chain: Art. 37(1)(c) and (d) of the CCNL of 6 July 1995, G.U. 9 September 1995 n. 211, S.O. 110 (https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf, sha256 f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249), p. 62: '900.000 annue lorde' = EUR 464.81; Art. 6(1) of the CCNL of 5 October 2001 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%205.10.2001.pdf, sha256 4ac1ef8367dffb6cd92efbc93659e890500dd7f2a9635de308709d159a0660a5), p. 4: plus 'L. 660.000 annue lorde' = EUR 340.86; plus 200 from 1 April 2023. DECLARED READING: the clause states a yearly amount and no number of months, paid here in twelve equal parts. Not in the thirteenth nor in the overtime hour. In the TFR base: Art. 49(1) of the CCNL of 14 September 2000, G.U. 27 November 2000 n. 277, S.O. 196 (https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf, sha256 f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6), PDF pp. 58-59, names it, and 2022-2024 Art. 39(9), PDF p. 56, still relies on that list. DECLARED READING: the same base is used for a worker under the TFS, which that list does not govern.",
+            "note": "Only for staff who do exclusively and permanently educational or teaching work (1995 Art. 37(3), p. 63). Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness."
+          },
+          "accessory_pay": true,
+          "role": "personale_educativo_docente",
+          "uncommon_role": true
+        },
+        {
+          "code": "INDENNITA_NIDO_MESE_SCOLASTICO",
+          "description": "Indennità del personale educativo degli asili nido, mesi dell'anno scolastico",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "61.97"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-2000-so196-fl",
+                "title": "CCNL Regioni e autonomie locali 14 settembre 2000, G.U. 27.11.2000 n. 277, S.O. n. 196",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2000/11/27/277/so/196/sg/pdf",
+                "published_on": "2000-11-27",
+                "sha256": "f35840ad2ce0c7b66ee0029d9c781c961cc77dc2538d2575570cebfd425938e6"
+              },
+              "page": "46",
+              "section": "Art. 31(7)",
+              "quote": "L.120.000 mensili lorde, per 10 mesi di anno scolastico"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-09-14"
+            },
+            "transformation": "120,000 lire over 1,936.27 = EUR 61.97 a month. Confirmed by 2019-2021 Art. 94(1), PDF p. 113, 'secondo la disciplina ivi prevista'; the EUR 200 of Art. 94(2) is one yearly increase, already in INDENNITA_PROFESSIONALE_EDUCATIVA. Out of the TFR, the thirteenth and the notice: 'non è valutabile ai fini del trattamento di fine rapporto e non incide su altri istituti di carattere economico'.",
+            "note": "Besides INDENNITA_PROFESSIONALE_EDUCATIVA. State the role only in the ten months of the school year: the engine does not know them. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness. DECLARED LIMIT: after the tenth day of sickness Art. 36(11)(a) of 2022-2024 restores only allowances paid for twelve months; omit the role for a longer illness."
+          },
+          "accessory_pay": true,
+          "role": "educatore_nido_mese_scolastico",
+          "uncommon_role": true,
+          "tfr_relevant": false,
+          "indemnity_relevant": false
+        },
+        {
+          "code": "INDENNITA_TEMPO_POTENZIATO",
+          "description": "Indennità di tempo potenziato, insegnanti delle scuole materne, mesi dell'anno scolastico",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-1995-so110-fl",
+                "title": "CCNL Regioni e autonomie locali 6 luglio 1995, G.U. 9.9.1995 n. 211, S.O. n. 110",
+                "kind": "amministrazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/1995/09/09/211/so/110/sg/pdf",
+                "published_on": "1995-09-09",
+                "sha256": "f7d906d6264d82e2b749dc9d531b82e3b37aeee73e7f6122dc52e6b294195249"
+              },
+              "page": "63",
+              "section": "Art. 37(2)",
+              "quote": "nella misura di L. 200.000\nlorde mensili e per 10 mesi di anno scolastico."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1995-12-01"
+            },
+            "transformation": "200,000 lire over 1,936.27 = EUR 103.29 a month. Confirmed by 2019-2021 Art. 94(3), PDF p. 114: 'È inoltre confermata l’indennità di tempo potenziato di cui all’art. 37, comma 2, del CCNL del 6.7.1995'. Out of the TFR: 'non utile ai fini previdenziali e pensionistici', and not in the list of Art. 49 of the CCNL of 14 September 2000.",
+            "note": "Besides INDENNITA_PROFESSIONALE_EDUCATIVA. State the role only in the ten months of the school year: the engine does not know them. When the teaching week is cut from 30 to 25 hours (Art. 86(4-5), PDF p. 107) do not state the role: give the reduced amount as an IndividualElement. It pays contributions: L. 335/1995 art. 2 c. 9, later than the clause, puts all the pay of public staff in the pension base. Accessory for D.L. 112/2008 art. 71(1), as every fixed and continuing allowance: withheld in the first ten days of sickness. After the tenth day of sickness Art. 36(11)(a) of 2022-2024 restores only allowances paid for twelve months; omit the role for a longer illness."
+          },
+          "accessory_pay": true,
+          "role": "insegnante_materna_mese_scolastico",
+          "uncommon_role": true,
+          "tfr_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1716,7 +2228,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "d01e290b971d69a03754cee56d55d31481acb1da09b81065efbcc042fe96d7c3",
+    "source_hash": "93c3a9dab9c44740ee409e425c515aa79e5a9d13fd011e24ea76cea730fcea4f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1984,7 +2496,12 @@
           ],
           "hour_base": "gross_incl_allowances",
           "rateo_base_excluded": [
-            "INDENNITA_COMPARTO"
+            "INDENNITA_COMPARTO",
+            "INDENNITA_VIGILANZA",
+            "INDENNITA_VIGILANZA_SENZA_L65",
+            "INDENNITA_PROFESSIONALE_EDUCATIVA",
+            "INDENNITA_NIDO_MESE_SCOLASTICO",
+            "INDENNITA_TEMPO_POTENZIATO"
           ],
           "provenance": {
             "status": "derived",
@@ -2008,7 +2525,7 @@
               "verification_status": "unverified",
               "effective_from": "2026-02-24"
             },
-            "transformation": "The ordinary payroll takes the tabellare plus its thirteenth share and the separate compartment allowance without a further share on the latter. If actual pay also includes personal or variable earnings, state their certified global hourly amount via OvertimeEvent.hourly_rate. State the actual overtime kind for hours beyond full time."
+            "transformation": "The ordinary payroll takes the tabellare plus its thirteenth share and the separate compartment allowance without a further share on the latter; the police and education allowances enter in the same way. If actual pay also includes personal or variable earnings, state their certified global hourly amount via OvertimeEvent.hourly_rate. State the actual overtime kind for hours beyond full time."
           }
         }
       ],
