@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 242 su 526 |
+| **Clausole con risposta** | 255 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -366,18 +366,18 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Appendice B Art. 43 G | non ancora calcolata |
     | Malattia | Art. 11 | calcolata, lettura da confermare |
     | Malattia | Art. 11 comma 16 | non ancora calcolata |
-    | Malattia | Art. 14 | calcolata, lettura da confermare |
-    | Malattia | Art. 14 comma 14 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 14 c. 14 | calcolata |
     | Malattia | Art. 43 | calcolata |
-    | Malattia (7 clausole) | Art. 43 | calcolata, lettura da confermare |
+    | Malattia (3 clausole) | Art. 43 | calcolata, lettura da confermare |
     | Malattia | Art. 43 | non ancora calcolata |
-    | Malattia | Art. 43 B comma 4 | calcolata, lettura da confermare |
-    | Malattia | Art. 43 B commi 1-3 | calcolata, lettura da confermare |
-    | Malattia | Art. 43 C comma 1 | calcolata, lettura da confermare |
-    | Malattia | Art. 43 C comma 2 | calcolata, lettura da confermare |
-    | Malattia | Art. 43 G comma 1 | calcolata, lettura da confermare |
-    | Malattia | Art. 43 G comma 1 a | calcolata, lettura da confermare |
-    | Malattia | Art. 43 G comma 1 b | calcolata, lettura da confermare |
+    | Malattia | Art. 43 B c. 3 | calcolata |
+    | Malattia (2 clausole) | Art. 43 B c. 4 | calcolata |
+    | Malattia (2 clausole) | Art. 43 B cc. 1-2 | calcolata |
+    | Malattia | Art. 43 C c. 1 | calcolata |
+    | Malattia | Art. 43 C c. 2 | calcolata |
+    | Malattia | Art. 43 G c. 1 | calcolata |
+    | Malattia (2 clausole) | Art. 43 G c. 1 a | calcolata |
+    | Malattia | Art. 43 G c. 1 b | calcolata |
     | Malattia | Art. 43 H | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"

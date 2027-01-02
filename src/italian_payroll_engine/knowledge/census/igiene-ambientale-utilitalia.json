@@ -5709,14 +5709,17 @@
       "variant": "apprentice",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 14"
+        "section": "Art. 14 c. 14"
       },
       "discriminant": "apprentice",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[240_days_before]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[one_day_left]"
+      ],
+      "remediation": "The 240 days; the days of hospital of an apprentice are read from the same window."
     },
     {
       "id": "sickness_apprentice_240_days",
@@ -5724,14 +5727,17 @@
       "variant": "apprentice_240_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 14 comma 14"
+        "section": "Art. 14 c. 14"
       },
       "discriminant": "apprentice_240_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_apprentice_240_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[240_days_before]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[one_day_left]"
+      ],
+      "remediation": "The 240 days; the days of hospital of an apprentice are read from the same window."
     },
     {
       "id": "sickness_asso_short_absence_deduction",
@@ -5799,14 +5805,24 @@
       "variant": "brief_fifth_or_sixth_35_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 G comma 1 a"
+        "section": "Art. 43 G c. 1 a"
       },
       "discriminant": "brief_fifth_or_sixth_35_euro",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_brief_fifth_or_sixth_35_euro asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_a_short_event_at_half_the_hours",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[eighth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_12_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_16_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
     },
     {
       "id": "sickness_brief_ninth_plus_45_euro",
@@ -5814,14 +5830,17 @@
       "variant": "brief_ninth_plus_45_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 G comma 1 b"
+        "section": "Art. 43 G c. 1 b"
       },
       "discriminant": "brief_ninth_plus_45_euro",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_brief_ninth_plus_45_euro asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
     },
     {
       "id": "sickness_double_comporto_after_twelve",
@@ -5836,7 +5855,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_double_comporto_after_twelve asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Art. 43 G c. 1 c, p. 121: from the twelfth short event the days count twice for the 365. The value is in the data (double_from_event 12); missing a test with twelve events that reach the limit."
     },
     {
       "id": "sickness_fixed_term",
@@ -5891,14 +5910,19 @@
       "variant": "hospitalization_120_300_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 C comma 2"
+        "section": "Art. 43 C c. 2"
       },
       "discriminant": "hospitalization_120_300_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_hospitalization_120_300_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[hospital_one_day_left]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious_one_day_left]"
+      ],
+      "remediation": "State the stays and whether the illness is serious."
     },
     {
       "id": "sickness_hospitalization_exclusion",
@@ -5906,14 +5930,17 @@
       "variant": "hospitalization_exclusion",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43"
+        "section": "Art. 43 B c. 3"
       },
       "discriminant": "hospitalization_exclusion",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[hospital_one_day_left]"
+      ],
+      "remediation": "State the stays in SicknessEpisode.hospital_stays."
     },
     {
       "id": "sickness_intercompany_comporto",
@@ -5936,14 +5963,17 @@
       "variant": "net_global_integration",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 C comma 1"
+        "section": "Art. 43 C c. 1"
       },
       "discriminant": "net_global_integration",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.full_pay_integration_rate",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.full_pay_integration_rate is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_net_global_integration asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_sick_pay.py::test_past_the_inps_days_the_month_is_paid_whole",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_sick_pay.py::test_the_sick_days_are_paid_whole"
+      ],
+      "remediation": "The employer tops the INPS indemnity up to the whole net pay."
     },
     {
       "id": "sickness_rolling_365_days_in_1095",
@@ -5951,14 +5981,20 @@
       "variant": "rolling_365_days_in_1095",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 B commi 1-3"
+        "section": "Art. 43 B cc. 1-2"
       },
       "discriminant": "rolling_365_days_in_1095",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_rolling_365_days_in_1095 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_three_years_add_up[before_them]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_three_years_add_up[within_1095_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[ended_in_december]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[one_day_left]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[the_whole_month]"
+      ],
+      "remediation": "State the earlier episodes of the last 1,095 days in the opening state."
     },
     {
       "id": "sickness_rolling_comporto",
@@ -5966,14 +6002,20 @@
       "variant": "rolling_comporto",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43"
+        "section": "Art. 43 B cc. 1-2"
       },
       "discriminant": "rolling_comporto",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_three_years_add_up[before_them]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_three_years_add_up[within_1095_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[ended_in_december]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[one_day_left]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_the_job_is_kept[the_whole_month]"
+      ],
+      "remediation": "State the earlier episodes of the last 1,095 days in the opening state."
     },
     {
       "id": "sickness_serious_disease_300_day_exclusion",
@@ -5981,14 +6023,17 @@
       "variant": "serious_disease_300_day_exclusion",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 B comma 4"
+        "section": "Art. 43 B c. 4"
       },
       "discriminant": "serious_disease_300_day_exclusion",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_serious_disease_300_day_exclusion asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious_one_day_left]"
+      ],
+      "remediation": "State serious_illness and the stays or the days of therapy."
     },
     {
       "id": "sickness_serious_illness_exclusion",
@@ -5996,14 +6041,17 @@
       "variant": "serious_illness_exclusion",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43"
+        "section": "Art. 43 B c. 4"
       },
       "discriminant": "serious_illness_exclusion",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital[serious_one_day_left]"
+      ],
+      "remediation": "State serious_illness and the stays or the days of therapy."
     },
     {
       "id": "sickness_short_episode_deduction",
@@ -6011,14 +6059,23 @@
       "variant": "short_episode_deduction",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43 G comma 1"
+        "section": "Art. 43 G c. 1"
       },
       "discriminant": "short_episode_deduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_short_episode_deduction asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[eighth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_12_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_16_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
     },
     {
       "id": "sickness_short_event_deduction",
@@ -6026,14 +6083,24 @@
       "variant": "short_event_deduction",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43"
+        "section": "Art. 43 G c. 1 a"
       },
       "discriminant": "short_event_deduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_short_event_deduction asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_a_short_event_at_half_the_hours",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[eighth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_12_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[fifth_after_16_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
     },
     {
       "id": "sickness_short_event_exemptions",
@@ -6048,7 +6115,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_short_event_exemptions asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Art. 43 G c. 3, p. 122: serious illness, pregnancy, hospital and the events of local agreements lose nothing. The engine cuts them: sickness.short.rules._event does not read SicknessEpisode.short_absence_exempt, so a ninth event in hospital loses 45.00. Needs one condition in the engine."
     },
     {
       "id": "sickness_transfer_preserved_comporto",

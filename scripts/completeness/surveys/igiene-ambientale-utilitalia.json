@@ -3781,10 +3781,10 @@
     {
       "id": "sickness",
       "variant": "apprentice",
-      "clause": "Art. 14",
+      "clause": "Art. 14 c. 14",
       "text": 0,
       "page": 42,
-      "quote": "pari a 240 giorni di calendario",
+      "quote": "che è pari a 240 giorni di calendario",
       "requirement_ids": [
         "sickness_apprentice"
       ]
@@ -3792,10 +3792,10 @@
     {
       "id": "sickness",
       "variant": "apprentice_240_days",
-      "clause": "Art. 14 comma 14",
-      "text": 2,
-      "page": 52,
-      "quote": "è pari a 240 giorni di calendario",
+      "clause": "Art. 14 c. 14",
+      "text": 0,
+      "page": 42,
+      "quote": "che è pari a 240 giorni di calendario",
       "requirement_ids": [
         "sickness_apprentice_240_days"
       ]
@@ -3847,10 +3847,10 @@
     {
       "id": "sickness",
       "variant": "brief_fifth_or_sixth_35_euro",
-      "clause": "Art. 43 G comma 1 a",
-      "text": 2,
+      "clause": "Art. 43 G c. 1 a",
+      "text": 0,
       "page": 121,
-      "quote": "trattenuta di 35 euro lordi per ogni singolo evento",
+      "quote": "a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale;",
       "requirement_ids": [
         "sickness_brief_fifth_or_sixth_35_euro"
       ]
@@ -3858,10 +3858,10 @@
     {
       "id": "sickness",
       "variant": "brief_ninth_plus_45_euro",
-      "clause": "Art. 43 G comma 1 b",
-      "text": 2,
+      "clause": "Art. 43 G c. 1 b",
+      "text": 0,
       "page": 121,
-      "quote": "trattenuta di 45 euro lordi per ogni singolo evento",
+      "quote": "b) dal 9º evento morboso in poi: trattenuta di 45 euro lordi per ogni singolo evento,",
       "requirement_ids": [
         "sickness_brief_ninth_plus_45_euro"
       ]
@@ -3913,10 +3913,10 @@
     {
       "id": "sickness",
       "variant": "hospitalization_120_300_days",
-      "clause": "Art. 43 C comma 2",
-      "text": 2,
-      "page": 119,
-      "quote": "pari rispettivamente a 120 e 300 giorni di calendario.",
+      "clause": "Art. 43 C c. 2",
+      "text": 0,
+      "page": 120,
+      "quote": "per un periodo - anche frazionato - di durata massima pari rispettivamente a 120 e 300 giorni di calendario.",
       "requirement_ids": [
         "sickness_hospitalization_120_300_days"
       ]
@@ -3924,10 +3924,10 @@
     {
       "id": "sickness",
       "variant": "hospitalization_exclusion",
-      "clause": "Art. 43",
+      "clause": "Art. 43 B c. 3",
       "text": 0,
       "page": 118,
-      "quote": "120 giorni di calendario",
+      "quote": "3. I periodi di ricovero ospedaliero anche in day hospital o di ospedalizzazione domiciliare, intervenuti nell'arco temporale dei 1.095 giorni precedenti ogni nuovo ultimo evento morboso, debitamente certi cati dalle strutture sanitarie competenti e comunicati tempestivamente e comunque non oltre il termine del relativo evento morboso, non si computano ai ni del raggiungimento dei periodi di conservazione del posto di cui al precedente comma 1, no ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale.",
       "requirement_ids": [
         "sickness_hospitalization_exclusion"
       ]
@@ -3946,10 +3946,10 @@
     {
       "id": "sickness",
       "variant": "net_global_integration",
-      "clause": "Art. 43 C comma 1",
-      "text": 2,
+      "clause": "Art. 43 C c. 1",
+      "text": 0,
       "page": 119,
-      "quote": "l’intera retribuzione globale",
+      "quote": "l'azienda corrisponde al lavoratore assente per infermità dovuta a malattia o infortunio non sul lavoro, debitamente certi cata l'intera retribuzione globale mensile netta mediante integrazione delle indennità a carico degli istituti assicuratori,",
       "requirement_ids": [
         "sickness_net_global_integration"
       ]
@@ -3957,10 +3957,10 @@
     {
       "id": "sickness",
       "variant": "rolling_365_days_in_1095",
-      "clause": "Art. 43 B commi 1-3",
-      "text": 2,
-      "page": 117,
-      "quote": "per un periodo complessivo di 365 giorni di calendario.",
+      "clause": "Art. 43 B cc. 1-2",
+      "text": 0,
+      "page": 118,
+      "quote": "periodo complessivo di 365 giorni di calendario. 2. Il periodo di conservazione del posto di cui al precedente comma si intende riferito al cumulo delle assenze veri catesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.",
       "requirement_ids": [
         "sickness_rolling_365_days_in_1095"
       ]
@@ -3968,10 +3968,10 @@
     {
       "id": "sickness",
       "variant": "rolling_comporto",
-      "clause": "Art. 43",
+      "clause": "Art. 43 B cc. 1-2",
       "text": 0,
       "page": 118,
-      "quote": "365 giorni di calendario",
+      "quote": "periodo complessivo di 365 giorni di calendario. 2. Il periodo di conservazione del posto di cui al precedente comma si intende riferito al cumulo delle assenze veri catesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.",
       "requirement_ids": [
         "sickness_rolling_comporto"
       ]
@@ -3979,10 +3979,10 @@
     {
       "id": "sickness",
       "variant": "serious_disease_300_day_exclusion",
-      "clause": "Art. 43 B comma 4",
-      "text": 2,
-      "page": 118,
-      "quote": "non si computano ai fini del raggiungimento del periodo di",
+      "clause": "Art. 43 B c. 4",
+      "text": 0,
+      "page": 119,
+      "quote": "non si computano ai ni del raggiungimento del periodo di conservazione del posto no ad un massimo complessivo di 300 giorni di calendario",
       "requirement_ids": [
         "sickness_serious_disease_300_day_exclusion"
       ]
@@ -3990,10 +3990,10 @@
     {
       "id": "sickness",
       "variant": "serious_illness_exclusion",
-      "clause": "Art. 43",
+      "clause": "Art. 43 B c. 4",
       "text": 0,
       "page": 119,
-      "quote": "300\ngiorni di calendario",
+      "quote": "non si computano ai ni del raggiungimento del periodo di conservazione del posto no ad un massimo complessivo di 300 giorni di calendario",
       "requirement_ids": [
         "sickness_serious_illness_exclusion"
       ]
@@ -4001,10 +4001,10 @@
     {
       "id": "sickness",
       "variant": "short_episode_deduction",
-      "clause": "Art. 43 G comma 1",
-      "text": 2,
-      "page": 120,
-      "quote": "per ogni episodio di malattia o infortunio",
+      "clause": "Art. 43 G c. 1",
+      "text": 0,
+      "page": 121,
+      "quote": "per ogni episodio di malattia o infortunio non sul lavoro di durata pari o inferiore a 5 giorni di assenza, le seguenti trattenute retributive,",
       "requirement_ids": [
         "sickness_short_episode_deduction"
       ]
@@ -4012,10 +4012,10 @@
     {
       "id": "sickness",
       "variant": "short_event_deduction",
-      "clause": "Art. 43",
+      "clause": "Art. 43 G c. 1 a",
       "text": 0,
       "page": 121,
-      "quote": "trattenuta di 35 euro lordi",
+      "quote": "a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale;",
       "requirement_ids": [
         "sickness_short_event_deduction"
       ]
