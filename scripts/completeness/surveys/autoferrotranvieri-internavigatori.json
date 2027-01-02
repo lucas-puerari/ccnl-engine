@@ -78,6 +78,12 @@
       "sha256": "b660d0c7097f2323004a5dd473690c1cc2af6ba9dd56c41162ffb10716057710",
       "version": "Accordo nazionale 25 luglio 1997 (CNEL deposit 746, typed transcription without signatures or pages)",
       "signed_on": "1997-07-25"
+    },
+    {
+      "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+      "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff",
+      "version": "October 2018 ASSTRA coordinated text (publication date)",
+      "signed_on": "2018-10-23"
     }
   ],
   "institutes": [
@@ -1008,10 +1014,10 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "extraurban",
-      "clause": "Art. 21 (compare 1980 art. 13 in CNEL 735 and 2015 art. 39 p. 59)",
-      "text": 1,
-      "page": 13,
-      "quote": "per periodi superiori alle 10 ore continuative .",
+      "clause": "Art. 83/A c. 7, pp. 104-105",
+      "text": 13,
+      "page": 104,
+      "quote": "Al personale viaggiante dei servizi automobilistici di linea extraurbani",
       "requirement_ids": [
         "reduced_daily_allowance_extraurban"
       ]
@@ -1019,10 +1025,10 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "train_navigation",
-      "clause": "Art. 21 (compare 1980 art. 13 in CNEL 735 and 2015 art. 39 p. 59)",
-      "text": 1,
-      "page": 13,
-      "quote": "per periodi superiori alle 10 ore continuative",
+      "clause": "Art. 83/A cc. 1-6, p. 104",
+      "text": 13,
+      "page": 104,
+      "quote": "Il personale di macchina e dei treni, nonché quello navigante",
       "requirement_ids": [
         "reduced_daily_allowance_train_navigation"
       ]
@@ -1663,6 +1669,17 @@
       "quote": "non compete alcuna indennità di trasferta al personale dei servizi urbani",
       "requirement_ids": [
         "travel_allowance_anav_urban_transfer_exempt"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "part_time_full_amount",
+      "clause": "Part-time clause f (arts. 20/A, 21/A, 20/B, 21/B)",
+      "text": 1,
+      "page": 109,
+      "quote": "il lavoratore a tempo parziale ha diritto alle indennità di trasferta e di diaria ridotta nella stessa misura dei lavoratori a tempo pieno",
+      "requirement_ids": [
+        "travel_allowance_part_time_full_amount"
       ]
     },
     {

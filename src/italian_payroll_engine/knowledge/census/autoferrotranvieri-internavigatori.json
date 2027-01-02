@@ -1752,30 +1752,38 @@
       "institute": "reduced_daily_allowance",
       "variant": "extraurban",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "Art. 21"
+        "document_id": "autoferrotranvieri-internavigatori-quota-testo_coordinato_23_ottobre_2018",
+        "section": "Art. 83/A c. 7, pp. 104-105"
       },
       "discriminant": "extraurban",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:reduced_daily_allowance",
-      "calculation": "reduced_daily_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain the complete extraurban clause (1980 art. 13, CNEL 735, unpaginated; compilation art. 21 p. 13) and the frozen-base provisions (2015 art. 39 p. 59 and applicable renewals). The fragment 'per periodi superiori alle 10 ore continuative' does not establish entitlement, the full rate table, the exact base or overlap with ordinary travel pay. No payment implemented; the second reading estimates 288.89 EUR for twenty eligible days."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance.reduced_diaria",
+      "calculation": "src/italian_payroll_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[140-road-24-overnight-full-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[140-road-9-none-full-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[175-road-24-dormitory-half-time]"
+      ],
+      "remediation": "State the eligible on-shift absence with TravelAllowanceEvent.reduced_diaria. A non-continuous event certifies no uninterrupted stay of at least two hours at the residence. With eligible overnight (22:00 to 05:00), report hours net of 01:00 to 05:00. Caller enforces one diaria and one night per 24 hours, reports ordinary travel from the start of the second continuous 24-hour period. For train and navigation only, state any retained better company treatment as an amount. The event has no timeline to derive these facts. DECLARED READING: the night referred to art. 20 c. 11 remains frozen at 40% or 10% with a dormitory; the reduced diaria alone follows current normal pay. Art. 83/A reads 14 hours, not the collection transcription’s 44. Art. 83/A c. 7 excludes the retained company treatment for extra-urban bus staff."
     },
     {
       "id": "reduced_daily_allowance_train_navigation",
       "institute": "reduced_daily_allowance",
       "variant": "train_navigation",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "Art. 21"
+        "document_id": "autoferrotranvieri-internavigatori-quota-testo_coordinato_23_ottobre_2018",
+        "section": "Art. 83/A cc. 1-6, p. 104"
       },
       "discriminant": "train_navigation",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:reduced_daily_allowance",
-      "calculation": "reduced_daily_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain the complete rail and navigation clause (1980 art. 13, CNEL 735, unpaginated; compilation art. 21 p. 13) and the frozen-base provisions (2015 art. 39 p. 59 and applicable renewals). The fragment 'per periodi superiori alle 10 ore continuative' does not establish entitlement, the full rate table, the exact base or overlap with ordinary travel pay. No payment implemented; the second reading estimates 288.89 EUR for twenty eligible days."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance.reduced_diaria",
+      "calculation": "src/italian_payroll_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[140-navigation-13-none-full-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[175-navigation-13-overnight-half-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[175-rail-24-dormitory-full-time]"
+      ],
+      "remediation": "State the eligible on-shift absence with TravelAllowanceEvent.reduced_diaria. A non-continuous event certifies no uninterrupted stay of at least two hours at the residence. With eligible overnight (22:00 to 05:00), report hours net of 01:00 to 05:00. Caller enforces one diaria and one night per 24 hours, reports ordinary travel from the start of the second continuous 24-hour period. For train and navigation only, state any retained better company treatment as an amount. The event has no timeline to derive these facts. DECLARED READING: the night referred to art. 20 c. 11 remains frozen at 40% or 10% with a dormitory; the reduced diaria alone follows current normal pay. Art. 83/A reads 14 hours, not the collection transcription’s 44."
     },
     {
       "id": "relocation_anac_family",
@@ -2672,7 +2680,7 @@
         "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[impiegato]"
       ],
-      "remediation": "Recheck against signed source on renewal."
+      "remediation": "Recheck against signed source on renewal. DECLARED READING: the silence of the 2015 part-time restatement (art. 20) does not remove the earlier full-amount rule. ASSTRA shares use the unprorated base and freeze; ANAV art. 20/B fixed amounts already do not vary with weekly hours. The same full amount applies to any caller-stated art. 21/B meal contribution; the engine does not derive that contribution."
     },
     {
       "id": "travel_allowance_anav_lodging",
@@ -2722,7 +2730,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[two-thirds]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[whole]"
       ],
-      "remediation": "Recheck against signed source on renewal."
+      "remediation": "Recheck against signed source on renewal. DECLARED READING: the silence of the 2015 part-time restatement (art. 20) does not remove the earlier full-amount rule. ASSTRA shares use the unprorated base and freeze; ANAV art. 20/B fixed amounts already do not vary with weekly hours. The same full amount applies to any caller-stated art. 21/B meal contribution; the engine does not derive that contribution."
     },
     {
       "id": "travel_allowance_anav_urban_transfer_exempt",
@@ -2738,6 +2746,25 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "No allowance is due, so no trip is stated (Art. 30 lettera B, p. 49: 'non compete alcuna indennità di trasferta al personale dei servizi urbani')"
+    },
+    {
+      "id": "travel_allowance_part_time_full_amount",
+      "institute": "travel_allowance",
+      "variant": "part_time_full_amount",
+      "source": {
+        "document_id": "amt-2013-compiled",
+        "section": "Part-time clause f, p. 109"
+      },
+      "discriminant": "part_time_full_amount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance.bands_full_time",
+      "calculation": "src/italian_payroll_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[half-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_reduced_diaria[175-rail-24-none-half-time]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[one-third]"
+      ],
+      "remediation": "DECLARED READING: the silence of the 2015 part-time restatement (art. 20) does not remove the earlier full-amount rule. ASSTRA shares use the unprorated base and freeze; ANAV art. 20/B fixed amounts already do not vary with weekly hours. The same full amount applies to any caller-stated art. 21/B meal contribution; the engine does not derive that contribution."
     },
     {
       "id": "travel_allowance_percent_bands",
@@ -2772,7 +2799,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
       ],
-      "remediation": "15, 50 and 90% of a thirtieth of the pay before the rises since 28 November 2015, which the lists of 2015 (art. 39, p. 59), 2022 (art. 3, p. 2) and 2024 (point 1, p. 2) leave out of the trasferta; that the freeze goes on after the term of 2015 is a declared reading. A night with a company dormitory has 10%, not 40%: state TravelAllowanceEvent.company_dormitory; if unstated, the ordinary overnight rate applies."
+      "remediation": "15, 50 and 90% of a thirtieth of the pay before the rises since 28 November 2015, which the lists of 2015 (art. 39, p. 59), 2022 (art. 3, p. 2) and 2024 (point 1, p. 2) leave out of the trasferta; that the freeze goes on after the term of 2015 is a declared reading. A night with a company dormitory has 10%, not 40%: state TravelAllowanceEvent.company_dormitory; if unstated, the ordinary overnight rate applies. DECLARED READING: the silence of the 2015 part-time restatement (art. 20) does not remove the earlier full-amount rule. ASSTRA shares use the unprorated base and freeze; ANAV art. 20/B fixed amounts already do not vary with weekly hours. The same full amount applies to any caller-stated art. 21/B meal contribution; the engine does not derive that contribution."
     },
     {
       "id": "travel_allowance_rail_lake_road",
@@ -2804,7 +2831,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
       ],
-      "remediation": "State EmployerProfile.subsector (ferrovie, navigazione): without it the road hours are used, with a notice."
+      "remediation": "State EmployerProfile.subsector (ferrovie, navigazione): without it the road hours are used, with a notice. DECLARED READING: the silence of the 2015 part-time restatement (art. 20) does not remove the earlier full-amount rule. ASSTRA shares use the unprorated base and freeze; ANAV art. 20/B fixed amounts already do not vary with weekly hours. The same full amount applies to any caller-stated art. 21/B meal contribution; the engine does not derive that contribution."
     },
     {
       "id": "uniform_cost_share_anac",

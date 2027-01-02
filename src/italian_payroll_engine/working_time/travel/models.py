@@ -62,6 +62,15 @@ class TravelMealDay(BaseModel):
     whole_day: TimeSeries
 
 
+class ReducedDiaria(BaseModel):
+    """Current-pay bands for an eligible on-shift absence, by continuity."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    continuous: tuple[TravelAllowanceBand, ...]
+    non_continuous: tuple[TravelAllowanceBand, ...]
+
+
 class CcnlTravelAllowance(BaseModel):
     """CCNL amounts of the daily travel allowance (indennità di trasferta).
 
@@ -91,6 +100,11 @@ class CcnlTravelAllowance(BaseModel):
             normale', intesa 11 dicembre 2024); empty for none.
         bands_frozen: The rises since a freeze of the diaria, left out of
             that monthly pay too; ``None`` without a freeze.
+        bands_full_time: Clause retaining the full-time base for part-timers;
+            ``None`` keeps the worker's actual monthly pay.
+        reduced_diaria: Alternate duration bands on current monthly pay, only
+            for travel expressly declared eligible; the overnight share still
+            uses the ordinary (possibly frozen) travel base.
         overnight_share: Share of that daily pay added to a band paid on a
             day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
             and 11: the pernottazione, 40%); ``None`` without one.
@@ -218,6 +232,8 @@ class CcnlTravelAllowance(BaseModel):
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_excluded: tuple[str, ...] = ()
     bands_frozen: FrozenPayRises | None = None
+    bands_full_time: RuleProvenance | None = None
+    reduced_diaria: ReducedDiaria | None = None
     overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     dormitory_overnight_share: Decimal | None = Field(default=None, ge=0, le=5)
     bands_by_distance: bool = False

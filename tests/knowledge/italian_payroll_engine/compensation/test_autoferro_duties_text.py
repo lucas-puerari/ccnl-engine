@@ -119,7 +119,7 @@ def test_the_whole_apprenticeship_counts_for_who_is_kept_on(
 
 @pytest.mark.parametrize(
     ("hours", "night", "amount"),
-    [(None, False, "28.27"), (None, True, "50.88"), ("19.5", False, "14.13")],
+    [(None, False, "28.27"), (None, True, "50.88"), ("19.5", False, "28.27")],
     ids=["day", "night", "half-time"],
 )
 def test_the_diaria_of_the_pay_before_2015(
@@ -127,8 +127,9 @@ def test_the_diaria_of_the_pay_before_2015(
 ) -> None:
     """Parametro 175, August 2026: 350 euro of rises since the freeze.
 
-    2,046.12 - 350.00 = 1,696.12; / 30 x 50% = 28.27 and x 90% = 50.88.  Half
-    time: 982.79 + 40.28 - 175.00 = 848.07, / 30 x 50% = 14.13.
+    2,046.12 - 350.00 = 1,696.12; / 30 x 50% = 28.27 and x 90% = 50.88.
+    Part-time clause f (2013 compilation, p. 109): "nella stessa misura dei
+    lavoratori a tempo pieno", so half time also gets 28.27.
     """
     week = None if hours is None else WeeklyHours(Decimal(hours))
     trip = TravelAllowanceEvent(

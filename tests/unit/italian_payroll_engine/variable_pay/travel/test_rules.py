@@ -17,6 +17,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import (
@@ -25,6 +26,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
     discounted_daily,
     divided_band,
     frozen_rises,
+    reduced_daily_amount,
     tfr_part,
     unstated_duration,
 )
@@ -371,3 +373,49 @@ def test_a_frozen_diaria_is_a_share_of_the_pay_without_the_rises() -> None:
     event = _event(days=1, hours_away=Decimal(13), overnight=False)
 
     assert band_daily_amount(event, rules, terms) == Decimal("25.00")
+
+
+@pytest.mark.parametrize(
+    ("subsector", "mode", "hours", "night", "amount"),
+    [
+        (None, "continuous", "6", False, "5.10"),
+        (None, "continuous", "10.01", True, "33.60"),
+        (None, "non_continuous", "10", False, "0.00"),
+        (None, "non_continuous", "14", True, "27.37"),
+        (None, "non_continuous", "14.01", False, "13.60"),
+        ("anav", "continuous", "14", False, "0.00"),
+    ],
+)
+def test_reduced_bands_use_current_pay_but_the_night_uses_frozen_pay(
+    subsector: str | None, mode: str, hours: str, *, night: bool, amount: str
+) -> None:
+    """Use full-time 1,700/30 for the band and 1,500/30 for 40% at night."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(
+        rules,
+        ccnl_id,
+        monthly_pay=Decimal(850),
+        level_code="140",
+        full_time_pay_parts=(("base", Decimal(1700)), ("EDR_2024", Decimal(30))),
+        hourly=HourlyTerms(day_share=Decimal("0.5")),
+        subsector=subsector,
+        category=WorkerCategory.OPERAIO,
+    )
+    event = _event(hours_away=Decimal(hours), reduced_diaria=mode, overnight=night)
+
+    assert reduced_daily_amount(event, present(terms.resolved(_DAY)), terms) == Decimal(
+        amount
+    )
+
+
+def test_a_reduced_diaria_without_an_overnight_rate_has_no_night_quota() -> None:
+    """An absent night rate adds zero; a missing divisor has unit value."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id).model_copy(
+        update={"overnight_share": None, "bands_divisor": None}
+    )
+    event = _event(hours_away=Decimal(6), reduced_diaria="continuous", overnight=True)
+    terms = TravelTerms(rules, ccnl_id, monthly_pay=Decimal(100))
+
+    assert reduced_daily_amount(event, rules, terms) == Decimal("9.00")

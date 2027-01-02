@@ -126,6 +126,9 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         superminimi(chain),
         ctx.request.level_code,
         ctx.request.rota,
+        full_time_pay_parts=components(
+            ctx.full_time_chain, HourlyBaseMethod.GROSS_INCL_ALLOWANCES, ()
+        ),
     )
 
 

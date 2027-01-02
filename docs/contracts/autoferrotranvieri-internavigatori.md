@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 171 |
+| **Clausole con risposta** | 135 su 172 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -293,7 +293,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per cura dei figli | art. 33 c. 2, p. 52 | calcolata |
     | Riposi per allattamento | Allegato A art. 10 | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 21 clausole, 8 calcolate"
+??? note "Indennità, trasferte e rimborsi: 22 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Accordo 1987 art. 5 | calcolata |
@@ -305,7 +305,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di trasferta (2 clausole) | Art. 20/B | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 20/B | non ancora calcolata |
     | Indennità di trasferta | Art. 30 lettera B | non cambia la busta paga |
-    | Indennità giornaliera ridotta (2 clausole) | Art. 21 | non ancora calcolata |
+    | Indennità di trasferta | p. 109 | calcolata |
+    | Indennità giornaliera ridotta | Art. 83/A c. 7, pp. 104-105 | calcolata |
+    | Indennità giornaliera ridotta | Art. 83/A cc. 1-6, p. 104 | calcolata |
     | Indennità sostitutiva di mensa | Art. 21/B | non ancora calcolata |
     | Indennità sostitutiva di mensa | CCNL 1989 punto 8 | calcolata |
     | Rimborso per trasferimento | Art. 22 | non cambia la busta paga |

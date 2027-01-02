@@ -1,5 +1,7 @@
 """Validation of travel events and approved documented refunds."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -41,6 +43,7 @@ _FUEL = FuelMileage(fuel_price=_D("1.8"), tolls=_D(6), exempt_limit=_D(50))
         ({"sick_days": None}, "sick_days"),
         ({"overnight": 1}, "overnight"),
         ({"company_dormitory": 1}, "company_dormitory"),
+        ({"reduced_diaria": "unknown"}, "reduced_diaria"),
         ({"rest_day_part": 1}, "rest_day_part"),
         ({"abroad": 1}, "abroad"),
         ({"meals_lodging": "invalid"}, "meals_lodging"),
@@ -105,6 +108,8 @@ def test_invalid_refund_has_structured_field_and_feature(
         {"destination_population": 0},
         {"relocation": True, "dependants": 20},
         {"overnight": True, "company_dormitory": True},
+        {"reduced_diaria": "continuous"},
+        {"reduced_diaria": "non_continuous"},
     ],
 )
 def test_valid_event_boundaries(changes: dict[str, Any]) -> None:

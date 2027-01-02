@@ -35,6 +35,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
     band_daily_amount,
     capped,
     mission_discount,
+    reduced_daily_amount,
     tfr_part,
     unstated_duration,
 )
@@ -54,6 +55,7 @@ if TYPE_CHECKING:
         TravelAllowanceEvent,
     )
     from italian_payroll_engine.variable_pay.travel.models import TravelTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["TravelAllowanceAssessment", "_handle_travel_allowance"]
 
@@ -165,6 +167,11 @@ class TravelAllowanceAssessment:
                     if event.mission_days is not None
                     else {}
                 ),
+                **(
+                    {"reduced_diaria": event.reduced_diaria}
+                    if event.reduced_diaria is not None
+                    else {}
+                ),
                 **({"habitual_travel": "true"} if event.habitual_travel else {}),
                 **({"mission_over_month": "true"} if event.mission_over_month else {}),
                 **(
@@ -215,6 +222,19 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         or (rules.outside_municipality_only and not event.outside_municipality)
     ):
         return _ZERO
+    return _contract_daily(event, rules, terms)
+
+
+def _contract_daily(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Apply the travel rate after checking entitlement.
+
+    Returns:
+        The reduced, fixed or share-based amount, or the ordinary band rate.
+    """
+    if event.reduced_diaria is not None:
+        return reduced_daily_amount(event, rules, terms)
     level = None if terms.hourly is None else terms.hourly.level_code
     special = fixed_amount(event, rules, terms.ruleset, level)
     if special is not None:

@@ -54,13 +54,14 @@ def _run(
     category: WorkerCategory = WorkerCategory.OPERAIO,
     subsector: str | None = None,
     month: int = 3,
+    level: str = "140",
     **worker: object,
 ) -> PeriodResult:
     return commercio_run(
         event,
         month=month,
         ccnl_id="autoferrotranvieri-internavigatori",
-        level_code="140",
+        level_code=level,
         category=category,
         employment_period=EmploymentPeriod(date(2025, 1, 1)),
         employer=EmployerProfile(headcount=Headcount(80), subsector=subsector),
@@ -188,8 +189,171 @@ def test_the_diaria_of_the_day(
 def test_the_trasferta_of_anav(
     category: WorkerCategory, fact: str, hours: int, amount: str
 ) -> None:
-    """Art. 20/B: a clerk past 21 hours, the travelling staff by thirds."""
+    """Art. 20/B, pp. 11-12: a clerk past 21 hours, travelling staff by thirds.
+
+    Part-time clause f (p. 109): "nella stessa misura dei lavoratori a tempo
+    pieno" also names arts. 20/B and 21/B.
+    """
     event = _trip(overnight=False, **{fact: Decimal(hours)})
-    result = _run(event, category, "anav")
+    for week in (Decimal(39), Decimal("19.5")):
+        result = _run(
+            event,
+            category,
+            "anav",
+            weekly_hours=WeeklyHours(week),
+            full_time_weekly_hours=WeeklyHours(Decimal(39)),
+        )
+        assert amounts(result, "2026-03-regular_evt0") == [Decimal(amount)]
+
+
+@pytest.mark.parametrize("week", ["39", "19.5"], ids=["full-time", "half-time"])
+@pytest.mark.parametrize("night", ["none", "overnight", "dormitory"])
+@pytest.mark.parametrize(
+    ("subsector", "mode", "hours", "expected"),
+    [
+        (
+            None,
+            "continuous",
+            "6",
+            (("4.79", "23.43", "9.45"), ("5.60", "27.14", "10.98")),
+        ),
+        (
+            "ferrovie",
+            "continuous",
+            "10.01",
+            (("12.78", "31.42", "17.44"), ("14.92", "36.47", "20.31")),
+        ),
+        (
+            "navigazione",
+            "non_continuous",
+            "14",
+            (("6.92", "25.56", "11.58"), ("8.08", "29.63", "13.47")),
+        ),
+        (
+            None,
+            "non_continuous",
+            "14.01",
+            (("12.78", "31.42", "17.44"), ("14.92", "36.47", "20.31")),
+        ),
+    ],
+    ids=["road-9", "rail-24", "navigation-13", "road-24"],
+)
+@pytest.mark.parametrize("level", ["140", "175"])
+def test_the_reduced_diaria(
+    level: str,
+    subsector: str | None,
+    mode: str,
+    hours: str,
+    expected: tuple[tuple[str, ...], ...],
+    night: str,
+    week: str,
+) -> None:
+    """2018 art. 83/A pp. 104-105: "sulla quota giornaliera della retribuzione normale".
+
+    March rates without scatti: (1,597.65 or 1,865.57) x 9/13/24%, plus
+    (1,397.65 or 1,615.57) x 0/40/10%, divided by 30 and rounded once. Art. 20 c. 11,
+    p. 11 names the night rates; 2015 arts. 30 A and 39 pp. 49 and 59 separate
+    frozen travel from the rising reduced diaria. Compilation clause f p. 109
+    retains the full amounts at half time. The reported hours are already net
+    of the night exclusion: "non sono computabili agli effetti della diaria".
+    """
+    event = _trip(
+        hours_away=Decimal(hours),
+        reduced_diaria=mode,
+        overnight=night != "none",
+        company_dormitory=night == "dormitory",
+    )
+    result = _run(
+        event,
+        subsector=subsector,
+        level=level,
+        weekly_hours=WeeklyHours(Decimal(week)),
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+    )
+    money = expected[("140", "175").index(level)][
+        ("none", "overnight", "dormitory").index(night)
+    ]
+    assert amounts(result, "2026-03-regular_evt0") == [Decimal(money)]
+
+
+@pytest.mark.parametrize("week", ["39", "19.5"], ids=["full-time", "half-time"])
+@pytest.mark.parametrize("night", ["none", "overnight", "dormitory"])
+@pytest.mark.parametrize(
+    ("level", "hours", "expected"),
+    [
+        ("140", 10, ("6.99", "25.62", "11.65")),
+        ("140", 13, ("23.29", "41.93", "27.95")),
+        ("175", 10, ("8.08", "29.62", "13.46")),
+        ("175", 13, ("26.93", "48.47", "32.31")),
+    ],
+)
+def test_ordinary_travel_keeps_the_whole_frozen_base(
+    level: str, hours: int, expected: tuple[str, ...], night: str, week: str
+) -> None:
+    """1976 art. 20 pp. 10-11, 2015 art. 30 A p. 49, clause f p. 109.
+
+    Without scatti, (1,397.65 or 1,615.57) / 30 x (15% or 50%, plus 0/40/10%).
+    Part-time workers get it "nella stessa misura dei lavoratori a tempo pieno".
+    """
+    event = _trip(
+        hours_away=Decimal(hours),
+        overnight=night != "none",
+        company_dormitory=night == "dormitory",
+    )
+    result = _run(
+        event,
+        level=level,
+        weekly_hours=WeeklyHours(Decimal(week)),
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+    )
+    assert amounts(result, "2026-03-regular_evt0") == [
+        Decimal(expected[("none", "overnight", "dormitory").index(night)])
+    ]
+
+
+def test_the_reduced_diaria_shares_the_travel_tax_cap_with_the_night() -> None:
+    """Art. 83/A c. 3 p. 104 plus art. 20 c. 11 p. 11: 36.47 in total.
+
+    Art. 51 c. 5 TUIR with one reimbursed expense: 30.99 exempt, 5.48 taxable.
+    """
+    event = TravelAllowanceEvent(
+        _DAY,
+        1,
+        True,
+        "one",
+        hours_away=Decimal(11),
+        overnight=True,
+        reduced_diaria="continuous",
+    )
+    result = _run(event, level="175", subsector="ferrovie")
+    (decision,) = [d for d in result.decisions if d.capability == "travel_allowance"]
+
+    assert decision.inputs["daily_amount"] == Decimal("36.47")
+    assert decision.inputs["exempt_amount"] == Decimal("30.99")
+    assert decision.amount == Decimal("5.48")
+
+
+@pytest.mark.parametrize(
+    ("subsector", "mode", "hours", "amount"),
+    [
+        ("ferrovie", "continuous", "5.99", "0.00"),
+        (None, "continuous", "10", "4.79"),
+        ("navigazione", "non_continuous", "10", "0.00"),
+        ("navigazione", "non_continuous", "10.01", "6.92"),
+        ("anav", "continuous", "15", "0.00"),
+    ],
+    ids=["below-six", "exactly-ten", "split-ten", "split-past-ten", "anav"],
+)
+def test_the_reduced_diaria_at_the_cutoffs(
+    subsector: str | None, mode: str, hours: str, amount: str
+) -> None:
+    """Art. 83/A pp. 104-105: at least six, but strictly past ten when split.
+
+    At parametro 140, 1,597.65 / 30 x 9% = 4.79, x 13% = 6.92. Art. 21/B
+    (CNEL 735, unpaginated) provides a different allowance for ANAV.
+    """
+    result = _run(
+        _trip(hours_away=Decimal(hours), reduced_diaria=mode), subsector=subsector
+    )
 
     assert amounts(result, "2026-03-regular_evt0") == [Decimal(amount)]
