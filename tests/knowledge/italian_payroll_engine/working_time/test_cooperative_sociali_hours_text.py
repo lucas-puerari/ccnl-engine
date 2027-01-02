@@ -20,6 +20,13 @@ over 165 (art. 75, p. 106); the minimo alone is 9.3649.
   26th "in aggiunta alla normale retribuzione": November 2026 has both.
 - Art. 35 (p. 69) leaves the TFR to the law: what is not occasional is in.  The
   27% is "comprensiva di tutti gli effetti sugli altri istituti": out.
+- Art. 54 (p. 91): 12.39 a night "oltre le quattro ore e fino alle otto", 6.20
+  over two hours up to four; for the custody staff who work at night alone, 10%
+  of the "paga oraria lorda" of each hour: ten hours 9.48.
+- Art. 56 (p. 92): 10% "della quota oraria lorda" of each hour of the rotating
+  shift: eight hours 7.58.
+- Art. 57 b (p. 93): 20.00 a night in the structure; art. 58 (p. 93): 1.55 an
+  hour of pronta disponibilita: 12 hours 18.60, five 7.75, two nights 40.00.
 """
 
 from __future__ import annotations
@@ -43,8 +50,13 @@ from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
     HolidayWorkKind,
+    NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+    StandbyEvent,
+    StandbyKind,
     WorkEvent,
 )
 from italian_payroll_engine.inputs import (
@@ -234,3 +246,29 @@ def test_the_supplementary_hours_are_out_of_the_tfr() -> None:
 
     assert tfr_quota(_run(part_time=True)) == Decimal("56.85")
     assert tfr_quota(_run(event, part_time=True)) == Decimal("56.25")
+
+
+@pytest.mark.parametrize(
+    ("event", "pay"),
+    [
+        (NightShiftEvent(_DAY, shifts=3, service="oltre_4_ore"), "37.17"),
+        (NightShiftEvent(_DAY, shifts=2, service="da_2_a_4_ore"), "12.40"),
+        (NightShiftEvent(_DAY, hours=_TEN, service="custodia_notturna"), "9.48"),
+        (ShiftWorkEvent(_DAY, hours=_EIGHT, kind=ShiftKind.NIGHT), "7.58"),
+        (StandbyEvent(_DAY, StandbyKind.HOURS, Decimal(12)), "18.60"),
+        (StandbyEvent(_DAY, StandbyKind.HOURS, Decimal(5)), "7.75"),
+        (StandbyEvent(_DAY, StandbyKind.NIGHT, Decimal(2)), "40.00"),
+    ],
+    ids=[
+        "long-nights",
+        "short-nights",
+        "custody",
+        "rotating-shift",
+        "on-call-12-hours",
+        "on-call-5-hours",
+        "nights-in-the-structure",
+    ],
+)
+def test_the_night_the_shift_and_the_standby(event: WorkEvent, pay: str) -> None:
+    """Flat amounts of arts. 54, 57 and 58, shares of the hour of arts. 54 and 56."""
+    assert _paid(event) == Decimal(pay)
