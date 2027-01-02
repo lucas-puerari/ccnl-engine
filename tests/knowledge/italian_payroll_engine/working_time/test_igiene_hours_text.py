@@ -10,10 +10,18 @@ The hour is the monthly over 169 (art. 28 c. 2): 15.060888.
   200.31); 4 hours: night 50% (6, 90.37), festivo 65% (6.6, 99.40), night
   festivo 75% (7, 105.43);
 - art. 19 c. 12: 4 ordinary night hours add the 33% alone (1.32, 19.88);
-- art. 19 c. 7: 7 hours worked on a festive night, 175% (12.25, 184.50);
+- art. 19 c. 7: 7 hours worked on a festive night, 175% (12.25, 184.50), and
+  on a festive day, 150% (10.5, 158.14);
 - art. 32 lett. g, on the base parametrale: 3.65% with the Sunday rest moved
   (92.903085), 2.45% with it (62.359605), a day 1/22 on three shifts and
-  1/26 on four, 10 days: 42.23, 35.73, 28.35 and 23.98.
+  1/26 on four, 10 days: 42.23, 35.73, 28.35 and 23.98;
+- art. 25 c. 6 (p. 89): 8 hours on the weekly rest, given back within three
+  days, add the 65% alone (5.2, 78.32);
+- art. 32 lett. c (p. 102): 7.00 for an ordinary Sunday, however long;
+- art. 20 cc. 1, 3, 4 and 6 (pp. 82-83) and art. 27 (pp. 91-92): a holiday on a
+  Sunday, and Easter, add 1/26 of the global pay without the 50.00 of the
+  integrative allowance: C1 hired in 2014, (2148.77 + 69.73 + 10.33) / 26 =
+  85.72.  4 October is a holiday by law from 2026.
 """
 
 from __future__ import annotations
@@ -33,6 +41,7 @@ from italian_payroll_engine.events import (
     ShiftWorkEvent,
     WorkEvent,
 )
+from tests.knowledge.italian_payroll_engine.igiene_cases import items, payslip
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
@@ -95,11 +104,15 @@ def test_night_and_festive_overtime(kind: OvertimeKind, amount: str) -> None:
             ),
             "184.50",
         ),
+        (
+            HolidayWorkEvent(_DAY, hours=Decimal(7), kind=HolidayWorkKind.HOLIDAY),
+            "158.14",
+        ),
     ],
-    ids=["ordinary_night", "festive_night"],
+    ids=["ordinary_night", "festive_night", "festive_day"],
 )
 def test_night_work_within_the_normal_hours(event: WorkEvent, amount: str) -> None:
-    """Art. 19 c. 7 and c. 12: 33% on an ordinary night, 175% on a festive one."""
+    """Art. 19 cc. 7 and 12: 33% at night, 175% on a festive one, 150% by day."""
     assert _added(event) == Decimal(amount)
 
 
@@ -117,3 +130,32 @@ def test_ten_days_of_rotating_shifts(service: str, amount: str) -> None:
     """Art. 32 lett. g cc. 1-3: the share of the base for each day of shift."""
     event = ShiftWorkEvent(_DAY, kind=ShiftKind.DAY, shifts=10, service=service)
     assert _added(event) == Decimal(amount)
+
+
+def test_work_on_the_weekly_rest_given_back() -> None:
+    """Art. 25 c. 6: "la maggiorazione di lavoro straordinario festivo"."""
+    event = HolidayWorkEvent(_DAY, hours=Decimal(8), kind=HolidayWorkKind.REST_DAY)
+    assert _added(event) == Decimal("78.32")
+
+
+@pytest.mark.parametrize("hours", [4, 7])
+def test_an_ordinary_sunday(hours: int) -> None:
+    """Art. 32 lett. c: 7.00 for the day, whatever the hours."""
+    event = HolidayWorkEvent(
+        date(2026, 3, 15),
+        hours=Decimal(hours),
+        kind=HolidayWorkKind.SUNDAY,
+        shifts=1,
+    )
+    assert _added(event) == Decimal("7.00")
+
+
+@pytest.mark.parametrize(
+    ("month", "amount"),
+    [(3, None), (4, "85.72"), (10, "85.72"), (11, "85.72")],
+    ids=["none", "easter", "fourth_october", "all_saints"],
+)
+def test_a_holiday_on_a_sunday(month: int, amount: str | None) -> None:
+    """Art. 20 cc. 3, 4 and 6: a day of global pay without the 50.00."""
+    paid = items(payslip(month)).get("sunday_holiday")
+    assert paid == (None if amount is None else Decimal(amount))

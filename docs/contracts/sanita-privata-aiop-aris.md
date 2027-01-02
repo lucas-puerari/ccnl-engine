@@ -1,15 +1,12 @@
 # CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 146.397 |
 |---|---|
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 214 su 214 |
-| **Ultimo controllo** | 24 dicembre 2026 |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
+| **Clausole con risposta** | 217 su 217 |
+| **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
 
@@ -107,13 +104,13 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Scatti di anzianità (17 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Scatti di anzianità | Art. 56 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Inquadramento e apprendistato: 38 clausole, 38 calcolate"
+??? note "Inquadramento e apprendistato: 39 clausole, 39 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 23 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato | Art. 23(13) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato (2 clausole) | Art. 23(14) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Apprendistato | Art. 23(9) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Apprendistato (2 clausole) | Art. 23(9) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato | Artt. 23 e 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Allegato 6 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Art. 46 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
@@ -158,7 +155,7 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Domeniche e festività | Art. 31 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non cambia la busta paga |
     | Domeniche e festività (2 clausole) | Art. 61(b) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 22 clausole, 21 calcolate"
+??? note "Ferie, permessi e congedi: 23 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 34(7) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
@@ -169,7 +166,7 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Permessi retribuiti (6 clausole) | Art. 34(1) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Permessi retribuiti | Art. 34(4) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Permessi retribuiti | Art. 34(6) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Permessi retribuiti | Art. 34(8) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 34(8) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Permessi retribuiti | Art. 37 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non cambia la busta paga |
     | Permessi retribuiti | Art. 45 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Permessi retribuiti | Art. 61 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
@@ -221,14 +218,14 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Trattenuta per assenza | Art. 58 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Trattenute sindacali | Art. 80 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 9 clausole, 7 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità in caso di morte | Art. 75 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Indennizzo per cessazione anticipata | Allegato 5 art. 29 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non cambia la busta paga |
     | Preavviso | Allegato 5 art. 23 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non cambia la busta paga |
     | Preavviso | Art. 23(15) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Preavviso (2 clausole) | Art. 72 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Preavviso (3 clausole) | Art. 72 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 73 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
@@ -241,13 +238,13 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
         | 0 | 9 | 85% del livello finale |
         | 9 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli B, C, D, B2, B3, C1"
+    ??? note "Per i livelli B, C, B2, B3, C1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli B, C, D, D2, D4"
+    ??? note "Per i livelli D, D2, D4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |

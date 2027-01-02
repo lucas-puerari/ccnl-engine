@@ -89,6 +89,12 @@ class PriorYearTaxFacts:
             proporzione alle giornate di effettiva prestazione" of that year
             leaves them out (Turismo art. 13 c. 5).  ``None`` when not
             stated: such an element names the missing fact.
+        unprotected_absence_months: Months of the year before with at most 15 days
+            of work for an absence the CCNL does not protect, 0 to 12: an element
+            paid by the months worked leaves them out (Telecomunicazioni art. 56
+            c. 3, which protects the permits of L. 104/1992, the maternity leave,
+            the permits of art. 7 D.Lgs. 119/2011 and the pregnancy at risk).
+            ``None`` when not stated: every month counts, with a notice.
 
     Raises:
         InvalidInputError: When ``employment_income`` is not a finite,
@@ -96,8 +102,8 @@ class PriorYearTaxFacts:
             ``shortfall_deferral`` is not a request, two foreign taxes
             name the same State, ``net_income_biennio`` is not two
             non-negative amounts, ``special_supplement_requested`` is not
-            a bool, or ``arrears_unused_deductions``, ``pay_above_ccnl`` or
-            ``unpaid_absence_days`` is negative.
+            a bool, or ``arrears_unused_deductions``, ``pay_above_ccnl``,
+            ``unpaid_absence_days`` or ``unprotected_absence_months`` is negative.
     """
 
     employment_income: Decimal | None = None
@@ -109,6 +115,7 @@ class PriorYearTaxFacts:
     arrears_unused_deductions: Decimal | None = None
     pay_above_ccnl: Decimal | None = None
     unpaid_absence_days: int | None = None
+    unprotected_absence_months: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         owner = "PriorYearTaxFacts"
@@ -118,6 +125,14 @@ class PriorYearTaxFacts:
             feature=_FEATURE,
             minimum=0,
             maximum=366,
+            optional=True,
+        )
+        require_int(
+            self.unprotected_absence_months,
+            f"{owner}.unprotected_absence_months",
+            feature=_FEATURE,
+            minimum=0,
+            maximum=12,
             optional=True,
         )
         for name in ("arrears_unused_deductions", "pay_above_ccnl"):

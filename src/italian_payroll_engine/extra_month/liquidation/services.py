@@ -22,6 +22,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
@@ -51,6 +52,7 @@ from italian_payroll_engine.extra_month.liquidation.weight.rules import (
 from italian_payroll_engine.extra_month.monthly.services import run_ratei
 from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
+    with_maternity,
     with_recorded,
 )
 from italian_payroll_engine.extra_month.qualification.services import (
@@ -72,6 +74,7 @@ from italian_payroll_engine.run.models import (
     RunKind,
     run_identifier,
 )
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 
 if TYPE_CHECKING:
     from datetime import date
@@ -124,7 +127,8 @@ def run_settlements(
     stated, unstated = window_days(windows)
     non_accruing = run_non_accruing_days(request, ccnl) | stated
     clause = ccnl.parameters.parental_leave_accrual
-    own = with_recorded(kind_non_accruing(clause, request.events), windows)
+    lost = kind_non_accruing(clause, request.events)
+    own = with_recorded(with_maternity(lost, ccnl, request.events), windows)
     rule = worker_accrual_rule(
         ccnl,
         request.level_code,
@@ -151,7 +155,13 @@ def run_settlements(
     accruals = weighted_settlements(due, request, days, share)
     reduced_clause = ccnl.parameters.thirteenth_reduced_pay
     if reduced_clause is not None and reduced_clause.enabled:
-        shares = reduced_shares(ccnl, request.events, request.level_code)
+        shares = reduced_shares(
+            ccnl,
+            request.events,
+            request.level_code,
+            worker=worker_facts(request, load_national_holidays()),
+            recorded=state.accrual.sickness_episodes,
+        )
         accruals = tuple(
             with_reduced_pay(
                 accrual,

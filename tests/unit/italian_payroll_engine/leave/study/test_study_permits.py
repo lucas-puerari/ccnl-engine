@@ -70,12 +70,14 @@ def _run(*events: object, employment: Employment = _EMPLOYMENT) -> PeriodResult:
     return result
 
 
-def _ctx(ccnl: object, ratio: Decimal | None = None) -> SimpleNamespace:
+def _ctx(
+    ccnl: object, ratio: Decimal | None = None, *, vertical: bool = False
+) -> SimpleNamespace:
     return SimpleNamespace(
         hourly=SimpleNamespace(
             ccnl=ccnl, ruleset="ccnl/x", version="7", rule_of=lambda p: f"ccnl/x:{p}"
         ),
-        leave=SimpleNamespace(part_time_ratio=ratio),
+        leave=SimpleNamespace(part_time_ratio=ratio, vertical=vertical),
     )
 
 
@@ -133,6 +135,45 @@ def test_an_allowance_not_in_proportion_stays_whole() -> None:
     assert allowance.hours_for(Decimal("0.5")) == 20
     assert allowance.hours_for(None) == 40
     assert flat.hours_for(Decimal("0.5")) == 40
+
+
+def _whole_days(hours: int, *, vertical: bool) -> None:
+    """Ask for the exam hours at half time, of a CCNL that grants days of work."""
+    ccnl = load_ccnl("telecomunicazioni-asstel")
+    event = StudyPermitEvent(_DAY, _EXAM, Decimal(hours))
+    _handle_study_permit(
+        event,
+        _ctx(ccnl, Decimal("0.5"), vertical=vertical),  # type: ignore[arg-type]
+    )
+
+
+def test_days_of_work_stay_whole_in_a_vertical_part_time() -> None:
+    """Two days are 16 hours for who works whole days, 8 for who works half ones."""
+    _whole_days(16, vertical=True)
+    _whole_days(8, vertical=False)
+    with pytest.raises(InvalidInputError, match="9 hours"):
+        _whole_days(9, vertical=False)
+
+
+def test_a_part_time_is_horizontal_unless_stated() -> None:
+    """Two days of work granted whole count half hours when nothing else is said."""
+    rules = load_ccnl("telecomunicazioni-asstel").work_rules
+    assert rules is not None
+    assert rules.study_permits is not None
+    allowance = rules.study_permits.exam_preparation
+    assert allowance is not None
+    assert allowance.vertical_whole
+    assert allowance.hours_for(Decimal("0.5")) == 8
+
+
+def test_hours_in_proportion_are_so_in_a_vertical_part_time() -> None:
+    """A clause of hours counts the hours, whatever the days."""
+    rules = load_ccnl("commercio-confcommercio").work_rules
+    assert rules is not None
+    assert rules.study_permits is not None
+    allowance = rules.study_permits.exam_preparation
+    assert allowance is not None
+    assert allowance.hours_for(Decimal("0.5"), vertical=True) == 20
 
 
 def test_an_allowance_requires_exactly_one_limit() -> None:

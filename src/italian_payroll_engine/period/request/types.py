@@ -77,6 +77,12 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("shift_premium_average", request.shift_premium_average, Decimal, True),
         ("supplementary_average", request.supplementary_average, Decimal, True),
         (
+            "prior_year_work_allowances",
+            request.prior_year_work_allowances,
+            Decimal,
+            True,
+        ),
+        (
             "thirteenth_presence_average",
             request.thirteenth_presence_average,
             Decimal,
@@ -87,6 +93,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("thirteenth_shift_months", request.thirteenth_shift_months, int, True),
         ("thirteenth_reduced_ratei", request.thirteenth_reduced_ratei, Decimal, True),
         ("fourteenth_shift_months", request.fourteenth_shift_months, int, True),
+        ("ferie_shift_share", request.ferie_shift_share, Decimal, True),
         ("piecework_hourly_average", request.piecework_hourly_average, Decimal, True),
         ("full_time_weekly_hours", request.full_time_weekly_hours, WeeklyHours, True),
         ("work_pattern", request.work_pattern, WorkPattern, True),

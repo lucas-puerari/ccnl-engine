@@ -51,7 +51,10 @@ __all__ = [
     "SHIFT_AVERAGE",
     "extra_month_average",
     "extra_month_shift_pay",
+    "ferie_average",
+    "ferie_by_twelfths",
     "monthly_average",
+    "notice_average",
     "shift_months",
     "with_days_off",
 ]
@@ -127,6 +130,49 @@ def monthly_average(
     if clause is None:
         return _ZERO
     return _share(chain, clause, clause.rates, request.held_roles)
+
+
+def ferie_average(
+    chain: MonthlyPayChain, ccnl: CCNL, request: PeriodCalculationRequest
+) -> Decimal:
+    """Return the monthly average premium of the ferie, taken or left.
+
+    Returns:
+        :func:`monthly_average`, or for a clause with ``ferie_rates`` the part of
+        their share the caller states, the whole when it states none; unrounded.
+    """
+    clause = _clause(ccnl, request)
+    if clause is None or not clause.ferie_rates:
+        return monthly_average(chain, ccnl, request)
+    whole = _share(chain, clause, clause.ferie_rates, request.held_roles)
+    stated = request.ferie_shift_share
+    return whole if stated is None else whole * stated
+
+
+def ferie_by_twelfths(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Return whether the ferie of the worker hold a premium by twelfths.
+
+    Returns:
+        ``True`` for a role of the ``ferie_rates`` of the clause.
+    """
+    clause = _clause(ccnl, request)
+    return clause is not None and not request.held_roles.isdisjoint(clause.ferie_rates)
+
+
+def notice_average(
+    chain: MonthlyPayChain, ccnl: CCNL, request: PeriodCalculationRequest
+) -> Decimal:
+    """Return the monthly average premium of the notice indemnity.
+
+    Returns:
+        The higher of :func:`monthly_average` and of the whole share of the
+        ferie, for a premium the CCNL counts in them; unrounded.
+    """
+    clause = _clause(ccnl, request)
+    if clause is None:
+        return _ZERO
+    leave = _share(chain, clause, clause.ferie_rates, request.held_roles)
+    return max(leave, monthly_average(chain, ccnl, request))
 
 
 def shift_months(request: PeriodCalculationRequest, kind: str) -> int | None:
@@ -270,10 +316,12 @@ def with_days_off(
 
     Returns:
         ``chain`` paying the monthly average over the ferie divisor of the CCNL
-        for each day of ferie taken and each holiday not worked.
+        for each day of ferie taken, with the average of the ferie, and for each
+        holiday not worked.
     """
     average = monthly_average(month, ccnl, request)
-    if not average:
+    leave = ferie_average(month, ccnl, request)
+    if not average and not leave:
         return chain
     ferie = tuple(
         event
@@ -281,6 +329,6 @@ def with_days_off(
         if isinstance(event, LeaveTakenEvent) and event.bucket is LeaveBucket.FERIE
     )
     off = Decimal(_holidays_off(request, holidays, competence))
-    return _with_average(
-        chain, day_off_pay(ccnl, request, competence, average, ferie, off)
-    )
+    paid = day_off_pay(ccnl, request, competence, leave, ferie)
+    paid += day_off_pay(ccnl, request, competence, average, (), off)
+    return _with_average(chain, paid)

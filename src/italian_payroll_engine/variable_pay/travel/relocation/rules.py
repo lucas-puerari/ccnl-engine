@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.relocation.models import (
         RelocationMonths,
+        RelocationSettlement,
         RelocationShare,
     )
 
@@ -45,7 +46,8 @@ def relocated(
     un giorno per ogni figlio a carico" with a family; none for the family.
     A CCNL that pays a share of the monthly pay (:class:`RelocationShare`)
     sets the diaria of its first days; one that pays months of pay
-    (:class:`RelocationMonths`) pays them as one day.
+    (:class:`RelocationMonths`) pays them as one day, and so does one that pays
+    a fixed amount once (:class:`RelocationSettlement`).
 
     Returns:
         ``event`` with the clause's days and no family when it is a transfer
@@ -54,12 +56,14 @@ def relocated(
     """
     if not event.relocation or terms is None or terms.hourly is None:
         return _trip(event, terms)
-    rules = terms.resolved(event.event_date)
+    rules = terms.resolved(event.event_date, transfer=event.daily_amount is None)
     share = None if rules is None else rules.relocation_share
     if share is not None:
         return _shared(event, terms, share)
     if rules is not None and rules.relocation_months and event.daily_amount is None:
         return _months_paid(event, rules.relocation_months, terms)
+    if rules is not None and rules.relocation_settlement and event.daily_amount is None:
+        return _settled(event, rules.relocation_settlement, terms)
     clause = None if rules is None else rules.relocation_days
     if clause is None or terms.hourly.level_code not in clause.levels:
         return event
@@ -154,6 +158,23 @@ def _of_scope(
             remediation="State TravelAllowanceEvent.relocation_scope.",
         )
     return clause.by_scope[event.relocation_scope]
+
+
+def _settled(
+    event: TravelAllowanceEvent, clause: RelocationSettlement, terms: TravelTerms
+) -> TravelAllowanceEvent:
+    """Return the transfer as one day worth the fixed amount of the clause.
+
+    Returns:
+        ``event`` with the amount of a worker with or without a family.
+    """
+    family = event.dependants + event.dependent_children
+    series = clause.family if family else clause.alone
+    with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+        amount = series.value_at(event.event_date)
+    return replace(
+        event, days=1, daily_amount=amount, dependants=0, dependent_children=0
+    )
 
 
 def _trip(

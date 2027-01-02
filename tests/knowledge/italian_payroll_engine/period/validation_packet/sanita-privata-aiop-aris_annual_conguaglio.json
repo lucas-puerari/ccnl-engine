@@ -1,0 +1,144 @@
+{
+  "_description": "sanita-privata-aiop-aris level C, 2026: ordinary pay of December at the end of a whole year; synthetic worker and employer.",
+  "artifact": {
+    "id": "engine-provisional/sanita-privata-aiop-aris/annual_conguaglio",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Snapshot computed by italian-payroll-engine with synthetic inputs; awaiting payroll provider output.",
+    "obtained_on": "2027-01-02",
+    "independence": "None: engine output. The pay and the contributions are those of March, proved there by the hand worksheet; the tax closes the year, 0.07 below that of March. The year before it is engine output only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "annual_conguaglio",
+    "ccnl_id": "sanita-privata-aiop-aris",
+    "level_code": "C",
+    "year": 2026,
+    "month": 12,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 36,
+    "full_time_weekly_hours": 36,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 11,
+    "seniority_as_of": "2026-12-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1803.61",
+      "perimeter": "Paga base (tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "gross",
+      "value": "1803.61",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employee_contributions",
+      "value": "176.01",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "552.26",
+      "perimeter": "INPS contributions due by the employer for the run, and INAIL at a synthetic 5 per mille",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tax",
+      "value": "73.95",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "net",
+      "value": "1553.65",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "124.58",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "2480.45",
+      "perimeter": "Gross pay, employer contributions, INAIL, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "limits": [
+    {
+      "limit": "The run is paid after the thirteenth of 16 December and holds the balance of the year's tax, 0.07 in favour of the worker.",
+      "text_evidence": "CCNL of 8 October 2020, art. 66 p. 96: 'da corrispondersi alla data del 16 dicembre di ogni anno'."
+    },
+    {
+      "limit": "The incentive premium of July is not in the year. None is due to a worker hired on 1 January, absent for the first half of the premium year; the inputs of a packet cannot state the days of presence of any other worker.",
+      "text_evidence": "CCNL of 8 October 2020, art. 65 p. 95: 'effettua almeno 258 giorni di presenza' from 1 July to 30 June, less 15.00 for each missing day."
+    },
+    {
+      "limit": "The amounts are those of a worker with no role that carries an allowance. The inputs of a packet cannot state the roles, so the engine keeps its warning that they are missing.",
+      "text_evidence": "CCNL of 8 October 2020, arts. 61-64, pp. 90-95: allowances by service, shift, function and qualification; art. 63 p. 93 adds 516.45 a year to some health qualifications of position C and 428.66 to a nurse in D."
+    },
+    {
+      "limit": "The INPS rates are those of the tertiary sector: no INPS table read names private hospitals.",
+      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. The row 'Ospedali e case di cura (con CUAF)' of another payroll program has the same totals, 9.19% and 28.98%, without CIGS and FIS."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2027-01-02",
+    "owner": "maintainer",
+    "review_by": "2027-07-03",
+    "rewritten_because": "The agreement data now pay the thirteenth on 16 December (art. 66 p. 96), before the pay of the month: 0.07 of tax moves between the two runs, with equal totals."
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled"
+  }
+}

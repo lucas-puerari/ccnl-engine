@@ -13,6 +13,9 @@ By hand, level C1 in 2026, base 2148.77, each item rounded to the cent:
 - hired on 16 June, 15 days of it, seven twelfths: 1253.45 + 6.03 = 1259.48;
 - hired on 17 June, 14 days, six twelfths: 1074.39 + 5.17 = 1079.56;
 - 14th: 2148.77.
+
+Both months also hold the 14 shares of the quadri allowance (135.00, p. 63) and
+of the ad personam of 9 December 2025 (153.32 at Q and 71.60 at A1, p. 69).
 """
 
 from __future__ import annotations
@@ -44,6 +47,7 @@ _LEVELS = [
     *("D2", "D2s", "D1", "D1s", "C2", "C2s", "C1", "C1s"),
     *("B2", "B2s", "B1", "B1s", "A2", "A2s", "A1", "Q"),
 ]
+_FOR_FOURTEEN_MONTHS = {"Q": Decimal("288.32"), "A1": Decimal("71.60")}
 _THIRTEENTH = PayrollRun.thirteenth(2026, 12)
 _FOURTEENTH = PayrollRun.fourteenth(2026, 7)
 
@@ -84,16 +88,17 @@ def _base(level: str, on: date) -> Decimal:
 @pytest.mark.census("igiene-ambientale-utilitalia")
 def test_the_thirteenth_has_the_edr_and_not_the_integrativa(level: str) -> None:
     """Every level: the base of December and 10.33."""
-    assert _extra(level, _THIRTEENTH) == _base(level, date(2026, 12, 1)) + Decimal(
-        "10.33"
-    )
+    more = Decimal("10.33") + _FOR_FOURTEEN_MONTHS.get(level, 0)
+    assert _extra(level, _THIRTEENTH) == _base(level, date(2026, 12, 1)) + more
 
 
 @pytest.mark.parametrize("level", _LEVELS)
 @pytest.mark.census("igiene-ambientale-utilitalia")
 def test_the_fourteenth_has_neither(level: str) -> None:
     """Every level: the base of July alone."""
-    assert _extra(level, _FOURTEENTH) == _base(level, date(2026, 7, 1))
+    assert _extra(level, _FOURTEENTH) == (
+        _base(level, date(2026, 7, 1)) + _FOR_FOURTEEN_MONTHS.get(level, 0)
+    )
 
 
 @pytest.mark.parametrize(

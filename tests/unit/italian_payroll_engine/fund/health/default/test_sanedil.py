@@ -43,13 +43,27 @@ def _amount() -> FundAmount:
 
 
 def test_a_fund_paid_by_default_is_no_choice() -> None:
-    """A fund paid by default has no element nor group."""
+    """A fund paid by default has no group and no element held by another."""
     with pytest.raises(ValidationError, match="paid by default"):
         _fund(default_paid=True, group="g")
     with pytest.raises(ValidationError, match="paid by default"):
-        _fund(default_paid=True, alternative=_amount())
-    with pytest.raises(ValidationError, match="paid by default"):
         _fund(default_paid=True, alternative_in="other")
+
+
+@pytest.mark.parametrize("term", ["group", "alternative_in", "alternative"])
+def test_a_fund_on_statement_is_no_choice(term: str) -> None:
+    """Nothing is owed in the place of a fund only the employer can name."""
+    value = _amount() if term == "alternative" else "other"
+    with pytest.raises(ValidationError, match="on_statement has no alternative"):
+        _fund(on_statement=True, **{term: value})
+
+
+def test_a_fund_paid_by_default_may_owe_an_element() -> None:
+    """Farmacie art. 49: kept when the employer states funds without it."""
+    fund = _fund(default_paid=True, alternative=_amount())
+
+    assert by_default((fund,), None) == (fund,)
+    assert by_default((fund,), frozenset()) == (fund,)
 
 
 def test_the_funds_by_default() -> None:

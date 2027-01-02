@@ -18,9 +18,9 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.fund.health.alternative.rules import (
-    a_choice,
     element_holder,
     one_per_group,
+    paid_codes,
 )
 from italian_payroll_engine.fund.health.coverage.rules import covers_worker
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -106,7 +106,7 @@ def _owed(
     Returns:
         The unpaid funds, or the paid one holding their element.
     """
-    paid = stated | frozenset(f.code for f in funds if not a_choice(f))
+    paid = paid_codes(funds, stated)
     held = (element_holder(f, funds, paid) for f in funds if f.code not in paid)
     return tuple(f for f in held if f is not None and f.alternative_in_pay)
 

@@ -55,6 +55,27 @@
       "remediation": "The rule is derived: another model still has to read arts. 52 and 53, pp. 83-84. The sub-sectors chimica, vetro and ceramica have the days of a five-day week only."
     },
     {
+      "id": "apprenticeship_concia_clerk_levels",
+      "institute": "apprenticeship",
+      "variant": "concia_clerk_levels",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 68 punto 3 lett. d)"
+      },
+      "discriminant": "concia_clerk_levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[chimica-3-1319.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[concia-3s-1359.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[concia-4-1398.04]"
+      ],
+      "remediation": "The administrative track, named by the caller, is refused below the level 3 super in the tanneries. Another model still has to read p. 92."
+    },
+    {
       "id": "apprenticeship_confirmed_net_cap",
       "institute": "apprenticeship",
       "variant": "confirmed_net_cap",
@@ -330,7 +351,6 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-impiegato-15-None]",
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-operaio-15-417.59]",
         "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[ceramica-operaio-16-436.62]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 64, p. 86."
@@ -382,6 +402,38 @@
       "remediation": "The rule is derived: another model still has to read art. 65, pp. 86-87. In the ceramica the caller states MaternityLeaveEvent.long_absence_after_birth; what earlier runs topped up is not taken back."
     },
     {
+      "id": "night_work_ceramica_in_retribuzione_di_fatto",
+      "institute": "night_work",
+      "variant": "ceramica_in_retribuzione_di_fatto",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 33, 43"
+      },
+      "discriminant": "ceramica_in_retribuzione_di_fatto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ceramica_has_the_night_in_its_pay"
+      ],
+      "remediation": "The role lavoro_notturno: 30% in the thirteenth, the ferie and the sickness. Another model still has to read pp. 73 and 78."
+    },
+    {
+      "id": "night_work_ceramica_nights_in_rotation",
+      "institute": "night_work",
+      "variant": "ceramica_nights_in_rotation",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 33, 43"
+      },
+      "discriminant": "ceramica_nights_in_rotation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open: the 10% of the nights in a shift in rotation is in the retribuzione di fatto too, and no role counts it, the cycle being nowhere in the text. On three shifts, a night week in three, level D: 10% x 1,680.80 / 3 = 56.03 in the thirteenth and about 52 in the ferie, some 108 euro a year."
+    },
+    {
       "id": "night_work_ordinary_hours",
       "institute": "night_work",
       "variant": "ordinary_hours",
@@ -400,6 +452,32 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[occhialeria-23.99]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 43, pp. 77-78, on the night supplement."
+    },
+    {
+      "id": "night_work_premium_in_ferie_and_thirteenth",
+      "institute": "night_work",
+      "variant": "premium_in_ferie_and_thirteenth",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 43"
+      },
+      "discriminant": "premium_in_ferie_and_thirteenth",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno-0.5-59.17]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno-1-118.34]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_night_percentage[lavoro_notturno_a_squadre-1-123.35]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_left_at_the_end_hold_it_too",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_months_not_stated_are_asked",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_night_percentage_is_not_in_a_sickness",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-0-0.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-12-529.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno-6-264.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_thirteenth_holds_the_night_percentage[lavoro_notturno_a_squadre-12-552.42]"
+      ],
+      "remediation": "The role lavoro_notturno (33%) or lavoro_notturno_a_squadre (34.3965%), by twelfths: about 1,020 euro a year at level 3 for a year at night. The caller states the months (PeriodFacts.thirteenth_shift_months, PeriodFacts.ferie_shift_share). Another model still has to read p. 77."
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -437,7 +515,48 @@
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
       ],
-      "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days is our reading."
+      "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days and their pay at the deadline with 13 twelfths, as the 16 hours, are our readings."
+    },
+    {
+      "id": "paid_leave_marriage_eighty_hours",
+      "institute": "paid_leave",
+      "variant": "marriage_eighty_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 64"
+      },
+      "discriminant": "marriage_eighty_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_an_apprentice_clerk_has_eighty_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_hours_beyond_eighty_fall_in_the_last_month[10-beyond1]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_hours_beyond_eighty_fall_in_the_last_month[9-beyond0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first0-71.72]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first1-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first2-None]"
+      ],
+      "remediation": "The hours beyond 80 are not paid. Another model still has to read p. 86."
+    },
+    {
+      "id": "paid_leave_marriage_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_in_probation",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 64"
+      },
+      "discriminant": "marriage_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[clerk]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[unstated]"
+      ],
+      "remediation": "Art. 64 excludes workers in stated probation only in Area Tessile/Moda. At level 3 in March 2026 the full 13 payable days cost 775.52; an eligible operaio keeps 417.59 from INPS. Area Chimica/Ceramica has no probation condition."
     },
     {
       "id": "paid_leave_sixteen_hours",
@@ -474,7 +593,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
       ],
-      "remediation": "The rule is derived: another model still has to read arts. 49 and 50, pp. 81-83."
+      "remediation": "The rule is derived: another model still has to read arts. 33, 49 and 50, pp. 74 and 81-83. At the deadline the textile hour has 13 twelfths of the pay (retribuzione globale di fatto); at the end of the employment the plain hour, no clause naming its pay."
     },
     {
       "id": "part_time_supplementary_and_changes",
@@ -579,6 +698,9 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[0-0.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[0.5-1.88]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_night_average_text.py::test_the_ferie_hold_the_team_percentage_by_twelfths[1-3.77]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_a_holiday_on_a_saturday_holds_the_team_percentage",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-day-15.06]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-night-493.41]",
@@ -606,9 +728,28 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_certified_disability_retention"
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_certified_disability_retention",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_ceramic_clerks_have_the_ninety_days[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_ceramic_clerks_have_the_ninety_days[quadro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_indemnity_goes_on_while_the_job_is_kept",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-vetro]"
       ],
-      "remediation": "Compare with Art. 97 at the next renewal."
+      "remediation": "Arts. 97 and 98: 90 more days for a disability certified under L. 68/1999, in every sector: 455 in the Area Tessile/Moda, 364 or 455 (five years of service) in the chimica, the vetro, the concia and the ceramica. Another model still has to read p. 119."
     },
     {
       "id": "sickness_clerical_tiers",
@@ -766,15 +907,43 @@
         "section": "Arts. 49, 111, 115"
       },
       "discriminant": "saturday_chimica_ceramica",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sunday_holidays",
-      "calculation": "sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.chimica.sunday_holidays",
+      "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-74.99-62.37]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-76.28-63.44]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-76.28-63.44]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_sunday_holiday_is_still_paid_in_every_sector[ceramica-1680.80-155.45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_sunday_holiday_is_still_paid_in_every_sector[chimica-1716.46-158.75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-1621.73-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-1621.73-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[concia-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[concia-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_textile_area_keeps_the_saturday[impiegato-59.66]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_textile_area_keeps_the_saturday[operaio-71.72]"
       ],
-      "remediation": "DECLARED READING, worker-favourable, by maintainer decision of 2026-12-07: a holiday on a Saturday is paid in the chimica, vetro, concia and ceramica too. Arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and art. 49 is silent on the Saturday for the Area Chimica/Ceramica (pp. 81-82): the stricter reading would give nothing. To review if the parties or a court say otherwise."
+      "remediation": "A holiday on a Saturday is paid in the Area Tessile/Moda alone: arts. 111 and 115 stand under its headings (pp. 126, 131) and art. 49 (pp. 81-82) is silent on the Saturday for the chimica, the vetro, the concia and the ceramica. This replaces the reading of 2026-12-07. Open to review: the measure of a holiday on a Sunday there is that of arts. 111 and 115, a declared reading."
+    },
+    {
+      "id": "sunday_work_ceramica",
+      "institute": "sunday_work",
+      "variant": "ceramica",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 43, Settore Ceramica, points 6-8"
+      },
+      "discriminant": "ceramica",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_asks_whether_the_worker_is_on_shifts",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_depends_on_the_shifts[False-26.25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_depends_on_the_shifts[True-7.50]"
+      ],
+      "remediation": "35% for who is not on shifts (the Sunday is a festività, art. 49 p. 82), 10% in a day shift in rotation, 20% at night (HolidayWorkKind.NIGHT_HOLIDAY_SHIFT). The caller states HolidayWorkEvent.in_periodic_shift. Another model still has to read pp. 78 and 82."
     },
     {
       "id": "thirteenth_month_fractions_by_sector",

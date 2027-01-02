@@ -10,6 +10,7 @@ from typing import cast
 import pytest
 
 from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
@@ -75,16 +76,21 @@ def _with_rest_day(day: date) -> PeriodInput:
         ("agreed_diaria_days", Decimal(2)),
         ("shift_premium_average", Decimal("12.50")),
         ("supplementary_average", Decimal("12.50")),
+        ("prior_year_work_allowances", Decimal("12.50")),
         ("thirteenth_presence_average", Decimal("12.50")),
         ("thirteenth_shift_months", 2),
         ("thirteenth_reduced_ratei", Decimal(2)),
         ("fourteenth_shift_months", 2),
+        ("ferie_shift_share", Decimal("0.5")),
         ("service_percentage_pay", Decimal("12.50")),
         ("solidarity_lost_tfr_pay", Decimal("12.50")),
         ("piecework_hourly_average", Decimal("12.50")),
         ("presence_days", 2),
         ("site_presence_days", 2),
         ("allowance_eligible_days", 2),
+        ("qualifying_second_level_paid", Decimal("12.50")),
+        ("qualifying_presence_days", {"ward": Decimal(31)}),
+        ("annual_attendance", AnnualAttendance(worked_days=200, protected_days=5)),
         ("cash_duty_days", ((Decimal(2), Decimal(8)),)),
         ("holidays_as_permit", ("11-04",)),
         ("meal_voucher_count", 2),

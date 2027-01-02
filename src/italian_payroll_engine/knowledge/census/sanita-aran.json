@@ -15,7 +15,8 @@
       "calculation": "additional_services",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[additional-service]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[additional-service]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_additional_services_start_the_day_after_the_signature"
       ],
       "remediation": "Price approved hours at EUR 50 for eligible full-time healthcare professionals; declare any more favourable local amount separately."
     },
@@ -267,11 +268,19 @@
         "section": "Art. 69 c. 4"
       },
       "discriminant": "criminal_reinstatement",
-      "rule": "ccnl/sanita-aran:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#/reinstatement_backpay",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reconstruct the normal pay over the reinstated period without presence or overtime supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[after-indemnity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[judicial-police]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[nurse]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[personal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[radiological-risk]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[full-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[thirteenth-already-settled]"
+      ],
+      "remediation": "PDF p. 83: state ReinstatementBackpayEvent with what was paid in the suspension and any separately settled thirteenth in already_paid. Restore fixed pay including role allowances, differentials and RIA, not shifts, overtime or radiological risk. DECLARED READING: the fixed annual judicial police allowance is restored in ordinary pay. The thirteenth follows 2022-2024 Art. 60 cc. 2-4 (p. 88), excluding twelve-payment allowances."
     },
     {
       "id": "base_salary_criminal_suspension",
@@ -286,11 +295,13 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[health-area]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[health-research]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[full-month]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[two-payable-days]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_suspension_reduces_march_rateo_without_cancelling_it"
       ],
-      "remediation": "PDF p. 81: retain half the tabular plus actual RIA, not DEP; use 26 for certified payable days in a partial month and state any family award separately."
+      "remediation": "PDF p. 82: half of the tabellare and the whole RIA. The differenziali (dep) are left out in the ordinary areas and counted for COLLABORATORE_RICERCA_SANITARIA, whose CCNL calls them increases of the tabellare (art. 4 c. 1, p. 7). Use 26 for certified payable days in a partial month and state any family award separately."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -437,15 +448,15 @@
       "institute": "base_salary",
       "variant": "reduced_hours_divisor_151",
       "source": {
-        "document_id": "ccnl-sanita-2019-2021",
-        "section": "Art. 94-95"
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 18"
       },
       "discriminant": "reduced_hours_divisor_151",
       "rule": "ccnl/sanita-aran:base_salary",
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "PDF p. 138: the 151 divisor depended on the 1999 reduction, replaced by Arts. 27 and 59 of the 2025 signature."
+      "remediation": "PDF p. 43: Art. 27 c. 18 repeals the hours reduction of Art. 27 of the 1999 CCNL, the only ground of the 151 divisor (2022 signature, Art. 47 c. 7, p. 70). It held until 27 October 2025; no public payslip before 2026 is computed."
     },
     {
       "id": "base_salary_reemployment_initial",
@@ -473,9 +484,17 @@
       "discriminant": "research_classification_transition",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Map legacy researcher bands to their assigned function and preserve the collaborator’s pre-2024 acquired band separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3-half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6-half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds]"
+      ],
+      "remediation": "PDF pp. 26-27: for full-time researchers use research_middle for old Ds6, research_junior for Ds3 and no assignment role for Ds. Those remaining part-time hold a Base assignment: use the former band's role only to price the fixed amount pro rata, and state only the pro-rated Base variable award, if any. For the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
     },
     {
       "id": "base_salary_research_profiles",
@@ -496,6 +515,36 @@
       "remediation": "Price both research profiles from Table 2b, independently of the ordinary compartment classification."
     },
     {
+      "id": "base_salary_vacancy_advance_2022_2023",
+      "institute": "base_salary",
+      "variant": "vacancy_advance_2022_2023",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 61 c. 1"
+      },
+      "discriminant": "vacancy_advance_2022_2023",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "PDF p. 89: not in the 2023 pay. The State accounting tables give 0.50% over 13 payments: 7.93 support, 8.38 operators, 8.93 assistants, 9.71 professionals, 13.46 elevata qualificazione for staff hired from 2023; the reclassified keep the amount of the old position. It changes no payslip today: public pay is computed from 2026."
+    },
+    {
+      "id": "bilingual_allowance_research_staff",
+      "institute": "bilingual_allowance",
+      "variant": "research_staff",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 19 c. 1 g"
+      },
+      "discriminant": "research_staff",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "bilingual_allowance",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "PDF p. 29: «il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 [...] e 110» is excluded, so Art. 112 is not due; Art. 14 (p. 25) omits it too."
+    },
+    {
       "id": "bilingual_allowance_special_region",
       "institute": "bilingual_allowance",
       "variant": "special_region",
@@ -510,7 +559,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_regional_bilingual_allowance.py::test_regional_allowance[health]"
       ],
-      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month."
+      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 (350, 300, 240 and 200 a month) were read twice in Annex K, PDF p. 25, an image. For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month. Missing: the regional text of 1 December 2008, for the number of payments."
     },
     {
       "id": "bilingual_allowance_special_region_fallback",
@@ -527,7 +576,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_regional_bilingual_allowance.py::test_regional_allowance[health]"
       ],
-      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month."
+      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 (350, 300, 240 and 200 a month) were read twice in Annex K, PDF p. 25, an image. For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month. Missing: the regional text of 1 December 2008, for the number of payments."
     },
     {
       "id": "biological_rest_radiation_exposed",
@@ -627,9 +676,10 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[full-year]"
       ],
-      "remediation": "Declare arrears after deducting actual sanctions and excluding pay contingent on presence or overtime."
+      "remediation": "State the certified restored span after accounting for actual sanctions. ReinstatementBackpayEvent includes the restored thirteenth under 2022-2024 Art. 60 cc. 2-4, p. 88; include sums separately settled in already_paid. Exclude pay contingent on presence or overtime."
     },
     {
       "id": "disciplinary_suspension_eleven_days_to_six_months",
@@ -727,9 +777,10 @@
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[nurse]"
       ],
-      "remediation": "State actual shifts in qualifying units (Art. 68 c. 2, PDF p. 93) for sanitary."
+      "remediation": "State actual shifts in qualifying units (Art. 68 c. 2, PDF p. 93) for sanitary. Same 5.00 from 1 January 2023 (2022 signature, Art. 107 cc. 2 and 7, pp. 150-151), the prison health service only from 28 October 2025."
     },
     {
       "id": "hazardous_unit_allowance_technical_support",
@@ -744,6 +795,7 @@
       "calculation": "hazardous_unit_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_twenty_days_in_a_unit_of_art_68[ota]"
       ],
       "remediation": "Recheck art. 68 c. 2 (PDF p. 93). The caller states the days of presence as shifts of the service unita_disagiata."
@@ -892,6 +944,26 @@
       "remediation": "Recheck art. 45 c. 7 (PDF p. 68). The caller states the hours as overtime, or as banked, or nothing when a rest was taken instead."
     },
     {
+      "id": "overtime_function_absorption_historical",
+      "institute": "overtime",
+      "variant": "function_absorption_historical",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 32 c. 6"
+      },
+      "discriminant": "function_absorption_historical",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.role_overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[historical]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[last-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[new-signature]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[start]"
+      ],
+      "remediation": "PDF p. 52: high and medium assignments in the Professionisti area absorb ordinary overtime through 27 October 2025, regardless of award value. State the multiplier of a certified standby call-out (Art. 31 c. 7). The dated tariffs are tested directly; historical public payslips are not supported."
+    },
+    {
       "id": "overtime_function_absorption_over_5000",
       "institute": "overtime",
       "variant": "function_absorption_over_5000",
@@ -906,9 +978,34 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[4910-a-year]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[5300-a-year]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures"
       ],
-      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately."
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. See the historical absorption row for dates before 28 October 2025."
+    },
+    {
+      "id": "overtime_hourly_base_without_personal_elements",
+      "institute": "overtime",
+      "variant": "hourly_base_without_personal_elements",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 59 c. 2 b"
+      },
+      "discriminant": "hourly_base_without_personal_elements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.individual_elements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[fine]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[strike-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[strike-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[unpaid-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[unpaid-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
+      ],
+      "remediation": "PDF p. 87 and 2022 signature Art. 47 c. 7 (p. 70): state the differenziale as the element dep, the only one in the overtime and strike base. A RIA of 100.00 leaves 10 hours of a nurse at 165.84. It stays in the unpaid absences, leaves and supplementary hours. Declared reading: the four hours of a fine are of the same base."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -1228,6 +1325,38 @@
       "remediation": "Recheck art. 44 c. 2 (PDF p. 64). The ente pays the pay of art. 59 c. 2 lett. c) with every contribution; the accessory pay tied to the presence is not in it."
     },
     {
+      "id": "parental_leave_radiological_risk_excluded",
+      "institute": "parental_leave",
+      "variant": "radiological_risk_excluded",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 cc. 2-4"
+      },
+      "discriminant": "radiological_risk_excluded",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "calculation": "parental_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_month_of_maternity_is_that_of_a_nurse_without_the_allowance",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[day-29-to-33]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[day-31]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[law-104-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[marriage]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[medical]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[nursing-rests]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[maternity-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[parental-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[parental-first-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[paternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence-half-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence]"
+      ],
+      "remediation": "PDF p. 64: the leave takes 103.29 a month, 19.86 for five days, off a worker with the radiological risk allowance: maternity, paternity, the thirty paid parental and child sickness days, and the leave of the 2022 signature Art. 53 c. 3 (p. 77). Declared reading: the later parental days keep their share of it (82.63 a month at 80%, 30.99 at 30%), since c. 2 cuts there only the pay tied to actual presence and this is a monthly amount for the period of exposure. Permits, rests and marriage leave pay it."
+    },
+    {
       "id": "part_time_fixed_periodic_pay",
       "institute": "part_time",
       "variant": "fixed_periodic_pay",
@@ -1323,12 +1452,14 @@
       "calculation": "patient_care_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[certified-assistant]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[health]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[midwife]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[no-certified-profile]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[oss]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[radiology]"
       ],
-      "remediation": "Recheck tabella 4 (PDF p. 108)."
+      "remediation": "Use Tabella 4 (PDF p. 108) only for the certified profile. For Assistente Infermiere check the adopting DPCM under Art. 17 c. 2 (p. 24): the 2024 rate column is not an eligibility date."
     },
     {
       "id": "performance_bonus_agency_workers",
@@ -1497,7 +1628,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[on-probation]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[position]"
       ],
-      "remediation": "Recheck art. 26 cc. 5-6 (PDF p. 39). 10,000 a year of fixed part; the variable part, up to 20,000 in all, is set by the ente and the caller states it."
+      "remediation": "Recheck art. 26 cc. 5-6 (PDF p. 39). 10,000 a year of fixed part; the variable part, up to 20,000 in all, is set by the ente and the caller states it. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "position_allowance_high_qualification_interim",
@@ -1540,9 +1671,13 @@
       "discriminant": "legacy_assignment_transition",
       "rule": "ccnl/sanita-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Revalue the surviving old assignment by EUR 930, align the fixed part to the new range and keep any positive difference as variable pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[2500]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[3500]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[9000]"
+      ],
+      "remediation": "PDF pp. 55 and 141-142: add 930 a year to the old assignment, state the medium or high role and the excess over its fixed part as assignment_variable, over 13. Below 4,000 the medium has no variable part."
     },
     {
       "id": "position_allowance_legacy_coordination",
@@ -1628,9 +1763,12 @@
       "discriminant": "reorganization_fixed",
       "rule": "ccnl/sanita-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve the previous fixed function minimum on qualifying reorganization through the original expiry if reverted to basic."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[medium]"
+      ],
+      "remediation": "PDF pp. 32-33: after a reorganisation keep stating the role of the revoked assignment, until its natural end if the new one is basic. DECLARED READING: the overtime of the new basic assignment is due, so state its rate (1.15, 1.30 or 1.50). No guarantee for operatori and assistenti (c. 11)."
     },
     {
       "id": "position_allowance_research_assignment_guarantee",
@@ -1643,9 +1781,12 @@
       "discriminant": "research_assignment_guarantee",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Carry forward the protected previous fixed amount when an eligible reassignment lowers the function minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_back_to_junior_keeps_the_middle",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[support]"
+      ],
+      "remediation": "PDF pp. 12-13 and 17: with a lower assignment keep stating the role of the former one, whose fixed part is guaranteed; state the overtime rate of a collaborator back to the basic one. After a negative evaluation the collaborator has the basic one alone (Art. 5 cc. 8-9), the researcher keeps the fixed part (Art. 6 cc. 9-10)."
     },
     {
       "id": "position_allowance_research_collaborator",
@@ -1663,7 +1804,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[support-medium]"
       ],
-      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately."
+      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "position_allowance_researcher",
@@ -1681,7 +1822,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[research-junior]"
       ],
-      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input."
+      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "professional_allowance_childcare_worker",
@@ -2040,9 +2181,11 @@
       "discriminant": "new_appointment",
       "rule": "ccnl/sanita-aran:salary_preservation",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep tabular pay and DEP on the specified new appointment; allocate the excess as a DEP and absorbable personal balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_pay_kept_on_a_new_appointment"
+      ],
+      "remediation": "PDF pp. 34-35: state the differenziale of the new area as dep and the rest as a personal element, not absorbable: only the next differenziale takes it, so lower it then, never at a renewal."
     },
     {
       "id": "salary_preservation_probation_reintegration",
@@ -2156,7 +2299,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_fixed_indennita_of_shifts[shift]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_fixed_indennita_of_shifts[shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_elevated_qualification_has_the_night_but_not_the_shift"
       ],
       "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
     },
@@ -2174,6 +2318,29 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 38 c. 2, PDF p. 57: «cessano di avere efficacia» includes Art. 86 c. 5. No distinct current pay; only the preserved assignment’s value may include it."
+    },
+    {
+      "id": "shift_allowance_research_staff",
+      "institute": "shift_allowance",
+      "variant": "research_staff",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 67 cc. 2-4 and 7"
+      },
+      "discriminant": "research_staff",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.supplement_bands[RESEARCH_U_DAY_SHIFT_3]",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_allowances_start_with_the_2025_signature",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[holiday-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[holiday-RICERCATORE_SANITARIO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[night-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[night-RICERCATORE_SANITARIO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[shift-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[shift-RICERCATORE_SANITARIO]"
+      ],
+      "remediation": "DECLARED READING: Art. 67 replaces the old Art. 106 the research section excluded (Art. 19 c. 1 g, p. 29) and names every role, so 2.07 a day, 4.00 a night hour and 2.55 a holiday hour are due from 28 October 2025, none before."
     },
     {
       "id": "sickness_comporto",
@@ -2206,11 +2373,15 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[ordinary-public-health]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[service-public-health]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[therapy-public-health]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[scaled-bands]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[two-months]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_the_seventh_month_of_a_long_fixed_term_is_paid"
       ],
-      "remediation": "Scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry."
+      "remediation": "PDF p. 74: scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry. DECLARED READING: the paid days are those worked in the twelve months before, within the 18 months of Art. 40, with no limit of 180. A therapy of Art. 41 (p. 61) and a cause of service of Art. 42 (p. 62) are paid whole as for the permanent staff."
     },
     {
       "id": "sickness_lifesaving_therapy",
@@ -2246,15 +2417,18 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[first-nine-months]",
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-bilingual_regional_b2]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-infermiere]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_relapse_shares_the_ten_days_but_a_new_illness_restarts_them",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory[elevated-qualification]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory[medium]"
       ],
-      "remediation": "The 100%, 90% and 50% bands remain; the ten-day statutory cut now removes radiological risk and judicial police allowances, without cutting the basic nursing allowances."
+      "remediation": "PDF p. 60: 100%, 90% and 50% bands. The first ten days lose radiological, police and bilingual allowances and the variable function part (assignment_variable), never the basic nursing allowances."
     },
     {
       "id": "sickness_probation",
@@ -2286,10 +2460,11 @@
       "calculation": "standby",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[half-turn]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_standby_at_1_80_an_hour[turn]"
       ],
-      "remediation": "Recheck art. 31 c. 7 (PDF p. 48)."
+      "remediation": "PDF p. 48: 1.80 an hour; the same from 3 November 2022 (2022 signature, Art. 44 c. 7, p. 67)."
     },
     {
       "id": "strike_deduction_daily",
@@ -2605,6 +2780,26 @@
       "remediation": "Recheck art. 60 c. 4 (PDF p. 88)."
     },
     {
+      "id": "thirteenth_month_parental_leave_kept_whole",
+      "institute": "thirteenth_month",
+      "variant": "parental_leave_kept_whole",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 c. 2"
+      },
+      "discriminant": "parental_leave_kept_whole",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#/parameters/thirteenth_reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-sanita-aran]"
+      ],
+      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth; before, a month at 80% cost 36.24 and one at 30% 126.83 on 2,174.27. Sickness at 90% or 50% and the criminal suspension reduce the rateo as the pay."
+    },
+    {
       "id": "thirteenth_month_pensioned_renewal_arrears",
       "institute": "thirteenth_month",
       "variant": "pensioned_renewal_arrears",
@@ -2809,9 +3004,9 @@
       "discriminant": "legacy_basis_2018",
       "rule": "ccnl/sanita-aran:union_detachment",
       "calculation": "union_detachment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "For secondments already active before 2019, apply the locally agreed guarantee rate to eligible 2018 averages."
+      "remediation": "PDF p. 22: «la percentuale di cui al comma 1, lett. b) è applicata al valore medio nell’anno 2018»: the share is set locally (c. 2), so the ente states the amount, as in the other secondments."
     },
     {
       "id": "union_detachment_part_time",

@@ -49,8 +49,10 @@ __all__ = [
     "PublicPay",
     "PublicPayer",
     "day_units",
+    "excluded_part",
     "extraordinary_share",
     "paid_back",
+    "paid_share",
     "parental_shares",
     "part_shares",
     "public_payer",
@@ -142,6 +144,36 @@ def day_units(pay: MonthPay, days: Iterable[date]) -> dict[date, Decimal]:
         The units, zero for a day the CCNL does not pay.
     """
     return {day: pay.deducted(day, day)[0] for day in days}
+
+
+def excluded_part(pay: MonthPay, clause: EmployerPaidLeave) -> Decimal:
+    """Return the part of the monthly pay the leave of ``clause`` does not keep.
+
+    Returns:
+        The allowances of ``clause.not_paid`` the worker has over the monthly
+        pay, zero without any.
+    """
+    codes = () if clause.not_paid is None else clause.not_paid.codes
+    out = sum(
+        (
+            value
+            for allowance, value in pay.chain.allowances
+            if allowance.code in codes
+            and allowance.absence_relevant
+            and not allowance.in_kind
+        ),
+        _ZERO,
+    )
+    return out / pay.monthly if out else _ZERO
+
+
+def paid_share(pay: MonthPay, clause: EmployerPaidLeave) -> Decimal:
+    """Return the share of the deducted pay the administration pays.
+
+    Returns:
+        The share of ``clause``, without the allowances the leave does not keep.
+    """
+    return clause.share * (_ONE - excluded_part(pay, clause))
 
 
 def paid_back(

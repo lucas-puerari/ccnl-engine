@@ -27,7 +27,7 @@ from italian_payroll_engine.events import (
     DisciplinaryFineEvent,
     WorkInjuryEvent,
 )
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
@@ -44,6 +44,7 @@ _DAY = date(2026, 3, 2)
 
 def _run(
     *events: AbsenceEvent | DisciplinaryFineEvent | WorkInjuryEvent,
+    elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     return commercio_run(
         *events,
@@ -52,10 +53,16 @@ def _run(
         category=WorkerCategory.IMPIEGATO,
         employer=EmployerProfile(Headcount(20), inail_rate=Decimal(4)),
         month=3,
+        individual_elements=elements,
     )
 
 
-def _off(hours: str, days: int | None, reason: str | None) -> Decimal:
+def _off(
+    hours: str,
+    days: int | None,
+    reason: str | None,
+    elements: tuple[IndividualElement, ...] = (),
+) -> Decimal:
     """Return what an absence takes off the month.
 
     Returns:
@@ -70,8 +77,8 @@ def _off(hours: str, days: int | None, reason: str | None) -> Decimal:
         suspends_accrual=False,
         reason=reason,
     )
-    (item,) = (i for i in _run(absence).pay_items if i.kind == "absence_deduction")
-    return item.amount
+    items = _run(absence, elements=elements).pay_items
+    return sum((i.amount for i in items if i.kind == "absence_deduction"), Decimal(0))
 
 
 @pytest.mark.parametrize(
@@ -102,6 +109,25 @@ def test_a_strike_leaves_the_comparto_allowance(
 ) -> None:
     """2,019.63 / 26 is 77.68 a day, / 156 is 12.9464 for each hour of a short one."""
     assert _off(hours, days, "strike") == Decimal(off)
+
+
+@pytest.mark.parametrize(
+    ("code", "off"),
+    [
+        ("differenziale", "27.17"),
+        ("ria", "27.17"),
+        ("posizione_eq", "27.17"),
+        ("assegno_personale_continuativo", "27.17"),
+        ("tempo_potenziato_ridotto", "25.89"),
+    ],
+)
+def test_a_short_strike_takes_off_the_individual_pay_too(code: str, off: str) -> None:
+    """Art. 83 c. 1, on letter c): (2,019.63 + 100.00) / 156 x 2 = 27.17.
+
+    Pay the letter does not name stays: 2,019.63 / 156 x 2 = 25.89.
+    """
+    element = IndividualElement(code, Decimal(100))
+    assert _off("2", None, "strike", (element,)) == Decimal(off)
 
 
 @pytest.mark.parametrize(

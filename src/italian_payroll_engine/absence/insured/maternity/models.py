@@ -13,6 +13,7 @@ from italian_payroll_engine.absence.insured.maternity.holiday.rules import (
     MaternityHoliday,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.window.rules import months_after
 
@@ -96,6 +97,9 @@ class MaternityRules(BaseModel):
             CCNL limits it (ANASTE art. 46 c. 23: "la 13° mensilità
             limitatamente all'aliquota corrispondente al 20%"); ``None`` for
             the whole rateo.
+        unaccrued_extra_months: The extra months the leave accrues nothing of,
+            whatever ``extra_month_share`` (Farmacie art. 63, the 14th:
+            "Nessun obbligo incombe al datore di lavoro").
         included_variable_kinds: Kinds of normally earned variable pay
             included in the employer's integration target; empty by default.
         provenance: Source of the clause.
@@ -121,6 +125,7 @@ class MaternityRules(BaseModel):
     paternity_holiday: MaternityHoliday | None = None
     parental_holiday: MaternityHoliday | None = None
     extra_month_share: Share | None = None
+    unaccrued_extra_months: frozenset[ExtraMonthKind] = frozenset()
     included_variable_kinds: frozenset[MaternityVariableKind] = frozenset()
     provenance: RuleProvenance
 

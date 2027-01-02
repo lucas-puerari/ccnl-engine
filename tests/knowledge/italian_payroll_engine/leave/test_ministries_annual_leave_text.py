@@ -159,3 +159,30 @@ def test_unused_leave_cashout_requires_involuntary_inability(
     assert sum(
         i.amount for i in result.pay_items if i.item_id.startswith("leave_ferie_")
     ) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("year", "hired", "days"),
+    [
+        pytest.param(2026, date(2020, 1, 1), "22.4", id="ordinary"),
+        pytest.param(2026, date(2025, 6, 1), "20.8", id="first-hire"),
+        pytest.param(2027, date(2026, 6, 1), "22.4", id="first-hire-2027"),
+    ],
+)
+def test_four_day_week_scales_the_leave(year: int, hired: date, days: str) -> None:
+    """c209278 art. 18(3), p. 30: 28 x 4/5 = 22.4 and 26 x 4/5 = 20.8 days."""
+    result = _run(year, 1, period=EmploymentPeriod(hired), week=4)
+    accrued = {b.bucket: b.accrued for b in result.leave_balances}
+    assert round(accrued[LeaveBucket.FERIE] * 12, 6) == Decimal(days)
+
+
+def test_fixed_term_leave_follows_the_service() -> None:
+    """c246097 art. 30(1)(a), p. 44: a first hire of six months, 26 x 6/12 = 13."""
+    period = EmploymentPeriod(date(2026, 1, 1))
+    accrued = [
+        {b.bucket: b.accrued for b in _run(2026, month, period=period).leave_balances}[
+            LeaveBucket.FERIE
+        ]
+        for month in (1, 6)
+    ]
+    assert round(sum(accrued) * 3, 6) == 13

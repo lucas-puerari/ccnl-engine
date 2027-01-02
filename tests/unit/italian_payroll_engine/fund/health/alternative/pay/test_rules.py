@@ -181,3 +181,24 @@ def test_the_ways_of_a_group_owe_one_element(paid: set[str], codes: list[str]) -
     """The bilateral funds with an RLS or without one are the same funds."""
     lines = _added(frozenset(paid), level="5", ccnl=load_ccnl(_GROUPED))["5"]
     assert [a.code for a in lines] == codes
+
+
+@pytest.mark.parametrize(
+    ("paid", "elements"),
+    [
+        (None, {}),
+        ({"ebifarm", "fasifar"}, {}),
+        ({"ebifarm"}, {"fasifar_element": Decimal(25)}),
+        (set(), {"ebifarm_element": Decimal("1.69"), "fasifar_element": Decimal(25)}),
+    ],
+    ids=["unstated", "both", "one", "none"],
+)
+def test_a_fund_paid_by_default_owes_its_element_once_left_out(
+    paid: set[str] | None, elements: dict[str, Decimal]
+) -> None:
+    """Farmacie arts. 49 and 97: 25.00, and 0.11% of 1,532.42 = 1.69."""
+    stated = None if paid is None else frozenset(paid)
+    lines = _added(stated, ccnl=load_ccnl("farmacie-private-h121"))["4"]
+
+    assert {a.code: round(a.monthly.value_at(_MARCH), 2) for a in lines} == elements
+    assert {a.months_per_year for a in lines} <= {None}  # every one of the 14

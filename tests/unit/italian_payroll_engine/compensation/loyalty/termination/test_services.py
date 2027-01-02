@@ -134,10 +134,19 @@ class _HourlyAwardTable(BundledKnowledgeRepository):
                 ),
             )
         )
+        assert contract.work_rules is not None
+        sectors = {
+            code: rules.model_copy(update={"hourly_divisor_by_category": {}})
+            for code, rules in contract.work_rules.subsector_rules.items()
+        }
         return contract.model_copy(
             update={
                 "parameters": contract.parameters.model_copy(
                     update={"hourly_divisor": divisor}
+                ),
+                # The 174 of the sugar industry would stand for the missing one.
+                "work_rules": contract.work_rules.model_copy(
+                    update={"subsector_rules": sectors}
                 ),
             }
         )
@@ -171,10 +180,10 @@ def test_a_closing_award_cannot_invent_an_unknown_hourly_rate(*, early: bool) ->
     missing = LoyaltyPremium.model_validate({**facts, "hourly_divisor": None})
 
     paid = closing_award(ctx, known, period)
-    # Sugar level 6 monthly normal pay is 1,796.08. Punto 25 gives 8 hours
+    # Sugar level 6 monthly normal pay is 1,750.86. Punto 25 gives 8 hours
     # per full year; the controlled annual clause instead gives six twelfths
-    # of 200 hours at the same rate (the full award rounds to 2,064.46).
-    assert paid.amount == _D("1981.88" if early else "1032.23")
+    # of 200 hours at the same rate (the full award rounds to 2,012.48).
+    assert paid.amount == _D("1931.98" if early else "1006.24")
     assert closing_award(ctx, missing, period) == LoyaltySettlement()
 
 
@@ -291,7 +300,7 @@ def test_sugar_early_award_is_only_for_death_or_permanent_incapacity(
     fact: str | None,
     paid: bool,
 ) -> None:
-    """Punto 25: 24 whole years x 8 hours x €1796.08 / 174 gives €1981.88."""
+    """Punto 25: 24 whole years x 8 hours x €1750.86 / 174 gives €1931.98."""
     period = EmploymentPeriod(
         date(2001, 4, 15), _MARCH_END, ended_by=cause, permanent_incapacity=incapacity
     )
@@ -307,7 +316,7 @@ def test_sugar_early_award_is_only_for_death_or_permanent_incapacity(
     elif not paid:
         assert award == LoyaltySettlement()
     else:
-        assert award.amount == _D("1981.88")
+        assert award.amount == _D("1931.98")
         (decision,) = award.decisions
         assert decision.reason_code == "loyalty_early_ratei"
         assert decision.inputs == {"whole_years": "24", "hours": "8"}

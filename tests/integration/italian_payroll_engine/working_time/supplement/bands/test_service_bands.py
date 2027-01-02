@@ -3,9 +3,10 @@
 CCNL Farmacie private art. 19 (PDF p. 13): the night service with the doors
 open pays 20% of the normal pay for the first 8 hours, with the doors closed
 16%; beyond 8 hours the hourly pay of fact is due on top, with 20% or 10%.
-Level 1, June 2026: 1,429.19 + 25.30 + 530.45 + 10.33 = 1,995.27 a month
-over 173 = 11.5333 an hour.  8 hours: 18.45 doors open, 14.76 closed;
-beyond 8 with the doors closed 9.23, the hours themselves 92.27.
+A level 1 of January 2024 is in area Q3 after 24 months (art. 3), June 2026:
+1,429.19 + 25.30 + 530.45 + 10.33 + 100.00 = 2,095.27 a month over 173 =
+12.1114 an hour.  8 hours: 19.38 doors open, 15.50 closed; beyond 8 with the
+doors closed 9.69, the hours themselves 96.89.
 """
 
 from __future__ import annotations
@@ -74,9 +75,9 @@ def _night(service: str | None) -> list[tuple[str, Decimal | None, object]]:
 @pytest.mark.parametrize(
     ("service", "band", "amount", "hours_amount"),
     [
-        ("doors_open", "U_NIGHT_0", Decimal("18.45"), None),
-        ("doors_closed", "U_NIGHT_2", Decimal("14.76"), None),
-        ("doors_closed_beyond_8", "U_NIGHT_3", Decimal("9.23"), Decimal("92.27")),
+        ("doors_open", "U_NIGHT_0", Decimal("19.38"), None),
+        ("doors_closed", "U_NIGHT_2", Decimal("15.50"), None),
+        ("doors_closed_beyond_8", "U_NIGHT_3", Decimal("9.69"), Decimal("96.89")),
     ],
 )
 def test_the_service_chooses_the_band(

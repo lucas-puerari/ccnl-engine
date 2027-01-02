@@ -90,10 +90,10 @@
     {
       "id": "annual_leave",
       "variant": "hourly_regions",
-      "clause": "Art. 39(2)",
+      "clause": "Art. 39(1-4)",
       "text": 1,
       "page": 49,
-      "quote": "202 ore, corrispondenti ai 28 giorni di ferie",
+      "quote": "pari all’orario ordinario che il dipendente avrebbe dovuto\neffettuare nella stessa giornata",
       "requirement_ids": [
         "annual_leave_hourly_regions"
       ]
@@ -673,10 +673,10 @@
     {
       "id": "fixed_allowance",
       "variant": "compartment_2027",
-      "clause": "Art. 36-bis(1)",
+      "clause": "Art. 36-bis(1-3)",
       "text": 2,
       "page": 49,
-      "quote": "a decorrere\ndal 1° luglio 2027",
+      "quote": "costituisce\npresupposto per l’applicazione del presente articolo",
       "requirement_ids": [
         "fixed_allowance_compartment_2027"
       ]
@@ -1135,10 +1135,10 @@
     {
       "id": "seniority",
       "variant": "licensed_functionary_200",
-      "clause": "Art. 102(1)",
+      "clause": "Arts. 101-102",
       "text": 1,
       "page": 119,
-      "quote": "di Euro 200, per il personale inquadrato nell’Area dei Funzionari ed EQ",
+      "quote": "o l’abilitazione professionale o l’iscrizione ad albi o albi speciali",
       "requirement_ids": [
         "seniority_licensed_functionary_200"
       ]
@@ -1146,10 +1146,10 @@
     {
       "id": "seniority",
       "variant": "licensed_instructor_150",
-      "clause": "Art. 102(1)",
+      "clause": "Arts. 101-102",
       "text": 1,
       "page": 119,
-      "quote": "incrementata di Euro 150 per il personale inquadrato nell’Area degli\nIstruttori",
+      "quote": "o l’abilitazione professionale o l’iscrizione ad albi o albi speciali",
       "requirement_ids": [
         "seniority_licensed_instructor_150"
       ]
@@ -1575,10 +1575,10 @@
     {
       "id": "travel",
       "variant": "driver_time",
-      "clause": "Art. 57(2)",
+      "clause": "Art. 57(1)(g), (2-3)",
       "text": 1,
       "page": 69,
-      "quote": "Solo nel caso degli autisti si considera attività lavorativa anche il tempo occorrente\nper il viaggio",
+      "quote": "superiore al normale orario di lavoro previsto per la giornata",
       "requirement_ids": [
         "travel_driver_time"
       ]
@@ -1867,6 +1867,17 @@
       "quote": "risarcimento del danno da mancato guadagno da parte del terzo responsabile è versato",
       "requirement_ids": [
         "sickness_third_party_recovery"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "clause": "Art. 75(7)",
+      "text": 1,
+      "page": 96,
+      "quote": "non sono dovuti al personale cessato dal\nservizio per motivi disciplinari",
+      "requirement_ids": [
+        "thirteenth_month_disciplinary_exit"
       ]
     }
   ],

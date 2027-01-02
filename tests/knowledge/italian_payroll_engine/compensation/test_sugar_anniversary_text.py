@@ -3,10 +3,11 @@
 "Ricorrendo per qualsiasi lavoratore - operaio o impiegato - 25 anni di
 servizio prestato" an award of at least one month of normal pay for the
 impiegati and 200 hours for the operai; punto 14: the hour is the monthly pay
-over 174.
+over 174, and the normal pay is the minimo, the steps and the contingenza, with
+the fixed production premium of punto 17 and without the EDR and the IAR.
 
 Level 6 hired on 15 April 2001, with five biennial steps of 22.35: 1,204.74 +
-515.31 + 10.33 + 65.70 + 111.75 = 1,907.83; 200 x 1,907.83 / 174 = 2,192.91.
+111.75 + 515.31 + 30.81 = 1,862.61; 200 x 1,862.61 / 174 = 2,140.93.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ pytestmark = pytest.mark.census("alimentari-federalimentare")
 
 @pytest.mark.parametrize(
     ("category", "amount"),
-    [(WorkerCategory.IMPIEGATO, "1907.83"), (WorkerCategory.OPERAIO, "2192.91")],
+    [(WorkerCategory.IMPIEGATO, "1862.61"), (WorkerCategory.OPERAIO, "2140.93")],
     ids=["impiegato", "operaio"],
 )
 def test_the_award_in_the_month_of_the_anniversary(

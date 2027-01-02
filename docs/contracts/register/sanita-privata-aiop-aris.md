@@ -9,8 +9,8 @@
 | **Ultimo rinnovo** | 2020-10-08 |
 | **Lavoratori** | 146.397 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 214 su 214 |
+| **Verifica** | 🤖 AI |
+| **Clausole con risposta** | 217 su 217 |
 
 [← Scheda del contratto](../sanita-privata-aiop-aris.md)
 
@@ -43,15 +43,15 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 73 verified / 60 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Provenienza delle regole** | 45 verified / 88 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2020-10-08 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2027-01-02 |
 | **Ultimo aumento noto** | 2020-07-01 |
 
 ## Storia dei controlli
@@ -65,9 +65,6 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-10-15 | claude-opus-5-5 (ai) | corrected |
 | 2026-10-15 | claude-opus-5-5 (ai) | confirmed |
 | 2026-10-17 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
 | 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
 | 2026-11-16 | claude-opus-5-5 (ai) | corrected |
 | 2026-11-28 | claude-opus-5-5 (ai) | corrected |
@@ -79,6 +76,8 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2027-01-02 | gpt-6.2-sol (ai) | corrected |
+| 2027-01-02 | gpt-6.2-sol (ai) | corrected |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** P1 audit: Tabella 1 of the CCNL of 8 October 2020 for the 28 positions, the number of monthly payments and the term.
@@ -124,23 +123,6 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
     - The 28 minimi of the file are printed in the CCNL of 8 October 2020. Match.
     - No renewal of the CCNL 2016-2018 was signed by 2026-10-17: the unions report a contract in ultrattività and a dispute open in January 2026 (FP CGIL, letter to the Ministry of Health and the Conferenza delle Regioni); the 2020 tables stay in force.
     - Not promoted to reviewed: verification.confidence is unverified, the level records are derived from a CCNL text of 2020 with an aggregator as second source, and shift_on_call_allowances and part_time_supplementary_rate are open. The derived rule stays derived.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Frozen RIA, pay base, thirteenth and TFR, Arts. 56, 58, 66, 73.
-
-    Nessuna osservazione.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Arts. 60-61 night hourly allowance and on-call turn pay in the cached signed contract.
-
-    - PDF p. 90 confirms EUR 2.74 per night hour and EUR 21.69 per 12-hour on-call turn; shorter turns of at least four hours pay pro rata plus 10%. Holiday and radiation allowances remain outside the derived calculation.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Art. 4 effective start, Art. 73 TFR elements and Arts. 60-61 eligibility limitations for new event rates.
-
-    - The signing date is 8 October 2020; Art. 4 makes the night and on-call event rates effective 9 October 2020.
-    - Art. 73 lists TFR elements but does not name pronta disponibilità; non-TFR treatment remains an unverified modelling choice.
-    - Art. 61(c) daily rotating shift allowances remain unmodelled; Art. 60 enterprise adoption and covered profiles are asserted by callers submitting events.
 
 ??? note "Controllo 2026-11-10: claude-opus-5-5"
     **Ambito:** Art. 61(c)(1) and (4), cached PDF page 91, cover page 1 and Art. 4; daily shift rotation allowances.
@@ -205,6 +187,22 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
     - The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.
     - The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels.
 
+??? note "Controllo 2027-01-02: gpt-6.2-sol"
+    **Ambito:** The whole agreement file, without its review records, against the text layer of the CCNL of 8 October 2020, in 79 rows by clause; the list of 61 statements was fixed before the text was opened. Checked holds only what was compared in full. The other rules were compared in part: their amounts agree with the text, but some conditions rest on the law, which was not given, or on a declared reading. The overtime regime of the nurses (parameters.nurse_overtime, parameters.nurse_overtime_levels) comes from the law alone and was not compared.
+
+    - Corrected: the apprenticeship of 24 months opened category D and the one of 36 months opened categories B and C; art. 23 n. 9 gives 24 months to B and C and 36 to D.
+    - Disagreement kept as it is: the reader counts the 365th day of a work injury as unpaid, because the band at zero starts from day 365. The days of the band count from the day after the injury, so that band starts with the 366th day of absence.
+    - Declared readings the text neither states nor excludes: the attendance award paid at the exit (art. 65), the home care allowance in the TFR base (arts. 61 and 73), the average of the variable pay in the notice (arts. 50 and 72).
+
+??? note "Controllo 2027-01-02: gpt-6.2-sol"
+    **Ambito:** The rules the reading of the whole text of the same day had compared in part: allowances by day of presence, notice, work injury, working week and divisors, pay base, frozen seniority, thirteenth, night, holiday and Sunday bands, on-call turns and what enters the TFR. Read against the CCNL of 8 October 2020 (arts. 4, 18, 23, 30, 31, 43, 56, 58, 60, 61, 66, 72, 73), D.P.R. 1124/1965 arts. 68 and 73 and arts. 2118, 2120 and 2121 c.c. as published by Normattiva, with the meaning of each field given by the docstrings of the engine. 767 values listed before the texts were opened: every value of the rules was compared, save the gap the allowances by day of presence record before 9 October 2020; the records about the sources (document, address, hash, model, status and dates of the extraction) were not. It replaces three entries of 9 November 2026 (ai-personal-aiop, ai-shift-standby, ai-sanita-effective-eligibility), which did not say which values they had read, removed by decision of the maintainer of 2 January 2027.
+
+    - Corrected: the holiday and Sunday bands quote art. 4 and did not name its page, 2.
+    - Disagreement kept as it is: the reader measures the advance of a work injury (art. 43, 60% of the pay) on the retribuzione globale, the file on the INAIL base (the whole indemnity to the 90th day, 0.80 of it after). Who advances a part of the sum can change, what the worker receives does not: declared in the rule.
+    - Disagreement kept as it is: the working week and the divisors start on 1 July 2020 in the file and on 9 October 2020 in art. 4; the terms of the agreement before were not read, and no amount was shown to change.
+    - The individual elements of the hourly base are those the caller states: one that art. 58 does not name must not be entered there, as the rule says.
+    - Declared readings: 47 values the text neither states nor excludes, each marked in the rule it belongs to.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -265,11 +263,11 @@ Solo per memoria, non sono più limiti.
     **Nota di chiusura:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the RIA frozen at 31 December 1993 (art. 56, AIOP PDF p. 125) is a historical balance of the worker, not a CCNL amount; the caller states it as IndividualElement(code='frozen_ria', absorbable=False, extra_months=True, tfr_relevant=True), which the engine adds to the daily and hourly base (art. 58), the thirteenth (art. 66) and the TFR base (art. 73). Art. 49 names the superminimi and the mansioni superiori as absorbable, not the RIA: the worker-favourable reading keeps it whole.
 
 !!! note "sanita-privata-aiop-aris/shift_on_call_allowances · overtime · effetto sugli importi: yes · chiuso con una nostra scelta"
-    SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, the on-call pay in the TFR base as an indennità specifica of art. 73. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima, in the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment. Under Art. 22 (p. 24), holiday/Sunday and on-call turn amounts use the same hours share per attended day as daily presence allowances; full vertical days keep the turn amounts whole. Night pay remains EUR 2.74 per actual hour.
+    SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, both out of the TFR base, as art. 73 does not name them. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima and of the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment. Under Art. 22 (p. 24), holiday/Sunday and on-call turn amounts use the same hours share per attended day as daily presence allowances; full vertical days keep the turn amounts whole. Night pay remains EUR 2.74 per actual hour.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Nota di chiusura:** Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, in the TFR, out of the tredicesima. Art. 60 on-call: in the TFR base (worker-favourable reading of 'indennità specifiche'); calls are work events; rests and the eight-day norm change no pay.
+    **Nota di chiusura:** Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, out of the tredicesima. Art. 60 on-call: calls are work events; rests and the eight-day norm change no pay. Declared reading of 2027-01-02, which replaces the one of 2026-12-07: on-call pay is out of the TFR base, as 'indennità specifiche' and 'indennità professionali' in art. 73 p. 99 are the titles of arts. 63 and 64 and on-call is art. 60, 'Pronta disponibilità'. The allowances of art. 61 are out for the same reason, except the home care of letter c) point 5, which p. 92 makes part of the 'nozione di retribuzione'.
 
 !!! note "sanita-privata-aiop-aris/daily_rotating_shift_allowances · overtime · effetto sugli importi: yes · chiuso con una nostra scelta"
     DAILY ROTATING SHIFT ALLOWANCES (Art. 61(c), p. 91): EUR 4.50 per counted actual service day for eligible staff stably rotating across three shifts, or EUR 2.06 for eligible staff stably alternating scheduled morning and afternoon shifts; these rates are mutually exclusive. Caller-stated roles assert both the qualifying profile and stable monthly rotation; night-hour facts do not establish either. The PDF cover prints 8 October 2020 and Art. 4 makes effects start the following day, 9 October 2020.
@@ -319,11 +317,13 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility.
     
-    PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY.
+    PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY. The hour of art. 58 is in the TFR base, the 15% is out (art. 73 p. 99, declared reading). Banked hours paid in June stay out of it, a declared limit.
     
     At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.
     
     Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days.
+    
+    SICKNESS, NET CEILING (Art. 43 p. 60): the top-up may leave the net of a month a few cents above that of a month worked (EUR 0.03 in the case of level C, ten days in March 2026). The cause is an INPS rule: contributions are due on a base rounded to the whole euro, up to 49 cents down and from 50 cents up (INPS circ. 208/2001, resolution of the Board no. 1123 of 17 November 1998), and the two months round differently. Before that rounding the two nets are equal, as the ceiling asks.
     
     CNEL code T011 verified at https://www.contratticcnl.it/ccnl/t011/ (146585 employees, ARIS/AIOP, ATECO 86).
     
@@ -335,8 +335,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ### Confronti { #confronti }
 
-- Pacchetti (scenari, importi, esiti e limiti): nessuno.
-- Casi di riferimento: nessuno.
+- Pacchetti (scenari, importi, esiti e limiti): [annual_conguaglio](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_annual_conguaglio.json), [employer_cost](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_employer_cost.json), [extra_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_extra_month.json), [ordinary_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_ordinary_month.json), [ordinary_month_hand_oracle](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_ordinary_month_hand_oracle.json), [ordinary_month_typed_pay](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_ordinary_month_typed_pay.json), [partial_month](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_partial_month.json), [termination](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_termination.json), [variable](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_variable.json).
+- Casi di riferimento: [C_2026](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/sanita-privata-aiop-aris_C_2026.json), [D_2026_generated](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/sanita-privata-aiop-aris_D_2026_generated.json).
 - Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
 
 ## Dati

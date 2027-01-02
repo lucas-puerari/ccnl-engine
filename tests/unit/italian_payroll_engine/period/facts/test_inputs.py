@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import AnnualAttendance
 from italian_payroll_engine.period.facts.inputs import PeriodFacts, _hours
 
 if TYPE_CHECKING:
@@ -32,12 +33,14 @@ if TYPE_CHECKING:
                 "comune_belfiore",
                 "hourly_pay_elements",
                 "thirteenth_reduced_ratei",
+                "annual_attendance",
             )
         ],
         *[
             (name, Decimal("-0.01"), f"PeriodFacts.{name}", "must be")
             for name in (
                 "agreed_diaria_average",
+                "prior_year_work_allowances",
                 "hourly_pay_elements",
                 "thirteenth_reduced_ratei",
             )
@@ -49,6 +52,16 @@ if TYPE_CHECKING:
             "must be",
         ),
         *[
+            (
+                "ferie_shift_share",
+                value,
+                "PeriodFacts.ferie_shift_share",
+                "must be a finite Decimal >= 0 and <= 1",
+            )
+            for value in (Decimal("-0.01"), Decimal("1.01"))
+        ],
+        ("ferie_shift_share", 1, "PeriodFacts.ferie_shift_share", "must be"),
+        *[
             (name, value, f"PeriodFacts.{name}", "must be")
             for name, value in (
                 ("meal_voucher_count", 32),
@@ -58,6 +71,14 @@ if TYPE_CHECKING:
             )
         ],
         ("earlier_ordinary_hours", 42, "PeriodFacts.earlier_ordinary_hours", "must be"),
+        ("annual_attendance", 258, "PeriodFacts.annual_attendance", "must be"),
+        ("agile_work_days", 42, "PeriodFacts.agile_work_days", "must be"),
+        (
+            "agile_work_days",
+            (date(2026, 1, 5), "bad"),
+            "PeriodFacts.agile_work_days[1]",
+            "must be",
+        ),
         ("events", 42, "PeriodFacts.events", "must be"),
         ("events", (1,), "PeriodFacts.events[0]", "a WorkEvent"),
         (
@@ -116,6 +137,12 @@ def test_decimal_facts_accept_zero(name: str) -> None:
     assert getattr(facts, name) == Decimal(0)
 
 
+@pytest.mark.parametrize("share", [Decimal(0), Decimal(1)])
+def test_the_share_of_the_ferie_goes_from_none_to_all(share: Decimal) -> None:
+    """A year never on shifts and one always on them."""
+    assert PeriodFacts(ferie_shift_share=share).ferie_shift_share == share
+
+
 @pytest.mark.parametrize(
     "name", ["meal_voucher_count", "thirteenth_shift_months", "fourteenth_shift_months"]
 )
@@ -141,6 +168,18 @@ def test_events_normalize_an_empty_list() -> None:
             "PeriodFacts.cash_duty_days",
             "presence_allowances",
         ),
+        (
+            "qualifying_presence_days",
+            {"HOME_CARE_UPPER_DAY": Decimal(-1)},
+            "PeriodFacts.qualifying_presence_days.HOME_CARE_UPPER_DAY",
+            "presence_allowances",
+        ),
+        (
+            "qualifying_presence_days",
+            {"ward": Decimal("31.01")},
+            "PeriodFacts.qualifying_presence_days.ward",
+            "presence_allowances",
+        ),
         ("regione", "invalid", "PeriodFacts.regione", "addizionale_regionale"),
         (
             "comune_belfiore",
@@ -158,6 +197,20 @@ def test_invalid_special_facts(
         PeriodFacts(**{name: value})  # type: ignore[arg-type]
     assert caught.value.field == field
     assert caught.value.feature == feature
+
+
+def test_annual_attendance_is_kept() -> None:
+    """The certified counts of the award year reach the run unchanged."""
+    counts = AnnualAttendance(worked_days=256, protected_days=2)
+    assert PeriodFacts(annual_attendance=counts).annual_attendance is counts
+
+
+def test_agile_work_days_become_a_tuple() -> None:
+    """The dates keep their order."""
+    days = [date(2026, 1, 7), date(2026, 1, 5)]
+    facts = PeriodFacts(agile_work_days=cast("tuple[date, ...]", days))
+    assert facts.agile_work_days == (date(2026, 1, 7), date(2026, 1, 5))
+    assert isinstance(facts.agile_work_days, tuple)
 
 
 def test_weekly_rest_days_normalizes_dates() -> None:

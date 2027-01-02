@@ -1210,6 +1210,27 @@ def _shift_months(months: int | None) -> PeriodInput:
     )
 
 
+def _ferie_share(share: Decimal | None) -> PeriodInput:
+    """Return the March run of a night worker of the textile crafts on ferie.
+
+    Returns:
+        The run, the part of the year at night given.
+    """
+    ferie = LeaveTakenEvent(date(2026, 3, 9), LeaveBucket.FERIE, Decimal(5))
+    run = _operatore(PeriodFacts())
+    return replace(
+        run,
+        facts=PeriodFacts(events=(ferie,), ferie_shift_share=share),
+        employment=replace(
+            run.employment,
+            ccnl_id="tessile-moda-artigianato-confartigianato",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset({"lavoro_notturno"}),
+        ),
+    )
+
+
 def _june_shift_months(months: int | None) -> PeriodInput:
     """Return the quattordicesima of a D of the Lubrificanti on the 3x7.
 
@@ -1304,6 +1325,31 @@ def _supplementary_average(average: Decimal | None) -> PeriodInput:
     return replace(
         run,
         facts=PeriodFacts(events=(hour,), supplementary_average=average),
+    )
+
+
+def _ferie_allowance(total: Decimal | None) -> PeriodInput:
+    """Return a local authority run of March 2027 with five days of ferie.
+
+    Returns:
+        The run with the allowances of 2026 given, or without them.
+    """
+    run = _shift_average(None)
+    clerk = replace(
+        run.employment,
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset(),
+        weekly_shifts=None,
+    )
+    ferie = LeaveTakenEvent(date(2027, 3, 8), LeaveBucket.FERIE, Decimal(5))
+    return replace(
+        run,
+        run=PayrollRun.regular(2027, 3),
+        payment_date=date(2027, 3, 27),
+        employment=clerk,
+        facts=PeriodFacts(events=(ferie,), prior_year_work_allowances=total),
     )
 
 
@@ -1751,6 +1797,9 @@ def sickness_cases[C](
         "PeriodFacts.supplementary_average": (
             case(_supplementary_average(Decimal("8.49")), _supplementary_average(None)),
         ),
+        "PeriodFacts.prior_year_work_allowances": (
+            case(_ferie_allowance(Decimal(1200)), _ferie_allowance(None)),
+        ),
         "PeriodFacts.thirteenth_presence_average": (
             case(
                 _presence_average(Decimal("56.10")),
@@ -1760,6 +1809,9 @@ def sickness_cases[C](
         ),
         "PeriodFacts.thirteenth_shift_months": (
             case(_shift_months(6), _shift_months(None)),
+        ),
+        "PeriodFacts.ferie_shift_share": (
+            case(_ferie_share(Decimal("0.5")), _ferie_share(None)),
         ),
         "PeriodFacts.fourteenth_shift_months": (
             case(_june_shift_months(6), _june_shift_months(None)),

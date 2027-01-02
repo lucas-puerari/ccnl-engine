@@ -128,7 +128,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Tredicesima | Art. 8 | calcolata |
     | Tredicesima | Art. 94 c. 9 | calcolata |
 
-??? note "Orario, straordinari e turni: 14 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 14 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 120 c. 2 c | calcolata |
@@ -138,7 +138,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 109 c. 5 | calcolata |
     | Straordinario | Art. 109 c. 6 | calcolata |
     | Straordinario | Art. 11 | calcolata |
-    | Straordinario | Art. 14 c. 3 | non cambia la busta paga |
+    | Straordinario | Art. 14 c. 3 | calcolata |
     | Straordinario | Art. 21 c. 14 | non cambia la busta paga |
     | Straordinario | Art. 22 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Straordinario | Art. 23 cc. 2-3 e Tabella B4 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
@@ -146,7 +146,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -161,7 +161,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Art. 89 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 95 c. 15 | calcolata |
     | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 cc. 3-5 | calcolata |

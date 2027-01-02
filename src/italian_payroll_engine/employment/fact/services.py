@@ -63,10 +63,19 @@ from italian_payroll_engine.employment.fact.category.rules import step_category_
 from italian_payroll_engine.employment.fact.cigo.validators import cigo_activity_issue
 from italian_payroll_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from italian_payroll_engine.employment.fact.entry_clause.rules import entry_clause_issue
+from italian_payroll_engine.employment.fact.ferie_allowance.rules import (
+    ferie_allowance_issue,
+)
+from italian_payroll_engine.employment.fact.fourteenth.rules import (
+    fourteenth_headcount_issue,
+)
 from italian_payroll_engine.employment.fact.legacy_element.rules import (
     legacy_element_issue,
 )
-from italian_payroll_engine.employment.fact.passage.rules import passage_issues
+from italian_payroll_engine.employment.fact.passage.rules import (
+    hire_date_notice,
+    passage_issues,
+)
 from italian_payroll_engine.employment.fact.pay_table.rules import pay_table_issue
 from italian_payroll_engine.employment.fact.premium.validators import premium_issue
 from italian_payroll_engine.employment.fact.province.validators import (
@@ -278,9 +287,11 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         fixed_term_appointment_issue(ctx),
         uncommon_role_issue(ctx),
         *passage_issues(ctx),
+        *hire_date_notice(ctx),
         *duties_issues(ctx),
         *piecework_issues(ctx),
         supplementary_average_issue(ctx),
+        ferie_allowance_issue(ctx),
         *presence_issues(ctx),
         *attendance_issue(ctx),
         provincial_issue(ctx),
@@ -294,6 +305,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
         main_subsector_issue(ctx),
+        fourteenth_headcount_issue(ctx),
         legacy_element_issue(ctx),
         pay_table_issue(ctx),
         *reflected_issues(ctx),

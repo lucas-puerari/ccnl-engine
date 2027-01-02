@@ -8,6 +8,9 @@
 - The unpaid absence days of the year before, for an element paid in
   proportion to the days worked (``PriorYearTaxFacts.unpaid_absence_days``,
   Turismo art. 13 c. 5).
+- The months of the year before lost to an absence the clause does not
+  protect (``PriorYearTaxFacts.unprotected_absence_months``,
+  Telecomunicazioni art. 56 c. 3): not stated, none is lost, with a notice.
 - How the employer settles a guarantee element (``EmployerProfile.options``
   ``guarantee_element``): without a stated choice it is paid in cash, with
   a notice (Turismo art. 13 cc. 10, 11 and 13).
@@ -48,7 +51,7 @@ def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     request = ctx.request
     due = owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
     owed = [e for e in due if served(e, request, ctx.run_kind)]
-    notices = _qualifying_pay_notice(owed, ctx)
+    notices = (*_qualifying_pay_notice(owed, ctx), *_lost_months_notice(owed, ctx))
     if request.employer.second_level_premium is None:
         return (None, None, None, None, *notices)
     return (
@@ -83,6 +86,38 @@ def _qualifying_pay_notice(
                 "state zero if none applies."
             ),
             fact="qualifying_second_level_paid",
+            status=CalculationStatus.PROVISIONAL,
+            blocks=False,
+        ),
+    )
+
+
+def _lost_months_notice(
+    owed: list[EqualisationElement], ctx: RunContext
+) -> tuple[CalculationIssue, ...]:
+    """Explain when every month of the year before is taken as served.
+
+    Returns:
+        A non-blocking notice for an element that leaves out the months of an
+        unprotected absence, when the request does not state them.
+    """
+    if ctx.request.prior_year.unprotected_absence_months is not None:
+        return ()
+    codes = [e.code for e in owed if e.protected_months_only]
+    if not codes:
+        return ()
+    return (
+        CalculationIssue(
+            code="unprotected_absence_months_unknown",
+            capability="base_salary",
+            message=(
+                f"the element ({', '.join(codes)}) has a twelfth for each month "
+                "worked in the year before, and a month with at most 15 days of "
+                "work for an absence the clause does not protect is not one: the "
+                "run takes every month as worked; state "
+                "PriorYearTaxFacts.unprotected_absence_months"
+            ),
+            fact="unprotected_absence_months",
             status=CalculationStatus.PROVISIONAL,
             blocks=False,
         ),

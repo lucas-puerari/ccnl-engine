@@ -16,12 +16,19 @@ class StandbyHourShares(BaseModel):
     feriale e al 10 % se festivo", "per ogni ora di reperibilità [...] da
     calcolarsi sullo stipendio spettante".
 
+    The same shares price a call (``StandbyRules.call_shares``), in normal hours
+    for each.
+
     Attributes:
         workday: Share for an hour on a working day.
         holiday: Share for an hour on a holiday.
+        month: Share of the monthly pay for a whole month of standby (Farmacie
+            art. 20: "10% della retribuzione di fatto mensile"); ``None`` when
+            the CCNL has none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     workday: TimeSeries
     holiday: TimeSeries
+    month: TimeSeries | None = None

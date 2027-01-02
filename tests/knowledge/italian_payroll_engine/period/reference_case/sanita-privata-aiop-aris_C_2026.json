@@ -1,0 +1,84 @@
+{
+  "verification": "source_linked",
+  "axes": [
+    "base_salary"
+  ],
+  "_description": "CCNL Sanità privata AIOP/ARIS, non-medical staff, position C, March 2026. A hand calculation from the signed agreement and statutory rules, not an external payslip or a verified reference case.",
+  "source": {
+    "kind": "signed_agreement",
+    "document": "CCNL for non-medical staff of private hospitals, AIOP and ARIS, 8 October 2020",
+    "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+    "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442",
+    "locations": [
+      {
+        "page": 104,
+        "section": "Tabella 1",
+        "quote": "C 21.694,98 134,76 23.446,87 1.803,61"
+      },
+      {
+        "page": 103,
+        "section": "Tabella 1",
+        "quote": "DECORRENZA: 1° luglio 2020"
+      },
+      {
+        "page": 72,
+        "section": "Art. 51",
+        "quote": "Con decorrenza dal 1° luglio 2020, i nuovi stipendi base annui a regime, comprensivi dell'EADR,"
+      },
+      {
+        "page": 2,
+        "section": "Art. 4",
+        "quote": "In ogni caso, il presente contratto conserva la sua validità fino alla sottoscrizione del nuovo c.c.n.l."
+      },
+      {
+        "page": 77,
+        "section": "Art. 52",
+        "quote": "Posizione C:Impiegato amministrativo di"
+      },
+      {
+        "page": 96,
+        "section": "Art. 66",
+        "quote": "dicembre di ogni anno, composta da: tabellare annuo di cui all'art. 51 come da posizione economica"
+      },
+      {
+        "page": 99,
+        "section": "Art. 73",
+        "quote": "Per tutto il personale per il periodo successivo al 31 maggio 1982 si applica la legge n. 297/1982 e"
+      }
+    ],
+    "ordinary_inps": {
+      "document": "INPS Circular 117 of 20 October 2022, annex 1 p. 1",
+      "page": 1,
+      "section": "Contribution rates with the CUAF contribution, employers above five employees"
+    },
+    "fis": {
+      "document": "INPS Circular 5 of 20 January 2025, par. 2.1",
+      "section": "Two thirds on the employer, one third on the worker"
+    },
+    "statutory_basis": "TUIR arts. 11, 13 and 51; Law 199/2025 art. 1(3); Law 207/2024 art. 1(6-7); DPR 600/1973 art. 23; Certificazione Unica 2026 instructions pp. 33 and 37; Civil Code art. 2120 and Law 297/1982 art. 3. The INPS annex is the table of the tertiary sector and does not name hospitals: that it is theirs is an inference, supported by the row 'Ospedali e case di cura (con CUAF)' of another payroll program, whose totals, 9.19% and 28.98%, equal these rates without CIGS and FIS. CIGS and FIS are due by size, 20 employees."
+  },
+  "inputs": {
+    "ccnl_id": "sanita-privata-aiop-aris",
+    "level_code": "C",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "weekly_hours": 36
+  },
+  "expected": {
+    "base_salary": "1803.61"
+  },
+  "_worksheet": {
+    "setup": "For the full hand calculation and March packet comparison: administrative impiegato di concetto, position C (art. 52 p. 77), hired 1 January 2026, two months of service on 1 March, permanent, 20 employees, full time 36/36 h, 31 tax days. Lombardia, Milano, no prior-year income, zero balances at January, no dependants, exemptions, Treasury TFR, pension fund, second-level deal or special roles. This occupation is on neither list of arts. 63 and 64 (pp. 93-95): a nurse in D would add 428.66 a year. INAIL 5 per mille is a synthetic position, not a sector rate.",
+    "gross": "Read 1803.61 in the monthly column of position C, 23446.87 / 13 = 1803.6054. Paid for the ordinary month; no seniority steps (individual seniority pay is frozen at 31 December 1993, art. 56 p. 88). No other fixed item: gross = 1803.61. The EUR 450.00 incentive premium (art. 65 p. 95) is paid in July, not in March.",
+    "employee_inps": "Round contributory gross 1803.61 to 1804 euros. Worker rate = 9.19% IVS + 0.80% / 3 FIS + 0.30% CIGS = 9.756667%; 1804 x 9.756667% = 176.0103 -> 176.01. Item by item the same: 165.79 + 4.81 + 5.41 = 176.01. Taxable cash = 1803.61 - 176.01 = 1627.60.",
+    "employer_inps": "All rates = 33.00 IVS + 1.31 NASpI + 0.30 training + 0.20 TFR guarantee + 0.68 CUAF + 0.24 maternity + 2.44 sickness + 0.80 FIS + 0.90 CIGS = 39.87%. 1804 x 39.87% = 719.2548 -> 719.25; less 176.01 = 543.24. Directly, 1804 x 30.113333% = 543.2445 -> 543.24. INAIL = 1803.61 x 0.005 = 9.01805 -> 9.02. INPS and INAIL = 552.26.",
+    "projection": "Twelve equal months and one full thirteenth (twelve twelfths, art. 66 p. 96) of the same amount: 13 x 1627.60 = 21158.80. July premium: counted from 1 July to 30 June, six days a week; before the hire there is no presence, and 30 missing days cancel it at EUR 15.00 each (art. 65 pp. 95-96), so 0.00 in the July after a hire on 1 January.",
+    "tax": "Monthly band from art. 11: 1627.60 is below 28000 / 12 = 2333.33, so 1627.60 x 23% = 374.348 -> 374.35. Employment deduction: truncate (28000 - 21158.80) / 13000 to 0.5262; 1910 + 1190 x 0.5262 = 2536.178 -> 2536.18; x 31 / 365 -> 215.40. Further employment deduction, income between 20000 and 32000: 1000 x 31 / 365 -> 84.93. Withholding = 374.35 - 215.40 - 84.93 = 74.02. No exempt sum above 20000; no supplementary treatment: income above 15000 and annual tax 4866.52 above the deduction of 2536.18. No surtax without prior-year income.",
+    "net": "1803.61 - 176.01 - 74.02 = 1553.58.",
+    "tfr_and_cost": "Art. 73 counts pay of the position: 1803.61 / 13.5 = 133.6007 -> 133.60. Less the additional pension contribution 1804 x 0.5% = 9.02. Accrual = 124.58. Cost = 1803.61 + 543.24 + 9.02 + 124.58 = 2480.45; no bilateral, health or pension fund (art. 74 p. 99 defers the pension fund).",
+    "comparison": "Written and committed before the engine computed this worker; then every total equalled the engine's: gross, employee and employer contributions, tax, net, TFR and cost. The only later changes to this file are this line and the wording on the INPS row."
+  }
+}

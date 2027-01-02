@@ -38,7 +38,14 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.absence.insured.parental.models import ParentalRates
 
-__all__ = ["ParentalDays", "allocate", "cohort_unknown", "indemnity"]
+__all__ = [
+    "ParentalDays",
+    "add_years",
+    "allocate",
+    "cohort_unknown",
+    "indemnity",
+    "reference_day",
+]
 
 _ZERO = Decimal(0)
 _MONTHS = 12
@@ -95,15 +102,20 @@ def leave_limit(
     """
     years = rates.child_age_years
     if event.entered_family_on is None:
-        return _add_years(event.child_born_on, years), f"the child's {years}th birthday"
+        return add_years(event.child_born_on, years), f"the child's {years}th birthday"
     end = min(
-        _add_years(event.entered_family_on, years),
-        _add_years(event.child_born_on, _MAJORITY_YEARS),
+        add_years(event.entered_family_on, years),
+        add_years(event.child_born_on, _MAJORITY_YEARS),
     )
     return end, f"{years} years from entered_family_on and the child's majority"
 
 
-def _add_years(day: date, years: int) -> date:
+def add_years(day: date, years: int) -> date:
+    """Return the same day of the month ``years`` later.
+
+    Returns:
+        The anniversary, 28 February for a 29 February in a common year.
+    """
     year = day.year + years
     return day.replace(
         year=year, day=min(day.day, calendar.monthrange(year, day.month)[1])
@@ -157,7 +169,7 @@ class _Counters:
         )
         self.beyond = rates.beyond_rate(event.individual_income, first.year)
         self.born_on = reference_day(event)
-        self.enhanced_until = _add_years(self.born_on, rates.enhanced_age_years)
+        self.enhanced_until = add_years(self.born_on, rates.enhanced_age_years)
         self.protection = event.protection_ended_on or self.born_on
 
     def take(self, day: date) -> Decimal | None:

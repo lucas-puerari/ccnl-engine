@@ -48,6 +48,7 @@ __all__ = [
     "LEAVE_IN_SENIORITY",
     "leave_seniority_issue",
     "paid_share_of",
+    "service_lost",
     "suspending_leave",
     "tfr_goes_on",
     "unpaid_part",
@@ -201,18 +202,39 @@ def leave_seniority_issue(ctx: RunContext) -> CalculationIssue | None:
     return None
 
 
+def service_lost(event: AbsenceEvent, terms: HourlyTerms) -> tuple[str, ...]:
+    """Return the allowances that a whole day of ``event`` alone does not earn.
+
+    Returns:
+        ``AbsenceRules.service_prorated_allowances`` for a whole working day of a
+        reason with ``PaidShare.service_needed``; empty for any other absence.
+    """
+    rules = stated_rules(terms)
+    if rules is None or event.working_days is None:
+        return ()
+    paid = paid_share(rules.reasons, event.reason, event.event_date)
+    if paid is None or not paid.service_needed:
+        return ()
+    return rules.service_prorated_allowances
+
+
 def paid_share_of(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
     """Return the share of the pay of ``event`` the CCNL makes the employer pay.
 
     Returns:
         The share of its reason (``AbsenceRules.reasons``), zero for an
         absence the CCNL does not pay; a share of some elements alone, as
-        the part of the whole pay the absence deducts.
+        the part of the whole pay the absence deducts.  A whole day without
+        the service an allowance needs pays the other elements.
     """
     rules, day = stated_rules(terms), event.event_date
     paid = None if rules is None else paid_share(rules.reasons, event.reason, day)
     if rules is None or paid is None:
         return Decimal(0)
+    lost = service_lost(event, terms)
+    if lost:
+        whole = pay_divided(event, terms, rules)
+        return whole.without(lost).monthly / whole.monthly
     if paid.base is None:
         return paid.share
     part = terms.base(day, FIELD, FEATURE, paid.base)

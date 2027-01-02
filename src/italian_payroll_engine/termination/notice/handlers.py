@@ -60,6 +60,9 @@ from italian_payroll_engine.termination.notice.resignation.handlers import (
 from italian_payroll_engine.termination.notice.resignation.rules import (
     resignation_period,
 )
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
+    assumed_service_issues,
+)
 from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
 from italian_payroll_engine.termination.notice.week.rules import week_issues
 from italian_payroll_engine.types import present
@@ -170,6 +173,8 @@ def _resignation(
         effect = _not_owed(cause, terms, inputs, unworked)
     if period is not None:
         effect.issues = [*effect.issues, *week_issues(period.band, terms)]
+        if cause is TerminationCause.RESIGNATION:
+            effect.issues += assumed_service_issues(terms)
     return effect
 
 
@@ -254,7 +259,11 @@ def _owed_notice(
         amount = money(monthly * pays * unworked / total)
         effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
         effect.issues = protected_reading(terms, amount)
-    effect.issues = [*effect.issues, *week_issues(band, terms)]
+    effect.issues = [
+        *effect.issues,
+        *week_issues(band, terms),
+        *assumed_service_issues(terms),
+    ]
     return effect
 
 

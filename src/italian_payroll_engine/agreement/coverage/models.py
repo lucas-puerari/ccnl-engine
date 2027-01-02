@@ -55,6 +55,7 @@ from italian_payroll_engine.personal_withholding.fine.models import FineCap
 from italian_payroll_engine.personal_withholding.union.models import UnionDues
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.severance.advance.models import TfrAdvanceRule
+from italian_payroll_engine.severance.base.models import ListedTfrBase
 from italian_payroll_engine.severance.settlement.interest.models import LateTfrInterest
 from italian_payroll_engine.sickness.cure.models import ThermalCure
 from italian_payroll_engine.sickness.integration.models import SicknessRules
@@ -217,12 +218,15 @@ class CCNLWorkRules(BaseModel):
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
     may ask for (Lavoro domestico art. 41 c. 2); ``monthly_tfr`` the clause that
     pays the TFR of a seasonal fixed term with the month (OTD, Allegato 14);
+    ``tfr_base`` the closed list of its base (Servizi ambientali art. 71);
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
     ``crew_cover`` the pay of an absent member shared by the crew;
     ``regular_shift_premiums`` the clause that puts the average premiums of the
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``shift_premiums_on_leave`` the caller-stated average paid on ferie and ROL;
+    ``notice_variable_average`` the yearly award and the daily allowances that the
+    notice indemnity alone holds, on their average (Sanità privata art. 72);
     ``shift_averages`` that of the days not worked, by sub-sector (Chimica art. 10);
     ``higher_duties`` the difference owed for the duties of a higher level;
     ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
@@ -299,6 +303,7 @@ class CCNLWorkRules(BaseModel):
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
     monthly_tfr: RuleProvenance | None = None
+    tfr_base: ListedTfrBase | None = None
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     rating_premium_floor: RatingPremiumFloor | None = None
@@ -307,6 +312,7 @@ class CCNLWorkRules(BaseModel):
     thirteenth_presence_allowances: RuleProvenance | None = None
     deferred_supplementary_work: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
+    notice_variable_average: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     higher_duties_by_role: dict[str, HigherDutiesPay] = Field(default_factory=dict)
     replacement_retention: ReplacementRetention | None = None

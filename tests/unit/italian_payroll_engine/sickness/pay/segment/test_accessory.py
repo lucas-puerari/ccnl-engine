@@ -171,6 +171,9 @@ def _cut(
         ({"worker_rate": Decimal("0.5")}, {}, ("100", "50", "7.50")),
         # What the pay already leaves out is not cut again: 90 x 5 / 30 = 15.
         ({}, {"excluded": ("FIX",)}, ("100", "50", "5")),
+        # A rate lowered by the share of the month owed is taken back to the whole.
+        ({"ccnl_rate": Decimal("0.5")}, {"share": "0.5"}, ("100", "45", "0")),
+        ({}, {"share": "0"}, ("100", "45", "0")),
         ({}, {"owed": False}, ("100", "45", "0")),
         ({}, {"limit": None}, ("100", "50", "20")),
     ],

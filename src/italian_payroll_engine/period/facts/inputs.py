@@ -106,6 +106,14 @@ class PeriodFacts:
             settled later, over the twelve months of the institute (ASSIV art. 61).
             None adds nothing; zero explicitly states none. Paid in both extra
             months, paid ferie days and residual ferie, not in ordinary wages.
+        prior_year_work_allowances: Gross allowances named by the clause,
+            received in the calendar year before the run, whole: a CCNL that pays
+            them on the ferie adds a 312th of them to each day taken, above a
+            daily minimum. Funzioni locali 2025-2027 art. 30 c. 1-bis: shift,
+            external service and working conditions, from EUR 3 a day; Funzioni
+            centrali 2025-2027 art. 21 c. 1-bis: shift alone, from EUR 5. Zero
+            is none; ``None`` is unknown: a run with ferie pays none, with a
+            notice.
         shift_premium_average: Average monthly premium of the shifts that are
             not occasional (Unimatica arts. 114 and 115): for the tredicesima
             over the months of the year that mature it, for an absence over the
@@ -143,6 +151,12 @@ class PeriodFacts:
         fourteenth_shift_months: The same for the quattordicesima, of the twelve
             months it is of, for a CCNL that puts a monthly shift indemnity in it
             (Chimica, Lubrificanti e GPL artt. 9/10), whole months only.
+        ferie_shift_share: Part of the months in which the ferie of the run matured
+            that were on the shifts or on the night work, 0 to 1: nine months of
+            twelve are 0.75.  For a CCNL that puts the premium in the ferie by
+            twelfths of that year (Tessile-moda artigianato arts. 43 and 46; a month
+            with two weeks of it counts whole).  ``None`` is unknown: the whole
+            premium is paid, with a notice.
         piecework_hourly_average: Average hourly profit (utile di cottimo) over
             the paga base of the quarter before, of a worker paid by piecework
             (Federmeccanica, Confapi).  The engine pays it in the CCNL pay of
@@ -172,7 +186,9 @@ class PeriodFacts:
             code. State zero when an applicable code has no qualifying days.
             An omitted code is unknown, not ordinary attendance.
         annual_attendance: Certified worked and protected day counts for the
-            annual award in its due pay month. ``None`` means unknown.
+            annual award in its due pay month, or for the award year running
+            at the end of the employment in its last run, where the agreement
+            pays it. ``None`` means unknown.
         agile_work_days: Employer-confirmed dates worked in formal agile
             mode, not any day worked away from the usual site.
         weekly_rest_days: Days of weekly rest of the month, for a worker whose
@@ -228,6 +244,7 @@ class PeriodFacts:
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     supplementary_average: Decimal | None = None
+    prior_year_work_allowances: Decimal | None = None
     thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
@@ -235,6 +252,7 @@ class PeriodFacts:
     thirteenth_shift_months: int | None = None
     thirteenth_reduced_ratei: Decimal | None = None
     fourteenth_shift_months: int | None = None
+    ferie_shift_share: Decimal | None = None
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
@@ -301,6 +319,7 @@ class PeriodFacts:
             "agreed_diaria_days",
             "shift_premium_average",
             "supplementary_average",
+            "prior_year_work_allowances",
             "thirteenth_presence_average",
             "service_percentage_pay",
             "piecework_hourly_average",
@@ -323,6 +342,14 @@ class PeriodFacts:
             "PeriodFacts",
             (("foreign_service", self.foreign_service, bool, False),),
             feature=feature,
+        )
+        require_decimal(
+            self.ferie_shift_share,
+            "PeriodFacts.ferie_shift_share",
+            feature=feature,
+            minimum=Decimal(0),
+            maximum=Decimal(1),
+            optional=True,
         )
         require_decimal(
             self.thirteenth_reduced_ratei,

@@ -1190,9 +1190,9 @@
           },
           "page": "125",
           "section": "Art. 56 cc. 1-4",
-          "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL"
+          "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL [...] corrisposto pro-quota con riferimento a tanti dodicesimi quanti sono i mesi di servizio prestati dal lavoratore nell’anno precedente. A tal fine vengono fatti salvi i giorni di permesso mensili previsti dalla l. 104/1992, e le assenze dal servizio a titolo di congedo di maternità, i permessi ex art. 7 D.Lgs 119 del 2011, nonché i casi di assenza per gravidanze a rischio. La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero."
         },
-        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month.",
+        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. A month with at most 15 days of work for an absence c. 3 does not protect is not counted: PriorYearTaxFacts.unprotected_absence_months states them, and without it every month counts, with a notice. Not computed: the same months of the current year for who leaves, up to 21.67 each, which the run counts as worked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1201,7 +1201,8 @@
           "verification_status": "unverified"
         }
       },
-      "permanent_only": true
+      "permanent_only": true,
+      "protected_months_only": true
     }
   },
   "levels": [
@@ -5607,7 +5608,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "a8d98201031c63eb900a3fcf3d953fb49808aaf5a3e6082e86107af04f4dcaa5",
+    "source_hash": "b8e1124f4d8aba5f25ad034471e2fd8dc944b920571bde1351d97dc856ea7bb6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7683,9 +7684,9 @@
             },
             "page": "88",
             "section": "Art. 32 c. 5",
-            "quote": "un permesso di quindici giorni consecutivi"
+            "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni consecutivi, da fruire di norma entro trenta giorni dalla celebrazione del matrimonio, con corresponsione della retribuzione."
           },
-          "transformation": "Fifteen days at whole pay.",
+          "transformation": "Fifteen consecutive days at whole pay after probation for operai, impiegati and quadri. When the leave starts during the stated EmploymentPeriod.probation_until, no contractual pay is due. An eligible operaio keeps the INPS allowance after at least a week of employment (INPS msg. 2951/2023). R.D.L. 24 June 1937 n. 1334 and its conversion law 23 December 1937 n. 2387 are repealed (D.L. 25 June 2008 n. 112 and D.Lgs. 13 December 2010 n. 212, as normattiva.it shows on 2 January 2027); the contract condition applies to clerical staff too.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7693,7 +7694,12 @@
             "effective_from": "2026-01-01",
             "verification_status": "unverified"
           }
-        }
+        },
+        "after_probation": [
+          "impiegato",
+          "operaio",
+          "quadro"
+        ]
       }
     },
     "parental_hourly": {
@@ -10040,7 +10046,8 @@
       "exam_preparation": {
         "per_event_hours": "16",
         "years": 1,
-        "part_time_proportional": false,
+        "part_time_proportional": true,
+        "vertical_whole": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -10049,18 +10056,18 @@
               "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
               "kind": "associazione",
               "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
-              "published_on": "2025-11-11"
+              "published_on": "2025-11-11",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
             },
             "page": "92",
             "section": "Art. 34 c. 3",
-            "quote": "per i due giorni lavorativi, precedenti la sessione di esami"
+            "quote": "permessi retribuiti per tutti i giorni di esame e per i due giorni lavorativi, precedenti la sessione di esami"
           },
-          "transformation": "Two working days of eight hours before the session, beside the exam days.",
+          "transformation": "Two working days of eight hours before the session, beside the exam days. A horizontal part-timer's days are of fewer hours: 16 in proportion. A vertical or mixed part-timer keeps two days of work of the full-time hours: c. 3 does not reduce them, where c. 4 reduces the nine days of the university students for the 'part-time verticale o misto'. A day shorter than the full-time one in a mixed week is the caller's to state.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "extraction_timestamp": "2027-01-02T18:00:00Z",
             "effective_from": "2026-01-01",
             "verification_status": "unverified"
           }

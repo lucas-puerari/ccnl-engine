@@ -24,7 +24,7 @@ from italian_payroll_engine.working_time.standby.rules import (
     standby_issues,
     travel_pay,
 )
-from italian_payroll_engine.working_time.standby.share.rules import share_pay
+from italian_payroll_engine.working_time.standby.share.rules import call_rate, share_pay
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
@@ -213,11 +213,15 @@ def _band_pay(
 
     Raises:
         MissingRuleError: When the event counts hours and the CCNL pays by
-            the day only (no ``hourly_divisor``), or the hours of a holiday,
-            which only the CCNLs that pay a share of the hour set.
+            the day only (no ``hourly_divisor``), or the hours of a holiday or a
+            month, which only the CCNLs that pay a share of the pay set.
     """
-    if event.kind is StandbyKind.HOLIDAY_HOURS:
-        msg = "the CCNL sets no pay for an hour of standby on a holiday: state days"
+    unpriced = {
+        StandbyKind.HOLIDAY_HOURS: "an hour of standby on a holiday",
+        StandbyKind.MONTH: "a month of standby",
+    }.get(event.kind)
+    if unpriced is not None:
+        msg = f"the CCNL sets no pay for {unpriced}: state days"
         raise MissingRuleError(
             msg, as_of=event.event_date, feature=_FEATURE, ruleset=ruleset
         )
@@ -259,6 +263,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         fee = _ZERO
     else:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
+        fee += call_rate(event, rules.call_shares, ctx.hourly)
     call_pay = money(fee * event.calls)
     provenance = _provenance(event, rules)
     travel = travel_pay(event, rules, ctx.hourly)

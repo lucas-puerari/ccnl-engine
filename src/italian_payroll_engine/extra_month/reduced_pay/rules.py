@@ -25,7 +25,9 @@ def with_reduced_pay(
     ``prior_lost_ratei`` is the number of ratei lost in earlier months whose
     absence events this request does not carry. A qualifying month is one
     rateo even when only part of its days were employed; only reduced days
-    within employment reduce it, over the calendar length of that month.
+    within employment reduce it, over the calendar length of that month. In
+    another month a reduced day takes its share of what it accrues by days,
+    which is nothing under a rule of whole months.
 
     Returns:
         The same accrual with the reduced share, never below zero.
@@ -48,8 +50,12 @@ def with_reduced_pay(
         qualified = accrual.rule.qualifying_months(
             month, ended_on=end, non_accruing_days=non_accruing
         )
-        if qualified:
-            lost += (Decimal(1) - share) / Decimal(last)
+        unit = (
+            1 / Decimal(last)
+            if qualified
+            else accrual.rule.day_units(replace(window, start=day, end=day))
+        )
+        lost += (1 - share) * unit
     if lost >= accrual.accrued:
         return replace(accrual, months=0, day_units=Decimal(0))
     return replace(

@@ -803,7 +803,12 @@ def _pharmacist(career: int | None) -> PeriodInput:
         The January request with the career months stated or not.
     """
     request = _january(
-        replace(CONCIA_D2, ccnl_id="farmacie-private-h121", level_code="Q3")
+        replace(
+            CONCIA_D2,
+            ccnl_id="farmacie-private-h121",
+            level_code="Q3",
+            category=WorkerCategory.QUADRO,
+        )
     )
     seniority = request.employment.seniority
     assert seniority is not None

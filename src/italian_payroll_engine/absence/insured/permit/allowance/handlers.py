@@ -14,6 +14,8 @@ the share stands for is deducted from the pay, so that:
 - another marriage leave changes only the gross pay the allowance stands for: the
   days after the seven, and every day of a worker INPS owes nothing to, stay
   in the monthly pay.  On a net basis the net pay is that of a month worked.
+  The days or hours the CCNL does not owe are deducted
+  (:mod:`~italian_payroll_engine.absence.insured.permit.marriage.rules`).
 
 The allowance is paid by the run of the first day of the leave: the employer
 offsets it "con i contributi dovuti per il periodo di paga considerato".
@@ -21,6 +23,7 @@ offsets it "con i contributi dovuti per il periodo di paga considerato".
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -33,6 +36,11 @@ from italian_payroll_engine.absence.insured.permit.allowance.rules import (
     medical_base,
 )
 from italian_payroll_engine.absence.insured.permit.inputs import FEATURE
+from italian_payroll_engine.absence.insured.permit.marriage.rules import (
+    in_probation,
+    pay_not_owed,
+    probation_notice,
+)
 from italian_payroll_engine.absence.insured.posting.services import post_lines
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.payer.rules import day_cover
@@ -137,6 +145,8 @@ def handle_marriage_leave(
     rules = None if terms.rules is None else terms.rules.marriage_leave
     issues: list[CalculationIssue] = []
     units = allowance = replaced = top_up = _ZERO
+    lost = unpaid = _ZERO
+    probation = rules is not None and in_probation(rules, terms, event.days[0])
     if rules is None:
         issues.append(not_modelled(FEATURE))
     elif terms.category is None:
@@ -166,8 +176,14 @@ def handle_marriage_leave(
             units, allowance, replaced = marriage_allowance(
                 pay, rates, net_basis=rules.net_basis
             )
+    if rules is not None:
+        lost, unpaid = pay_not_owed(rules, terms, pay, event.days, span)
+        issues.extend(probation_notice(rules, terms, event.days[0]))
+    if probation:
+        replaced = top_up = _ZERO
     effect = post_lines(
         (
+            ("unpaid", -unpaid, _INTEGRATION, lost),
             ("abs", -replaced, _INTEGRATION, units),
             ("inps", allowance, "maternity_item", units),
             ("intg", top_up, _INTEGRATION, units),
@@ -178,8 +194,9 @@ def handle_marriage_leave(
     if top_up:
         # The month holds no pay of the leave: both parts are the base of the TFR.
         effect.tfr_delta += allowance + top_up
-    result = InsuredPay(units, replaced, allowance, int(units), top_up)
-    effect.cover = day_cover(result)
+    result = InsuredPay(units, replaced + unpaid, allowance, int(units), top_up)
+    # Hours the clause leaves out do not make the leave an unpaid one.
+    effect.cover = day_cover(result if probation else replace(result, deduction=_ZERO))
     effect.decisions = [
         _decision(
             FEATURE, terms, span, result, modelled=rules is not None, advanced=True

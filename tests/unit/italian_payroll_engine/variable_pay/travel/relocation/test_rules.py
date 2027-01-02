@@ -19,6 +19,7 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import (
     InvalidInputError,
     MissingRequiredFactError,
@@ -129,13 +130,48 @@ def _rules_2026() -> TravelAllowanceRules:
     return load_variable_pay_rules(2026).travel_allowance
 
 
-def test_a_transfer_exactly_at_the_remaining_cap_is_within_it() -> None:
-    """Half of 2 x 60 uses exactly the 60 left from the domestic cap."""
-    rules = _rules_2026()
-    event = _trip(relocation=True, relocation_exempt_used=Decimal("1489.37"))
-    assessment = relocation_assessment(event, rules, 2026, Decimal(60), None)
+@pytest.mark.parametrize(
+    ("used", "reason", "taxable"),
+    [
+        ("1489.37", "relocation_within_cap", "60.00"),
+        ("1489.38", "relocation_above_cap", "60.01"),
+    ],
+)
+def test_a_transfer_is_within_the_cap_up_to_the_last_cent(
+    used: str, reason: str, taxable: str
+) -> None:
+    """Half of 2 x 60 is 60: 60.00 left hold it, 59.99 do not."""
+    event = _trip(relocation=True, relocation_exempt_used=Decimal(used))
+    decision = relocation_assessment(
+        event, _rules_2026(), 2026, Decimal(60), None
+    ).decision()
 
-    assert assessment.decision().reason_code == "relocation_within_cap"
+    assert (decision.reason_code, decision.amount) == (reason, Decimal(taxable))
+    assert decision.status is CalculationStatus.FINAL
+
+
+def test_every_member_of_the_family_adds_a_diaria() -> None:
+    """Commercio art. 186: 60 + 2 x 60 + 2 x 36 are 252.00 a day."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    terms = TravelTerms(present(ccnl.work_rules).travel_allowance, "test")
+    event = _trip(relocation=True, dependants=2, dependent_children=2)
+
+    assessment = relocation_assessment(event, _rules_2026(), 2026, Decimal(60), terms)
+
+    assert assessment.daily == Decimal("252.00")
+
+
+def test_the_elements_left_out_are_not_in_the_months() -> None:
+    """Half of 1,000 without the 200 of an element the clause leaves out."""
+    clause = RelocationMonths(
+        family=Decimal(1), alone=Decimal("0.5"), excluded=("EDR",)
+    )
+    pay = (("BASE", Decimal(800)), ("EDR", Decimal(200)))
+    terms = TravelTerms(None, "x", monthly_pay=Decimal(1000), pay_parts=pay)
+
+    paid = _months_paid(_trip(relocation=True), clause, terms)
+
+    assert paid.daily_amount == Decimal("400.00")
 
 
 def test_the_transfer_decision_cites_the_exemption_rule() -> None:
@@ -257,7 +293,7 @@ def _months_of_half_and_one() -> TravelTerms:
     )
     rules = SimpleNamespace(relocation_share=None, relocation_months=clause)
     stub = SimpleNamespace(
-        resolved=lambda _day: rules,
+        resolved=lambda _day, **_: rules,
         hourly=SimpleNamespace(level_code="1"),
         monthly=lambda _base, _excluded: Decimal(1000),
     )

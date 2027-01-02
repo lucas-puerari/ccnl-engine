@@ -145,7 +145,8 @@ class ContractualFund(FundScope):
             for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
             funds, with a notice, and only when named once it states them
-            (Sanedil: unless the Cassa Edile collects it).
+            (Sanedil: unless the Cassa Edile collects it).  The ``alternative`` of
+            such a fund is owed once the employer states funds without it.
         on_statement: Whether only naming it posts the fund (Commercio art. 259).
         regular_only: Whether only a regular payroll can post the fund, even
             when other runs have the same competence month.
@@ -162,6 +163,10 @@ class ContractualFund(FundScope):
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when the text wants it whole.
+        alternative_short_terms: The clause that owes the element also to the fixed
+            terms too short for the fund, which only an employer that does not
+            pay it then owes something (Alimentari art. 74 bis: "a ciascun
+            lavoratore").
         alternative_in_pay: Whether the element is of the retribuzione di fatto
             (Commercio art. 106), in the overtime too (Terme art. 77 VIII).
         charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
@@ -187,6 +192,8 @@ class ContractualFund(FundScope):
             writing (FIA, art. 42): who has not waived it is named.
         default_opt_in: Treat an unstated worker choice as participation;
             an explicitly empty ``fund_opt_ins`` records a withdrawal (ABI art. 22).
+        default_opt_out: Treat an unstated choice as no enrolment, with a notice,
+            when the worker joins by a request (Legno art. 57 bis, ALTEA).
         charged_on_thirteenth: A yearly amount due only on the separate
             thirteenth run, not the regular December payroll (ABI art. 22).
         suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
@@ -233,6 +240,7 @@ class ContractualFund(FundScope):
     alternative_tfr: bool = False
     alternative_scaled: bool = True
     alternative_in_pay: bool = False
+    alternative_short_terms: RuleProvenance | None = None
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
     late_entry_whole: bool = False
@@ -245,18 +253,22 @@ class ContractualFund(FundScope):
     welfare: bool = False
     opt_in_from: date | None = None
     default_opt_in: bool = False
+    default_opt_out: bool = False
     charged_on_thirteenth: bool = False
     suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        choice = bool(self.alternative or self.alternative_in or self.group)
+        shared = any((self.alternative_in, self.group))
+        element = self.alternative is not None
         yearly, months = self.charged_yearly, self.charged_in_months
         whole_first = self.first_year_whole_from is not None
-        by_default = self.default_paid or self.on_statement
         refused = {
-            "a fund paid by default has no alternative or group": by_default and choice,
+            "a fund paid by default has no alternative_in or group": self.default_paid
+            and shared,
+            "a fund on_statement has no alternative or group": self.on_statement
+            and (shared or element),
             "a fund without a measure is posted on_statement": self.employer is None
             and not self.on_statement,
             "state charged_in_month or charged_in_months": bool(months)
@@ -273,14 +285,32 @@ class ContractualFund(FundScope):
             and not self.late_entry_whole,
             "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
             and not months,
+            "default_opt_out needs opt_in_from, without default_opt_in": (
+                self.default_opt_out
+                and (self.opt_in_from is None or self.default_opt_in)
+            ),
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
+        }
+        self._refuse(refused)
+        return self
+
+    @model_validator(mode="after")
+    def _check_alternative(self) -> Self:
+        own = self.alternative is not None and not self.alternative_in_pay
+        refused = {
             "alternative_in_pay needs an alternative": self.alternative_in_pay
             and self.alternative is None,
+            "alternative_short_terms needs an alternative of its own": (
+                self.alternative_short_terms is not None and not own
+            ),
         }
+        self._refuse(refused)
+        return self
+
+    def _refuse(self, refused: dict[str, bool]) -> None:
         if why := next((text for text, wrong in refused.items() if wrong), None):
             msg = f"{self.code}: {why}"
             raise ValueError(msg)
-        return self
 
     @property
     def charged_yearly(self) -> bool:

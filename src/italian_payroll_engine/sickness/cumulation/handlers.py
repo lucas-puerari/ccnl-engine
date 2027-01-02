@@ -37,6 +37,9 @@ from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
 )
 from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
 from italian_payroll_engine.sickness.cumulation.year.count.rules import unsummed
+from italian_payroll_engine.sickness.cumulation.year.previous.rules import (
+    previous_year_issues,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport
@@ -282,8 +285,9 @@ def year_issues(
             None,
         ),
     )
-    return tuple(
+    issues = [
         CalculationIssue(code, message, _PROVISIONAL, None, fact, "sickness", _RULE)
         for holds, code, message, fact in conditions
         if holds
-    )
+    ]
+    return (*issues, *previous_year_issues(year))

@@ -36,10 +36,12 @@ _CENT = Decimal("0.01")
 @pytest.mark.census("legno-arredamento-federlegno")
 @pytest.mark.parametrize(("month", "day"), [(10, "2026-10-04"), (11, "2026-11-01")])
 def test_a_holiday_on_the_sunday_pays_a_twenty_sixth(month: int, day: str) -> None:
-    """The quota is the monthly pay of the run over 26."""
+    """The quota is the monthly pay over 26, in a firm with its own premium."""
     result = calculate_period(
         PeriodCalculationRequest(
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(
+                headcount=Headcount(20), second_level_premium=True
+            ),
             period_id=PeriodId(2026, month),
             payment_date=date(2026, month, 27),
             ccnl_id="legno-arredamento-federlegno",

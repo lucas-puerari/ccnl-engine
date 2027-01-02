@@ -1,4 +1,4 @@
-"""School payroll consequences of a confirmed Espero cash suspension."""
+"""The named pay of the school Espero cash shares and their suspension."""
 
 from __future__ import annotations
 
@@ -73,6 +73,52 @@ def _cash_shares(result: PeriodResult) -> dict[str, Decimal]:
         for entry in result.ledger_entries
         if entry.account in _ACCOUNTS and entry.amount
     }
+
+
+@pytest.mark.parametrize(
+    ("level", "role", "last", "unpaid", "each"),
+    [
+        ("COLLABORATORE_SCOLASTICO", None, None, False, "15.15"),
+        ("FUNZIONARIO_ED_ESPERTO", "dsga", None, False, "22.11"),
+        ("COLLABORATORE_SCOLASTICO", None, date(2026, 3, 31), False, "18.93"),
+        ("COLLABORATORE_SCOLASTICO", None, None, True, "13.63"),
+    ],
+    ids=["ata", "dsga", "exit", "three-unpaid-days"],
+)
+def test_cash_shares_count_only_the_named_pay(
+    level: str, role: str | None, last: date | None, unpaid: bool, each: str
+) -> None:
+    """2001 accord art. 11(2) p. 481: "posizione stipendiale", IIS, thirteenth.
+
+    - ATA: 1% of the EUR 1,514.59 table pay; the CIA of EUR 88.80 is in the
+      TFR base alone (2007 art. 82 c. 3 p. 74): 15.15 each, not 16.03.
+    - DSGA: 1% of EUR 2,210.71, neither the CIA nor the DSGA allowance.
+    - Exit on 31 March: 1,514.59 and three twelfths of it, 378.65: 18.93.
+    - Three unpaid days: 27/30 of 1,514.59 = 1,363.13: 13.63.
+    """
+    events = (
+        (
+            AbsenceEvent(
+                date(2026, 3, 2),
+                Decimal(18),
+                end_date=date(2026, 3, 4),
+                no_pay_due=True,
+                working_days=3,
+            ),
+        )
+        if unpaid
+        else ()
+    )
+    result = commercio_run(
+        *events,
+        ccnl_id=_ID,
+        level_code=level,
+        roles=frozenset({role} if role else ()),
+        employment_period=EmploymentPeriod(date(2026, 1, 1), last),
+        pension_fund=PensionFundEnrolment("ESPERO", Decimal("0.01"), True),
+        public_end_of_service=PublicEndOfService.TFR_INPS,
+    )
+    assert _cash_shares(result) == dict.fromkeys(_ACCOUNTS, Decimal(each))
 
 
 @pytest.mark.parametrize(

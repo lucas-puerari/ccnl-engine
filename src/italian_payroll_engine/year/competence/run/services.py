@@ -27,7 +27,10 @@ from italian_payroll_engine.extra_month.models import (
     MonthAccrualRule,
 )
 from italian_payroll_engine.extra_month.monthly.services import year_ratei
-from italian_payroll_engine.extra_month.parental.services import kind_non_accruing
+from italian_payroll_engine.extra_month.parental.services import (
+    kind_non_accruing,
+    with_maternity,
+)
 from italian_payroll_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
@@ -192,7 +195,7 @@ def plan_year(
         non_accruing_days(events, own_rules, kind, recorded) | unpaid | stated
     )
     unknown_days = unknown | unstated
-    kind_days = kind_non_accruing(parental, events)
+    kind_days = with_maternity(kind_non_accruing(parental, events), ccnl, events)
     monthly, monthly_paid = year_ratei(plan, year_calendar, accrual_rule, non_accruing)
     kind_days = {
         kind: kind_days.get(kind, frozenset()) | monthly_paid for kind in ExtraMonthKind
@@ -218,7 +221,13 @@ def plan_year(
         leave_share=leave_share(extra_month_share, events),
         reduced_pay_days={}
         if ccnl is None
-        else reduced_shares(ccnl, events, plan.employment.level_code),
+        else reduced_shares(
+            ccnl,
+            events,
+            plan.employment.level_code,
+            worker=kind,
+            recorded=recorded,
+        ),
         kind_days=kind_days,
         monthly=monthly,
     )

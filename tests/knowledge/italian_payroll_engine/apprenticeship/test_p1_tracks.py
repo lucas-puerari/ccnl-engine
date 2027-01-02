@@ -17,6 +17,7 @@ import pytest
 
 from italian_payroll_engine.apprenticeship.models import ApprenticeshipPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import OutOfScopeError
 from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -71,6 +72,56 @@ def test_initial_qualifications_can_be_apprentice_destinations(
             ),
         )
         assert result.period_gross == Decimal(expected)
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+@pytest.mark.parametrize(
+    ("grade", "track"),
+    [
+        ("D", 24),
+        ("D2", 24),
+        ("D4", 24),
+        ("B", 36),
+        ("B2", 36),
+        ("B3", 36),
+        ("C", 36),
+        ("C1", 36),
+    ],
+)
+def test_sanita_wrong_destination_is_refused(grade: str, track: int) -> None:
+    """Art. 23(9), p. 29: B and C take 24 months, D takes 36."""
+    with pytest.raises(OutOfScopeError, match="does not cover destination level"):
+        commercio_run(
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code=grade,
+            contract_type=Apprentice(
+                0, track=f"Apprendistato professionalizzante {track} mesi"
+            ),
+        )
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+@pytest.mark.parametrize(
+    ("grade", "track", "elapsed", "expected"),
+    [
+        ("D", 36, 12, "1660.79"),
+        ("D", 36, 18, "1758.48"),
+        ("C", 24, 11, "1533.07"),
+        ("C", 24, 12, "1623.25"),
+    ],
+)
+def test_sanita_category_track_pay(
+    grade: str, track: int, elapsed: int, expected: str
+) -> None:
+    """Art. 23(9), (14), pp. 29, 31: D 1953.87 x .85/.90; C 1803.61 x .85/.90."""
+    result = commercio_run(
+        ccnl_id="sanita-privata-aiop-aris",
+        level_code=grade,
+        contract_type=Apprentice(
+            elapsed, track=f"Apprendistato professionalizzante {track} mesi"
+        ),
+    )
+    assert result.period_gross == Decimal(expected)
 
 
 @pytest.mark.census("sanita-privata-aiop-aris")

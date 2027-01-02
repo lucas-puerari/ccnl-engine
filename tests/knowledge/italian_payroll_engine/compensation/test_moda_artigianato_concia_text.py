@@ -8,6 +8,7 @@ provisions of the chimica; of their own they have:
   the chimica table is not in their classification (art. 31, pp. 58-63);
 - apprentices of levels 4 to 7 in the first group, 3s in the second and 3 in the
   third (art. 68, p. 93);
+- administrative apprentices "dal 7° al 3° (3° Super per gli impiegati)" (p. 92);
 - the notice of an impiegato of level 3s, that of the fourth (art. 103, p. 122).
 """
 
@@ -17,7 +18,7 @@ from datetime import date
 
 import pytest
 
-from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
 from italian_payroll_engine.inputs import (
     Apprentice,
     SeniorityFact,
@@ -128,3 +129,39 @@ def test_the_notice_of_the_level_three_super(
     assert days("3s", WorkerCategory.IMPIEGATO) == (0, super_)
     assert days("4", WorkerCategory.IMPIEGATO) == (0, super_)
     assert days("3", WorkerCategory.IMPIEGATO) == (0, third)
+
+
+def _clerk(subsector: str, level: str) -> str:
+    """Return the pay of an administrative apprentice after eighteen months.
+
+    Returns:
+        The gross pay of March 2026.
+    """
+    return _gross(
+        subsector,
+        level,
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=Apprentice(months_elapsed=18, track="impiegati_amministrativi"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("subsector", "level", "paid"),
+    [
+        ("concia", "3s", "1359.22"),  # 80% of 1,699.03
+        ("concia", "4", "1398.04"),  # of 1,747.55
+        ("chimica", "3", "1319.57"),  # of 1,649.46: "2° per gli impiegati"
+    ],
+)
+def test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super(
+    subsector: str, level: str, paid: str
+) -> None:
+    """Art. 68 p. 3 (p. 92), the fourth half-year at 80% (p. 95)."""
+    assert _clerk(subsector, level) == paid
+
+
+@pytest.mark.parametrize("level", ["3", "2"])
+def test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level(level: str) -> None:
+    """Of the clerks the third is not open, as it is to the operai."""
+    with pytest.raises(OutOfScopeError, match="does not cover"):
+        _clerk("concia", level)

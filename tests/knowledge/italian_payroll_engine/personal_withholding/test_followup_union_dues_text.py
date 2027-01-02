@@ -46,10 +46,19 @@ def test_telecom_dues() -> None:
 
 @pytest.mark.census("legno-arredamento-federlegno")
 def test_wood_dues() -> None:
-    """AE1: (1230.69 + 512.16 + 10.33 + 250) x 1% = 20.03."""
+    """AE1: (1230.69 + 512.16 + 10.33 + 250) x 1% = 20.03.
+
+    The firm has a second-level agreement: no guarantee element.
+    """
+    firm = {"second_level_premium": True}
     events = (BonusEvent(date(2026, 7, 1), Decimal(250)),)
     plain = run(
-        "regular", 7, ccnl=_WOOD, employment={"level_code": "AE1"}, events=events
+        "regular",
+        7,
+        ccnl=_WOOD,
+        employment={"level_code": "AE1"},
+        events=events,
+        employer=firm,
     )
     dues = run(
         "regular",
@@ -57,6 +66,7 @@ def test_wood_dues() -> None:
         ccnl=_WOOD,
         employment={"level_code": "AE1", "union_dues_from": _START},
         events=events,
+        employer=firm,
     )
     assert plain.paid_gross == Decimal("2003.18")
     assert plain.period_net - dues.period_net == Decimal("20.03")
@@ -85,7 +95,11 @@ def test_food_dues(roles: tuple[str, ...], expected: str) -> None:
 
 @pytest.mark.census("alimentari-federalimentare")
 def test_sugar_dues() -> None:
-    """Sugar: (1445.65 + 519.99 + 10.33 + 78.84) rounds to 2055; 0.8% is 16.44."""
+    """Sugar: 0.8% of the INPS pay, 2091.79 rounded to 2092: 16.74.
+
+    1445.65 + 519.99 + 10.33 + 78.84 and the fixed production premium of 36.98
+    (punto 17, p. 217).
+    """
     profile = {"subsector": "saccarifero"}
     plain = run("regular", 7, ccnl=_FOOD, employer=profile)
     dues = run(
@@ -95,5 +109,5 @@ def test_sugar_dues() -> None:
         employer=profile,
         employment={"union_dues_from": _START},
     )
-    assert plain.paid_gross == Decimal("2054.81")
-    assert plain.period_net - dues.period_net == Decimal("16.44")
+    assert plain.paid_gross == Decimal("2091.79")
+    assert plain.period_net - dues.period_net == Decimal("16.74")

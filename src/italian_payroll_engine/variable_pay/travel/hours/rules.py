@@ -18,6 +18,7 @@ from italian_payroll_engine.errors import (
     MissingRuleError,
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
@@ -94,7 +95,8 @@ def travel_hours_pay(
         the worker, the first span of a CCNL with two at all of it; zero
         when the event states its own amount, the CCNL pays no such share,
         the worker or the place has no allowance, or the ``daily`` amount of
-        the day absorbs the hours.
+        the day absorbs the hours.  Where the CCNL states an amount for each
+        hour: that amount, not rounded, and zero for hours not stated.
 
     Raises:
         MissingRuleError: When the event does not state the hours and no
@@ -102,8 +104,10 @@ def travel_hours_pay(
             base.
     """
     rules = _hours_rules(event, terms, daily)
-    if terms is None or rules is None or rules.travel_hours_share is None:
+    if terms is None or rules is None:
         return _ZERO
+    if rules.travel_hours_share is None:
+        return _hours_amount(event, rules, terms)
     if event.travel_hours is None and (daily > _ZERO or _quiet(rules, terms)):
         return _ZERO
     if event.travel_hours is None or terms.hourly is None:
@@ -129,14 +133,40 @@ def travel_hours_pay(
     return money(hours * base.rate)
 
 
+def _hours_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Return the pay of the hours of travel at the amount the CCNL states.
+
+    Returns:
+        The hours of the day times the amount, not rounded: the hours of a
+        mission spread over its days give their pay back to the cent.
+    """
+    with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+        amount = present(rules.travel_hours_amount).value_at(event.event_date)
+    return (event.travel_hours or _ZERO) * amount
+
+
+def _pays_hours(rules: CcnlTravelAllowance, daily: Decimal) -> bool:
+    """Return whether the CCNL pays the hours of travel of a day.
+
+    Returns:
+        ``True`` for a share of the pay, and for an amount on a day with an
+        allowance: the amount increases it and is not due alone.
+    """
+    if rules.travel_hours_share is not None:
+        return True
+    return rules.travel_hours_amount is not None and daily > _ZERO
+
+
 def _hours_rules(
     event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
 ) -> CcnlTravelAllowance | None:
     """Return the CCNL allowance when it pays the worker the hours of travel.
 
     Returns:
-        ``None`` when the event states its own amount, the CCNL pays no
-        share of the hour, the worker (the role left out included) or the
+        ``None`` when the event states its own amount, the CCNL pays
+        nothing for the hours, the worker (the role left out included) or the
         place has none, or the ``daily`` amount absorbs the hours.
     """
     rules = None if terms is None else terms.resolved(event.event_date)
@@ -146,7 +176,7 @@ def _hours_rules(
     held = terms.roles or ()
     left_out = tiers is not None and tiers.excluded_role in held
     if (
-        rules.travel_hours_share is None
+        not _pays_hours(rules, daily)
         or left_out
         or not terms.entitled(rules, event.event_date)
     ):
@@ -187,9 +217,14 @@ def unstated_hours(
         return []
     if _quiet(rules, terms):
         return []
-    share = f"{rules.travel_hours_share:.0%}"
+    share = rules.travel_hours_share
+    paid = (
+        "an amount for each hour of"
+        if share is None
+        else f"{share:.0%} of the hour for"
+    )
     message = (
-        f"the CCNL also pays {share} of the hour for the travel outside the "
+        f"the CCNL also pays {paid} the travel outside the "
         "working hours: the pay of those hours may be missing. State "
         "TravelAllowanceEvent.travel_hours, 0 for none"
     )

@@ -259,13 +259,14 @@ def _service_level(
 
     Returns:
         The effective level for this month's pay; the entry level when the
-        days are not given.
+        days are not given, or the hire date of a level that pays without it
+        (``Level.transition_hire_optional``).
 
     Raises:
-        InvalidInputError: If the hire date is unknown.
+        InvalidInputError: If the hire date of another level is unknown.
     """
     level, target, months = entry
-    if absent is None:
+    if absent is None or (hired_on is None and level.transition_hire_optional):
         return level
     if hired_on is None:
         msg = "hire date is required to count the months of effective service"

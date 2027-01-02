@@ -19,6 +19,10 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.presence.rules import ferie_day_rate
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.prior_year.rules import (
+    FERIE_ALLOWANCE,
+    ferie_allowance,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.variable_pay.commission.rules import (
@@ -37,7 +41,9 @@ from italian_payroll_engine.variable_pay.day_off.rules import day_off_pay
 from italian_payroll_engine.variable_pay.shift_average.rules import (
     extra_month_average,
     extra_month_shift_pay,
+    ferie_average,
     monthly_average,
+    notice_average,
     with_days_off,
 )
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
@@ -135,7 +141,8 @@ def absence_pay(
 
     Returns:
         ``chain`` with the diaria share and the commissions of the ferie and
-        paid permits, and the average shift premium of the ferie and holidays.
+        paid permits, the average shift premium of the ferie and holidays, and
+        the ferie allowance of the year before.
     """
     paid = diaria.absence_pay(chain, ccnl, request, competence)
     holidays = repo.load_national_holidays().in_year(competence.year)
@@ -168,6 +175,13 @@ def absence_pay(
             code="supplementary_average",
             description="deferred supplementary work on ferie",
         )
+    paid = with_commission(
+        paid,
+        ferie_allowance(ccnl, request, competence),
+        code=FERIE_ALLOWANCE,
+        description="ferie allowance on the variable pay of the year before",
+        tfr=False,
+    )
     return with_commission(paid, leave_commission(ccnl, request, competence))
 
 
@@ -209,7 +223,8 @@ def ferie_day_extra(ctx: RunContext) -> Decimal:
     daily = ferie_day_rate(
         ccnl.parameters.daily_presence_allowances, competence, request.held_roles
     )
-    average = run_shift_average(ctx) + role_leave_average(ccnl, request)
+    average = ferie_average(ctx.regular_chain, ccnl, request)
+    average += role_leave_average(ccnl, request)
     return daily + day_off_pay(
         ccnl,
         request,
@@ -238,7 +253,7 @@ def notice_shift_pay(
         of a year leave out of it: all of it but the part of the tredicesima.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
-    average = monthly_average(chain, ccnl, request)
+    average = notice_average(chain, ccnl, request)
     thirteenth, _ = extra_month_shift_pay(chain, ccnl, request, "thirteenth")
     return average, average * (payments - 12) - thirteenth
 
