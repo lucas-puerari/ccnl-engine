@@ -3618,7 +3618,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c973e112403fc3c385460da7bed57fd73aaea64600a7c44cd57a91b6ff1fcd04",
+      "source_hash": "066904bb2dd16f3d0d03ff454d110aee324e93693e3f727201b7bd3ef3eb4b95",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/funivie-anef.json.gz",
