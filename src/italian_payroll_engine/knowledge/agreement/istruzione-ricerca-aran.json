@@ -13737,8 +13737,30 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "valid_until": "2025-01-01",
+                "valid_until": "2024-01-01",
                 "value": "230.35"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "239.5583333333333333333333333",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-ir-2022-2024",
+                      "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                      "published_on": "2025-12-23",
+                      "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+                    },
+                    "page": "52",
+                    "section": "Art. 14 c. 1, Tabella A4",
+                    "quote": "Incrementi dal 1.1.2024: 110,50"
+                  },
+                  "transformation": "Add 110.50 to 2764.20 annually and divide by twelve without intermediate rounding."
+                }
               },
               {
                 "valid_from": "2025-01-01",
@@ -13768,7 +13790,7 @@
               "section": "Tabella A4; Art. 56 c. 2 (2024)",
               "quote": "DSGA 197,10 3.229,00"
             },
-            "transformation": "2019-2021 Table E1.1 p. 252 sets 2764.20 annually from 2022; 2022-2024 Table A4 p. 50 sets 3031.90 from 2025; 2025-2027 Table A4 p. 17 sets 3229.00 from 2027. Divide each annual rate by twelve without rounding prematurely; Art. 56 c. 2 p. 73 (2024) replaces CIA and includes this allowance in TFR."
+            "transformation": "2019-2021 Table E1.1 p. 252 sets 2764.20 annually from 2022; 2022-2024 Table A4 p. 50 sets 3031.90 from 2025; 2025-2027 Table A4 p. 17 sets 3229.00 from 2027. Divide each annual rate by twelve without rounding prematurely; Art. 56 c. 2 p. 73 (2024) replaces CIA and includes this allowance in TFR. A4 also increments the fixed allowance by EUR 110.50 from 1 January 2024, totalling EUR 2,874.70 for 2024."
           },
           "accessory_pay": true
         }
@@ -13896,7 +13918,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "feacaaac97467e3667fe0ecc2b7a8aeccc4e1057d0fc79ad685fcb91199eb1fa",
+    "source_hash": "3f27c6324f7b37c38bdbc06781d79242733175afb19d9a4355da15127ac8ec43",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

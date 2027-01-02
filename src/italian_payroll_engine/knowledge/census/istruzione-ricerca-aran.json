@@ -2435,9 +2435,10 @@
       "calculation": "role_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_direction_group_text.py::test_direction_fixed_replaces_cia",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_dsga_2024_text.py::test_2024_dsga_increase"
       ],
-      "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role."
+      "remediation": "Art. 56 p. 73: \"parte fissa\" replaces CIA; Table A4 p. 50 (2025) sets EUR 3,031.90/year, paid in twelve months to the dsga role. 2022-24 A4, PDF p. 52: from January 2024 the fixed part is (2,764.20 + 110.50) / 12; 3,031.90 annually follows from 2025."
     },
     {
       "id": "role_allowance_dsga_interim",
