@@ -8,7 +8,7 @@
 | **Codice CNEL** | S025 |
 | **Ultimo rinnovo** | 28 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 112 |
+| **Clausole con risposta** | 12 su 112 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -111,8 +111,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Orario di lavoro | Art. 56 c. 2 | non ancora calcolata |
     | Reperibilità | Art. 70 c. 3 | non ancora calcolata |
     | Reperibilità | Art. 70 cc. 3-5 | non ancora calcolata |
-    | Straordinario (2 clausole) | Art. 71 cc. 1, 3-4 | calcolata |
-    | Straordinario | Art. 71 cc. 1, 3-4 | calcolata, lettura da confermare |
+    | Straordinario (3 clausole) | Art. 71 cc. 1, 3-4 | calcolata |
     | Straordinario | Art. 71(3), PDF p. 71; art. 72(4), PDF p. 72 | calcolata |
 
 ??? note "Domeniche e festività: 2 clausole, 0 calcolate"

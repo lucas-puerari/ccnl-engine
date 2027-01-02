@@ -2092,7 +2092,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "03531d3797739b7fe39c6cd047e4c7d468c5d9c11ed2ea6b4d57ca61a22affb9",
+    "source_hash": "ac93e2e9d5bd5825d67b9ec83a3573b4f32aba5a679469aad7f00542ae216abc",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2584,6 +2584,7 @@
           },
           "hours_paid_apart": false,
           "role": "turni_6x6",
+          "shift_divisor": 156,
           "provenance": {
             "status": "verified",
             "location": {

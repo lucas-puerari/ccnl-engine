@@ -52,6 +52,7 @@ from italian_payroll_engine.working_time.hourly.components.rules import (
     counts_individual,
     individual,
     level_method,
+    named_individual,
     rateo,
     week_mismatch,
     with_hourly_rates,
@@ -228,6 +229,7 @@ class HourlyTerms:
         method: HourlyBaseMethod | None = None,
         *,
         excluded: tuple[str, ...] | None = None,
+        individual_codes: tuple[str, ...] | None = None,
         rateo_excluded: tuple[str, ...] = (),
         supplement: bool = False,
         overtime: bool = False,
@@ -243,6 +245,8 @@ class HourlyTerms:
                 without the contingenza, leaves the individual elements out.
             excluded: Allowances a band leaves out of its own base; ``None``
                 for those of the CCNL.
+            individual_codes: Individual elements named by the band, replacing
+                the general rule on individual pay for this base only.
             rateo_excluded: Elements paid monthly but excluded from the rateo.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
@@ -273,7 +277,10 @@ class HourlyTerms:
         )
         personal = individual(chain)
         state = "none"
-        if personal:
+        if individual_codes is not None:
+            selected, state = named_individual(personal, individual_codes)
+            parts_of_base += selected
+        elif personal:
             rule = supplements.individual_elements
             if rule is None or rule.provenance.status not in _SOURCED:
                 reject_underived(

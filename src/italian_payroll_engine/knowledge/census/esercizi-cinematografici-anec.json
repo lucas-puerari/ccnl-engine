@@ -420,7 +420,9 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_night_hours_beyond_the_eighth[beyond_8-U_NIGHT_BEYOND_8-6.50]"
+        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_night_hours_beyond_the_eighth[beyond_8-U_NIGHT_BEYOND_8-6.50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_night_premium_by_the_eighth_hour[beyond]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_night_premium_by_the_eighth_hour[to-8]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -629,6 +631,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[hospital-days-left-out]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[past-day-180]",
         "tests/unit/italian_payroll_engine/sickness/pay/reduced/test_anec_half_integration.py::test_half_of_the_gap_to_the_full_pay"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
@@ -661,6 +665,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[hospital-days-left-out]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[past-day-180]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_anec_hospital_counts.py::test_stated_hospital_days_do_not_exhaust_full_pay"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
@@ -693,7 +699,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_anec_pays_easter_sunday"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_anec_pays_easter_sunday",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_easter_sunday_is_one_more_day"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -710,7 +717,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[holiday-U_HOLIDAY_BEYOND_8]"
+        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[holiday-U_HOLIDAY_BEYOND_8]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_festive_hours_by_the_eighth[holiday-beyond]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_festive_hours_by_the_eighth[holiday]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -742,6 +751,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[past-day-180]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_top_up_of_a_long_illness[three-festivita]",
         "tests/unit/italian_payroll_engine/sickness/holiday/test_patron_day.py::test_each_clause_covers_the_stated_patron_for_both_absences[esercizi-cinematografici-anec]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
@@ -759,7 +770,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[rest_day-U_REST_DAY_BEYOND_8]"
+        "tests/integration/italian_payroll_engine/working_time/test_anec_beyond_eight.py::test_festive_hours_beyond_the_eighth[rest_day-U_REST_DAY_BEYOND_8]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_festive_hours_by_the_eighth[rest-day-beyond]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anec_hours_and_absence_text.py::test_the_festive_hours_by_the_eighth[rest-day]"
       ],
       "remediation": "Recheck linked scenario on agreement renewal."
     },
@@ -881,6 +894,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_anec_notice_text.py::test_the_operai_owe_fifteen_days[1]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anec_notice_text.py::test_the_operai_owe_fifteen_days[A]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_cinema_operai_levels_and_their_notice"
       ],
       "remediation": "Recheck linked scenario on agreement renewal; add coverage for level 1 alongside tested level A."

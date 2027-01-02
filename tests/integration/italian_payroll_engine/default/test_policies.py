@@ -479,6 +479,10 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "PeriodFacts.qualifying_second_level_paid": (
+        "honoured by the non-blocking equalisation_qualifying_pay_unstated notice; "
+        "the Uniontessile art. 12 ter text test checks the notice and amount"
+    ),
     "NoticeIndemnityEvent.retirement_conditions_met": (
         "read as not met, the ordinary case: a notice names the fact and blocks nothing"
     ),

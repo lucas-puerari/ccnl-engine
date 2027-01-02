@@ -1,13 +1,17 @@
 """Healthcare-only overtime in the Area Funzioni Centrali agreement."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 
@@ -30,6 +34,23 @@ def test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor() -> None:
     assert rate.band is not None
     assert rate.band.code == "OT_DIURNO"
     assert (hourly * rate.multiplier).quantize(Decimal("0.01")) == Decimal("30.72")
+
+
+def test_the_derived_healthcare_hour_excludes_seniority() -> None:
+    """The art. 71 hour is (3,846.60 + 320.55) / 156, with no scatto."""
+    terms = HourlyTerms(
+        ccnl=load_ccnl(_AGREEMENT),
+        level_code="DIRIGENTE_SANITARIO",
+        chain=MonthlyPayChain(
+            base=Decimal("3846.60"), seniority=Decimal(25), allowances=()
+        ),
+    )
+    base = terms.base(
+        date(2026, 3, 12), "OvertimeEvent.hourly_rate", "overtime", overtime=True
+    )
+    assert base.monthly == Decimal("4167.15")
+    assert base.divisor == Decimal(156)
+    assert base.rate == Decimal("26.7125")
 
 
 @pytest.mark.parametrize("code", ["PRIMA_FASCIA", "SECONDA_FASCIA"])

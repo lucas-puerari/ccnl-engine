@@ -1053,6 +1053,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_weekly_overtime_text.py::test_the_tiers_of_the_week[41-48]",
         "tests/unit/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
       ],
       "remediation": "Signed 2020 Art. 12 cc. 4, 8-11, PDF pp. 37-39: c. 8 says 'quote orarie degli elementi retributivi', not 'computivi' as printed in the reader statement. Art. 19 c. 1 includes the quadro function allowance in this base; c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company rule. Part-time Art. 10 instead references Art. 19 c. 2. Level Q eight hours at 28% include EUR 0.65 from the EUR 50 function allowance (50 / 173 * 8 * .28); no payable number changes because the stored clause and band were already right. Re-read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
@@ -1070,6 +1071,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_weekly_overtime_text.py::test_the_tiers_of_the_week[49-on]",
         "tests/unit/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-47-3-37.80-codes0]"
       ],
       "remediation": "Retest when art. 12 changes."
@@ -2314,7 +2316,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[gomma-plastica-federazione-gomma-plastica-E-2-0-2026-03-16-2026-05-15]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[gomma-plastica-federazione-gomma-plastica-E-2-0-2026-03-16-2026-05-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_rubber_notice_terms_text.py::test_two_months_past_ten_years_at_level_e"
       ],
       "remediation": "Only E, over 10 years, dismissal has a specific test; other bands remain unverified."
     },

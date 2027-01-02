@@ -73,6 +73,9 @@ class EqualisationElement(BaseModel):
             instead of a calendar year. Use the actual end of employment.
         second_level_difference: Offset only economic second-level treatments
             over that reference period, rather than individual elements.
+        second_level_paid_fact: Read only the worker's actual qualifying pay
+            (``PeriodFacts.qualifying_second_level_paid``) for a second-level
+            difference, not unrelated company or territorial elements.
         in_service_payment_month: Require service in the payment month instead
             of on 1 January; do not settle on termination before payment.
         deduct_individual: Whether individual pay reduces the yearly amount.
@@ -119,6 +122,7 @@ class EqualisationElement(BaseModel):
     reference_year_before: bool = True
     reference_from_month: int | None = Field(default=None, ge=1, le=12)
     second_level_difference: bool = False
+    second_level_paid_fact: bool = False
     in_service_payment_month: bool = False
     deduct_individual: bool = True
     paid_in_month: int | None = Field(default=None, ge=1, le=12)

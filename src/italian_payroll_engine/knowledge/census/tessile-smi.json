@@ -998,7 +998,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles0-37.71]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_night_shift_text.py::test_ordinary_night_work_outside_the_rotating_shifts[ordinary-44]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1015,7 +1016,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_night_work_by_the_assignment_to_the_night_shift[roles1-38.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_night_shift_text.py::test_ordinary_night_work_outside_the_rotating_shifts[permanent-45.5]"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },
@@ -1194,7 +1196,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[40-57.84]",
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_tessile_smi.py::test_daytime_overtime_rises_past_five_weekly_hours[43-59.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_the_weekday_overtime_past_the_fifth_weekly_hour"
       ],
       "remediation": "Recheck the linked tests against the clause when the text changes."
     },

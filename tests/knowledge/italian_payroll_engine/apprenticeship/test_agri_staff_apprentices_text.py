@@ -5,6 +5,10 @@ Annex E: professional apprentice for fourth category is two levels below
 fourth category (1335.93). Seasonal apprentices cannot be paid below
 fourth category. Annex F: 55% and 70% of the attributed conventional
 level for work, 10% of that rate for company training; school is unpaid.
+
+Annex F point 5 (p. 88): the third-level apprentice has 70% of the level on a
+path longer than a year, 80% otherwise.  Level 3, 1417.89, for a month of work:
+992.52 and 1134.31.
 """
 
 from datetime import date
@@ -103,3 +107,20 @@ def test_first_level_apprentice_work_and_training(
         )
         == expected_pay
     )
+
+
+@pytest.mark.parametrize(
+    ("months", "expected"), [(13, "992.52"), (12, "1134.31")], ids=["long", "short"]
+)
+def test_third_level_apprentice_pay(months: int, expected: str) -> None:
+    """The hours of work alone: 169 of them are the whole month."""
+    apprentice = Apprentice(
+        months_elapsed=3,
+        programme=ApprenticeshipProgramme.THIRD_LEVEL,
+        programme_months=months,
+        hours=DualHours(
+            school=Decimal(0), company_training=Decimal(0), work=Decimal(169)
+        ),
+    )
+
+    assert _gross("3", apprentice, hired=date(2026, 1, 1)) == Decimal(expected)

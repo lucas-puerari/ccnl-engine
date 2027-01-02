@@ -10,7 +10,7 @@
 | **Lavoratori** | 14.074 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 100 |
+| **Clausole con risposta** | 13 su 100 |
 
 [← Scheda del contratto](../orafi-argentieri-industria-federorafi.md)
 

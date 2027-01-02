@@ -232,8 +232,11 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
             field, feature, day, Unstated(name, "the band pays the hour, not the turn")
         )
     base = band_base(event, field, feature, band, terms)
+    premium = event.hours * rate
+    # Divide last: a repeating hourly rate can otherwise lose an exact half cent.
+    amount = premium if base is None else premium * base.monthly / base.divisor
     return SupplementPay(
-        money(event.hours * rate * (Decimal(1) if base is None else base.rate)),
+        money(amount),
         band,
         rate,
         event.hours,

@@ -8,7 +8,7 @@
 | **Codice CNEL** | C021 |
 | **Ultimo rinnovo** | 10 febbraio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 100 |
+| **Clausole con risposta** | 13 su 100 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -209,8 +209,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Preavviso | Allegato 9 art. 11 | non ancora calcolata |
     | Preavviso | Parte III art. 11 | calcolata, lettura da confermare |
-    | Preavviso | Parte prima art. 7 | calcolata |
-    | Preavviso | Parte prima art. 7 | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | Parte prima art. 7 | calcolata |
     | Trattamento di fine rapporto | Parte I art. 9 | non ancora calcolata |
 
 ??? note "Altro: 2 clausole, 2 calcolate"

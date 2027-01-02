@@ -217,6 +217,18 @@ def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
     return tuple((a.code, v) for a, v in chain.allowances if a.individual)
 
 
+def named_individual(
+    personal: tuple[tuple[str, Decimal], ...], codes: tuple[str, ...]
+) -> tuple[tuple[tuple[str, Decimal], ...], str]:
+    """Select only the individual pay elements expressly named by a band.
+
+    Returns:
+        The matching elements and their inclusion status for the decision.
+    """
+    selected = tuple(pair for pair in personal if pair[0] in codes)
+    return selected, "included" if selected else "not_included"
+
+
 def superminimi(chain: MonthlyPayChain) -> Decimal:
     """Return the individual elements of ``chain`` paid in the extra months.
 

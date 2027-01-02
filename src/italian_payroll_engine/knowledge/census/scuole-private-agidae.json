@@ -595,9 +595,11 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[scuole-private-agidae-L3-event4-night_work-12.94]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[scuole-private-agidae-L3-event4-night_work-12.94]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_only_the_former_category_superminimo_enters_the_night_base[elements0-12.94]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_only_the_former_category_superminimo_enters_the_night_base[elements1-14.46]"
       ],
-      "remediation": "Recheck the collected test on renewal."
+      "remediation": "Supply the former-category entitlement as individual element superminimo_ex_categoria; reassess eligibility and the night band on renewal."
     },
     {
       "id": "nursing_breaks_statutory",
@@ -997,7 +999,9 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/individual/test_historical_balances.py::test_worker_balance_in_regular_month_and_thirteenth[scuole-private-agidae-L1-frozen_seniority-True-hire_date2]"
+        "tests/integration/italian_payroll_engine/compensation/individual/test_historical_balances.py::test_worker_balance_in_regular_month_and_thirteenth[scuole-private-agidae-L1-frozen_seniority-True-hire_date2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_seniority_frozen_in_2005[january]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_seniority_frozen_in_2005[thirteenth]"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1203,7 +1207,11 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
+        "tests/integration/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_notice_of_the_closure_of_the_school[l2-closure]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_notice_of_the_closure_of_the_school[l2]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_notice_of_the_closure_of_the_school[l5-closure]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_notice_of_the_closure_of_the_school[l5]"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1220,7 +1228,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
+        "tests/integration/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_a_sickness_moves_the_notice",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_a_sickness_interrupts_the_notice[sick]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_a_sickness_interrupts_the_notice[well]"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1357,7 +1367,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_agidae_mission_days.py::test_fifty_euros_a_day_of_a_mission_of_several_days[three-days]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_agidae_mission_days.py::test_fifty_euros_a_day_of_a_mission_of_several_days[three-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_allowance_of_a_mission_of_several_days[one-of-four]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_allowance_of_a_mission_of_several_days[single-day]",
+        "tests/knowledge/italian_payroll_engine/termination/test_agidae_pay_and_notice_text.py::test_the_allowance_of_a_mission_of_several_days[three-days]"
       ],
       "remediation": "Recheck the collected test on renewal."
     },

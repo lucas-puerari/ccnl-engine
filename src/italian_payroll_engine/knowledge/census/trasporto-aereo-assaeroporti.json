@@ -804,7 +804,8 @@
       "calculation": "daily_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_twenty_two_days_of_presence[daily-day-work]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_NONSHIFT_DAILY]; value and collected source-specific test match the clause."
     },
@@ -821,7 +822,8 @@
       "calculation": "daily_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_twenty_two_days_of_presence[daily-shift]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G24_SHIFT_DAILY]; value and collected source-specific test match the clause."
     },
@@ -900,7 +902,8 @@
       "calculation": "field_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_twenty_two_days_of_presence[field-far]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_FAR_DAILY]; value and collected source-specific test match the clause."
     },
@@ -917,7 +920,8 @@
       "calculation": "field_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_nonscheduled_and_airport_near[20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_twenty_two_days_of_presence[field-near]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G26_NEAR_DAILY]; value and collected source-specific test match the clause."
     },
@@ -1319,7 +1323,8 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_daily_allowances.py::test_rotating_shift_and_far_airport",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_twenty_two_days_of_presence[shift]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.daily_presence_allowances[G25_SHIFT_DAILY]; value and collected source-specific test match the clause."
     },
@@ -1351,6 +1356,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_the_longer_limits[disability-190]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_the_longer_limits[disability-370]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_assaeroporti_convalescence.py::test_an_attested_disability_raises_both_limits"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.disability_increase; value and collected source-specific test match the clause."
@@ -1368,6 +1375,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_three_sick_days_after_the_earlier_ones[hospital]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_three_sick_days_after_the_earlier_ones[past-a-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_three_sick_days_after_the_earlier_ones[second-six-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_three_sick_days_after_the_earlier_ones[within-six-months]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_assaeroporti_counts.py::test_hospital_and_following_convalescence_count"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation; value and collected source-specific test match the clause."
@@ -1385,6 +1396,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_the_longer_limits[oncological-190]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_the_longer_limits[oncological-370]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_assaeroporti_counts.py::test_documented_illness_extends_overall_limit[oncological]"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.sickness_rules.cumulation.qualifying_kinds; value and collected source-specific test match the clause."
@@ -1552,7 +1565,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assaeroporti_travel_hours.py::test_only_the_hours_of_travel_are_paid[5-5.29]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assaeroporti_travel_hours.py::test_only_the_hours_of_travel_are_paid[5-5.29]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_assaeroporti_clauses_text.py::test_ten_hours_of_travel"
       ],
       "remediation": "Verified against src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.travel_allowance.travel_hours_share,travel_hours_base; value and collected source-specific test match the clause."
     },

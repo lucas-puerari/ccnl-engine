@@ -6,16 +6,32 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.agreement.validity.rules import rule_scope
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_clause
+from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
+from italian_payroll_engine.working_time.travel.rules import band_hours, band_series
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "discounted_daily", "divided_band", "tfr_part"]
+__all__ = [
+    "band_daily_amount",
+    "capped",
+    "discounted_daily",
+    "divided_band",
+    "mission_discount",
+    "tfr_part",
+    "unstated_duration",
+]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -165,9 +181,85 @@ def discounted_daily(
     Returns:
         The rounded reduced rate, or the unchanged rate without a discount.
     """
-    discount = max(
+    discount = mission_discount(event, rules)
+    return money(daily * (Decimal(1) - discount)) if discount else daily
+
+
+def mission_discount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance
+) -> Decimal:
+    """Select the discount the travel facts trigger.
+
+    Returns:
+        The largest applicable travel discount, or zero.
+    """
+    return max(
         rules.habitual_discount if event.habitual_travel else _ZERO,
         rules.long_mission_discount if event.mission_over_month else _ZERO,
         rules.two_month_mission_discount if event.mission_over_two_months else _ZERO,
     )
-    return money(daily * (Decimal(1) - discount)) if discount else daily
+
+
+def unstated_duration(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> list[CalculationIssue]:
+    """Explain a daily allowance paid on an assumed mission duration.
+
+    Returns:
+        One non-blocking notice when a contractual allowance was paid without
+        its duration, otherwise none.
+    """
+    if not daily or event.mission_hours is not None or event.daily_amount is not None:
+        return []
+    rules = None if terms is None else terms.resolved(event.event_date)
+    share = None if rules is None else rules.daily_share
+    if share is None or not share.assume_mission_long_enough:
+        return []
+    return [
+        CalculationIssue(
+            code="travel_mission_duration_unstated",
+            message=(
+                "The travel allowance assumes the mission exceeded the contractual "
+                "day. State TravelAllowanceEvent.mission_hours to check it."
+            ),
+            capability="travel_allowance",
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    ]
+
+
+def band_daily_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Resolve the duration band and the applicable mission discount.
+
+    Returns:
+        The discounted daily amount, or zero below the first band.
+
+    Raises:
+        MissingRuleError: When the exact mission duration is unpriced.
+    """
+    hours = band_hours(event, rules)
+    band = rules.band_of(hours)
+    if (
+        band is None
+        and rules.mission_duration
+        and any(
+            span.hours_from_exclusive and hours == span.hours_from
+            for span in rules.bands
+        )
+    ):
+        msg = "the CCNL does not state an allowance at this exact mission duration"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    if band is None:
+        return _ZERO
+    series = band_series(band, event)
+    with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+        daily = series.value_at(event.event_date)
+    if rules.bands_divisor is not None:
+        monthly = terms.monthly("pay", rules.bands_excluded)
+        daily = divided_band(event, rules, daily, monthly)
+    daily = mission_daily(event, rules.mission_diaria, daily)
+    return discounted_daily(event, rules, daily)

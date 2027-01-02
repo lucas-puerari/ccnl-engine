@@ -390,7 +390,9 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds2-paid2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_contribution_to_the_fund[fixed-term]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_contribution_to_the_fund[permanent]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
@@ -407,7 +409,9 @@
       "calculation": "health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_g01_funds.py::test_the_fund_or_its_element[fiori-recisi-ancef-3-funds3-paid3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_element_in_place_of_the_fund[march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_element_in_place_of_the_fund[thirteenth]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#parameters.health_funds against Articolo 54"
     },
@@ -544,7 +548,9 @@
       "calculation": "paid_permits",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]"
+        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiori_pays_the_permits_with_the_march_pay[period0-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_permits_are_paid_with_march[february]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_permits_are_paid_with_march[march]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.leave_rules.permit_deadline against Articolo 29"
     },
@@ -792,7 +798,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[fiori-recisi-ancef-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_holidays_on_a_sunday[november]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_holidays_on_a_sunday[october]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sunday_holidays against Articolo 31"
     },
@@ -1019,7 +1027,14 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_fiori_recisi_bands.py::test_the_share_of_the_daily_pay_by_mission_hours[abroad]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[20h-abroad]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[20h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[30h-abroad]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[30h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[5h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[8h-abroad]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiori_recisi_clauses_text.py::test_the_share_of_the_day_on_a_mission[8h]"
       ],
       "remediation": "Recheck src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.travel_allowance.bands against Articolo 39 lett. d"
     },

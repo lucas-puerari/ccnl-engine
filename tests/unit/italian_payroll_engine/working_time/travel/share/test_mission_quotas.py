@@ -68,10 +68,16 @@ def test_the_energia_rules(hours: str, facts: dict[str, object], quotas: str) ->
 @pytest.mark.parametrize(
     ("facts", "named"),
     [
-        ({}, "hours of the whole mission"),
-        ({"hours": "20", "rest_day_part": False}, "overnight stay"),
-        ({"hours": "20", "overnight": True, "rest_day_part": False}, "calendar days"),
-        ({"hours": "20", "overnight": False}, "part of a day off"),
+        ({}, "the hours of the whole mission"),
+        (
+            {"hours": "20", "rest_day_part": False},
+            "whether the mission has an overnight stay",
+        ),
+        (
+            {"hours": "20", "overnight": True, "rest_day_part": False},
+            "the calendar days of the mission",
+        ),
+        ({"hours": "20", "overnight": False}, "whether it covers part of a day off"),
     ],
     ids=["hours", "overnight", "mission-days", "rest-day"],
 )
@@ -85,6 +91,9 @@ def test_a_fact_the_rules_read_must_be_stated(
     """
     facts = dict(facts)
     hours = facts.pop("hours", None)
-    with pytest.raises(MissingRuleError, match=named) as raised:
+    with pytest.raises(MissingRuleError) as raised:
         mission_quotas(_event(hours, **facts), _ENERGIA)  # type: ignore[arg-type]
+    assert raised.value.detail == (
+        f"the CCNL diaria depends on {named}, and the event does not state it"
+    )
     assert "Pass TravelAllowanceEvent." in (raised.value.remediation or "")

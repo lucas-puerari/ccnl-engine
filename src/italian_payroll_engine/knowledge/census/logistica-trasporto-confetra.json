@@ -225,6 +225,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_pay_tables_text.py::test_the_junior_level_ends_with_2025",
         "tests/unit/italian_payroll_engine/compensation/element/test_level_transition.py::test_junior_pay_and_cutoff"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
@@ -648,7 +649,8 @@
       "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr"
+        "tests/integration/italian_payroll_engine/working_time/test_logistica_hourly_base.py::test_the_quadro_hour_counts_the_function_allowance_not_the_2021_edr",
+        "tests/knowledge/italian_payroll_engine/compensation/test_logistica_cash_handling_text.py::test_the_levels[quadro]"
       ],
       "remediation": "Recheck the linked collected node against this clause when source changes."
     },
@@ -1734,16 +1736,19 @@
       "variant": "compensatory_sunday",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 12"
+        "section": "Art. 12 c. 4"
       },
       "discriminant": "compensatory_sunday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]"
+        "tests/integration/italian_payroll_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_six_sunday_night_hours_round_the_premium_once",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_with_compensatory_rest[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_the_sunday_with_compensatory_rest[night]"
       ],
-      "remediation": "Recheck the linked collected node against this clause when source changes."
+      "remediation": "Recheck the 20% day and 50% night premiums; divide by the hourly divisor after applying the hours and rate."
     },
     {
       "id": "sunday_holiday_holiday_work",
@@ -1796,8 +1801,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition",
-        "tests/integration/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-one0-two0]"
+        "tests/integration/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_legacy_section_holiday_in_sickness[logistica-trasporto-confetra-4-one0-two0]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_logistica_section_two_sickness_text.py::test_a_holiday_in_half_pay_is_topped_up_to_the_whole_day",
+        "tests/unit/italian_payroll_engine/sickness/holiday/test_legacy_section.py::test_injury_holiday_uses_same_employer_condition"
       ],
       "remediation": "Recheck art. 71 c. 5 (p. 93) and the eligibility of section two (p. 92) at the next renewal."
     },

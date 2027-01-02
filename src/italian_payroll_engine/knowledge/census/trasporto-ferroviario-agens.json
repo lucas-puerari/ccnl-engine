@@ -870,7 +870,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event6-night_work-20.00]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event6-night_work-20.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_eight_hours_at_night_or_on_a_holiday[night]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1587,7 +1588,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[rotating_24h-6.60]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[rotating_24h-6.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_ten_days_of_shift[rotating-24h]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1604,7 +1606,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[two_periods-3.90]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_rotation_sets_the_daily_allowance[two_periods-3.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_ten_days_of_shift[two-periods]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1804,7 +1807,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_eight_hours_at_night_or_on_a_holiday[holiday]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -1866,6 +1870,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C1-7375.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C2-7261.17]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-C1-300-dismissal-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -1898,6 +1904,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[D1-4764.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[F1-3887.87]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-F1-1-dismissal-2]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -1945,6 +1953,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[A-11206.25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[Q1-14354.99]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-Q1-1-resignation-4]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -2172,7 +2182,10 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[5-False-16.00]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[5-False-16.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_a_day_of_trasferta[five-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_a_day_of_trasferta[four-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_a_day_of_trasferta[twelve-hours]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },
@@ -2189,7 +2202,9 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.travel_allowance.bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[13-True-45.50]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_agens_rotation.py::test_the_hours_away_choose_the_trasferta_band[13-True-45.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_a_day_of_trasferta[abroad-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_a_day_of_trasferta[abroad-short]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
     },

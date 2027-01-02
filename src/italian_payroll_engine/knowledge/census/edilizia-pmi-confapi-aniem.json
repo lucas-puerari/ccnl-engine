@@ -88,7 +88,8 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_a_sick_month_accrues_the_gross_less_its_real_withholdings[aniem]"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_a_sick_month_accrues_the_gross_less_its_real_withholdings[aniem]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_building_confapi_accrual_text.py::test_the_accrual_of_a_sick_month_bears_its_real_withholdings"
       ],
       "remediation": "Recheck Allegato E, points 3 and 4 (PDF pp. 193-194)."
     },
@@ -847,6 +848,8 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
         "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_building_confapi_loyalty_text.py::test_a_month_of_pay_each_year_past_twenty[anniversary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_building_confapi_loyalty_text.py::test_a_month_of_pay_each_year_past_twenty[before-the-anniversary]",
         "tests/unit/italian_payroll_engine/compensation/loyalty/test_rules.py::test_actual_uninterrupted_service_controls_award_month[edilizia-pmi-confapi-aniem]"
       ],
       "remediation": "Recheck Art. 65."

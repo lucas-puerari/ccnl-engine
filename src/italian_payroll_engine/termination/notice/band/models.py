@@ -40,6 +40,8 @@ class NoticeBand(BaseModel):
         indemnity_months: Monthly pays owed for a notice not given;
             ``None`` pays the months and days of the band, a day as a
             thirtieth of a month.
+        indemnity_hours: Conventional full-time hours paid for the whole
+            calendar term, over the full-time divisor (Confapi Lapidei art. 69).
         categories: The worker categories the band applies to; empty for
             every category (Alimentari art. 72 sets apart impiegati,
             intermedi and operai of the same level).
@@ -110,6 +112,7 @@ class NoticeBand(BaseModel):
     months: int = Field(default=0, ge=0)
     days: int = Field(default=0, ge=0)
     indemnity_months: Decimal | None = Field(default=None, gt=Decimal(0))
+    indemnity_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     categories: tuple[WorkerCategory, ...] = ()
     starts: NoticeStart | None = None
     hired_from: date | None = None

@@ -14,6 +14,9 @@ Testo ufficiale of April 2026, PDF pages.
 - Art. 24 D (pp. 53-55): the passages of level of the health area.
 
 Level 3, 1,750.37 a month: four hours are 41.19.
+
+Art. 115 c. 4 (pp. 113-114): a mission of more than 8 and up to 24 hours has a
+daily allowance of 15 euro, a longer one 30 euro a day.
 """
 
 from __future__ import annotations
@@ -145,3 +148,22 @@ def test_the_passages_of_the_health_area(
     codes = {i.code for i in result.issues}
 
     assert ("level_passage_reached" in codes) is reached
+
+
+@pytest.mark.parametrize(
+    ("days", "hours", "paid"),
+    [(1, 9, "15.00"), (1, 24, "15.00"), (2, 25, "60.00")],
+    ids=["nine-hours", "a-whole-day", "past-a-day"],
+)
+def test_the_diaria_of_a_mission(days: int, hours: int, paid: str) -> None:
+    """The total length of the mission picks the rate of each day."""
+    mission = TravelAllowanceEvent(
+        event_date=date(2026, 3, 10),
+        days=days,
+        outside_municipality=True,
+        meals_lodging="none",
+        tfr_base="none",
+        mission_hours=Decimal(hours),
+    )
+
+    assert amounts(_run(mission), "2026-03-regular_evt0") == [Decimal(paid)]

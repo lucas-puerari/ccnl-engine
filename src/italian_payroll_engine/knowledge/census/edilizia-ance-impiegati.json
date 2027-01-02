@@ -376,7 +376,8 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_impiegato_share"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_impiegato_share",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ance_impiegati_pay_text.py::test_the_sanedil_share_of_art_110_bis"
       ],
       "remediation": "Recheck the linked tests against the verbale of 18 July 2018, Allegato 1 when the text changes."
     },

@@ -155,8 +155,11 @@ def _second_level(
     """Return the second-level pay of the months of the reference period.
 
     Returns:
-        The monthly elements in force, in proportion for a part time.
+        The stated eligible payment, or the monthly elements in force,
+        in proportion for a part time under a rule that reads them.
     """
+    if element.second_level_paid_fact:
+        return request.qualifying_second_level_paid or Decimal(0)
     start, end, _ = reference_window(element, request, kind)
     period = request.employment_period
     if period is not None:
@@ -242,6 +245,8 @@ def _second_level_unknown(
         ``True`` when it does not say whether it has any, or, for an element
         that pays the difference, when it has some and states no amount.
     """
+    if element.second_level_paid_fact:
+        return False
     employer = request.employer
     if employer.second_level_premium is None:
         return True

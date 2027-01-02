@@ -54,7 +54,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, run
+from tests.knowledge.italian_payroll_engine.federturismo_cases import CCNL, amount, run
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
@@ -297,3 +297,29 @@ def test_the_hours_to_look_for_work_are_paid() -> None:
     (month,) = [i for i in result.pay_items if i.item_id.startswith("base_salary")]
     assert month.amount == Decimal("1671.59")
     assert not [i for i in result.pay_items if "_abs" in i.item_id]
+
+
+@pytest.mark.parametrize(
+    ("subsector", "expected"),
+    [
+        ("strutture_alberghiere", "995.51"),
+        ("aria_aperta", "995.51"),
+        ("aria_aperta_minori", "991.60"),
+    ],
+)
+def test_a_seasonal_business_gives_fifteen_days(subsector: str, expected: str) -> None:
+    """Art. 158 (p. 153) and art. 331 (p. 253): 15 days in place of the 20 of a C2.
+
+    A day is a thirtieth of 1,706.59 x 14 / 12 = 1,991.02: 995.51 for fifteen.
+    The small campsites pay a C2 1,699.88: 991.60.
+    """
+    period = EmploymentPeriod(date(2025, 1, 1), _LAST, _SENT, just_cause=False)
+    result = run(
+        8,
+        subsector,
+        period=period,
+        employer={"options": {"seasonal_business": "seasonal"}},
+        events=(NoticeIndemnityEvent(_LAST),),
+    )
+
+    assert amount(result, "_evt0") == Decimal(expected)

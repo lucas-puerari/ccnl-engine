@@ -138,6 +138,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_a_day_off_the_pay_is_a_twenty_sixth[unpaid]",
         "tests/unit/italian_payroll_engine/absence/test_fiaip_daily_quota.py::test_an_unpaid_day_deducts_one_twenty_sixth"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
@@ -305,6 +306,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_a_day_off_the_pay_is_a_twenty_sixth[unjustified]",
         "tests/unit/italian_payroll_engine/absence/test_fiaip_daily_quota.py::test_an_unpaid_day_deducts_one_twenty_sixth"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
@@ -322,7 +324,9 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_ebnaip_quotas[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_ebnaip_quotas[thirteenth]"
       ],
       "remediation": "Nessuna: il test FIAIP raccolto verifica €12 mensili nella quota datoriale; la tredicesima esclude la quota forfetaria."
     },
@@ -339,7 +343,9 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_agenti_immobiliari.py::test_paid_qsc_is_a_share_of_the_whole_monthly_pay",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_ebnaip_quotas[month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_ebnaip_quotas[thirteenth]"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
     },
@@ -600,7 +606,8 @@
       "calculation": "one_off",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_una_tantum.py::test_a_hire_within_the_vacancy_is_paid_its_months"
+        "tests/integration/italian_payroll_engine/compensation/test_una_tantum.py::test_a_hire_within_the_vacancy_is_paid_its_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_una_tantum_of_may_2026[from-2024]"
       ],
       "remediation": "The definitive CCNL text (p. 98) is followed: full to a hire before 1 January 2024, pro rata to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (p. 8) gives other dates (full before 1 January 2025, pro rata from 1 January 2023 to 1 September 2025), which overlap and contradict each other; recheck if the parties publish a correction."
     },
@@ -617,7 +624,8 @@
       "calculation": "one_off",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_una_tantum.py::test_may_2026_pays_the_whole_installment_apart"
+        "tests/integration/italian_payroll_engine/compensation/test_una_tantum.py::test_may_2026_pays_the_whole_installment_apart",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_una_tantum_of_may_2026[before-2024]"
       ],
       "remediation": "The definitive CCNL text (p. 98) is followed: full to a hire before 1 January 2024, pro rata to a hire from 1 January 2024 to 1 May 2025. The signed ipotesi (p. 8) gives other dates (full before 1 January 2025, pro rata from 1 January 2023 to 1 September 2025), which overlap and contradict each other; recheck if the parties publish a correction."
     },
@@ -801,6 +809,7 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permits_text.py::test_a_flexible_week_earns_permits[44-hours]",
         "tests/unit/italian_payroll_engine/working_time/test_fiaip_overtime.py::test_the_flexible_week_earns_45_or_70_minutes"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
@@ -818,6 +827,7 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permits_text.py::test_a_flexible_week_earns_permits[48-hours]",
         "tests/unit/italian_payroll_engine/working_time/test_fiaip_overtime.py::test_the_flexible_week_earns_45_or_70_minutes"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
@@ -883,6 +893,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiaip_pays_the_permits_with_the_december_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permits_text.py::test_the_permits_not_taken_are_paid_with_december",
         "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permit_deadline_text.py::test_unused_ex_festivita_are_paid_unless_carry_is_agreed[2026-12-None-352-0-expected1]",
         "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permit_deadline_text.py::test_unused_ex_festivita_are_paid_unless_carry_is_agreed[2027-6-True-384-120-expected4]"
       ],
@@ -1122,7 +1133,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[agenti-immobiliari-fiaip-IV]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_g01_clauses.py::test_ognissanti_and_4_november_on_the_first_sunday[agenti-immobiliari-fiaip-IV]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_ognissanti_and_4_november_on_a_sunday"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
     },
@@ -1244,6 +1256,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiaip_notice_text.py::test_the_days_of_every_level[five-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fiaip_notice_text.py::test_the_days_of_every_level[over-five]",
+        "tests/knowledge/italian_payroll_engine/termination/test_fiaip_notice_text.py::test_the_days_of_every_level[over-ten]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_calendar_days_from_the_1st_or_the_16th[dismissal-agenti-immobiliari-fiaip-Q-60-60]"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
@@ -1443,7 +1458,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[20-False-13.00]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[20-False-13.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_diaria_of_a_mission[8-to-24]"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
     },
@@ -1460,7 +1476,9 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[30-False-26.00]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_fiaip_reads_the_whole_mission[30-False-26.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_diaria_of_a_mission[over-24]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiaip_pay_text.py::test_the_diaria_of_a_mission[over-a-month]"
       ],
       "remediation": "Rivalutare il test al prossimo rinnovo."
     },

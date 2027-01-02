@@ -94,7 +94,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Interessi per ritardo della paga | Art. 11 | non ancora calcolata |
     | Minimo tabellare (5 clausole) | Apprendistato | calcolata |
     | Minimo tabellare | Art. 10 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 5 | calcolata |
+    | Minimo tabellare | Art. 10, p. 21 | calcolata |
     | Minimo tabellare | Art. 5 nota a verbale | non ancora calcolata |
     | Minimo tabellare | Art. 60 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 61 | non ancora calcolata |

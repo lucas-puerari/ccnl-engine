@@ -35,6 +35,7 @@ from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     posted,
     provincial,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 
 pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 
@@ -149,3 +150,51 @@ def test_the_ratei_of_a_short_term(absent: tuple[date, ...], paid: str) -> None:
     assert found["extra_month_thirteenth"] == D(paid)
     assert found["extra_month_fourteenth"] == D(paid)
     assert "leave_ferie" in found
+
+
+def test_the_month_once_transformed() -> None:
+    """Art. 23 (C p. 27): once permanent, "la stessa disciplina" of the others.
+
+    A full month of 169 hours as a fixed-term worker: 1,330.25 and 30.44% of it,
+    404.93.  The same month after the transformation: 1,330.25 and no terzo
+    elemento.
+    """
+    before = posted(otd_run("169"))
+    after = posted(agri_run())
+
+    assert (before["base_salary"], before["terzo_elemento"]) == (
+        D("1330.25"),
+        D("404.93"),
+    )
+    assert after["base_salary"] == D("1330.25")
+    assert "terzo_elemento" not in after
+
+
+def test_eban_of_a_fixed_term_worker() -> None:
+    """Art. 7 (C p. 11): 0.60% of 787.13 + 239.60, 6.16, and 10% of solidarity."""
+    found = amounts(otd_run("100"), "eban")
+
+    assert found == [D("6.16"), D("0.62")]
+
+
+@pytest.mark.parametrize(
+    ("years", "paid"),
+    [(2, []), (3, [D("3.31")])],
+    ids=["third-year", "fourth-year"],
+)
+def test_the_additional_element_of_the_fourth_year(
+    years: int, paid: list[Decimal]
+) -> None:
+    """Art. 54 bis (R p. 34), from 2027: 0.4% of 1,398.09 / 169 x 100 = 827.27."""
+    result = otd_run(
+        "100",
+        contract_type=FixedTerm(renewals=0, qualifying_years=years),
+        run=PayrollRun.regular(2027, 3),
+        payment_date=date(2027, 3, 27),
+    )
+
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("elemento_agg")
+    ] == paid

@@ -140,6 +140,28 @@ class DefaultCase:
     engine: PayrollEngine | None = None
 
 
+def _uniontessile_june(paid: Decimal | None) -> PeriodInput:
+    """Set or omit only the worker's qualifying second-level pay.
+
+    Returns:
+        The June Uniontessile run in which the EUR 110 award falls due.
+    """
+    worker = replace(
+        CONCIA_D2,
+        ccnl_id="tessile-pmi-uniontessile",
+        level_code="5",
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+    )
+    return replace(
+        regular_run(
+            6,
+            employment=worker,
+            facts=replace(FACTS, qualifying_second_level_paid=paid),
+        ),
+        employer=replace(EMPLOYER, second_level_premium=True),
+    )
+
+
 def _reduced_thirteenth(lost: Decimal | None) -> PeriodInput:
     """School extra month with or without the earlier reduced-pay fact.
 
@@ -1348,6 +1370,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             Decimal(4),
             {"meal_voucher_count": 3, "meal_voucher_cost": Decimal(10)},
         ),
+    ),
+    "PeriodFacts.qualifying_second_level_paid": (
+        DefaultCase(_uniontessile_june(Decimal(40)), _uniontessile_june(None)),
     ),
     "PeriodFacts.project_paid_ytd": (
         _period_fact_pair(

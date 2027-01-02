@@ -364,11 +364,11 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Domeniche e festività | Art. 133 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 134 | calcolata |
+    | Domeniche e festività | Art. 394 c. 2 e art. 395 | calcolata |
     | Domeniche e festività | Artt. 134-135 | calcolata |
     | Domeniche e festività | Artt. 273-275 | calcolata, lettura da confermare |
     | Domeniche e festività | Artt. 298-301 | non ancora calcolata |
     | Domeniche e festività | Artt. 381-385 | calcolata, lettura da confermare |
-    | Domeniche e festività | Artt. 394-397 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 32 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

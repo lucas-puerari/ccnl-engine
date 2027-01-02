@@ -7,7 +7,7 @@
       "institute": "annual_leave",
       "variant": "apprentice",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "apprentice",
@@ -22,7 +22,7 @@
       "institute": "annual_leave",
       "variant": "five_day_week",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 31"
       },
       "discriminant": "five_day_week",
@@ -37,7 +37,7 @@
       "institute": "annual_leave",
       "variant": "permanent",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 31"
       },
       "discriminant": "permanent",
@@ -52,7 +52,7 @@
       "institute": "annual_leave",
       "variant": "seasonal",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 31"
       },
       "discriminant": "seasonal",
@@ -67,7 +67,7 @@
       "institute": "annual_leave",
       "variant": "seasonal_percentage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 42"
       },
       "discriminant": "seasonal_percentage",
@@ -82,7 +82,7 @@
       "institute": "base_salary",
       "variant": "apprentice_level_5",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "apprentice_level_5",
@@ -97,7 +97,7 @@
       "institute": "base_salary",
       "variant": "apprentice_levels_1_to_4",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "apprentice_levels_1_to_4",
@@ -157,7 +157,7 @@
       "institute": "base_salary",
       "variant": "hourly_daily_divisors",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 25"
       },
       "discriminant": "hourly_daily_divisors",
@@ -172,7 +172,7 @@
       "institute": "bonus_pdr",
       "variant": "company",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 26"
       },
       "discriminant": "company",
@@ -187,7 +187,7 @@
       "institute": "cash_handling",
       "variant": "responsible",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 38"
       },
       "discriminant": "responsible",
@@ -232,7 +232,7 @@
       "institute": "fourteenth_month",
       "variant": "permanent",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 33"
       },
       "discriminant": "permanent",
@@ -247,7 +247,7 @@
       "institute": "fourteenth_month",
       "variant": "seasonal_percentage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 42"
       },
       "discriminant": "seasonal_percentage",
@@ -262,7 +262,7 @@
       "institute": "healthcare_fund",
       "variant": "permanent",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 48"
       },
       "discriminant": "permanent",
@@ -277,7 +277,7 @@
       "institute": "healthcare_fund",
       "variant": "seasonal",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 48"
       },
       "discriminant": "seasonal",
@@ -292,7 +292,7 @@
       "institute": "heavy_work",
       "variant": "operai",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 18"
       },
       "discriminant": "operai",
@@ -322,7 +322,7 @@
       "institute": "night_work",
       "variant": "outside_shift",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "outside_shift",
@@ -337,7 +337,7 @@
       "institute": "night_work",
       "variant": "shift",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "shift",
@@ -352,7 +352,7 @@
       "institute": "overtime",
       "variant": "holiday_daytime",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "holiday_daytime",
@@ -369,7 +369,7 @@
       "institute": "overtime",
       "variant": "holiday_night",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "holiday_night",
@@ -386,7 +386,7 @@
       "institute": "overtime",
       "variant": "weekday_daytime",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "weekday_daytime",
@@ -403,7 +403,7 @@
       "institute": "overtime",
       "variant": "weekday_night",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "weekday_night",
@@ -420,7 +420,7 @@
       "institute": "paid_leave",
       "variant": "assembly",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 65"
       },
       "discriminant": "assembly",
@@ -465,7 +465,7 @@
       "institute": "paid_leave",
       "variant": "family_emergency",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 10"
       },
       "discriminant": "family_emergency",
@@ -480,7 +480,7 @@
       "institute": "paid_leave",
       "variant": "marriage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 27"
       },
       "discriminant": "marriage",
@@ -495,7 +495,7 @@
       "institute": "paid_leave",
       "variant": "military_recall",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 28"
       },
       "discriminant": "military_recall",
@@ -525,7 +525,7 @@
       "institute": "paid_leave",
       "variant": "rsu",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 61"
       },
       "discriminant": "rsu",
@@ -585,7 +585,7 @@
       "institute": "paid_leave",
       "variant": "study",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 29"
       },
       "discriminant": "study",
@@ -600,7 +600,7 @@
       "institute": "paid_leave",
       "variant": "study_italian",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 30"
       },
       "discriminant": "study_italian",
@@ -615,7 +615,7 @@
       "institute": "paid_leave",
       "variant": "union_officer",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 63"
       },
       "discriminant": "union_officer",
@@ -630,7 +630,7 @@
       "institute": "paid_working_time",
       "variant": "flexible_hours",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 15"
       },
       "discriminant": "flexible_hours",
@@ -645,7 +645,7 @@
       "institute": "paid_working_time",
       "variant": "seasonal_existing_rol",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 15"
       },
       "discriminant": "seasonal_existing_rol",
@@ -705,7 +705,7 @@
       "institute": "paid_working_time",
       "variant": "stoppage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 19"
       },
       "discriminant": "stoppage",
@@ -735,7 +735,7 @@
       "institute": "seniority",
       "variant": "biennial_category_changes",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 32"
       },
       "discriminant": "biennial_category_changes",
@@ -750,7 +750,7 @@
       "institute": "seniority",
       "variant": "confirmed_apprentice_credit",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "confirmed_apprentice_credit",
@@ -795,7 +795,7 @@
       "institute": "sickness",
       "variant": "apprentice",
       "source": {
-        "document_id": "tabacco-apti-rinnovo-2025",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "apprentice",
@@ -803,6 +803,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[from-day-1]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[past-six-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_six_months_of_the_apprentice[third-month]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_a_tabacco_apprentice_takes_full_pay_six_months_a_year"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -812,7 +815,7 @@
       "institute": "sickness",
       "variant": "impiegati_5_to_10_years",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_5_to_10_years",
@@ -820,6 +823,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[5to10-none]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -829,7 +835,7 @@
       "institute": "sickness",
       "variant": "impiegati_over_10_years",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_over_10_years",
@@ -837,6 +843,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[over10-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[over10-half]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -846,7 +854,7 @@
       "institute": "sickness",
       "variant": "impiegati_under_5_years",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 34"
       },
       "discriminant": "impiegati_under_5_years",
@@ -854,6 +862,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_months_of_the_impiegati[under5-none]",
         "tests/unit/italian_payroll_engine/sickness/variant/test_rules.py::test_tabacco_impiegati_and_quadri_take_the_twelve_months"
       ],
       "remediation": "Recheck when signed text or test changes."
@@ -878,7 +889,7 @@
       "institute": "sickness",
       "variant": "quadri_permanent",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 12"
       },
       "discriminant": "quadri_permanent",
@@ -893,7 +904,7 @@
       "institute": "sunday_holiday",
       "variant": "rest_day",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 17"
       },
       "discriminant": "rest_day",
@@ -908,7 +919,7 @@
       "institute": "sunday_holiday",
       "variant": "rome_patron",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 16"
       },
       "discriminant": "rome_patron",
@@ -925,7 +936,7 @@
       "institute": "sunday_holiday",
       "variant": "seasonal_percentage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 42"
       },
       "discriminant": "seasonal_percentage",
@@ -940,7 +951,7 @@
       "institute": "sunday_holiday",
       "variant": "sunday_falling_holiday",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 16"
       },
       "discriminant": "sunday_falling_holiday",
@@ -955,7 +966,7 @@
       "institute": "sunday_holiday",
       "variant": "worked_holiday",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 16"
       },
       "discriminant": "worked_holiday",
@@ -985,7 +996,7 @@
       "institute": "termination_notice",
       "variant": "impiegati_quadri",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 39"
       },
       "discriminant": "impiegati_quadri",
@@ -1000,7 +1011,7 @@
       "institute": "termination_notice",
       "variant": "just_cause_resignation",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 45"
       },
       "discriminant": "just_cause_resignation",
@@ -1015,7 +1026,7 @@
       "institute": "termination_notice",
       "variant": "operai",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 39"
       },
       "discriminant": "operai",
@@ -1023,7 +1034,9 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[4A]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[5]"
       ],
       "remediation": "Recheck the one-week operai notice on source or test change."
     },
@@ -1032,7 +1045,7 @@
       "institute": "termination_tfr",
       "variant": "parental_leave_advance",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 50"
       },
       "discriminant": "parental_leave_advance",
@@ -1047,7 +1060,7 @@
       "institute": "termination_tfr",
       "variant": "permanent_components",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 40"
       },
       "discriminant": "permanent_components",
@@ -1077,7 +1090,7 @@
       "institute": "termination_tfr",
       "variant": "seasonal_components",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 41"
       },
       "discriminant": "seasonal_components",
@@ -1092,7 +1105,7 @@
       "institute": "thirteenth_month",
       "variant": "permanent",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 33"
       },
       "discriminant": "permanent",
@@ -1107,7 +1120,7 @@
       "institute": "thirteenth_month",
       "variant": "seasonal_percentage",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 42"
       },
       "discriminant": "seasonal_percentage",
@@ -1122,7 +1135,7 @@
       "institute": "transfer_allowance",
       "variant": "family",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 36"
       },
       "discriminant": "family",
@@ -1137,7 +1150,7 @@
       "institute": "transfer_allowance",
       "variant": "single",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 36"
       },
       "discriminant": "single",
@@ -1152,7 +1165,7 @@
       "institute": "travel_allowance",
       "variant": "overnight",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 37"
       },
       "discriminant": "overnight",
@@ -1160,7 +1173,10 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_tabacco_expense_share.py::test_the_share_of_the_documented_expenses[150]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[150]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[no-night]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_fifth_of_the_documented_expenses[rounded]"
       ],
       "remediation": "Recheck when signed text or test changes."
     },
@@ -1169,7 +1185,7 @@
       "institute": "union_dues",
       "variant": "delegated",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 64"
       },
       "discriminant": "delegated",
@@ -1184,7 +1200,7 @@
       "institute": "worker_category",
       "variant": "fifth_sixth_experience",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 12"
       },
       "discriminant": "fifth_sixth_experience",
@@ -1199,7 +1215,7 @@
       "institute": "worker_category",
       "variant": "grade_3b",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 12"
       },
       "discriminant": "grade_3b",
@@ -1214,7 +1230,7 @@
       "institute": "worker_category",
       "variant": "higher_duties",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 14"
       },
       "discriminant": "higher_duties",
@@ -1229,7 +1245,7 @@
       "institute": "worker_category",
       "variant": "quadri",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 12"
       },
       "discriminant": "quadri",
@@ -1244,7 +1260,7 @@
       "institute": "workplace_injury",
       "variant": "apprentice",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 6"
       },
       "discriminant": "apprentice",
@@ -1259,7 +1275,7 @@
       "institute": "workplace_injury",
       "variant": "operai",
       "source": {
-        "document_id": "tabacco-apti-ccnl-2021-2024",
+        "document_id": "flai-ccnl-tabacco-2025-2028",
         "section": "Articolo 35"
       },
       "discriminant": "operai",

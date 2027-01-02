@@ -8,7 +8,7 @@
 | **Codice CNEL** | B101 |
 | **Ultimo rinnovo** | 7 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 147 |
+| **Clausole con risposta** | 10 su 147 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -162,9 +162,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 31 | non ancora calcolata |
     | Domeniche e festività | Art. 35 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 35 | non ancora calcolata |
-    | Domeniche e festività | Art. 38-39 | calcolata |
-    | Domeniche e festività | Art. 38-39 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 39 | calcolata |
     | Domeniche e festività | Art. 40-41 | non ancora calcolata |
+    | Domeniche e festività | Artt. 38 e 50 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 24 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -109,7 +109,8 @@ class NoticeTerms:
         outside_tfr: The elements the TFR leaves out, with their ratei.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
-        month_hours: Hours of the worker's month, for a notice in hours.
+        month_hours: Hours of the worker's month, for a scheduled notice.
+        full_time_month_hours: Full-time divisor for a conventional hours quota.
         source: Location of the clause, if recorded.
     """
 
@@ -125,6 +126,7 @@ class NoticeTerms:
     rule: str
     rule_version: str
     month_hours: Decimal | None = None
+    full_time_month_hours: Decimal | None = None
     source: SourceLocation | None = None
     category: WorkerCategory | None = None
     probation_until: date | None = None
@@ -314,8 +316,8 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     day = ctx.contract.tctx.competence
     payments = yearly_payments(ccnl, day)
     average, unpaid = notice_shift_pay(ctx, chain, payments)
-    month = ccnl.parameters.hourly_divisor.value_at(day)
-    month *= part_time_ratio(request) or 1
+    full_month = ccnl.parameters.hourly_divisor.value_at(day)
+    month = full_month * (part_time_ratio(request) or 1)
     paid_by_hour = Decimal(0)
     if rules is not None and rules.hourly_elements:
         paid_by_hour = hourly_month(chain, day, month)
@@ -356,6 +358,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + average
         + board,
         month_hours=month,
+        full_time_month_hours=full_month,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments)
         + unpaid

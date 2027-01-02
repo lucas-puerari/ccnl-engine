@@ -115,3 +115,47 @@ def test_no_notice_in_the_probation(cause: TerminationCause) -> None:
 
     assert decision(result, "notice_not_owed_in_probation").amount == 0
     assert base.amount == Decimal("1133.50")
+
+
+@pytest.mark.parametrize(
+    ("hours", "amount"),
+    [(Decimal(0), "5856.63"), (Decimal(8), "8784.95")],
+    ids=["untrained", "trained"],
+)
+def test_a_funded_training_adds_a_month(hours: Decimal, amount: str) -> None:
+    """Art. 62, renewal of 23 February 2026: "incrementati di n. 1 mese".
+
+    An impiegato of F who resigns with the training behind: three months of
+    2,703.06 x 13 / 12 instead of two.
+    """
+    result = terminate(
+        Leaver(_ID, "F", date(2025, 11, 1), _OFFICE),
+        _ACT,
+        _LEFT,
+        training_hours=hours,
+    )
+
+    assert decision(result, "notice_withheld_from_worker").amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "amount"),
+    [
+        ("B", _OFFICE, "991.48"),
+        ("D", _OFFICE, "2455.92"),
+        ("D", _MANUAL, "1674.49"),
+    ],
+    ids=["B-impiegato", "D-impiegato", "D-operaio"],
+)
+def test_the_category_sets_the_notice(
+    level: str, category: WorkerCategory, amount: str
+) -> None:
+    """Arts. 11 and 62: impiegati and operai share levels B, C and D.
+
+    Dismissed on 30 April 2026: half a month for an impiegato of B, a month at
+    D, 15 working days of May's 22 for an operaio: 2,267.00 x 13 / 12 =
+    2,455.92.
+    """
+    worker = Leaver(_ID, level, date(2025, 1, 1), category)
+
+    assert _notice(worker, _FIRED) == Decimal(amount)

@@ -204,3 +204,23 @@ def test_an_injury_keeps_the_service() -> None:
     assert _items(result, "seniority_earning") == [Decimal("18.59")]
     assert result.extra_months == _run().extra_months
     assert _ferie(result) == _ferie(_run())
+
+
+@pytest.mark.parametrize(
+    ("roles", "night_hours"),
+    [(frozenset(), 0), (frozenset({"lavoratore_notturno"}), 26)],
+    ids=["day-worker", "night-worker"],
+)
+def test_the_permits_of_a_month(roles: frozenset[str], night_hours: int) -> None:
+    """A twelfth of the four days of art. 60 (p. 96) and of the 26 hours of art. 54.
+
+    Art. 54 (p. 92): "Ai lavoratori notturni viene concessa una riduzione di
+    orario di 26 ore su base annua".
+    """
+    result = _run(
+        month=5, employment_period=EmploymentPeriod(date(2026, 5, 1)), roles=roles
+    )
+    accrued = {b.bucket: b.accrued for b in result.leave_balances}
+
+    assert accrued[LeaveBucket.GIORNATE_PERMESSO] == Decimal(4) / 12
+    assert accrued.get(LeaveBucket.ROL, Decimal(0)) == Decimal(night_hours) / 12

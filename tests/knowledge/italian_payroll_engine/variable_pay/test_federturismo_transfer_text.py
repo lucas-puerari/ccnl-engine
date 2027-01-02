@@ -18,7 +18,7 @@ import pytest
 
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.events import TravelAllowanceEvent
-from tests.knowledge.italian_payroll_engine.federturismo_cases import items, run
+from tests.knowledge.italian_payroll_engine.federturismo_cases import amount, items, run
 
 pytestmark = pytest.mark.census("industria-turistica-federturismo")
 
@@ -57,3 +57,24 @@ def test_a_transfer_is_paid_a_month(
         employment={"individual_elements": individual},
     )
     assert sum(items(result, "_evt0").values()) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("hours", "abroad", "paid"),
+    [("24", False, "9.73"), ("8", False, "6.49"), ("24", True, "12.97")],
+    ids=["whole-day", "partial-day", "abroad"],
+)
+def test_a_day_of_a_mission(hours: str, paid: str, *, abroad: bool) -> None:
+    """Art. 196 (p. 174): 15, 10 or 20% of a 26th of 1,686.59, a travel firm."""
+    mission = TravelAllowanceEvent(
+        date(2026, 9, 10),
+        1,
+        True,
+        "both",
+        hours_away=Decimal(hours),
+        abroad=abroad,
+        tfr_base="none",
+    )
+    result = run(9, "imprese_viaggi_turismo", events=(mission,))
+
+    assert amount(result, "_evt0") == Decimal(paid)

@@ -94,7 +94,6 @@ La data di scadenza non è nei dati di questa pagina.
     | Interessi per ritardo della paga | Art. 4 | non ancora calcolata |
     | Interessi per ritardo della paga | Titolo IV, art. 4 | non ancora calcolata |
     | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 1 | calcolata |
     | Minimo tabellare | Art. 1 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 2 | non ancora calcolata |
     | Minimo tabellare | Art. 3 | calcolata, lettura da confermare |
@@ -109,6 +108,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 7 VIII | non ancora calcolata |
     | Minimo tabellare | Titolo III, art. 1 | non ancora calcolata |
     | Minimo tabellare | Titolo III, art. 3 | non ancora calcolata |
+    | Minimo tabellare | Titolo IV, art. 3 | calcolata |
     | Minimo tabellare | Verbale 23 giugno 2026, tabella | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 10 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 7 | calcolata, lettura da confermare |
@@ -134,7 +134,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Apprendistato | Allegato 10, art. 10 | non ancora calcolata |
     | Apprendistato | Allegato 10, art. 11 | non ancora calcolata |
-    | Apprendistato (3 clausole) | Allegato 10, art. 2 | calcolata |
+    | Apprendistato (3 clausole) | Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178) | calcolata |
     | Apprendistato | Allegato 10, art. 8 | calcolata, lettura da confermare |
     | Apprendistato | Allegato 10, art. 9 | calcolata, lettura da confermare |
     | Apprendistato | Allegato 11, art. 2 | non ancora calcolata |

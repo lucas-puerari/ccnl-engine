@@ -947,7 +947,8 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/seniority/test_noleggio_anav.py::test_the_increment_starts_in_its_month_with_more_than_15_days_left[hired0-33.10-33.10]"
+        "tests/integration/italian_payroll_engine/seniority/test_noleggio_anav.py::test_the_increment_starts_in_its_month_with_more_than_15_days_left[hired0-33.10-33.10]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_anav_remaining_days_text.py::test_the_increment_of_each_level[one-biennium-A1-33.10]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -1088,7 +1089,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_five_ccnls_over_ten_years[noleggio-autobus-conducente-anav-A2-3-0-2026-03-10-2026-06-09]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_five_ccnls_over_ten_years[noleggio-autobus-conducente-anav-A2-3-0-2026-03-10-2026-06-09]",
+        "tests/knowledge/italian_payroll_engine/termination/test_anav_notice_text.py::test_the_indemnity_in_lieu_of_the_notice[a1-dismissal]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
     },
@@ -1105,6 +1107,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_anav_notice_text.py::test_the_indemnity_in_lieu_of_the_notice[a1-resignation]",
         "tests/unit/italian_payroll_engine/termination/notice/test_models.py::test_the_resignation_and_role_bands_of_five_ccnls[noleggio-autobus-conducente-anav-C4-resignation-None-roles1-10-term1]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."
@@ -1242,6 +1245,7 @@
       "calculation": "src/italian_payroll_engine: una_tantum",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_anav_una_tantum_text.py::test_the_instalment_of_january_2026[a1]",
         "tests/unit/italian_payroll_engine/compensation/una_tantum/test_rules.py::test_anav_pays_the_months_above_fifteen_days_to_the_staff_in_service[hired0-amounts0]"
       ],
       "remediation": "Recheck the signed clause and collected scenario if the bundle changes."

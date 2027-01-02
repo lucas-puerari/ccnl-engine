@@ -18,12 +18,12 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.handlers import (
-    _band_daily_amount,
     _daily_amount,
     _meal_refund,
 )
 from italian_payroll_engine.variable_pay.travel.inputs import _check_mission_payment
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
+from italian_payroll_engine.variable_pay.travel.rules import band_daily_amount
 from italian_payroll_engine.working_time.travel.receipts.rules import meal_daily
 
 if TYPE_CHECKING:
@@ -76,7 +76,7 @@ def test_ordinary_duration_band_keeps_fixed_cash() -> None:
     )
     terms = cast("TravelTerms", Mock(ruleset="test"))
     event = TravelAllowanceEvent(_DAY, 1, True, "none", hours_away=Decimal(13))
-    assert _band_daily_amount(event, bands, terms) == Decimal("44.26")
+    assert band_daily_amount(event, bands, terms) == Decimal("44.26")
 
 
 def test_meal_cap_requires_mission_duration() -> None:

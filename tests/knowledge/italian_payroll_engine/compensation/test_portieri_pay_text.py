@@ -253,3 +253,68 @@ def test_the_pension_fund(number: int, worker: str, employer: str) -> None:
 
     assert item(result, "pension_fund_employee") == Decimal(worker)
     assert item(result, "pension_fund_employer") == Decimal(employer)
+
+
+@pytest.mark.parametrize(
+    ("level", "base"),
+    [
+        ("A1", "1240.42"),
+        ("A2", "1240.42"),
+        ("A5", "1240.42"),
+        ("A3", "1359.32"),
+        ("A4", "1359.32"),
+        ("A6", "1299.79"),
+        ("A7", "1299.79"),
+        ("A8", "1361.48"),
+        ("A9", "1361.48"),
+    ],
+)
+def test_the_porters_tables_of_2026(level: str, base: str) -> None:
+    """Tables A, A-bis, A-ter and A-quater (pp. 2, 4, 6, 8), the salario of 2026."""
+    assert item(month(level, 4), "base_salary") == Decimal(base)
+
+
+@pytest.mark.parametrize(
+    ("level", "base", "scatti", "function"),
+    [("C1", "2236.10", "46.66", "155.00"), ("C2", "2050.57", "40.00", None)],
+)
+def test_the_managers(level: str, base: str, scatti: str, function: str | None) -> None:
+    """Table C (p. 11), two increments of 23.33 or 20.00 (art. 127, p. 77).
+
+    Art. 30 (p. 32): 155.00 of function allowance to a C1 alone.
+    """
+    result = month(level, 4)
+
+    assert item(result, "base_salary") == Decimal(base)
+    assert item(result, "seniority") == Decimal(scatti)
+    assert item(result, "allowance_QUADRO_FUNZIONE") == (
+        None if function is None else Decimal(function)
+    )
+
+
+@pytest.mark.parametrize(
+    ("lodging", "paid"),
+    [
+        (_lodging(LodgingHeating.CENTRAL, non_resident_rooms=4), "46.00"),
+        (
+            _lodging(LodgingHeating.CENTRAL, lodging_from=date(2026, 5, 1)),
+            "123.31",
+        ),
+    ],
+    ids=["substitute-by-room", "probation"],
+)
+def test_the_substitute_of_the_housing(lodging: ServiceLodging, paid: str) -> None:
+    """Table A (p. 3): 4 rooms x 11.50 (art. 27) and 123.31 in probation (art. 33)."""
+    result = month("A2", 4, service_lodging=lodging)
+
+    assert item(result, "allowance") == Decimal(paid)
+
+
+@pytest.mark.parametrize(("level", "tfr"), [("A1", "85.80"), ("A2", "87.49")])
+def test_the_lodging_in_kind_enters_the_tfr(level: str, tfr: str) -> None:
+    """Art. 134 c. 3 (p. 80): 19.34, 1.72 and 1.72 for a porter with lodging.
+
+    1,260.42 / 13.5 = 93.36 and 1,283.20 / 13.5 = 95.05, less 7.56, 0.50% of the
+    1,511.38 INPS counts at least.
+    """
+    assert item(month(level, 4), "tfr_") == Decimal(tfr)

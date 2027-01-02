@@ -45,6 +45,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_paga_base_of_tabella_b[first]",
         "tests/unit/italian_payroll_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[1-1372.02-1429.19]"
       ],
       "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, 1° after contract changes."
@@ -122,6 +123,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_paga_base_of_tabella_b[sixth]",
         "tests/unit/italian_payroll_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[6-775.49-807.81]"
       ],
       "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, 6° after contract changes."
@@ -139,6 +141,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_paga_base_of_tabella_b[q1]",
         "tests/unit/italian_payroll_engine/compensation/test_farmacie_rurali.py::test_the_rural_paga_base_of_tabella_b[Q1-1602.21-1668.97]"
       ],
       "remediation": "Recheck the collected rural-specific test and bundle path against Tabella B, Area Q1 after contract changes."
@@ -877,7 +880,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_rurali_debt_is_without_the_ratei"
+        "tests/integration/italian_payroll_engine/termination/notice/debt/test_rules.py::test_farmacie_rurali_debt_is_without_the_ratei",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_indemnity_of_the_firm_holds_the_ratei[rural]"
       ],
       "remediation": "Art. 69; recheck at the next renewal."
     },

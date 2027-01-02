@@ -523,7 +523,7 @@
       "clause": "Art. 71 cc. 1, 3-4",
       "text": 2,
       "page": 71,
-      "quote": "15% per lavoro straordinario diurno;",
+      "quote": "15% per lavoro straordinario diurno; [...] dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive: a) stipendio tabellare, comprensivo della indennità integrativa speciale conglobata; b) rateo di tredicesima mensilità della precedente voce.",
       "requirement_ids": [
         "overtime_healthcare_day"
       ]
@@ -534,7 +534,7 @@
       "clause": "Art. 71 cc. 1, 3-4",
       "text": 2,
       "page": 71,
-      "quote": "50% per quello prestato in orario notturno festivo.",
+      "quote": "50% per quello prestato in orario notturno festivo. [...] dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive: a) stipendio tabellare, comprensivo della indennità integrativa speciale conglobata; b) rateo di tredicesima mensilità della precedente voce.",
       "requirement_ids": [
         "overtime_healthcare_night_holiday"
       ]
@@ -545,7 +545,7 @@
       "clause": "Art. 71 cc. 1, 3-4",
       "text": 2,
       "page": 71,
-      "quote": "30% per lavoro straordinario prestato nei giorni festivi o in orario notturno",
+      "quote": "30% per lavoro straordinario prestato nei giorni festivi o in orario notturno [...] dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive: a) stipendio tabellare, comprensivo della indennità integrativa speciale conglobata; b) rateo di tredicesima mensilità della precedente voce.",
       "requirement_ids": [
         "overtime_healthcare_night_or_holiday"
       ]

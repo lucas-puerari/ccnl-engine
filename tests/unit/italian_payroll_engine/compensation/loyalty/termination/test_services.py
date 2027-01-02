@@ -18,6 +18,7 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 from italian_payroll_engine.compensation.loyalty.rules import LoyaltySettlement
 from italian_payroll_engine.compensation.loyalty.termination.services import (
+    _months_since,
     closing_award,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
@@ -43,6 +44,29 @@ _CNA = "edilizia-artigianato-cna"
 _SUGAR = "alimentari-federalimentare"
 _AGRI = "consorzi-agrari-assocap"
 _MARCH_END = date(2026, 3, 31)
+
+
+@pytest.mark.parametrize(
+    ("anniversary", "ended", "months"),
+    [
+        (date(2026, 3, 1), date(2026, 8, 30), 5),
+        (date(2026, 3, 1), date(2026, 8, 31), 6),
+        (date(2026, 7, 1), date(2026, 12, 30), 5),
+        (date(2026, 7, 1), date(2026, 12, 31), 6),
+        (date(2026, 1, 31), date(2026, 2, 26), 0),
+        (date(2026, 1, 31), date(2026, 2, 27), 1),
+        (date(2028, 1, 31), date(2028, 2, 27), 0),
+        (date(2028, 1, 31), date(2028, 2, 28), 1),
+        (date(2028, 1, 31), date(2028, 2, 29), 1),
+        (date(2028, 2, 29), date(2028, 8, 27), 5),
+        (date(2028, 2, 29), date(2028, 8, 28), 6),
+    ],
+)
+def test_whole_months_include_the_last_day_of_service(
+    anniversary: date, ended: date, months: int
+) -> None:
+    """Month boundaries clamp to short February; the day before is worked."""
+    assert _months_since(anniversary, ended) == months
 
 
 def _context(
@@ -170,7 +194,8 @@ def _close(ctx: RunContext) -> LoyaltySettlement:
 @pytest.mark.parametrize(
     ("day", "months", "amount"),
     [
-        (14, 5, "1151.49"),
+        (13, 5, "1151.49"),
+        (14, 6, "1381.79"),
         (15, 6, "1381.79"),
         (16, 6, "1381.79"),
     ],
@@ -178,7 +203,7 @@ def _close(ctx: RunContext) -> LoyaltySettlement:
 def test_cna_nondisciplinary_dismissal_pays_only_completed_twelfths(
     day: int, months: int, amount: str
 ) -> None:
-    """Art. 65: €2763.57 times 5/12 or 6/12; the sixth month completes on Oct 15."""
+    """Art. 65: €2763.57 times 5/12 or 6/12; the sixth month completes on Oct 14."""
     period = EmploymentPeriod(
         date(2000, 4, 15),
         date(2026, 10, day),

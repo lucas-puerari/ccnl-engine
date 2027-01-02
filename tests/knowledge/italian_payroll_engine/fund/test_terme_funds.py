@@ -20,8 +20,10 @@ from italian_payroll_engine import (
     PeriodInput,
     PeriodResult,
 )
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -85,3 +87,48 @@ def test_unpaid_health_fund_element_also_applies_to_fourteenth() -> None:
     paid = _run(frozenset({"fontur_terme"}), fourteenth=True)
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
     assert result.period_gross - paid.period_gross == Decimal(16)
+
+
+@pytest.mark.census("aziende-termali-federterme")
+@pytest.mark.parametrize(
+    ("opted_in", "worker"),
+    [(True, [Decimal("62.00")]), (False, [])],
+    ids=["written-request", "no-request"],
+)
+def test_the_temporary_worker_bears_the_months_not_worked(
+    opted_in: bool, worker: list[Decimal]
+) -> None:
+    """Art. 77 VI (p. 68): seven months of 2026, joining on written request.
+
+    The last run takes the worker's 24 / 12 = 2 of July and the whole
+    (120 + 24) / 12 = 12 of August to December: 2 + 5 x 12 = 62.
+    """
+    hired, ended = date(2026, 1, 1), date(2026, 7, 31)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 7),
+            payment_date=date(2026, 7, 27),
+            employment=Employment(
+                ccnl_id="aziende-termali-federterme",
+                level_code="6",
+                contract_type=FixedTerm(renewals=0, term_ends_on=ended),
+                employment_period=EmploymentPeriod(
+                    hired, ended, TerminationCause.MUTUAL_AGREEMENT
+                ),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                fund_opt_ins=frozenset({"fontur_terme"} if opted_in else ()),
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(10),
+                contractual_funds=frozenset({"fontur_terme"}),
+            ),
+        )
+    )
+
+    assert [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.startswith("fontur_terme_") and i.item_id.endswith("_emp")
+    ] == worker

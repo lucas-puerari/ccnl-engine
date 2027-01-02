@@ -291,6 +291,8 @@
       "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_apprentice_pay_before_and_after_eighteen_months[level-below-whole]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_apprentice_pay_before_and_after_eighteen_months[net-of-the-destination]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_from_the_19th_month_the_share_gives_the_qualified_net",
         "tests/unit/italian_payroll_engine/apprenticeship/test_abi_net_assegno.py::test_the_first_18_months_pay_the_level_below_whole"
       ],
@@ -1983,9 +1985,10 @@
       "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion",
         "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[12-2026]",
-        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[13-2027]"
+        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[13-2027]",
+        "tests/integration/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_march_overtime_is_paid_in_april"
       ],
       "remediation": "In a separate adjustment, use the historical employment terms and the overtime work month as competence. The caller schedules the next-month cash date and submits the hours once; mixed competence in one run and UniEmens variable reporting are not implemented."
     },
@@ -2096,6 +2099,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_saturday_overtime_takes_thirty_percent",
         "tests/unit/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[saturday-OT_SABATO-0.30]"
       ],
       "remediation": "Recheck rate and collected scenario after renewal."
@@ -2113,6 +2117,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day",
         "tests/unit/italian_payroll_engine/working_time/overtime/test_abi_saturday.py::test_saturday_overtime_takes_thirty_percent[weekday-OT_DIURNO-0.25]"
       ],
       "remediation": "Recheck rate and collected scenario after renewal."

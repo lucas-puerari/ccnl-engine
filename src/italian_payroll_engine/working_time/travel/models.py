@@ -117,6 +117,10 @@ class CcnlTravelAllowance(BaseModel):
             daily amount (Assaeroporti G31 c. 4: 10%), the day pays only it.
         travel_hours_base: The elements of that hourly pay (Assaeroporti G31
             c. 4: minimo and contingenza); ``None`` for the CCNL hourly base.
+        travel_hours_base_excluded: Allowances omitted from the travel quota;
+            ``None`` inherits the ordinary exclusions, empty includes them all.
+        travel_hours_daily_cap: Maximum paid travel hours per day; ``None``
+            pays all the stated hours.
         travel_hours_absorbed: Whether a paid daily amount absorbs the hours
             of travel (Unionchimica art. 37: "assorbe [...] il tempo di viaggio").
         meal_day: Amounts of a day by the meal taken away, in place of bands
@@ -214,6 +218,8 @@ class CcnlTravelAllowance(BaseModel):
     day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     travel_hours_base: HourlyBaseMethod | None = None
+    travel_hours_base_excluded: tuple[str, ...] | None = None
+    travel_hours_daily_cap: Decimal | None = Field(default=None, gt=0, le=Decimal(24))
     travel_hours_tiers: TravelHoursTiers | None = None
     replaced: TravelReplacement | None = None
     travel_hours_absorbed: bool = False

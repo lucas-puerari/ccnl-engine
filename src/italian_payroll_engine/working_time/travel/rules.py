@@ -156,9 +156,16 @@ def _in_kind_amount(
 
 
 def share_amount(
-    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+    event: TravelAllowanceEvent,
+    share: TravelDailyShare,
+    monthly: Decimal,
+    *,
+    rota: str | None = None,
+    discount: Decimal = _ZERO,
 ) -> Decimal:
     """Return the diaria of a share of the daily pay.
+
+    The rule can apply the mission discount to the unrounded daily entitlement.
 
     Returns:
         ``rate`` (``abroad_rate`` abroad, ``partial_rate`` for a day of
@@ -176,9 +183,9 @@ def share_amount(
         _require(event, "agreed_at_hiring", "whether the hiring letter provides for it")
         if event.agreed_at_hiring:
             return _ZERO
-    short = share_rules.short_trip(event, share, monthly)
+    short = share_rules.short_trip(event, share, monthly, rota=rota)
     if short is not None or share.overnight_pays_none:
-        return short or _ZERO
+        return _discount_share(share, short or _ZERO, discount)
     monthly = _deduct_lodging(event, share, monthly)
     daily = _rate(event, share) * monthly / share.divisor
     if share.mission_quotas is not None:
@@ -187,7 +194,21 @@ def share_amount(
         _require(event, "overnight", "whether the day has an overnight stay away")
         if not event.overnight:
             daily *= Decimal(1) - share.no_overnight_discount
-    return money(daily + _second_day_amount(event, share, monthly))
+    return _discount_share(
+        share, daily + _second_day_amount(event, share, monthly), discount
+    )
+
+
+def _discount_share(
+    share: TravelDailyShare, daily: Decimal, discount: Decimal
+) -> Decimal:
+    """Apply the mission discount at the stage set by the daily-share rule.
+
+    Returns:
+        The daily entitlement in cents after the discount.
+    """
+    base = daily if share.discount_before_rounding else money(daily)
+    return money(base * (1 - discount))
 
 
 def _deduct_lodging(
