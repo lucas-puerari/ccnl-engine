@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("forze-polizia-ordinamento-civile")
 _D = Decimal
 _DAY = date(2026, 3, 10)
+_NEXT = date(2026, 3, 11)
 
 
 def _run(*events: TravelAllowanceEvent) -> PeriodResult:
@@ -55,13 +56,31 @@ def test_mission_hours(hours: str, pay: str) -> None:
     assert _added(event) == _D(pay)
 
 
-def test_the_hours_past_whole_days_are_an_event_of_their_own() -> None:
-    """36 hours: 24 x 0.40 + 12 x 0.40 = 14.40 (L. 836/1973 artt. 1 and 3)."""
+@pytest.mark.parametrize(
+    ("left", "pay"),
+    [
+        pytest.param(
+            TravelAllowanceEvent(_NEXT, 1, True, "none", mission_hours=_D(12)),
+            "14.40",
+            id="second-event",
+        ),
+        pytest.param(
+            TravelAllowanceEvent(_NEXT, 1, True, "none", daily_amount=_D("2.40")),
+            "12.00",
+            id="stated",
+        ),
+    ],
+)
+def test_the_hours_past_whole_days_stay_at_forty_percent(
+    left: TravelAllowanceEvent, pay: str
+) -> None:
+    """36 hours: 36 x 0.40 = 14.40; 30 hours: 30 x 0.40 = 12.00.
+
+    The bands under eight hours are for a whole mission that short: six hours
+    left after a day are stated, 6 x 0.40 = 2.40, and not read on them.
+    """
     whole = TravelAllowanceEvent(_DAY, 1, True, "none", mission_hours=_D(24))
-    left = TravelAllowanceEvent(
-        date(2026, 3, 11), 1, True, "none", mission_hours=_D(12)
-    )
-    assert _added(whole, left) == _D("14.40")
+    assert _added(whole, left) == _D(pay)
 
 
 @pytest.mark.parametrize(

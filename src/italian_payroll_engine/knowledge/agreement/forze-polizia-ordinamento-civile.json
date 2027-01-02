@@ -23751,7 +23751,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "3416a4973988225c534f78f290b0857bad54b274d6ea9a722f39baf849b36969",
+    "source_hash": "c2789f28560672b6fe98ba97b79c103dfa5b33a1306aca0bf33397970ff3e49f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -36085,7 +36085,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "24.00 euro for 24 hours, 1.00 an hour (L. 836/1973 art. 3). Fractions under 30 minutes are dropped, the others are a whole hour; nothing for a day mission under four hours. From eight hours the meals, and the lodging over twelve hours, are refunded and the hourly and daily measures are paid at 40%: 0.40 an hour, 9.60 for 24 hours; the whole measure cannot be chosen instead. A mission of several days is one event for its whole days and one for the hours left. The whole daily measure of D.P.R. 147/1990 art. 8 c. 7, night missions under four hours and the flat 110.00 euro are stated by the caller (daily_amount).",
+        "transformation": "24.00 euro for 24 hours, 1.00 an hour (L. 836/1973 art. 3). Fractions under 30 minutes are dropped, the others are a whole hour; nothing for a day mission under four hours. From eight hours the meals, and the lodging over twelve hours, are refunded and the hourly and daily measures are paid at 40%: 0.40 an hour, 9.60 for 24 hours; the whole measure cannot be chosen instead. The hours left past whole days stay at 40%: eight or more are a second event, fewer are stated with daily_amount at 0.40 for each rounded hour (the bands under eight hours are for a whole mission that short). The whole daily measure of D.P.R. 147/1990 art. 8 c. 7, night missions under four hours and the flat 110.00 euro are stated by the caller (daily_amount).",
         "corroboration": [
           {
             "status": "derived",

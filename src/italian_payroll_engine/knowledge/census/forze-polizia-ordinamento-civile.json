@@ -340,9 +340,10 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[rounded-to-twenty-four]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[twelve]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[under-four-hours]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_are_an_event_of_their_own"
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[second-event]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[stated]"
       ],
-      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). The hours past whole days are a second event."
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). The hours past whole days stay at 40%: eight or more are a second event, fewer are stated with daily_amount at 0.40 an hour. Declared reading: the hours are rounded, the threshold of eight hours is not (7.75 hours pay 8.00, eight pay 3.20 and a meal)."
     },
     {
       "id": "mountain_rescue_allowance_specialist_2022",
