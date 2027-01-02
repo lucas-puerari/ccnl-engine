@@ -30,7 +30,9 @@ superminimi, aumenti di merito, assegni ad personam) enter the base as the
 CCNL ``time_supplements.individual_elements`` rule says: in the hour and in
 its supplements, in neither, or in the hour only (Commercio art. 149: the
 hour at the retribuzione di fatto, the maggiorazione on the normale
-retribuzione).  A band whose own base is the paga base, with the contingenza
+retribuzione).  A rule that lists their ``codes`` leaves the others out of the
+hourly base of the CCNL (Comparto Sanità art. 59 c. 2 b: the differenziali
+economici alone).  A band whose own base is the paga base, with the contingenza
 at most, never counts them.  A worker with individual elements under a CCNL
 whose rule is neither ``verified`` nor ``derived`` has no derived base.  Every
 derived decision reports ``individual_elements``: ``included``,
@@ -49,11 +51,11 @@ from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.components.rules import (
     base_record,
     components,
-    counts_individual,
     individual,
     level_method,
     named_individual,
     rateo,
+    ruled_individual,
     week_mismatch,
     with_hourly_rates,
 )
@@ -290,9 +292,10 @@ class HourlyTerms:
                     f"the CCNL ({self.ruleset}) does not say whether the "
                     "individual elements of the worker enter the hourly base",
                 )
-            included = counts_individual(rule.in_hourly_base, method, supplement)
-            state = "included" if included else "not_included"
-            parts_of_base += personal if included else ()
+            selected, state = ruled_individual(
+                personal, rule, method, supplement=supplement
+            )
+            parts_of_base += selected
         if overtime:
             parts_of_base += rateo(
                 parts_of_base,

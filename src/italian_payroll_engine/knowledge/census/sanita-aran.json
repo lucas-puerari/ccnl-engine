@@ -961,9 +961,18 @@
       "discriminant": "hourly_base_without_personal_elements",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.individual_elements",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 87 and 2022 signature Art. 47 c. 7 (p. 70): the base of overtime and of the strike is closed to the tabellare and the dep element. Needs a list of codes on IndividualElementsRule: today every individual element enters, so a RIA of 100.00 adds 7.98 to 10 hours of a nurse (173.82, not 165.84)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[fine]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[strike-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_is_out_of_the_overtime_and_strike_hour[strike-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[supplementary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[unpaid-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_a_ria_stays_in_the_hours_of_the_whole_pay[unpaid-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_differenziale_in_the_pay_and_in_its_hour"
+      ],
+      "remediation": "PDF p. 87 and 2022 signature Art. 47 c. 7 (p. 70): state the differenziale as the element dep, the only one in the overtime and strike base. A RIA of 100.00 leaves 10 hours of a nurse at 165.84. It stays in the unpaid absences, leaves and supplementary hours. Declared reading: the four hours of a fine are of the same base."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -1615,7 +1624,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[3500]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[9000]"
       ],
-      "remediation": "PDF pp. 55 and 141-142: add 930 a year to the old assignment, state the medium or high role and the excess over its fixed part as assignment_variable, over 13. Below 4,000 the medium has no variable part. The personal elements stay in the overtime base until overtime_hourly_base_without_personal_elements is closed."
+      "remediation": "PDF pp. 55 and 141-142: add 930 a year to the old assignment, state the medium or high role and the excess over its fixed part as assignment_variable, over 13. Below 4,000 the medium has no variable part."
     },
     {
       "id": "position_allowance_legacy_coordination",
@@ -2123,7 +2132,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_pay_kept_on_a_new_appointment"
       ],
-      "remediation": "PDF pp. 34-35: state the differenziale of the new area as dep and the rest as a personal element, not absorbable: only the next differenziale takes it, so lower it then, never at a renewal. The personal elements stay in the overtime base until overtime_hourly_base_without_personal_elements is closed."
+      "remediation": "PDF pp. 34-35: state the differenziale of the new area as dep and the rest as a personal element, not absorbable: only the next differenziale takes it, so lower it then, never at a renewal."
     },
     {
       "id": "salary_preservation_probation_reintegration",

@@ -71,6 +71,9 @@ class IndividualElementsRule(BaseModel):
 
     Attributes:
         in_hourly_base: Where the elements enter.
+        codes: The only elements the hourly base of the CCNL holds, by the code
+            the caller states; ``None`` for all.  A base with elements of its
+            own, such as the whole pay of an unpaid absence, holds every one.
         provenance: Source of the rule; the engine reads it only when
             ``verified``, or ``derived`` from a clause that does not settle it.
     """
@@ -78,7 +81,15 @@ class IndividualElementsRule(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     in_hourly_base: IndividualInBase
+    codes: tuple[str, ...] | None = Field(default=None, min_length=1)
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _codes(self) -> Self:
+        if self.codes and self.in_hourly_base is IndividualInBase.EXCLUDED:
+            msg = "codes name elements in the hourly base, which holds none"
+            raise ValueError(msg)
+        return self
 
 
 class SupplementWork(StrEnum):

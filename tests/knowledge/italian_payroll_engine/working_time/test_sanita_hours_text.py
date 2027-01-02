@@ -35,6 +35,7 @@ A nurse has 2,076.58 of tabellare and, with the allowances, 2,298.21 a month.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
@@ -350,6 +351,85 @@ def test_the_differenziale_in_the_pay_and_in_its_hour() -> None:
     overtime = _with_a_differenziale(OvertimeEvent(_DAY, Decimal(1)))
     assert paid(overtime, "_evt0") == Decimal("17.32")
     assert paid(_with_a_differenziale(strike), "_evt0") == Decimal("83.42")
+
+
+_RIA = (IndividualElement("ria", Decimal(100)),)
+
+
+def _strike(hours: str, days: int | None) -> AbsenceEvent:
+    return AbsenceEvent(
+        _DAY,
+        Decimal(hours),
+        end_date=None if days is None else _DAY,
+        working_days=days,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason="strike",
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        # 2,076.58 x 13/12 / 156 x 1.15 x 10.
+        (OvertimeEvent(_DAY, Decimal(10)), "165.84"),
+        # 2,076.58 / 26, and / 156 x 2.
+        (_strike("7.2", 1), "79.87"),
+        (_strike("2", None), "26.62"),
+        # 2,076.58 / 156 x 4, our reading of "quattro ore di retribuzione".
+        (DisciplinaryFineEvent(_DAY, Decimal(60)), "53.25"),
+    ],
+    ids=["overtime", "strike-day", "strike-hours", "fine"],
+)
+def test_a_ria_is_out_of_the_overtime_and_strike_hour(
+    event: WorkEvent, amount: str
+) -> None:
+    """CCNL 2025 art. 59 c. 2 b), PDF p. 87: the tabellare and the differenziali.
+
+    Art. 47 c. 7 of 2022 (p. 70) and art. 57 of 2025 (p. 84) name that base.  A
+    RIA of 100.00 would add 7.98 to ten hours of overtime.
+    """
+    result = run(3, event, elements=_RIA)
+
+    if isinstance(event, DisciplinaryFineEvent):
+        (fine,) = (d for d in result.decisions if d.capability == "disciplinary_fine")
+        assert fine.amount == Decimal(amount)
+    else:
+        assert paid(result, "_evt0") == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        # 2,298.21 + 100.00 = 2,398.21: / 26, and / 156 x 2.
+        (replace(_strike("7.2", 1), no_pay_due=False, reason=None), "92.24"),
+        (replace(_strike("2", None), no_pay_due=False, reason=None), "30.75"),
+        # (2,398.21 + 2,274.27 / 12) / 156 x 3 x 1.15.
+        (
+            OvertimeEvent(
+                _DAY,
+                Decimal(3),
+                kind=_KIND.SUPPLEMENTARY,
+                supplementary_hours_before=Decimal(0),
+                agreed_monthly_hours=Decimal(80),
+            ),
+            "57.23",
+        ),
+    ],
+    ids=["unpaid-day", "unpaid-hours", "supplementary"],
+)
+def test_a_ria_stays_in_the_hours_of_the_whole_pay(
+    event: WorkEvent, amount: str
+) -> None:
+    """CCNL 2025 art. 59 cc. 2 c) and 4, PDF p. 87; CCNL 2022 art. 75 c. 5, p. 112.
+
+    An unpaid absence takes off the whole monthly pay and the supplementary
+    hour is of the "retribuzione globale di fatto": both hold the RIA.
+    """
+    week = (18, 36) if isinstance(event, OvertimeEvent) else None
+    result = run(3, event, elements=_RIA, week=week)
+
+    assert paid(result, "_evt0") == Decimal(amount)
 
 
 def _off(result: PeriodResult) -> list[Decimal]:
