@@ -1065,7 +1065,8 @@
       "calculation": "hourly_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/hourly/test_extras_services.py::test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_extras_services.py::test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_wage_tables_text.py::test_a_territorial_element_adds_to_the_extra_rate"
       ],
       "remediation": "Recheck the linked test against art. 155 when the text changes. Art. 155 c. 1 leaves the pay of the extra to territorial bargaining and c. 3 sets the national rate 'in mancanza', saving better conditions: the caller states in PeriodFacts.hourly_pay_elements what the territorial or better rate adds to the national one; a territorial rate below the national one cannot be stated (the input is not negative)"
     },
@@ -1327,7 +1328,8 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_board_text.py::test_the_price_of_the_board_comes_off_the_net[breakfasts]"
       ],
       "remediation": "Recheck work_rules.board_prices.breakfast against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.17, 0.19 from 1/1/2026) at the next renewal"
     },
@@ -1344,7 +1346,8 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_board_text.py::test_the_price_of_the_board_comes_off_the_net[lunches]"
       ],
       "remediation": "Recheck work_rules.board_prices.meal against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.95, 1.05 from 1/1/2026) at the next renewal"
     },
@@ -1361,7 +1364,8 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_board_text.py::test_the_price_of_the_board_comes_off_the_net[overnights]"
       ],
       "remediation": "Recheck work_rules.board_prices.overnight against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 1.09, 1.17 from 1/1/2026) at the next renewal"
     },
@@ -1378,7 +1382,8 @@
       "calculation": "meal_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_a_higher_provincial_price_stands_in_for_the_ccnl_one"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_a_higher_provincial_price_stands_in_for_the_ccnl_one",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_board_text.py::test_the_price_of_the_board_comes_off_the_net[higher-provincial-price]"
       ],
       "remediation": "The provincial price is a caller value (BoardTakenEvent.meal_price, breakfast_price, overnight_price), reported as caller-supplied; recheck the nota a verbale of Allegato 1 at the next renewal"
     },
@@ -1976,7 +1981,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]",
-        "tests/integration/italian_payroll_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run1-turismo-federalberghi]"
+        "tests/integration/italian_payroll_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run1-turismo-federalberghi]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_the_thirteenth_absorbs_only_what_it_pays[every-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_turismo_equalisation_and_quadri_text.py::test_the_thirteenth_absorbs_only_what_it_pays[twelve-months]"
       ],
       "remediation": "Recheck the linked tests against art. 145 when the text changes; the extra months keep the allowance whole by the maintainer decision of 2026-12-07 (worker-favourable reading), the text being silent on absorption in the extra months"
     },
