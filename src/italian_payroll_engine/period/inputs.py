@@ -197,6 +197,7 @@ class PeriodInput:
             agreed_diaria_days=facts.agreed_diaria_days,
             shift_premium_average=facts.shift_premium_average,
             supplementary_average=facts.supplementary_average,
+            prior_year_work_allowances=facts.prior_year_work_allowances,
             thirteenth_presence_average=facts.thirteenth_presence_average,
             thirteenth_shift_months=facts.thirteenth_shift_months,
             thirteenth_reduced_ratei=facts.thirteenth_reduced_ratei,

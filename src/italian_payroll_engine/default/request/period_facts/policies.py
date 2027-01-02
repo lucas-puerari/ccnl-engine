@@ -181,6 +181,16 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "the stated average enters both extra months and paid or residual ferie; "
         "without the clause a stated average is rejected",
     ),
+    "PeriodFacts.prior_year_work_allowances": requires_fact(
+        "leave",
+        "facts.prior_year_work_allowances",
+        _PERIOD_REPORTED,
+        "unknown shift, external service and working conditions allowances of the "
+        "year before: under a CCNL that pays them on the ferie (Funzioni locali "
+        "2025-2027 art. 30 c. 1-bis, from 2027) a run with ferie pays none, with "
+        "a provisional prior_year_work_allowances notice that does not block; zero "
+        "states none; a CCNL without the clause rejects a total",
+    ),
     "PeriodFacts.thirteenth_presence_average": requires_fact(
         "base_salary",
         "facts.thirteenth_presence_average",
