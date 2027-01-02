@@ -25,6 +25,7 @@ __all__ = [
     "field_of",
     "has_annual_floor",
     "month_commissions",
+    "notice_only_average",
     "reads_average_only",
     "role_leave_average",
     "suspension_average",
@@ -170,7 +171,34 @@ def field_of(
             if own and not reads_average_only(ccnl, request.level_code)
             else _AVERAGE
         )
+    if window is Window.NOTICE and _notice_clause(ccnl):
+        return window.value
     return _AVERAGE if _by_role(ccnl, request, window) else None
+
+
+def _notice_clause(ccnl: CCNL) -> bool:
+    """Return whether the notice of the CCNL holds an average of its own.
+
+    Returns:
+        ``True`` with the clause ``notice_variable_average``.
+    """
+    rules = ccnl.work_rules
+    return rules is not None and rules.notice_variable_average is not None
+
+
+def notice_only_average(
+    ccnl: CCNL, request: PeriodCalculationRequest
+) -> Decimal | None:
+    """Return the average variable pay that only the notice indemnity holds.
+
+    Returns:
+        The stated average, ``None`` when it is not stated; zero without the
+        clause, and for a worker paid by commission, whose extra months hold
+        the commissions too.
+    """
+    if commission_worker(ccnl, request) or not _notice_clause(ccnl):
+        return _ZERO
+    return window_amount(ccnl, request, Window.NOTICE)
 
 
 def window_amount(
@@ -244,6 +272,8 @@ def _read_commission_fields(ccnl: CCNL, request: PeriodCalculationRequest) -> se
     else:
         extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
+        if _notice_clause(ccnl):
+            read.add(Window.NOTICE.value)
     if has_annual_floor(ccnl, request):
         read.add("year_average")
     own = _levels(ccnl, request)
