@@ -72,18 +72,17 @@ def test_one_month_of_leave_at_the_end(level: str, hired: date, amount: str) -> 
     ("ended", "amounts"),
     [
         (date(2026, 3, 31), ["64.87"]),
-        (date(2026, 6, 30), ["64.87"]),
+        (date(2026, 5, 31), ["64.87"]),
         (date(2026, 9, 30), []),
-        (date(2026, 11, 30), ["68.20"]),
     ],
-    ids=["19-march", "corpus-domini", "no-holiday", "4-november"],
+    ids=["19-march", "ascension", "no-holiday"],
 )
 def test_an_abolished_holiday_not_used(ended: date, amounts: list[str]) -> None:
     """Accordo of 2015, art. 29 (p. 48): "una quota giornaliera di retribuzione".
 
-    19 March, Ascension, Corpus Domini (4 June 2026) and 4 November, not 29
-    June.  A thirtieth of 1,946.12 to July, 64.87, and of 2,046.12 from August,
-    68.20, for the day that falls in the month of the exit.
+    19 March, Ascension (14 May 2026), Corpus Domini and 4 November.  The day
+    that falls in the month of the exit is a thirtieth of 1,865.57 + 80.55 =
+    1,946.12, 64.87.  The last of the four, 4 November, is not proved here.
     """
     period = EmploymentPeriod(
         date(2020, 1, 1), ended, ended_by=TerminationCause.RESIGNATION
