@@ -1301,9 +1301,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-with-rest]"
       ],
-      "remediation": "2.74 EUR/hour 22:00-06:00 matches article 61 and test."
+      "remediation": "Pay EUR 2.74 per actual night hour (22:00–06:00) with no second part-time reduction."
     },
     {
       "id": "on_call_short_shift_10_percent",
@@ -1318,9 +1319,11 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "6 hours = 21.69/12*6*1.10 = 11.93."
+      "remediation": "For a 6-hour turn, EUR 21.69 / 12 × 6 × 1.10 = EUR 11.9295 before rounding. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day the result is EUR 5.96, rounded only at the end."
     },
     {
       "id": "on_call_twelve_hours_21_69",
@@ -1335,9 +1338,11 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "21.69 per 12-hour standby matches test."
+      "remediation": "EUR 21.69 per 12-hour standby turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 10.85."
     },
     {
       "id": "overtime_holiday_night_50_percent",
@@ -2757,9 +2762,11 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-half-with-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[vertical-half-without-rest]"
       ],
-      "remediation": "8.91 EUR for half shift or less and at least 2 hours."
+      "remediation": "EUR 8.91 for at least 2 hours and at most half the scheduled turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 4.46."
     },
     {
       "id": "sunday_holiday_holiday_over_half_shift_17_82",
@@ -2774,9 +2781,11 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-without-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[vertical-over-with-rest]"
       ],
-      "remediation": "17.82 EUR for >half shift as in art. 61(b); test for holiday with compensatory rest."
+      "remediation": "EUR 17.82 for more than half the scheduled turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 8.91."
     },
     {
       "id": "sunday_holiday_holiday_rest_or_pay",
@@ -2809,9 +2818,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-sunday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-half-sunday]"
       ],
-      "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
+      "remediation": "Ordinary Sunday work with weekly rest on another day pays the holiday turn allowance without an overtime surcharge. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 8.91 or EUR 4.46."
     },
     {
       "id": "sunday_holiday_weekly_rest_coincidence",

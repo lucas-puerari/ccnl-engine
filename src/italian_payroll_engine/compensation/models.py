@@ -119,8 +119,9 @@ class CCNLParameters(BaseModel):
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
     ``daily_presence_allowances``: rates paid per counted qualifying day,
     rather than a fraction of monthly pay; ``presence_part_time_proration``:
-    apportion daily presence allowances and the attendance award by hours per
-    attended day, and the award thresholds by contracted days (AIOP/ARIS Art. 22).
+    apportion daily presence allowances, turn allowances and the attendance
+    award by hours per attended day, and the award thresholds by contracted
+    days (AIOP/ARIS Art. 22).
     ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;

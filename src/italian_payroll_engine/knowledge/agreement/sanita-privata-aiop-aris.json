@@ -9362,7 +9362,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, the on-call pay in the TFR base as an indennità specifica of art. 73. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima, in the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment.",
+        "text": "SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, the on-call pay in the TFR base as an indennità specifica of art. 73. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima, in the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment. Under Art. 22 (p. 24), holiday/Sunday and on-call turn amounts use the same hours share per attended day as daily presence allowances; full vertical days keep the turn amounts whole. Night pay remains EUR 2.74 per actual hour.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -9513,7 +9513,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "c252d8bdddd78a49c04ca38320e13bee377b5a08bf18a863933d0ebfce4949c2",
+    "source_hash": "6191ae081cde7d7bf45e2158d386e9b6f235e24f37b2e3c15c69057d93da0cb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

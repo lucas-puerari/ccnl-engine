@@ -771,7 +771,7 @@
     {
       "id": "night_work",
       "variant": "ordinary_2_74_hour",
-      "clause": "Art. 61",
+      "clause": "Art. 61; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "euro 2,74 lorde per ogni ora di servizio prestato tra le 22.00 e le ore 6.00.",
@@ -782,7 +782,7 @@
     {
       "id": "on_call",
       "variant": "short_shift_10_percent",
-      "clause": "Art. 60",
+      "clause": "Art. 60; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "la predetta indennità viene corrisposta proporzionalmente alla durata stessa, maggiorata del 10%;",
@@ -793,7 +793,7 @@
     {
       "id": "on_call",
       "variant": "twelve_hours_21_69",
-      "clause": "Art. 60",
+      "clause": "Art. 60; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "Detto servizio ha durata di 12 ore e dà diritto ad un compenso di 21,69 euro lorde per ogni 12 ore;",
@@ -1618,7 +1618,7 @@
     {
       "id": "sunday_holiday",
       "variant": "holiday_half_shift_8_91",
-      "clause": "Art. 61(b)",
+      "clause": "Art. 61(b); Art. 22 (part time)",
       "text": 0,
       "page": 91,
       "quote": "8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore.",
@@ -1629,7 +1629,7 @@
     {
       "id": "sunday_holiday",
       "variant": "holiday_over_half_shift_17_82",
-      "clause": "Art. 61(b)",
+      "clause": "Art. 61(b); Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno",
@@ -1662,7 +1662,7 @@
     {
       "id": "sunday_holiday",
       "variant": "sunday_shift",
-      "clause": "Art. 30",
+      "clause": "Art. 30; Art. 22 (part time)",
       "text": 0,
       "page": 41,
       "quote": "questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva.",
