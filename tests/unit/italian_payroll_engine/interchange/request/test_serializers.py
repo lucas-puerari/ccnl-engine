@@ -142,7 +142,7 @@ from italian_payroll_engine.irpef.other_income.inputs import (
 )
 from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.inputs import FerieDonation, LeaveTakenEvent
 from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -258,6 +258,12 @@ _EVENTS: dict[type, WorkEvent] = {
         FringeEvent(_DAY, _AMOUNT),
         HolidayWorkEvent(_DAY, _AMOUNT, kind=HolidayWorkKind.HOLIDAY),
         LeaveTakenEvent(_DAY, next(iter(LeaveBucket)), Decimal(2)),
+        LeaveTakenEvent(
+            _DAY,
+            LeaveBucket.FERIE,
+            Decimal("1.5"),
+            donation=FerieDonation(Decimal(30), Decimal(27), Decimal("1.5")),
+        ),
         FlexibilityWeekEvent(_DAY, Decimal(42)),
         HolidayWorkEvent(_DAY, _AMOUNT),
         MaternityLeaveEvent(

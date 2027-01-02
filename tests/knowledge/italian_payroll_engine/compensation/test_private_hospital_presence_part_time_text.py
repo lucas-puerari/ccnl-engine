@@ -91,6 +91,25 @@ def test_rotation_ward_and_home_pay_per_actual_day(
 
 
 @pytest.mark.parametrize(
+    "role",
+    [
+        "three_shift_diagnosis_care_rehab_specialized_auxiliary",
+        "three_shift_diagnosis_care_rehab_health_technical_b_c_d_ds",
+    ],
+    ids=["auxiliary", "health-technical"],
+)
+def test_three_shift_rotation_pays_each_day_of_service(role: str) -> None:
+    """Art. 61(c) 1: D, 1,953.87 plus 20 days at 4.50 = 2,043.87."""
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="D",
+        roles=frozenset({role}),
+        facts=PeriodFacts(presence_days=20),
+    )
+    assert result.period_gross == Decimal("2043.87")
+
+
+@pytest.mark.parametrize(
     ("kind", "day"),
     [
         (HolidayWorkKind.HOLIDAY_COMPENSATORY_REST, 6),

@@ -19,6 +19,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import (
+    AbsenceEvent,
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
@@ -224,3 +225,17 @@ def test_previous_working_condition_rates(agreement: str) -> None:
         "103.29"
     )
     assert rates["IND_RISCHIO_RADIOLOGICO_ESPOSTO"].value_at(march) == Decimal("103.29")
+
+
+@pytest.mark.census("dirigenza-sanitaria-area-sanita-aran")
+def test_two_hours_not_recovered_are_priced_over_156() -> None:
+    """2019-2021 art. 59 c. 4: 2 x (3,846.60 + 124.19 + 38.47) / 156 = 51.40."""
+    absence = AbsenceEvent(
+        _DAY,
+        Decimal(2),
+        reason="unrecovered_permission",
+        no_pay_due=False,
+        suspends_accrual=False,
+    )
+
+    assert paid(_march(_HEALTH, absence), "_evt0") == Decimal("51.40")

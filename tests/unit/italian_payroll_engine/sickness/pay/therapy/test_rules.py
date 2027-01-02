@@ -1,15 +1,17 @@
 """Art. 43 uses the Art. 58 target only on the certified treatment dates."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.period.context.request.services import build_context
-from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.pay.handlers import episode_pay
@@ -19,6 +21,9 @@ from italian_payroll_engine.sickness.pay.therapy.rules import (
 )
 from italian_payroll_engine.sickness.services import sickness_terms
 from tests.unit.italian_payroll_engine.working_time.category.builders import context
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _THERAPY = SicknessEpisode(
     "s",
@@ -74,7 +79,22 @@ def test_a_basis_without_a_divisor_is_refused_as_the_certified_days() -> None:
             _context("commercio-confcommercio", "4", 30, 30), rules.ccnl
         )
     assert (error.value.feature, error.value.as_of) == ("sickness", date(2026, 3, 1))
-    assert ", and SicknessEpisode.excluded_comporto_days " in str(error.value)
+    assert str(error.value).endswith("of 30 hours, whose divisor is not modelled")
+    assert error.value.remediation is None
+
+
+def test_stated_therapy_days_cannot_replace_the_missing_hourly_base() -> None:
+    """The certified dates are present even when the agreement lacks a base."""
+    rules = sickness_terms(context("sanita-privata-aiop-aris", "A1", _THERAPY)).rules
+    assert rules is not None
+    ctx = context("afam-aran", "OPERATORE", _THERAPY)
+    with pytest.raises(MissingRuleError) as error:
+        therapy_monthly_pay(ctx, rules.ccnl)
+    assert (error.value.feature, error.value.as_of) == ("sickness", date(2026, 3, 1))
+    assert str(error.value).endswith(
+        ": the CCNL (ccnl/afam-aran) has no verified hourly base"
+    )
+    assert error.value.remediation is None
 
 
 def test_without_another_basis_no_date_uses_one() -> None:

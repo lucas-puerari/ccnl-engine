@@ -41,6 +41,8 @@ Per un cedolino usa `PeriodInput.facts.events`. Per l'anno usa `CompetenceYearPl
 
 La paga è `hours × hourly_rate × multiplier`, soggetta a INPS e IRPEF. `kind` è `OvertimeKind.WEEKDAY` se lo ometti. Puoi indicare `hourly_rate`; altrimenti il motore ricava la [paga oraria](work-rules-premiums.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl). Per ferie o riposo in cambio della paga vedi [banca ore](work-rules-leave.md#banca-ore).
 
+**Sanità privata AIOP–ARIS, art. 18(10).** Da novembre 2020, per chi deve cambiarsi in struttura, includi nei totali di orario ordinario i 14 minuti complessivi di vestizione, svestizione, tragitto e consegne. Per esempio, un turno con 5 ore e 46 minuti alla postazione conta 6 ore riconosciute. Riporta il totale in `PeriodFacts.ordinary_hours_worked` e, per una settimana programmata, in `FlexibilityWeekEvent.hours_worked`. Non inviare un `OvertimeEvent` separato per i 14 minuti. La regola non vale per il solo camice o se il dipendente può scegliere luogo e momento del cambio.
+
 ## Moltiplicatore dello straordinario { #overtime-multiplier }
 
 L'art. 5 c. 5 D.Lgs. 66/2003 lascia la maggiorazione al CCNL: non esiste un moltiplicatore legale predefinito.

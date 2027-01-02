@@ -39,6 +39,12 @@ paid_in_monthly_pay 0
 
 Usa `LeaveTakenEvent` con data, `bucket` e `quantity`. Per giorni senza paga usa invece un [evento di assenza](work-rules-unpaid.md#absenceevent).
 
+### Ferie solidali AIOP–ARIS (art. 33)
+
+Al donatore riporta il saldo ferie di apertura già diminuito dei giorni ceduti e aumentato dei giorni restituiti (12 dodicesimi per giorno). Non inserire un'assenza per la cessione. Il datore conserva il minimo di legge e gestisce requisiti, autorizzazioni e riparto.
+
+Per il beneficiario usa `LeaveTakenEvent(..., LeaveBucket.FERIE, giorni, donation=...)` dopo l’esaurimento dei propri giorni, permessi e riposi previsti dall’articolo. Passa la stessa `FerieDonation` per tutti i periodi di fruizione nel cedolino: `received` è il totale lordo ricevuto nell'anno di cessione (massimo 30 giorni), `used_before` i giorni di quel totale già fruiti prima dell'elaborazione. Imposta `returned` alla cessazione della necessità, anche a zero se non avanza nulla: deve coincidere con il residuo non fruito. Se la necessità cessa senza altri giorni fruiti, verifica il residuo con `check_usage(Decimal(0), annual_limit=30)` e riporta il riparto nei saldi dei donatori. Il mensile comprende la fruizione; il saldo personale del beneficiario non cambia e il residuo donato non si liquida.
+
 ## Ferie, ROL ed ex festività {#paid-leave-ferie-rol-and-ex-festivita}
 
 `work_rules.leave_rules` definisce i saldi soltanto per CCNL con clausole lette. `ferie_accrual` contiene dodicesimi dei giorni annui di `entitlement_tiers`, frazioni di mese e l'eventuale `first_month` dell'anno ferie (FISM: da settembre, saldi identificati dall'anno di chiusura). `permits` definisce ore annue `rol` (riduzione dell'orario di lavoro, ROL) e `ex_festivita` secondo dimensione aziendale; con `includes_ex_festivita` sono un unico saldo `rol`. Un `ramp` per nuovi assunti vale solo per chi è assunto entro `hired_until` o per datori fino a `headcount_max` se lo dice la clausola. `day_hours` converte in giornate il residuo da pagare. `termination` definisce la base dell'indennità residua. Senza clausole il motore non matura saldi.
