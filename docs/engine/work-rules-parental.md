@@ -52,22 +52,26 @@ Passa l'intervallo e la data di nascita del figlio. Il motore trattiene l'assenz
 * D.Lgs. 151/2001 artt. 32 e 34: fuori dalle pause contrattuali contano i giorni del periodo, inclusi sabati, domeniche e festivi. Anche i giorni tra due periodi senza ripresa del lavoro appartengono a un periodo.
 
     La trattenuta `absence_deduction` resta fuori dagli imponibili INPS e TFR (art. 2120 c. 3 c.c. non include il congedo); l'indennità sulla base dell'art. 23 è `maternity_item`.
+
 * L'80% spetta per un numero di mesi della coppia che dipende da quando è terminato il congedo obbligatorio o è nato il figlio:
     - un mese per congedi dal 2023, se l'ultimo congedo di maternità o paternità è terminato, o il figlio è nato, dal 2023;
     - due mesi dal 2024;
     - tre mesi dal 2025.
 
     L'80% vale entro i tre mesi non trasferibili del genitore e prima dei sei anni del figlio. Il resto di quei mesi e gli altri tre mesi della coppia sono al 30%; per il genitore solo sono nove mesi.
+
 * In `ParentalLeaveTaken` indica i contatori INPS prima dell'evento in giorni: trenta fanno un mese, e un mese di calendario interamente coperto conta come un mese.
 
     Oltre i mesi indennizzati spetta il 30% se `individual_income` è sotto 2,5 volte il trattamento minimo annuo (art. 34 c. 3). Se il reddito manca compare `missing_fact`; se il minimo dell'anno non è pubblicato, `parental_income_condition`.
+
 * Con `prolonged=True` indichi il prolungamento per figlio con disabilità grave, art. 33. Tutti i giorni sono al 30% indipendentemente dal reddito, fuori dai contatori e dall'integrazione CCNL dei mesi ordinari. Può durare fino a tre anni insieme al congedo ordinario, limite non verificato.
 
     L'art. 34 c. 2 D.Lgs. 151/2001, in vigore dal 1 gennaio 2026, prevede il 30% per tutto il prolungamento; il limite di reddito del c. 3 vale solo per i mesi ulteriori dell'art. 32.
 
     Il prolungamento comincia alla fine del congedo parentale più lungo del genitore: passa un evento distinto. Se non lo indichi e il reddito lascia giorni non pagati, `parental_prolongation_unstated` non blocca.
+
 * Con `taken_by_father=True` indichi il padre. Serve se il CCNL gli paga un mese diverso da quello della madre (Distribuzione cooperativa). Se non lo indichi, vale la regola generale e `parental_parent_unknown` non blocca.
-* Un contatore che finisce in un mese di calendario diverso da trenta giorni rientra nel limite dichiarato `parental_month_split`. La base dell'operaio o di un mese incompleto genera `parental_daily_base`. Se `protection_ended_on` non è indicato e potrebbe dare altri mesi all'80%, compare `missing_fact`.
+* Se una fascia di aliquota, o i mesi indennizzati, finiscono dentro un mese, ogni giorno prende in ordine l'aliquota del suo periodo, e l'ultimo ciò che resta dei trenta (`parental_month_split`). Per un operaio o un mese incompleto la base richiede anche i giorni: se mancano, ricevi `parental_base_pay_unknown`. Se `protection_ended_on` non è indicato e potrebbe dare altri mesi all'80%, compare `missing_fact`.
 * Restano i ratei di tredicesima e ferie, art. 34 c. 5. Il datore paga tutta la tredicesima, anche se la base INPS contiene già il rateo giornaliero: è una scelta registrata come `parental_extra_month_share`.
 
     Nel mese interamente in congedo non si applica il minimale INPS; i contributi sono figurativi, art. 35 cc. 1-2. Se il motore non ha il trattamento CCNL di questa assenza, il risultato è `provisional` (`insured_absence_ccnl_not_modelled`) e paga solo gli importi di legge.
