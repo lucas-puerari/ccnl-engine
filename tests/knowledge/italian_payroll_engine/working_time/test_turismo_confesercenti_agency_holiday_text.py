@@ -4,7 +4,8 @@
 è dovuta oltre alla normale retribuzione anche quella per le ore di servizio
 effettivamente prestate, con la maggiorazione del quaranta per cento."  Level
 4 of the imprese di viaggio table (art. 159, PDF p. 116), June 2026:
-1,640.69 / 172 x 8 x 140% = 106.83.
+1,640.69 / 172 x 8 = 76.31 for the hours and 40% of it, 30.52: 106.83, each
+item rounded on its own.
 """
 
 from __future__ import annotations

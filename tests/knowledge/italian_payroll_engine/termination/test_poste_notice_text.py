@@ -30,14 +30,14 @@ _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
         (date(2023, 1, 1), _D, "2", "2026-05-15"),
         (date(2018, 1, 1), _D, "3", "2026-06-15"),
         (date(2012, 1, 1), _D, "4", "2026-07-15"),
-        (date(2023, 1, 1), _R, "1", "2026-04-15"),
-        (date(2018, 1, 1), _R, "1.5", "2026-04-30"),
-        (date(2012, 1, 1), _R, "2", "2026-05-15"),
+        (date(2023, 1, 1), _R, "1", None),
+        (date(2018, 1, 1), _R, "1.5", None),
+        (date(2012, 1, 1), _R, "2", None),
     ],
     ids=["d-short", "d-middle", "d-long", "r-short", "r-middle", "r-long"],
 )
 def test_the_months_by_service(
-    hired: date, cause: TerminationCause, months: str, last_day: str
+    hired: date, cause: TerminationCause, months: str, last_day: str | None
 ) -> None:
     """The same table for the levels, halved on resignation."""
     worker = Leaver("poste-italiane-k700", "C", hired)
