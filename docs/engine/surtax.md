@@ -27,6 +27,8 @@ Calculation: incomplete, payable: False
 Calculation: incomplete
 ```
 
+`payable: False` non dipende dalle addizionali, ma dai dati dei `missing_fact`. Le ultime tre righe vengono da un secondo calcolo senza residenza.
+
 ## Codici del domicilio fiscale
 
 | Campo | Valore |
@@ -34,7 +36,9 @@ Calculation: incomplete
 | `regione` | Codice ISO 3166-2:IT, per esempio `IT-45`. Per Trento e Bolzano usa `IT-TN` e `IT-BZ`, non `IT-32`. `italian_payroll_engine.catalog.regions(year)` elenca i codici. |
 | `comune_belfiore` | Codice catastale, una maiuscola e tre cifre. `F257` indica Modena. |
 
-Se passi il comune senza la regione, il motore la ricava dalla provincia nell’elenco del Ministero dell'Economia e delle Finanze (MEF): prima cerca nell’anno di pagamento, poi in quello di competenza. Usa i codici autonomi per Trento e Bolzano. Se non trova una provincia, la regione resta ignota. Una regione esplicita incompatibile con il comune o un codice malformato dà `InvalidInputError`. Un codice ben formato senza riga dà invece un calcolo incompleto.
+Se passi il comune senza la regione, il motore la ricava dalla provincia nell’elenco del Ministero dell'Economia e delle Finanze (MEF): prima cerca nell’anno di pagamento, poi in quello di competenza. Usa i codici autonomi per Trento e Bolzano. Se non trova una provincia, la regione resta ignota.
+
+Una regione esplicita incompatibile con il comune o un codice malformato dà `InvalidInputError`. Un codice ben formato senza riga dà invece un calcolo incompleto.
 
 Vale il domicilio al 1° gennaio dell’anno fiscale (art. 50 c. 5 D.Lgs. 446/1997 e art. 1 c. 4 D.Lgs. 360/1998). `None` significa che il dato non è noto, non che sei esente. Per un datore sostituto d’imposta, cioè che trattiene le imposte, questo può bloccare il pagamento.
 
