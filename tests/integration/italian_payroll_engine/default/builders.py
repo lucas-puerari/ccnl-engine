@@ -807,7 +807,7 @@ def _pharmacist(career: int | None) -> PeriodInput:
             CONCIA_D2,
             ccnl_id="farmacie-private-h121",
             level_code="Q3",
-            category="quadro",
+            category=WorkerCategory.QUADRO,
         )
     )
     seniority = request.employment.seniority
