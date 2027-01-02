@@ -16,6 +16,7 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.igiene_cases import (
     HIRED_2014,
     payslip,
@@ -95,5 +96,6 @@ def test_fixed_term_injury_stops_at_expiry() -> None:
 def test_the_days_of_leave(week: int | None, hired: date, days: int) -> None:
     """Art. 23 cc. 2, 3 and 8, p. 87: 26 or 22 days, fifteen days make a month."""
     employment = worker(hired=hired, full_time_week_days=week)
-    (leave,) = payslip(9, employment).leave_balances
+    balances = payslip(9, employment).leave_balances
+    (leave,) = [b for b in balances if b.bucket is LeaveBucket.FERIE]
     assert round(leave.accrued * 12, 6) == days

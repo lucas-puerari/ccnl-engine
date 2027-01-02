@@ -131,13 +131,21 @@
         "section": "Art. 21 c. 1"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[abolished_holiday_leave]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[abolished_holiday_leave-24-3]"
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_a_day_taken_leaves_the_month_whole",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[5]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[6]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[None]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[from_june]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[on_the_ascension]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[one_taken]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[the_day_after]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[whole_year]"
       ],
-      "remediation": "State an AbsenceEvent with the reason abolished_holiday_leave: the month stays whole. Three days a year, each for a worker in force on its date (c. 3): the yearly count is the caller's."
+      "remediation": "Take a day with a LeaveTakenEvent of giornate_permesso. The staff in service on 30 April 2008 in a firm of the CCNL of 10 July 2016 keeps the treatment of Appendix A, in the abolished_holiday_pay rows."
     },
     {
       "id": "annual_leave_asso_pre_2003_grandfathered",
@@ -1451,11 +1459,18 @@
         "section": "Art. 5 cc. 9-11"
       },
       "discriminant": "probation",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 5 cc. 9-11); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.probation_exit",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 5 c. 11, p. 19: dismissed in probation, half or the whole global pay of the month. The rule exists (work_rules.probation_exit) but keeps the 50.00 of the indennita integrativa, which art. 27 c (p. 92) leaves out: it needs an excluded list. At C1 dismissed on 8 September 498.25 are missing today; with the rule as it is they would be 509.80."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[dismissed_on_the_15th]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[dismissed_on_the_16th]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[dismissed_on_the_8th]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[hired_in_the_month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[in_february]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_probation_text.py::test_the_pay_of_the_last_month[resigned_on_the_8th]"
+      ],
+      "remediation": "State EmploymentPeriod.probation_until and ended_by. C. 11: dismissed in probation, half of the retribuzione globale of the month up to the 15th and the whole after it; resigned, the days. DECLARED READING: the share is of the month for a hire of the same month too; the 50.00 of the indennita integrativa, out of the retribuzione globale (p. 92), follows the days."
     },
     {
       "id": "base_salary_renewal_tranches",
@@ -3131,14 +3146,19 @@
       "variant": "callout",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. h c. 6"
       },
       "discriminant": "callout",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.call_shares",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 32 h c. 6, p. 105: a call pays an hour and a half at the overtime rate of its kind, 1.5 x 2218.50 / 169 x 1.13 = 22.25 on a weekday. Needs an engine rule: a call paid in hours at the rate of its day; the existing call fee is one amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[free_weekday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[holiday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[two_calls]"
+      ],
+      "remediation": "State StandbyEvent.calls on the event of the day, and the hours worked with their own event (c. 9). DECLARED READING: the 13% of the first yearly band of overtime, on a day that is not a holiday. The text pays an allowance for each call, not a minimum of hours."
     },
     {
       "id": "on_call_callout_one_point_five_hours",
@@ -3146,14 +3166,19 @@
       "variant": "callout_one_point_five_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 h comma 6"
+        "section": "Art. 32 lett. h c. 6"
       },
       "discriminant": "callout_one_point_five_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 h comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.call_shares",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_callout_one_point_five_hours. Add 1.5 hours of individual hourly pay with appropriate weekday/holiday overtime premium on callout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[free_weekday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[holiday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call_and_called[two_calls]"
+      ],
+      "remediation": "State StandbyEvent.calls on the event of the day, and the hours worked with their own event (c. 9). DECLARED READING: the 13% of the first yearly band of overtime, on a day that is not a holiday. The text pays an allowance for each call, not a minimum of hours."
     },
     {
       "id": "on_call_funeral_holiday",
@@ -3623,13 +3648,21 @@
         "section": "Art. 21 c. 1"
       },
       "discriminant": "abolished_holiday_three_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[abolished_holiday_leave]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[abolished_holiday_leave-24-3]"
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_a_day_taken_leaves_the_month_whole",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[5]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[6]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_at_the_end[None]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[from_june]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[on_the_ascension]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[one_taken]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[the_day_after]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[whole_year]"
       ],
-      "remediation": "State an AbsenceEvent with the reason abolished_holiday_leave: the month stays whole. Three days a year, each for a worker in force on its date (c. 3): the yearly count is the caller's."
+      "remediation": "Take a day with a LeaveTakenEvent of giornate_permesso. The staff in service on 30 April 2008 in a firm of the CCNL of 10 July 2016 keeps the treatment of Appendix A, in the abolished_holiday_pay rows."
     },
     {
       "id": "paid_leave_abolished_holiday_unused_cashout",
@@ -3637,14 +3670,24 @@
       "variant": "abolished_holiday_unused_cashout",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 21 comma 2"
+        "section": "Art. 21 c. 2"
       },
       "discriminant": "abolished_holiday_unused_cashout",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 21 comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.permit_deadline",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 c. 2, p. 84: a day not taken in the year is paid with the daily share of December, 2228.83 / 26 = 85.72, 257.17 for the three. Missing in the engine: leave.accrual counts the abolished holidays of its default calendar (19 March, Ascension, Corpus Domini, 29 June) and reads abolished_days only with abolished_scheduled_only, and a deadline without a termination basis pays nothing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_carried_by_agreement",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[from_june]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[on_the_ascension]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[one_taken]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[the_day_after]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_days_left_in_december[whole_year]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_staff_of_2008[appendix_a]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_staff_of_2008[appendix_b]",
+        "tests/knowledge/italian_payroll_engine/leave/test_igiene_abolished_holidays_text.py::test_the_staff_of_2008[hired_in_may]"
+      ],
+      "remediation": "State EmployerProfile.permit_carryover for a company agreement that carries the days to the next year."
     },
     {
       "id": "paid_leave_asso_legacy_unused_january_payout",

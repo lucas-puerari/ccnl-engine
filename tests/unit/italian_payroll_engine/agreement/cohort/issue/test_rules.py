@@ -25,7 +25,7 @@ def test_missing_hire_date_identifies_the_affected_capability(
     """The hire date affects the apprentice's salary, the seniority or the TFR."""
     ccnl = load_ccnl(ccnl_id)
     assert ccnl.work_rules is not None
-    cohort = ccnl.work_rules.hire_cohorts[0].model_copy(
+    cohort = ccnl.work_rules.hire_cohorts[-1].model_copy(
         update={"hired_until": date(2000, 1, 1)}
     )
     issue = unplaced(cohort, None)

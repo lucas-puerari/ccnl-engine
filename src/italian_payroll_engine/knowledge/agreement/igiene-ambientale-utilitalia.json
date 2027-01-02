@@ -9649,7 +9649,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "c6b1461a0b0c4e6c3e00d70793a76cba75df6adc10e597060d3fc826cfbc1a4b",
+    "source_hash": "1e22e178b8ff8efb2db9651f0c611347ff214c6b524e1cc22f7c542b8f090606",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -10865,31 +10865,6 @@
       },
       "reasons": [
         {
-          "reason": "abolished_holiday_leave",
-          "shares": [
-            {
-              "valid_from": "2026-01-01",
-              "share": "1"
-            }
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "servizi-ambientali-testo-consolidato-2026",
-                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
-                "kind": "associazione",
-                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
-                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
-              },
-              "page": "84",
-              "section": "Art. 21 c. 1",
-              "quote": "sono riconosciuti tre giorni di permesso individuale, con decorrenza della retribuzione globale, da fruire, su richiesta del lavoratore, compatibilmente con provate esigenze di servizio."
-            },
-            "transformation": "Three days a year, for Ascension, 29 June and 4 November (c. 3). The count is the caller's."
-          }
-        },
-        {
           "reason": "bereavement_or_serious_illness",
           "shares": [
             {
@@ -11494,7 +11469,8 @@
               "quote": "2. Per i lavoratori che effettuano l'orario settimanale su sei giorni, per ogni anno civile il periodo di ferie sarà pari a 26 giorni lavorativi."
             },
             "transformation": ""
-          }
+          },
+          "ferie_divisor": "26"
         }
       ],
       "ferie_accrual": {
@@ -11514,6 +11490,85 @@
             "quote": "8. In caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno il lavoratore ha diritto alle ferie in proporzione ai mesi di servizio prestati. Le frazioni di mese non superiori ai quindici giorni di calendario non saranno calcolate, mentre saranno considerate come mese intero se uguali o superiori."
           },
           "transformation": "DECLARED READING: a fraction of exactly fifteen days is named by both halves of the sentence ('non superiori ai quindici' and 'uguali o superiori'); it counts as a whole month, the reading in favour of the worker."
+        }
+      },
+      "permits": [
+        {
+          "bucket": "giornate_permesso",
+          "annual_hours": [
+            {
+              "hours": "3"
+            }
+          ],
+          "abolished_festivities": true,
+          "abolished_days": [
+            "ascension",
+            "06-29",
+            "11-04"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "84",
+              "section": "Art. 21 cc. 1 e 3",
+              "quote": "3. In caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno, i giorni di permesso individuale sono attribuiti solo qualora il dipendente sia in forza alla data di ciascuna delle residue festività soppresse, Ascensione, SS. Pietro e Paolo e 4 novembre. Ai presenti ni, a nulla rilevano le festività del 19 marzo e del Corpus Domini (mobile)."
+            },
+            "transformation": "Three days a year (c. 1), one on each of the Ascension, 29 June and 4 November to the worker in service on it. Take them with a LeaveTakenEvent."
+          }
+        }
+      ],
+      "permit_deadline": {
+        "carry_until_month": 12,
+        "carry_years": 1,
+        "carry_by_agreement": true,
+        "buckets": [
+          "giornate_permesso"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "84",
+            "section": "Art. 21 c. 2",
+            "quote": "2. Tali giorni di permesso non possono essere goduti unitamente alle ferie e, qualora non fruiti entro l'anno solare, sono compensati ognuno con una quota giornaliera della retribuzione globale del mese di dicembre del medesimo anno, fatte salve eventuali intese aziendali per una fruizione nell'anno successivo."
+          },
+          "transformation": "The days left are paid with December at a twenty-sixth of the retribuzione globale of December; with a company agreement (EmployerProfile.permit_carryover) they last to the end of the next year."
+        }
+      },
+      "termination": {
+        "ferie_divisor": "22",
+        "permit_day_divisor": "26",
+        "permits_hourly": false,
+        "ferie_in_tfr": false,
+        "permits_in_tfr": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "97",
+            "section": "Art. 28 c. 2",
+            "quote": "la retribuzione giornaliera si determina convenzionalmente moltiplicando la retribuzione per 39 e dividendo il risultato per 6."
+          },
+          "transformation": "39 / 169 / 6 is a twenty-sixth of the month, here of the retribuzione globale, for a day of art. 21. DECLARED READING for the ferie left at the end, which art. 23 c. 9 (p. 87) keeps without naming a divisor: the 22 or 26 days of a year, by the week, are worth a month of the retribuzione globale, since art. 28 c. 1 keeps the twenty-sixth to the variable items and the deductions. Neither is in the closed list of the TFR (art. 71 c. 2, p. 177)."
         }
       }
     },
@@ -12330,6 +12385,28 @@
     "hire_cohorts": [
       {
         "hired_until": "2008-04-30",
+        "subsectors": [
+          "assoambiente_2016_regime"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "178",
+            "section": "Art. 71, norma speciale",
+            "quote": "NORMA SPECIALE per il personale in servizio al 30 aprile 2008 Per le aziende aderenti alle Associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato: le relative norme sono riportate nell'APPENDICE A allegata al presente CCNL."
+          },
+          "transformation": "Appendix A binds the firms of the CCNL of 10 July 2016. Appendix B sets nothing on art. 71 and keeps the days of art. 21: the staff of a firm of the CCNL of 6 December 2016 has the general rules, so this cohort replaces none."
+        }
+      },
+      {
+        "hired_until": "2008-04-30",
         "tfr_base": {
           "extra_months_out": [
             "thirteenth"
@@ -12387,7 +12464,10 @@
             "quote": "Per le aziende aderenti alle Associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato: le relative norme sono riportate nell'APPENDICE A allegata al presente CCNL."
           },
           "transformation": ""
-        }
+        },
+        "permits_out": [
+          "giornate_permesso"
+        ]
       }
     ],
     "standby_rules": {
@@ -12493,7 +12573,43 @@
           "section": "Art. 32 lett. h c. 7",
           "quote": "7. Per ogni giornata del turno di reperibilità spetta al lavoratore una indennità secondo le seguenti misure differenziate: a) € 5,00 per ogni giornata dal lunedì al sabato, coincidente con la giornata di turno programmato di lavoro normale; b) € 7,00 per ogni giornata non festiva, dal lunedì al sabato, non coincidente con la giornata di turno programmato di lavoro normale; c) € 10,00 per ogni giornata festiva, ivi compresa quella di riposo."
         },
-        "transformation": "DECLARED READING: a week of turns is seven days, 5 x 5.00 + 7.00 + 10.00. The pay of a call (c. 6, an hour and a half with the overtime rate) is not computed."
+        "transformation": "DECLARED READING: a week of turns is seven days, 5 x 5.00 + 7.00 + 10.00. The calls (c. 6) are in call_shares."
+      },
+      "call_shares": {
+        "workday": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "1.695"
+            }
+          ]
+        },
+        "holiday": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "2.475"
+            }
+          ]
+        }
+      },
+      "calls_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "105",
+          "section": "Art. 32 h c. 6",
+          "quote": "6. In caso di intervento su chiamata secondo quanto previsto al precedente comma 5, spetta al lavoratore un'indennità di chiamata. L'importo di tale indennità è convenzionalmente commisurato al valore di un'ora e mezza di retribuzione individuale maggiorata della percentuale di lavoro straordinario feriale ovvero festivo a seconda delle ipotesi nelle quali ricade."
+        },
+        "transformation": "An hour and a half of the retribuzione individuale at the overtime rate: 1.5 x 1.13 on a working day, 1.5 x 1.65 on a holiday (art. 19, p. 81). DECLARED READING: the rate of the first yearly band, 13%, since the amount is conventional and the call is not overtime work. Paid for each call, beside the daily allowance (c. 7) and the hours worked (c. 9)."
       }
     },
     "fine_caps": [
@@ -12602,6 +12718,48 @@
           "quote": "le attività formative di carattere non obbligatorio possono collocarsi al di fuori dell'orario di lavoro, con decorrenza dell'ordinaria retribuzione"
         },
         "transformation": "Without the overtime rate."
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "longest_days_by_level": {
+        "D2": 91,
+        "D2s": 91,
+        "D1": 91,
+        "D1s": 91,
+        "C2": 91,
+        "C2s": 91,
+        "C1": 91,
+        "C1s": 91,
+        "B2": 91,
+        "B2s": 91,
+        "B1": 181,
+        "B1s": 181,
+        "A2": 181,
+        "A2s": 181,
+        "A1": 181,
+        "Q": 181
+      },
+      "dismissal_only": true,
+      "month_shares": true,
+      "employed_days_only": [
+        "INDEMN_INT"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "19",
+          "section": "Art. 5 cc. 10-11",
+          "quote": "11. Nel caso in cui la risoluzione del rapporto di lavoro avvenga per recesso da parte dell'azienda, è corrisposta al lavoratore la retribuzione globale per metà o per intero, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
+        },
+        "transformation": "A dismissal in probation pays half of the monthly pay to the 15th and the whole of it after; a resignation (c. 10) the days worked. DECLARED READING: the share is of the month, 'per metà o per intero', also for a hire of the same month. The 50 EUR of the indennità integrativa are outside the retribuzione globale for this clause (art. 27 c. 4, p. 92: only sickness and injury), so they pay the days employed. The longest probation is 90 days to level 5 and 180 above, the first day not counted (c. 1, p. 18): the day past it is the 91st or the 181st from the hire."
       }
     }
   },

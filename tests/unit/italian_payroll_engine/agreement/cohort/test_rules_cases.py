@@ -24,6 +24,7 @@ from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.models import LeaveEntitlementTier
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -505,7 +506,58 @@ def test_a_cohort_with_only_a_tfr_list_needs_the_hire_date() -> None:
     """Its amounts depend on the cohort: the run cannot skip it."""
     work = load_ccnl("igiene-ambientale-utilitalia").work_rules
     assert work is not None
-    (cohort,) = work.hire_cohorts
-    assert _unpaid(cohort, work, _request()) is False
-    bare = cohort.model_copy(update={"tfr_base": None})
+    empty, cohort = work.hire_cohorts
+    assert _unpaid(empty, work, _request()) is True
+    listed = cohort.model_copy(update={"permits_out": ()})
+    assert _unpaid(listed, work, _request()) is False
+    permits = cohort.model_copy(update={"tfr_base": None})
+    assert _unpaid(permits, work, _request()) is False
+    bare = listed.model_copy(update={"tfr_base": None})
     assert _unpaid(bare, work, _request()) is True
+
+
+@pytest.mark.parametrize(
+    ("hired_on", "firm", "kept"),
+    [
+        (date(2008, 4, 30), None, False),
+        (date(2008, 5, 1), None, True),
+        (date(2008, 4, 30), "assoambiente_2016_regime", True),
+    ],
+)
+def test_the_permits_a_cohort_does_not_accrue(
+    *, hired_on: date, firm: str | None, kept: bool
+) -> None:
+    """Servizi ambientali, Appendix A art. 21; the days of ferie stay."""
+    ccnl = load_ccnl("igiene-ambientale-utilitalia")
+    request = replace(
+        _request(),
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="C1",
+        employment_period=EmploymentPeriod(hired_on, None),
+    )
+    request = replace(request, employer=replace(request.employer, subsector=firm))
+    work, before = with_cohorts(ccnl, request, _PERIOD).work_rules, ccnl.work_rules
+    assert work is not None
+    assert before is not None
+    assert work.leave_rules is not None
+    assert before.leave_rules is not None
+    assert [p.bucket.value for p in work.leave_rules.permits] == (
+        ["giornate_permesso"] if kept else []
+    )
+    plain = {"permits": before.leave_rules.permits}
+    assert work.leave_rules.model_copy(update=plain) == before.leave_rules
+
+
+def test_a_cohort_keeps_the_other_permits() -> None:
+    """Commercio: without the rol, the ex festivita are still accrued."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    work = ccnl.work_rules
+    assert work is not None
+    cohort = work.hire_cohorts[0].model_copy(update={"permits_out": (LeaveBucket.ROL,)})
+    changed = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"hire_cohorts": (cohort,)})}
+    )
+    own = with_cohorts(changed, _request(), _PERIOD).work_rules
+    assert own is not None
+    assert own.leave_rules is not None
+    assert {p.bucket for p in own.leave_rules.permits} == {LeaveBucket.EX_FESTIVITA}

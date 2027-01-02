@@ -155,6 +155,29 @@ def test_on_call(kind: StandbyKind, days: int, amount: str, hired: date) -> None
 
 
 @pytest.mark.parametrize(
+    ("kind", "calls", "amount"),
+    [
+        # (2148.77 + 69.73) / 169 x 1.5 x 1.13, and x 1.65 on a holiday
+        (StandbyKind.WORKED_DAY, 1, "27.25"),
+        (StandbyKind.WORKED_DAY, 2, "49.50"),
+        (StandbyKind.REST_DAY, 1, "29.25"),
+        (StandbyKind.HOLIDAY, 1, "42.49"),
+    ],
+    ids=["day_of_work", "two_calls", "free_weekday", "holiday"],
+)
+def test_on_call_and_called(kind: StandbyKind, calls: int, amount: str) -> None:
+    """P. 105 c. 6: 22.25 or 32.49 a call beside the day, out of the TFR.
+
+    Declared reading: the 13% of the first yearly band (p. 81).
+    """
+    turn = StandbyEvent(event_date=_DAY, kind=kind, quantity=Decimal(1), calls=calls)
+    plain = payslip(9, worker(hired=date(2014, 1, 1)))
+    paid = payslip(9, worker(hired=date(2014, 1, 1)), turn)
+    assert paid.period_gross - plain.period_gross == Decimal(amount)
+    assert _tfr_base(paid) == _tfr_base(plain)
+
+
+@pytest.mark.parametrize(
     ("dependants", "amount"), [(0, "2228.83"), (1, "2674.60"), (2, "3120.36")]
 )
 def test_a_transfer(dependants: int, amount: str) -> None:

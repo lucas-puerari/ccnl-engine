@@ -58,7 +58,6 @@ def _tfr(result: PeriodResult) -> list[Decimal | None]:
 @pytest.mark.parametrize(
     ("reason", "hours", "days"),
     [
-        ("abolished_holiday_leave", "24", 3),
         ("bereavement_or_serious_illness", "24", 3),
         ("birth_of_a_child", "8", 1),
         ("court_witness", "8", 1),

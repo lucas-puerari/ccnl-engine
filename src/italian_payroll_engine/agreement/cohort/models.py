@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 from italian_payroll_engine.severance.base.models import CohortTfrBase
@@ -61,6 +62,10 @@ class HireCohort(BaseModel):
             working week of five or six days; absent days keep the general value.
         annual_leave_role: Role of ``Employment.roles`` that states the
             worker holds those days, ``None`` when the whole cohort does.
+        permits_out: Permit buckets the cohort does not accrue, because it
+            keeps another treatment in their place (Servizi ambientali,
+            Appendix A art. 21: the abolished holidays of the staff in service
+            on 30 April 2008).
         apprenticeship: Tracks in place of the CCNL's for the destination
             levels they cover, empty to keep them.
         tfr_base: List of the TFR base in place of the CCNL's, ``None`` to
@@ -82,6 +87,7 @@ class HireCohort(BaseModel):
         default_factory=dict
     )
     annual_leave_role: str | None = Field(default=None, min_length=1)
+    permits_out: tuple[LeaveBucket, ...] = ()
     apprenticeship: tuple[ApprenticeshipTrack, ...] = ()
     tfr_base: CohortTfrBase | None = None
     provenance: RuleProvenance

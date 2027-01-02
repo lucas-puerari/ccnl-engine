@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 257 su 526 |
+| **Clausole con risposta** | 261 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -97,7 +97,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 59 clausole, 29 calcolate"
+??? note "Paga base: 59 clausole, 30 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 15, nota 7 | calcolata |
@@ -141,7 +141,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 27 tabella | non ancora calcolata |
     | Minimo tabellare | Art. 28 | calcolata |
     | Minimo tabellare | Art. 44 bis c. 10 | calcolata |
-    | Minimo tabellare | Art. 5 cc. 9-11 | non ancora calcolata |
+    | Minimo tabellare | Art. 5 cc. 9-11 | calcolata |
     | Minimo tabellare | Art. 6 cc. 11-13 | non ancora calcolata |
     | Minimo tabellare | Art. 67 | non ancora calcolata |
     | Minimo tabellare | Art. 67 comma 6 | non ancora calcolata |
@@ -233,7 +233,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tredicesima | Art. 31 A cc. 1-2 | calcolata |
     | Una tantum contrattuale | Ipotesi 9 dicembre 2025, d | calcolata |
 
-??? note "Orario, straordinari e turni: 62 clausole, 27 calcolate"
+??? note "Orario, straordinari e turni: 62 clausole, 29 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore (2 clausole) | Art. 22 | non ancora calcolata |
@@ -265,9 +265,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Orario ordinario | Art. 18 A comma 4 | non ancora calcolata |
     | Pausa retribuita | Art. 17 | calcolata |
     | Reperibilità (3 clausole) | Allegato 9 c | non ancora calcolata |
-    | Reperibilità | Art. 32 | non ancora calcolata |
-    | Reperibilità | Art. 32 h comma 6 | non ancora calcolata |
     | Reperibilità | Art. 32 h comma 9 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. 32 lett. h c. 6 | calcolata |
     | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 a | calcolata |
     | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 b | calcolata |
     | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 c | calcolata |
@@ -297,7 +296,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 61 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 62 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 28 cc. 1-2 | calcolata |
@@ -324,7 +323,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Appendice B Art. 41 A c. 3 | calcolata |
     | Permessi retribuiti (2 clausole) | Appendice B Art. 41 A c. 5 | calcolata |
     | Permessi retribuiti | Art. 21 c. 1 | calcolata |
-    | Permessi retribuiti | Art. 21 comma 2 | non ancora calcolata |
+    | Permessi retribuiti | Art. 21 c. 2 | calcolata |
     | Permessi retribuiti | Art. 32, rimborsi B | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 38 c. 3 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 39 c. 2 | calcolata |

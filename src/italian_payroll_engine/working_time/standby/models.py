@@ -84,6 +84,10 @@ class StandbyRules(BaseModel):
         hourly_divisor: Hours the ``worked_day`` rate is divided by for an
             hour of standby; ``None`` where the CCNL pays by the day only.
         call_fee: Amount for each call followed by an intervention.
+        call_shares: Shares of the normal hour each call is paid beside
+            ``call_fee``, by the day of the event (Servizi ambientali art. 32
+            h c. 6: an hour and a half at the overtime rate of a working day
+            or of a holiday); ``None`` when the CCNL has none.
         in_tfr_base: Whether the standby pay enters the TFR base (art. 2120
             c. 2 c.c. lets the CCNL exclude it).
         continuous_tfr_role: Certified continuous assignment whose standby
@@ -128,6 +132,7 @@ class StandbyRules(BaseModel):
     bands: tuple[StandbyBand, ...] = ()
     hourly_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     call_fee: TimeSeries | None = None
+    call_shares: StandbyHourShares | None = None
     in_tfr_base: bool
     continuous_tfr_role: str | None = None
     continuous_tfr_levels: tuple[str, ...] = ()

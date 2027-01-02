@@ -990,7 +990,7 @@
       "clause": "Art. 5 cc. 9-11",
       "text": 0,
       "page": 19,
-      "quote": "Durante il periodo di prova, la retribuzione non può essere inferiore",
+      "quote": "11. Nel caso in cui la risoluzione del rapporto di lavoro avvenga per recesso da parte dell'azienda, è corrisposta al lavoratore la retribuzione globale per metà o per intero, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso.",
       "requirement_ids": [
         "base_salary_probation"
       ]
@@ -2109,10 +2109,10 @@
     {
       "id": "on_call",
       "variant": "callout",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. h c. 6",
       "text": 0,
       "page": 105,
-      "quote": "un'ora e mezza di retribuzione individuale",
+      "quote": "6. In caso di intervento su chiamata secondo quanto previsto al precedente comma 5, spetta al lavoratore un'indennità di chiamata. L'importo di tale indennità è convenzionalmente commisurato al valore di un'ora e mezza di retribuzione individuale maggiorata della percentuale di lavoro straordinario feriale ovvero festivo a seconda delle ipotesi nelle quali ricade.",
       "requirement_ids": [
         "on_call_callout"
       ]
@@ -2120,10 +2120,10 @@
     {
       "id": "on_call",
       "variant": "callout_one_point_five_hours",
-      "clause": "Art. 32 h comma 6",
-      "text": 2,
-      "page": 103,
-      "quote": "misurato al valore di un’ora e mezza di retribuzione individuale maggiorata",
+      "clause": "Art. 32 lett. h c. 6",
+      "text": 0,
+      "page": 105,
+      "quote": "6. In caso di intervento su chiamata secondo quanto previsto al precedente comma 5, spetta al lavoratore un'indennità di chiamata. L'importo di tale indennità è convenzionalmente commisurato al valore di un'ora e mezza di retribuzione individuale maggiorata della percentuale di lavoro straordinario feriale ovvero festivo a seconda delle ipotesi nelle quali ricade.",
       "requirement_ids": [
         "on_call_callout_one_point_five_hours"
       ]
@@ -2428,10 +2428,10 @@
     {
       "id": "paid_leave",
       "variant": "abolished_holiday_unused_cashout",
-      "clause": "Art. 21 comma 2",
-      "text": 2,
-      "page": 87,
-      "quote": "sono compensati ognuno con una quota giornaliera della",
+      "clause": "Art. 21 c. 2",
+      "text": 0,
+      "page": 84,
+      "quote": "2. Tali giorni di permesso non possono essere goduti unitamente alle ferie e, qualora non fruiti entro l'anno solare, sono compensati ognuno con una quota giornaliera della retribuzione globale del mese di dicembre del medesimo anno, fatte salve eventuali intese aziendali per una fruizione nell'anno successivo.",
       "requirement_ids": [
         "paid_leave_abolished_holiday_unused_cashout"
       ]

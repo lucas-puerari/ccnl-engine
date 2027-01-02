@@ -335,3 +335,16 @@ def test_hours_deducted_are_named() -> None:
     assert deducted is not None
     assert worked is not None
     assert (deducted.absent_hours, worked.absent_hours) == (Decimal(88), None)
+
+
+@pytest.mark.parametrize("share", ["0.5", "1"])
+def test_a_clause_pays_a_share_of_the_month(share: str) -> None:
+    """Twelve days of February and half of a month: 13 twenty-sixths."""
+    span = date(2026, 2, 1), date(2026, 2, 15)
+    counted = MonthProration.of(DailyDivisorMethod.BY_26, span)
+    assert counted is not None
+    assert counted.units == 12
+    paid = counted.paying(Decimal(share))
+    assert paid.units == 26 * Decimal(share)
+    assert paid.full is (share == "1")
+    assert (paid.days, paid.divisor, paid.last) == (12, Decimal(26), span[1])

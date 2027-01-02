@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.leave.models import LeaveRules
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
     from italian_payroll_engine.run.types import PeriodId
@@ -146,6 +147,32 @@ def _annual_leave_days(
     return cohort.annual_leave_days
 
 
+def _leave(
+    cohort: HireCohort, leave: LeaveRules, request: PeriodCalculationRequest
+) -> LeaveRules:
+    """Return the leave rules of the cohort.
+
+    Returns:
+        ``leave`` with the days of ferie of the cohort when they are more, and
+        without the permits it does not accrue.
+    """
+    update: dict[str, object] = {}
+    days = _annual_leave_days(cohort, request)
+    if days is not None and days > leave.default_annual_days:
+        tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
+        of_roles = (
+            t
+            for t in leave.entitlement_tiers
+            if t.role is not None and t.annual_days > days
+        )
+        update = {"default_annual_days": days, "entitlement_tiers": (tier, *of_roles)}
+    if cohort.permits_out:
+        update["permits"] = tuple(
+            p for p in leave.permits if p.bucket not in cohort.permits_out
+        )
+    return leave.model_copy(update=update)
+
+
 def _own_track(cohort: HireCohort, request: PeriodCalculationRequest) -> bool:
     """Return whether the cohort sets the periods of the worker's apprenticeship.
 
@@ -173,10 +200,10 @@ def with_cohorts(
     The sickness rules and days of ferie of the cohort
     (:class:`~italian_payroll_engine.agreement.cohort.models.HireCohort`) replace the
     CCNL's, the days when they are more (Logistica: 25, but 26 for a week of
-    six days), and its increments for a level they price when they pay at
-    least the CCNL's in the month (a level the cohort has no amount for
-    keeps the CCNL's), its apprenticeship tracks for a level they cover and its
-    list of the TFR base;
+    six days), without the permits it leaves out, and its increments for a
+    level they price when they pay at least the CCNL's in the month (a level
+    the cohort has no amount for keeps the CCNL's), its apprenticeship tracks
+    for a level they cover and its list of the TFR base;
     then the base salaries of the hire cohort
     (:func:`~italian_payroll_engine.compensation.cohort.rules.with_hire_cohort`).
 
@@ -190,19 +217,8 @@ def with_cohorts(
         update: dict[str, object] = {}
         if cohort.sickness_rules is not None:
             update["sickness_rules"] = cohort.sickness_rules
-        days = _annual_leave_days(cohort, request)
-        leave = work.leave_rules
-        if days is not None and leave and days > leave.default_annual_days:
-            tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
-            of_roles = (
-                t
-                for t in leave.entitlement_tiers
-                if t.role is not None and t.annual_days > days
-            )
-            tiers = (tier, *of_roles)
-            update["leave_rules"] = leave.model_copy(
-                update={"default_annual_days": days, "entitlement_tiers": tiers}
-            )
+        if work.leave_rules is not None:
+            update["leave_rules"] = _leave(cohort, work.leave_rules, request)
         if cohort.tfr_base is not None:
             update |= with_cohort_base(work, cohort.tfr_base)
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}
@@ -239,6 +255,7 @@ def _unpaid(
     return (
         cohort.sickness_rules is None
         and cohort.tfr_base is None
+        and not cohort.permits_out
         and cohort.seniority_increments is None
         and (
             cohort.annual_leave_days is None
