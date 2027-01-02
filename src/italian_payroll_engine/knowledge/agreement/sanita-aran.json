@@ -7864,7 +7864,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "70556f220e8275bd4a149ad30dc4969d427727dbad62c38de6d9a96ff6583325",
+    "source_hash": "393d711d74f794a105fc1d79d0dbcaa429e925aa760fe998c34d8827ec38ec27",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -10881,6 +10881,35 @@
         {
           "leave": "maternity_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10912,6 +10941,35 @@
         {
           "leave": "paternity_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10944,6 +11002,35 @@
           "leave": "parental_leave",
           "share": "1",
           "max_days": 30,
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 cc. 2 and 3",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. C. 3 pays the first thirty days \"per intero secondo quanto previsto dal comma 2\". Declared reading: the later days have the share of art. 34 D.Lgs. 151/2001, not the pay of c. 2, so the exclusion does not reach them and their share is of the whole pay, the reading more favourable to the worker."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10977,6 +11064,35 @@
           "share": "1",
           "max_days": 30,
           "child_age_years": 3,
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 cc. 2 and 4",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. C. 4 pays the thirty days \"secondo le modalità di cui al comma 2\"."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -11008,6 +11124,35 @@
         {
           "leave": "gender_violence_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. Art. 53 c. 3 CCNL 2.11.2022 (PDF p. 77) gives the leave the pay of the maternity leave; its art. 60 is replaced by this article (c. 8)."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {

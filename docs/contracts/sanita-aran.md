@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 168 su 180 |
+| **Clausole con risposta** | 171 su 180 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -90,7 +90,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Minimo tabellare | Art. 100 c. 1 | non cambia la busta paga |
     | Minimo tabellare | Art. 16 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Minimo tabellare | Art. 26 c. 2 | non cambia la busta paga |
-    | Minimo tabellare | Art. 47 c. 7 | non ancora calcolata |
+    | Minimo tabellare | Art. 27 c. 18 | non cambia la busta paga |
     | Minimo tabellare | Art. 59 c. 3 | calcolata |
     | Minimo tabellare | Art. 59 c. 4 | calcolata |
     | Minimo tabellare | Art. 61 c. 1 | non ancora calcolata |
@@ -124,7 +124,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Tredicesima | Art. 60 c. 4 | calcolata |
     | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 20 clausole, 15 calcolate"
+??? note "Orario, straordinari e turni: 20 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 38 c. 2, PDF p. 57 | non cambia la busta paga |
@@ -144,7 +144,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
     | Straordinario | Art. 48 c. 3 | non ancora calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
-    | Straordinario | Art. 59 c. 2 b | non ancora calcolata |
+    | Straordinario | Art. 59 c. 2 b | calcolata |
     | Straordinario | Artt. 5 c. 12 b e 13 c. 3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
 
 ??? note "Domeniche e festività: 2 clausole, 1 calcolata"
@@ -201,13 +201,13 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Permessi per visite mediche | Art. 51 c. 1 f, h | calcolata |
     | Permessi per visite mediche | Art. 54 c. 1 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 6 clausole, 5 calcolate"
+??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo parentale | Art. 44 c. 2 | calcolata |
     | Congedo parentale | Art. 44 c. 3 | calcolata |
     | Congedo parentale | Art. 44 c. 4 | calcolata |
-    | Congedo parentale | Art. 44 cc. 2-4 | non ancora calcolata |
+    | Congedo parentale | Art. 44 cc. 2-4 | calcolata |
     | Congedo parentale | Art. 45 cc. 2-3 | calcolata |
     | Permessi legge 104 | Art. 39 c. 1 | calcolata |
 

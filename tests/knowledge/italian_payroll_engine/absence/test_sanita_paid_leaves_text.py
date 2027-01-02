@@ -13,6 +13,10 @@ monthly pay by 26:
 CCNL 2.11.2022 art. 53 c. 3 (p. 77): the leave of the victims of violence is
 paid as the maternity.
 
+Art. 44 c. 2 pays the leave "con esclusione [...] delle indennità per prestazioni
+disagiate, pericolose o dannose per la salute": the radiological risk allowance,
+103.29 a month (CCNL 2.11.2022 art. 109, p. 151), which makes 2,401.50.
+
 A nurse of 2,298.21 a month.  Five days are 2,298.21 / 26 x 5 = 441.95.  Of the
 month the ente withholds 8.85% for the pension, 0.35% for the credit fund and,
 in the TFS, 2.50% on 80%; it pays 23.80% and, in the TFS, 3.60% on 80%.  A leave
@@ -36,6 +40,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -71,9 +76,11 @@ _MONTHLY = Decimal("2298.21")
 
 
 def run(
-    *events: WorkEvent, regime: PublicEndOfService = PublicEndOfService.TFS
+    *events: WorkEvent,
+    regime: PublicEndOfService = PublicEndOfService.TFS,
+    role: str = "infermiere",
 ) -> PeriodResult:
-    """Return March 2026 of a nurse in ``regime``.
+    """Return March 2026 of a nurse in ``regime``, with ``role`` besides.
 
     Returns:
         The payslip with ``events``.
@@ -83,7 +90,7 @@ def run(
         ccnl_id="sanita-aran",
         level_code="PROFESSIONISTI",
         category=WorkerCategory.IMPIEGATO,
-        roles=frozenset({"infermiere"}),
+        roles=frozenset({"infermiere", role}),
         month=3,
         # A pre-2001 permanent hire may still be under TFS.
         employment_period=EmploymentPeriod(date(2000, 1, 1)),
@@ -431,3 +438,93 @@ def test_a_sickness_of_the_child_paid_in_part_is_split(
     """The days past the thirtieth, or the birthday, are an absence apart."""
     with pytest.raises(InvalidInputError, match=f"pays {paid} of the 5 days"):
         run(_child(born, before))
+
+
+_EXPOSED = "rischio_radiologico"
+
+
+@pytest.mark.parametrize(
+    ("event", "lost"),
+    [
+        (MaternityLeaveEvent(*_MARCH), "103.29"),
+        # 103.29 / 26 x 5.
+        (PaternityLeaveEvent(_WEEK), "19.86"),
+        (_parental(0, (0, 0, 0)), "19.86"),
+        # 103.29 / 156 x 7.2, and x 3.6.
+        (_by_the_hour("0", 0), "4.77"),
+        (_child(_BORN, 0), "19.86"),
+        (GenderViolenceLeaveEvent(days=_WEEK), "19.86"),
+        (_WHOLE["violence-half-day"], "2.38"),
+    ],
+    ids=[
+        "maternity-month",
+        "paternity",
+        "parental-first-days",
+        "parental-by-the-hour",
+        "child-sickness",
+        "violence",
+        "violence-half-day",
+    ],
+)
+def test_the_radiological_allowance_is_out_of_the_leave(
+    event: WorkEvent, lost: str
+) -> None:
+    """Art. 44 cc. 2-4, PDF p. 64, and art. 53 c. 3 of 2022, p. 77."""
+    result = run(event, role=_EXPOSED)
+
+    assert _lost(result) == Decimal(lost)
+    assert _blockers(result) <= {"missing_fact:local_hourly_agreement"}
+
+
+def test_a_month_of_maternity_is_that_of_a_nurse_without_the_allowance() -> None:
+    """Art. 44 c. 2, PDF p. 64: 2,401.50 less 103.29 is 2,298.21.
+
+    The net is not compared: the IRPEF of the month follows the year, in which
+    the other months pay the allowance.
+    """
+    result = run(MaternityLeaveEvent(*_MARCH), role=_EXPOSED)
+    plain = run()
+
+    assert result.paid_gross == plain.paid_gross == _MONTHLY
+    assert _contributions(result) == _contributions(plain)
+    assert result.period_employer_cost == plain.period_employer_cost
+
+
+@pytest.mark.parametrize(
+    ("event", "lost"),
+    [
+        # 2,401.50 / 26 x 5 x 20%.
+        (_parental(30, (30, 30, 0)), "92.36"),
+        # Two days lose 103.29 / 26 each, three lose 20% of 2,401.50 / 26.
+        (_parental(28, (28, 28, 0)), "63.36"),
+        # 2,401.50 / 156 x 7.2 x 20%.
+        (_by_the_hour("30", 30), "22.17"),
+    ],
+    ids=["day-31", "day-29-to-33", "by-the-hour"],
+)
+def test_the_later_parental_days_keep_their_share_of_the_allowance(
+    event: WorkEvent, lost: str
+) -> None:
+    """Art. 44 c. 3, PDF p. 64: c. 2 is the pay of the first thirty days alone.
+
+    Our reading: the share of art. 34 D.Lgs. 151/2001 is of the whole pay.
+    """
+    assert _lost(run(event, role=_EXPOSED)) == Decimal(lost)
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        _WHOLE["law-104"],
+        _WHOLE["law-104-by-the-hour"],
+        DisabilityPermitEvent(_WEEK, kind=InsuredPermitKind.MARRIAGE),
+        DisabilityPermitEvent(
+            (), (LeaveHours(_WEEK[0], Decimal(3)),), InsuredPermitKind.MEDICAL
+        ),
+        _WHOLE["nursing-rests"],
+    ],
+    ids=["law-104", "law-104-by-the-hour", "marriage", "medical", "nursing-rests"],
+)
+def test_the_other_leaves_pay_the_radiological_allowance(event: WorkEvent) -> None:
+    """Art. 39 c. 1, PDF p. 57, and art. 50 c. 4 of 2022, p. 74, leave nothing out."""
+    assert _lost(run(event, role=_EXPOSED)) == 0

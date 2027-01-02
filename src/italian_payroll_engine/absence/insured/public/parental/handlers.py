@@ -1,6 +1,7 @@
 """Handlers of the parental leave of a public employee, by the day or the hour.
 
-The first days of the clause are paid whole; those after them the share art.
+The first days of the clause are paid whole, without the allowances it leaves
+out; those after them the share art.
 34 D.Lgs. 151/2001 gives each day, of the pay lost.  The TFS and TFR base
 keeps the whole pay of the days paid in part (INPS messaggio 2968/2020), and
 the credit and life insurance contributions are due on the lost pay of all
@@ -41,6 +42,7 @@ from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import (
     PublicPay,
     day_units,
+    excluded_part,
     paid_back,
     parental_shares,
     part_shares,
@@ -92,26 +94,31 @@ def _public_pay(
     taken: tuple[Decimal, Decimal],
     shares: dict[date, Decimal],
     units: Mapping[date, Decimal],
+    kept: Mapping[date, Decimal],
 ) -> PublicPay:
     """Return the pay of the days or hours of ``shares``.
+
+    An allowance the clause leaves out is not pay the leave loses: the base of
+    the credit fund does not hold it, as in the maternity leave.
 
     Args:
         taken: The units deducted and their pay.
         shares: Share of its pay each day keeps.
         units: Payable units, or hours, of each day.
+        kept: :func:`_kept` of ``shares``.
 
     Returns:
         What is deducted and paid, and the parts that leave each base.
     """
     deduction = taken[1]
-    paid = paid_back(deduction, shares, units)
+    paid = paid_back(deduction, kept, units)
     unpaid = {day: _ZERO if share else _ONE for day, share in shares.items()}
     return PublicPay(
         *taken,
         paid,
         Decimal(len(shares)),
         outside_tfs=paid_back(deduction, unpaid, units),
-        figurative=deduction - paid,
+        figurative=deduction - paid_back(deduction, shares, units),
     )
 
 
@@ -167,6 +174,25 @@ def _reduced(
     return {d: s if s < clause.share else _ZERO for d, s in shares.items()}
 
 
+def _kept(
+    shares: dict[date, Decimal], reduced: Mapping[date, Decimal], excluded: Decimal
+) -> dict[date, Decimal]:
+    """Take the allowances the clause leaves out off the days it pays.
+
+    Args:
+        shares: Share of its pay each day keeps.
+        reduced: The part of it at the share of the law, which is of the whole
+            pay: :func:`_reduced` or :func:`_reduced_hours`.
+        excluded: :func:`.excluded_part` of the clause.
+
+    Returns:
+        The share of each day without them.
+    """
+    return {
+        day: share - (share - reduced[day]) * excluded for day, share in shares.items()
+    }
+
+
 def _reduced_hours(
     days: HourlyDays, remaining: Decimal, span: tuple[date, date]
 ) -> dict[date, Decimal]:
@@ -216,7 +242,9 @@ def handle_public_parental(
     )
     in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
     units = day_units(terms.pay, in_span)
-    pay = _public_pay(terms.pay.taken(*span), in_span, units)
+    reduced = _reduced(in_span, clause)
+    kept = _kept(in_span, reduced, excluded_part(terms.pay, clause))
+    pay = _public_pay(terms.pay.taken(*span), in_span, units, kept)
     effect = post_public_leave(
         PARENTAL, pay, span, clause.provenance.location, terms, ctx
     )
@@ -229,7 +257,7 @@ def handle_public_parental(
         *_floor_notice(
             event.parental_base_pay,
             terms.pay,
-            paid_back(pay.deduction, _reduced(in_span, clause), units),
+            paid_back(pay.deduction, reduced, units),
         ),
     ]
     return effect
@@ -272,13 +300,15 @@ def handle_public_parental_hours(
             event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED, whole=True
         )
     hours = event.hours_within(*span)
-    no_price, least = _ZERO, min(in_span.values(), default=_ZERO)
+    reduced = _reduced_hours(days, limit - used, span)
+    kept = _kept(in_span, reduced, excluded_part(terms.pay, clause))
+    no_price, least = _ZERO, min(kept.values(), default=_ZERO)
     if isinstance(deduction, CalculationIssue):
         issues += unpriced(deduction, least, hours)
         no_price, hours, deduction = hours, _ZERO, _ZERO
     taken = {item.day: item.hours for item in event.hours}
     pay = replace(
-        _public_pay((hours, deduction), in_span, taken),
+        _public_pay((hours, deduction), in_span, taken, kept),
         unpriced=no_price,
         unpriced_whole=least == _ONE,
     )
@@ -297,7 +327,7 @@ def handle_public_parental_hours(
         *_floor_notice(
             event.parental_base_pay,
             terms.pay,
-            paid_back(deduction, _reduced_hours(days, limit - used, span), taken),
+            paid_back(deduction, reduced, taken),
         ),
     ]
     return effect

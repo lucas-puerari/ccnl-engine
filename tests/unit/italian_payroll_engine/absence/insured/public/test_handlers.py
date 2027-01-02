@@ -28,8 +28,10 @@ from italian_payroll_engine.pay_item.models import (
     AbsenceIntegrationItem,
 )
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
+    NURSING,
     WEEK,
     clause,
+    excluding,
     no_hourly_base,
     run_handler,
 )
@@ -258,3 +260,73 @@ def test_the_first_excess_day_is_refused(
         if field.startswith("Disability")
         else "gender_violence_leave"
     )
+
+
+_TWO_HOURS = (LeaveHours(WEEK[1], Decimal(2)),)
+
+
+@pytest.mark.parametrize(
+    ("handle", "event", "leave", "deducted", "paid"),
+    [
+        (handle_public_span, _MATERNITY, PublicLeave.MATERNITY, "88.40", "85.02"),
+        (handle_public_span, _PATERNITY, PublicLeave.PATERNITY, "88.40", "85.02"),
+        (
+            handle_public_permit,
+            DisabilityPermitEvent(WEEK[:1], hours=_TWO_HOURS),
+            PublicLeave.DISABILITY_PERMITS,
+            "117.86",
+            "113.35",
+        ),
+        (
+            handle_public_violence,
+            GenderViolenceLeaveEvent(WEEK[:1], _TWO_HOURS),
+            PublicLeave.GENDER_VIOLENCE,
+            "117.86",
+            "113.35",
+        ),
+    ],
+)
+def test_an_allowance_not_paid_stays_deducted(
+    handle: Callable[..., EventEffect],
+    event: object,
+    leave: PublicLeave,
+    deducted: str,
+    paid: str,
+) -> None:
+    """87.79 of 2,298.21 is 3.38 of a day of 88.40 and 1.13 of 29.46 for two hours.
+
+    The TFS and the credit fund lose nothing: the leave is paid whole.
+    """
+    effect = run_handler(handle, event, clause(leave, not_paid=excluding(NURSING)))
+
+    assert [str(item.amount) for item in effect.items] == [deducted, paid]
+    assert effect.tfr_delta == effect.figurative_pay == 0
+    assert not effect.issues
+
+
+@pytest.mark.parametrize(
+    ("handle", "event", "leave", "code"),
+    [
+        (
+            handle_public_permit,
+            DisabilityPermitEvent((), hours=_TWO_HOURS),
+            PublicLeave.DISABILITY_PERMITS,
+            "disability_permit_hours_underived",
+        ),
+        (
+            handle_public_violence,
+            GenderViolenceLeaveEvent((), _TWO_HOURS),
+            PublicLeave.GENDER_VIOLENCE,
+            "gender_violence_hours_underived",
+        ),
+    ],
+)
+def test_hours_without_a_price_are_not_whole_with_an_allowance_not_paid(
+    handle: Callable[..., EventEffect], event: object, leave: PublicLeave, code: str
+) -> None:
+    """The hours cost the worker the allowance: without a price the run blocks."""
+    rule = clause(leave, not_paid=excluding(NURSING))
+
+    effect = run_handler(handle, event, rule, ctx=no_hourly_base())
+
+    assert [(issue.code, issue.blocks) for issue in effect.issues] == [(code, True)]

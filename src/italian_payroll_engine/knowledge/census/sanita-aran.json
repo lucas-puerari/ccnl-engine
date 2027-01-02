@@ -1301,9 +1301,26 @@
       "discriminant": "radiological_risk_excluded",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 64: the radiological risk allowance (103.29 a month, 19.86 for five days) is not due in maternity, paternity, the thirty paid parental and child sickness days, nor in the leave of the 2022 signature Art. 53 c. 3 (p. 77). Needs a list of allowances not paid on EmployerPaidLeave; today the leave pays them."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_month_of_maternity_is_that_of_a_nurse_without_the_allowance",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[day-29-to-33]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_later_parental_days_keep_their_share_of_the_allowance[day-31]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[law-104-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[law-104]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[marriage]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[medical]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_other_leaves_pay_the_radiological_allowance[nursing-rests]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[child-sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[maternity-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[parental-by-the-hour]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[parental-first-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[paternity]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence-half-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence]"
+      ],
+      "remediation": "PDF p. 64: the leave takes 103.29 a month, 19.86 for five days, off a worker with the radiological risk allowance: maternity, paternity, the thirty paid parental and child sickness days, and the leave of the 2022 signature Art. 53 c. 3 (p. 77). Declared reading: the later parental days keep their share of it. Permits, rests and marriage leave pay it."
     },
     {
       "id": "part_time_fixed_periodic_pay",
@@ -2734,7 +2751,7 @@
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth. Today the reduced-pay rule cuts the days after the first thirty: 36.24 for a month at 80% and 126.83 for one at 30%, on a thirteenth of 2,174.27. Needs the rule to leave parental leave out."
+      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth. Today the reduced-pay rule cuts the days after the first thirty: 36.24 for a month at 80% and 126.83 for one at 30%, on a thirteenth of 2,174.27. Set thirteenth_reduced_pay.preserve_parental, a field of the public rules not yet on main."
     },
     {
       "id": "thirteenth_month_pensioned_renewal_arrears",
