@@ -505,13 +505,13 @@ def test_an_advance_of_the_fourteenth_counts_the_service_from_the_hire() -> None
 
 @pytest.mark.parametrize(
     ("fact", "clocks"),
-    [(_fact(60), (12, 12)), (None, (None, None))],
+    [(_fact(60), (12, 0)), (None, (None, None))],
     ids=["converted", "unknown"],
 )
 def test_converted_increments_keep_the_service_of_the_request(
     fact: SeniorityFact | None, clocks: tuple[int | None, int | None]
 ) -> None:
-    """Previambiente: 60 months in February 2026 were 12 in February 2022."""
+    """Previambiente: 12 months served by the election but none awarded yet."""
     enrolment = PensionFundEnrolment(
         "PREVIAMBIENTE",
         Decimal("0.013"),

@@ -347,7 +347,12 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "effective_from": "next_january",
+      "january_cycle": {
+        "anchor_year": 2006
+      },
+      "permanent_only": true
     },
     "employer_funds": [
       {
@@ -6200,7 +6205,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "880cd8dfefc91ea095f8db5e9799f95a8b4a155f5632abff09554e11db9b518e",
+    "source_hash": "281a440537b46b911db10214de78faf0856e44fe5b393077f949e2e426c30d97",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

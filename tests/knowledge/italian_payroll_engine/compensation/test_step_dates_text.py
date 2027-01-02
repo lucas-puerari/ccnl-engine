@@ -104,3 +104,55 @@ def test_ania_art_119(day: int, march: str) -> None:
     assert _line(ania, "L7", hired, 2026, 3, BaseSalaryEarning) == Decimal(march)
     assert _line(ania, "L7", hired, 2026, 4, BaseSalaryEarning) == Decimal("3001.64")
     assert _line(ania, "L7", hired, 2026, 3) == Decimal(0)  # included in class pay
+
+
+@pytest.mark.parametrize(
+    ("hire_year", "hire_day", "year", "month", "amount"),
+    [
+        (2022, 17, 2026, 12, "7.62"),
+        (2022, 18, 2026, 12, "7.20"),
+        (2022, 17, 2027, 1, "22.86"),
+        (2022, 18, 2027, 1, "22.44"),
+        (2024, 17, 2026, 12, "0"),
+        (2024, 17, 2027, 1, "12.70"),
+        (2024, 18, 2027, 1, "12.28"),
+    ],
+)
+@pytest.mark.census("igiene-ambientale-utilitalia")
+def test_igiene_art_30(
+    hire_year: int,
+    hire_day: int,
+    year: int,
+    month: int,
+    amount: str,
+) -> None:
+    """D2: July counts if 15 calendar days were served; 18/36 or 17/36."""
+    hired = date(hire_year, 7, hire_day)
+    assert _scatti("igiene-ambientale-utilitalia", "D2", hired, year, month) == Decimal(
+        amount
+    )
+
+
+@pytest.mark.parametrize(
+    ("hire_year", "hire_day", "year", "month", "amount"),
+    [
+        (2025, 17, 2026, 1, "6.63"),
+        (2025, 18, 2026, 1, "5.52"),
+        (2025, 17, 2027, 1, "6.63"),
+        (2023, 17, 2026, 1, "33.13"),
+        (2026, 17, 2027, 12, "0"),
+    ],
+)
+@pytest.mark.census("farmacie-municipalizzate-assofarm")
+def test_assofarm_art_23(
+    hire_year: int,
+    hire_day: int,
+    year: int,
+    month: int,
+    amount: str,
+) -> None:
+    """1Q: 6/24 x 26.50 = 6.63; 5/24 = 5.52; a completed cycle adds 26.50."""
+    hired = date(hire_year, 7, hire_day)
+    assert _scatti(
+        "farmacie-municipalizzate-assofarm", "1Q", hired, year, month
+    ) == Decimal(amount)

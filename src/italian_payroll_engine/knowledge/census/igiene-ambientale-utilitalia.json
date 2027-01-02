@@ -4952,6 +4952,23 @@
       "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for seniority_intercompany_transfer. Rejoin seniority on voluntary intercompany move unless otherwise agreed."
     },
     {
+      "id": "seniority_january_triennia",
+      "institute": "seniority",
+      "variant": "january_triennia",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 30 cc. 1–3 and n. 24"
+      },
+      "discriminant": "january_triennia",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments.january_cycle",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2024-17-2027-1-12.70]"
+      ],
+      "remediation": "Implement the separate July cycle for the former 2016 CCNL once the employer regime is captured; the separately cited C551 page has not been matched to this clause."
+    },
+    {
       "id": "seniority_junior",
       "institute": "seniority",
       "variant": "junior",

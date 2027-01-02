@@ -36,6 +36,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.pension_fund.conversion.services import (
     converted_seniority,
+    kept_cycle_months,
     kept_seniority_months,
     seniority_conversion,
 )
@@ -52,7 +53,8 @@ pytestmark = pytest.mark.legal_scenario
     [
         (date(2011, 3, 1), WorkerCategory.QUADRO, True, "50.27"),
         (date(2011, 3, 1), None, True, "100.54"),
-        (date(2023, 4, 1), None, True, "0"),
+        (date(2023, 4, 1), None, True, "12.57"),  # 9/36 of 50.27
+        (date(2024, 1, 1), None, True, "0"),
         (None, None, True, "0"),
         (date(2011, 3, 1), None, None, "0"),
     ],
@@ -115,3 +117,20 @@ def test_without_an_enrolment_there_is_no_conversion_date() -> None:
         "PeriodCalculationRequest", SimpleNamespace(pension_fund=NoPensionFund())
     )
     assert kept_seniority_months(request) == 0
+
+
+@pytest.mark.parametrize("enrolled", [False, True])
+def test_calendar_conversion_without_an_award_fact_keeps_nothing(
+    enrolled: bool,
+) -> None:
+    """Without an applicable fund election and service fact there is no award."""
+    enrolment = PensionFundEnrolment("PREVIAMBIENTE", Decimal("0.013"), True)
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            pension_fund=enrolment if enrolled else NoPensionFund(),
+            seniority=None,
+        ),
+    )
+    rules = load_ccnl("igiene-ambientale-utilitalia").parameters.seniority_increments
+    assert kept_cycle_months(request, rules) == 0

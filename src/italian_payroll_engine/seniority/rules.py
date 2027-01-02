@@ -13,11 +13,15 @@ from italian_payroll_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
 )
-from italian_payroll_engine.seniority.maturation.rules import matured_amount
+from italian_payroll_engine.seniority.maturation.rules import (
+    cycle_paid_months,
+    matured_amount,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.employment.inputs import Permanent
     from italian_payroll_engine.seniority.models import SeniorityIncrements
@@ -127,6 +131,8 @@ def seniority_first_cadence(
         and worker_category in increments.first_cadence_months_by_category
     ):
         return increments.first_cadence_months_by_category[worker_category]
+    if increments.january_cycle is not None:
+        return 1
     return increments.first_cadence_months_by_level.get(
         level_code, increments.first_cadence_months or increments.cadence_months
     )
@@ -265,7 +271,40 @@ def _seniority_amount(
             cadence=seniority_rules.cadence_months,
             raised=seniority_rules.raised_maximum,
         )
-    return money(series.value_at(as_of) * count)
+    return _flat_amount(
+        seniority_rules,
+        level_code,
+        count,
+        as_of,
+        series,
+        seniority_months,
+        worker_category,
+    )
+
+
+def _flat_amount(
+    rules: SeniorityIncrements,
+    level: str,
+    count: int,
+    day: date,
+    series: TimeSeries,
+    months: int | None,
+    category: WorkerCategory | None,
+) -> Decimal:
+    """Price regular flat steps or fractions accrued in a January cycle.
+
+    Returns:
+        The rounded monthly amount at the applicable cap.
+    """
+    cycle = rules.january_cycle
+    rate = series.value_at(day)
+    if cycle is None or months is None:
+        return money(rate * count)
+    cadence = rules.cadence_months
+    units = cycle_paid_months(
+        cycle, months, cadence, seniority_maximum(rules, level, category)
+    )
+    return money(rate * units / cadence)
 
 
 def term_excluded(

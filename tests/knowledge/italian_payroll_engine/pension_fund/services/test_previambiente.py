@@ -172,7 +172,7 @@ def test_month_paid_in_part_owes_the_share_paid() -> None:
 
 
 def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
-    """Lett. A bis is not a contribution of c. 5: 66.37 + 50.27 = 116.64."""
+    """Lett. A bis: 66.37 + the unscaled January award 30.72 = 97.09."""
     since = date(2022, 3, 1)
     enrolment = PensionFundEnrolment(
         "PREVIAMBIENTE",
@@ -202,19 +202,20 @@ def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
         events=(absence,),
         current_year=employment_only(),
     )
-    assert _entry(result, "pension_fund_employer") == Decimal("116.64")
+    assert _entry(result, "pension_fund_employer") == Decimal("97.09")
 
 
 @pytest.mark.parametrize(
-    ("converted", "employer", "seniority"), [(True, "65.27", 0), (False, "15.00", 1)]
+    ("converted", "employer", "seniority"),
+    [(True, "45.72", "0"), (False, "15.00", "23.94")],
 )
 def test_a_member_by_the_tfr_alone_keeps_the_converted_increment(
-    converted: bool, employer: str, seniority: int
+    converted: bool, employer: str, seniority: str
 ) -> None:
     """Lett. A bis c. 5: the increment out of the pay goes whole to the fund.
 
-    Hired in March 2022, one increment of three years: 50.27 with the 15.00
-    owed to who pays no contribution; without the choice it stays in the pay.
+    Hired in March 2022: January 2024 grants 22/36. Its converted value
+    is 30.72, in addition to the 15.00; without the option cash is 23.94.
     """
     since = date(2022, 3, 1)
     employment = Employment(
@@ -235,5 +236,6 @@ def test_a_member_by_the_tfr_alone_keeps_the_converted_increment(
     )
     assert _entry(result, "pension_fund_employer") == Decimal(employer)
     assert _entry(result, "pension_fund_employee") == 0
-    paid = [i for i in result.pay_items if "seniority" in i.item_id]
-    assert len(paid) == seniority
+    paid = [i.amount for i in result.pay_items if "seniority" in i.item_id]
+    assert len(paid) == int(Decimal(seniority) > 0)
+    assert sum(paid, Decimal(0)) == Decimal(seniority)

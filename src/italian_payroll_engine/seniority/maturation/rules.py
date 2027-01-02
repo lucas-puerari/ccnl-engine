@@ -22,6 +22,7 @@ from italian_payroll_engine.seniority.inputs import SeniorityFact
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.seniority.definitions.models import RaisedMaximum
+    from italian_payroll_engine.seniority.maturation.models import JanuaryCycle
     from italian_payroll_engine.seniority.models import StepTiming
 
 __all__ = ["matured_amount", "next_january_months"]
@@ -87,7 +88,14 @@ def seniority_months_at(
     return fact.service_months_on(step_service_date(competence, timing, ended_on)) or 0
 
 
-def next_january_months(fact: SeniorityFact, pay: date, adjusted: int) -> int:
+def next_january_months(
+    fact: SeniorityFact,
+    pay: date,
+    adjusted: int,
+    *,
+    cycle: JanuaryCycle | None = None,
+    cadence_months: int = 12,
+) -> int:
     """Keep only adjusted service earned before the current calendar year.
 
     The adjustment has already been applied to ``adjusted``. A threshold
@@ -96,11 +104,53 @@ def next_january_months(fact: SeniorityFact, pay: date, adjusted: int) -> int:
     Returns:
         Eligible adjusted months at the previous year end, at least zero.
     """
+    if cycle is not None:
+        return _fixed_january_months(fact, pay, adjusted, cycle, cadence_months)
     first = date(pay.year, pay.month, 1)
     last = date(pay.year - 1, 12, 31)
     now = fact.service_months_on(first) or 0
     before = fact.service_months_on(last) or 0
     return max(0, adjusted - (now - before))
+
+
+def _fixed_january_months(
+    fact: SeniorityFact,
+    pay: date,
+    adjusted: int,
+    cycle: JanuaryCycle,
+    cadence_months: int,
+) -> int:
+    """Settle the previous whole cycle, with calendar-month hire credit.
+
+    Returns:
+        Months credited at the latest reached cycle boundary, at least zero.
+    """
+    elapsed = pay.year - cycle.anchor_year
+    if elapsed < 0:
+        return 0
+    year = pay.year - elapsed % (cadence_months // 12)
+    before = fact.service_months_on(date(year, 1, 1))
+    if before is None:
+        return 0
+    now = fact.service_months_on(pay.replace(day=1)) or 0
+    origin = _months_before(fact.as_of, fact.months)
+    remaining = monthrange(origin.year, origin.month)[1] - fact.as_of.day + 1
+    rounded = int(fact.as_of.day != 1 and remaining >= 15)
+    return max(0, adjusted - (now - before) + rounded)
+
+
+def cycle_paid_months(
+    cycle: JanuaryCycle, months: int, cadence: int, maximum: int
+) -> int:
+    """Cap the credited months according to the contractual maximum.
+
+    Returns:
+        The months priced at one cadence's fraction of the full step rate.
+    """
+    whole, part = divmod(months, cadence)
+    if cycle.partial_counts_as_step and part:
+        return max(0, min(whole, maximum - 1) * cadence + part)
+    return min(months, maximum * cadence)
 
 
 def _months_before(day: date, months: int) -> date:

@@ -3560,6 +3560,17 @@
     },
     {
       "id": "seniority",
+      "variant": "january_triennia",
+      "clause": "Art. 30 cc. 1–3 and n. 24",
+      "text": 0,
+      "page": 98,
+      "quote": "in servizio al 1º gennaio di ogni triennio",
+      "requirement_ids": [
+        "seniority_january_triennia"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "junior",
       "clause": "Art. 30",
       "text": 0,
