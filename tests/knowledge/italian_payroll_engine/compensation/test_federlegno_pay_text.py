@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine import EmployerProfile, Headcount, PeriodFacts
 from italian_payroll_engine.events import PieceworkEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     Apprentice,
@@ -60,12 +60,14 @@ def test_confirmed_apprentice_cap() -> None:
 
     €2,257.04 + €9.09 gross, with 9.49% vs 6.14% employee contributions:
     €2,266.13 x (9.49% - 6.14%) / (1 - 6.14%) = €80.88 less base pay.
+    The firm has a second-level agreement: no guarantee element.
     """
     result = commercio_run(
         ccnl_id=_AGREEMENT,
         level_code="AE4",
         category=WorkerCategory.IMPIEGATO,
         month=10,
+        employer=EmployerProfile(headcount=Headcount(20), second_level_premium=True),
         employment_period=EmploymentPeriod(date(2023, 10, 1), None),
         contract_type=Apprentice(
             months_elapsed=36,

@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.balance.opening.rules import carries_nothing
 from italian_payroll_engine.compensation.probation_exit.rules import (
     first_day_after_maximum,
 )
@@ -15,6 +16,7 @@ from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.balance.models import PeriodState
     from italian_payroll_engine.calendar.holiday.models import NationalHolidays
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.employment.inputs import Employment
@@ -32,6 +34,8 @@ class SicknessWorker:
         hired_on: First day of the employment, ``None`` when not known.
         known_from: First day from which the recorded episodes list every
             sick day of the employment; ``None`` when they list all of them.
+        history_carried: ``False`` when the run opened with a state that holds
+            nothing of the payroll before it, and no illness.
         fixed_term: Whether the contract is fixed-term.
         probation_until: Last day of the periodo di prova, ``None`` when
             not stated.
@@ -59,6 +63,7 @@ class SicknessWorker:
     seniority: SeniorityFact | None = None
     hired_on: date | None = None
     known_from: date | None = None
+    history_carried: bool = True
     fixed_term: bool = False
     probation_until: date | None = None
     probation_limit_on: date | None = None
@@ -177,6 +182,18 @@ def worker_facts(
     )
 
 
+def _history_carried(opening: PeriodState) -> bool:
+    """Return whether the opening state can say how often the worker was ill.
+
+    Returns:
+        ``True`` with an illness recorded, else whether the state holds the
+        runs or the balances of the payroll before it.
+    """
+    return bool(opening.accrual.sickness_episodes) or (
+        opening.history_known and not carries_nothing(opening)
+    )
+
+
 def worker_of(ctx: RunContext) -> SicknessWorker:
     """Return the :func:`worker_facts` of the run.
 
@@ -202,6 +219,7 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
     return replace(
         facts,
         probation_limit_on=limit,
+        history_carried=_history_carried(ctx.opening),
         injury_spans=(
             *ctx.opening.accrual.injury_spans,
             *(

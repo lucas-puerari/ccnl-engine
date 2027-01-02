@@ -287,7 +287,7 @@ def _months_of_half_and_one() -> TravelTerms:
     )
     rules = SimpleNamespace(relocation_share=None, relocation_months=clause)
     stub = SimpleNamespace(
-        resolved=lambda _day: rules,
+        resolved=lambda _day, **_: rules,
         hourly=SimpleNamespace(level_code="1"),
         monthly=lambda _base, _excluded: Decimal(1000),
     )

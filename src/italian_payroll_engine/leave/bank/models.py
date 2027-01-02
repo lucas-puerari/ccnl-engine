@@ -54,6 +54,11 @@ class OvertimeBank(BaseModel):
             artigianato art. 28: "la traduzione in termini di quantità oraria
             delle maggiorazioni", with "un'ulteriore quantità [...] pari al
             5%": 1.3125 hours at 25%); a kind left out adds the hour alone.
+        overtime_hour: Whether the hours left are paid at the hour of the
+            overtime, with the rateo of the extra months it holds (Poste art.
+            32: "maggiorazione del 15% della retribuzione oraria ordinaria
+            calcolata secondo i criteri di cui all'art. 74"), and a stated
+            ``OvertimeEvent.multiplier`` is then the one they are paid at.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -77,6 +82,7 @@ class OvertimeBank(BaseModel):
     )
     unused_extra: Decimal = Field(default=Decimal(0), ge=0)
     cashout_overtime: bool = False
+    overtime_hour: bool = False
     service_conditional_payout: bool = False
     cashout_role: str | None = None
     max_hours_per_year: Decimal | None = Field(default=None, gt=0)

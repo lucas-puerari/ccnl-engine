@@ -61,7 +61,10 @@ from italian_payroll_engine.leave.settlement.models import (
 )
 from italian_payroll_engine.leave.settlement.rounding.rules import rounded_ferie
 from italian_payroll_engine.leave.settlement.services import settle_leave
-from italian_payroll_engine.leave.settlement.valuation.services import _settlement_terms
+from italian_payroll_engine.leave.settlement.valuation.services import (
+    _settlement_terms,
+    bank_hour,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.leave.usage.services import _taken
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -304,7 +307,11 @@ def _bank_payout(
     if ctx.run_kind is not RunKind.REGULAR:
         return None
     now = _settlement_terms(ctx, terms)
-    then = replace(now, monthly_pay=money(now.monthly_pay + change))
+    then = replace(
+        now,
+        monthly_pay=money(now.monthly_pay + change),
+        hour_bases=bank_hour(ctx, account, terms.rules),
+    )
     employer = ctx.request.employer
     return bank_payout(
         account,

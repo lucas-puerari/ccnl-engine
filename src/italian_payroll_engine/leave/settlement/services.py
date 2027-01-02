@@ -112,7 +112,7 @@ def _blocking_reason(
     """
     if rules is None or not rules.buckets:
         return "leave_accrual_not_modelled"
-    if basis_of(rules, terms) is None:
+    if basis_of(rules, terms) is None and not terms.hour_bases:
         return "termination_basis_not_sourced"
     if not account.known:
         return LEAVE_HISTORY_UNKNOWN.code

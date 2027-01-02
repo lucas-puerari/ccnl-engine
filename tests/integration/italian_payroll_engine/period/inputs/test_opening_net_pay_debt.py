@@ -14,7 +14,7 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
 )
-from italian_payroll_engine.balance.opening.rules import _carries_nothing
+from italian_payroll_engine.balance.opening.rules import carries_nothing
 from italian_payroll_engine.inputs import OpeningBalances, Permanent
 
 
@@ -30,9 +30,9 @@ def test_debt_survives_tax_year_rollover() -> None:
             net_pay_debt=Decimal("10000.00"),
         )
     )
-    assert not _carries_nothing(imported)
+    assert not carries_nothing(imported)
     unbound = replace(imported, cash=replace(imported.cash, tax_year=None))
-    assert _carries_nothing(unbound)
+    assert carries_nothing(unbound)
     result = engine.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 12),
@@ -48,6 +48,6 @@ def test_debt_survives_tax_year_rollover() -> None:
         )
     )
     rolled = engine.close_tax_year(result.closing_state)
-    assert not _carries_nothing(rolled)
+    assert not carries_nothing(rolled)
     assert result.net_pay_debt > 0
     assert rolled.cash.obligations.net_pay_debt == result.net_pay_debt

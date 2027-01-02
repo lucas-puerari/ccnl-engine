@@ -53,7 +53,7 @@ def relocated(
     """
     if not event.relocation or terms is None or terms.hourly is None:
         return _trip(event, terms)
-    rules = terms.resolved(event.event_date)
+    rules = terms.resolved(event.event_date, transfer=event.daily_amount is None)
     share = None if rules is None else rules.relocation_share
     if share is not None:
         return _shared(event, terms, share)

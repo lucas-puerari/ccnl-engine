@@ -117,7 +117,8 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown choice of a fund that covers only the worker paying its "
         "worker share (Alimentari FASA from 1 June 2029) or that the worker "
         "may waive in writing (FIA, impiegati agricoli): nothing is posted "
-        "for it, with a missing_fact fund_opt_ins blocker; an empty set "
+        "for it, with a missing_fact fund_opt_ins blocker, or a notice when the "
+        "worker joins by a request (Legno, ALTEA); an empty set "
         "states that the worker pays none",
     ),
     "Employment.funds_joined_before": requires_fact(

@@ -174,10 +174,15 @@ class SupplementPay:
 
     @property
     def apart(self) -> Decimal:
-        """Hours paid on top of the monthly pay, without a piecework minimum."""
-        if not self.band.paid_apart or self.base is None:
+        """Hours paid on top of the monthly pay, without a piecework minimum.
+
+        A band paid per day pays them at the hour of the elements of its
+        daily quota.
+        """
+        base = self.daily.base if self.base is None and self.daily else self.base
+        if not self.band.paid_apart or base is None:
             return Decimal(0)
-        return money(self.base.without({PIECEWORK}).hour_rate * self.hours)
+        return money(base.without({PIECEWORK}).hour_rate * self.hours)
 
     @property
     def posted(self) -> bool:

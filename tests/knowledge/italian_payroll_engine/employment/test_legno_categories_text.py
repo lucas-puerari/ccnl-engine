@@ -7,6 +7,7 @@ p. 47).  March 2026, with three seniority steps of a hire of 1 January 2020:
 - AC5: 2,239.93 + 527.94 + 10.33 + 3 x 13.07 = 2,817.41;
 - AD1: 2,358.74 + 529.75 + 10.33 + 3 x 13.92 = 2,940.58;
 - AD2: 2,478.22 + 531.91 + 10.33 + 3 x 14.77 = 3,064.77.
+The firm has a second-level agreement: no guarantee element (2020 art. 39.2).
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -22,6 +24,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("legno-arredamento-federlegno")
 
 _CCNL = "legno-arredamento-federlegno"
+_FIRM = EmployerProfile(headcount=Headcount(20), second_level_premium=True)
 _IMPIEGATO, _QUADRO = WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO
 
 
@@ -32,7 +35,9 @@ _IMPIEGATO, _QUADRO = WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO
 def test_the_month_of_an_impiegato(level: str, gross: str) -> None:
     """The impiegato is admitted and stays one when nothing is stated."""
     for category in (_IMPIEGATO, None):
-        result = commercio_run(ccnl_id=_CCNL, level_code=level, category=category)
+        result = commercio_run(
+            ccnl_id=_CCNL, level_code=level, category=category, employer=_FIRM
+        )
 
         assert result.period_gross == Decimal(gross)
 

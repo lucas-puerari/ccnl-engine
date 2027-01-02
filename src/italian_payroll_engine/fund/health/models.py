@@ -191,6 +191,8 @@ class ContractualFund(FundScope):
             writing (FIA, art. 42): who has not waived it is named.
         default_opt_in: Treat an unstated worker choice as participation;
             an explicitly empty ``fund_opt_ins`` records a withdrawal (ABI art. 22).
+        default_opt_out: Treat an unstated choice as no enrolment, with a notice,
+            when the worker joins by a request (Legno art. 57 bis, ALTEA).
         charged_on_thirteenth: A yearly amount due only on the separate
             thirteenth run, not the regular December payroll (ABI art. 22).
         suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
@@ -250,6 +252,7 @@ class ContractualFund(FundScope):
     welfare: bool = False
     opt_in_from: date | None = None
     default_opt_in: bool = False
+    default_opt_out: bool = False
     charged_on_thirteenth: bool = False
     suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
@@ -278,18 +281,32 @@ class ContractualFund(FundScope):
             and not self.late_entry_whole,
             "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
             and not months,
+            "default_opt_out needs opt_in_from, without default_opt_in": (
+                self.default_opt_out
+                and (self.opt_in_from is None or self.default_opt_in)
+            ),
             "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
+        }
+        self._refuse(refused)
+        return self
+
+    @model_validator(mode="after")
+    def _check_alternative(self) -> Self:
+        own = self.alternative is not None and not self.alternative_in_pay
+        refused = {
             "alternative_in_pay needs an alternative": self.alternative_in_pay
             and self.alternative is None,
             "alternative_short_terms needs an alternative of its own": (
-                self.alternative_short_terms is not None
-                and (self.alternative is None or self.alternative_in_pay)
+                self.alternative_short_terms is not None and not own
             ),
         }
+        self._refuse(refused)
+        return self
+
+    def _refuse(self, refused: dict[str, bool]) -> None:
         if why := next((text for text, wrong in refused.items() if wrong), None):
             msg = f"{self.code}: {why}"
             raise ValueError(msg)
-        return self
 
     @property
     def charged_yearly(self) -> bool:

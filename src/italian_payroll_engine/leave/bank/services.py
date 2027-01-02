@@ -128,6 +128,8 @@ def _credit_event(
     premium = bank.kind_premiums.get(event.kind)
     if bank.cashout_overtime and bands is not None:
         premium = resolve_overtime_rate(event, bands).multiplier - _ONE
+    if bank.overtime_hour and event.multiplier is not None:
+        premium = event.multiplier - _ONE
     return account.credited(
         bank.bucket,
         year,

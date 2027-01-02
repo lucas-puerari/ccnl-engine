@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -11,6 +12,8 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
@@ -22,6 +25,7 @@ from italian_payroll_engine.employment.inputs import (
 )
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.run.models import PayrollRunId, RunKind
 from italian_payroll_engine.sickness.cumulation.worker import models
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SicknessEpisode
@@ -92,6 +96,52 @@ def test_worker_facts_preserve_stated_employment_and_schedule(
     )
 
 
+def _opening(accrual: EmploymentAccrualState, *, known: bool = True) -> PeriodState:
+    return replace(PeriodState.zero(), accrual=accrual, history_known=known)
+
+
+@pytest.mark.parametrize(
+    ("opening", "carried"),
+    [
+        pytest.param(PeriodState.zero(), False, id="zero"),
+        pytest.param(
+            _opening(
+                EmploymentAccrualState(
+                    competence_runs=(PayrollRunId(2025, 12, RunKind.REGULAR),)
+                )
+            ),
+            True,
+            id="runs",
+        ),
+        pytest.param(
+            _opening(
+                EmploymentAccrualState(
+                    competence_runs=(PayrollRunId(2026, 1, RunKind.REGULAR),)
+                ),
+                known=False,
+            ),
+            False,
+            id="opened-from-zero",
+        ),
+        pytest.param(
+            _opening(
+                EmploymentAccrualState(
+                    sickness_episodes=(SicknessEpisode("old", _HIRE, _HIRE),)
+                ),
+                known=False,
+            ),
+            True,
+            id="an-illness",
+        ),
+    ],
+)
+def test_what_the_opening_state_says_of_the_illnesses_before(
+    opening: PeriodState, *, carried: bool
+) -> None:
+    """Runs of before or an illness; not a chain that began from zero."""
+    assert models._history_carried(opening) is carried
+
+
 @pytest.mark.parametrize("with_work", [True, False])
 def test_worker_of_forwards_probation_and_joins_injury_spans(
     with_work: bool, monkeypatch: pytest.MonkeyPatch
@@ -122,8 +172,8 @@ def test_worker_of_forwards_probation_and_joins_injury_spans(
                 ),
             ),
             repo=bundled_repository(),
-            opening=SimpleNamespace(
-                accrual=SimpleNamespace(
+            opening=_opening(
+                EmploymentAccrualState(
                     sickness_known_from=_KNOWN, injury_spans=(previous,)
                 )
             ),
@@ -138,6 +188,7 @@ def test_worker_of_forwards_probation_and_joins_injury_spans(
         _KNOWN,
         Decimal(1),
     )
+    assert not facts.history_carried
     assert facts.holidays == ctx.repo.load_national_holidays()
     assert facts.injury_spans == (previous, (injury_start, injury_end))
     if with_work:

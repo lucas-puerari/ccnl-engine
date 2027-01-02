@@ -22,11 +22,19 @@ from italian_payroll_engine.seniority.inputs import SeniorityFact
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
-    from italian_payroll_engine.seniority.definitions.models import RaisedMaximum
+    from italian_payroll_engine.seniority.definitions.models import (
+        HeldSteps,
+        RaisedMaximum,
+    )
     from italian_payroll_engine.seniority.maturation.models import JanuaryCycle
     from italian_payroll_engine.seniority.models import StepTiming
 
-__all__ = ["matured_amount", "next_january_months", "with_legacy_cycle"]
+__all__ = [
+    "held_amount",
+    "matured_amount",
+    "next_january_months",
+    "with_legacy_cycle",
+]
 
 
 def with_legacy_cycle(ccnl: CCNL, applies: bool | None) -> CCNL:
@@ -216,3 +224,45 @@ def matured_amount(
             day = max(day, raised.raised_on)
         total += series.value_at(day)
     return money(total)
+
+
+def held_amount(
+    series: TimeSeries,
+    count: int,
+    as_of: date,
+    *,
+    seniority_months: int,
+    first_cadence: int,
+    cadence: int,
+    held: HeldSteps,
+) -> Decimal:
+    """Return ``count`` increments, those matured by a day at the amount of then.
+
+    An increment is paid from the month after the one it matures in: one that
+    matured by ``held.matured_until`` started by the day after it.
+
+    Args:
+        series: Amount of one increment over time.
+        count: Increments due on the run.
+        as_of: Competence date of the run.
+        seniority_months: Months of service the run counts.
+        first_cadence: Months of service of the first increment.
+        cadence: Months between two increments.
+        held: The day and the length of service of the clause.
+
+    Returns:
+        The amount in force on ``held.matured_until`` for the increments matured
+        by then, the one of the run for the others, and for all of them from
+        ``held.until_months`` of service.
+    """
+    current = series.value_at(as_of)
+    if seniority_months >= held.until_months or as_of <= held.matured_until:
+        return money(current * count)
+    last_start = held.matured_until + timedelta(days=1)
+    kept = sum(
+        _months_before(as_of, seniority_months - first_cadence - index * cadence)
+        <= last_start
+        for index in range(count)
+    )
+    before = series.value_at(held.matured_until)
+    return money(before * kept + current * (count - kept))

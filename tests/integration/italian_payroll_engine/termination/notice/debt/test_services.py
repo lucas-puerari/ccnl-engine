@@ -2,14 +2,15 @@
 
 Poste Italiane level D (art. 83): a resignation owes one month of notice,
 2,147.715 a month, 2,147.72.  A resignation received and effective on
-31 January 2026 works none of it.
+30 June 2026 works none of it; the month is paid 3,681.80, the pay and six
+twelfths of the 13th and of the 14th (art. 68: from January).
 
 - Not stated whether the employer withholds it: the issue names the fact.
 - Not withheld: a nil final decision, the net unchanged.
 - Withheld: a provisional decision of 2,147.72 and a line of 2,147.72 on
-  the net, 2,538.25 - 2,147.72 = 390.53; gross and employer cost unchanged,
+  the net, 2,885.24 - 2,147.72 = 737.52; gross and employer cost unchanged,
   no base moves.
-- Hired on 26 January: the net of the run, 361.68, is withheld and the
+- Hired on 26 June: the net of the run, 249.79, is withheld and the
   rest is reported as owed.
 """
 
@@ -44,14 +45,14 @@ from italian_payroll_engine.inputs import (
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
 
-_ENDED = date(2026, 1, 31)
-_LINE = "notice_worker_debt_2026-01-regular"
+_ENDED = date(2026, 6, 30)
+_LINE = "notice_worker_debt_2026-06-regular"
 
 
 def _run(withheld: bool | None, started: date = date(2025, 1, 1)) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 1),
+            run=PayrollRun.regular(2026, 6),
             payment_date=_ENDED,
             employment=Employment(
                 ccnl_id="poste-italiane-k700",
@@ -107,11 +108,11 @@ def test_not_withheld_the_net_is_unchanged() -> None:
         ("notice_not_withheld", CalculationStatus.FINAL, Decimal(0))
     ]
     assert _line(result) is None
-    assert result.period_net == Decimal("2538.25")
+    assert result.period_net == Decimal("2885.24")
 
 
 def test_withheld_from_the_net_only() -> None:
-    """2,538.25 - 2,147.72 = 390.53; gross, cost and bases unchanged."""
+    """2,885.24 - 2,147.72 = 737.52; gross, cost and bases unchanged."""
     kept, withheld = _run(False), _run(True)
 
     assert _notice(withheld) == [
@@ -122,7 +123,7 @@ def test_withheld_from_the_net_only() -> None:
         )
     ]
     assert _line(withheld) == Decimal("2147.72")
-    assert withheld.period_net == Decimal("390.53")
+    assert withheld.period_net == Decimal("737.52")
     assert withheld.period_gross == kept.period_gross
     assert withheld.period_employer_cost == kept.period_employer_cost
     assert withheld.contribution_breakdown == kept.contribution_breakdown
@@ -130,11 +131,11 @@ def test_withheld_from_the_net_only() -> None:
 
 
 def test_what_the_net_does_not_cover_is_reported() -> None:
-    """Hired on 26 January: 361.68 withheld, the net left at zero."""
-    result = _run(True, started=date(2026, 1, 26))
+    """Hired on 26 June: 249.79 withheld, the net left at zero."""
+    result = _run(True, started=date(2026, 6, 26))
 
-    assert _line(result) == Decimal("361.68")
+    assert _line(result) == Decimal("249.79")
     assert result.period_net == Decimal(0)
     (issue,) = (i for i in result.issues if i.code == "notice_worker_debt_residual")
     assert issue.status is CalculationStatus.PROVISIONAL
-    assert "1786.04" in issue.message
+    assert "1897.93" in issue.message

@@ -15,6 +15,7 @@ from italian_payroll_engine.seniority.ladder.rules import (
 )
 from italian_payroll_engine.seniority.maturation.rules import (
     cycle_paid_months,
+    held_amount,
     matured_amount,
 )
 
@@ -294,8 +295,19 @@ def _flat_amount(
     """Price regular flat steps or fractions accrued in a January cycle.
 
     Returns:
-        The rounded monthly amount at the applicable cap.
+        The rounded monthly amount at the applicable cap, with the steps a
+        clause keeps on the table before (``held_steps``).
     """
+    if rules.held_steps is not None and months is not None:
+        return held_amount(
+            series,
+            count,
+            day,
+            seniority_months=months,
+            first_cadence=seniority_first_cadence(rules, level, category),
+            cadence=rules.cadence_months,
+            held=rules.held_steps,
+        )
     cycle = rules.january_cycle
     rate = series.value_at(day)
     if cycle is None or months is None:
