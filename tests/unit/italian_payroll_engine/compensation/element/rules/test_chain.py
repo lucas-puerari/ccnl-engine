@@ -182,6 +182,7 @@ def _ccnl(apprentice_amount: object = None) -> Any:  # noqa: ANN401
         excluded_from_extra_months=(ExtraMonthKind.FOURTEENTH,),
     )
     return SimpleNamespace(
+        work_rules=None,
         parameters=SimpleNamespace(seniority_increments=increments),
         meta=SimpleNamespace(ccnl_id="x"),
     )

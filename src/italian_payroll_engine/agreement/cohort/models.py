@@ -24,6 +24,7 @@ from italian_payroll_engine.apprenticeship.models import ApprenticeshipTrack
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.models import SeniorityIncrements
+from italian_payroll_engine.severance.base.models import CohortTfrBase
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["HireCohort"]
@@ -62,6 +63,8 @@ class HireCohort(BaseModel):
             worker holds those days, ``None`` when the whole cohort does.
         apprenticeship: Tracks in place of the CCNL's for the destination
             levels they cover, empty to keep them.
+        tfr_base: List of the TFR base in place of the CCNL's, ``None`` to
+            keep it (Servizi ambientali, Appendix A art. 71).
         provenance: Source of the clause.
     """
 
@@ -80,6 +83,7 @@ class HireCohort(BaseModel):
     )
     annual_leave_role: str | None = Field(default=None, min_length=1)
     apprenticeship: tuple[ApprenticeshipTrack, ...] = ()
+    tfr_base: CohortTfrBase | None = None
     provenance: RuleProvenance
 
     def holds(

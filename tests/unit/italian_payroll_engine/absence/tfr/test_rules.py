@@ -113,3 +113,13 @@ def test_a_whole_month_reads_what_the_month_says() -> None:
         _D(1000), True, _D(1000), 0, in_kind=_D(7), outside_tfr=_D(100)
     )
     assert tfr_beside_deduction(_absence(), priced, _terms(found)) == _D("-93.00")
+
+
+def test_the_steps_out_of_the_tfr_stay_out() -> None:
+    """Of 900 + 100 of seniority, half of it out: 5% of the 200.00 deducted."""
+    chain = MonthlyPayChain(
+        base=_D(900), seniority=_D(100), allowances=(), seniority_outside_tfr=_D("0.5")
+    )
+    terms = replace(_terms(), chain=chain, pay_chain=chain)
+    priced = replace(_absence(), hourly_rate=_D(5))
+    assert tfr_beside_deduction(_absence(), priced, terms) == _D("-10.00")

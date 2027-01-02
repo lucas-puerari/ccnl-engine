@@ -7,6 +7,7 @@ clauses that owe an element all the same are the exceptions of the data.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -19,6 +20,7 @@ from italian_payroll_engine.absence.month.rules import (
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _D = Decimal
@@ -78,3 +80,11 @@ def test_only_an_element_out_of_the_quotas_can_be_owed_without_pay() -> None:
         ValueError, match=r"allowance X: owed_without_pay needs no absence_relevant "
     ):
         _element("X", owed_without_pay=True)
+
+
+def test_the_steps_out_of_the_tfr_are_lost_but_were_never_in_it() -> None:
+    """Of 100.00 of seniority, 40.00 out of the base: 2 + 40 in a paid holiday."""
+    terms = _terms(holiday_paid=True)
+    chain = present(terms.pay_chain)
+    steps = replace(chain, seniority_outside_tfr=_D("0.4"))
+    assert outside_tfr(replace(terms, pay_chain=steps)) == _D("42.00")

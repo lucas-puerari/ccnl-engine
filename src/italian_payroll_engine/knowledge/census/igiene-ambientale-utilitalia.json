@@ -6858,14 +6858,34 @@
       "variant": "enumerated_basis",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 71"
+        "section": "Art. 71 cc. 2-3"
       },
       "discriminant": "enumerated_basis",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 71); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.tfr_base",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_enumerated_basis. TFR basis includes base, seniority beyond first 3.5 increments, superminimum, ad personam, fourteenth, Q allowance, qualifying night and snow; excludes thirteenth"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[new-all_saints]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[new-easter]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_year",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[above]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[below]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[exactly_3.5]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[two_thirds_more]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[festive]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[few_nights]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[half_the_nights]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[overtime]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[shift]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[sunday]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[unpaid]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_is_agreed_with_the_worker"
+      ],
+      "remediation": "DECLARED: the EDR stays in the base and the 14th enters with all its steps. State NightShiftEvent.regular true when at least half of the days worked in the month are nights. The snow allowance (5% of the hour, p. 102) is not computed: add it as a band in the base when it is."
     },
     {
       "id": "termination_tfr_exhaustive_pay_components",
@@ -6873,14 +6893,34 @@
       "variant": "exhaustive_pay_components",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 71 comma 2"
+        "section": "Art. 71 cc. 2-3"
       },
       "discriminant": "exhaustive_pay_components",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 71 comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.tfr_base",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_exhaustive_pay_components. TFR base includes base, seniority beyond first 3.5 steps, individual increments, 14th, quadro function, qualifying night and snow premiums, excludes 13th and all else."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[new-all_saints]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[new-easter]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_year",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[above]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[below]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[exactly_3.5]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[two_thirds_more]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[festive]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[few_nights]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[half_the_nights]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[overtime]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[shift]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[sunday]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[unpaid]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_is_agreed_with_the_worker"
+      ],
+      "remediation": "DECLARED: the EDR stays in the base and the 14th enters with all its steps. State NightShiftEvent.regular true when at least half of the days worked in the month are nights. The snow allowance (5% of the hour, p. 102) is not computed: add it as a band in the base when it is."
     },
     {
       "id": "termination_tfr_funeral_global_plus_edr_on_call",
@@ -6936,11 +6976,18 @@
         "section": "Appendice A Art. 71"
       },
       "discriminant": "pre_2008_extra_allowances",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice A Art. 71); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.hire_cohorts",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_extra_allowances. Include legacy shift, festive, Sunday, special company and payment in lieu in pre-2008 TFR basis"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[before-all_saints]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_holiday_on_a_sunday[before-easter]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_last_payslip[before]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[festive]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[shift]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_what_an_event_adds[sunday]"
+      ],
+      "remediation": "Shift, festive and Sunday pay, the notice and the day for a holiday on a Sunday. The special company allowance (point 15) is a sum of the firm: state it as an individual element in the base."
     },
     {
       "id": "termination_tfr_pre_2008_former_july_2016",
@@ -6951,11 +6998,15 @@
         "section": "Art. 71 norma speciale"
       },
       "discriminant": "pre_2008_former_july_2016",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 71 norma speciale); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.hire_cohorts",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_former_july_2016. Apply Appendix A special TFR basis to eligible pre-2008 workers of former July-2016 employers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_hire_date_not_stated",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]"
+      ],
+      "remediation": "The hire date decides; without one the run reports hire_cohort_unknown. DECLARED: an employer that did not apply the CCNL of 10 July 2016 is not told apart."
     },
     {
       "id": "termination_tfr_pre_2008_special_base_additional",
@@ -6970,7 +7021,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_special_base_additional. Include listed additional EDR, Easter, temporary higher-grade pay, holiday premiums, notice substitute, quadro allowance, shifts and Sunday in historical TFR base."
+      "remediation": "Points 10, 12, 13, 14 and 18 to 21 of Appendix A are computed (work_rules.hire_cohorts). Still missing for the staff of 30 April 2008: the individual productivity EDR (point 9), the difference for temporary higher duties (11), the conventional seniority (16) and the pay of former holidays not taken (17) in the base: add them when the agreement computes those payments."
     },
     {
       "id": "termination_tfr_pre_2008_special_base_initial",
@@ -6981,11 +7032,16 @@
         "section": "Appendice A Art. 71"
       },
       "discriminant": "pre_2008_special_base_initial",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice A Art. 71); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.hire_cohorts",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_special_base_initial. Include all seniority steps, 14th, base, personal increases and transport/night/snow allowances for pre-May-2008 legacy cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[fourteenth_before]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[thirteenth_before]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]"
+      ],
+      "remediation": "All the steps, the 14th and the individual elements. The transport allowance (point 6) and the snow allowance (point 8) are not computed by the agreement: state the first as an individual element in the base."
     },
     {
       "id": "termination_tfr_pre_2008_special_basis",
@@ -6996,11 +7052,16 @@
         "section": "Appendice A Art. 71"
       },
       "discriminant": "pre_2008_special_basis",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice A Art. 71); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.hire_cohorts",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_special_basis. Apply extended TFR enumeration to eligible pre-2008 workers, including all seniority and transport"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[fourteenth_before]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_extra_months[thirteenth_before]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]"
+      ],
+      "remediation": "All the steps, the 14th and the individual elements. The transport allowance (point 6) and the snow allowance (point 8) are not computed by the agreement: state the first as an individual element in the base."
     },
     {
       "id": "termination_tfr_pre_2008_special_cohort",
@@ -7008,14 +7069,18 @@
       "variant": "pre_2008_special_cohort",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 71"
+        "section": "Art. 71 norma speciale"
       },
       "discriminant": "pre_2008_special_cohort",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 71); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.hire_cohorts",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_pre_2008_special_cohort. Apply appendix A special TFR rule to covered incumbent workers"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_a_hire_date_not_stated",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[first_day]",
+        "tests/knowledge/italian_payroll_engine/severance/test_igiene_tfr_base_text.py::test_the_steps_of_a_month[in_service]"
+      ],
+      "remediation": "The hire date decides; without one the run reports hire_cohort_unknown. DECLARED: an employer that did not apply the CCNL of 10 July 2016 is not told apart."
     },
     {
       "id": "termination_tfr_probation",

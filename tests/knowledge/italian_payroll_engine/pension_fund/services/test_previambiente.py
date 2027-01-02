@@ -9,8 +9,9 @@ Q, conventional base 2077.84 (the table of the CCNL: 42.24 employer, 27.01
 employee): employer 2077.84 x 2.033% = 42.2424 -> 42.24, plus 22 + 5 =
 69.24, solidarity 6.924 -> 6.92; employee 2077.84 x 1.30% = 27.01192 ->
 27.01.  At 2% the employee rate goes on the TFR base (c. 9): March 2026,
-3518.41 + 10.33 EDR + 50.00 indennita integrativa = 3578.74 x 2% =
-71.5748 -> 71.57.  Not enrolled: 15.00, solidarity 1.50.
+3518.41 + 10.33 EDR = 3528.74 x 2% = 70.5748 -> 70.57; the closed list of
+art. 71 cc. 2-3 (p. 177) leaves out the 50.00 of the indennita integrativa.
+Not enrolled: 15.00, solidarity 1.50.
 
 A month paid in part (c. 8, "commisurato alla retribuzione corrisposta"):
 one unpaid day of 8 hours at 20 EUR leaves 3418.74 of 3578.74, a share of
@@ -110,7 +111,7 @@ def test_enrolled_on_the_conventional_base(contract: Permanent | FixedTerm) -> N
 def test_higher_employee_rate_on_the_tfr_base() -> None:
     """2% of 3578.74 = 71.57; the employer part stays on the conventional base."""
     result = _march(_enrolled(rate="0.02"))
-    assert _entry(result, "pension_fund_employee") == Decimal("71.57")
+    assert _entry(result, "pension_fund_employee") == Decimal("70.57")
     assert _entry(result, "pension_fund_employer") == Decimal("69.24")
 
 

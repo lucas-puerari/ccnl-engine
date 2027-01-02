@@ -19,6 +19,7 @@ from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
     _seniority_amount,
 )
+from italian_payroll_engine.severance.base.rules import with_cohort_base
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -174,7 +175,8 @@ def with_cohorts(
     CCNL's, the days when they are more (Logistica: 25, but 26 for a week of
     six days), and its increments for a level they price when they pay at
     least the CCNL's in the month (a level the cohort has no amount for
-    keeps the CCNL's), and its apprenticeship tracks for a level they cover;
+    keeps the CCNL's), its apprenticeship tracks for a level they cover and its
+    list of the TFR base;
     then the base salaries of the hire cohort
     (:func:`~italian_payroll_engine.compensation.cohort.rules.with_hire_cohort`).
 
@@ -201,6 +203,8 @@ def with_cohorts(
             update["leave_rules"] = leave.model_copy(
                 update={"default_annual_days": days, "entitlement_tiers": tiers}
             )
+        if cohort.tfr_base is not None:
+            update |= with_cohort_base(work, cohort.tfr_base)
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}
         if _own_track(cohort, request):
             changed["apprenticeship"] = cohort.apprenticeship
@@ -234,6 +238,7 @@ def _unpaid(
     leave = work.leave_rules
     return (
         cohort.sickness_rules is None
+        and cohort.tfr_base is None
         and cohort.seniority_increments is None
         and (
             cohort.annual_leave_days is None

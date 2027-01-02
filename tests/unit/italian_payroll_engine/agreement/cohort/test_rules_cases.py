@@ -476,3 +476,36 @@ def test_a_ccnl_without_work_rules_has_no_cohort() -> None:
 
     assert cohort_of(ccnl, _request()) is not None
     assert cohort_of(ccnl.model_copy(update={"work_rules": None}), _request()) is None
+
+
+@pytest.mark.parametrize(
+    ("hired_on", "notice"),
+    [(date(2008, 4, 30), True), (date(2008, 5, 1), False)],
+    ids=["in_service", "the_day_after"],
+)
+def test_the_tfr_list_of_the_staff_in_service(hired_on: date, notice: bool) -> None:
+    """Servizi ambientali: hired by 30 April 2008, the list of Appendix A."""
+    ccnl = load_ccnl("igiene-ambientale-utilitalia")
+    request = replace(
+        _request(),
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="C1",
+        employment_period=EmploymentPeriod(hired_on, None),
+    )
+    work = with_cohorts(ccnl, request, _PERIOD).work_rules
+    assert work is not None
+    assert work.notice is not None
+    assert work.tfr_base is not None
+    assert work.notice.tfr_base is notice
+    assert work.tfr_base.sunday_holidays is notice
+    assert work.tfr_base.steps_out == (0 if notice else Decimal("3.5"))
+
+
+def test_a_cohort_with_only_a_tfr_list_needs_the_hire_date() -> None:
+    """Its amounts depend on the cohort: the run cannot skip it."""
+    work = load_ccnl("igiene-ambientale-utilitalia").work_rules
+    assert work is not None
+    (cohort,) = work.hire_cohorts
+    assert _unpaid(cohort, work, _request()) is False
+    bare = cohort.model_copy(update={"tfr_base": None})
+    assert _unpaid(bare, work, _request()) is True

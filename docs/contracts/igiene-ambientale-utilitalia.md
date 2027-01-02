@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 68 su 526 |
+| **Clausole con risposta** | 75 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -508,7 +508,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattenute sindacali | Art. 58 | non ancora calcolata |
     | Trattenute sindacali | Art. 58 punto 2 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 46 clausole, 13 calcolate"
+??? note "Fine del rapporto e TFR: 46 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo TFR | Allegato 10 punti 2-4 | non ancora calcolata |
@@ -539,12 +539,12 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto | Allegato 10 punti 8-9 | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 10 punto 10 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Allegato 9 f | non ancora calcolata |
-    | Trattamento di fine rapporto (4 clausole) | Appendice A Art. 71 | non ancora calcolata |
+    | Trattamento di fine rapporto (3 clausole) | Appendice A Art. 71 | calcolata |
+    | Trattamento di fine rapporto | Appendice A Art. 71 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 44 bis comma 4 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 5 c. 12 | non ancora calcolata |
-    | Trattamento di fine rapporto (2 clausole) | Art. 71 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 71 comma 2 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 71 norma speciale | non ancora calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 71 cc. 2-3 | calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 71 norma speciale | calcolata |
     | Trattamento di fine rapporto | Art. 9 comma 3 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"

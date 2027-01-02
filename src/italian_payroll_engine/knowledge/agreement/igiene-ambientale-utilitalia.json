@@ -1841,7 +1841,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -1850,7 +1850,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -2160,7 +2161,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -2169,7 +2170,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -2479,7 +2481,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -2488,7 +2490,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -2798,7 +2801,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -2807,7 +2810,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -3117,7 +3121,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -3126,7 +3130,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -3406,7 +3411,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -3415,7 +3420,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -3695,7 +3701,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -3704,7 +3710,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -3984,7 +3991,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -3993,7 +4000,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -4273,7 +4281,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -4282,7 +4290,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -4562,7 +4571,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -4571,7 +4580,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -4851,7 +4861,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -4860,7 +4870,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -5140,7 +5151,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -5149,7 +5160,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -5429,7 +5441,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -5438,7 +5450,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -5718,7 +5731,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -5727,7 +5740,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -6007,7 +6021,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -6016,7 +6030,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -6297,7 +6312,7 @@
               "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
               "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
             },
-            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged.",
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T04:38:27+00:00",
@@ -6306,7 +6321,8 @@
               "model": "gpt-6.2-sol"
             }
           },
-          "indemnity_relevant": false
+          "indemnity_relevant": false,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -6335,7 +6351,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "ff666cab920d10cc299e2399931514aca0449572bbc10ca102b9a8d0c88adee8",
+    "source_hash": "616ebbbf1926e8970b442ff80fba04fd8e3848cf27ce5b5884e4748b574dec73",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6671,7 +6687,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-igiene-ambientale-utilitalia-time-supplements"
             }
-          }
+          },
+          "tfr": "if_regular"
         },
         {
           "code": "U_HOLIDAY_1",
@@ -7852,7 +7869,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-servizi-ambientali-notice"
         }
-      }
+      },
+      "tfr_base": false
     },
     "subsector_rules": {
       "ccnl_2016_regime": {
@@ -8113,11 +8131,118 @@
               "verification_status": "verified",
               "review_id": "2026-12-11-ai-servizi-ambientali-notice"
             }
-          }
+          },
+          "tfr_base": false
         }
       },
       "ordinary_regime": {}
-    }
+    },
+    "tfr_base": {
+      "extra_months_out": [
+        "thirteenth"
+      ],
+      "steps_out": "3.5",
+      "sunday_holidays": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "177",
+          "section": "Art. 71 cc. 2-3 e nota a verbale",
+          "quote": "- Aumenti periodici di anzianità, con esclusione dell'importo maturato fino a concorrenza del valore dei primi 3,5 aumenti periodici di anzianità, per ogni livello d'inquadramento; [...] 3. L'elencazione di cui al precedente comma 2 è tassativa e, di conseguenza, restano esclusi dalla predetta base di calcolo tutti gli altri elementi economico-retributivi previsti nella normativa del CCNL che non sono compresi nell'elencazione stessa. [...] la tredicesima mensilità è esclusa dalla base di calcolo del TFR, a far data dall'1-01-1998."
+        },
+        "transformation": "The monthly base leaves out 3.5 times the step of the level. DECLARED READINGS: the 14th, listed by name, enters whole with its steps; the EDR of 10.33 stays in the base although the list does not name it, because art. 71 c. 3 shuts out the other elements 'previsti nella normativa del CCNL' and the EDR comes from the interconfederal agreement of 31 July 1992 (0.77 a month)."
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "177",
+          "section": "Art. 71 cc. 2-3",
+          "quote": "3. L'elencazione di cui al precedente comma 2 è tassativa e, di conseguenza, restano esclusi dalla predetta base di calcolo tutti gli altri elementi economico-retributivi previsti nella normativa del CCNL che non sono compresi nell'elencazione stessa."
+        },
+        "transformation": "Overtime, the festive, Sunday and shift pay are not in the list. Ordinary night pay has its own value."
+      }
+    },
+    "hire_cohorts": [
+      {
+        "hired_until": "2008-04-30",
+        "tfr_base": {
+          "extra_months_out": [
+            "thirteenth"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "186-187",
+              "section": "Appendice A Art. 71, norma speciale",
+              "quote": "Per il personale in servizio al 30 aprile 2008 la retribuzione annua da prendersi a base per la liquidazione del trattamento di fine rapporto comprende le seguenti voci:"
+            },
+            "transformation": "Every step, the 14th, the day paid for a holiday on a Sunday and for Easter (points 10 and 12) enter; the 13th is out by the nota a verbale of art. 71 (p. 177), for everyone since 1 January 1998. DECLARED READINGS: Appendix A is for the employers that applied the CCNL of 10 July 2016 (p. 178), the main group of this agreement; an employer that came from the other one should state it, and the run goes by the hire date alone; the EDR stays in the base."
+          },
+          "supplement_tfr": {
+            "overtime": "excluded",
+            "premiums": "included",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "servizi-ambientali-testo-consolidato-2026",
+                  "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "187",
+                "section": "Appendice A Art. 71, punti 18-21",
+                "quote": "18) indennità turni continui avvicendati; 19) compenso per lavoro festivo; 20) indennità lavoro domenicale; 21) compenso per lavoro compiuto, in relazione al turno di lavoro, in uno dei giorni festivi infrasettimanali."
+              },
+              "transformation": "Shift, festive and Sunday pay enter; overtime is not in the list."
+            }
+          },
+          "notice": true
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "178",
+            "section": "Norma speciale per il personale in servizio al 30 aprile 2008",
+            "quote": "Per le aziende aderenti alle Associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato: le relative norme sono riportate nell'APPENDICE A allegata al presente CCNL."
+          },
+          "transformation": ""
+        }
+      }
+    ]
   },
   "verification": {
     "reviews": [

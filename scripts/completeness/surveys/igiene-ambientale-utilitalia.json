@@ -4782,10 +4782,10 @@
     {
       "id": "termination_tfr",
       "variant": "enumerated_basis",
-      "clause": "Art. 71",
+      "clause": "Art. 71 cc. 2-3",
       "text": 0,
       "page": 177,
-      "quote": "L'elencazione di cui al precedente comma 2 è tassativa",
+      "quote": "- Aumenti periodici di anzianità, con esclusione dell'importo maturato no a concorrenza del valore dei primi 3,5 aumenti periodici di anzianità, per ogni livello d'inquadramento;",
       "requirement_ids": [
         "termination_tfr_enumerated_basis"
       ]
@@ -4793,10 +4793,10 @@
     {
       "id": "termination_tfr",
       "variant": "exhaustive_pay_components",
-      "clause": "Art. 71 comma 2",
-      "text": 2,
-      "page": 179,
-      "quote": "L’elencazione di cui al precedente comma 2 è tassativa",
+      "clause": "Art. 71 cc. 2-3",
+      "text": 0,
+      "page": 177,
+      "quote": "3. L'elencazione di cui al precedente comma 2 è tassativa e, di conseguenza, restano esclusi dalla predetta base di calcolo tutti gli altri elementi economico-retributivi previsti nella normativa del CCNL che non sono compresi nell'elencazione stessa.",
       "requirement_ids": [
         "termination_tfr_exhaustive_pay_components"
       ]
@@ -4840,7 +4840,7 @@
       "clause": "Appendice A Art. 71",
       "text": 0,
       "page": 187,
-      "quote": "indennità turni continui avvicendati",
+      "quote": "18) indennità turni continui avvicendati;",
       "requirement_ids": [
         "termination_tfr_pre_2008_extra_allowances"
       ]
@@ -4849,9 +4849,9 @@
       "id": "termination_tfr",
       "variant": "pre_2008_former_july_2016",
       "clause": "Art. 71 norma speciale",
-      "text": 2,
-      "page": 179,
-      "quote": "NORMA SPECIALE per il personale in servizio al 30 aprile 2008",
+      "text": 0,
+      "page": 178,
+      "quote": "Per le aziende aderenti alle Associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato",
       "requirement_ids": [
         "termination_tfr_pre_2008_former_july_2016"
       ]
@@ -4871,8 +4871,8 @@
       "id": "termination_tfr",
       "variant": "pre_2008_special_base_initial",
       "clause": "Appendice A Art. 71",
-      "text": 2,
-      "page": 189,
+      "text": 0,
+      "page": 186,
       "quote": "Per il personale in servizio al 30 aprile 2008 la retribuzione annua",
       "requirement_ids": [
         "termination_tfr_pre_2008_special_base_initial"
@@ -4884,7 +4884,7 @@
       "clause": "Appendice A Art. 71",
       "text": 0,
       "page": 186,
-      "quote": "Per il personale in servizio al 30 aprile 2008",
+      "quote": "Per il personale in servizio al 30 aprile 2008 la retribuzione annua",
       "requirement_ids": [
         "termination_tfr_pre_2008_special_basis"
       ]
@@ -4892,10 +4892,10 @@
     {
       "id": "termination_tfr",
       "variant": "pre_2008_special_cohort",
-      "clause": "Art. 71",
+      "clause": "Art. 71 norma speciale",
       "text": 0,
       "page": 178,
-      "quote": "NORMA SPECIALE per il personale in servizio al 30 aprile 2008",
+      "quote": "Per le aziende aderenti alle Associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato",
       "requirement_ids": [
         "termination_tfr_pre_2008_special_cohort"
       ]
