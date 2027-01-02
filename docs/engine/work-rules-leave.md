@@ -45,7 +45,7 @@ Al donatore riporta il saldo ferie di apertura già diminuito dei giorni ceduti 
 
 Per il beneficiario usa `LeaveTakenEvent(..., LeaveBucket.FERIE, giorni, donation=...)` dopo l’esaurimento dei propri giorni, permessi e riposi previsti dall’articolo.
 
-Passa la stessa `FerieDonation` per tutti i periodi di fruizione nel cedolino: `received` è il totale lordo ricevuto nell'anno di cessione (massimo 30 giorni), `used_before` i giorni di quel totale già fruiti prima dell'elaborazione.
+Passa la stessa `FerieDonation` per tutti i periodi di fruizione nel cedolino: `received` è il totale lordo ricevuto nell'anno di cessione (massimo 30 giorni), `used_before` i giorni di quel totale già fruiti prima dell'esecuzione.
 
 Imposta `returned` alla cessazione della necessità, anche a zero se non avanza nulla: deve coincidere con il residuo non fruito. Se la necessità cessa senza altri giorni fruiti, verifica il residuo con `check_usage(Decimal(0), annual_limit=30)` e riporta il riparto nei saldi dei donatori.
 
@@ -61,7 +61,7 @@ Il mensile comprende la fruizione; il saldo personale del beneficiario non cambi
 - `day_hours` converte in giornate il residuo da pagare.
 - `termination` definisce la base dell'indennità residua.
 
-Ogni elaborazione ordinaria accredita il mese di competenza secondo `whole_month`, `more_than_half` (oltre quindici giorni), `half_or_more` o `cumulated` (frazioni cumulate nell'anno).
+Ogni esecuzione ordinaria accredita il mese di competenza secondo `whole_month`, `more_than_half` (oltre quindici giorni), `half_or_more` o `cumulated` (frazioni cumulate nell'anno).
 
 Con `twenty_sixths` accredita la parte del dodicesimo proporzionale ai giorni serviti lunedì-sabato su 26 (Turismo art. 225). I giorni serviti sono quelli del rapporto meno assenze con `suspends_accrual`.
 
@@ -98,14 +98,14 @@ Ogni saldo è separato: quello negativo (`leave_taken_beyond_accrual`, recupero 
 
 Per Bancari ABI, il saldo `working_time_reduction` dell'art. 108 è distinto dallo straordinario dell'art. 114. Solo un mese interamente non retribuito perde il dodicesimo della riduzione; una sospensione breve non riduce neppure il dodicesimo delle ferie (art. 60 c. 13). Alla cessazione, se il saldo è noto, le ore di riduzione non fruite sono pagate alla quota oraria ordinaria, senza maggiorazione. L'avviso `working_time_reduction_cashout_reading` segnala che si tratta di una lettura del contratto, non di una liquidazione espressa dall'art. 114.
 
-`OvertimeEvent.banked` accredita il saldo in `leave_rules.banked_overtime`: `rol` come altri permessi (Confapi) oppure `banca_ore`, pagata con dicembre del suo anno (`year_end`, Autoscuole art. 16 c. 14). Ogni elaborazione prende solo eventi del proprio mese: se lo straordinario arriva dopo il cedolino di dicembre, ricalcola dicembre dallo stesso stato iniziale. Le ore di un anno precedente ancora aperte in `OpeningBalances` sono pagate alla prima elaborazione, con `banked_overtime_paid_late`.
+`OvertimeEvent.banked` accredita il saldo in `leave_rules.banked_overtime`: `rol` come altri permessi (Confapi) oppure `banca_ore`, pagata con dicembre del suo anno (`year_end`, Autoscuole art. 16 c. 14). Ogni esecuzione prende solo eventi del proprio mese: se lo straordinario arriva dopo il cedolino di dicembre, ricalcola dicembre dallo stesso stato iniziale. Le ore di un anno precedente ancora aperte in `OpeningBalances` sono pagate alla prima esecuzione, con `banked_overtime_paid_late`.
 
-Con `payout_after_months`, ogni saldo con `LeaveBalance.accrual_month` scade a distanza dalla maturazione (12 mesi per legno e lapidei artigiani). Un saldo senza mese scade a dicembre dell’anno di maturazione; se già scaduto, viene pagato alla prima elaborazione con l’avviso di ritardo.
+Con `payout_after_months`, ogni saldo con `LeaveBalance.accrual_month` scade a distanza dalla maturazione (12 mesi per legno e lapidei artigiani). Un saldo senza mese scade a dicembre dell’anno di maturazione; se già scaduto, viene pagato alla prima esecuzione con l’avviso di ritardo.
 
 `EmployerProfile.bank_service_lapsed_hours` indica le ore non riposate entro la scadenza per esigenze di servizio (zero se nessuna).
 `EmployerProfile.bank_overtime_hourly_amount` indica l'importo straordinario complessivo per ora dovuto sulle ore non riposate. Se manca uno di questi due dati, l'avviso non bloccante `bank_payout_fact_missing` lo nomina. Le ore non pagate restano sul conto.
 
-Se il CCNL ammette il recupero delle ferie eccedenti (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7), dichiara `EmploymentPeriod.recover_excess_ferie`: `True` trattiene i giorni alla stessa quota giornaliera, riducendo imponibili INPS, IRPEF e TFR; `False` li lascia al lavoratore. Senza scelta, il saldo esce dalla liquidazione con blocco `missing_fact recover_excess_ferie`. Se la trattenuta supera la paga dell'elaborazione, `OutOfScopeError` (`negative_net`).
+Se il CCNL ammette il recupero delle ferie eccedenti (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7), dichiara `EmploymentPeriod.recover_excess_ferie`: `True` trattiene i giorni alla stessa quota giornaliera, riducendo imponibili INPS, IRPEF e TFR; `False` li lascia al lavoratore. Senza scelta, il saldo esce dalla liquidazione con blocco `missing_fact recover_excess_ferie`. Se la trattenuta supera la paga dell'esecuzione, `OutOfScopeError` (`negative_net`).
 
 Consulta la [scheda del contratto](../contracts/index.md) per quantità, fasce e divisori. I saldi sono in `PeriodResult.leave_balances` e nello [stato paghe](payroll-state.md#leave-balances).
 
