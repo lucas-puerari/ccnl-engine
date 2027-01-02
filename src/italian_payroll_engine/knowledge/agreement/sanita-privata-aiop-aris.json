@@ -3523,6 +3523,7 @@
           "role": "legacy_health_profession",
           "months_per_year": 12,
           "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3545,7 +3546,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). The July date in Art. 51 expressly dates the base table; the pre-effective personal rate is unknown, not zero. The frozen personal award is not pay for the qualification to be acquired under Art. 23(14); no apprenticeship percentage applies. The documented legacy cohort is distinct from new apprentices."
           }
         }
       ],
@@ -4186,6 +4187,7 @@
           "role": "legacy_health_profession",
           "months_per_year": 12,
           "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4208,7 +4210,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). The July date in Art. 51 expressly dates the base table; the pre-effective personal rate is unknown, not zero. The frozen personal award is not pay for the qualification to be acquired under Art. 23(14); no apprenticeship percentage applies. The documented legacy cohort is distinct from new apprentices."
           }
         }
       ],
@@ -4834,6 +4836,7 @@
           "role": "legacy_health_profession",
           "months_per_year": 12,
           "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4856,7 +4859,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). The July date in Art. 51 expressly dates the base table; the pre-effective personal rate is unknown, not zero. The frozen personal award is not pay for the qualification to be acquired under Art. 23(14); no apprenticeship percentage applies. The documented legacy cohort is distinct from new apprentices."
           }
         }
       ],
@@ -5468,6 +5471,7 @@
           "role": "legacy_health_profession",
           "months_per_year": 12,
           "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5490,7 +5494,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). The July date in Art. 51 expressly dates the base table; the pre-effective personal rate is unknown, not zero. The frozen personal award is not pay for the qualification to be acquired under Art. 23(14); no apprenticeship percentage applies. The documented legacy cohort is distinct from new apprentices."
           }
         }
       ],
@@ -6660,7 +6664,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service."
+            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service. Annex 6 does not establish whether earlier terms paid the same amount or no allowance; the pre-effective amount is unknown."
           },
           "service_months_until": 60
         },
@@ -6707,7 +6711,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service."
+            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service. Annex 6 does not establish whether earlier terms paid the same amount or no allowance; the pre-effective amount is unknown."
           },
           "service_months_threshold": 60
         }
@@ -7801,7 +7805,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "26eadb724f120dfd01823b3c743fc56b092ac6a7745edca59a2b0cecac15b94c",
+    "source_hash": "5b60a52ae430f1e70cca0971e00813d9a2cb70eb62b19f23f54459e744c619b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
