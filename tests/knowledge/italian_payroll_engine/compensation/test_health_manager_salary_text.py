@@ -151,18 +151,23 @@ def test_ordinary_salary_2020_and_2021(agreement: str) -> None:
 
 @pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
 @pytest.mark.parametrize(
-    ("level", "current", "historical"),
+    ("level", "current", "historical", "advance", "spring"),
     [
-        ("MEDICO_AD_ESAURIMENTO", "2195.85", "2061.85"),
-        ("VETERINARIO_AD_ESAURIMENTO", "2803.58", "2631.58"),
-        ("EX_MEDICO_CONDOTTO", "683.83", "641.83"),
+        ("MEDICO_AD_ESAURIMENTO", "2195.85", "2061.85", "21.96", "13.18"),
+        ("VETERINARIO_AD_ESAURIMENTO", "2803.58", "2631.58", "28.04", "16.82"),
+        ("EX_MEDICO_CONDOTTO", "683.83", "641.83", "6.84", "4.10"),
     ],
 )
-def test_closed_nonexclusive_salary(level: str, current: str, historical: str) -> None:
+def test_closed_nonexclusive_salary(
+    level: str, current: str, historical: str, advance: str, spring: str
+) -> None:
     """Art. 12: 28,546.03, 36,446.59 or 8,889.81 divided by thirteen.
 
     In 2020: 25,842.03 / 13 + 74; 32,988.59 / 13 + 94; and 8,044.81 / 13 + 23.
     The extra amounts are the Art. 62 retroactive increases on the Art. 86 bases.
+
+    Art. 2(6), PDF p. 17, keeps the 2025-2027 advance of L. 207/2024 art. 1
+    c. 128: 1% of these amounts from July 2025, 0.6% from April to June 2025.
     """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -183,9 +188,16 @@ def test_closed_nonexclusive_salary(level: str, current: str, historical: str) -
         i.amount for i in result.pay_items if i.item_id == "base_salary_2026-03-regular"
     )
     assert base == Decimal(current)
-    assert load_ccnl(_MEDICAL).level_by_code(level).base_salary.value_at(
-        date(2020, 3, 1)
-    ) == Decimal(historical)
+    (paid,) = (
+        i.amount
+        for i in result.pay_items
+        if i.item_id == "allowance_ANTICIPAZIONE_2025_2027_2026-03-regular"
+    )
+    assert paid == Decimal(advance)
+    level_data = load_ccnl(_MEDICAL).level_by_code(level)
+    assert level_data.base_salary.value_at(date(2020, 3, 1)) == Decimal(historical)
+    (rate,) = (a.monthly for a in level_data.fixed_allowances)
+    assert rate.value_at(date(2025, 6, 30)) == Decimal(spring)
 
 
 @pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
@@ -211,3 +223,58 @@ def test_trainee_salary_uses_thirty_two_over_thirty_eight(agreement: str) -> Non
         i.amount for i in result.pay_items if i.item_id == "base_salary_2026-03-regular"
     )
     assert base == Decimal("3239.24")
+
+
+@pytest.mark.parametrize(
+    ("agreement", "code", "day", "monthly"),
+    [
+        (_MEDICAL, "POSIZIONE_FISSA_SC_CHIRURGICA", "2022-01-01", "1426.15"),
+        (_MEDICAL, "POSIZIONE_FISSA_SC_TERRITORIO", "2023-12-31", "1267.69"),
+        *[
+            (agreement, code, day, monthly)
+            for agreement in (_MEDICAL, _HEALTH)
+            for code, day, monthly in (
+                ("POSIZIONE_FISSA_SC_MEDICA", "2022-01-01", "1346.92"),
+                ("POSIZIONE_FISSA_SC_MEDICA_NON_ESCLUSIVO", "2023-12-31", "740.81"),
+                ("POSIZIONE_FISSA_SS_DIPARTIMENTALE", "2022-01-01", "990.38"),
+                ("POSIZIONE_FISSA_SS", "2022-01-01", "871.54"),
+                ("POSIZIONE_FISSA_SS_NON_ESCLUSIVO", "2022-01-01", "479.35"),
+                ("IND_DIREZIONE_STRUTTURA_COMPLESSA", "2020-03-01", "786.00"),
+                ("IND_DIREZIONE_STRUTTURA_COMPLESSA", "2021-12-31", "786.00"),
+                ("ANTICIPAZIONE_2022_2023", "2022-06-30", "10.44"),
+                ("ANTICIPAZIONE_2022_2023", "2023-12-31", "17.41"),
+                ("ANTICIPAZIONE_2022_2023", "2024-01-01", "0.00"),
+            )
+        ],
+    ],
+)
+def test_amounts_due_before_2024(
+    agreement: str, code: str, day: str, monthly: str
+) -> None:
+    """Dated values of the two earlier agreements and of the RGS table.
+
+    2019-2021 Art. 69(3), PDF p. 103: 18,540 / 13 = 1,426.15; 17,510 / 13 =
+    1,346.92; 16,480 / 13 = 1,267.69; 12,875 / 13 = 990.38; 11,330 / 13 =
+    871.54. Art. 69(9), p. 105: 55%, 9,630.50 / 13 = 740.81 and 6,231.50 / 13 =
+    479.35. 2016-2018 Art. 90(2), p. 109: 10,218 / 13 = 786. Advance of 2022:
+    10.44 and 17.41 for every dirigente, absorbed from January 2024.
+    """
+    level = load_ccnl(agreement).level_by_code("DIRIGENTE")
+    (rate,) = (a.monthly for a in level.fixed_allowances if a.code == code)
+    assert rate.value_at(date.fromisoformat(day)) == Decimal(monthly)
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+def test_overtime_tariffs_from_2020_to_january_2024(agreement: str) -> None:
+    """2016-2018 Art. 30(3), PDF p. 49: 27.65 by day, 31.12 and 35.75."""
+    rules = load_ccnl(agreement).work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    found = {
+        band.code: band.rate.value_at(date(2024, 1, 31))
+        for band in rules.time_supplements.overtime_bands
+        if band.rate is not None
+    }
+    assert found["OT_DIURNO"] == Decimal("27.65")
+    assert found["OT_NOTTURNO_O_FESTIVO"] == Decimal("31.12")
+    assert found["OT_NOTTURNO_FESTIVO"] == Decimal("35.75")

@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
     from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
     from italian_payroll_engine.working_time.models import TimeSupplements
+    from italian_payroll_engine.working_time.supplement.models import (
+        IndividualElementsRule,
+    )
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
 SENIORITY = "seniority"
@@ -227,6 +230,32 @@ def named_individual(
     """
     selected = tuple(pair for pair in personal if pair[0] in codes)
     return selected, "included" if selected else "not_included"
+
+
+def ruled_individual(
+    personal: tuple[tuple[str, Decimal], ...],
+    rule: IndividualElementsRule,
+    method: HourlyBaseMethod | None,
+    *,
+    supplement: bool,
+) -> tuple[tuple[tuple[str, Decimal], ...], str]:
+    """Select the individual elements the rule of the CCNL puts in a base.
+
+    Args:
+        personal: The individual elements of the worker.
+        rule: The rule of the CCNL.
+        method: Elements of a base of its own, which the codes of the rule do
+            not narrow; ``None`` for the hourly base of the CCNL.
+        supplement: Whether the base is that of a maggiorazione.
+
+    Returns:
+        The elements in the base and their inclusion status for the decision.
+    """
+    if not counts_individual(rule.in_hourly_base, method, supplement):
+        return (), "not_included"
+    if method is None and rule.codes is not None:
+        return named_individual(personal, rule.codes)
+    return personal, "included"
 
 
 def superminimi(chain: MonthlyPayChain) -> Decimal:

@@ -107,6 +107,11 @@ class Allowance(BaseModel):
 
     ``uncommon_role`` marks a role few workers of the level hold: without the
     roles a run leaves it out with a notice, and is not blocked for the others.
+    ``role_group`` names the allowances every worker of the level has one of,
+    chosen by the role (Funzioni Centrali: the indennità di amministrazione of
+    the body): a notice stays until a role of the group is stated, whatever
+    the other roles. Without ``uncommon_role`` unstated roles still block the run
+    (Area Sanita: the post every manager holds after the probation).
 
     ``apprentices=False`` leaves the allowance out of an apprenticeship entirely,
     unlike ``apprenticeship_pct_relevant`` which only controls percentage scaling.
@@ -184,6 +189,7 @@ class Allowance(BaseModel):
     alternative_roles: tuple[str, ...] = ()
     excluded_roles: tuple[str, ...] = ()
     uncommon_role: bool = False
+    role_group: str | None = None
     percentage_rate: Decimal | None = Field(default=None, ge=0, le=2)
     percentage_base_allowances: tuple[str, ...] = ()
     percentage_include_individual: bool = True
@@ -281,6 +287,13 @@ class Allowance(BaseModel):
     def _check_owed_without_pay(self) -> Self:
         if self.owed_without_pay and self.absence_relevant:
             msg = f"allowance {self.code}: owed_without_pay needs no absence_relevant"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_role_group(self) -> Self:
+        if self.role_group is not None and not self.role:
+            msg = f"allowance {self.code}: role_group needs a role"
             raise ValueError(msg)
         return self
 

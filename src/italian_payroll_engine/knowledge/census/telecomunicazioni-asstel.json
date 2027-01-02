@@ -11,11 +11,14 @@
         "section": "Art. 31"
       },
       "discriminant": "accrued_months",
-      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/accrued_months per Art. 31 page 84; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_a_month_accrues_a_twelfth_of_each_account",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_last_payslip_pays_what_is_left"
+      ],
+      "remediation": "Recheck art. 31 c. 6 at the next renewal"
     },
     {
       "id": "annual_leave_donated",
@@ -26,11 +29,11 @@
         "section": "Art. 31"
       },
       "discriminant": "donated",
-      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "rule": "«i lavoratori possono cedere - a titolo gratuito»",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/donated per Art. 31 page 86; collect a variant-specific test."
+      "remediation": "Art. 31 bis, p. 86: left to a company rule; the caller changes the balance."
     },
     {
       "id": "annual_leave_four_weeks",
@@ -43,9 +46,11 @@
       "discriminant": "four_weeks",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_a_month_accrues_a_twelfth_of_each_account"
+      ],
+      "remediation": "Recheck art. 31 at the next renewal"
     },
     {
       "id": "annual_leave_illness_interrupt",
@@ -56,11 +61,11 @@
         "section": "Art. 31"
       },
       "discriminant": "illness_interrupt",
-      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "rule": "«Il decorso delle ferie resta interrotto»",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/illness_interrupt per Art. 31 page 85; collect a variant-specific test."
+      "remediation": "Art. 31 c. 10, p. 85: the caller states the sickness in place of the ferie."
     },
     {
       "id": "annual_leave_over_ten_years",
@@ -73,9 +78,11 @@
       "discriminant": "over_ten_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years"
+      ],
+      "remediation": "Recheck art. 31 at the next renewal"
     },
     {
       "id": "annual_leave_termination_payout",
@@ -86,11 +93,13 @@
         "section": "Art. 31"
       },
       "discriminant": "termination_payout",
-      "rule": "ccnl/telecomunicazioni-asstel:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/termination_payout per Art. 31 page 84; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_last_payslip_pays_what_is_left"
+      ],
+      "remediation": "Recheck art. 31 c. 8 and art. 40 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_apprentice_first_18_months",
@@ -101,11 +110,15 @@
         "section": "Art. 20 comma 12"
       },
       "discriminant": "apprentice_first_18_months",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice pay two bands below final level for first 18 months. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[B1-0-None-1560.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-0-None-1702.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C4-0-None-2056.60]"
+      ],
+      "remediation": "Recheck art. 20 c. 12 at the next renewal"
     },
     {
       "id": "base_salary_apprentice_graduate_30_months",
@@ -116,11 +129,16 @@
         "section": "Art. 20 comma 12"
       },
       "discriminant": "apprentice_graduate_30_months",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement graduate promotion to final band after 30 months. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[B1-20-professionalizzante_laureati_terzo_livello-1560.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[B1-34-professionalizzante_laureati_terzo_livello-1702.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-20-professionalizzante_laureati-1841.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-34-professionalizzante_laureati-1988.73]"
+      ],
+      "remediation": "The caller states the track of the graduates"
     },
     {
       "id": "base_salary_apprentice_second_18_months",
@@ -131,11 +149,16 @@
         "section": "Art. 20 comma 12"
       },
       "discriminant": "apprentice_second_18_months",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice pay one band below final level for second 18 months. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[B1-20-None-1560.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-20-None-1841.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C1-34-None-1841.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_apprentice_is_paid_at_the_level_of_the_period[C4-20-None-2317.44]"
+      ],
+      "remediation": "Recheck art. 20 c. 12 at the next renewal"
     },
     {
       "id": "base_salary_area_a",
@@ -146,11 +169,14 @@
         "section": "Art. 23 area A"
       },
       "discriminant": "area_a",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[0:2].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_b",
@@ -161,11 +187,13 @@
         "section": "Art. 23 area B"
       },
       "discriminant": "area_b",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[2:4].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_b_second_band",
@@ -176,11 +204,13 @@
         "section": "Art. 23 area B fascia 2"
       },
       "discriminant": "area_b_second_band",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[3].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_c",
@@ -191,11 +221,13 @@
         "section": "Art. 23 area C"
       },
       "discriminant": "area_c",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[4:8].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_c_fourth_band",
@@ -206,11 +238,13 @@
         "section": "Art. 23 area C fascia 4"
       },
       "discriminant": "area_c_fourth_band",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[7].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_c_second_band",
@@ -221,11 +255,13 @@
         "section": "Art. 23 area C fascia 2"
       },
       "discriminant": "area_c_second_band",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[5].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_c_third_band",
@@ -236,11 +272,13 @@
         "section": "Art. 23 area C fascia 3"
       },
       "discriminant": "area_c_third_band",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[6].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_area_d_quadri",
@@ -251,11 +289,13 @@
         "section": "Art. 23 area D fascia 1"
       },
       "discriminant": "area_d_quadri",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_appalto_b2_floor",
@@ -266,11 +306,11 @@
         "section": "Art. 3 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_appalto_b2_floor",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "«non potranno essere inferiori al 3° Livello»",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_appalto_b2_floor per Art. 3 Parte speciale CRM/BPO page 135; collect a variant-specific test."
+      "remediation": "Parte speciale art. 3 c. 7, p. 135: the caller states the level: a hiring rule, no amount of its own."
     },
     {
       "id": "base_salary_crm_bpo_area_b1",
@@ -281,11 +321,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_b1",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_b1 per Art. 4 Parte speciale CRM/BPO page 138; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]"
+      ],
+      "remediation": "Level CRM-B1 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_b2",
@@ -296,11 +338,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_b2",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_b2 per Art. 4 Parte speciale CRM/BPO page 139; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]"
+      ],
+      "remediation": "Level CRM-B2 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_b3",
@@ -311,11 +355,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_b3",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_b3 per Art. 4 Parte speciale CRM/BPO page 139; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]"
+      ],
+      "remediation": "Level CRM-B3 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_c1",
@@ -326,11 +372,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_c1",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_c1 per Art. 4 Parte speciale CRM/BPO page 141; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]"
+      ],
+      "remediation": "Level CRM-C1 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_c2",
@@ -341,11 +389,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_c2",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_c2 per Art. 4 Parte speciale CRM/BPO page 144; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]"
+      ],
+      "remediation": "Level CRM-C2 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_c3",
@@ -356,11 +406,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_c3",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_c3 per Art. 4 Parte speciale CRM/BPO page 145; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]"
+      ],
+      "remediation": "Level CRM-C3 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_c4",
@@ -371,11 +423,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_c4",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_c4 per Art. 4 Parte speciale CRM/BPO page 149; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]"
+      ],
+      "remediation": "Level CRM-C4 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_area_d1",
@@ -386,11 +440,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_area_d1",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_area_d1 per Art. 4 Parte speciale CRM/BPO page 150; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "Level CRM-D1 of the sub-sector crm_bpo; recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_increments",
@@ -401,11 +457,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "crm_bpo_increments",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_increments per Allegato 1 page 155; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
     },
     {
       "id": "base_salary_crm_bpo_novice_customer_care",
@@ -416,11 +482,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_novice_customer_care",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_novice_customer_care per Art. 4 Parte speciale CRM/BPO page 141; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[crm-customer-care]"
+      ],
+      "remediation": "The caller states the level: the run warns after 12 months and does not move the worker"
     },
     {
       "id": "base_salary_crm_bpo_table",
@@ -431,11 +499,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "crm_bpo_table",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/crm_bpo_table per Allegato 1 page 156; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
     },
     {
       "id": "base_salary_daily_divisor_26",
@@ -446,11 +524,13 @@
         "section": "Art. 40"
       },
       "discriminant": "daily_divisor_26",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.termination",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_last_payslip_pays_what_is_left"
+      ],
+      "remediation": "Recheck art. 31 c. 8 and art. 40 c. 3 at the next renewal"
     },
     {
       "id": "base_salary_general_increments_2026_2027",
@@ -461,11 +541,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "general_increments_2026_2027",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "To recheck with a run of December 2028, when the tax tables of that year are there"
     },
     {
       "id": "base_salary_general_table",
@@ -476,11 +566,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "general_table",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "base_salary_hourly_divisor_173",
@@ -500,6 +600,24 @@
       "remediation": "The rule is marked derived: another model still has to read Art. 40."
     },
     {
+      "id": "base_salary_level_passages_until_june_2026",
+      "institute": "base_salary",
+      "variant": "level_passages_until_june_2026",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 23 capitolo D"
+      },
+      "discriminant": "level_passages_until_june_2026",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[first-level]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[second-level]"
+      ],
+      "remediation": "The run warns after 18 and 36 months and does not move the worker"
+    },
+    {
       "id": "base_salary_novice_customer_care",
       "institute": "base_salary",
       "variant": "novice_customer_care",
@@ -508,11 +626,13 @@
         "section": "Art. 23 nota a verbale"
       },
       "discriminant": "novice_customer_care",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement A2 first 12 months then B1 for new customer-care workers. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[customer-care]"
+      ],
+      "remediation": "The caller states the level: the run warns after 12 months and does not move the worker"
     },
     {
       "id": "base_salary_probation_worked_only",
@@ -523,11 +643,13 @@
         "section": "Art. 15 comma 4"
       },
       "discriminant": "probation_worked_only",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worked-days-only pay on termination during probation, using the Art. 40 daily divisor; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_who_leaves_in_the_probation_is_paid_the_days_of_service"
+      ],
+      "remediation": "Recheck art. 15 c. 4 at the next renewal"
     },
     {
       "id": "bonus_pdr_company",
@@ -538,11 +660,11 @@
         "section": "Art. 3 comma 10"
       },
       "discriminant": "company",
-      "rule": "ccnl/telecomunicazioni-asstel:bonus_pdr",
+      "rule": "«saranno definiti contrattualmente dalle Parti in sede aziendale»",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-agreement-specific result bonus inputs and formula; collect a specific test."
+      "remediation": "Art. 44, p. 108: amount stated by the caller (BonusEvent)."
     },
     {
       "id": "bonus_pdr_welfare_conversion",
@@ -553,11 +675,11 @@
         "section": "Art. 45"
       },
       "discriminant": "welfare_conversion",
-      "rule": "ccnl/telecomunicazioni-asstel:bonus_pdr",
+      "rule": "«convertendo l’importo maturato, o una parte di questo, in servizi welfare»",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/welfare_conversion per Art. 45 page 108; collect a variant-specific test."
+      "remediation": "Art. 44 c. 5, p. 108: choice of the worker, stated by the caller."
     },
     {
       "id": "congedo_cure_disability_thirty_days",
@@ -568,11 +690,11 @@
         "section": "Art. 39"
       },
       "discriminant": "disability_thirty_days",
-      "rule": "ccnl/telecomunicazioni-asstel:congedo_cure",
+      "rule": "«per un periodo non superiore a trenta giorni»",
       "calculation": "congedo_cure",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement congedo_cure/disability_thirty_days per Art. 39 page 102; collect a variant-specific test."
+      "remediation": "Art. 39 c. 10, p. 102: the law (D.Lgs. 119/2011 art. 7), nothing added."
     },
     {
       "id": "crm_bpo_time_flex_excess_hours",
@@ -583,11 +705,11 @@
         "section": "Art. 1 Parte speciale CRM/BPO"
       },
       "discriminant": "excess_hours",
-      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
+      "rule": "«percepiranno la retribuzione relativa all'orario contrattuale normale»",
       "calculation": "crm_bpo_time_flex",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement crm_bpo_time_flex/excess_hours per Art. 1 Parte speciale CRM/BPO page 130; collect a variant-specific test."
+      "remediation": "Parte speciale art. 1 B, p. 130: the month stays whole: nothing to add."
     },
     {
       "id": "crm_bpo_time_flex_normal_pay",
@@ -598,11 +720,11 @@
         "section": "Art. 1 Parte speciale CRM/BPO"
       },
       "discriminant": "normal_pay",
-      "rule": "ccnl/telecomunicazioni-asstel:crm_bpo_time_flex",
+      "rule": "«percepiranno la retribuzione relativa all'orario contrattuale normale»",
       "calculation": "crm_bpo_time_flex",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement crm_bpo_time_flex/normal_pay per Art. 1 Parte speciale CRM/BPO page 130; collect a variant-specific test."
+      "remediation": "Parte speciale art. 1 B, p. 130: the month stays whole: nothing to add."
     },
     {
       "id": "crm_bpo_time_flex_residual_15",
@@ -617,7 +739,7 @@
       "calculation": "crm_bpo_time_flex",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement crm_bpo_time_flex/residual_15 per Art. 1 Parte speciale CRM/BPO page 131; collect a variant-specific test."
+      "remediation": "Engine work: pay the hours left after the second four-month period, with 15% on the base of the premiums (p. 131). Fact: the hours left. Eight hours at C1 are 102.82 in April 2026. The special part has this in place of the 15% past 45 hours a week of art. 26 c. 3, which is not paid to these levels, as a reading."
     },
     {
       "id": "disciplinary_deduction_fine_max_three_hours",
@@ -628,11 +750,14 @@
         "section": "Art. 46"
       },
       "discriminant": "fine_max_three_hours",
-      "rule": "ccnl/telecomunicazioni-asstel:disciplinary_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement disciplinary_deduction/fine_max_three_hours per Art. 46 page 111; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_fine_takes_three_hours_at_most[33.00-33.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_fine_takes_three_hours_at_most[34.00-33.79]"
+      ],
+      "remediation": "DECLARED READING: 'retribuzione base' is the minimum without the sector element"
     },
     {
       "id": "disciplinary_deduction_suspension_three_days",
@@ -643,11 +768,11 @@
         "section": "Art. 46"
       },
       "discriminant": "suspension_three_days",
-      "rule": "ccnl/telecomunicazioni-asstel:disciplinary_deduction",
+      "rule": "«fino ad un massimo di tre giorni»",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement disciplinary_deduction/suspension_three_days per Art. 46 page 111; collect a variant-specific test."
+      "remediation": "Art. 46 c. 1 d), p. 111: an unpaid absence; the limit is not pay."
     },
     {
       "id": "equalisation_element_annual_260",
@@ -658,11 +783,17 @@
         "section": "Art. 56"
       },
       "discriminant": "annual_260",
-      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/annual_260 per Art. 56 page 125; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_an_unstated_bonus_stops_the_april_run",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_paid_in_april[firm-with-a-bonus]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_paid_in_april[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[after-april]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[before-april]"
+      ],
+      "remediation": "DECLARED READING: who leaves is paid the months of the year too. Fixed-term staff: row equalisation_element_permanent_only"
     },
     {
       "id": "equalisation_element_exception_crisis",
@@ -673,11 +804,11 @@
         "section": "Art. 56"
       },
       "discriminant": "exception_crisis",
-      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "rule": "«sono escluse le aziende che versino in comprovate situazioni di difficoltà»",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement equalisation_element/exception_crisis per Art. 56 page 125; collect a variant-specific test."
+      "remediation": "Art. 56 c. 5, p. 125: a fact of the firm: the caller leaves the element out."
     },
     {
       "id": "equalisation_element_part_time",
@@ -688,11 +819,32 @@
         "section": "Art. 56"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/telecomunicazioni-asstel:equalisation_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement equalisation_element/part_time per Art. 56 page 125; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_paid_in_april[part-time]"
+      ],
+      "remediation": "Recheck art. 56 c. 3 at the next renewal"
+    },
+    {
+      "id": "equalisation_element_permanent_only",
+      "institute": "equalisation_element",
+      "variant": "permanent_only",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56 cc. 1-2"
+      },
+      "discriminant": "permanent_only",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_a_fixed_term_worker_has_no_twelfths_at_the_end",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_of_the_permanent_staff[apprentice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_element_is_of_the_permanent_staff[fixed-term]"
+      ],
+      "remediation": "Art. 56 c. 2 leaves fixed-term staff of more than six months to the firm"
     },
     {
       "id": "fixed_allowance_c4_59_39",
@@ -703,11 +855,13 @@
         "section": "Allegato 1"
       },
       "discriminant": "c4_59_39",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[7].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "fixed_allowance_crm_bpo_c4_59_39",
@@ -718,11 +872,13 @@
         "section": "Allegato 1"
       },
       "discriminant": "crm_bpo_c4_59_39",
-      "rule": "ccnl/telecomunicazioni-asstel:fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/crm_bpo_c4_59_39 per Allegato 1 page 155; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "fixed_allowance_crm_bpo_quadri_98_13",
@@ -733,11 +889,13 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_quadri_98_13",
-      "rule": "ccnl/telecomunicazioni-asstel:fixed_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/crm_bpo_quadri_98_13 per Art. 4 Parte speciale CRM/BPO page 151; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "fixed_allowance_quadri_2026",
@@ -748,11 +906,13 @@
         "section": "Art. 23 area D"
       },
       "discriminant": "quadri_2026",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "fixed_allowance_quadri_98_13",
@@ -763,11 +923,13 @@
         "section": "Art. 23 C comma 5"
       },
       "discriminant": "quadri_98_13",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[8].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "health_fund_covered_leave",
@@ -778,11 +940,13 @@
         "section": "Art. 55"
       },
       "discriminant": "covered_leave",
-      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/covered_leave per Art. 55 page 123; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_is_due_in_a_month_of_leave"
+      ],
+      "remediation": "The twelve months of cover after a collective dismissal are outside a payslip"
     },
     {
       "id": "health_fund_employer_120_annual",
@@ -793,11 +957,13 @@
         "section": "Art. 55"
       },
       "discriminant": "employer_120_annual",
-      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/employer_120_annual per Art. 55 page 123; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_from_july_2026"
+      ],
+      "remediation": "60.00 for 2026; the 120.00 of 2027 is charged in January 2027. Recheck the circulars of the fund"
     },
     {
       "id": "health_fund_legacy_plan_minimum_120",
@@ -808,11 +974,11 @@
         "section": "Art. 55"
       },
       "discriminant": "legacy_plan_minimum_120",
-      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "rule": "«a 120 euro annui»",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement health_fund/legacy_plan_minimum_120 per Art. 55 page 124; collect a variant-specific test."
+      "remediation": "Art. 55 c. 3 j), p. 124: a floor on a company plan: the caller states the plan."
     },
     {
       "id": "health_fund_long_fixed_term",
@@ -823,11 +989,14 @@
         "section": "Art. 55"
       },
       "discriminant": "long_fixed_term",
-      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/long_fixed_term per Art. 55 page 123; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[eleven-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[twelve-months]"
+      ],
+      "remediation": "Recheck the Regolamento of the fund"
     },
     {
       "id": "higher_duties_higher_area",
@@ -872,11 +1041,11 @@
         "section": "Allegato 7"
       },
       "discriminant": "crm_225_twice_2021",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_bonus",
+      "rule": "«€ 225 trascorsi dodici mesi dalla prima erogazione.»",
       "calculation": "legacy_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement CRM two installments, former-supplier liability after appalto transfer or termination; test."
+      "remediation": "2020 text, Allegato 1, text of 2020, p. 107: past amount: the data starts on 1 January 2026."
     },
     {
       "id": "legacy_bonus_general_450_2021",
@@ -887,11 +1056,11 @@
         "section": "Allegato 1"
       },
       "discriminant": "general_450_2021",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_bonus",
+      "rule": "«lordo pari a € 450 indifferenziato per livello di inquadramento lavoratori a tempo»",
       "calculation": "legacy_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement historical €450 with eligible tenure, two fiscal year-end dates, part-time and TFR exclusions; test."
+      "remediation": "2020 text, Allegato 1, text of 2020, p. 107: past amount: the data starts on 1 January 2026."
     },
     {
       "id": "legacy_pension_telemaco_2021_22",
@@ -902,11 +1071,11 @@
         "section": "Allegato 4"
       },
       "discriminant": "telemaco_2021_22",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_pension",
+      "rule": "«pari al 1,4%»",
       "calculation": "legacy_pension",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement historical employer Telemaco 1.3% then 1.4% on TFR base; test membership and dates."
+      "remediation": "Allegato 4, p. 169: past amount: the data starts on 1 January 2026."
     },
     {
       "id": "legacy_solidarity_additional_1_5",
@@ -917,11 +1086,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "additional_1_5",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "rule": "«nella misura dell’1,5%»",
       "calculation": "legacy_solidarity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated additional_1_5 and collect scenario-specific tests. Do not apply proposal to current periods."
+      "remediation": "Allegato 6, p. 178: replaced by the decree of 4 August 2023 and its change of 2026."
     },
     {
       "id": "legacy_solidarity_all_0_45",
@@ -932,11 +1101,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "all_0_45",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "rule": "«nella misura dell’1,5%»",
       "calculation": "legacy_solidarity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated all_0_45 and collect scenario-specific tests. Do not apply proposal to current periods."
+      "remediation": "Allegato 6, p. 178: replaced by the decree of 4 August 2023 and its change of 2026."
     },
     {
       "id": "legacy_solidarity_non_title_i_0_65",
@@ -947,11 +1116,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "non_title_i_0_65",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_solidarity",
+      "rule": "«nella misura dell’1,5%»",
       "calculation": "legacy_solidarity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Historical agreement proposed a fund, with rates conditional on completion/activation under applicable law. First verify effective start and scope against implementing decree; only then implement effective-dated non_title_i_0_65 and collect scenario-specific tests. Do not apply proposal to current periods."
+      "remediation": "Allegato 6, p. 178: replaced by the decree of 4 August 2023 and its change of 2026."
     },
     {
       "id": "legacy_wage_ers_2021_22",
@@ -962,11 +1131,11 @@
         "section": "Allegato 1"
       },
       "discriminant": "ers_2021_22",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "rule": "«dal 1° aprile 2021»",
       "calculation": "legacy_wage",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement separate historical ERS, test dates and nine grades."
+      "remediation": "Allegato 1, p. 153: past amount: the data starts on 1 January 2026; the ERS of 1 October 2022 is the one still in force."
     },
     {
       "id": "legacy_wage_monthly_2021_22",
@@ -977,11 +1146,11 @@
         "section": "Allegato 1"
       },
       "discriminant": "monthly_2021_22",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "rule": "«dal 1° aprile 2021»",
       "calculation": "legacy_wage",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Keep historical old-grade monthly TEM and ERS schedules; test payroll across dates."
+      "remediation": "Allegato 1, p. 153: past amount: the data starts on 1 January 2026; the ERS of 1 October 2022 is the one still in force."
     },
     {
       "id": "legacy_wage_tem_2021_22",
@@ -992,11 +1161,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "tem_2021_22",
-      "rule": "ccnl/telecomunicazioni-asstel:legacy_wage",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "legacy_wage",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement old-grade TEM at four effective dates, test nine grades."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "Only the last step, of 1 October 2022, is still paid: it is the CRM/BPO minimum of January to March 2026 (agreement of 12 November 2020, p. 107). The steps before are of months the data does not cover"
     },
     {
       "id": "maternity_leave_full_pay_net_inps",
@@ -1016,6 +1195,24 @@
       "remediation": "100% for the whole compulsory leave, a late birth included."
     },
     {
+      "id": "night_work_compensatory_rest_20",
+      "institute": "night_work",
+      "variant": "compensatory_rest_20",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30 c. 12"
+      },
+      "discriminant": "compensatory_rest_20",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours_with_a_rest[others]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours_with_a_rest[shifts]"
+      ],
+      "remediation": "The caller states the rest on the event (service compensatory_rest)"
+    },
+    {
       "id": "night_work_night_22_to_07",
       "institute": "night_work",
       "variant": "night_22_to_07",
@@ -1024,11 +1221,11 @@
         "section": "Art. 30"
       },
       "discriminant": "night_22_to_07",
-      "rule": "ccnl/telecomunicazioni-asstel:night_work",
+      "rule": "«Si considera periodo notturno»",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement night_work/22_to_07 per Art. 30 page 81; collect a variant-specific test."
+      "remediation": "Art. 30 c. 4, p. 81: the caller states the night hours."
     },
     {
       "id": "night_work_night_holiday",
@@ -1041,9 +1238,13 @@
       "discriminant": "night_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[night-holiday-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[night-holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[night-holiday]"
+      ],
+      "remediation": "Recheck art. 28 c. 3 and art. 30 c. 12 at the next renewal"
     },
     {
       "id": "night_work_other_32",
@@ -1056,9 +1257,11 @@
       "discriminant": "other_32",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours"
+      ],
+      "remediation": "Recheck art. 30 c. 12 at the next renewal"
     },
     {
       "id": "night_work_shift_15",
@@ -1071,9 +1274,11 @@
       "discriminant": "shift_15",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_night_hours_on_shifts"
+      ],
+      "remediation": "Recheck art. 30 c. 12 at the next renewal"
     },
     {
       "id": "on_call_availability",
@@ -1084,11 +1289,11 @@
         "section": "Art. 27 comma 4"
       },
       "discriminant": "availability",
-      "rule": "ccnl/telecomunicazioni-asstel:on_call",
+      "rule": "«secondo le modalità definite a livello aziendale»",
       "calculation": "on_call",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-specific stand-by allowance with configurable amount. Collect a variant-specific test."
+      "remediation": "Art. 27 c. 4, p. 77: no amount in the text: set by the firm, stated by the caller."
     },
     {
       "id": "on_call_intervention",
@@ -1099,11 +1304,11 @@
         "section": "Art. 27 comma 4"
       },
       "discriminant": "intervention",
-      "rule": "ccnl/telecomunicazioni-asstel:on_call",
+      "rule": "«secondo le modalità definite a livello aziendale»",
       "calculation": "on_call",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement distinct noncumulative callout compensation, travel time included. Collect a variant-specific test."
+      "remediation": "Art. 27 c. 4, p. 77: no amount in the text: set by the firm, stated by the caller."
     },
     {
       "id": "overtime_coworker_rescue",
@@ -1114,11 +1319,13 @@
         "section": "Art. 37"
       },
       "discriminant": "coworker_rescue",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/coworker_rescue per Art. 37 page 98; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]"
+      ],
+      "remediation": "The caller states the hours as overtime"
     },
     {
       "id": "overtime_daytime_first_two",
@@ -1168,24 +1375,33 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_level_c2_keeps_its_overtime",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C3-weekday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-weekday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[C4-weekday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-holiday_compensatory_rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_level_c2_keeps_its_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_holiday_compensatory_rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-night_sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_exempt_levels_text.py::test_no_pay_past_the_normal_hours[D1-weekday]"
       ],
-      "remediation": "The note names the levels. A better treatment in place is the multiplier of the event."
+      "remediation": "Better treatments in place are stated by the caller"
     },
     {
       "id": "overtime_flex_over_45",
@@ -1239,9 +1455,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
       ],
-      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+      "remediation": "The caller states that a rest is given. DECLARED READING for the Sunday of who works on shifts"
     },
     {
       "id": "overtime_night_holiday",
@@ -1256,12 +1473,14 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-shifts]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]"
       ],
-      "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+      "remediation": "The caller states that a rest is given, and the shifts"
     },
     {
       "id": "overtime_night_other",
@@ -1315,6 +1534,41 @@
       "remediation": "Art. 30 cc. 1, 2 and 11: the hours up to 40 and those past 40 take one table, so the event needs no split."
     },
     {
+      "id": "overtime_premium_base_without_ers",
+      "institute": "overtime",
+      "variant": "premium_base_without_ers",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30 cc. 11-12"
+      },
+      "discriminant": "premium_base_without_ers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]"
+      ],
+      "remediation": "The sector element is out of the base of every premium; the EDR stays in (DECLARED READING)"
+    },
+    {
+      "id": "overtime_premium_on_superminimo",
+      "institute": "overtime",
+      "variant": "premium_on_superminimo",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 30 cc. 11-12"
+      },
+      "discriminant": "premium_on_superminimo",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.individual_elements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_the_superminimo_is_in_the_premium[minimum]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_the_superminimo_is_in_the_premium[superminimo]"
+      ],
+      "remediation": "The caller states the superminimo (Employment.individual_elements)"
+    },
+    {
       "id": "overtime_schedule_shift_15",
       "institute": "overtime",
       "variant": "schedule_shift_15",
@@ -1323,11 +1577,14 @@
         "section": "Art. 26 comma 2"
       },
       "discriminant": "schedule_shift_15",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% for changed daily placement, non-stackable. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_hours_moved_out_of_the_timetable[C2-6.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_hours_moved_out_of_the_timetable[C3-7.87]"
+      ],
+      "remediation": "The caller states the hours (OvertimeKind.MOVED_HOURS), once, without another premium"
     },
     {
       "id": "overtime_shift_replacement",
@@ -1338,11 +1595,13 @@
         "section": "Art. 26 comma 6"
       },
       "discriminant": "shift_replacement",
-      "rule": "ccnl/telecomunicazioni-asstel:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime premium for continuing until replacement arrives. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]"
+      ],
+      "remediation": "The caller states the hours as overtime"
     },
     {
       "id": "paid_break_rotating_shift",
@@ -1353,11 +1612,11 @@
         "section": "Art. 26 comma 7"
       },
       "discriminant": "rotating_shift",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_break",
+      "rule": "«una pausa retribuita di 30 minuti al giorno per la refezione»",
       "calculation": "paid_break",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 30-minute paid daily meal break for qualifying shift workers. Collect a variant-specific test."
+      "remediation": "Art. 26 c. 7, p. 74: inside the paid month."
     },
     {
       "id": "paid_disability_leave_seniority_accrual",
@@ -1368,11 +1627,13 @@
         "section": "Art. 39"
       },
       "discriminant": "seniority_accrual",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_disability_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence",
       "calculation": "paid_disability_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_disability_leave/seniority_accrual per Art. 39 page 101; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_three_days_of_law_104"
+      ],
+      "remediation": "Recheck art. 39 c. 1 at the next renewal"
     },
     {
       "id": "paid_leave_family_emergency_three_days",
@@ -1383,11 +1644,11 @@
         "section": "Art. 32"
       },
       "discriminant": "family_emergency_three_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "«tre giorni lavorativi di permesso retribuito all’anno»",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/family_emergency_three_days per Art. 32 page 87; collect a variant-specific test."
+      "remediation": "Art. 32 c. 4, p. 87: the law (L. 53/2000 art. 4): paid inside the month."
     },
     {
       "id": "paid_leave_gender_violence_three_months",
@@ -1398,11 +1659,13 @@
         "section": "Art. 32"
       },
       "discriminant": "gender_violence_three_months",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.violence_maternity_floor",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/gender_violence_three_months per Art. 32 page 89; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_violence_leave"
+      ],
+      "remediation": "The three more months of c. 20 are of a company agreement"
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -1413,11 +1676,13 @@
         "section": "Art. 32"
       },
       "discriminant": "marriage_fifteen_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/marriage_fifteen_days per Art. 32 page 88; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_marriage_leave_is_paid_whole"
+      ],
+      "remediation": "Recheck art. 32 c. 5 at the next renewal"
     },
     {
       "id": "paid_leave_violence_accrual",
@@ -1428,11 +1693,13 @@
         "section": "Art. 32"
       },
       "discriminant": "violence_accrual",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/violence_accrual per Art. 32 page 90; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_a_month_of_violence_leave_accrues_like_a_worked_one"
+      ],
+      "remediation": "Recheck art. 32 c. 19 at the next renewal"
     },
     {
       "id": "paid_study_leave_cap_150_hours_triennium",
@@ -1443,11 +1710,14 @@
         "section": "Art. 33"
       },
       "discriminant": "cap_150_hours_triennium",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.study_permits.right_to_study",
       "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_study_leave/cap_150_hours_triennium per Art. 33 page 91; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_hours_past_the_limit_are_refused[right_to_study-148]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[right_to_study-8]"
+      ],
+      "remediation": "Recheck art. 33 at the next renewal"
     },
     {
       "id": "paid_study_leave_secondary_exams",
@@ -1458,11 +1728,13 @@
         "section": "Art. 34"
       },
       "discriminant": "secondary_exams",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.study_permits.exam_preparation",
       "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_study_leave/secondary_exams per Art. 34 page 92; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[exam_preparation-16]"
+      ],
+      "remediation": "The exam days themselves are an absence the caller does not state: nothing is taken off"
     },
     {
       "id": "paid_study_leave_university_nine_days",
@@ -1473,11 +1745,14 @@
         "section": "Art. 34"
       },
       "discriminant": "university_nine_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.study_permits.university_exam",
       "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_study_leave/university_nine_days per Art. 34 page 92; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_hours_past_the_limit_are_refused[university_exam-70]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[university_exam-8]"
+      ],
+      "remediation": "Nine days are kept as 72 hours"
     },
     {
       "id": "paid_time_off_abolished_holidays_four_days",
@@ -1488,11 +1763,14 @@
         "section": "Art. 28 comma 6"
       },
       "discriminant": "abolished_holidays_four_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.permits",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement four annual paid abolished-holiday days prorated for service. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_a_month_accrues_a_twelfth_of_each_account",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_last_payslip_pays_what_is_left"
+      ],
+      "remediation": "DECLARED READING: a month counts past its 15th day"
     },
     {
       "id": "paid_time_off_annual_72",
@@ -1503,11 +1781,14 @@
         "section": "Art. 26 comma 9"
       },
       "discriminant": "annual_72",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.permits",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 72 annual paid ROL hours prorated for fractions of year. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_a_month_accrues_a_twelfth_of_each_account",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_last_payslip_pays_what_is_left"
+      ],
+      "remediation": "Shorter agreed weeks absorb the hours (art. 26 c. 14): the caller states the balance"
     },
     {
       "id": "paid_time_off_bank_cashout_18_months",
@@ -1518,11 +1799,14 @@
         "section": "Art. 26 comma 12"
       },
       "discriminant": "bank_cashout_18_months",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.permit_deadline",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cashout after 18 months at pay in month of expiry. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_hours_of_2024_are_paid_in_june_2026[before]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_hours_of_2024_are_paid_in_june_2026[due]"
+      ],
+      "remediation": "Recheck art. 26 c. 12 at the next renewal"
     },
     {
       "id": "paid_time_off_rotating_15_turns_extra_8",
@@ -1533,11 +1817,13 @@
         "section": "Art. 26 comma 9"
       },
       "discriminant": "rotating_15_turns_extra_8",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_time_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.permits",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement additional 8 paid hours annually for shifts with >=15 turns/week including night/weekend. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours"
+      ],
+      "remediation": "The caller states the shifts of the week"
     },
     {
       "id": "paid_union_leave_small_unit_assembly",
@@ -1548,11 +1834,11 @@
         "section": "Art. 10 comma 2"
       },
       "discriminant": "small_unit_assembly",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_union_leave",
+      "rule": "«nel limite massimo di otto ore annue retribuite»",
       "calculation": "paid_union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid assembly up to eight hours yearly for units with at least ten workers; collect test."
+      "remediation": "Art. 10 c. 2, p. 19: inside the paid month."
     },
     {
       "id": "paid_union_leave_union_officer",
@@ -1563,11 +1849,11 @@
         "section": "Art. 9 comma 2"
       },
       "discriminant": "union_officer",
-      "rule": "ccnl/telecomunicazioni-asstel:paid_union_leave",
+      "rule": "«fino a 24 ore trimestrali di permessi retribuiti»",
       "calculation": "paid_union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 24 paid hours per quarter conditional on elected union office and written request; collect test."
+      "remediation": "Art. 9 c. 2, p. 18: inside the paid month."
     },
     {
       "id": "parental_leave_hourly_half_day",
@@ -1580,9 +1866,11 @@
       "discriminant": "hourly_half_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.parental_hourly",
       "calculation": "src/italian_payroll_engine: parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_parental_leave_by_the_hour"
+      ],
+      "remediation": "Recheck art. 38 c. 8 at the next renewal"
     },
     {
       "id": "part_time_crm_bpo_supplement_15",
@@ -1593,11 +1881,13 @@
         "section": "Art. 2 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_supplement_15",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.subsector_rules.crm_bpo.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/crm_bpo_supplement_15 per Art. 2 Parte speciale CRM/BPO page 132; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours"
+      ],
+      "remediation": "The 18% past 25% of the week is the row part_time_crm_bpo_supplement_18. The caller states the hour (OvertimeEvent.hourly_rate) as long as the record of the CRM/BPO hour is not checked"
     },
     {
       "id": "part_time_crm_bpo_supplement_18",
@@ -1612,7 +1902,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement part_time/crm_bpo_supplement_18 per Art. 2 Parte speciale CRM/BPO page 132; collect a variant-specific test."
+      "remediation": "Engine work: an excess share measured on the agreed week. P. 132: 15% 'nei limiti del 25% dell'orario settimanale' and 18% past it. OvertimeEvent.weekly_supplementary_hours_before exists, SupplementaryExcess knows the year and the month only. Until then the run pays 15%: 0.34 an hour less at C1, 1.68 in a week of 20 hours with ten more."
     },
     {
       "id": "part_time_elastic_hours",
@@ -1623,11 +1913,14 @@
         "section": "Art. 18 comma 7"
       },
       "discriminant": "elastic_hours",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% uplift on global actual hourly wage for elastic schedule/hours. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[moved]"
+      ],
+      "remediation": "Recheck art. 18 c. 7 at the next renewal"
     },
     {
       "id": "part_time_prorated",
@@ -1638,11 +1931,13 @@
         "section": "Art. 18 comma 5"
       },
       "discriminant": "prorated",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement proportional pay at reduced hours/full-time hours. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_the_pay_follows_the_hours"
+      ],
+      "remediation": "Recheck art. 18 c. 5 at the next renewal"
     },
     {
       "id": "part_time_supplemental_over_half",
@@ -1653,11 +1948,13 @@
         "section": "Art. 18 comma 8"
       },
       "discriminant": "supplemental_over_half",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplemental hours premium 24% beyond 50% of individual schedule in month. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[past-half]"
+      ],
+      "remediation": "DECLARED READING: the half is counted on the month"
     },
     {
       "id": "part_time_supplemental_upto_half",
@@ -1668,11 +1965,13 @@
         "section": "Art. 18 comma 8"
       },
       "discriminant": "supplemental_upto_half",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplemental hours premium 20% within 50% of individual schedule. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[within-half]"
+      ],
+      "remediation": "Recheck art. 18 c. 8 at the next renewal"
     },
     {
       "id": "paternity_leave_ten_days_full_pay",
@@ -1683,11 +1982,14 @@
         "section": "Art. 38"
       },
       "discriminant": "ten_days_full_pay",
-      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.paternity_full_pay",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paternity_leave/ten_days_full_pay per Art. 38 page 100; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_paternity_leave[inps-pays-more]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_paternity_leave[topped-up]"
+      ],
+      "remediation": "Recheck art. 38 c. 10 at the next renewal"
     },
     {
       "id": "paternity_leave_twins_twenty_days",
@@ -1698,11 +2000,13 @@
         "section": "Art. 38"
       },
       "discriminant": "twins_twenty_days",
-      "rule": "ccnl/telecomunicazioni-asstel:paternity_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.paternity_full_pay",
       "calculation": "paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paternity_leave/twins_twenty_days per Art. 38 page 100; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_twenty_days_for_a_multiple_birth"
+      ],
+      "remediation": "Recheck art. 38 c. 10 at the next renewal"
     },
     {
       "id": "pension_contribution_crm_bpo_employer_1_6_percent",
@@ -1713,11 +2017,14 @@
         "section": "Allegato 1"
       },
       "discriminant": "crm_bpo_employer_1_6_percent",
-      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/crm_bpo_employer_1_6_percent per Allegato 1 page 156; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_less_than_the_minimum_of_the_worker_is_refused",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_employer_pays_to_a_member_of_telemaco"
+      ],
+      "remediation": "The joining fee is in the papers of the fund, not in the text: not charged"
     },
     {
       "id": "pension_contribution_employer_1_6_percent",
@@ -1728,11 +2035,14 @@
         "section": "Allegato 1"
       },
       "discriminant": "employer_1_6_percent",
-      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/employer_1_6_percent per Allegato 1 page 154; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_less_than_the_minimum_of_the_worker_is_refused",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_employer_pays_to_a_member_of_telemaco"
+      ],
+      "remediation": "The joining fee is in the papers of the fund, not in the text: not charged"
     },
     {
       "id": "pension_contribution_no_private_fund_portability",
@@ -1743,11 +2053,11 @@
         "section": "Allegato 10"
       },
       "discriminant": "no_private_fund_portability",
-      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "rule": "«il datore di lavoro non è tenuto a trasferire il proprio contributo»",
       "calculation": "pension_contribution",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement pension_contribution/no_private_fund_portability per Allegato 10 page 205; collect a variant-specific test."
+      "remediation": "Allegato 10, p. 205: no amount: with another fund the caller states no Telemaco."
     },
     {
       "id": "pension_contribution_telemaco_members_only",
@@ -1758,11 +2068,13 @@
         "section": "Allegato 10"
       },
       "discriminant": "telemaco_members_only",
-      "rule": "ccnl/telecomunicazioni-asstel:pension_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.employer_funds",
       "calculation": "pension_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/telemaco_members_only per Allegato 10 page 204; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_nothing_is_owed_to_who_is_not_a_member"
+      ],
+      "remediation": "Recheck Allegato 10 at the next renewal"
     },
     {
       "id": "sector_element_ers_crm_bpo",
@@ -1773,11 +2085,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "ers_crm_bpo",
-      "rule": "ccnl/telecomunicazioni-asstel:sector_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "sector_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sector_element/ers_crm_bpo per Allegato 1 page 156; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
     },
     {
       "id": "sector_element_ers_general",
@@ -1788,11 +2110,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "ers_general",
-      "rule": "ccnl/telecomunicazioni-asstel:sector_element",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "sector_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sector_element/ers_general per Allegato 1 page 153; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "seniority_crm_bpo_appalto_continuity",
@@ -1803,11 +2135,13 @@
         "section": "Art. 3 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_appalto_continuity",
-      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/crm_bpo_appalto_continuity per Art. 3 Parte speciale CRM/BPO page 134; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_steps_go_on_with_a_new_contractor"
+      ],
+      "remediation": "The caller states the day the seniority runs from (SeniorityFact.since)"
     },
     {
       "id": "seniority_crm_bpo_biennial",
@@ -1818,11 +2152,31 @@
         "section": "Art. 41"
       },
       "discriminant": "crm_bpo_biennial",
-      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/crm_bpo_biennial per Art. 41 page 104; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_a_step_of_the_third_level"
+      ],
+      "remediation": "Recheck the second column of art. 41 at the next renewal"
+    },
+    {
+      "id": "seniority_first_level_without_steps",
+      "institute": "seniority",
+      "variant": "first_level_without_steps",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41 c. 1"
+      },
+      "discriminant": "first_level_without_steps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_first_level_has_no_step[A1-employer0-0.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_first_level_has_no_step[CRM-A1-employer1-0.00]"
+      ],
+      "remediation": "The table stops at the 2nd level, and so do the texts of 2000, 2020 and 2021: nothing is paid at A1 and CRM-A1. The Intersind text of 9 September 1996 had 32,700 lire (16.89) at its level A, for its own firms alone. Recheck at the next renewal"
     },
     {
       "id": "seniority_general_biennial",
@@ -1833,11 +2187,15 @@
         "section": "Art. 41"
       },
       "discriminant": "general_biennial",
-      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/general_biennial per Art. 41 page 104; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_steps_in_march_2026[seven-steps-at-most]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_steps_in_march_2026[two-years-last-month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_steps_in_march_2026[two-years-this-month]"
+      ],
+      "remediation": "Recheck the table of art. 41 at the next renewal"
     },
     {
       "id": "seniority_legacy_cohort",
@@ -1848,11 +2206,30 @@
         "section": "Art. 42"
       },
       "discriminant": "legacy_cohort",
-      "rule": "ccnl/telecomunicazioni-asstel:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/legacy_cohort per Art. 42 page 105; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_steps_of_before_june_2000_keep_their_amount"
+      ],
+      "remediation": "The caller states the old steps as printed on the payslip (SeniorityFact.earned). The CCNL of 28 June 2000 has the amounts of today in lire (49,500 = 25.56 at the 5th level)"
+    },
+    {
+      "id": "seniority_promotion_keeps_steps",
+      "institute": "seniority",
+      "variant": "promotion_keeps_steps",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 41 c. 3"
+      },
+      "discriminant": "promotion_keeps_steps",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_steps_matured_before_a_promotion_keep_their_amount"
+      ],
+      "remediation": "The caller states the promotion"
     },
     {
       "id": "sickness_continuous_extra_120",
@@ -1863,13 +2240,47 @@
         "section": "Art. 36"
       },
       "discriminant": "continuous_extra_120",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness_rules",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[None-485]"
       ],
-      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
+      "remediation": "Recheck art. 36 c. 10 at the next renewal"
+    },
+    {
+      "id": "sickness_disability_66_days_out_of_comporto",
+      "institute": "sickness",
+      "variant": "disability_66_days_out_of_comporto",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36 c. 10 bis"
+      },
+      "discriminant": "disability_66_days_out_of_comporto",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Engine work: a fact on the episode for the certified illness of a worker disabled at 66% or more, whose days are out of the 365 of the kept job. SicknessEpisode.intensive_support_disability_illness is of another condition of the law (art. 3 c. 3 L. 104/1992). The clause speaks of the kept job only and moves no pay in the first 365 days."
+    },
+    {
+      "id": "sickness_fixed_term_quarter",
+      "institute": "sickness",
+      "variant": "fixed_term_quarter",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 16 c. 8"
+      },
+      "discriminant": "fixed_term_quarter",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[one-day-left]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[past-the-quarter]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[within-the-quarter]"
+      ],
+      "remediation": "The caller states the planned length of the contract (FixedTerm.planned_months); months of 30 days. DECLARED READING: art. 36 c. 10 names the permanent staff alone, and the fixed-term worker is paid while the job is kept"
     },
     {
       "id": "sickness_full_180_half_185",
@@ -1880,11 +2291,15 @@
         "section": "Art. 36"
       },
       "discriminant": "full_180_half_185",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_half_pay_after_180_days",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_no_company_pay_in_probation",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_whole_pay_after_probation"
+      ],
+      "remediation": "Recheck art. 36 c. 10 at the next renewal"
     },
     {
       "id": "sickness_lifesaving_extra_120_half",
@@ -1895,13 +2310,13 @@
         "section": "Art. 36"
       },
       "discriminant": "lifesaving_extra_120_half",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness_rules",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[certified_related_life_saving_therapy-605]"
       ],
-      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
+      "remediation": "The certificate is a fact of the caller"
     },
     {
       "id": "sickness_long_episode_60_cap_90",
@@ -1912,11 +2327,13 @@
         "section": "Art. 36"
       },
       "discriminant": "long_episode_60_cap_90",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.pay_count",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 22 p. 97 requires full pay and a pay-only exclusion for episodes longer than 15 continuous days, limited to 60 days within a shared 90-day cap with hospital and therapy days. Allocate overlap to preserve the worker's entitlement and keep the retention clock intact."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_asstel_protected_pay"
+      ],
+      "remediation": "Recheck art. 36 c. 22 at the next renewal"
     },
     {
       "id": "sickness_no_pay_during_unpaid_leave",
@@ -1927,11 +2344,28 @@
         "section": "Art. 36"
       },
       "discriminant": "no_pay_during_unpaid_leave",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "rule": "«non danno luogo ad alcun trattamento economico di malattia»",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement sickness/no_pay_during_unpaid_leave per Art. 36 page 97; collect a variant-specific test."
+      "remediation": "Art. 36 c. 17, p. 97: the caller keeps the leave and states no sickness."
+    },
+    {
+      "id": "sickness_not_in_probation",
+      "institute": "sickness",
+      "variant": "not_in_probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36 c. 10"
+      },
+      "discriminant": "not_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.after_probation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_no_company_pay_in_probation"
+      ],
+      "remediation": "The caller states the end of the probation"
     },
     {
       "id": "sickness_protected_hospital_60",
@@ -1944,11 +2378,11 @@
       "discriminant": "protected_hospital_60",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.pay_count",
       "calculation": "sickness_rules",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_asstel_protected_pay"
       ],
-      "remediation": "Count hospital and certified therapy dates toward the 60-day first allowance, illnesses over 15 consecutive days toward the separate 60-day allowance, and distinct dates toward the combined 90-day limit. Pay excluded dates at the full rate; do not change job protection. State ordinary and day-hospital stays as hospital_stays and certified therapy dates as excluded_comporto_days."
+      "remediation": "Recheck art. 36 c. 22 at the next renewal"
     },
     {
       "id": "sickness_rolling_three_years",
@@ -1959,11 +2393,14 @@
         "section": "Art. 36"
       },
       "discriminant": "rolling_three_years",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.window_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_the_days_of_the_last_three_years_count[in-the-window]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_the_days_of_the_last_three_years_count[out-of-the-window]"
+      ],
+      "remediation": "The caller states the earlier episodes"
     },
     {
       "id": "solidarity_fund_earnings_80_percent",
@@ -1974,11 +2411,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "earnings_80_percent",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«pari all’80% della retribuzione prevista dai contratti collettivi»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/earnings_80_percent per Allegato 5 page 173; collect a variant-specific test."
+      "remediation": "Allegato 5, p. 173: paid by the fund at INPS, not by the payslip."
     },
     {
       "id": "solidarity_fund_employer_additional_2_5_cig",
@@ -1989,11 +2426,11 @@
         "section": "Allegato 6"
       },
       "discriminant": "employer_additional_2_5_cig",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«misura dell’2,5%»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/employer_additional_2_5_cig per Allegato 6 page 179; collect a variant-specific test."
+      "remediation": "Allegato 6, p. 179: due when the fund pays, set by decree and charged by INPS."
     },
     {
       "id": "solidarity_fund_employer_additional_2_5_naspi",
@@ -2004,11 +2441,11 @@
         "section": "Allegato 6"
       },
       "discriminant": "employer_additional_2_5_naspi",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«misura dell’2,5%»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/employer_additional_2_5_naspi per Allegato 6 page 179; collect a variant-specific test."
+      "remediation": "Allegato 6, p. 179: due when the fund pays, set by decree and charged by INPS."
     },
     {
       "id": "solidarity_fund_employer_additional_3",
@@ -2019,11 +2456,11 @@
         "section": "Allegato 6"
       },
       "discriminant": "employer_additional_3",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«contributo addizionale a carico del datore di lavoro, nella misura del 3%»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/employer_additional_3 per Allegato 6 page 178; collect a variant-specific test."
+      "remediation": "Allegato 6, p. 178: due on lost pay when the fund pays, set by decree and charged by INPS."
     },
     {
       "id": "solidarity_fund_extraordinary_pension",
@@ -2034,11 +2471,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "extraordinary_pension",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«pari all’80% della retribuzione prevista dai contratti collettivi»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/extraordinary_pension per Allegato 5 page 173; collect a variant-specific test."
+      "remediation": "Allegato 5, p. 173: paid by the fund at INPS, not by the payslip."
     },
     {
       "id": "solidarity_fund_ordinary_0_75",
@@ -2049,11 +2486,14 @@
         "section": "Allegato 6"
       },
       "discriminant": "ordinary_0_75",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.solidarity_funds",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement solidarity_fund/ordinary_0_75 per Allegato 6 page 178; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_inside_the_cigo[2026-industria-2.98-5.97]",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_inside_the_cigo[2027-industria-5.16-10.32]"
+      ],
+      "remediation": "From February 2027, the fourth pay month after the gazette of 6 October 2026"
     },
     {
       "id": "solidarity_fund_outside_title_i_0_80",
@@ -2064,11 +2504,14 @@
         "section": "Allegato 6"
       },
       "discriminant": "outside_title_i_0_80",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.solidarity_funds",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement solidarity_fund/outside_title_i_0_80 per Allegato 6 page 177; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_outside_the_cigo[2026-8.29]",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_outside_the_cigo[2027-10.67]"
+      ],
+      "remediation": "The sector of the employer is stated by the caller (EmployerProfile.inps_sector)"
     },
     {
       "id": "solidarity_fund_termination_integration",
@@ -2079,11 +2522,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "termination_integration",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«pari all’80% della retribuzione prevista dai contratti collettivi»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/termination_integration per Allegato 5 page 172; collect a variant-specific test."
+      "remediation": "Allegato 5, p. 173: paid by the fund at INPS, not by the payslip."
     },
     {
       "id": "solidarity_fund_wage_integration",
@@ -2094,11 +2537,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "wage_integration",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "«pari all’80% della retribuzione prevista dai contratti collettivi»",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement solidarity_fund/wage_integration per Allegato 5 page 172; collect a variant-specific test."
+      "remediation": "Allegato 5, p. 173: paid by the fund at INPS, not by the payslip."
     },
     {
       "id": "sunday_holiday_festivo_50",
@@ -2111,9 +2554,11 @@
       "discriminant": "festivo_50",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday]"
+      ],
+      "remediation": "Recheck art. 28 c. 3 and art. 30 c. 12 at the next renewal"
     },
     {
       "id": "sunday_holiday_festivo_rest_15",
@@ -2126,9 +2571,12 @@
       "discriminant": "festivo_rest_15",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[sunday-with-rest]"
+      ],
+      "remediation": "Recheck art. 30 c. 12 at the next renewal"
     },
     {
       "id": "sunday_holiday_festivo_worked",
@@ -2139,11 +2587,13 @@
         "section": "Art. 28 comma 3"
       },
       "discriminant": "festivo_worked",
-      "rule": "ccnl/telecomunicazioni-asstel:sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hourly wage plus holiday premium for public-holiday hours. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday]"
+      ],
+      "remediation": "Recheck art. 28 c. 3 and art. 30 c. 12 at the next renewal"
     },
     {
       "id": "sunday_holiday_november_fourth",
@@ -2154,11 +2604,13 @@
         "section": "Art. 28 comma 7"
       },
       "discriminant": "november_fourth",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_holidays_on_a_rest_day[1-and-4-november]"
+      ],
+      "remediation": "Recheck art. 28 c. 7 at the next renewal"
     },
     {
       "id": "sunday_holiday_substitute_rest_day",
@@ -2169,11 +2621,13 @@
         "section": "Art. 29 comma 2"
       },
       "discriminant": "substitute_rest_day",
-      "rule": "ccnl/telecomunicazioni-asstel:sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Treat designated replacement rest day as holiday instead of Sunday. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_holidays_on_a_rest_day[2-june-on-the-rest-day]"
+      ],
+      "remediation": "The caller states the weekly rest day"
     },
     {
       "id": "sunday_holiday_sunday_coincidence",
@@ -2194,6 +2648,23 @@
       "remediation": "Recheck the linked tests against the cited clause when the text changes; the patron saint day is EmployerProfile.patron_saint_day, and a run without it gives a notice."
     },
     {
+      "id": "sunday_holiday_weekly_rest_day_without_rest",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest_day_without_rest",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 28 c. 1"
+      },
+      "discriminant": "weekly_rest_day_without_rest",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[rest-day-without-rest]"
+      ],
+      "remediation": "DECLARED READING: with no rest after, the hour is paid with the 50%; hours claimed as overtime take the 55% of art. 30 c. 11"
+    },
+    {
       "id": "telework_costs_employer_paid",
       "institute": "telework_costs",
       "variant": "employer_paid",
@@ -2202,11 +2673,11 @@
         "section": "Art. 22 comma 11"
       },
       "discriminant": "employer_paid",
-      "rule": "ccnl/telecomunicazioni-asstel:telework_costs",
+      "rule": "«copertura dei costi direttamente derivanti dal lavoro»",
       "calculation": "telework_costs",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement employer reimbursement of directly incurred telework costs per actual expenses. Collect a variant-specific test."
+      "remediation": "Art. 22 c. 11, p. 37: documented refund stated by the caller."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2272,11 +2743,13 @@
         "section": "Art. 3 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_appalto_dismissal_15",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/crm_bpo_appalto_dismissal_15 per Art. 3 Parte speciale CRM/BPO page 136; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_notice_on_a_change_of_contractor[dismissal]"
+      ],
+      "remediation": "The caller states the role cambio_appalto"
     },
     {
       "id": "termination_notice_crm_bpo_appalto_resignation_3",
@@ -2287,11 +2760,13 @@
         "section": "Art. 3 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_appalto_resignation_3",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/crm_bpo_appalto_resignation_3 per Art. 3 Parte speciale CRM/BPO page 136; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_notice_on_a_change_of_contractor[resignation]"
+      ],
+      "remediation": "The caller states the role cambio_appalto"
     },
     {
       "id": "termination_notice_dismissal_for_cause_exempt",
@@ -2338,11 +2813,11 @@
         "section": "Art. 35"
       },
       "discriminant": "military_call_exempt",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_notice",
+      "rule": "«non ricorre l’obbligo del preavviso»",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/military_call_exempt per Art. 35 page 94; collect a variant-specific test."
+      "remediation": "Art. 35 c. 3, p. 94: the caller states no notice event."
     },
     {
       "id": "termination_notice_probation",
@@ -2371,11 +2846,13 @@
         "section": "Art. 51"
       },
       "discriminant": "overtime_excluded",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/overtime_excluded per Art. 51 page 117; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_tfr_leaves_overtime_out"
+      ],
+      "remediation": "Recheck art. 51 at the next renewal"
     },
     {
       "id": "termination_tfr_statutory_accrual",
@@ -2386,11 +2863,13 @@
         "section": "Art. 51"
       },
       "discriminant": "statutory_accrual",
-      "rule": "ccnl/telecomunicazioni-asstel:termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/statutory_accrual per Art. 51 page 117; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_tfr_leaves_overtime_out"
+      ],
+      "remediation": "Recheck art. 51 at the next renewal"
     },
     {
       "id": "termination_tfr_violence_advance_70",
@@ -2405,7 +2884,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/violence_advance_70 per Art. 32 page 90; collect a variant-specific test."
+      "remediation": "Art. 32 c. 18, p. 90: an advance of up to 70% of the TFR without the eight years of the law. The caller states the amount (TfrAdvanceEvent); the 70% is not tested, and work_rules.tfr_advance would give the right to every worker."
     },
     {
       "id": "thirteenth_month_accrual_more_than_15_days",
@@ -2416,11 +2895,14 @@
         "section": "Art. 43"
       },
       "discriminant": "accrual_more_than_15_days",
-      "rule": "ccnl/telecomunicazioni-asstel:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/accrual_more_than_15_days per Art. 43 page 106; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_thirteenth[eleven-days-of-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_thirteenth[sixteen-days-of-june]"
+      ],
+      "remediation": "Recheck art. 42 at the next renewal"
     },
     {
       "id": "thirteenth_month_annual_full_pay",
@@ -2431,11 +2913,13 @@
         "section": "Art. 43"
       },
       "discriminant": "annual_full_pay",
-      "rule": "ccnl/telecomunicazioni-asstel:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/annual_full_pay per Art. 43 page 106; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_thirteenth[whole-year]"
+      ],
+      "remediation": "Recheck art. 42 at the next renewal"
     },
     {
       "id": "time_bank_overtime_rest_choice",
@@ -2446,11 +2930,15 @@
         "section": "Art. 30"
       },
       "discriminant": "overtime_rest_choice",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bank_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.leave_rules.banked_overtime",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Half of the premium is paid and tested. Missing: the account of the banked hours, used and paid as the conto ore of art. 26 c. 12, which needs the permits of c. 9."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_banked_hours_of_november_2024_are_paid_in_may_2026[before]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_banked_hours_of_november_2024_are_paid_in_may_2026[due]",
+        "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_the_rest_chosen_for_overtime_keeps_half_of_the_premium"
+      ],
+      "remediation": "DECLARED READING: the 18 months run from the month of the work"
     },
     {
       "id": "travel_allowance_company_daily",
@@ -2461,11 +2949,11 @@
         "section": "Art. 44"
       },
       "discriminant": "company_daily",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.capability_basis.travel_allowance",
+      "rule": "«secondo le prassi in atto a livello aziendale»",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle provision matches the cited clause in listed field, but no variant-specific collected pytest scenario proves payroll calculation; collect one."
+      "remediation": "Art. 43 c. 2, p. 107: delegated, in the data."
     },
     {
       "id": "travel_reimbursement_expenses",
@@ -2476,11 +2964,11 @@
         "section": "Art. 44"
       },
       "discriminant": "expenses",
-      "rule": "ccnl/telecomunicazioni-asstel:travel_reimbursement",
+      "rule": "«le spese effettive di viaggio»",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/expenses per Art. 44 page 107; collect a variant-specific test."
+      "remediation": "Art. 43 c. 1, p. 107: documented refund stated by the caller."
     },
     {
       "id": "union_dues_delegated",
@@ -2493,11 +2981,11 @@
       "discriminant": "delegated",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_telecom_dues"
       ],
-      "remediation": "Use the four printed minima (table b, p. 154), each less its EUR 10.33 EDR. Exclude both the bundled and separate sector elements and the function allowance. Withhold on 13 payments and skip a run without pay, without recovery."
+      "remediation": "Recheck art. 13 c. 2 at the next renewal"
     },
     {
       "id": "unpaid_absence_unjustified",
@@ -2508,11 +2996,13 @@
         "section": "Art. 32"
       },
       "discriminant": "unjustified",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_absence/unjustified per Art. 32 page 87; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_day_without_pay"
+      ],
+      "remediation": "The caller states the hours"
     },
     {
       "id": "unpaid_leave_rehabilitation",
@@ -2523,11 +3013,13 @@
         "section": "Art. 39"
       },
       "discriminant": "rehabilitation",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_leave/rehabilitation per Art. 39 page 101; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_month_of_unpaid_leave_accrues_nothing"
+      ],
+      "remediation": "The caller states that the absence is out of the seniority"
     },
     {
       "id": "unpaid_leave_serious_family_reasons",
@@ -2538,11 +3030,13 @@
         "section": "Art. 32"
       },
       "discriminant": "serious_family_reasons",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_leave/serious_family_reasons per Art. 32 page 89; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_month_of_unpaid_leave_accrues_nothing"
+      ],
+      "remediation": "The caller states that the absence is out of the seniority"
     },
     {
       "id": "unpaid_study_leave_eleven_months",
@@ -2553,11 +3047,13 @@
         "section": "Art. 34"
       },
       "discriminant": "eleven_months",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_study_leave/eleven_months per Art. 34 page 92; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_month_of_unpaid_leave_accrues_nothing"
+      ],
+      "remediation": "The caller states that the absence is out of the seniority"
     },
     {
       "id": "unpaid_study_leave_hours_160",
@@ -2568,11 +3064,13 @@
         "section": "Art. 34"
       },
       "discriminant": "hours_160",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_study_leave/160_hours per Art. 34 page 92; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_day_without_pay"
+      ],
+      "remediation": "The caller states the hours"
     },
     {
       "id": "unpaid_study_leave_no_seniority",
@@ -2583,11 +3081,13 @@
         "section": "Art. 34"
       },
       "discriminant": "no_seniority",
-      "rule": "ccnl/telecomunicazioni-asstel:unpaid_study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.absence_rules",
       "calculation": "unpaid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_study_leave/no_seniority per Art. 34 page 93; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_month_of_unpaid_leave_accrues_nothing"
+      ],
+      "remediation": "The caller states that the absence is out of the seniority"
     },
     {
       "id": "worker_category_crm_bpo_areas",
@@ -2598,11 +3098,21 @@
         "section": "Art. 4 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_areas",
-      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/crm_bpo_areas per Art. 4 Parte speciale CRM/BPO page 137; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
     },
     {
       "id": "worker_category_crm_bpo_confluence",
@@ -2613,11 +3123,21 @@
         "section": "Allegato 9"
       },
       "discriminant": "crm_bpo_confluence",
-      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/crm_bpo_confluence per Allegato 9 page 203; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-A1-1339.44-1369.56-1390.64]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B1-1489.42-1524.96-1549.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B2-1622.26-1662.62-1690.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-B3-1751.79-1796.87-1828.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C1-1888.73-1938.73-1973.73]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C2-1951.94-2004.27-2040.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C3-2195.30-2256.37-2299.12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-C4-2464.96-2533.63-2581.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_table_of_the_special_part[CRM-D1-2503.70-2572.37-2620.44]"
+      ],
+      "remediation": "DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase. Recheck at the next step of pay"
     },
     {
       "id": "worker_category_general_confluence",
@@ -2628,11 +3148,21 @@
         "section": "Allegato 9"
       },
       "discriminant": "general_confluence",
-      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/general_confluence per Allegato 9 page 203; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "worker_category_new_areas_2026",
@@ -2643,11 +3173,21 @@
         "section": "Art. 23 from 1 July 2026"
       },
       "discriminant": "new_areas_2026",
-      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Map A-D professional areas, pay bands, historical levels and categories in engine. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
     {
       "id": "worker_category_operai_impiegati_quadri",
@@ -2658,11 +3198,14 @@
         "section": "Art. 23 comma 3"
       },
       "discriminant": "operai_impiegati_quadri",
-      "rule": "ccnl/telecomunicazioni-asstel:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement category-sensitive statutory/collective pay distinctions where relevant. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "The caller states the category"
     },
     {
       "id": "working_hours_weekly_40",
@@ -2673,11 +3216,13 @@
         "section": "Art. 26 comma 1"
       },
       "discriminant": "weekly_40",
-      "rule": "ccnl/telecomunicazioni-asstel:working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.hourly_divisor",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement weekly 40-hour reference and part-time proration. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_the_pay_follows_the_hours"
+      ],
+      "remediation": "The caller states the week of a part-time worker"
     },
     {
       "id": "workplace_injury_sick_pay_schedule",

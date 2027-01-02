@@ -10,6 +10,7 @@ import pytest
 from italian_payroll_engine.absence.insured.count.rules import (
     counted_from,
     first_day_notice,
+    long_absence_notice,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
@@ -97,3 +98,35 @@ def test_the_first_day_is_a_date_not_after_the_event() -> None:
         )
     assert text.value.field == "MaternityLeaveEvent.first_day_of_leave"
     assert text.value.feature == "maternity_leave"
+
+
+def test_the_notice_names_the_longest_absence() -> None:
+    """Tessile-moda artigianato art. 65, ceramica: it does not block the payment."""
+    event = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31))
+    limited = _rules().model_copy(update={"longest_absence_after_birth": 7})
+    (issue,) = long_absence_notice(event, limited, topped_up=True)
+
+    assert issue.code == "maternity_absence_after_birth_assumed"
+    assert issue.capability == "maternity_leave"
+    assert issue.message == (
+        "the CCNL tops up the leave when the whole absence after the birth lasts 7 "
+        "months at most, and the run takes it as such: state "
+        "MaternityLeaveEvent.long_absence_after_birth"
+    )
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.cause is IssueCause.CONDITION
+    assert not issue.blocks
+
+
+def test_no_limit_or_a_stated_absence_asks_nothing() -> None:
+    """No rule, no limit, no top-up in the run, or the fact stated either way."""
+    event = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31))
+    limited = _rules().model_copy(update={"longest_absence_after_birth": 7})
+    assert long_absence_notice(event, None, topped_up=True) == ()
+    assert long_absence_notice(event, _rules(), topped_up=True) == ()
+    assert long_absence_notice(event, limited, topped_up=False) == ()
+    for stated in (True, False):
+        said = MaternityLeaveEvent(
+            date(2026, 3, 1), date(2026, 7, 31), long_absence_after_birth=stated
+        )
+        assert long_absence_notice(said, limited, topped_up=True) == ()

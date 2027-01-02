@@ -180,6 +180,35 @@ def test_maternity_withholds_the_extra_month_share_from_the_top_up() -> None:
     assert (notice.code, notice.blocks) == ("maternity_first_day_assumed", False)
 
 
+@pytest.mark.parametrize(
+    ("long_absence", "integration", "notices"),
+    [
+        (None, 12, ["maternity_absence_after_birth_assumed"]),
+        (False, 12, []),
+        (True, 0, []),
+    ],
+)
+def test_maternity_tops_up_a_short_absence_after_the_birth(
+    *, long_absence: bool | None, integration: int, notices: list[str]
+) -> None:
+    """€88 of INPS to €100, unless the absence is past the limit of the CCNL."""
+    maternity = MaternityRules(
+        integration_rate=_D(1),
+        integration_days=150,
+        longest_absence_after_birth=7,
+        provenance=_PROVENANCE,
+    )
+    event = MaternityLeaveEvent(
+        _MONDAY, _MONDAY, _BASE, long_absence_after_birth=long_absence
+    )
+    effect = _handle_maternity_leave(
+        event, _context(InsuredAbsenceRules(maternity=maternity))
+    )
+
+    assert effect.decisions[0].inputs["integration"] == _D(integration)
+    assert [issue.code for issue in effect.issues] == notices
+
+
 def test_maternity_offsets_only_the_stated_normal_pay() -> None:
     """Prior pay was €4000 over 25 days; offset only 80% of €3000/25."""
     maternity = MaternityRules(

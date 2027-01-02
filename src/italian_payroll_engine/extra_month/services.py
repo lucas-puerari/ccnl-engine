@@ -13,6 +13,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.compensation.fixed_term.rules import covers
 from italian_payroll_engine.compensation.home_work.rules import home_work_clause
@@ -43,6 +44,7 @@ from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthSchedule,
 )
 from italian_payroll_engine.extra_month.schedule.rules import check_accrual_month
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 
 if TYPE_CHECKING:
     from datetime import date
@@ -179,7 +181,13 @@ def _standalone_accrual(
         return balanced
     return with_reduced_pay(
         balanced,
-        reduced_shares(ccnl, request.events, request.level_code),
+        reduced_shares(
+            ccnl,
+            request.events,
+            request.level_code,
+            worker=worker_facts(request, load_national_holidays()),
+            recorded=request.opening_state.accrual.sickness_episodes,
+        ),
         stated | own,
         request.thirteenth_reduced_ratei or Decimal(0),
     )
