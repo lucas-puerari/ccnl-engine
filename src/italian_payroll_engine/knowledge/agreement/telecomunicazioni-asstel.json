@@ -5670,7 +5670,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "9e87f9cd056c9cc29c428c5d1c8e4aa79fbbd23a1fbf92079ba77c899a56d9c8",
+    "source_hash": "ff52f68fb63bc867ae40348720431240b69ee8aaff2d9d53ae808af4fd372526",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7235,9 +7235,10 @@
                   "section": "Art. 26 c. 9",
                   "quote": "15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica"
                 },
-                "transformation": "Eight hours yearly for a qualifying rotating roster of at least 15 weekly shifts including nights or weekend shifts. Company reductions may absorb the supplement."
+                "transformation": "Eight hours yearly for a qualifying rotating roster of at least 15 weekly shifts including nights or weekend shifts. DECLARED READING for missing facts: when 15 or more shifts are stated but the rotation is not confirmed, provisionally credit the eight hours and give a nonblocking notice. An explicit nonqualifying rotation receives no supplement. Company reductions may absorb the supplement."
               },
-              "qualifying_shifts": true
+              "qualifying_shifts": true,
+              "assume_qualifying_at_weekly_shifts": 15
             }
           ],
           "provenance": {

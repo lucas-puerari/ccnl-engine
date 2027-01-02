@@ -55,7 +55,7 @@ def _notice(code: str) -> CalculationIssue:
 def test_regular_leave_keeps_all_notices_and_accrual_inputs(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Four separate notices survive the accrual and settlement pipeline."""
+    """Five separate notices survive the accrual and settlement pipeline."""
     roles = frozenset({"bank_cashout_long_absence"})
     opening = LeaveAccount()
     terms = LeaveTerms(_RULES, "rule", "version")
@@ -78,6 +78,7 @@ def test_regular_leave_keeps_all_notices_and_accrual_inputs(
         _notice(code)
         for code in (
             "seniority_unknown",
+            "leave_qualifying_rotation_assumed",
             "sickness_unknown",
             "election_unknown",
             "hours_unknown",
@@ -92,13 +93,14 @@ def test_regular_leave_keeps_all_notices_and_accrual_inputs(
     monkeypatch.setattr(services, "accrual_facts", lambda *_: facts)
     monkeypatch.setattr(services, "accrue_month", lambda *_: opening)
     monkeypatch.setattr(services, "operaio_service_notice", lambda *_: notices[:1])
-    monkeypatch.setattr(services, "sick_month_notice", lambda *_: notices[1:2])
+    monkeypatch.setattr(services, "rotation_notice", lambda *_: notices[1:2])
+    monkeypatch.setattr(services, "sick_month_notice", lambda *_: notices[2:3])
     monkeypatch.setattr(services, "CCNLOvertimeBands", SimpleNamespace(of=bands))
     monkeypatch.setattr(services, "accrue_banked", banked)
     monkeypatch.setattr(
-        services, "accrue_reduction", lambda *_: (opening, notices[2:3])
+        services, "accrue_reduction", lambda *_: (opening, notices[3:4])
     )
-    monkeypatch.setattr(services, "hours_notice", lambda *_, **_kw: notices[3:])
+    monkeypatch.setattr(services, "hours_notice", lambda *_, **_kw: notices[4:])
     monkeypatch.setattr(services, "_paid", paid)
     change = Mock(return_value=_D(100))
 

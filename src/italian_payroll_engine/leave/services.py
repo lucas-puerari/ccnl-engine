@@ -52,7 +52,10 @@ from italian_payroll_engine.leave.flexibility.services import (
 )
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
-from italian_payroll_engine.leave.qualification.rules import operaio_service_notice
+from italian_payroll_engine.leave.qualification.rules import (
+    operaio_service_notice,
+    rotation_notice,
+)
 from italian_payroll_engine.leave.reduction.services import accrue_reduction
 from italian_payroll_engine.leave.run.models import RunLeave
 from italian_payroll_engine.leave.settlement.models import (
@@ -135,7 +138,7 @@ def run_leave(
     if ctx.run_kind is RunKind.REGULAR and rules is not None and rules.buckets:
         facts = accrual_facts(ctx, rules)
         account = accrue_month(account, rules, facts)
-        notices = operaio_service_notice(rules, facts)
+        notices = operaio_service_notice(rules, facts) + rotation_notice(rules, facts)
         if (
             rules.ferie_accrual is not None
             and rules.ferie_accrual.sickness_after_six_months is not None

@@ -23,10 +23,54 @@ if TYPE_CHECKING:
     from italian_payroll_engine.leave.accrual.models import AccrualFacts
     from italian_payroll_engine.leave.models import LeaveRules
 
-__all__ = ["OPERAIO_SERVICE", "ferie_months", "operaio_service_notice"]
+__all__ = [
+    "OPERAIO_SERVICE",
+    "ferie_months",
+    "operaio_service_notice",
+    "rotation_notice",
+]
 
 #: The ferie count in part a service as an operaio the seniority does not state.
 OPERAIO_SERVICE = "leave_operaio_service_not_stated"
+
+
+def rotation_notice(
+    rules: LeaveRules, facts: AccrualFacts
+) -> tuple[CalculationIssue, ...]:
+    """Return a nonblocking notice when shift permits use an assumed rotation.
+
+    Returns:
+        The notice when an active supplement provisionally credits the hours.
+    """
+    if facts.qualifying_shifts is not None:
+        return ()
+    for permit in rules.permits:
+        for item in permit.extra_hours:
+            if item.assume_qualifying_at_weekly_shifts is None or not item.applies(
+                facts.last_day,
+                facts.subsector,
+                None,
+                facts.weekly_shifts,
+                roles=facts.roles,
+                hired_on=facts.hired_on,
+            ):
+                continue
+            return (
+                CalculationIssue(
+                    code="leave_qualifying_rotation_assumed",
+                    message=(
+                        "shift permits provisionally count the stated rotation as "
+                        "qualifying; state Employment.qualifying_shifts to confirm "
+                        "whether its shifts include the required night or weekend work"
+                    ),
+                    status=CalculationStatus.PROVISIONAL,
+                    source=item.provenance.location,
+                    capability="leave",
+                    cause=IssueCause.CONDITION,
+                    blocks=False,
+                ),
+            )
+    return ()
 
 
 def _counted(rules: LeaveRules, months: int | None, earlier: int) -> int | None:

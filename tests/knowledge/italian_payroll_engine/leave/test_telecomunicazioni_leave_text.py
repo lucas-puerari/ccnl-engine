@@ -64,7 +64,7 @@ def test_a_month_accrues_a_twelfth_of_each_account() -> None:
 
 
 @pytest.mark.parametrize(
-    ("qualifying", "hours"), [(None, "6.00"), (False, "6.00"), (True, "6.67")]
+    ("qualifying", "hours"), [(None, "6.67"), (False, "6.00"), (True, "6.67")]
 )
 def test_fifteen_shifts_a_week_accrue_eighty_hours(
     qualifying: bool | None, hours: str
@@ -75,9 +75,23 @@ def test_fifteen_shifts_a_week_accrue_eighty_hours(
     72 / 12 = 6 hours without a qualifying roster; (72 + 8) / 12 = 6.67 with it.
     Eight hours at 1988.73 / 173 are EUR 91.96 if paid out.
     """
-    assert _accrued(weekly_shifts=15, qualifying_shifts=qualifying)["rol"] == Decimal(
-        hours
-    )
+    facts = {"weekly_shifts": 15}
+    if qualifying is not None:
+        facts["qualifying_shifts"] = qualifying
+    result = run_tlc(employment=facts)
+    (rol,) = [b for b in result.leave_balances if b.bucket.value == "rol"]
+    assert round(rol.accrued_twelfths / 12, 2) == Decimal(hours)
+    notices = [
+        i for i in result.issues if i.code == "leave_qualifying_rotation_assumed"
+    ]
+    if qualifying is None:
+        (notice,) = notices
+        assert not notice.blocks
+        assert "Employment.qualifying_shifts" in notice.message
+        assert not rol.exact
+    else:
+        assert not notices
+        assert rol.exact
 
 
 @pytest.mark.parametrize(
