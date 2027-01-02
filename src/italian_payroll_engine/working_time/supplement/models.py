@@ -295,16 +295,6 @@ class SupplementBand(BaseModel):
                 self.half_day_hours and not (self.per_shift and self.shift_divisor),
                 "has half a day of no paid day",
             ),
-            (
-                self.whole_shift_hours
-                and (not self.per_shift or self.half_day_hours is not None),
-                "has the hours of a whole turn and is not paid by the turn",
-            ),
-            (
-                self.minimum_shift_hours
-                and self.minimum_shift_hours >= (self.whole_shift_hours or 0),
-                "has a minimum turn that is not shorter than the whole one",
-            ),
             (self.added and not amount, "is added and no fixed amount"),
             (
                 self.overtime and not (self.added and self.fixed_per_hour),
@@ -315,6 +305,32 @@ class SupplementBand(BaseModel):
             if broken:
                 msg = f"supplement band {self.code} {why}"
                 raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _turn_hours(self) -> Self:
+        """Reject the hours of a turn on a band that pays no whole turn.
+
+        Returns:
+            The validated band.
+
+        Raises:
+            ValueError: When the band is not paid by the turn, or its minimum
+                turn is not shorter than the whole one.
+        """
+        whole, least = self.whole_shift_hours, self.minimum_shift_hours
+        if whole and (not self.per_shift or self.half_day_hours is not None):
+            msg = (
+                f"supplement band {self.code} has the hours of a whole turn and is "
+                "not paid by the turn"
+            )
+            raise ValueError(msg)
+        if least and least >= (whole or 0):
+            msg = (
+                f"supplement band {self.code} has a minimum turn that is not "
+                "shorter than the whole one"
+            )
+            raise ValueError(msg)
         return self
 
     @property

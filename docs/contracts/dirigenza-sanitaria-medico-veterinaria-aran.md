@@ -8,7 +8,7 @@
 | **Codice CNEL** | S225 |
 | **Ultimo rinnovo** | 27 febbraio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 103 su 117 |
+| **Clausole con risposta** | 104 su 117 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -187,10 +187,10 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     |---|---|---|
     | Welfare integrativo | Art. 57 c. 1 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Multa disciplinare | Art. 49 c. 4 | non ancora calcolata |
+    | Multa disciplinare | Art. 49 c. 4 | calcolata |
     | Sospensione disciplinare | Art. 49 cc. 5-8 | calcolata |
     | Sospensione disciplinare | Art. 51 c. 7 | non ancora calcolata |
 

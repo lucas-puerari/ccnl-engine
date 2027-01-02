@@ -21,7 +21,7 @@ I test verificano che il motore applichi le regole modellate. Non dimostrano che
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11250<!-- /trust:rules-verified --> regole pagabili verificate.
+Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11215<!-- /trust:rules-verified --> regole pagabili verificate.
 
 ## Completezza del caso { #layer-3-case-completeness }
 
