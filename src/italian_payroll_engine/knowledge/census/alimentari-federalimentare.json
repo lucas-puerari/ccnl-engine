@@ -71,11 +71,11 @@
         "section": "Art. 47"
       },
       "discriminant": "illness_suspension",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 47 p. 111: «La malattia e l’infortunio non sul lavoro, insorti durante il periodo di ferie, ne sospendono la fruizione nel caso di ricovero ospedaliero»; the days are sickness days and no longer leave, as the caller states them.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/illness_suspension with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 47 (PDF p. 111) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "annual_leave_oil_older_cohort_service",
@@ -146,11 +146,11 @@
         "section": "Art. 35"
       },
       "discriminant": "recall_travel_expenses",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 35 p. 96: «rimborsargli le spese effettivamente sostenute e documentate»; a refund of documented costs, no pay amount.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/recall_travel_expenses with article-specific conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 35 (PDF p. 96) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "annual_leave_residual_30_month_use",
@@ -161,11 +161,11 @@
         "section": "Annex 14"
       },
       "discriminant": "residual_30_month_use",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Annex 14 p. 313: «legittimamente fruiti entro il 30° mese successivo al termine dell’anno di maturazione»; a term to enjoy the leave, no payment in its place.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/residual_30_month_use per Annex 14, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Annex 14 (PDF p. 313) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "annual_leave_salesman_commission_average",
@@ -236,11 +236,11 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_recall_expenses",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 12 p. 204: «con diritto altresì al rimborso delle eventuali spese di viaggio di andata ed eventuale ritorno»; a refund of documented costs, no pay amount.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/sugar_recall_expenses per Sugar Art. 35, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 12 (PDF p. 204) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "annual_leave_sugar_sick_interrupt",
@@ -251,11 +251,11 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_sick_interrupt",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 12 p. 204: «è sospeso il periodo feriale con decorrenza dalla data della presentazione o dell’invio del certificato medico»; the days are sickness days from the certificate, as the caller states them.",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual_leave/sugar_sick_interrupt per Sugar Art. 35, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 12 (PDF p. 204) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "annual_leave_sugar_under_3_22_over_3_25",
@@ -266,11 +266,13 @@
         "section": "Sugar Art. 35"
       },
       "discriminant": "sugar_under_3_22_over_3_25",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/sugar_under_3_22_over_3_25 per Sugar Art. 35, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_ferie_and_the_paid_rests"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 12 (PDF p. 203) when the text changes"
     },
     {
       "id": "apprentice_pay_oil_levels_3_to_9_progression",
@@ -281,11 +283,15 @@
         "section": "Oil special Art. 21"
       },
       "discriminant": "oil_levels_3_to_9_progression",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#apprenticeship[subsector levels OL3-OL9]",
       "calculation": "apprentice_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_pay/oil_levels_3_to_9_progression per Oil special Art. 21, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_an_apprentice_climbs_to_level_7[first-period-ol9]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_an_apprentice_climbs_to_level_7[second-period-ol8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_an_apprentice_climbs_to_level_7[third-period-ol7]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 3 (PDF p. 246) when the text changes"
     },
     {
       "id": "apprentice_salary_first_level_internal_training",
@@ -432,11 +438,17 @@
         "section": "Oil Art. 50"
       },
       "discriminant": "oil_hour_divisor_175_day_25",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[OL1-OL10].hourly_divisor;work_rules.subsector_rules.olio_margarina.sunday_holidays",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/oil_hour_divisor_175_day_25 per Oil Art. 50, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_holiday_on_a_sunday_is_a_twenty_fifth",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[day-shift-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-operai-30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-shift-34]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[to-the-48th-hour-20]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 16 (PDF p. 276) when the text changes"
     },
     {
       "id": "base_salary_oil_iar_55_11_param138",
@@ -447,11 +459,22 @@
         "section": "Oil Art. 51"
       },
       "discriminant": "oil_iar_55_11_param138",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[OL1-OL10].fixed_allowances[code=IAR]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/oil_iar_55_11_param138 per Oil Art. 51, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL9]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 52, all. 1 (image of PDF p. 453) when the text changes"
     },
     {
       "id": "base_salary_oil_new_hire_level_10_progression",
@@ -477,11 +500,28 @@
         "section": "Annex 52, oil sector table (15 May 2024)"
       },
       "discriminant": "oil_period_table_requires_ocr",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[OL1-OL10].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the complete Annex 52 oil-sector minimum table and collect a level/period-specific test. Visually read PDF page 453: levels 1, 3, 10 = EUR 2613.35/2674.68, 2191.69/2243.12, 1203.47/1231.73 for January 2026/2027; remaining cells require independent transcription."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_month_of_2026[OL1-quadro-3442.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_month_of_2026[OL2-quadro-3230.72]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_month_of_2026[OL7-operaio-2101.13]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_increases_are_those_of_the_general_table_on_138",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL9]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_two_scales_do_not_mix[3-olio_margarina]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_two_scales_do_not_mix[OL7-carni]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 52, all. 1 (image of PDF p. 453) when the text changes. The increases of 2025, 2026 and 2027 are confirmed by readable text: those of the general table (p. 116) on parameter 138 (point 17, p. 277). The table starts on 1 September 2024: two cells of the column of 1 December 2023 do not read with certainty."
     },
     {
       "id": "base_salary_oil_quadri_extra_142_122_50",
@@ -492,11 +532,14 @@
         "section": "Oil Art. 51"
       },
       "discriminant": "oil_quadri_extra_142_122_50",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[OL1,OL2].fixed_allowances[code=IND_FUNZIONE_QUADRO]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/oil_quadri_extra_142_122_50 per Oil Art. 51, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_month_of_2026[OL1-quadro-3442.21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_month_of_2026[OL2-quadro-3230.72]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 17 (PDF p. 277) when the text changes"
     },
     {
       "id": "base_salary_sales_representatives_2026_2027",
@@ -570,11 +613,18 @@
         "section": "Sugar Art. 50"
       },
       "discriminant": "sugar_fixed_production_in_base",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.allowances_by_level[code=sugar_production_premium]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/sugar_fixed_production_in_base per Sugar Art. 50, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_premium_is_in_the_tfr_base",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-night-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-overtime]"
+      ],
+      "remediation": "Recheck the linked tests against sugar points 14 and 23 (PDF pp. 212, 227) when the text changes"
     },
     {
       "id": "base_salary_sugar_hourly_divisor_174",
@@ -585,11 +635,17 @@
         "section": "Sugar Art. 50"
       },
       "discriminant": "sugar_hourly_divisor_174",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.hourly_divisor_by_category",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/sugar_hourly_divisor_174 per Sugar Art. 50, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-night-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-overtime]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 14 (PDF p. 212) when the text changes"
     },
     {
       "id": "bilateral_funds_employer_2_50",
@@ -621,9 +677,16 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[a-day-short]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[fund]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[half-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[nine-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[short-paid]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr[short]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_an_unstated_choice_leaves_the_short_term_open",
         "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_nonadherent_employer_pays_one_edr_outside_tfr"
       ],
-      "remediation": "Pay one €20 gross E.D.R. per ordinary month without adding it to contractual TFR pay."
+      "remediation": "Pay one EUR 20 gross E.D.R. per ordinary month without adding it to contractual TFR pay, to each worker (Art. 74 bis, PDF p. 155), also to a fixed term of fewer than nine months, whom no fund covers. An employer that does not state the funds it pays leaves the run open."
     },
     {
       "id": "bilateral_funds_nonadherent_part_time_apprentice",
@@ -652,11 +715,11 @@
         "section": "Art. 63"
       },
       "discriminant": "sugar_in_kind_monetisation",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 63 p. 143: «concordare tra le Parti la monetizzazione per i lavoratori che ne fruiscono, nei limiti del valore reale rilevato in azienda»; an amount agreed in the company: the caller states it.",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm full board_lodging/sugar_in_kind_monetisation coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 63 (PDF p. 143) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "bonus_pdr_negotiated",
@@ -667,11 +730,11 @@
         "section": "Art. 55"
       },
       "discriminant": "negotiated",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 55 p. 124: «tali erogazioni hanno la caratteristica di variabilità e non determinabilità a priori»; the premium of the company agreement: the caller states it.",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/negotiated with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 55 (PDF p. 124) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "callout_sugar_80pct_travel",
@@ -716,11 +779,14 @@
         "section": "Annex 5"
       },
       "discriminant": "poultry_all_qualifications",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANEGGIO_DENARO_AVICOLI]",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash_handling/poultry_all_qualifications per Annex 5, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[clerk]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[poultry-operaio]"
+      ],
+      "remediation": "Recheck the linked tests against Annex 5 (PDF p. 297) when the text changes. Clerks of the poultry industry take the general 7%."
     },
     {
       "id": "cash_handling_salesman_6_5pct_12_months",
@@ -731,11 +797,15 @@
         "section": "Art. 6"
       },
       "discriminant": "salesman_6_5pct_12_months",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[2,3].fixed_allowances[code=MANEGGIO_DENARO_VVPP]",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash_handling/salesman_6_5pct_12_months for sales staff per Art. 6; compare bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[sales-first-category]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[sales-second-category]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[sales-thirteenth]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 6 of the sales protocol (PDF p. 168) when the text changes"
     },
     {
       "id": "cash_handling_seven_percent",
@@ -746,11 +816,16 @@
         "section": "Art. 56"
       },
       "discriminant": "seven_percent",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=MANEGGIO_DENARO]",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash_handling/seven_percent with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[clerk-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[clerk]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_cash_handling_of_a_clerk"
+      ],
+      "remediation": "Recheck the linked tests against Art. 56 (PDF p. 126) when the text changes. Its place in the 13th and the 14th is a declared reading of Art. 54."
     },
     {
       "id": "cash_handling_sugar_5pct_normal",
@@ -761,11 +836,13 @@
         "section": "Sugar Art. 56"
       },
       "discriminant": "sugar_5pct_normal",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.allowances_by_level[code=MANEGGIO_DENARO]",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash_handling/sugar_5pct_normal per Sugar Art. 56, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[sugar]"
+      ],
+      "remediation": "Recheck the linked tests against sugar points 14 and 18 (PDF pp. 212, 220) when the text changes"
     },
     {
       "id": "child_education_sugar_monthly",
@@ -791,11 +868,11 @@
         "section": "Art. 57"
       },
       "discriminant": "travel_pass",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 57 B) p. 126: «il datore di lavoro si assumerà l’onere del pagamento dell’abbonamento di tipo scolastico»; a season ticket paid by the employer, no amount printed.",
       "calculation": "child_education",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement child_education/travel_pass with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 57 B) (PDF p. 126) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "child_sickness_three_to_twelve_one_paid_day",
@@ -986,11 +1063,11 @@
         "section": "Sugar special Art. 9"
       },
       "discriminant": "sugar_four_weekly",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 3 p. 181: «possono fruire di permessi retribuiti per il tempo strettamente necessario all’espletamento del mandato con un massimo di quattro ore settimanali»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "elected_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement elected_leave/sugar_four_weekly per Sugar special Art. 9, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 3 (PDF p. 181) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "equalisation_element_no_second_level_2026",
@@ -1148,11 +1225,17 @@
         "section": "Oil Art. 54"
       },
       "discriminant": "oil_firm_size_35_50_100",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.additional_months_by_headcount",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/oil_firm_size_35_50_100 per Oil Art. 54, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_quattordicesima_follows_the_size_of_the_firm[10-731.77]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_quattordicesima_follows_the_size_of_the_firm[11-1045.41]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_quattordicesima_follows_the_size_of_the_firm[40-1045.41]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_quattordicesima_follows_the_size_of_the_firm[41-2090.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_twelfths_of_the_quattordicesima_follow_the_size"
+      ],
+      "remediation": "Recheck the linked tests against oil point 19 (PDF p. 281) when the text changes. The size is EmployerProfile.headcount, which counts every employee; the clause counts the permanent staff on 1 January, and the run says so in a notice that does not block."
     },
     {
       "id": "fourteenth_month_salesman_base_contingency_seniority",
@@ -1163,11 +1246,16 @@
         "section": "Art. 5"
       },
       "discriminant": "salesman_base_contingency_seniority",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[2,3].fixed_allowances[code=IAR].role_months_per_year",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/salesman_base_contingency_seniority for sales staff per Art. 5; compare bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_of_a_food_industry_salesman[cat-1-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_of_a_food_industry_salesman[cat-1-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_of_a_food_industry_salesman[cat-2-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/rules/test_role_months_per_year.py::test_the_fourteenth_of_a_food_industry_salesman[cat-2-travelling_salesperson]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 5 of the sales protocol (PDF p. 167) when the text changes. An individual element stated by the caller is paid in the 14th too, which the clause does not list."
     },
     {
       "id": "fourteenth_month_sugar_226_hours",
@@ -1178,11 +1266,15 @@
         "section": "Sugar Art. 54"
       },
       "discriminant": "sugar_226_hours",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.fourteenth_hours",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/sugar_226_hours per Sugar Art. 54, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_an_end_pays_the_twelfths_and_the_notice_on_the_226_hours",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_226_hours_hold_the_steps_and_the_merit_increases",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_quattordicesima_is_226_hours_of_normal_pay"
+      ],
+      "remediation": "Recheck the linked tests against sugar points 1, 2 and 16 (PDF pp. 212, 215) when the text changes. Every individual element stated by the caller is paid on the 226 hours as a merit increase, a declared reading. Limit: the top-up of an absence an insurer pays counts the quattordicesima as one month."
     },
     {
       "id": "function_allowance_quadri_100",
@@ -1397,12 +1489,15 @@
       "discriminant": "oil_20_days_substitute",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.oil_industry",
       "calculation": "higher_duties",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_oil_role_on_the_general_scale_is_refused[None]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_oil_role_on_the_general_scale_is_refused[carni]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_oil_role_on_the_general_scale_is_refused[olio_margarina]",
         "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[oil-from-day-21]",
         "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[oil-wait]"
       ],
-      "remediation": "Pay the general gap from day 21 of protected replacement, with no passage credit. Ordinary duties take day-one pay as the worker-favourable reading despite the section linking compensation to passage. Collect explicit protected replacement status when applicable."
+      "remediation": "Recheck the linked tests against oil point 7 (PDF p. 262) when the text changes. The caller states both the role oil_industry and the sub-sector olio_margarina: one without the other is refused."
     },
     {
       "id": "higher_duties_sugar_absent_teammate_wage",
@@ -1430,11 +1525,13 @@
       "discriminant": "sugar_difference",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.sugar_industry",
       "calculation": "higher_duties",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[None]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[carni]",
         "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]"
       ],
-      "remediation": "Compare actual pay without seniority and add the positive difference of both stated fixed production premiums separately. The own-level premium and eligibility for seasonal workers are not inferred."
+      "remediation": "Recheck the linked tests against sugar point 7 (PDF pp. 192-193) when the text changes. The IAR and the element of Art. 51 bis are out of the pay compared, a declared reading. The caller states both the role sugar_industry and the sub-sector saccarifero: one without the other is refused."
     },
     {
       "id": "higher_duties_sugar_turnist_week",
@@ -1465,9 +1562,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_general_food_duty_difference[day_one]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_general_food_duty_difference[replacement_split]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_general_food_duty_difference[replacement_split]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_the_difference_from_3a_to_level_2[agreement]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_the_difference_from_3a_to_level_2[art-51-bis]"
       ],
-      "remediation": "Independently verify the standard Art. 27 reading. Caller declares the general clause and protected replacement status; special subsectors are tracked separately."
+      "remediation": "Recheck the linked tests against Art. 27 (PDF p. 74) when the text changes. The IAR and the element of Art. 51 bis are out of the pay compared: a declared reading, which art. 2103 c. 7 of the civil code supports ('trattamento corrispondente all'attività svolta'). Sugar and oil have rows of their own."
     },
     {
       "id": "late_payment_interest_and_notice",
@@ -1493,11 +1592,11 @@
         "section": "Art. 46-47"
       },
       "discriminant": "negotiated",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 46-47 p. 108: «potrà essere prevista la possibilità per i lavoratori di cedere a titolo gratuito le ROL e le ferie maturate»; an option of the company agreement that moves hours, no amount.",
       "calculation": "leave_donation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave_donation/negotiated with article-specific conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 46-47 (PDF p. 108) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "legacy_allowance_sugar_1983_cohort_annual",
@@ -1672,11 +1771,15 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_group4_30_other_50",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement night_work/oil_group4_30_other_50 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-operai-30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[impiegato-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[operaio-0.30]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 9 (PDF p. 269) when the text changes"
     },
     {
       "id": "night_work_oil_group_20_to_8_vs_22_to_6",
@@ -1687,11 +1790,11 @@
         "section": "Oil Art. 30"
       },
       "discriminant": "oil_group_20_to_8_vs_22_to_6",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Oil Art. 30, H p. 266: «quello effettuato in un periodo di 9 ore da stabilirsi fra le ore 20 e le ore 8 antimeridiane»; which hours are night work: the caller states them as such, and the premiums are other rows.",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement night_work/oil_group_20_to_8_vs_22_to_6 per Oil Art. 30, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Oil Art. 30, H (PDF p. 266) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "night_work_oil_night_guards_10pct",
@@ -1717,11 +1820,14 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_night_60",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement night_work/sugar_night_60 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, f) (PDF p. 196) when the text changes. The 10% of the night-only guards, letter h), is not in the band."
     },
     {
       "id": "night_work_twenty_two_to_six",
@@ -1954,11 +2060,15 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_40_to_48_20_over_48_25_35",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/oil_40_to_48_20_over_48_25_35 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[to-the-48th-hour-20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[impiegato-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[operaio-0.30]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 9 (PDF p. 269) when the text changes"
     },
     {
       "id": "overtime_oil_discontinuous_49_to_60_10pct",
@@ -1984,11 +2094,14 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_festive_70_night_60_75",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/oil_festive_70_night_60_75 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[impiegato-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[operaio-0.30]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 9 (PDF p. 270) when the text changes"
     },
     {
       "id": "overtime_other_foods",
@@ -2094,11 +2207,19 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_40_50pct",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/sugar_40_50pct per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-night-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-shift-past-48-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, a), b), d) and g) (PDF p. 196) when the text changes. A night overtime hour inside a shift is paid the sum of a) and d), 70%, up to the 48th hour and the 60% of letter g) after it: a declared reading."
     },
     {
       "id": "overtime_sugar_discontinuous_40_20",
@@ -2139,11 +2260,17 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_divisor_174",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.hourly_divisor_by_category",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/sugar_divisor_174 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-night-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-overtime]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10 (PDF p. 197) when the text changes"
     },
     {
       "id": "overtime_sugar_flex_20pct",
@@ -2359,11 +2486,11 @@
         "section": "Sugar annex B"
       },
       "discriminant": "sugar_no_campaign_except_exam",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar annex B p. 235: «non potranno essere usufruiti nei periodi della campagna bietole»; when the permits may be taken, no amount.",
       "calculation": "paid_study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_study_leave/sugar_no_campaign_except_exam per Sugar annex B, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar annex B (PDF p. 235) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "paid_time_off_casings_50h_annual",
@@ -2494,11 +2621,13 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_76_80_from_2027",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.leave_rules.permits[bucket=rol]",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_time_off/sugar_76_80_from_2027 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_ferie_and_the_paid_rests"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, 1) (PDF p. 198) when the text changes"
     },
     {
       "id": "paid_time_off_sugar_ex_holidays_32",
@@ -2509,11 +2638,13 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_ex_holidays_32",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.leave_rules.permits[bucket=ex_festivita]",
       "calculation": "paid_time_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_time_off/sugar_ex_holidays_32 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_ferie_and_the_paid_rests"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10 (PDF p. 198) when the text changes"
     },
     {
       "id": "paid_time_off_sugar_fixed_term_365ths",
@@ -2787,11 +2918,23 @@
         "section": "Sugar Art. 55"
       },
       "discriminant": "sugar_fixed_monthly_by_level",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.allowances_by_level[code=sugar_production_premium]",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement production_bonus/sugar_fixed_monthly_by_level per Sugar Art. 55, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_a_campaign_worker_with_the_sugar_bonus_has_no_fixed_premium",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_premium_is_in_the_extra_months[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_premium_is_in_the_extra_months[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[1-61.63]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[1S-70.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[2-50.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[3-40.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[3A-44.68]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[4-36.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[5-33.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_fixed_production_premium[6-30.81]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 17, 2) (PDF p. 217) when the text changes"
     },
     {
       "id": "production_bonus_sugar_quintal_lire",
@@ -2880,11 +3023,11 @@
         "section": "Art. 4"
       },
       "discriminant": "indirect_and_post_termination",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 4 p. 167: «La provvigione è dovuta anche sugli affari conclusi prima della risoluzione o cessazione del rapporto»; when a commission is due; no rate is printed and the caller states the amount.",
       "calculation": "sales_commission",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement sales_commission/indirect_and_post_termination for sales staff per Art. 4; compare bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 4 (PDF p. 167) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "sales_commission_successful_business",
@@ -2895,11 +3038,11 @@
         "section": "Art. 4"
       },
       "discriminant": "successful_business",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 4 p. 166: «gli sarà corrisposta solo sugli affari andati a buon fine»; when a commission is due; no rate is printed and the caller states the amount.",
       "calculation": "sales_commission",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement sales_commission/successful_business for sales staff per Art. 4; compare bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 4 (PDF p. 166) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "school_transport_casings_child_under_15_fare",
@@ -2910,11 +3053,11 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_child_under_15_fare",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Casings, school costs p. 288: «Il rimborso di cui sopra avverrà a presentazione del documento di abbonamento»; a refund of documented costs, no pay amount.",
       "calculation": "school_transport",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement school_transport/casings_child_under_15_fare per Natural casings special, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Casings, school costs (PDF p. 288) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "seniority_apprentice_half",
@@ -2957,11 +3100,22 @@
         "section": "Oil Art. 53"
       },
       "discriminant": "oil_five_steps_level_specific",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.seniority_increments_by_subsector.olio_margarina",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/oil_five_steps_level_specific per Oil Art. 53, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL9]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 18 (PDF p. 280) when the text changes. After a change of level the fractions of a step are not converted."
     },
     {
       "id": "seniority_sugar_biennial_five_level_values",
@@ -3056,7 +3210,7 @@
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement shift_work/oil_day_4_night_34_continuous_46 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "remediation": "The 4% and 34% of oil point 9, 5) (PDF p. 270) are in the supplement bands. Missing: the 46% of the night shift on a continuous cycle of seven days, which needs the shift pattern as a fact, and the sum of the shift premium with the 30% of the Sunday and the 50% of the holiday."
     },
     {
       "id": "shift_work_sugar_day_10_night_30",
@@ -3067,11 +3221,15 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_day_10_night_30",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift_work/sugar_day_10_night_30 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[d-night-shift]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, d) (PDF p. 196) when the text changes"
     },
     {
       "id": "shift_work_sugar_discontinuous_10_30",
@@ -3235,11 +3393,20 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_over_6_years",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/salesman_over_6_years per Sales Art. 10, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-182-1-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-182-1-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-183-0.50-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-183-0.50-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-364-0.50-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-364-0.50-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-365-None-True-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-365-None-True-travelling_salesperson]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 10 of the sales protocol (PDF p. 171) when the text changes. A month is counted as a twelfth of 365 days, a declared reading."
     },
     {
       "id": "sickness_salesman_up_to_6_years",
@@ -3250,11 +3417,21 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_up_to_6_years",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/salesman_up_to_6_years per Sales Art. 10, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_a_month_of_sickness_past_the_fifth[sales]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-151-1-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-151-1-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-152-0.50-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-152-0.50-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-242-0.50-False-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-242-0.50-False-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-243-None-True-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-243-None-True-travelling_salesperson]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 10 of the sales protocol (PDF p. 171) when the text changes. A month is counted as a twelfth of 365 days, a declared reading."
     },
     {
       "id": "sickness_seniority_full_half_186_179",
@@ -3315,11 +3492,17 @@
         "section": "Sugar Arts. 47-48"
       },
       "discriminant": "sugar_impiegati_service_bands",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/sugar_impiegati_service_bands per Sugar Arts. 47-48, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[11y-day-244]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[11y-day-301]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[4y]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[6y-day-191]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[6y-past-8-months]"
+      ],
+      "remediation": "Recheck the linked tests against note 31 of sugar point 13 (PDF p. 209) when the text changes. 8 months are 243 days, two thirds of 365, a declared reading."
     },
     {
       "id": "sickness_sugar_operai_186_full_179_half",
@@ -3499,11 +3682,14 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_festive_50",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/oil_festive_50 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[impiegato-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[operaio-0.30]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 9, 3) (PDF p. 269) when the text changes"
     },
     {
       "id": "sunday_holiday_oil_holiday_sunday_day_pay",
@@ -3514,11 +3700,13 @@
         "section": "Oil Art. 34"
       },
       "discriminant": "oil_holiday_sunday_day_pay",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/oil_holiday_sunday_day_pay per Oil Art. 34, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_holiday_on_a_sunday_is_a_twenty_fifth"
+      ],
+      "remediation": "Recheck the linked tests against oil points 12 and 16 (PDF pp. 272, 276) when the text changes. The clause is of the day workers and of the 2x5 and 2x6 shifts; the engine pays every worker."
     },
     {
       "id": "sunday_holiday_oil_quadri_festive_1_50_1_25",
@@ -3544,11 +3732,14 @@
         "section": "Oil Art. 31"
       },
       "discriminant": "oil_sunday_30",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/oil_sunday_30 per Oil Art. 31, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[impiegato-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_rates[operaio-0.30]"
+      ],
+      "remediation": "Recheck the linked tests against oil point 9, 6) (PDF p. 270) when the text changes"
     },
     {
       "id": "sunday_holiday_patron",
@@ -3606,11 +3797,14 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_holiday_60",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/sugar_holiday_60 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, e) (PDF p. 196) when the text changes"
     },
     {
       "id": "sunday_holiday_sugar_patron_compensatory",
@@ -3621,11 +3815,11 @@
         "section": "Sugar Art. 34"
       },
       "discriminant": "sugar_patron_compensatory",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 11 p. 203: «si concorderà altra giornata compensativa ad ogni effetto da stabilirsi in periodo di non lavorazione»; another day off in place of the patron saint's day within the campaign.",
       "calculation": "sunday_holiday",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement sunday_holiday/sugar_patron_compensatory per Sugar Art. 34, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 11 (PDF p. 203) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "sunday_holiday_sugar_sunday_10",
@@ -3636,11 +3830,14 @@
         "section": "Sugar Arts. 30-32"
       },
       "discriminant": "sugar_sunday_10",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.overtime_bands;work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/sugar_sunday_10 per Sugar Arts. 30-32, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 10, l) (PDF p. 197) when the text changes"
     },
     {
       "id": "sunday_holiday_sunday_overlap_1_26",
@@ -3805,11 +4002,13 @@
         "section": "Oil Art. 72"
       },
       "discriminant": "oil_impiegati_level_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/oil_impiegati_level_service per Oil Art. 72, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_notice_table"
+      ],
+      "remediation": "Recheck the linked tests against oil point 27, I (PDF p. 286) when the text changes"
     },
     {
       "id": "termination_notice_oil_intermedi_level_service",
@@ -3820,11 +4019,13 @@
         "section": "Oil Art. 72"
       },
       "discriminant": "oil_intermedi_level_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/oil_intermedi_level_service per Oil Art. 72, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_notice_of_the_intermedi_and_operai"
+      ],
+      "remediation": "Recheck the linked tests against oil point 27, II (PDF p. 286) when the text changes"
     },
     {
       "id": "termination_notice_oil_prior_operai_half_service",
@@ -3914,11 +4115,22 @@
         "section": "Sales Art. 13"
       },
       "discriminant": "salesman_category_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.levels_by_role;work_rules.notice.bands[levels=VP1,VP2]",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/salesman_category_service per Sales Art. 13, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[second]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[avicoli-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[avicoli-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[birra_malto-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[birra_malto-travelling_salesperson]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-sales_representative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-travelling_salesperson]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 13 of the sales protocol (PDF p. 174) when the text changes. An act received on the very day of the fifth or tenth anniversary stays in the lower band: the engine reads a ceiling as included."
     },
     {
       "id": "termination_notice_salesman_no_travel",
@@ -3989,11 +4201,13 @@
         "section": "Sugar Art. 72"
       },
       "discriminant": "sugar_operai_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.notice.bands[categories=operaio]",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/sugar_operai_service per Sugar Art. 72, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_an_operaio_who_resigns_gives_half_of_the_notice"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 22, III (PDF p. 226) when the text changes"
     },
     {
       "id": "termination_notice_sugar_payment_in_lieu",
@@ -4034,11 +4248,11 @@
         "section": "Art. 73"
       },
       "discriminant": "advance_housing_health_parental",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 73 p. 153: «anticipazioni sul T.F.R. saranno concesse anche:»; the purposes of a TFR advance; the sum advanced is the caller's.",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm full termination_tfr/advance_housing_health_parental coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 73 (PDF p. 153) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "termination_tfr_annual_base_13_5",
@@ -4064,11 +4278,11 @@
         "section": "Natural casings Art. 36"
       },
       "discriminant": "casings_serious_illness_advance",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Casings, Art. 36 p. 294: «l’azienda concederà l’anticipazione del Trattamento di fine rapporto»; one more purpose of a TFR advance; the sum advanced is the caller's.",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/casings_serious_illness_advance per Natural casings Art. 36, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Casings, Art. 36 (PDF p. 294) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "termination_tfr_first_home_renovation_20m_lire",
@@ -4079,11 +4293,11 @@
         "section": "Annex 6"
       },
       "discriminant": "first_home_renovation_20m_lire",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Annex 6 p. 298: «comportino spese pari o superiori a £. 20.000.000.»; the threshold that opens a TFR advance, no amount of its own.",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/first_home_renovation_20m_lire per Annex 6, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Annex 6 (PDF p. 298) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "termination_tfr_fixed_term",
@@ -4109,11 +4323,11 @@
         "section": "Art. 45-46"
       },
       "discriminant": "maternity_advance",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 45-46 p. 107: «nei limiti ed alle condizioni di cui all’art. 73 del presente contratto, l’anticipazione del T.F.R.»; one more purpose of a TFR advance; the sum advanced is the caller's.",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/maternity_advance with article-specific conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 45-46 (PDF p. 107) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "termination_tfr_military_suspension_revaluation",
@@ -4169,11 +4383,11 @@
         "section": "Art. 48"
       },
       "discriminant": "severe_disease_advance",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 48 p. 114: «l’azienda concederà l’anticipazione del Trattamento di fine rapporto per le spese da sostenere per le patologie»; one more purpose of a TFR advance; the sum advanced is the caller's.",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/severe_disease_advance with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 48 (PDF p. 114) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "termination_tfr_sugar_advance_renovation_parental",
@@ -4411,11 +4625,11 @@
         "section": "Art. 65"
       },
       "discriminant": "negotiated_personal_tools",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 65 p. 143: «riceverà un’indennità da concordarsi direttamente fra le Parti»; no amount is printed: the caller states the one agreed.",
       "calculation": "tool_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm full tool_allowance/negotiated_personal_tools coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 65 (PDF p. 143) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "training_leave_pact_40_hours",
@@ -4441,11 +4655,11 @@
         "section": "Art. 3"
       },
       "discriminant": "skills_24_hours",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 3 p. 24: «i lavoratori ricorreranno prioritariamente ai ROL/permessi nel limite massimo di 24 ore annue»; the training uses the worker's own permits and leave; no hours are added.",
       "calculation": "training_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement priority drawdown of ROL/leave up to 24 hours annually for certified skills training, with applicable leave balances; add test."
+      "remediation": "Recheck Art. 3 (PDF p. 24) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "training_recovery_early_departure",
@@ -4501,11 +4715,11 @@
         "section": "Natural casings special"
       },
       "discriminant": "casings_kilometre_agreed",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Casings, Art. 57 p. 289: «sarà corrisposta una indennità chilometrica, da concordarsi direttamente fra le parti interessate»; no rate is printed: the caller states the one agreed.",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/casings_kilometre_agreed per Natural casings special, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Casings, Art. 57 (PDF p. 289) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_allowance_oil_pre_2009_50_35_20_pct",
@@ -4591,11 +4805,11 @@
         "section": "Oil Art. 59"
       },
       "discriminant": "oil_salesperson_documented",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Oil Art. 59 p. 284: «Lo stesso criterio si applica a tutte le altre spese autorizzate dall’azienda.»; a refund of documented costs, no pay amount.",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/oil_salesperson_documented per Oil Art. 59, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Oil Art. 59 (PDF p. 284) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_expenses_salesman_documented",
@@ -4606,11 +4820,11 @@
         "section": "Art. 7"
       },
       "discriminant": "salesman_documented",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 7 p. 169: «le spese sostenute e documentate dal viaggiatore o piazzista per vitto e alloggio [...] saranno rimborsate nei limiti della normalità»; a refund of documented costs, no pay amount.",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/salesman_documented for sales staff per Art. 7; compare bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 7 (PDF p. 169) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_expenses_salesman_rest_transfer",
@@ -4621,11 +4835,11 @@
         "section": "Art. 8"
       },
       "discriminant": "salesman_rest_transfer",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 8 p. 169: «rimanendo le spese relative al trasferimento a carico della ditta»; a cost borne by the firm and the weekly rests not enjoyed given later, no amount.",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/salesman_rest_transfer for sales staff per Art. 8; compare bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 8 (PDF p. 169) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_expenses_sugar_documented_or_daily",
@@ -4651,11 +4865,11 @@
         "section": "Sugar Art. 60"
       },
       "discriminant": "sugar_transfer_household",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 20 p. 222: «corrisposto il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari»; a refund of documented costs, no pay amount.",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/sugar_transfer_household per Sugar Art. 60, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 20 (PDF p. 222) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_pay_travel_hours_100_65",
@@ -4681,11 +4895,11 @@
         "section": "Art. 59"
       },
       "discriminant": "expenses",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 59 p. 132: «sarà rimborsato l’importo delle spese di viaggio, di vitto e di alloggio, nei limiti della normalità, liquidato in base a nota documentata»; a refund of documented costs, no pay amount.",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/expenses with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 59 (PDF p. 132) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_reimbursement_moving_expenses",
@@ -4696,11 +4910,11 @@
         "section": "Art. 60"
       },
       "discriminant": "moving_expenses",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 60 p. 133: «il rimborso delle spese di trasporto per gli effetti familiari»; a refund of costs; the indemnity of the transfer is another row.",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/moving_expenses with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 60 (PDF p. 133) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "travel_reimbursement_own_vehicle",
@@ -4711,11 +4925,11 @@
         "section": "Art. 57"
       },
       "discriminant": "own_vehicle",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 57 A) p. 126: «sarà corrisposta una indennità chilometrica, da concordarsi direttamente fra le parti interessate»; no rate is printed: the caller states the one agreed.",
       "calculation": "travel_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_reimbursement/own_vehicle with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 57 A) (PDF p. 126) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_assembly_salesman_two_paid_days",
@@ -4726,11 +4940,11 @@
         "section": "Sales Art. 20"
       },
       "discriminant": "salesman_two_paid_days",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 20 p. 177: «potranno svolgersi in due giorni nel corso dell’anno di calendario con decorrenza della retribuzione»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_assembly/salesman_two_paid_days per Sales Art. 20, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 20 (PDF p. 177) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_assembly_separated_unions_one_hour",
@@ -4741,11 +4955,11 @@
         "section": "Annex 8"
       },
       "discriminant": "separated_unions_one_hour",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Annex 8 p. 299: «nei limiti di un’ora annua per ciascuna delle Organizzazioni»; how the hours of Art. 8 are called; the letter adds none.",
       "calculation": "union_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_assembly/separated_unions_one_hour per Annex 8, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Annex 8 (PDF p. 299) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_assembly_sugar_12h_or_6h",
@@ -4756,11 +4970,11 @@
         "section": "Sugar special Art. 8"
       },
       "discriminant": "sugar_12h_or_6h",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 2 p. 179: «le assemblee retribuite sono fissate entro il limite massimo di ore 12 nell’arco di ogni anno»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_assembly/sugar_12h_or_6h per Sugar special Art. 8, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 2 (PDF p. 179) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_dues_general_and_sales",
@@ -4823,11 +5037,11 @@
         "section": "Art. 8"
       },
       "discriminant": "assembly_six_hours",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 8 p. 36: «nel limite massimo di 6 ore annue retribuite»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model paid union assembly entitlement for units of at least 10 employees, six hours per year; add test."
+      "remediation": "Recheck Art. 8 (PDF p. 36) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_leave_poultry_increment",
@@ -4838,11 +5052,11 @@
         "section": "Art. 9 - Nota a verbale"
       },
       "discriminant": "poultry_increment",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 9, nota a verbale p. 37: «il monte ore dei permessi retribuiti per le RSU [...] di mezz’ora (trenta minuti) per dipendente»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement poultry-sector half-hour increment to union leave pool; add test."
+      "remediation": "Recheck Art. 9, nota a verbale (PDF p. 37) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_leave_rsu_hour_pool",
@@ -4853,11 +5067,11 @@
         "section": "Art. 9"
       },
       "discriminant": "rsu_hour_pool",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 9 p. 37: «unità produttive da 201 a 300 dipendenti: 2 ore e mezza annue per dipendente a cui si sommano 288 ore annue fisse»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement complete headcount-tiered paid RSU leave hours including seasonal equivalents; add test."
+      "remediation": "Recheck Art. 9 (PDF p. 37) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_leave_safety_rep_40_training_10",
@@ -4868,11 +5082,11 @@
         "section": "Art. 62"
       },
       "discriminant": "safety_rep_40_training_10",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 62 p. 138: «40 ore annue di permessi retribuiti»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave/safety_rep_40_training_10 with article-specific conditions and collect a variant-specific test; reconcile existing bundle values where relevant."
+      "remediation": "Recheck Art. 62 (PDF p. 138) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_paid_leave_salesman_officers_three_quarter",
@@ -4913,11 +5127,11 @@
         "section": "Sugar special Art. 9"
       },
       "discriminant": "sugar_delegates_240_360_600",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 3 p. 180: «hanno diritto alla concessione di permessi sindacali retribuiti»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_paid_leave/sugar_delegates_240_360_600 per Sugar special Art. 9, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 3 (PDF p. 180) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_paid_leave_sugar_safety_40h_training_32h",
@@ -4928,11 +5142,11 @@
         "section": "Sugar Art. 62"
       },
       "discriminant": "sugar_safety_40h_training_32h",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 21 p. 223: «ha diritto a 40 ore annue di permessi retribuiti [...] sono fissati in 32 ore pro-capite»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_paid_leave/sugar_safety_40h_training_32h per Sugar Art. 62, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 21 (PDF p. 223) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "union_paid_leave_sugar_safety_extra_10h",
@@ -4943,11 +5157,11 @@
         "section": "Sugar Art. 62"
       },
       "discriminant": "sugar_safety_extra_10h",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 21 p. 224: «ulteriori 10 ore di formazione retribuita»; paid hours inside the monthly pay, which stays whole: a ceiling on the absences, no amount of its own.",
       "calculation": "union_paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_paid_leave/sugar_safety_extra_10h per Sugar Art. 62, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 21 (PDF p. 224) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "vehicle_damage_salesman_90pct_cap_5700",
@@ -4958,11 +5172,11 @@
         "section": "Sales Art. 14"
       },
       "discriminant": "salesman_90pct_cap_5700",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 14 p. 174: «saranno sostenute dalle aziende nella misura del 90% e comunque con un massimale di euro 5.700,00»; the firm's share of a repair bill, no pay item.",
       "calculation": "vehicle_damage",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement vehicle_damage/salesman_90pct_cap_5700 per Sales Art. 14, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 14 (PDF p. 174) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "wage_advance_cigs",
@@ -4973,11 +5187,11 @@
         "section": "Art. 36-38"
       },
       "discriminant": "cigs",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 36-38 p. 97: «sarà anticipata dall’azienda qualora la prevista autorizzazione non pervenga in tempo utile»; when the CIG indemnity is paid, not how much.",
       "calculation": "wage_advance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement wage_advance/cigs with article-specific conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 36-38 (PDF p. 97) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "wage_guarantee_oil_sector_table_requires_ocr",
@@ -4988,11 +5202,22 @@
         "section": "Annex 52, oil sector table (15 May 2024)"
       },
       "discriminant": "oil_sector_table_requires_ocr",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#levels[OL1-OL10].fixed_allowances[code=MANCATA_CONTRATTAZIONE]",
       "calculation": "wage_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Annex 52 oil-sector missing-second-level-bargaining schedule and collect a level/year-specific test. Visually read PDF page 455: January 2027 levels 1, 3, 10 = EUR 70.76, 59.35, 32.61; remaining cells require independent transcription."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_printed_amounts[OL9]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 52, all. 3 (image of PDF p. 455) when the text changes"
     },
     {
       "id": "wage_supplement_sugar_seasonal_cig_half_wage",
@@ -5018,11 +5243,11 @@
         "section": "Art. 36-38"
       },
       "discriminant": "recovery_60_days",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 37 p. 97: «È ammesso il recupero a regime normale delle ore di lavoro perdute»; the hours lost are worked later at the normal pay, with no premium and no amount.",
       "calculation": "work_interruption",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement work_interruption/recovery_60_days with article-specific conditions and collect a variant-specific test."
+      "remediation": "Recheck Art. 37 (PDF p. 97) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "work_interruption_under_over_50_minutes",
@@ -5110,11 +5335,11 @@
         "section": "Sales Art. 10"
       },
       "discriminant": "salesman_death_38000_disability_48000",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sales Art. 10 p. 172: «euro 45.000,00 per invalidità permanente totale, elevata ad euro 48.000,00»; a capital guaranteed by insurance policies (p. 171), no pay.",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement workplace_injury/salesman_death_38000_disability_48000 per Sales Art. 10, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sales Art. 10 (PDF p. 172) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "workplace_injury_salesman_sick_pay",
@@ -5140,11 +5365,11 @@
         "section": "Sugar norm 27"
       },
       "discriminant": "sugar_insurance_5_6_annualities",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar point 27 p. 231: «l’azienda dovrà provvedere a sue spese all’assicurazione dei propri impiegati di fabbrica»; a policy bought by the firm: the insurer pays the capital.",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement workplace_injury/sugar_insurance_5_6_annualities per Sugar norm 27, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Recheck Sugar point 27 (PDF p. 231) when the text changes: a printed amount would make it pay."
     },
     {
       "id": "workplace_injury_sugar_operai_100pct",
@@ -5170,11 +5395,14 @@
         "section": "Sugar norm 26"
       },
       "discriminant": "sugar_genoa_milan_rome",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.allowances_by_level[code=MAGGIORAZIONE_ZONA_OPERAI,MAGGIORAZIONE_ZONA_IMPIEGATI]",
       "calculation": "zone_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement zone_allowance/sugar_genoa_milan_rome per Sugar norm 26, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_zone_increase_of_the_sugar_industry[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_zone_increase_of_the_sugar_industry[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 26 (PDF pp. 230-231) when the text changes. The caller states the municipality by the role sugar_zone_genova_milano_roma."
     },
     {
       "id": "zone_allowance_sugar_operai_2pct_impiegati_3pct",
@@ -5185,11 +5413,14 @@
         "section": "Sugar norm 26"
       },
       "discriminant": "sugar_operai_2pct_impiegati_3pct",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.allowances_by_level[code=MAGGIORAZIONE_ZONA_OPERAI,MAGGIORAZIONE_ZONA_IMPIEGATI]",
       "calculation": "zone_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement zone_allowance/sugar_operai_2pct_impiegati_3pct per Sugar norm 26, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_zone_increase_of_the_sugar_industry[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_zone_increase_of_the_sugar_industry[operaio]"
+      ],
+      "remediation": "Recheck the linked tests against sugar point 26 (PDF pp. 230-231) when the text changes. The caller states the municipality by the role sugar_zone_genova_milano_roma."
     }
   ]
 }

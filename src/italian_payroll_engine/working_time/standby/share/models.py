@@ -16,6 +16,9 @@ class StandbyHourShares(BaseModel):
     feriale e al 10 % se festivo", "per ogni ora di reperibilità [...] da
     calcolarsi sullo stipendio spettante".
 
+    The same shares price a call (``StandbyRules.call_shares``), in normal hours
+    for each.
+
     Attributes:
         workday: Share for an hour on a working day.
         holiday: Share for an hour on a holiday.

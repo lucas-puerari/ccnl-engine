@@ -145,6 +145,11 @@ def test_meal_refund_without_a_clause(agreement: str | None) -> None:
             False,
             "the CCNL of the run has no travel allowance amounts: state daily_amount",
         ),
+        (
+            "afam-aran",
+            False,
+            "the CCNL of the run has no travel allowance amounts: state daily_amount",
+        ),
         (_FIAVET, True, "the CCNL has no special mission allowance"),
     ],
 )

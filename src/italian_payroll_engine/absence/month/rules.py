@@ -276,9 +276,12 @@ def outside_tfr(terms: HourlyTerms) -> Decimal:
     """Return the part of :func:`whole_month_pay` that is not in the TFR base.
 
     Returns:
-        The allowances it holds with ``Allowance.tfr_relevant`` false.
+        The allowances it holds with ``Allowance.tfr_relevant`` false and the
+        seniority a closed list leaves out.
     """
-    return money(sum((v for a, v in _lost(terms) if not a.tfr_relevant), _ZERO))
+    chain = terms.pay_chain
+    steps = _ZERO if chain is None else chain.seniority * chain.seniority_outside_tfr
+    return money(sum((v for a, v in _lost(terms) if not a.tfr_relevant), steps))
 
 
 def month_pay(terms: HourlyTerms) -> Decimal:

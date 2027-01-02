@@ -286,6 +286,11 @@ class CcnlTravelAllowance(BaseModel):
         """Whether the CCNL pays the transfers and nothing for a trasferta."""
         return not self._daily_kinds and self.travel_hours_share is None
 
+    @property
+    def refunds_alone(self) -> bool:
+        """Whether the CCNL repays documented expenses and sets no amount."""
+        return self.transfers_alone and bool(self.documented_refunds)
+
     @model_validator(mode="after")
     def _bands_or_quotas(self) -> Self:
         """Allow documented reimbursements without a flat travel allowance.

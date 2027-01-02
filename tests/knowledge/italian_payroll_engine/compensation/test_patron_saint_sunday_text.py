@@ -14,8 +14,8 @@ impiegato, over the divisor of the clause:
 - Edilizia cooperative, level 4: (1,553.74 + 521.70 + 10.33) / 25 = 83.43.
 - Terziario Confesercenti, level V: 1,658.01 / 26 = 63.77.
 - DMO, level II: (1,701.04 + 532.54) / 26 = 85.91.
-- Alimentari Federalimentare art. 34, level 3: (1,566.16 + 522.32 + 10.33 +
-  85.41) / 26 = 84.01.
+- Alimentari Federalimentare art. 34, level 3: (1,566.16 + 522.32 + 10.33) /
+  26 = 80.72; the IAR of 85.41 is out (art. 51 lett. D).
 - Alimentari PMI art. 31, level 4: (1,746.87 + 525.02 + 10.33) / 26 = 87.78.
 - Alimentaristi cooperative, level 4: (1,445.65 + 519.99 + 10.33 + 78.84) /
   26 = 79.03.
@@ -77,7 +77,7 @@ _QUOTAS = {
     "edilizia-cooperative-ancpl": ("4", "83.43"),
     "terziario-confesercenti": ("V", "63.77"),
     "dmo-federdistribuzione": ("II", "85.91"),
-    "alimentari-federalimentare": ("3", "84.01"),
+    "alimentari-federalimentare": ("3", "80.72"),
     "alimentari-pmi-unionalimentari": ("4", "87.78"),
     "alimentaristi-cooperative-e016": ("4", "79.03"),
     "chimica-farmaceutica-federchimica": ("D2", "92.47"),

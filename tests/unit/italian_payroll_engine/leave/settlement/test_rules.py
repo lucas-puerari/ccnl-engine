@@ -118,3 +118,21 @@ def test_vertical_ferie_full_time_basis_only_prices_residual_days(
         Decimal(26),
         Decimal(expected),
     )
+
+
+def test_a_permit_in_days_with_its_own_divisor() -> None:
+    """Servizi ambientali: ferie by 22 on five days a week, permits by 26."""
+    basis = LeaveTermination(
+        ferie_divisor=Decimal(22), permit_day_divisor=Decimal(26), permits_hourly=True
+    )
+    rules = _rules(basis=basis)
+    terms = _terms(rules)
+    assert quota_of(LeaveBucket.GIORNATE_PERMESSO, rules, terms) == (
+        Decimal(26),
+        Decimal(1730),
+    )
+    assert quota_of(LeaveBucket.FERIE, rules, terms) == (
+        Decimal(22),
+        Decimal(1730 + 2 * 22),
+    )
+    assert quota_of(_BANK, rules, terms) == (Decimal(173), Decimal(1730))

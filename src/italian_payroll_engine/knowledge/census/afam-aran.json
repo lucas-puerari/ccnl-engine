@@ -62,11 +62,16 @@
         "section": "Art. 9 cc. 1, 13 (pp. 8-9)"
       },
       "discriminant": "cashout_at_termination",
-      "rule": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 9(1),(13) pp. 8-9: ordinary pay without overtime or attendance items. No divisor found; confirm eligibility and a sourced gross day value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[refused]",
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[service-needs]",
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_leave_not_taken_for_service_needs_is_paid[unknown]"
+      ],
+      "remediation": "2005 art. 9(1), (13) pp. 8-9: the leave left is paid on the normal pay when the employer states it was not taken for service needs (EmploymentPeriod.leave_cashout_eligible). DECLARED READING: a day is a thirtieth of the month, as no AFAM text gives a divisor."
     },
     {
       "id": "annual_leave_five_day_teaching_26_28",
@@ -180,11 +185,13 @@
         "section": "Art. 10(6) (PDF p. 7)"
       },
       "discriminant": "teaching_probation_cashout",
-      "rule": "la retribuzione corrispondente alle giornate di ferie maturate e non godute.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2010 Art. 10(6) p. 7: pay unused accrued days, but no daily value is stated. One approved EUR 100 day is EUR 100; do not borrow the CIA divisor."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_teacher_leaving_in_the_probation_is_paid_the_leave"
+      ],
+      "remediation": "2010 art. 10(6) p. 7: the accrued days are due to the teacher who leaves in the probation; the employer states EmploymentPeriod.leave_cashout_eligible. Same by-30 day as art. 9(13) of 2005, a declared reading."
     },
     {
       "id": "ata_allowance_afam",
@@ -419,9 +426,11 @@
       "discriminant": "former_grade_restoration",
       "rule": "il trattamento giuridico ed economico che gli sarebbe spettato in caso di permanenza nella qualifica stessa.",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2005 Art. 45(2) p. 32: get the approved restored grade and continuous band. Whether 2024 Art. 166 displaces this legacy return remains unresolved."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_role_differences_text.py::test_restored_grade_takes_the_band_of_the_whole_service"
+      ],
+      "remediation": "2005 art. 45(2) p. 32: state the grade the worker returned to and the seniority of the whole service; the engine pays its table band. The Ministry decides the return; 2024 art. 166 p. 197 does not name art. 45 among the articles it repeals."
     },
     {
       "id": "base_salary_overseas_iis_offset",
@@ -557,7 +566,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_afam_teacher_fine_text.py::test_four_hours_of_teacher_pay_caps_the_fine"
       ],
-      "remediation": "Art. 101(3) 2018 p. 128 and CCNL AFAM 4 August 2010 art. 12 p. 8: 324 annual teaching hours; EUR 2845.25 / 27 * 4 = 421.52 cap. No general hourly divisor is inferred."
+      "remediation": "2024 art. 154(3) p. 185 keeps the cap of art. 101(3) 2018 p. 128 word for word; CCNL AFAM 4 August 2010 art. 12 p. 8: 324 annual teaching hours; EUR 2845.25 / 27 * 4 = 421.52 cap. No general hourly divisor is inferred."
     },
     {
       "id": "disciplinary_fine_technical_administrative_four_hours",
@@ -587,9 +596,11 @@
       "discriminant": "paid_hold_final_sanction",
       "rule": "privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 26(2) p. 40: include hold days in the final sanction. A prior-month gross recovery is still needed; do not deduct those dates again this month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_role_differences_text.py::test_final_sanction_recovers_the_hold_day_paid_in_february"
+      ],
+      "remediation": "Art. 26(2) p. 40: the days of the paid hold count in the sanction. Recover the pay of an earlier month once (ArrearsEvent.recover_overpayment) and post the other days as the absence of this month."
     },
     {
       "id": "disciplinary_suspension_paid_hold_same_month_sanction",
@@ -829,11 +840,13 @@
         "section": "Art. 14(3) (PDF p. 25)"
       },
       "discriminant": "remote_excluded",
-      "rule": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.agile_claim_exclusions",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 14(3) p. 25: no overtime, travel, hardship or risk pay on agile days. A dated work-mode guard is not available; normal salary stays due."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_the_common_clause_holds_in_the_other_sections[afam-aran]"
+      ],
+      "remediation": "Art. 14(3) p. 25: overtime, trips, hardship and risk work dated on a formally agile day (PeriodFacts.agile_work_days) are refused before they are paid; normal salary stays due."
     },
     {
       "id": "paid_leave_safety_delegate",
@@ -992,12 +1005,14 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[OPERATORE-False-15.24]",
         "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-False-27.55]",
         "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-True-25.23]",
-        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[RICERCATORE-False-21.68]"
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[OPERATORE-False-15.24]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[RICERCATORE-False-21.68]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_counts_the_thirteenth_settled_with_the_last_pay[DOCENTE_PRIMA_FASCIA-33.86]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_counts_the_thirteenth_settled_with_the_last_pay[OPERATORE-19.05]"
       ],
-      "remediation": "Each party pays 1% on tabellare by band (including conglobated IIS), thirteenth and professional pay. RPR is read as the research counterpart of RPD. CIA and other unnamed accessories are not in the cash contribution base; the statutory TFR base and notional fund allocation are separate."
+      "remediation": "Each party pays 1% on tabellare by band (including conglobated IIS), thirteenth and professional pay. RPR is read as the research counterpart of RPD. CIA and other unnamed accessories are not in the cash contribution base; the statutory TFR base and notional fund allocation are separate. The thirteenth settled with the last pay counts too; absences take their share off the named pay."
     },
     {
       "id": "pension_fund_espero_joining_fee",
@@ -1010,11 +1025,64 @@
       "discriminant": "paper enrolment",
       "calculation": "pension_fund",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/parameters/employer_funds/0/enrolment_fee",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_espero.py::test_paper_enrolment_costs_the_worker_the_joining_fee[afam-aran]",
         "tests/unit/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[afam-aran]"
       ],
       "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
+    },
+    {
+      "id": "pension_fund_espero_member_election",
+      "institute": "pension_fund",
+      "variant": "espero_member_election",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 14(3) (PDF p. 9)"
+      },
+      "discriminant": "espero_member_election",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].cash_suspension",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[member-election]"
+      ],
+      "remediation": "Use the confirmed collection status; an effective election pauses both shares without moving TFR. Restore the elected rate when collections resume."
+    },
+    {
+      "id": "pension_fund_espero_paid_absence_carry",
+      "institute": "pension_fund",
+      "variant": "espero_paid_absence_carry",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 11(3) (PDF p. 7)"
+      },
+      "discriminant": "espero_paid_absence_carry",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].paid_absence_carry",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[illness-carried]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[illness-same-pay]"
+      ],
+      "remediation": "Enter the two regular shares of the month before the paid sickness, injury or maternity (PensionFundEnrolment.paid_absence_cash_shares). Without them the shares stay on the full named pay of the month, which is the same amount unless the pay changed since the month before."
+    },
+    {
+      "id": "pension_fund_espero_unpaid_suspension",
+      "institute": "pension_fund",
+      "variant": "espero_unpaid_suspension",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 13(3) (PDF p. 8)"
+      },
+      "discriminant": "espero_unpaid_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].cash_suspension",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[unpaid-suspension]"
+      ],
+      "remediation": "Keep membership and report the unpaid dates plus effective cash suspension; residual earnings do not restart either share."
     },
     {
       "id": "personal_allowance_former_ep2_13_months",
@@ -1225,9 +1293,11 @@
       "discriminant": "acting_admin_director",
       "rule": "percepirà la differenza tra la propria indennità di amministrazione e quella del direttore amministrativo.",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm that the successor appointment regime preserves this differential and price like-for-like monthly allowances; EUR 250 less EUR 200 would yield EUR 50."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_role_differences_text.py::test_role_difference_stated_by_the_employer[acting-director]"
+      ],
+      "remediation": "2005 art. 40(2) p. 29: the deputy is paid the difference between the two allowances, stated by the employer as an individual element for the time of the substitution. DECLARED READING: the clause is in force, as 2024 art. 166 p. 197 repeals only c. 1 of art. 40, and the difference is taken on the position pay that replaced the allowance (2024 art. 159(6) pp. 192-193)."
     },
     {
       "id": "role_allowance_afam_admin",
@@ -1259,9 +1329,11 @@
       "discriminant": "teacher_director",
       "rule": "continua a percepire l’indennità di funzione",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The function differential of Art. 21 is the individual figure of the teacher: the employer states it as an individual element."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_role_differences_text.py::test_role_difference_stated_by_the_employer[teacher-director]"
+      ],
+      "remediation": "2005 art. 21(5) p. 20: the function allowance already given under the school agreements of 1995 and 1999 continues; its amount is a fact of the teacher, stated as an individual element."
     },
     {
       "id": "role_allowance_teacher_director_fixed",
@@ -1274,11 +1346,11 @@
       "discriminant": "teacher_director",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
       "calculation": "role_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
       ],
-      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80. Table and art. 33 read on the page images, GU pp. 30 and 80."
     },
     {
       "id": "role_allowance_teacher_director_isia",
@@ -1291,11 +1363,11 @@
       "discriminant": "teacher_director_isia",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
       "calculation": "role_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
       ],
-      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80. Table and art. 33 read on the page images, GU pp. 30 and 80."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1400,9 +1472,14 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[DOCENTE_PRIMA_FASCIA-teacher_director-days4-2716.45]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-accompagnatore-days0-2187.06]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-accompagnatore-days2-1959.58]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-tecnico_laboratorio-days1-2187.06]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_protected_accessory_text.py::test_role_allowances_in_ordinary_illness[FUNZIONARIO-tecnico_laboratorio-days3-1959.58]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[270-100]"
       ],
-      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years."
+      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years. The accessories of technical and administrative staff return after day ten only in illnesses under fifteen working days; the teacher-director allowance follows the salary after day ten (1999 CCNI art. 33 c. 6)."
     },
     {
       "id": "sickness_serious_pathology_full_pay",
@@ -1502,11 +1579,12 @@
       "discriminant": "teacher_probation_exit",
       "rule": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
       "calculation": "termination",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice",
+        "tests/knowledge/italian_payroll_engine/leave/test_afam_cashout_text.py::test_teacher_leaving_in_the_probation_is_paid_the_leave"
       ],
-      "remediation": "2010 Art. 10(4),(6) p. 7: final salary, thirteenth and waived notice tested; unused leave still needs a sourced gross daily value."
+      "remediation": "2010 art. 10(4), (6) p. 7: salary to the last day, thirteenth and accrued leave are paid, no notice is due."
     },
     {
       "id": "termination_tfr_afam",

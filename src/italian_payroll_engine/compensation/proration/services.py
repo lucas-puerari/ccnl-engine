@@ -105,6 +105,8 @@ if TYPE_CHECKING:
 __all__ = ["run_proration"]
 
 _ZERO = Decimal(0)
+_HALF = Decimal("0.5")
+_MIDDLE = 15
 
 
 def _hourly_basis(
@@ -204,6 +206,20 @@ def _exit_rule(
     if clause is None or until is None:
         return ()
     return ((f"{name}:work_rules.probation_exit", clause.provenance),)
+
+
+def _clause_quota(
+    prorated: MonthProration | None, clause: ProbationExitPay | None, until: date | None
+) -> MonthProration | None:
+    """Return the quota of a probation clause that pays shares of the month.
+
+    Returns:
+        The half of the month to the 15th and the whole of it to its end;
+        ``prorated`` under any other clause.
+    """
+    if prorated is None or until is None or clause is None or not clause.month_shares:
+        return prorated
+    return prorated.paying(_HALF if until.day == _MIDDLE else Decimal(1))
 
 
 def _whole_month(span: tuple[date, date]) -> bool:
@@ -410,6 +426,7 @@ def _daily_basis(
         half_month=half_month,
         probation=until is not None,
     )
+    prorated = _clause_quota(prorated, exit_pay, until)
     if notice is not None and prorated is not None:
         assumed = clause_pay_end(present(exit_pay), span[1])
         alternative, _ = _month_quota(
@@ -421,12 +438,18 @@ def _daily_basis(
             half_month=half_month,
             probation=True,
         )
-        other = present(alternative)
+        other = present(_clause_quota(alternative, exit_pay, assumed))
         if (
             prorated.full
             or other.units * prorated.divisor == prorated.units * other.divisor
         ):
             notice = None
+    codes = () if exit_pay is None or until is None else exit_pay.employed_days_only
+    employed = None
+    if codes:
+        employed, _ = _month_quota(
+            request, ccnl, rules, name, span, half_month=half_month, probation=False
+        )
     return RunProration(
         span=span,
         proration=prorated,
@@ -434,4 +457,6 @@ def _daily_basis(
         source=source,
         paid_until=until,
         notice=notice,
+        employed=employed,
+        employed_codes=codes,
     )

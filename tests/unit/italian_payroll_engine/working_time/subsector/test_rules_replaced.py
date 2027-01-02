@@ -28,6 +28,11 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.short.models import (
+    ShortDeductionBand,
+    ShortSicknessDeductions,
+)
 from italian_payroll_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionPay,
@@ -132,6 +137,34 @@ def test_the_clauses_of_the_sub_sector_replace_those_of_the_ccnl() -> None:
     assert (mill.standby_rules, mill.crew_cover) == (standby, crew)
     assert shop.injury_rules_by_category == {_OPERAIO: other}
     assert (shop.standby_rules, shop.crew_cover) == (general, None)
+
+
+def test_the_short_sickness_deductions_of_one_sub_sector() -> None:
+    """Servizi ambientali, Appendix B: the other sickness rules stay."""
+    sick = SicknessRules(
+        carenza_integration_rate=Decimal(1), full_pay_integration_rate=Decimal(1)
+    )
+    own = ShortSicknessDeductions(
+        max_days=6,
+        bands=(ShortDeductionBand(from_event=1, amount=Decimal(45)),),
+        provenance=_CLAUSE,
+    )
+    sectors = {
+        "old": SubsectorRules(short_absence_deductions=own),
+        "new": SubsectorRules(),
+    }
+    work = CCNLWorkRules(sickness_rules=sick, subsector_rules=sectors)
+    none = CCNLWorkRules(subsector_rules=sectors)
+
+    old, new = _in(work, "old").work_rules, _in(work, "new").work_rules
+    bare = _in(none, "old").work_rules
+    assert old is not None
+    assert new is not None
+    assert bare is not None
+    assert old.sickness_rules == sick.model_copy(
+        update={"short_absence_deductions": own}
+    )
+    assert (new.sickness_rules, bare.sickness_rules) == (sick, None)
 
 
 def test_the_fines_of_one_sub_sector() -> None:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.compensation.fourteenth.models import months_for
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.working_time.subsector.accrual.rules import (
     hourly_leave,
@@ -14,9 +15,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.compensation.models import CCNLParameters, Level
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 
-__all__ = ["own_levels", "own_parameters", "own_work_rules"]
+__all__ = ["own_levels", "own_months", "own_parameters", "own_work_rules"]
 
 # Those a CCNL that is not of the dirigenti covers.
 _COVERED = (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)
@@ -61,18 +63,34 @@ def _own_divisor(
     return first if same else None
 
 
+def own_months(rules: SubsectorRules, headcount: int | None) -> TimeSeries | None:
+    """Return the monthly payments the sub-sector sets for the employer.
+
+    Returns:
+        Those of its size, else those of every size; ``None`` to keep the
+        CCNL's.
+    """
+    sized = months_for(rules.additional_months_by_headcount, headcount)
+    return rules.additional_months if sized is None else sized
+
+
 def own_parameters(
-    parameters: CCNLParameters, rules: SubsectorRules, category: WorkerCategory | None
+    parameters: CCNLParameters,
+    rules: SubsectorRules,
+    category: WorkerCategory | None,
+    headcount: int | None = None,
 ) -> dict[str, object]:
     """Return the CCNL parameters the sub-sector sets in their place.
 
     Returns:
-        The hourly divisor of ``category``, the extra months and their month
+        The hourly divisor of ``category``, the extra months (those of a firm of
+        ``headcount`` employees, when they depend on it), their hours and month
         rule, the gratifica feriale and the ratei by the hour, those set alone.
     """
     own = {
         "hourly_divisor": _own_divisor(rules, category),
-        "additional_months": rules.additional_months,
+        "additional_months": own_months(rules, headcount),
+        "fourteenth_hours": rules.fourteenth_hours,
         "accrual_rule": rules.accrual_rule,
         "holiday_bonus": rules.holiday_bonus,
         "home_work": rules.home_work,
@@ -111,6 +129,20 @@ def _own_insured(rules: SubsectorRules) -> dict[str, object]:
     return own
 
 
+def _own_sickness(work: CCNLWorkRules, rules: SubsectorRules) -> SicknessRules | None:
+    """Return the sickness rules the sub-sector sets.
+
+    Returns:
+        Its own rules, or those of the CCNL with the short-absence deductions
+        of the sub-sector alone; ``None`` when it sets neither.
+    """
+    short = rules.short_absence_deductions
+    sick = rules.sickness_rules or work.sickness_rules
+    if short is None or sick is None:
+        return rules.sickness_rules
+    return sick.model_copy(update={"short_absence_deductions": short})
+
+
 def own_work_rules(
     work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
 ) -> CCNLWorkRules:
@@ -130,7 +162,7 @@ def own_work_rules(
         leave = leave.model_copy(update={"flexibility": flex})
     leave = hourly_leave(leave, rules.accrual_by_hour)
     own = {
-        "sickness_rules": rules.sickness_rules,
+        "sickness_rules": _own_sickness(work, rules),
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
         "apprentice_sickness_rules_by_category": (
             rules.apprentice_sickness_rules_by_category or None

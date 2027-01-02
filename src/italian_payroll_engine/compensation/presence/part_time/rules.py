@@ -13,6 +13,22 @@ if TYPE_CHECKING:
 _ONE = Decimal(1)
 
 
+def week_share(request: PeriodCalculationRequest) -> Decimal:
+    """Return the share of the full-time week the roster works, in days.
+
+    Art. 18 normally spreads the week over six days unless another full-time
+    week is stated.
+
+    Returns:
+        One without a roster of the week.
+    """
+    pattern = request.work_pattern
+    if pattern is None or pattern.weekday_hours is None:
+        return _ONE
+    full_days = request.full_time_week_days or 6
+    return min(_ONE, Decimal(sum(map(bool, pattern.weekday_hours))) / full_days)
+
+
 def presence_shares(
     enabled: bool, request: PeriodCalculationRequest
 ) -> tuple[Decimal, Decimal]:
@@ -20,8 +36,7 @@ def presence_shares(
 
     Without a roster assume the short hours are horizontal. A roster may
     reduce both the working days of the week and the active months of the
-    year. Art. 18 normally spreads the week over six days unless another
-    full-time week is stated.
+    year.
 
     Returns:
         The annual day share and the average hours share of an attended day.
@@ -33,12 +48,6 @@ def presence_shares(
     pattern = request.work_pattern
     if pattern is None:
         return _ONE, hours
-    scheduled = pattern.weekday_hours
-    full_days = request.full_time_week_days or 6
-    week_share = (
-        _ONE
-        if scheduled is None
-        else min(_ONE, Decimal(sum(map(bool, scheduled))) / full_days)
-    )
+    week = week_share(request)
     year_share = _ONE if pattern.months is None else Decimal(len(pattern.months)) / 12
-    return week_share * year_share, min(_ONE, hours / week_share)
+    return week * year_share, min(_ONE, hours / week)

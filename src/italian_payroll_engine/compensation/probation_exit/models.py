@@ -17,7 +17,9 @@ class ProbationExitPay(BaseModel):
     mese in corso, a seconda che la risoluzione avvenga entro la prima o la
     seconda quindicina del mese stesso", whichever party ends it.  Logistica
     art. 5 cc. 5-6 owes it "all'impiegato" alone, for a dismissal past the
-    first month, the second for the quadri and level 1.
+    first month, the second for the quadri and level 1.  Servizi ambientali
+    art. 5 c. 11: "la retribuzione globale per metà o per intero", a share of
+    the month and not the days to its half.
 
     Attributes:
         longest_months: Months of the longest probation of the CCNL: an exit
@@ -29,6 +31,11 @@ class ProbationExitPay(BaseModel):
         maximum_provenance: Source of role-specific maximum periods, if separate.
         dismissal_only: Whether only a dismissal owes it.
         whole_month: Whether an exit in either half pays through month end.
+        month_shares: Whether the clause pays the half or the whole of the
+            monthly pay itself, whatever the days since the hire, and not the
+            days to the half or to the end of the month.
+        employed_days_only: Codes of the allowances outside the pay the clause
+            names: they are due for the days employed alone.
         categories: The worker categories it is for; empty for every one.
         roles: Roles (``Employment.roles``) it is for beside the categories
             (Chimica art. 2: "Gruppi 1), 2) e 3)", the last the qualifiche
@@ -52,6 +59,8 @@ class ProbationExitPay(BaseModel):
     maximum_provenance: RuleProvenance | None = None
     dismissal_only: bool = False
     whole_month: bool = False
+    month_shares: bool = False
+    employed_days_only: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
     apprentices: bool = True

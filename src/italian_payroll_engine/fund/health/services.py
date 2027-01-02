@@ -34,7 +34,10 @@ from italian_payroll_engine.fund.health.alternative.rules import (
     paid_codes,
     unstated,
 )
-from italian_payroll_engine.fund.health.coverage.rules import covers_worker
+from italian_payroll_engine.fund.health.coverage.rules import (
+    covers_worker,
+    owes_element_alone,
+)
 from italian_payroll_engine.fund.health.default.policies import (
     CAPABILITY,
     FACT,
@@ -179,7 +182,8 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     if fund.regular_only and ctx.run_kind is not RunKind.REGULAR:
         return False
     level, day = ctx.contract.level.code, ctx.contract.tctx.competence
-    if not covers_worker(fund, ctx.request, ctx.worker_category, level, day):
+    worker = (fund, ctx.request, ctx.worker_category, level, day)
+    if not covers_worker(*worker) and not owes_element_alone(*worker):
         return False
     extra = ctx.run_kind in _EXTRA_KINDS
     share = yearly_share(fund, ctx)

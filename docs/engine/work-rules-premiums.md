@@ -78,4 +78,6 @@ L'art. 2120 c. 2 c.c. include nel TFR le somme non occasionali salvo diversa pre
 | `excluded` | escluso |
 | `if_regular` | incluso se abituale, quando il CCNL tace |
 
+`ordinary_hours`, se presente, separa la paga ordinaria dell'ora dalla maggiorazione: Sanità privata AIOP/ARIS (artt. 22, 31 e 73) include l'ora dell'art. 58 delle supplementari part time e delle festività senza riposo ed esclude il 15%. Se l'evento paga la sola maggiorazione (ora spostata o accantonata in banca ore), nulla entra nella base.
+
 Indica l'abitualità con `NightShiftEvent.regular`, `HolidayWorkEvent.regular`, `ShiftWorkEvent.regular` o `OvertimeEvent.non_occasional`. Il turno è abituale salvo `regular=False`; gli altri eventi senza indicazione restano esclusi e danno l'avviso `supplement_regularity_unstated` con l'importo escluso. Se la regola CCNL non è stata letta, esclude e avvisa `supplement_tfr_not_read`. Nessuno dei due avvisi blocca il cedolino. Chi matura TFS nella PA non matura TFR e non riceve questi avvisi.
