@@ -38,11 +38,11 @@ Il motore non sa quanta malattia c'è stata prima del giorno indicato (se non lo
 
 Un cedolino di malattia si blocca quando valgono tutte queste condizioni:
 
-- il CCNL conta la malattia degli anni precedenti;
-- hai importato un rapporto già iniziato senza questa data;
-- quei giorni mancanti possono far superare una soglia.
+- l'elenco non è completo dall'inizio della finestra di conteggio, o del rapporto se successivo;
+- il CCNL conta quei giorni (anni precedenti, o dal 1 gennaio);
+- i giorni mancanti possono cambiare il trattamento.
 
-Con Federmeccanica succede sempre se il rapporto è iniziato oltre circa sei mesi prima di quel 1 gennaio. Il blocco è `missing_fact sickness_known_from`, il problema `sickness_history_unknown`.
+Con Federmeccanica, senza questa data, succede sempre se il rapporto è iniziato oltre circa sei mesi prima di quel 1 gennaio. Il blocco è `missing_fact sickness_known_from`, il problema `sickness_history_unknown`.
 
 Prima di calcolare, i piani annuali confrontano tutta la sequenza dei pagamenti con i mesi di competenza già chiusi. Non puoi riprendere da un mese precedente, anche se il pagamento è ancora dovuto. Vedi [Ordine dei pagamenti annuali](integration.md#annual-payment-order).
 
@@ -116,7 +116,7 @@ taken_over = engine.import_opening_balances(OpeningBalances(
 ))
 ```
 
-L'esempio completo è in `docs/examples/takeover/example.py`. Salva lo stato importato in JSON, lo rilegge senza modifiche e riprende da aprile. La quattordicesima paga quattro ratei: quello importato e quelli da aprile a giugno.
+L'esempio completo è in `docs/examples/takeover/example.py`: salva lo stato importato in JSON, lo rilegge senza modifiche e riprende da aprile. La quattordicesima paga quattro ratei: quello importato e quelli da aprile a giugno.
 
 ```python
 --8<-- "docs/examples/takeover/example.py"
