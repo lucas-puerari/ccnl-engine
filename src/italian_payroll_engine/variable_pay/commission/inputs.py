@@ -46,6 +46,10 @@ class CommissionFacts:
             the share of a substitute from outside.
         notice_average: Average of the last three years, or of the shorter
             service: the indemnity in place of the notice (art. 2121 c.c.).
+            Where the CCNL has the clause ``notice_variable_average`` (Sanità
+            privata art. 72) any worker may have one, a twelfth of the yearly
+            awards and a month of the daily allowances of a continuous kind:
+            stating it alone does not make the worker one paid by commission.
         half_year_average: Average of the last calendar half-year: the hour
             and the premium of the overtime (art. 152) and of the
             supplementary work (art. 96), the premium of the night (art. 154).

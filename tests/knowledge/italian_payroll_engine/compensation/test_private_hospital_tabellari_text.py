@@ -12,13 +12,14 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
-from italian_payroll_engine import PayrollRun
+from italian_payroll_engine import PayrollEngine, PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
+from tests.unit.italian_payroll_engine.builders import year_plan
 
 _CCNL = "sanita-privata-aiop-aris"
 _TABLE = (
@@ -126,3 +127,13 @@ def test_frozen_ria_is_the_held_amount_not_a_new_increment() -> None:
     )
     assert without.period_gross == Decimal("1506.44")
     assert with_ria.period_gross == Decimal("1606.44")
+
+
+def test_the_thirteenth_is_paid_on_16_december() -> None:
+    """Art. 66 pp. 95-96: "da corrispondersi alla data del 16 dicembre"."""
+    plan = year_plan(2026, _CCNL, "D")
+    payments = {
+        str(p.run_id): p.payment_date
+        for p in PayrollEngine.bundled().plan_payments(plan)
+    }
+    assert payments["2026-12-thirteenth"] == date(2026, 12, 16)

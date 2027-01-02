@@ -6,12 +6,13 @@ or on a Sunday of art. 30 the monthly pay covers the hours, without it the
 hours are due apart and the run reports them.
 
 Radiation risk (art. 61 a): 1,239.50 / 12 = 103.29 a month to the role
-radiation_risk, out of the tredicesima (art. 66), in the TFR (art. 73).
-On-call (art. 60): a 12-hour turn of 21.69 enters the TFR base.
+radiation_risk, out of the tredicesima (art. 66).  On-call (art. 60): 21.69
+for a 12-hour turn.  The closed list of art. 73 names neither: both are out
+of the TFR base and lower the quota by the 0.5% due on the gross only.
 
-TFR of a month: round(G / 13.5) - round(G * 0.5%) on its gross G:
-1953.87 -> 144.73 - 9.77 = 134.96; + 21.69 on-call = 1975.56 -> 146.34 -
-9.88 = 136.46; + 103.29 radiation = 2057.16 -> 152.38 - 10.29 = 142.09.
+TFR of a month: round(base / 13.5) - round(gross * 0.5%), base 1953.87:
+144.73 - 9.77 = 134.96; gross 1975.56 with on-call, 144.73 - 9.88 = 134.85;
+gross 2057.16 with radiation, 144.73 - 10.29 = 134.44.
 """
 
 from datetime import date
@@ -153,8 +154,8 @@ def test_radiation_risk_stays_out_of_the_tredicesima() -> None:
     assert with_role.period_gross - without.period_gross == Decimal("103.29")
 
 
-def test_radiation_and_on_call_enter_the_tfr() -> None:
-    """134.96 plain, 136.46 with a 12-hour on-call turn, 142.09 with radiation."""
+def test_radiation_and_on_call_stay_out_of_the_tfr() -> None:
+    """144.73 less 9.77 plain, 9.88 with an on-call turn, 10.29 with radiation."""
     turn = StandbyEvent(date(2026, 7, 2), StandbyKind.HOURS, Decimal(12))
 
     plain = _run(7)
@@ -168,6 +169,6 @@ def test_radiation_and_on_call_enter_the_tfr() -> None:
     ]
     assert [r.progressives.tfr_accrued for r in (plain, on_call, radiation)] == [
         Decimal("134.96"),
-        Decimal("136.46"),
-        Decimal("142.09"),
+        Decimal("134.85"),
+        Decimal("134.44"),
     ]

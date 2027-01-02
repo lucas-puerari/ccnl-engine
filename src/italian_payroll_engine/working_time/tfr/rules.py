@@ -21,17 +21,20 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.event.facade import OvertimeEvent, ShiftWorkEvent
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.models import CCNL
     from italian_payroll_engine.event.facade import HolidayWorkEvent, NightShiftEvent
+    from italian_payroll_engine.working_time.tfr.models import SupplementTfrRule
 
 __all__ = [
     "SUPPLEMENT_REGULARITY_UNSTATED",
     "SUPPLEMENT_TFR_NOT_READ",
     "TfrShare",
+    "ordinary_pay",
     "tfr_notices",
     "tfr_share",
 ]
@@ -153,8 +156,45 @@ def _classified_share(
     return TfrShare(included=amount) if regular else TfrShare()
 
 
+def ordinary_pay(paid: OvertimeEvent) -> Decimal:
+    """Return what the hours of ``paid`` earn without their premium.
+
+    Args:
+        paid: The event with its rate and multiplier.
+
+    Returns:
+        The hours at the plain rate; zero when the event pays the premium alone,
+        for hours moved or put in the bank.
+    """
+    rate, multiplier = paid.hourly_rate, paid.multiplier
+    if rate is None or multiplier is None or multiplier < 1:
+        return _ZERO
+    return money(paid.hours * rate)
+
+
+def _in_two_parts(
+    rule: SupplementTfrRule | None, event: _PaidEvent, amount: Decimal, hour: Decimal
+) -> TfrShare | None:
+    """Classify the ordinary hour and its premium apart, when the CCNL does.
+
+    Returns:
+        The two shares summed; ``None`` for the overtime, and for a CCNL or an
+        event without an ordinary part of its own.
+    """
+    beyond = isinstance(event, OvertimeEvent) and event.kind not in _WITHIN_NORMAL_HOURS
+    if rule is None or rule.ordinary_hours is None or beyond or not hour:
+        return None
+    return _classified_share(event, hour, rule.ordinary_hours) + _classified_share(
+        event, amount - hour, rule.premiums
+    )
+
+
 def tfr_share(
-    ccnl: CCNL | None, event: _PaidEvent, amount: Decimal, own: SupplementTfr | None
+    ccnl: CCNL | None,
+    event: _PaidEvent,
+    amount: Decimal,
+    own: SupplementTfr | None,
+    hour: Decimal = _ZERO,
 ) -> TfrShare:
     """Return the place of ``amount`` in the TFR base.
 
@@ -163,6 +203,7 @@ def tfr_share(
         event: The event ``amount`` pays.
         amount: Its pay, the hours paid apart included.
         own: The value of the band that sets it, when it has one.
+        hour: The part of ``amount`` that is the ordinary pay of its hours.
 
     Returns:
         The amount in the base, or left out and why; nothing when the CCNL
@@ -172,6 +213,9 @@ def tfr_share(
     if _plain_deferred_supplementary(ccnl, event):
         return TfrShare(included=amount)
     rule = None if rules is None else rules.supplement_tfr
+    parts = None if own is not None else _in_two_parts(rule, event, amount, hour)
+    if parts is not None:
+        return parts
     found = own
     if found is None and rule is not None:
         beyond = (

@@ -65,7 +65,13 @@ from italian_payroll_engine.seniority.maturation.rules import with_legacy_cycle
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant import rules as sickness_variant
-from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.subsector.rules import (
+    check_level,
+    with_subsector,
+)
+from italian_payroll_engine.working_time.subsector.validators import (
+    check_section_role,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL, TaxSector
@@ -163,6 +169,26 @@ def _with_entry_comporto(
     return ccnl
 
 
+def _with_sector(ccnl: CCNL, request: PeriodCalculationRequest) -> tuple[CCNL, bool]:
+    """Return the CCNL with the rules of the sub-sector of the employer.
+
+    Returns:
+        The CCNL, and whether its sub-sector has to be stated.
+    """
+    employer = request.employer
+    duties = bool(request.higher_duties)
+    check_section_role(ccnl, employer.subsector, request.roles, higher_duties=duties)
+    for duty in request.higher_duties:
+        check_level(ccnl, employer.subsector, duty.level_code)
+    return with_subsector(
+        ccnl,
+        employer.subsector,
+        _category(ccnl, request),
+        level_code=request.level_code,
+        headcount=employer.headcount.value,
+    )
+
+
 def load_contract(
     request: PeriodCalculationRequest, repo: KnowledgeRepository
 ) -> RunContract:
@@ -186,12 +212,7 @@ def load_contract(
         ),
         request.employer.sickness_window_counting,
     )
-    ccnl, subsector_unknown = with_subsector(
-        ccnl,
-        request.employer.subsector,
-        _category(ccnl, request),
-        level_code=request.level_code,
-    )
+    ccnl, subsector_unknown = _with_sector(ccnl, request)
     ccnl = sickness_variant.with_sickness_variant(
         with_role_hours(ccnl, request, _category(ccnl, request)),
         _category(ccnl, request),

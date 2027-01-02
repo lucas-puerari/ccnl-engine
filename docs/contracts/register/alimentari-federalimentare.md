@@ -10,7 +10,7 @@
 | **Lavoratori** | 210.296 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 65 su 330 |
+| **Clausole con risposta** | 154 su 330 |
 
 [← Scheda del contratto](../alimentari-federalimentare.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 290 verified / 11 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 274 verified / 237 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -266,6 +266,16 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `OL1` | Olio e margarina, livello 1 (parametro 217) | € 2,674.68 | 2027-01-01 |
+| `OL2` | Olio e margarina, livello 2 (parametro 202) | € 2,490.42 | 2027-01-01 |
+| `OL3` | Olio e margarina, livello 3 (parametro 182) | € 2,243.12 | 2027-01-01 |
+| `OL4` | Olio e margarina, livello 4 (parametro 161) | € 1,981.34 | 2027-01-01 |
+| `OL5` | Olio e margarina, livello 5 (parametro 147) | € 1,811.90 | 2027-01-01 |
+| `OL6` | Olio e margarina, livello 6 (parametro 136) | € 1,673.87 | 2027-01-01 |
+| `OL7` | Olio e margarina, livello 7 (parametro 124) | € 1,527.76 | 2027-01-01 |
+| `OL8` | Olio e margarina, livello 8 (parametro 117) | € 1,442.16 | 2027-01-01 |
+| `OL9` | Olio e margarina, livello 9 (parametro 110) | € 1,355.76 | 2027-01-01 |
+| `OL10` | Olio e margarina, livello 10 (parametro 100) | € 1,231.73 | 2027-01-01 |
 | `1S` | 1S level — senior managers and executives (under L. 190/1985 for workers classified as Quadri) | € 2,836.32 | 2027-01-01 |
 | `1` | 1st level — managers with significant managerial and directional responsibilities | € 2,466.34 | 2027-01-01 |
 | `2` | 2nd level — intermediate managers and workers with coordination responsibilities | € 2,034.77 | 2027-01-01 |
@@ -298,7 +308,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     IAR tranche September 2027: EUR 11 on parameter 137, reparametrised; the per-level amounts are the column 'Nuovo I.A.R. dal 1/09/2027' printed in Art. 51 lett. D (from 73.73 at level 6 to 169.57 at level 1S).
     
-    CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The oleario-margariniero categories 1-10 and the viaggiatori o piazzisti tables are outside the 8 modelled levels. So is the element of Art. 51 bis of the sector olio e margarina, which has a table of its own (47.17 EUR at category 1 to 21.74 at category 10 from 1 January 2023).
+    CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The I and II category of the viaggiatori o piazzisti are levels 2 and 3, with the roles sales_representative or travelling_salesperson.
     
     FUNCTION ALLOWANCE 1S: EUR 100 a month for the Quadri (Art. 23, L. 190/1985), modelled as an allowance with role 'quadro' (Employment.roles=quadro) (review of 2026-10-30).
     
@@ -310,7 +320,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 21 B-C, PDF pp. 56-58): modelled in dual_apprenticeship (school hours unpaid, 20% of T.E.M. and I.A.R. for the training at the employer, the table percentages at the conventional level 3A for the first level, one or two levels below the destination for the third). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution. The first school year of qualifica and diploma, which the table leaves out, is refused.
     
-    HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità, and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins.
+    HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità, owed to each worker (art. 74 bis), so also to a fixed term of fewer than nine months, whom no fund covers, and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins.
     
     FASA FAMILY MEMBERS (art. 74 quater): each fiscally dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notice of 2026 opens it to the spouse or cohabitant not fiscally dependent too (the children must be dependent) and collects EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows.
     
@@ -319,6 +329,10 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     ORDINARY HOURS PREMIUMS (Art. 31): the Saturday or sixth-day work of birra e malto (50%) and avicoli (65%) is paid on HolidayWorkEvent of kind saturday_sixth_day; the 5% of the two day shifts of the alimenti zootecnici on three continuous alternating shifts (terza nota a verbale, p. 86) on ShiftWorkEvent of kind day.
     
     Sugar-industry supplementary rule 25 (PDF p. 230): the once-only award at 25 uninterrupted years, one normal month for the impiegati and 200 normal hours over 174 (punto 14, PDF p. 212) for the operai, and the ratei of 7 and 8 hours a whole year when the employment ends before by death or permanent incapacity (EmploymentPeriod.permanent_incapacity), are modelled for the sugar branch. The uninterrupted company or group service, with the conventional seniority of a direct sugar-sector transfer the dichiarazione aggiuntiva extends to the award, is EmploymentPeriod.uninterrupted_service_started_on.
+    
+    OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. The quattordicesima is 35% in a firm of up to 10 employees, 50% from 11 to 40 and whole above, by EmployerProfile.headcount, with a notice: the clause counts the permanent staff on 1 January. The role oil_industry is refused without the sub-sector, and the higher duties without the role. Not modelled: the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector. The operatori di vendita of the sector (levels OL4 and OL6) take the sickness of the sales protocol, which the oil rules do not replace, and the notice of the oil table; the 6.5% for their cash handling is not loaded.
+    
+    SUGAR (sub-sector saccarifero, with the role sugar_industry for the higher duties; the role is refused without the sub-sector, and the higher duties without the role): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. The quattordicesima is 226 hours of normal pay (minimo, merit, steps and contingenza), the fixed premium and the IAR one month; the top-up of an absence an insurer pays counts it as one month. Not modelled: the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers.
     
     SENIORITY: five biennial increments (Art. 53); the per-level amounts of the table 'Importi singolo scatto dal 1/8/1998' are consolidated and not recalculated, in force for the whole ruleset. Apprentices accrue none; on confirmation half the apprenticeship counts (Art. 21).
     

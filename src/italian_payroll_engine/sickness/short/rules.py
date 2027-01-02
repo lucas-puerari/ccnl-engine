@@ -10,7 +10,7 @@ default, and a short event of the run has a notice that does not block it.
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -26,7 +26,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.pay.handlers import EpisodePay
-    from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
+    from italian_payroll_engine.sickness.short.models import (
+        ShortSicknessAllowance,
+        ShortSicknessDeductions,
+    )
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
@@ -40,8 +43,50 @@ __all__ = [
 _ZERO = Decimal(0)
 
 
+def _exempt(episode: SicknessEpisode) -> bool:
+    return bool(
+        episode.short_absence_exempt
+        or episode.hospital_stays
+        or episode.serious_illness
+    )
+
+
 def _event(spec: ShortSicknessDeductions, episode: SicknessEpisode) -> bool:
-    return episode.relapse_of is None and episode.days <= spec.max_days
+    return (
+        episode.relapse_of is None
+        and episode.days <= spec.max_days
+        and not _exempt(episode)
+    )
+
+
+def _rank_past(
+    spec: ShortSicknessDeductions,
+    allowance: ShortSicknessAllowance,
+    episode: SicknessEpisode,
+    episodes: Iterable[SicknessEpisode],
+) -> tuple[int, int]:
+    """Return the rank of ``episode`` among the deducted events of its year.
+
+    A relapse adds its days to the event it continues.  Of an episode begun in
+    the year before, the days of this year count and the event does not.
+
+    Returns:
+        One plus the deducted events before it, zero while the allowance is
+        not used up, and the days of absence of the year before it.
+    """
+    start = episode.started_on
+    first, eve = date(start.year, 1, 1), start - timedelta(days=1)
+    events = days = deducted = 0
+    for e in sorted(episodes, key=lambda e: e.started_on):
+        span = e.within(first, eve)
+        if span is None or _exempt(e):
+            continue
+        past = events >= allowance.events or days > allowance.days
+        deducted += past and e.started_on >= first and _event(spec, e)
+        events += e.relapse_of is None and e.started_on >= first
+        days += (span[1] - span[0]).days + 1
+    past = events >= allowance.events or days > allowance.days
+    return (deducted + 1 if past else 0), days
 
 
 def short_rank(
@@ -53,8 +98,11 @@ def short_rank(
 
     Returns:
         One plus the short events of ``episodes`` that start earlier in the
-        calendar year of the episode, and their sick days.
+        calendar year of the episode, and their sick days; the rank among the
+        deducted events alone when the CCNL leaves some sickness free.
     """
+    if spec.allowance is not None:
+        return _rank_past(spec, spec.allowance, episode, episodes)
     year, start = episode.started_on.year, episode.started_on
     earlier = [
         e
@@ -176,10 +224,10 @@ def short_notice(
         code="short_sickness_deductions_unstated",
         capability="sickness",
         message=(
-            "the CCNL deducts 35 or 45 EUR on the short sickness events from "
-            "the sixth of the year, and counts their days twice from the "
-            "twelfth, only in a company whose yearly absence rate reached "
-            "4.7%: not applied; state EmployerProfile.options"
+            f"the CCNL deducts {spec.bands[0].amount} or {spec.bands[-1].amount} "
+            "EUR on the repeated short sickness events of a year, only in a "
+            "company whose yearly absence rate reached 4.7%: not applied; state "
+            "EmployerProfile.options"
             f"[{SHORT_SICKNESS!r}]"
         ),
         status=CalculationStatus.PROVISIONAL,

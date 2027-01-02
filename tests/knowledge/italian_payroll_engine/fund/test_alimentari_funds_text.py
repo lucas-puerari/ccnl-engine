@@ -37,6 +37,7 @@ from italian_payroll_engine.employment.apprentice.inputs import (
     DualHours,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.employment.inputs import Permanent
 from italian_payroll_engine.inputs import (
     ContributionHistory,
@@ -143,9 +144,10 @@ def test_the_fasa_contributions(on: date, employer: Decimal, employee: Decimal) 
 
 def _january(
     *,
-    contract: Apprentice | Permanent = _PERMANENT,
+    contract: Apprentice | Permanent | FixedTerm = _PERMANENT,
+    ends: date | None = None,
     hours: int = 40,
-    funds: frozenset[str] = frozenset(),
+    funds: frozenset[str] | None = frozenset(),
     pension: PensionFundEnrolment | NoPensionFund = _NO_PENSION,
     first_insured: date = date(2026, 1, 1),
     level: str = "3",
@@ -160,7 +162,7 @@ def _january(
                 level_code=level,
                 contract_type=contract,
                 contribution_history=ContributionHistory(first_insured),
-                employment_period=EmploymentPeriod(hired),
+                employment_period=EmploymentPeriod(hired, ends),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=pension,
                 tfr_treasury_fund=False,
@@ -264,3 +266,48 @@ def test_pre_1993_member_can_transfer_part_or_all_tfr(
         for line in result.ledger_entries
         if line.account is AccountKind.PENSION_FUND_TFR
     ] == [Decimal(fund_tfr)]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("ends", "hours", "funds", "expected"),
+    [
+        (date(2026, 6, 30), 40, frozenset(), {"fasa_element": "20"}),
+        (date(2026, 6, 30), 20, frozenset(), {"fasa_element": "10.00"}),
+        (date(2026, 9, 29), 40, frozenset(), {"fasa_element": "20"}),
+        (date(2026, 9, 30), 40, frozenset(), {"fasa_element": "20"}),
+        (date(2026, 6, 30), 40, _ALL_FUNDS, {}),
+        (
+            date(2026, 9, 30),
+            40,
+            _ALL_FUNDS,
+            {"fasa_er": "16", "fasa_solidarity": "1.60"},
+        ),
+    ],
+    ids=["short", "half-time", "a-day-short", "nine-months", "short-paid", "fund"],
+)
+def test_a_short_fixed_term_of_a_nonadherent_firm_has_the_edr(
+    ends: date, hours: int, funds: frozenset[str], expected: dict[str, str]
+) -> None:
+    """Art. 74 bis, p. 155: the 20 euro go "a ciascun lavoratore".
+
+    FASA covers the fixed terms of nine months or more (art. 74 quater, p. 157):
+    a firm that pays the funds owes nothing for a shorter one, a firm that does
+    not owes the 20 euro, 10 to a half time (p. 156).
+    """
+    result = _january(contract=FixedTerm(), ends=ends, hours=hours, funds=funds)
+    found = {
+        i.item_id.replace("_2026-01-regular", ""): i.amount
+        for i in result.pay_items
+        if i.item_id.startswith(("fasa", "cassa_", "rischio", "bilateralita"))
+    }
+    assert found == {code: Decimal(amount) for code, amount in expected.items()}
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_an_unstated_choice_leaves_the_short_term_open() -> None:
+    """Nothing is posted until the employer says whether it pays the funds."""
+    result = _january(contract=FixedTerm(), ends=date(2026, 6, 30), funds=None)
+    assert not any(i.item_id.startswith("fasa") for i in result.pay_items)
+    (issue,) = [i for i in result.issues if i.code == "contractual_funds_unknown"]
+    assert issue.fact == "contractual_funds"

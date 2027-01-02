@@ -69,3 +69,15 @@ def test_unstated_sector_uses_its_default_monthly_payments() -> None:
     assert subsector_months(configured, "other") is configured
     absent = ccnl.model_copy(update={"work_rules": None})
     assert subsector_months(absent, None) is absent
+
+
+def test_the_size_of_the_employer_sets_the_payments_of_its_subsector() -> None:
+    """Alimentari, olio e margarina, point 19 (p. 281): 35%, 50% and a whole one."""
+    ccnl = load_ccnl("alimentari-federalimentare")
+
+    def months(headcount: int | None, subsector: str | None = "olio_margarina") -> str:
+        own = subsector_months(ccnl, subsector, headcount)
+        return str(own.parameters.additional_months.value_at(_JUNE))
+
+    assert [months(n) for n in (10, 11, 40, 41)] == ["13.35", "13.5", "13.5", "14"]
+    assert months(None) == months(5, "carni") == months(5, None) == "14"

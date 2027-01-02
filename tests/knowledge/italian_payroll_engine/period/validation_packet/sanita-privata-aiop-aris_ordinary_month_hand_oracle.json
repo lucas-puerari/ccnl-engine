@@ -1,0 +1,104 @@
+{
+  "_description": "Sanità privata AIOP/ARIS, position C, March 2026: gross and complete employer cost from a hand calculation, not an external payslip.",
+  "artifact": {
+    "id": "sanita-privata-aiop-aris/c-2026-03-hand-worksheet",
+    "kind": "hand_oracle",
+    "sha256": "1d44d9f79ea2b7aa0f2f0f767b32136d1d98809647628f4d7574b4ded248a455"
+  },
+  "provenance": {
+    "source": "March 2026 worksheet for position C: CCNL of 8 October 2020, Table 1 pp. 103-104, art. 51 p. 72, art. 65 pp. 95-96, art. 66 p. 96, art. 73 p. 99; INPS Circular 117/2022 annex 1 p. 1 and Circular 5/2025 par. 2.1; TUIR arts. 11, 13 and 51; Civil Code art. 2120, L. 297/1982 art. 3.",
+    "obtained_on": "2027-01-02",
+    "independence": "Worked out from the cited texts and committed before the engine computed this worker; not taken from engine output or an external provider. Employee contributions 176.01, tax 74.02 and net 1553.58 of the worksheet also equal the engine's. The worksheet stipulates no special roles; the generic replay does not carry that fact and checks amounts only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The digest pins the source-linked March 2026 position C case and its worksheet."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "sanita-privata-aiop-aris",
+    "level_code": "C",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 36,
+    "full_time_weekly_hours": 36,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "gross",
+      "value": "1803.61",
+      "perimeter": "Position C, monthly column of Table 1; no step or allowance, and the incentive premium is paid in July.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "552.26",
+      "perimeter": "Employer INPS 543.24, 30.113333% on 1804, plus 9.02 INAIL at a synthetic 5 per mille on 1803.61.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "tfr",
+      "value": "124.58",
+      "perimeter": "1803.61 / 13.5 = 133.60, less 1804 x 0.5% = 9.02.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "employer_cost",
+      "value": "2480.45",
+      "perimeter": "March gross 1803.61 + employer INPS 543.24 + synthetic INAIL 9.02 + TFR 124.58. No bilateral, health or pension fund.",
+      "tolerance": "0.00",
+      "rounding": "half_up_cents",
+      "result": "match"
+    }
+  ],
+  "limits": [
+    {
+      "limit": "The amounts are those of a worker with no role that carries an allowance. The inputs of a packet cannot state the roles, so the engine keeps its warning that they are missing.",
+      "text_evidence": "CCNL of 8 October 2020, arts. 61-64, pp. 90-95: allowances by service, shift, function and qualification; art. 63 p. 93 adds 516.45 a year to some health qualifications of position C and 428.66 to a nurse in D."
+    },
+    {
+      "limit": "The INPS rates are those of the tertiary sector: no INPS table read names private hospitals.",
+      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. The row 'Ospedali e case di cura (con CUAF)' of another payroll program has the same totals, 9.19% and 28.98%, without CIGS and FIS."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2027-01-02",
+    "owner": "maintainer",
+    "review_by": "2027-07-03"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled",
+    "provider": "None (hand calculation)"
+  }
+}

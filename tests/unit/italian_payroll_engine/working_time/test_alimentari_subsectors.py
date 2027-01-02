@@ -103,9 +103,9 @@ def test_the_turnisti_rows(
     assert band.rate.periods[-1].value == Decimal(rate)
 
 
-def test_a_dash_leaves_the_rate_to_the_caller() -> None:
-    """Distillatori: no night overtime for the impiegati ('-')."""
-    assert WorkKind.NIGHT not in _rates("distillatori", _IMPIEGATO)
+def test_a_dash_leaves_the_rate_of_the_night_work() -> None:
+    """Distillatori: '-' in row 10 for the impiegati, whose row 6 pays 50%."""
+    assert _rates("distillatori", _IMPIEGATO)[WorkKind.NIGHT] == Decimal("0.50")
 
 
 def test_an_unstated_sub_sector_is_priced_with_the_first_table() -> None:
@@ -226,7 +226,7 @@ def _supplements(subsector: str, category: WorkerCategory) -> dict[str, Decimal]
         ("distillatori", _OPERAIO, "0.55", "0.50", "0.55", "0.15", None),
         ("risiera", _IMPIEGATO, "0.56", "0.65", "0.45", "0.165", None),
         ("conserve_ittiche", _OPERAIO, "0.40", "0.40", "0.35", "0.21", None),
-        ("avicoli", _IMPIEGATO, "0.65", "0.65", "0.50", "0.30", "0.50"),
+        ("avicoli", _IMPIEGATO, "0.65", "0.65", "0.50", "0.30", "0.65"),
     ],
 )
 def test_the_ordinary_hour_premiums_of_the_table_and_column(

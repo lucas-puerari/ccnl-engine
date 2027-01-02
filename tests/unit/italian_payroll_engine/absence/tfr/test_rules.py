@@ -113,3 +113,33 @@ def test_a_whole_month_reads_what_the_month_says() -> None:
         _D(1000), True, _D(1000), 0, in_kind=_D(7), outside_tfr=_D(100)
     )
     assert tfr_beside_deduction(_absence(), priced, _terms(found)) == _D("-93.00")
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_a_deduction_of_an_allowance_alone_leaves_the_base_whole() -> None:
+    """Sanità privata art. 34 n. 8: 3.85 of radiation allowance, out of the TFR."""
+    ccnl = load_ccnl("sanita-privata-aiop-aris")
+    (allowance,) = (
+        a
+        for a in ccnl.level_by_code("D").fixed_allowances
+        if a.code == "IND_RISCHIO_RADIAZIONI"
+    )
+    chain = MonthlyPayChain(_D(900), _D(0), ((allowance, _D(100)),))
+    terms = HourlyTerms(ccnl=ccnl, chain=chain, pay_chain=chain, level_code="D")
+    visit = AbsenceEvent(
+        date(2026, 3, 10), _D(1), working_days=1, reason="cup_medical_visit"
+    )
+    priced = replace(visit, hourly_rate=_D("3.85"))
+    assert tfr_beside_deduction(visit, priced, terms) == _D("-3.85")
+    unpaid = replace(visit, reason=None)
+    assert tfr_beside_deduction(unpaid, priced, terms) == _D("-0.39")
+
+
+def test_the_steps_out_of_the_tfr_stay_out() -> None:
+    """Of 900 + 100 of seniority, half of it out: 5% of the 200.00 deducted."""
+    chain = MonthlyPayChain(
+        base=_D(900), seniority=_D(100), allowances=(), seniority_outside_tfr=_D("0.5")
+    )
+    terms = replace(_terms(), chain=chain, pay_chain=chain)
+    priced = replace(_absence(), hourly_rate=_D(5))
+    assert tfr_beside_deduction(_absence(), priced, terms) == _D("-10.00")

@@ -69,6 +69,9 @@ from italian_payroll_engine.employment.fact.entry_clause.rules import entry_clau
 from italian_payroll_engine.employment.fact.ferie_allowance.rules import (
     ferie_allowance_issue,
 )
+from italian_payroll_engine.employment.fact.fourteenth.rules import (
+    fourteenth_headcount_issue,
+)
 from italian_payroll_engine.employment.fact.legacy_element.rules import (
     legacy_element_issue,
 )
@@ -302,6 +305,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
         main_subsector_issue(ctx),
+        fourteenth_headcount_issue(ctx),
         legacy_element_issue(ctx),
         pay_table_issue(ctx),
         *reflected_issues(ctx),

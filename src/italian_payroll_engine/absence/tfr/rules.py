@@ -15,7 +15,7 @@ from italian_payroll_engine.absence.criminal.rules import (
     named,
     named_suspension_quota,
 )
-from italian_payroll_engine.absence.named.rules import tfr_goes_on
+from italian_payroll_engine.absence.named.rules import service_lost, tfr_goes_on
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -23,7 +23,10 @@ from italian_payroll_engine.severance.public.base.rules import (
     tfr_only_codes,
     tfr_only_pay,
 )
-from italian_payroll_engine.working_time.hourly.components.rules import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import (
+    SENIORITY,
+    in_kind,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.inputs import AbsenceEvent
@@ -76,19 +79,27 @@ def _never_in_tfr(
 
     Returns:
         The deduction times the share of the elements out of the TFR in the
-        base of the quota; 0 at the rate of the caller, of unknown elements.
+        base of the quota, or in the allowances the absence alone does not earn;
+        0 at the rate of the caller, of unknown elements.
     """
     codes = {
         a.code
         for a, _ in (() if terms.chain is None else terms.chain.allowances)
         if not a.tfr_relevant
     }
-    if event.hourly_rate is not None or not codes:
+    steps = Decimal(0) if terms.chain is None else terms.chain.seniority_outside_tfr
+    if event.hourly_rate is not None or not (codes or steps):
         return Decimal(0)
     if named(event, terms):
         return lost_outside_tfr(event, terms)
     base = resolve_absence(event, terms).base
-    outside = sum((v for code, v in base.components if code in codes), Decimal(0))
+    lost = service_lost(event, terms)
+    if lost:
+        base = base.without({code for code, _ in base.components} - set(lost))
+    shares = dict.fromkeys(codes, Decimal(1)) | {SENIORITY: steps}
+    outside = sum(
+        (v * shares.get(code, Decimal(0)) for code, v in base.components), Decimal(0)
+    )
     if not outside:
         return outside
     deducted = priced.hours * (priced.hourly_rate or Decimal(0))

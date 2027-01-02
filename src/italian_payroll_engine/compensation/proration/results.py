@@ -60,6 +60,10 @@ class RunProration:
             this run posts it.
         hourly: Hours of a worker paid by the hour, which replace the
             days of ``span``; ``None`` for a worker paid by the month.
+        employed: Payable days of ``span`` alone, for the allowances in
+            ``employed_codes`` when the pay runs past it.
+        employed_codes: Codes of the allowances paid for the days employed
+            alone (``ProbationExitPay.employed_days_only``).
         duty_pay: Premium for actual hours at a higher level on monthly pay.
         idle: The run would post the monthly pay of a month the vertical
             part time of the worker does not work: it posts nothing.
@@ -80,6 +84,8 @@ class RunProration:
     paid_until: date | None = None
     notice: CalculationIssue | None = None
     schedule_covered: bool = False
+    employed: MonthProration | None = None
+    employed_codes: tuple[str, ...] = ()
     duty_pay: tuple[Allowance, Decimal] | None = None
 
     @property
@@ -163,9 +169,33 @@ class RunProration:
         proration = self.proration
         if proration is None:
             return chain.scaled(Decimal(0))
-        if proration.full:
-            return chain
-        return chain.prorated(proration.units, proration.divisor)
+        paid = (
+            chain
+            if proration.full
+            else chain.prorated(proration.units, proration.divisor)
+        )
+        return self._employed_days(chain, paid)
+
+    def _employed_days(
+        self, chain: MonthlyPayChain, paid: MonthlyPayChain
+    ) -> MonthlyPayChain:
+        """Pay the allowances a probation clause leaves out on the days employed.
+
+        Returns:
+            ``paid`` with the allowances of :attr:`employed_codes` at their
+            share of the days of the span.
+        """
+        employed = self.employed
+        if employed is None or employed.full:
+            return paid
+        served = chain.prorated(employed.units, employed.divisor).allowances
+        return replace(
+            paid,
+            allowances=tuple(
+                days if days[0].code in self.employed_codes else whole
+                for whole, days in zip(paid.allowances, served, strict=True)
+            ),
+        )
 
     def inputs(self) -> dict[str, Decimal | str]:
         """Return the decision inputs of a partial run.

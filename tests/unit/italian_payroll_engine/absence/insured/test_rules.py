@@ -112,3 +112,12 @@ def test_without_category_or_payments_the_engine_cannot_compute(
 ) -> None:
     """No category or no monthly payments: the run keeps its own pay."""
     assert maternity_daily_base(_BASE, category, payments) == (None, False)
+
+
+def test_the_steps_outside_tfr_are_a_share_of_the_absence_base() -> None:
+    """Of 1,900 + 100 of seniority, 50 out of the base: 2.5%."""
+    chain = MonthlyPayChain(
+        Decimal(1900), Decimal(100), (), seniority_outside_tfr=Decimal("0.5")
+    )
+    quota = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
+    assert MonthPay(chain, quota, 1, Decimal(0)).outside_tfr == Decimal("0.025")
