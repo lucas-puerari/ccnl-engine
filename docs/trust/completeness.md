@@ -6,7 +6,7 @@ Quanto del contratto è coperto dal modello? Leggi i requisiti chiusi sul totale
 
 Apri il registro del CCNL per censimento ed esame del testo. Lo [stato della verifica](what-is-verified.md#completeness-and-readiness) non sostituisce i [confronti indipendenti](validation-matrix.md).
 
-**Completi: 43/137 CCNL**; completi salvo residui dichiarati: 1.
+**Completi: 43/137 CCNL**; completi salvo residui dichiarati: 2.
 
 ## Periodo dichiarato { #declared-window }
 
@@ -52,7 +52,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-artigianato-cna](../contracts/register/edilizia-artigianato-cna.md#prove) | ai_verified | 208/208 | 0 | 0 | 3 |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#prove) | ai_verified | 155/155 | 0 | 0 | 3 |
 | [tessile-smi](../contracts/register/tessile-smi.md#prove) | ai_verified | 232/232 | 0 | 0 | 3 |
-| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 216/216 | 2 esame | 1 | 3 |
+| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 216/216 | 0 | 1 | 3 |
 | [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 6/14 | 8 requisiti, 9 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 19/67 | 48 requisiti, 49 esame, 1 funzioni | 0 | 3 |
