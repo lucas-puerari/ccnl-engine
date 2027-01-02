@@ -1,0 +1,96 @@
+{
+  "_description": "sanita-privata-aiop-aris level C, 2026: employer with 60 employees and the TFR paid to the INPS Treasury fund; synthetic worker and employer.",
+  "artifact": {
+    "id": "engine-provisional/sanita-privata-aiop-aris/employer_cost",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Snapshot computed by italian-payroll-engine with synthetic inputs; awaiting payroll provider output.",
+    "obtained_on": "2027-01-02",
+    "independence": "None: engine output. Employer INPS was recalculated by hand from the March worksheet, 543.24 less 0.48% of 1804 = 8.66, the relief for the TFR paid to the fund; the rest as in March. The total is engine output only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "employer_cost",
+    "ccnl_id": "sanita-privata-aiop-aris",
+    "level_code": "C",
+    "year": 2026,
+    "month": 3,
+    "headcount": 60,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 36,
+    "full_time_weekly_hours": 36,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": true,
+    "pension_fund": "none",
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "employer_contributions",
+      "value": "543.60",
+      "perimeter": "INPS contributions due by the employer for the run, and INAIL at a synthetic 5 per mille",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "124.58",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "2471.79",
+      "perimeter": "Gross pay, employer contributions, INAIL, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "limits": [
+    {
+      "limit": "The amounts are those of a worker with no role that carries an allowance. The inputs of a packet cannot state the roles, so the engine keeps its warning that they are missing.",
+      "text_evidence": "CCNL of 8 October 2020, arts. 61-64, pp. 90-95: allowances by service, shift, function and qualification; art. 63 p. 93 adds 516.45 a year to some health qualifications of position C and 428.66 to a nurse in D."
+    },
+    {
+      "limit": "The INPS rates are those of the tertiary sector: no INPS table read names private hospitals.",
+      "text_evidence": "INPS Circular 117 of 20 October 2022, annex 1 p. 1. Another payroll program uses the same rates in its row 'Ospedali e case di cura (con CUAF)', without CIGS and FIS."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2027-01-02",
+    "owner": "maintainer",
+    "review_by": "2027-07-03",
+    "rewritten_because": "first values of the scenarios, read against the clauses after the hand worksheet of March"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled"
+  }
+}

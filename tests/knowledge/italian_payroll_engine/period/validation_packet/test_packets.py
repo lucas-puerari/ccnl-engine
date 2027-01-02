@@ -95,17 +95,23 @@ _PILOTS = (
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
+    "sanita-privata-aiop-aris",
 )
 #: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved; UNEBA,
-#: art. 79, and ANASTE, not chosen yet.
+#: art. 79, ANASTE and the private hospitals, art. 74, not chosen yet.
 _NO_PENSION_FUND = frozenset({
     "aziende-termali-federterme",
     "istituzioni-servizi-socio-assistenziali-anaste",
+    "sanita-privata-aiop-aris",
     "uneba-uneba",
 })
 _CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
-_ABI_ORACLE = "bancari-abi_ordinary_month_hand_oracle"
+#: Worksheets worked out by hand from the signed text, by CCNL.
+_HAND_ORACLES = {
+    f"{ccnl}_ordinary_month_hand_oracle": ccnl
+    for ccnl in ("bancari-abi", "sanita-privata-aiop-aris")
+}
 #: Additional runs of a scenario, e.g. a provider on its own pay table.
 _EXTRA = {
     "portieri-fabbricati-confedilizia_ordinary_month_assistant",
@@ -127,7 +133,7 @@ _EXTRA = {
     "vigilanza-privata-assiv_ordinary_month_own_table",
     "bancari-abi_ordinary_month_own_table",
     "bancari-abi_ordinary_month_typed_pay",
-    _ABI_ORACLE,
+    *_HAND_ORACLES,
     "sanita-privata-aiop-aris_ordinary_month_typed_pay",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
@@ -483,21 +489,22 @@ _PROVIDED = {
 
 
 def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
-    """Provider coverage stays exact; the ABI worksheet counts only as a hand oracle."""
+    """Provider coverage stays exact; a worksheet counts only as a hand oracle."""
     assert check_all(FOLDER) == []
     assert coverage(FOLDER) == {
         (_PACKETS[name]["inputs"]["ccnl_id"], output, "provider output")
         for name, outputs in _PROVIDED.items()
         for output in outputs
     } | {
-        ("bancari-abi", output, "hand oracle")
+        (ccnl, output, "hand oracle")
+        for ccnl in _HAND_ORACLES.values()
         for output in ("gross", "employer_contributions", "tfr", "employer_cost")
     }
-    assert _PACKETS[_ABI_ORACLE]["artifact"]["kind"] == "hand_oracle"
     for name, packet in _PACKETS.items():
-        if name != _ABI_ORACLE:
-            kind = "provider_output" if name in _PROVIDED else "engine_provisional"
-            assert packet["artifact"]["kind"] == kind, name
+        kind = "provider_output" if name in _PROVIDED else "engine_provisional"
+        if name in _HAND_ORACLES:
+            kind = "hand_oracle"
+        assert packet["artifact"]["kind"] == kind, name
 
 
 def test_no_cost_is_covered_over_a_gross_that_is_not() -> None:
