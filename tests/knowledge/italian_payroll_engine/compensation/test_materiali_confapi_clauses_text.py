@@ -259,3 +259,22 @@ def test_the_notice_of_an_impiegato(level: str, hired: date, indemnity: str) -> 
     )
 
     assert _paid(result, "_evt0") == [Decimal(indemnity)]
+
+
+def test_travel_hours_include_edr_and_are_capped_per_day() -> None:
+    """Art. 36 (p. 116): 8 x (2,096.25 + 10.33) / 174 = 96.85.
+
+    A 30-hour Lapidei mission adds the daily allowance of 16.85.
+    """
+    result = _march(
+        "4",
+        TravelAllowanceEvent(
+            event_date=_DAY,
+            days=1,
+            outside_municipality=True,
+            meals_lodging="none",
+            mission_hours=Decimal(30),
+            travel_hours=Decimal(10),
+        ),
+    )
+    assert _paid(result, "_evt0") == [Decimal("113.70")]

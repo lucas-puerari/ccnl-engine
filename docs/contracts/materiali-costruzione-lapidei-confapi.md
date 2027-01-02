@@ -187,7 +187,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di disagio (2 clausole) | Art. 31 | non ancora calcolata |
     | Indennità di trasferimento (2 clausole) | Art. 35 | non ancora calcolata |
     | Indennità di trasferta | Art. 36 | calcolata |
-    | Retribuzione delle ore di viaggio | Art. 36 | calcolata |
+    | Retribuzione delle ore di viaggio | Art. 36, p. 116 | calcolata |
     | Vitto e alloggio | Art. 34 | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 3 clausole, 0 calcolate"

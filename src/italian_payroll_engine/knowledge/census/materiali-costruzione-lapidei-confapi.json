@@ -1766,16 +1766,17 @@
       "variant": "hours",
       "source": {
         "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 36"
+        "section": "Art. 36, p. 116"
       },
       "discriminant": "hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.travel_hours_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance",
       "calculation": "src/italian_payroll_engine: travel_pay",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_travel_hours_include_edr_and_are_capped_per_day",
         "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
       ],
-      "remediation": "Recheck the linked test and clause at next renewal."
+      "remediation": "Recheck the daily cap and included pay elements at renewal."
     },
     {
       "id": "union_contributions_opt_in_one_percent",
