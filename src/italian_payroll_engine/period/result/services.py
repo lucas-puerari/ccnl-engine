@@ -62,6 +62,7 @@ from italian_payroll_engine.extra_month.decision.services import (
     run_accruals,
 )
 from italian_payroll_engine.extra_month.insurer.services import recorded_ratei
+from italian_payroll_engine.extra_month.liquidation.disciplinary import exit_notice
 from italian_payroll_engine.extra_month.liquidation.services import settlement_issues
 from italian_payroll_engine.extra_month.progress.services import (
     run_extra_month_progress,
@@ -220,6 +221,7 @@ def _input_issues(
     return (
         raised
         + settlement_issues(ctx.request, ctx.contract.ccnl, ctx.settlements)
+        + exit_notice(ctx.request, ctx.contract.ccnl)
         + (
             (notice,)
             if (notice := reduced_pay_issue(ctx.request, ctx.contract.ccnl))

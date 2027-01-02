@@ -2991,9 +2991,11 @@
       "discriminant": "disciplinary_exit",
       "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain accrued ratei while compatibility is unproved: EUR 526.40 for three months on EUR 2,105.59. Do not equate any just-cause dismissal with discipline."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_school_final_ratei[dismissal-True-0.00]"
+      ],
+      "remediation": "Art. 80 c. 5 excludes unpaid ratei on a stated disciplinary dismissal. Just cause alone is not discipline; when unstated retain the ratei with a nonblocking notice. Resignation remains payable under L. 656/1964 art. 10; do not recover previously paid ratei."
     },
     {
       "id": "thirteenth_month_probation_exit",
