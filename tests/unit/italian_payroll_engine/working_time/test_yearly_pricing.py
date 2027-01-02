@@ -338,3 +338,29 @@ def test_priced_uses_the_supplement_band_for_tfr(
     assert result.tfr == TfrShare(included=Decimal("5.50"))
     assert result.ordinary_tax is True
     assert result.issues == ()
+
+
+def test_a_weekly_limit_asks_for_the_hours_of_the_week() -> None:
+    """Without them the base band is paid; 36 hours before, all four take 20%."""
+    event = OvertimeEvent(_START, Decimal(4), kind=OvertimeKind.SUPPLEMENTARY)
+    paid = replace(event, hourly_rate=Decimal(10), multiplier=Decimal("1.10"))
+    bands = CCNLOvertimeBands(
+        ruleset="sample",
+        version="2",
+        supplementary_excess=SupplementaryExcess(
+            share=Decimal("0.85"),
+            full_time_week=Decimal(40),
+            rate=_rate("0.20"),
+            provenance=_PROVENANCE,
+        ),
+    )
+
+    result, decision, issue = _with_supplementary_excess(event, paid, bands)
+
+    assert (result, decision) == (paid, None)
+    assert issue is not None
+    assert issue.fact == "weekly_hours_before"
+    stated = replace(event, weekly_hours_before=Decimal(36))
+    result, _, issue = _with_supplementary_excess(stated, paid, bands)
+    assert issue is None
+    assert result.multiplier == Decimal("1.20")

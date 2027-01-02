@@ -24,6 +24,7 @@ from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
 )
+from italian_payroll_engine.inputs import ContributableHours
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
@@ -34,6 +35,7 @@ from italian_payroll_engine.working_time.hourly.services import (
 )
 from italian_payroll_engine.working_time.inputs import OvertimeKind
 from italian_payroll_engine.working_time.supplement.policies import resolve_supplement
+from tests.unit.italian_payroll_engine.builders import run_context
 from tests.unit.italian_payroll_engine.working_time.category.builders import (
     SUNDAY,
     TERME,
@@ -300,3 +302,26 @@ def test_hourly_terms_keep_the_public_tfs_regime() -> None:
     )
 
     assert hourly_terms(ctx).tfs is True
+
+
+@pytest.mark.parametrize(
+    ("level", "month", "base"),
+    [("A2", 5, "2525.65"), ("A2", 3, "2466.74"), ("A3", 5, "2312.68")],
+)
+def test_the_hour_of_a_relief_baker_is_that_of_the_rate(
+    level: str, month: int, base: str
+) -> None:
+    """The tabellare and 37%: 1,843.54, 1,800.54 in March, 1,688.09 at A3."""
+    ctx = run_context(
+        "panificazione-artigianato-confartigianato",
+        level,
+        month=month,
+        roles=frozenset({"turnista_panettiere"}),
+        ordinary_hours_worked=ContributableHours(Decimal(40)),
+    )
+
+    terms = hourly_terms(ctx)
+
+    assert terms.chain is not None
+    assert round(terms.chain.base, 2) == Decimal(base)
+    assert terms.chain.base != ctx.full_time_chain.base

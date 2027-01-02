@@ -21,6 +21,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.hourly.inclusive.rules import (
     all_inclusive,
     inclusive_tfr_excluded,
+    supplement_chain,
     with_all_inclusive_rate,
 )
 from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
@@ -139,3 +140,27 @@ def test_an_element_beside_the_rate_keeps_its_tfr() -> None:
         for basis in (None, by_hours, by_rate)
     ]
     assert found == [Decimal(7), Decimal(7), Decimal(77)]
+
+
+def test_the_hour_of_the_rate_can_price_the_supplements() -> None:
+    """Level 5 is worth 14.85 on the divisor; others and plain rates are as before."""
+    spec = _CCNL.parameters.hourly_pay
+    assert spec is not None
+    assert not spec.rates_price_supplements
+    own = spec.model_copy(update={"rates_price_supplements": True})
+    priced = _CCNL.model_copy(
+        update={"parameters": _CCNL.parameters.model_copy(update={"hourly_pay": own})}
+    )
+    no_pay = _CCNL.model_copy(
+        update={"parameters": _CCNL.parameters.model_copy(update={"hourly_pay": None})}
+    )
+    chain = MonthlyPayChain(base=Decimal(1500), seniority=Decimal(20), allowances=())
+    may = date(2026, 5, 1)
+    divisor = _CCNL.parameters.hourly_divisor.value_at(may)
+
+    assert supplement_chain(priced, _EXTRA, "5", chain, may) == replace(
+        chain, base=Decimal("14.85") * divisor
+    )
+    assert supplement_chain(priced, frozenset(), "5", chain, may) is chain
+    assert supplement_chain(_CCNL, _EXTRA, "5", chain, may) is chain
+    assert supplement_chain(no_pay, _EXTRA, "5", chain, may) is chain

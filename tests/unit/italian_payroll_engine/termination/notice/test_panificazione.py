@@ -1,4 +1,7 @@
-"""Panificazione artigianato: art. 56 table, art. 55 four weeks on closure."""
+"""Panificazione artigianato: art. 56 tables, art. 55 four weeks on closure.
+
+Levels 1S to 6 are of the food crafts (FLAI print, PDF p. 106).
+"""
 
 from __future__ import annotations
 
@@ -26,6 +29,11 @@ _CLOSURE = DismissalGround.CLOSURE
         ("B4", _O, _R, None, (15, NoticeStart.DAY_AFTER)),
         ("B4", _O, _D, _CLOSURE, (28, NoticeStart.DAY_AFTER)),
         ("B3S", _I, _D, _CLOSURE, (45, NoticeStart.FIRST_OR_SIXTEENTH)),
+        ("1S", WorkerCategory.QUADRO, _R, None, (120, NoticeStart.FIRST_OR_SIXTEENTH)),
+        ("3A", _O, _D, None, (45, NoticeStart.DAY_AFTER)),
+        ("5", _O, _D, None, (15, NoticeStart.DAY_AFTER)),
+        ("5", _O, _D, _CLOSURE, (28, NoticeStart.DAY_AFTER)),
+        ("5", _I, _D, _CLOSURE, (30, NoticeStart.FIRST_OR_SIXTEENTH)),
     ],
 )
 def test_the_band_by_level_and_ground(

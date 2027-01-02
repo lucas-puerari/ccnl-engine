@@ -220,6 +220,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "italian_payroll_engine/working_time/overtime/supplementary/"
         "test_supplementary.py exercises the missing fact and the stated hours"
     ),
+    "OvertimeEvent.weekly_hours_before": (
+        "read only by an overtime tier or a weekly limit of the supplementary "
+        "hours; tests/unit/italian_payroll_engine/working_time/"
+        "test_yearly_pricing.py exercises the missing fact"
+    ),
     "OvertimeEvent.agreed_annual_hours": (
         "read with supplementary_hours_before; tests/integration/"
         "italian_payroll_engine/working_time/overtime/supplementary/"
