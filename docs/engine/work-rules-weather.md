@@ -50,7 +50,7 @@ Passa un `WeatherStopDay` per ogni data. Non includere le ore di fermo in `ordin
 
 `WeatherStopEvent` è un evento per cedolino per un lavoratore edile pagato a ore. Le ore di fermo non sono ore lavorate (Edilizia ANCE artt. 8-9, `weather_stop`).
 
-Il datore anticipa la cassa integrazione (D.Lgs. 148/2015) come `maternity_item`. Per ora è il minore tra l'80% della paga e il massimo mensile edile diviso per le ore mensili a tempo pieno (INPS circ. 4/2026, msg. 17610/2012), meno il 5,84%. Vale fino alle ore CCNL (150 meno `pending_hours`).
+Il datore anticipa la cassa integrazione (D.Lgs. 148/2015) come `maternity_item`. Per ogni ora vale il minore tra l'80% della paga e il massimo mensile edile diviso per le ore mensili a tempo pieno (INPS circ. 4/2026, msg. 17610/2012), meno il 5,84%. Vale fino alle ore CCNL (150 meno `pending_hours`).
 
 Nei giorni con più di due ore di fermo, la soglia del CCNL, il datore paga per le ore `on_site` (trascorse sul posto) anche la differenza fino alla paga piena, come `absence_integration_item` nell'imponibile INPS; se il dato manca compare `missing_fact` `weather_stop_on_site_unknown`.
 
