@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import DisciplinaryFineEvent
 from italian_payroll_engine.personal_withholding.fine.absence.models import (
@@ -270,3 +271,36 @@ def test_a_fine_above_the_ccnl_cap_is_cut_to_it() -> None:
     (issue,) = effect.issues
     assert issue.code == _ABOVE
     assert "50% of a day of pay, 33.06 (CCNL)" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("hours", "withheld", "of_ccnl"),
+    [
+        pytest.param("3", "30.70", True, id="under-the-law"),
+        pytest.param("4", "40.93", False, id="as-the-law"),
+        pytest.param("5", "40.93", False, id="over-the-law"),
+    ],
+)
+def test_a_cap_in_hours_holds_only_under_the_four_of_the_law(
+    hours: str, withheld: str, of_ccnl: bool
+) -> None:
+    """1,719.11 / 168 = 10.2328 an hour: three are 30.70, four 40.93."""
+    work = _CCNL.work_rules
+    assert work is not None
+    caps = tuple(
+        cap.model_copy(update={"daily_share": None, "hours": Decimal(hours)})
+        for cap in work.fine_caps
+    )
+    changed = work.model_copy(update={"fine_caps": caps})
+    effect = _handled(
+        _CCNL.model_copy(update={"work_rules": changed}), _fine("50.00", absence=False)
+    )
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal(withheld)
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.inputs["cap_hours"] == Decimal(4)
+    assert decision.inputs["cap"] == Decimal("40.93")
+    assert decision.inputs["ccnl_cap_hours"] == Decimal(hours)
+    assert "ccnl_cap_share" not in decision.inputs
+    assert (decision.source is not None) is of_ccnl

@@ -29,6 +29,7 @@ from italian_payroll_engine.working_time.travel.receipts.models import (
 from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationDays,
     RelocationMonths,
+    RelocationSettlement,
     RelocationShare,
 )
 from italian_payroll_engine.working_time.travel.replaced.models import TravelReplacement
@@ -74,6 +75,11 @@ class CcnlTravelAllowance(BaseModel):
         mission_duration: Whether the bands are read on the hours of the
             whole mission (``TravelAllowanceEvent.mission_hours``) instead of
             the hours away of a day.
+        mission_day_hours: Hours of a whole day of mission, where the bands of
+            ``mission_duration`` pay the mission and not each of its days: a
+            longer mission is paid its last band for every such day, and the
+            same rate for each hour left, rounded (Forze di polizia, D.P.R.
+            57/2022 art. 9: 24); ``None`` pays the band for each day.
         bands_by_distance: Whether the bands are read on the kilometres of
             the trip (``TravelAllowanceEvent.distance_km``, Contoterzismo art.
             25) instead of on hours.
@@ -120,6 +126,9 @@ class CcnlTravelAllowance(BaseModel):
             outside the working hours (Laterizi art. 89 lett. a: 35%), on top
             of the daily amount; ``None`` without one.  Alone, without a
             daily amount (Assaeroporti G31 c. 4: 10%), the day pays only it.
+        travel_hours_amount: Amount of each of those hours, in place of a share
+            of the pay: an increase of the allowance of the day, due only with
+            it (Forze di polizia, D.P.R. 51/2009 art. 13 c. 7: 8.00 euro).
         travel_hours_base: The elements of that hourly pay (Assaeroporti G31
             c. 4: minimo and contingenza); ``None`` for the CCNL hourly base.
         travel_hours_base_excluded: Allowances omitted from the travel quota;
@@ -188,6 +197,7 @@ class CcnlTravelAllowance(BaseModel):
             whatever the event's ``days``; ``None`` for no such clause.
         relocation_share: The diaria of a transfer as a share of the pay.
         relocation_months: Months of pay of a transfer, in place of a diaria.
+        relocation_settlement: The fixed amounts paid once for a transfer.
         replaced: The workers paid something else in its place.
         host_element: The hourly element of the provincial tables the pay of a
             trasferta is kept up to, less the diaria, in the province of the
@@ -202,6 +212,7 @@ class CcnlTravelAllowance(BaseModel):
     bands: tuple[TravelAllowanceBand, ...] = ()
     tfr_base: Literal["none", "whole", "above_exempt", "travel_hours"] | None = None
     mission_duration: bool = False
+    mission_day_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_excluded: tuple[str, ...] = ()
     bands_frozen: FrozenPayRises | None = None
@@ -223,6 +234,7 @@ class CcnlTravelAllowance(BaseModel):
     sickness_days: int | None = Field(default=None, ge=1)
     day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
+    travel_hours_amount: TimeSeries | None = None
     travel_hours_base: HourlyBaseMethod | None = None
     travel_hours_base_excluded: tuple[str, ...] | None = None
     travel_hours_daily_cap: Decimal | None = Field(default=None, gt=0, le=Decimal(24))
@@ -257,6 +269,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_days: RelocationDays | None = None
     relocation_share: RelocationShare | None = None
     relocation_months: RelocationMonths | None = None
+    relocation_settlement: RelocationSettlement | None = None
     host_element: str | None = None
     documented_refunds: dict[str, RuleProvenance] = Field(default_factory=dict)
     fuel_mileage: FuelMileageRule | None = None

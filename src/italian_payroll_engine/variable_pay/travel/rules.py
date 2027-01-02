@@ -15,7 +15,10 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_clause
-from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
+from italian_payroll_engine.working_time.travel.mission.rules import (
+    mission_daily,
+    mission_share,
+)
 from italian_payroll_engine.working_time.travel.rules import band_hours, band_series
 
 if TYPE_CHECKING:
@@ -253,7 +256,8 @@ def band_daily_amount(
     """Resolve the duration band and the applicable mission discount.
 
     Returns:
-        The discounted daily amount, or zero below the first band.
+        The discounted daily amount, or zero below the first band; the part
+        of a day where the CCNL pays the mission as a whole.
 
     Raises:
         MissingRuleError: When the exact mission duration is unpriced.
@@ -281,4 +285,7 @@ def band_daily_amount(
         )
         daily = divided_band(event, rules, daily, monthly)
     daily = mission_daily(event, rules.mission_diaria, daily)
-    return discounted_daily(event, rules, daily)
+    daily = discounted_daily(event, rules, daily)
+    if rules.mission_day_hours is None:
+        return daily
+    return mission_share(event, hours, rules.mission_day_hours, daily)

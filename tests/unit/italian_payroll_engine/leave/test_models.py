@@ -328,3 +328,21 @@ def test_seniority_selects_within_a_role_and_the_days_among_roles(
     )
     found = rules.annual_days(months, date(2026, 6, 1), frozenset(roles))
     assert found == Decimal(days)
+
+
+def test_an_ended_tier_no_longer_makes_the_days_depend_on_seniority() -> None:
+    """26 days for new hires until the end of 2026, then 28 for everyone."""
+    assert _RULES.days_depend_on_seniority(date(2026, 12, 31))
+    assert not _RULES.days_depend_on_seniority(date(2027, 1, 1))
+
+
+def test_a_tier_after_one_month_needs_a_known_seniority() -> None:
+    """Service not stated is no service: the days of the first month stay due."""
+    rules = LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=(
+            LeaveEntitlementTier(service_months_min=1, annual_days=Decimal(22)),
+        ),
+    )
+    days = {m: rules.annual_days(m, date(2026, 6, 1)) for m in (None, 0, 1)}
+    assert days == {None: Decimal(20), 0: Decimal(20), 1: Decimal(22)}

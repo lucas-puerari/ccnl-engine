@@ -254,6 +254,27 @@ def test_only_the_categories_covered_by_the_maternity_clause_keep_commissions(
     assert tuple(services._maternity_days(event, terms)) == days
 
 
+@pytest.mark.parametrize(
+    ("long_absence", "days"), [(True, (_DAY,)), (False, ()), (None, ())]
+)
+def test_a_long_absence_after_the_birth_loses_the_commissions_of_the_top_up(
+    *, long_absence: bool | None, days: tuple[date, ...]
+) -> None:
+    """A top-up due only within a limit of months does not hold them past it."""
+    event = MaternityLeaveEvent(_DAY, _DAY, long_absence_after_birth=long_absence)
+    rules = InsuredAbsenceRules(
+        maternity=MaternityRules(
+            integration_rate=Decimal(1),
+            integration_months=5,
+            longest_absence_after_birth=7,
+            provenance=_UNSOURCED,
+        )
+    )
+    terms = replace(insured_terms(_context(event)), rules=rules)
+
+    assert tuple(services._maternity_days(event, terms)) == days
+
+
 @pytest.mark.parametrize("end", [15, 16, 17])
 def test_injury_without_the_top_up_loses_commissions_from_day_180(end: int) -> None:
     """Commercio art. 193: September 17 plus 180 days is March 16."""
