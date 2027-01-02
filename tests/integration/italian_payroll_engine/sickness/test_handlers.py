@@ -527,34 +527,39 @@ def _after_january_and_february() -> PeriodState:
 
 
 @pytest.mark.parametrize(
-    ("slug", "level", "limited"),
+    ("slug", "level", "category"),
     [
-        ("energia-petrolio-confindustria", "5-0", False),
-        ("commercio-confcommercio", "4", False),
-        ("farmacie-private-h121", "2", False),
-        ("edilizia-ance", "1", False),
-        ("marittimi-industria-armatoriale", "IV", False),
+        ("energia-petrolio-confindustria", "5-0", WorkerCategory.OPERAIO),
+        ("commercio-confcommercio", "4", WorkerCategory.OPERAIO),
+        ("farmacie-private-h121", "2", WorkerCategory.IMPIEGATO),
+        ("edilizia-ance", "1", WorkerCategory.OPERAIO),
+        ("marittimi-industria-armatoriale", "IV", WorkerCategory.OPERAIO),
     ],
 )
 def test_bundled_cumulation_does_not_need_a_fallback_notice(
-    slug: str, level: str, limited: bool
+    slug: str, level: str, category: WorkerCategory
 ) -> None:
     """A March relapse chain after an unrelated January episode.
 
-    Commercio (Art. 186) and Farmacie private (Art. 43) count it over the
-    calendar year, Edilizia ANCE (Art. 26: 9 months in 20) and Marittimi
+    Commercio (Art. 186) and Farmacie private (Art. 43) count it over 365
+    days, Edilizia ANCE (Art. 26: 9 months in 20) and Marittimi
     (Art. 26: 330 days in three years) over windows of months, with tiers
     of the episode.
     """
     relapse = sickness_episode("m", date(2026, 3, 2), date(2026, 3, 3), "f")
     request = _req(
-        3, relapse, opening=_after_january_and_february(), slug=slug, level=level
+        3,
+        relapse,
+        opening=_after_january_and_february(),
+        slug=slug,
+        level=level,
+        category=category,
     )
     result = calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
     )
-    found = "sickness_earlier_episodes_not_counted" in {i.code for i in result.issues}
-    assert found is limited
+    codes = {i.code for i in result.issues}
+    assert "sickness_earlier_episodes_not_counted" not in codes
 
 
 @pytest.mark.parametrize(

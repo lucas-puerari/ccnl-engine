@@ -41,7 +41,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Salary model: split. base_salary = retribuzione base nazionale conglobata (Tabella A, Art. 58). fixed_allowances = contingenza (per-level, frozen since 1977 per settore commercio) + EDR 10.33 (all levels, accordo 31/07/1992) + ISQ (Q levels, Tabella C)."
+        "text": "Salary model: split. base_salary = retribuzione base nazionale conglobata (Tabella A, Art. 58). fixed_allowances = contingenza (per-level, the contingenza after 31 January 1977 of art. 54 b), one amount a level) + EDR 10.33 (all levels, accordo 31/07/1992) + ISQ (Q levels, Tabella C)."
       },
       {
         "kind": "info",
@@ -81,7 +81,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: art. 53 of the CCNL 7 September 2021 (PDF p. 23, https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf, sha256 dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4) grants the 15 biennial increments to the 'lavoratore qualificato' ('Per l'anzianità maturata presso la stessa farmacia il lavoratore qualificato ha diritto a 15 scatti biennali'), so no increment is paid during the apprenticeship (apprentice_amount 0). The service still runs from the hire (art. 51): the bienni of the apprenticeship count once the worker is qualified. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: art. 53 of the CCNL 7 September 2021 (PDF p. 23) gives the 15 biennial increments to 'il lavoratore qualificato'. DECLARED READING (maintainer decision of 2026-12-05): the apprentices accrue the increments of their level like the qualified workers, the apprentice being an employee without a term (D.Lgs. 81/2015 art. 41 c. 1); 25.30 a month for an apprentice pharmacist after 24 months."
       }
     ]
   },
@@ -749,7 +749,34 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "on_promotion": {
+        "at_next_increment": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 3, Area Q3; Tabella D",
+            "page": "8",
+            "quote": "Appartiene a tale area il farmacista Collaboratore dopo 24 mesi di servizio nella qualifica."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "A farmacista collaboratore passes to area Q3 after 24 months of service in the qualification, with the increments already earned: level 1 and Q3 have the same amount, 25.30 (Tabella D). The apprentices stay at level 1 (Allegato II, M, p. 39).",
+          "note": "The service in other pharmacies counts for the 24 months when it is in the same qualification: the caller states level Q3."
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -909,6 +936,106 @@
             }
           }
         }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "ebifarm",
+        "description": "EBIFARM, ente bilaterale nazionale farmacie private, Art. 97",
+        "rate_allowances": [
+          "contingenza"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.0005"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.0005"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 97",
+            "page": "33",
+            "quote": "nella misura globale del 0,10 per cento di paga base e contingenza, per quattordici mensilità, di cui 0,05 per cento a carico del datore di lavoro e 0,05 per cento a carico del lavoratore [...] un elemento distinto della retribuzione non assorbibile di importo maggiorato del 10%, per 14 mensilità, e che rientra nella retribuzione contrattuale"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2023-07-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "0.05% of paga base and contingenza from the employer and 0.05% from the worker, on 14 months, paid by default: the contribution is compulsory for everyone who applies the contract (art. 97).",
+          "note": "An employer that does not pay owes the worker 0.11% on 14 months instead (1.69 a month at level 4 of the urban table): not computed, the engine having no substitute element for a fund paid by default."
+        },
+        "default_paid": true
+      },
+      {
+        "code": "fasifar",
+        "description": "FASIFAR, assistenza sanitaria integrativa, Art. 49",
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "13.00"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 49",
+            "page": "22",
+            "quote": "è dovuto un contributo pari a 13 euro mensili, per dodici mensilità e non computabile nel TFR, a carico del datore di lavoro [...] un elemento distinto della retribuzione non assorbibile di importo pari ad euro 25 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione contrattuale"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "13.00 a month for 12 months from the employer, out of the TFR, for the permanent workers, full or part time, the apprentices included (D.Lgs. 81/2015 art. 41 c. 1), with the 10% INPS solidarity of a health fund; paid by default, the enrolment being compulsory (art. 49).",
+          "note": "An employer that does not pay owes the worker 25.00 a month on 14 months instead (350 a year): not computed, the engine having no substitute element for a fund paid by default."
+        },
+        "default_paid": true
       }
     ]
   },
@@ -1093,7 +1220,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "quadro"
     },
     {
       "code": "Q2",
@@ -1293,7 +1421,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "quadro"
     },
     {
       "code": "Q3",
@@ -1493,7 +1622,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "quadro"
     },
     {
       "code": "1",
@@ -1609,7 +1739,10 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato",
+      "transition_to": "Q3",
+      "transition_service_months": 24
     },
     {
       "code": "2",
@@ -1725,7 +1858,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "3",
@@ -1841,7 +1975,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "4",
@@ -1957,7 +2092,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "5",
@@ -2073,7 +2209,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "6",
@@ -2189,7 +2326,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     }
   ],
   "ruleset": {
@@ -2198,7 +2336,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "source_hash": "d19c10367f7545db29aa3431c8ae4337ef6671c0b5e11c6fec9ace03d0be23e6",
+    "source_hash": "2932a3942e8d6282a6965fd78357bb162d888d2e2bdaf686b80a89773ad5a939",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2466,7 +2604,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
@@ -2479,7 +2617,7 @@
               "section": "Art. 22 c. 1",
               "quote": "Al lavoratore spetta un riposo settimanale di 24 ore consecutive da fruire, normalmente, in coincidenza con la domenica. Quando nella giornata della domenica o nella giornata stabilita per il riposo settimanale la farmacia deve rimanere aperta al pubblico per turno stabilito dalle Autorità, il lavoratore è tenuto, se richiesto, a prestare normale servizio e ha diritto di godere del riposo compensativo in altra giornata della settimana per 24 ore consecutive ed inoltre a percepire un compenso pari: - al 13% di un 173° della normale retribuzione mensile per ogni ora di lavoro prestata, entro il limite di otto."
             },
-            "transformation": "Farmacia aperta per turno dell'Autorità: domenica con riposo compensativo, maggiorazione per massimo 8 ore.",
+            "transformation": "Farmacia aperta per turno dell'Autorità: domenica con riposo compensativo, maggiorazione per massimo 8 ore. Eight hours at most: 'per ogni ora di lavoro prestata, entro il limite di otto' (art. 22, p. 15).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2490,7 +2628,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-farmacie-private-h121-time-supplements"
             }
-          }
+          },
+          "max_hours": "8"
         },
         {
           "code": "U_REST_DAY_6",
@@ -2507,7 +2646,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "menti-contrattocollettivonazionaledilavorodeidipendentidafarmaciaprivata2021-pdf",
@@ -2520,7 +2659,7 @@
               "section": "Art. 22 c. 1",
               "quote": "Quando nella giornata della domenica o nella giornata stabilita per il riposo settimanale la farmacia deve rimanere aperta al pubblico per turno stabilito dalle Autorità, il lavoratore è tenuto, se richiesto, a prestare normale servizio e ha diritto di godere del riposo compensativo in altra giornata della settimana per 24 ore consecutive ed inoltre a percepire un compenso pari: - al 13% di un 173° della normale retribuzione mensile per ogni ora di lavoro prestata, entro il limite di otto."
             },
-            "transformation": "Giornata stabilita per il riposo settimanale, farmacia aperta per turno dell'Autorità; riposo compensativo e maggiorazione entro 8 ore.",
+            "transformation": "Giornata stabilita per il riposo settimanale, farmacia aperta per turno dell'Autorità; riposo compensativo e maggiorazione entro 8 ore. Eight hours at most: 'per ogni ora di lavoro prestata, entro il limite di otto' (art. 22, p. 15).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2531,7 +2670,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-farmacie-private-h121-time-supplements"
             }
-          }
+          },
+          "max_hours": "8"
         },
         {
           "code": "U_HOLIDAY_7",
@@ -2841,7 +2981,7 @@
         "ferie_divisor": "26",
         "permits_hourly": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "farmacie-private-h121-ccnl-testo",
@@ -2865,8 +3005,9 @@
             "verification_status": "verified",
             "review_id": "2026-10-31-ai-leave-termination"
           },
-          "transformation": "Ferie: residual days x monthly pay / 26. No clause on the end of the employment names a divisor: Art. 28 pays the ferie at the retribuzione di fatto and Art. 29 grants the twelfths at the end of the employment; the daily quota of that retribuzione is the monthly pay / 26 of Art. 57 (the exception of Art. 44 c.2 is the daily quota of sickness and injury), and the 26 days of ferie are working days of a six-day week (Art. 26). Permits: residual hours x monthly pay / 173, the hourly quota of the same article, the measure Art. 24 (p. 16) uses for the permits not taken in the year ('saranno pagati con la retribuzione di fatto di cui all’art. 55 in atto al momento della scadenza'), the reading adopted for Commercio. The ferie and permits it pays accrue under Artt. 24, 26 and 29 (work_rules.leave_rules)."
-        }
+          "transformation": "Ferie: residual days x monthly pay / 26. No clause on the end of the employment names a divisor: Art. 28 pays the ferie at the retribuzione di fatto and Art. 29 grants the twelfths at the end of the employment; the daily quota of that retribuzione is the monthly pay / 26 of Art. 57 (the exception of Art. 44 c.2 is the daily quota of sickness and injury), and the 26 days of ferie are working days of a six-day week (Art. 26). Permits: residual hours x monthly pay / 173, the hourly quota of the same article, the measure Art. 24 (p. 16) uses for the permits not taken in the year ('saranno pagati con la retribuzione di fatto di cui all’art. 55 in atto al momento della scadenza'), the reading adopted for Commercio. The ferie and permits it pays accrue under Artt. 24, 26 and 29 (work_rules.leave_rules). The ferie paid at the end stay out of the TFR base: art. 79, p. 29, excludes 'l'indennità sostitutiva di ferie, di cui all'art. 29'."
+        },
+        "ferie_in_tfr": false
       },
       "ferie_accrual": {
         "month_credit": "more_than_half",
@@ -3022,7 +3163,37 @@
             "transformation": "A fraction of month of more than 15 days counts as a whole month (more_than_half): Art. 51 (PDF p. 23): 'Le frazioni di anno sono computate a tutti gli effetti contrattuali per dodicesimi, computando come mese intero le frazioni di mese superiori a 15 giorni.' The clause of these hours has no month rule of its own. Art. 24, nota a verbale (PDF pp. 16-17): 'per prestazioni lavorative ridotte si intendono, oltre a quella dovuta ad assunzione o risoluzione del rapporto nel corso dell'anno, quelle derivanti dall'assenza del lavoratore dal servizio per una delle seguenti cause: T.B.C.; aspettativa per una delle cause previste dal CCNL o dalle leggi vigenti; astensione facoltativa post-partum; o per una delle altre cause per le quali non è prevista la corresponsione della retribuzione'. READING: the note stands under the permits and says which absences reduce them, and the reduction is in twelfths as in art. 51; the article does not write the sum out. By the other reading an unpaid month would keep its hours, 2.67 at level 4. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served. READING: the days of the optional parental leave are left out too (parental_leave_unserved). Art. 34 c. 5 D.Lgs. 151/2001 counts them for the 'riposi' 'salvo quanto diversamente previsto dalla contrattazione collettiva'; that wording is of D.Lgs. 105/2022, in force from 13 August 2022, and the text of 7 September 2021 is older: it could not have it in mind. By the other reading, the rule of the law, a month of the leave would mature 2.67 hours, and 3.33 more with six years of service: for who leaves on 30 April 2026, hired in 2020, level 4, 24.74 and 30.92 euro."
           }
         }
-      ]
+      ],
+      "permit_deadline": {
+        "carry_until_month": 6,
+        "buckets": [
+          "ex_festivita",
+          "rol"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 24",
+            "page": "16",
+            "quote": "I permessi non fruiti entro l'anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all'art. 55 in atto al momento della scadenza, oppure potranno essere fruiti in epoca successiva e, comunque, non oltre il 30 giugno dell'anno successivo."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "The employer chooses (permit_carryover)."
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -3040,28 +3211,42 @@
           "integration_rate": "1"
         }
       ],
-      "comporto_calendar_year": true,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-farmacie-private-2021",
-            "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-            "kind": "tabella_retributiva",
-            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+            "document_id": "farmacie-private-h121-ccnl-testo",
+            "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+            "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
           },
-          "section": "Artt. 43-44",
-          "quote": "Durante la malattia o infortunio il lavoratore non in prova ha diritto alla conservazione del posto per un periodo massimo di 180 giorni in un anno solare [...] 1. il 100% della quota giornaliera della retribuzione di fatto per i primi 3 giorni (periodo di carenza); 2. l’80% della quota giornaliera della retribuzione di fatto per i giorni dal 4° al 20°; 3. il 100% della quota giornaliera della retribuzione di fatto per i giorni dal 21° in poi."
+          "section": "Artt. 43-44; art. 15 c. 10",
+          "page": "13-20-21",
+          "quote": "il lavoratore non in prova ha diritto alla conservazione del posto per un periodo massimo di 180 giorni in un anno solare [...] 1. il 100% della quota giornaliera della retribuzione di fatto per i primi 3 giorni (periodo di carenza); [...] 2. l'80% della quota giornaliera della retribuzione di fatto per i giorni dal 4° al 20°; [...] 3. il 100% della quota giornaliera della retribuzione di fatto per i giorni dal 21° in poi. [...] si ottiene applicando i criteri adottati dall'INPS e dall'INAIL [...] Le indennità a carico del datore di lavoro non sono dovute se l'INPS non corrisponde per qualsiasi motivo l'indennità"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2021-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2021-11-01",
+          "verification_status": "unverified"
         },
-        "transformation": "Art. 44 b): 100% for the three days of carenza, 80% for days 4-20 and 100% from day 21 of the gross daily quota, stored as day_bands of the episode; comporto of 180 days in the calendar year (Art. 43), counted over every episode of the year. Read on 2026-10-30."
-      }
+        "transformation": "100% of the daily quota for the three waiting days, then the INPS indemnity topped up to 80% from day 4 to day 20 and to 100% from day 21, for 180 days in any 365: the text says 'anno di calendario' (art. 3) when it means the calendar year. The quota is the one of INPS, a thirtieth for impiegati and quadri on calendar days (art. 57 leaves art. 44 out of the divisor 26). Nothing of the employer in the probation: art. 44 pays 'durante il periodo di malattia, previsto dall'art. 43', which is of the worker 'non in prova'; the INPS indemnity stays due by law. The days of a vertical or mixed part time are in proportion (art. 15 c. 10).",
+        "note": "DECLARED READING: when INPS refuses the indemnity the top-up falls and the three waiting days stay, as INPS never pays them (156.34 at level 4 with one increment in April 2026)."
+      },
+      "daily_divisor_method": "by_30",
+      "integration_follows_indemnity": true,
+      "after_probation": true,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 12,
+          "comporto_days": 180,
+          "window_days": 365
+        }
+      ],
+      "vertical_window_proportional": true
     },
     "notice": {
       "bands": [
@@ -3117,12 +3302,29 @@
           "months": 0,
           "days": 15,
           "categories": []
+        },
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 0,
+          "days": 30,
+          "categories": [],
+          "roles": [
+            "public_competition_winner"
+          ]
         }
       ],
       "starts": "first_or_sixteenth",
       "tfr_base": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "farmacie-private-h121-ccnl-testo",
@@ -3136,7 +3338,7 @@
           "section": "Art. 73",
           "quote": "I termini di preavviso sono i seguenti:  \n- Quadri (Aree Q1 – Q2 – Q3): 90 giorni di calendario \n- primo livello: 90 giorni di calendario \n- secondo livello: 60 giorni di calendario \n- terzo e quarto livello: 45 giorni di calendario \n- quinto e sesto livello: 15 giorni di calendario \ne decorrono dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. Art. 69 (p. 27) pays the 'retribuzione globale in atto' of the period 'comprensiva dei ratei di 13a e 14a mensilità'. Art. 79 (p. 29) keeps 'l'indennità sostitutiva del preavviso' out of the TFR. The debt of the worker who resigns without notice is without the ratei (worker_debt_without_ratei): art. 75 (p. 28) lets the employer withhold 'una somma corrispondente alla retribuzione di fatto del periodo di mancato preavviso, in conformità a quanto stabilito nel precedente art. 73', the article of the terms, and does not name the ratei that art. 69 adds for the employer. Art. 55 (p. 24) defines the retribuzione di fatto as the items of art. 54 and the other continuous elements; arts. 62 and 63 (p. 25) make the 13th and the 14th each 'una mensilità della retribuzione di fatto', so that pay is what the ratei are made of. The opposite reading takes the ratei as one of those continuous elements, or art. 75 as the mirror of art. 69 and of art. 2118 c.c. Level 1 in March 2026, three months: 5909.91 without the ratei, 6892.31 with them. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. Art. 69 (p. 27) pays the 'retribuzione globale in atto' of the period 'comprensiva dei ratei di 13a e 14a mensilità'. Art. 79 (p. 29) keeps 'l'indennità sostitutiva del preavviso' out of the TFR. The debt of the worker who resigns without notice is without the ratei (worker_debt_without_ratei): art. 75 (p. 28) lets the employer withhold 'una somma corrispondente alla retribuzione di fatto del periodo di mancato preavviso, in conformità a quanto stabilito nel precedente art. 73', the article of the terms, and does not name the ratei that art. 69 adds for the employer. Art. 55 (p. 24) defines the retribuzione di fatto as the items of art. 54 and the other continuous elements; arts. 62 and 63 (p. 25) make the 13th and the 14th each 'una mensilità della retribuzione di fatto', so that pay is what the ratei are made of. The opposite reading takes the ratei as one of those continuous elements, or art. 75 as the mirror of art. 69 and of art. 2118 c.c. Level 1 in March 2026, three months: 5909.91 without the ratei, 6892.31 with them. The first is kept (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). Forty-five days at the end of an apprenticeship (Allegato II, E, p. 38: 'dando un preavviso, ai sensi di quanto disposto dalla legge, di 45 giorni'), which art. 11 of 2021 does not repeat and art. 9 keeps in force. A sickness or an injury in the notice stops it (art. 78, p. 28: 'sospendono il decorso del termine'). An employer that ends the notice of a resignation early owes the days left (art. 75, p. 28: 'dovrà corrispondere al lavoratore l'indennità sostitutiva per il periodo di anticipata risoluzione'). A graduate of areas Q and level 1 who won a public competition gives 30 days (art. 73, p. 27: 'la cui durata è ridotta da 90 a 30 giorni'), role public_competition_winner.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3147,7 +3349,13 @@
           "review_id": "2026-12-23-ai-farmacie-private-h121-notice-debt"
         }
       },
-      "worker_debt_without_ratei": true
+      "worker_debt_without_ratei": true,
+      "apprentice_end_days": 45,
+      "suspended_by": [
+        "sickness",
+        "injury"
+      ],
+      "early_end_indemnity": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -3191,8 +3399,28 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2021-09-07",
           "verification_status": "unverified"
-        }
-      }
+        },
+        "note": "4 October, a national holiday from 2026 (L. 151/2025), is not in the list of art. 23, which is closed: its Sunday pays no quota (59.34 at level 4 of the urban table in 2026 under the other reading). Nothing is due for a holiday in a disciplinary suspension or an unjustified absence (art. 23, p. 16: 'Nulla è dovuto al lavoratore nel caso che le festività ricorrano in un periodo di sospensione della retribuzione e dal servizio')."
+      },
+      "unpaid_in_suspension": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron",
+        "11-04"
+      ],
+      "unpaid_reasons": [
+        "disciplinary_suspension",
+        "unjustified_absence"
+      ]
     },
     "parental_hourly": {
       "provenance": {
@@ -3277,7 +3505,6 @@
       "injury": {
         "carenza_rate": "1",
         "integration_rate": "1",
-        "average_pay": true,
         "advanced": true,
         "provenance": {
           "status": "derived",
@@ -3289,11 +3516,46 @@
               "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
               "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
             },
-            "section": "Artt. 43-45",
+            "section": "Art. 44",
             "page": "20-21",
-            "quote": "Nel caso di infortunio sul lavoro il trattamento retributivo riconosciuto al dipendente sarà integrato al 100%."
+            "quote": "Nel caso di infortunio sul lavoro il trattamento retributivo riconosciuto al dipendente sarà integrato al 100%. [...] Nel caso in cui l'indennità di infortunio a carico dell'INAIL fosse superiore alla normale retribuzione, al lavoratore sarà corrisposto quanto erogato dall'INAIL. [...] la quota giornaliera della retribuzione, stante la sua natura integrativa, si ottiene applicando i criteri adottati dall'INPS e dall'INAIL"
           },
-          "note": "Use the worker-favourable full waiting pay, and the INAIL daily basis on indemnified days (art. 44: “si ottiene applicando i criteri adottati dall’INPS e dall’INAIL”). Advance the full INAIL amount with a zero floor on the top-up. Separate injury retention and actual insurer earnings are not modelled."
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "The normal pay for the waiting days and, with the INAIL indemnity advanced by the employer, for the days after; no top-up when the indemnity alone is higher, and the worker keeps it whole.",
+          "note": "DECLARED READING: 100% is of the normal pay of the days lost, not of the INAIL average daily pay, which holds the extra months: the top-up is 'integrativa' and c. 3 compares the indemnity with 'la normale retribuzione'. The separate 180 days of the injury (art. 43) are not modelled."
+        }
+      },
+      "maternity": {
+        "extra_month_share": "0.20",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-h121-ccnl-testo",
+              "title": "CCNL 7 settembre 2021, testo ufficiale UILTuCS",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
+              "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
+            },
+            "section": "Art. 62 u.c.",
+            "page": "25",
+            "quote": "la tredicesima mensilità limitatamente all'aliquota corrispondente al 20% (venti per cento) della retribuzione di fatto di cui all'art. 55"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2021-11-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "The months of compulsory maternity leave give 20% of their ratei of the tredicesima, the INPS indemnity holding the rest (D.Lgs. 151/2001 art. 23).",
+          "note": "Art. 63, last paragraph, p. 26, owes no quattordicesima for the same months: 'Nessun obbligo incombe al datore di lavoro'. The engine has one share for every extra month, so the quattordicesima keeps 20% of their ratei too, 129.42 for five months at level 4 with one increment."
         }
       }
     }

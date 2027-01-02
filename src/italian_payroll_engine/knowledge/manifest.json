@@ -935,7 +935,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-private-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "d19c10367f7545db29aa3431c8ae4337ef6671c0b5e11c6fec9ace03d0be23e6",
+      "source_hash": "2932a3942e8d6282a6965fd78357bb162d888d2e2bdaf686b80a89773ad5a939",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-private-h121.json.gz"
@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "c9c9c84ce61d8a3e1be7853c661f7fa92afb5e47d898bc2226c325565d2e5efe",
+      "source_hash": "5598e945ff6b2ef9704c0a7296a3b037d71bacbf9dc0b05234732691a3b09f32",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"
