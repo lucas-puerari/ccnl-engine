@@ -53,7 +53,7 @@ Federmeccanica art. 7: `harsh_site` aumenta ogni importo del 10% (alta montagna,
 
 ## Reperibilità { #standbyevent }
 
-`kind` (`StandbyKind`: ore, giorno lavorato, riposo, festivo, settimana, settimana con festivo, settimana con festivo e riposo; notte, giorno o mese residenziale a quota fissa in Cooperative sociali e RSA AIOP art. 60), `quantity`, `calls`. Usa le tariffe per fascia di livello e data in `work_rules.standby_rules`, più il compenso per ogni chiamata con intervento. Imponibile IRPEF e INPS; TFR secondo CCNL (Federmeccanica: escluso). Senza tariffa per CCNL o data: `MissingRuleError`.
+`kind` (`StandbyKind`: ore, giorno lavorato, riposo, festivo, settimana, settimana con festivo, settimana con festivo e riposo; notte, giorno o mese residenziale a quota fissa in Cooperative sociali e RSA AIOP art. 60; mese intero come quota della paga mensile nelle Farmacie private art. 20), `quantity`, `calls`. Usa le tariffe per fascia di livello e data in `work_rules.standby_rules`, più il compenso per ogni chiamata con intervento. Imponibile IRPEF e INPS; TFR secondo CCNL (Federmeccanica: escluso). Senza tariffa per CCNL o data: `MissingRuleError`.
 
 ## Cottimo { #pieceworkevent }
 

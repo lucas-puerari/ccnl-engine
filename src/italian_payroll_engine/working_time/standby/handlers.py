@@ -213,11 +213,15 @@ def _band_pay(
 
     Raises:
         MissingRuleError: When the event counts hours and the CCNL pays by
-            the day only (no ``hourly_divisor``), or the hours of a holiday,
-            which only the CCNLs that pay a share of the hour set.
+            the day only (no ``hourly_divisor``), or the hours of a holiday or a
+            month, which only the CCNLs that pay a share of the pay set.
     """
-    if event.kind is StandbyKind.HOLIDAY_HOURS:
-        msg = "the CCNL sets no pay for an hour of standby on a holiday: state days"
+    unpriced = {
+        StandbyKind.HOLIDAY_HOURS: "an hour of standby on a holiday",
+        StandbyKind.MONTH: "a month of standby",
+    }.get(event.kind)
+    if unpriced is not None:
+        msg = f"the CCNL sets no pay for {unpriced}: state days"
         raise MissingRuleError(
             msg, as_of=event.event_date, feature=_FEATURE, ruleset=ruleset
         )

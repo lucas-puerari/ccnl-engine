@@ -1,4 +1,4 @@
-"""Pay of the hours of standby at a share of the normal hour."""
+"""Pay of the standby at a share of the normal hour or of the month."""
 
 from __future__ import annotations
 
@@ -21,15 +21,25 @@ if TYPE_CHECKING:
 __all__ = ["share_pay"]
 
 _FEATURE = "standby"
+#: What the caller is told of a unit without a share: message and remediation.
+_HOURS_ONLY = (
+    "the CCNL pays standby by the hour, and no fee for a call",
+    "state hours, and the work of a call as a SeparateWorkEvent",
+)
+_HOURS_OR_MONTH = (
+    "standby is paid by the hour or the month, without the fee of a call",
+    "state hours or a month, and the fee of a call as a BonusEvent",
+)
 
 
 def share_pay(
     event: StandbyEvent, shares: StandbyHourShares, hourly: HourlyTerms
 ) -> tuple[Decimal, Decimal]:
-    """Return the hourly rate of a standby and its pay.
+    """Return the rate of a unit of standby and its pay.
 
     Returns:
-        The share of the normal hour and the rounded pay of the hours.
+        The share of the normal hour, or of the monthly pay at the hours of
+        the worker, and the rounded pay of the units.
 
     Raises:
         MissingRuleError: When the event counts days or calls, which the
@@ -38,17 +48,20 @@ def share_pay(
     series = {
         StandbyKind.HOURS: shares.workday,
         StandbyKind.HOLIDAY_HOURS: shares.holiday,
+        StandbyKind.MONTH: shares.month,
     }.get(event.kind)
     if series is None or event.calls:
-        msg = "the CCNL pays standby by the hour, and no fee for a call"
+        msg, remediation = _HOURS_ONLY if shares.month is None else _HOURS_OR_MONTH
         raise MissingRuleError(
             msg,
             as_of=event.event_date,
             feature=_FEATURE,
             ruleset=hourly.ruleset,
-            remediation="state hours, and the work of a call as a SeparateWorkEvent",
+            remediation=remediation,
         )
     with rule_scope(ruleset=hourly.ruleset, feature=_FEATURE):
         share = series.value_at(event.event_date)
-    rate = share * hourly.base(event.event_date, "StandbyEvent.kind", _FEATURE).rate
+    base = hourly.base(event.event_date, "StandbyEvent.kind", _FEATURE)
+    month = event.kind is StandbyKind.MONTH
+    rate = share * (base.monthly * hourly.day_share if month else base.rate)
     return rate, money(rate * event.quantity)
