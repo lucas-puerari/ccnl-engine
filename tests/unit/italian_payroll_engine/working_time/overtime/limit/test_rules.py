@@ -14,6 +14,11 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
@@ -266,3 +271,20 @@ def test_the_elastic_share_of_a_vertical_part_time() -> None:
     (notice,) = limit_notices(event, limits, patterned=True)
     assert notice.code == ELASTIC_LIMIT_PASSED
     assert limit_notices(event, limits) == ()
+
+
+def test_the_consent_notice_names_the_free_hours_and_the_clause() -> None:
+    """ANCE: 250 less 150 with consent leaves 100 free; 101 needs consent."""
+    limits = _ance()
+    assert limit_notices(_overtime(Decimal(91)), limits) == (
+        CalculationIssue(
+            CONSENT_NEEDED,
+            "overtime on 2026-03-10: 101 hours in the year; past 100 the CCNL "
+            "requires the worker's consent",
+            CalculationStatus.FINAL,
+            source=limits.provenance.location,
+            capability="overtime",
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        ),
+    )

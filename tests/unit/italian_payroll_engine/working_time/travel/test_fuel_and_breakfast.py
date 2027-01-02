@@ -15,6 +15,7 @@ from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.travel.rules import (
     _breakfast_quota,
     fuel_refund_parts,
+    quota_amount,
 )
 
 _DAY = date(2026, 3, 10)
@@ -35,8 +36,9 @@ def test_quota_only_pays_an_eligible_breakfast() -> None:
     claim = replace(_BASE, breakfast=True)
     assert _breakfast_quota(_BASE, quota) == Decimal(0)
     assert _breakfast_quota(claim, quota) == Decimal("2.19")
-    with pytest.raises(MissingRuleError, match="no breakfast quota"):
+    with pytest.raises(MissingRuleError, match="no breakfast quota") as missing:
         _breakfast_quota(claim, quota.model_copy(update={"breakfast": None}))
+    assert (missing.value.as_of, missing.value.feature) == (_DAY, "travel_allowance")
     with pytest.raises(MissingRuleError, match="no breakfast quota"):
         _breakfast_quota(replace(claim, abroad=True), quota)
 
@@ -67,5 +69,25 @@ def test_fuel_refund_needs_an_effective_rule_and_caps_only_its_exemption() -> No
         ),
         (replace(claim, event_date=date(2020, 10, 8)), terms),
     ):
-        with pytest.raises(MissingRuleError, match="no fuel mileage formula"):
+        with pytest.raises(MissingRuleError, match="no fuel mileage formula") as raised:
             fuel_refund_parts(event, rule_terms)
+        assert (raised.value.as_of, raised.value.feature) == (
+            event.event_date,
+            "travel_allowance",
+        )
+    # The formula applies from its first day included.
+    first = replace(claim, event_date=rule.from_day)
+    assert fuel_refund_parts(first, terms)[:2] == (Decimal(42), Decimal(42))
+
+
+def test_a_claimed_breakfast_is_added_to_the_quotas_of_the_day() -> None:
+    """One lunch and a breakfast are the two quotas together."""
+    work = load_ccnl(_AGREEMENT).work_rules
+    assert work is not None
+    assert work.travel_allowance is not None
+    quota = work.travel_allowance.quotas
+    assert quota is not None
+    lunch = replace(_BASE, meals=1, overnight=False, hours_away=Decimal(13))
+    without = quota_amount(lunch, quota, _AGREEMENT)
+    with_it = quota_amount(replace(lunch, breakfast=True), quota, _AGREEMENT)
+    assert with_it - without == Decimal("2.19")

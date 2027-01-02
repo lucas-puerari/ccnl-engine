@@ -91,6 +91,21 @@ class TestEpisode:
                     {2026: Decimal(-1)},
                 )
             ],
+            *[
+                ({name: Decimal("-0.01")}, f"SicknessEpisode.{name}")
+                for name in (
+                    "prior_normal_net_monthly_pay",
+                    "waiting_monthly_global_addition",
+                )
+            ],
+            (
+                {"prior_inps_days_in_year": -1},
+                "SicknessEpisode.prior_inps_days_in_year",
+            ),
+            (
+                {"prior_inps_days_in_year": 367},
+                "SicknessEpisode.prior_inps_days_in_year",
+            ),
             ({"daily_contributions": -1}, "SicknessEpisode.daily_contributions"),
             ({"daily_contributions": 1001}, "SicknessEpisode.daily_contributions"),
             ({"prior_worked_days": -1}, "SicknessEpisode.prior_worked_days"),
@@ -188,6 +203,9 @@ class TestEpisode:
                 contractual_daily_wage_by_year={2026: Decimal(0)},
                 unjustified_absence_hours_before=Decimal(0),
                 wage_guarantee_net=Decimal(0),
+                prior_normal_net_monthly_pay=Decimal(0),
+                waiting_monthly_global_addition=Decimal(0),
+                prior_inps_days_in_year=366,
                 inps_base=InpsSicknessBase(Decimal(1200), Decimal(0)),
                 inps_recognized=False,
                 short_absence_exempt=False,
@@ -208,6 +226,7 @@ class TestEpisode:
                 medical_visit_hours=Decimal(".5"),
                 daily_contributions=0,
                 prior_worked_days=0,
+                prior_inps_days_in_year=0,
             )
         )
 
