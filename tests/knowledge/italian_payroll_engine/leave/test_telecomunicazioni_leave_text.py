@@ -106,13 +106,15 @@ def test_fifteen_shifts_a_week_accrue_eighty_hours(
 
 
 @pytest.mark.parametrize(
-    ("hired", "paid"), [(date(2016, 3, 1), "162.81"), (date(2016, 2, 1), "169.59")]
+    ("hired", "paid"), [(date(2016, 4, 1), "160.84"), (date(2016, 3, 1), "169.59")]
 )
 def test_twenty_five_days_over_ten_years(hired: date, paid: str) -> None:
     """Art. 31 c. 1 p. 84: 'oltre dieci anni'.
 
-    Art. 41 p. 104 adds five EUR 25.56 steps: EUR 2116.53 monthly.
-    24 or 25 annual days / 12 x EUR 2116.53 / 26 gives EUR 162.81 or 169.59.
+    Ten years end on 1 March 2026 for the second worker: during March the
+    service is over ten years. Art. 41 p. 104 adds four or five EUR 25.56
+    steps: EUR 2090.97 or 2116.53 monthly. 24 / 12 x 2090.97 / 26 = 160.84;
+    25 / 12 x 2116.53 / 26 = 169.59.
     """
     result = run_tlc(hired=hired, ended=date(2026, 3, 31))
     assert cents(result, "leave_ferie") == {"leave_ferie": paid}

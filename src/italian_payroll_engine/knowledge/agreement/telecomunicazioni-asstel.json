@@ -5693,7 +5693,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "35558466868573d115ca14cbe771a6befd38ee9f13e2c8b46a863234cfbf323d",
+    "source_hash": "28d9a03471d80808d9ec80e422700941ba42c928b5ec0ef64cf2746dc144c17b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7234,7 +7234,7 @@
           "annual_days": "24"
         },
         {
-          "service_months_min": 121,
+          "service_months_min": 120,
           "annual_days": "25"
         }
       ],
@@ -7253,7 +7253,7 @@
           "section": "Art. 31 c. 1",
           "quote": "anzianità di servizio oltre dieci anni avranno diritto ad un giorno in più"
         },
-        "transformation": "24 days through ten years and 25 beyond. With completed months, the first tier strictly above 120 is 121."
+        "transformation": "24 days through ten years and 25 beyond. Service is counted on the first day of the month: a worker with 120 completed months on that day is beyond ten years during the month."
       },
       "permits": [
         {
@@ -10294,7 +10294,7 @@
           "section": "Art. 24 cc. 1-4",
           "quote": "un compenso non inferiore alla differenza tra la sua normale retribuzione e la retribuzione minima contrattuale"
         },
-        "transformation": "From the first day, including temporary replacements, pay the higher contractual minimum less normal pay. Through 30 June use the higher level. From 1 July use the higher area and relevant band (first band if unspecified), or the higher band within the same area. Caller selects the destination. The promotion test changes from 9 months at level 6 or 6 elsewhere to 9 months in Area C or 6 elsewhere, within 3 years, for qualifying non-continuous duties. Protected replacements generally do not count. A higher band within the same area requires express confirmation after six continuous months. The promotion tests are not automated."
+        "transformation": "From the first day, including temporary replacements, pay the higher contractual minimum less normal pay. Through 30 June use the higher level. From 1 July use the higher area and relevant band (first band if unspecified), or the higher band within the same area. Caller selects the destination. The promotion test changes from 9 months at level 6 or 6 elsewhere to 9 months in Area C or 6 elsewhere, within 3 years, for qualifying non-continuous duties. Protected replacements generally do not count. A higher band within the same area requires express confirmation after six continuous months. The promotion tests are not automated. DECLARED READING: the minimum pay of the higher area includes the fixed allowances of the destination profile (sector ERS, function allowance, C4 element); the text says only 'retribuzione minima contrattuale'. From C1 to D1 in July 2026 this is 652.32 euro a month against 499.20 on the TEM alone."
       }
     }
   }

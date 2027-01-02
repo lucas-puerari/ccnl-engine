@@ -118,7 +118,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired0-162.81]",
         "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years[hired1-169.59]"
       ],
-      "remediation": "The inclusive tier starts at 121 completed months; 120 still earns 24 days."
+      "remediation": "The tier starts at 120 months completed on the first day of the month: from that day the worker is beyond ten years."
     },
     {
       "id": "annual_leave_termination_payout",
