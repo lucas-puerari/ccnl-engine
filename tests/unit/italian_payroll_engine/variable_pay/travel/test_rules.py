@@ -20,9 +20,11 @@ from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import (
+    band_daily_amount,
     capped,
     discounted_daily,
     divided_band,
+    frozen_rises,
     tfr_part,
     unstated_duration,
 )
@@ -317,3 +319,40 @@ def test_notice_for_assuming_a_mission_exceeded_the_day(
         blocks=False,
     )
     assert notices == ([notice] if expected else [])
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "hourly", "rises"),
+    [
+        ("autoferrotranvieri-internavigatori", "140", None, "200.00"),
+        (
+            "autoferrotranvieri-internavigatori",
+            "140",
+            HourlyTerms(day_share=Decimal("0.5")),
+            "100.00",
+        ),
+        ("autoferrotranvieri-internavigatori", None, None, "0"),
+        ("fiori-recisi-ancef", "1", None, "0"),
+    ],
+    ids=["full-time", "half-time", "no-level", "no-freeze"],
+)
+def test_the_rises_a_frozen_diaria_leaves_out(
+    ccnl_id: str, level: str | None, hourly: HourlyTerms | None, rises: str
+) -> None:
+    """250 euro at 175 from March 2025: 200 at 140, half of it at half time."""
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(rules, ccnl_id, hourly=hourly, level_code=level)
+
+    assert frozen_rises(_event(), rules, terms) == Decimal(rises)
+
+
+def test_a_frozen_diaria_is_a_share_of_the_pay_without_the_rises() -> None:
+    """(1,700.00 - 200.00) / 30 x 50%: 25.00."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(
+        rules, ccnl_id, monthly_pay=Decimal("1700.00"), level_code="140"
+    )
+    event = _event(days=1, hours_away=Decimal(13), overnight=False)
+
+    assert band_daily_amount(event, rules, terms) == Decimal("25.00")

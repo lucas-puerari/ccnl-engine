@@ -12,7 +12,10 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
-from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.band.models import (
+    FrozenPayRises,
+    TravelAllowanceBand,
+)
 from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.quota.models import (
@@ -80,6 +83,8 @@ class CcnlTravelAllowance(BaseModel):
         bands_excluded: Codes of the allowances that monthly pay leaves out
             (Autoferrotranvieri: the EDR 2024 'non rientra nella retribuzione
             normale', intesa 11 dicembre 2024); empty for none.
+        bands_frozen: The rises since a freeze of the diaria, left out of
+            that monthly pay too; ``None`` without a freeze.
         overnight_share: Share of that daily pay added to a band paid on a
             day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
             and 11: the pernottazione, 40%); ``None`` without one.
@@ -199,6 +204,7 @@ class CcnlTravelAllowance(BaseModel):
     mission_duration: bool = False
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_excluded: tuple[str, ...] = ()
+    bands_frozen: FrozenPayRises | None = None
     overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))

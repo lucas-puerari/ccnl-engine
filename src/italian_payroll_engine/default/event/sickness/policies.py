@@ -158,4 +158,12 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "indemnity, with a sickness_dependants_unknown notice; False pays two "
         "fifths of it until the day before the discharge",
     ),
+    "SicknessEpisode.dependants": requires_fact(
+        "sickness",
+        "event.dependants",
+        FactEnforcement.REPORTED,
+        "unknown number of dependants: the reduced days have the ordinary rate, "
+        "with a non-blocking sickness_dependants_unstated notice when the CCNL "
+        "pays more with several",
+    ),
 }

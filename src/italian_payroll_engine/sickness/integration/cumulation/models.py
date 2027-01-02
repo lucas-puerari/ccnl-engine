@@ -21,6 +21,9 @@ from italian_payroll_engine.sickness.comporto.prolonged.models import ProlongedC
 from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
     CalendarFullPay,
 )
+from italian_payroll_engine.sickness.cumulation.dependants.models import (
+    DependantsRate,
+)
 from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
@@ -77,6 +80,8 @@ class SicknessCumulation(BaseModel):
             over the window.
         reduced_integration_rate: Rate of the days of the chain past the
             full-pay days of the band.
+        dependants_rate: The higher reduced rate of a worker with several
+            dependants, if any.
         bands: Seniority bands, in increasing seniority; the first starts
             at ``0`` months.
         short_absences: Reduction of repeated short absences, if any.
@@ -179,6 +184,7 @@ class SicknessCumulation(BaseModel):
     share_with_injury: bool = False
     reset_after_days: int | None = Field(default=None, ge=1)
     reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    dependants_rate: DependantsRate | None = None
     bands: tuple[SicknessSeniorityBand, ...] = Field(min_length=1)
     short_absences: ShortAbsenceReduction | None = None
     hospital_stay: HospitalStayRule | None = None
@@ -226,6 +232,19 @@ class SicknessCumulation(BaseModel):
     reduced_uncovered_only: bool = False
     extra_months_within_comporto: bool = False
     leave_past_comporto: LeavePastComporto | None = None
+
+    def reduced_rate(self, dependants: int | None) -> Decimal:
+        """Return the rate of a reduced day for a worker with ``dependants``.
+
+        Returns:
+            The rate of :attr:`dependants_rate` past its number of
+            dependants; :attr:`reduced_integration_rate` otherwise, and when
+            they are not stated.
+        """
+        rule = self.dependants_rate
+        if rule is None or dependants is None or dependants <= rule.more_than:
+            return self.reduced_integration_rate
+        return rule.rate
 
     @property
     def scales_term(self) -> bool:

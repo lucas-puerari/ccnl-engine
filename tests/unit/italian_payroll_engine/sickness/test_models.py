@@ -106,6 +106,8 @@ class TestEpisode:
                 {"prior_inps_days_in_year": 367},
                 "SicknessEpisode.prior_inps_days_in_year",
             ),
+            ({"dependants": -1}, "SicknessEpisode.dependants"),
+            ({"dependants": "3"}, "SicknessEpisode.dependants"),
             ({"daily_contributions": -1}, "SicknessEpisode.daily_contributions"),
             ({"daily_contributions": 1001}, "SicknessEpisode.daily_contributions"),
             ({"prior_worked_days": -1}, "SicknessEpisode.prior_worked_days"),
@@ -216,6 +218,7 @@ class TestEpisode:
                 intensive_support_disability_illness=False,
                 periodic_check=False,
                 has_dependants=False,
+                dependants=0,
             )
         )
         validate_episode(

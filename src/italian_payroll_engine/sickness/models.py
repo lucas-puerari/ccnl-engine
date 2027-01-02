@@ -70,6 +70,9 @@ class SicknessEpisode:
         has_dependants: Whether the worker has dependants (*familiari a
             carico*) for INPS, which pays two fifths of the indemnity in the
             stay of one without; ``None`` pays it whole, with a notice.
+        dependants: Number of dependants (*persone a carico*) for a CCNL that
+            pays more on the reduced days of a worker with several; ``None``
+            pays the ordinary rate, with a notice.
         convalescence: Certified continuous convalescences after a hospital
             stay of the episode, each its first and last day, the first the
             day after a stay ends; ``()`` for none, ``None`` when not stated.
@@ -195,6 +198,7 @@ class SicknessEpisode:
     prior_worked_days: int | None = None
     hospital_stays: tuple[tuple[date, date], ...] | None = None
     has_dependants: bool | None = None
+    dependants: int | None = None
     convalescence: tuple[tuple[date, date], ...] | None = None
     serious_illness: bool | None = None
     service_cause: bool | None = None

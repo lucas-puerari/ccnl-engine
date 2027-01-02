@@ -28,6 +28,7 @@ __all__ = [
     "capped",
     "discounted_daily",
     "divided_band",
+    "frozen_rises",
     "mission_discount",
     "tfr_part",
     "unstated_duration",
@@ -230,6 +231,22 @@ def unstated_duration(
     ]
 
 
+def frozen_rises(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Return the rises of the monthly pay the frozen diaria leaves out.
+
+    Returns:
+        Those of the level, at the hours of a part-time worker; zero without
+        a freeze.
+    """
+    frozen = rules.bands_frozen
+    if frozen is None or terms.level_code is None:
+        return _ZERO
+    share = Decimal(1) if terms.hourly is None else terms.hourly.day_share
+    return frozen.at(terms.level_code, event.event_date) * share
+
+
 def band_daily_amount(
     event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
 ) -> Decimal:
@@ -259,7 +276,9 @@ def band_daily_amount(
     with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
         daily = series.value_at(event.event_date)
     if rules.bands_divisor is not None:
-        monthly = terms.monthly("pay", rules.bands_excluded)
+        monthly = terms.monthly("pay", rules.bands_excluded) - frozen_rises(
+            event, rules, terms
+        )
         daily = divided_band(event, rules, daily, monthly)
     daily = mission_daily(event, rules.mission_diaria, daily)
     return discounted_daily(event, rules, daily)
