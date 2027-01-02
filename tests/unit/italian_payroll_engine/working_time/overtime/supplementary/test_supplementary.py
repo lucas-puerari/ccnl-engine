@@ -279,3 +279,61 @@ def test_an_unknown_split_still_shows_the_higher_rate() -> None:
 
     assert excess is not None
     assert excess.rate == rule.rate.value_at(_DAY)
+
+
+def _weekly(**update: object) -> SupplementaryExcess:
+    rule = _rule("metalmeccanico-federmeccanica")
+    fields = {
+        "share": Decimal("0.85"),
+        "full_time_week": Decimal(40),
+        "rate": rule.rate,
+        "provenance": rule.provenance,
+    }
+    return SupplementaryExcess.model_validate(fields | update)
+
+
+@pytest.mark.parametrize(
+    ("before", "past"), [(20, 0), (24, 0), (32, 8), (36, 10), (None, None)]
+)
+def test_a_weekly_limit_counts_every_hour_of_the_week(
+    before: int | None, past: int | None
+) -> None:
+    """Ten hours and a limit of 34, 85% of 40; the yearly facts are not read."""
+    rule = _weekly()
+    event = replace(
+        _event(Decimal(0)),
+        weekly_hours_before=None if before is None else Decimal(before),
+    )
+
+    excess = excess_rate(event, rule)
+
+    assert excess is not None
+    assert excess.unknown is (past is None)
+    assert excess.hours == Decimal(past or 0)
+    assert excess.threshold == (Decimal(0) if past is None else Decimal(34))
+    assert rule.hours_before_fact == "weekly_hours_before"
+
+
+def test_a_yearly_limit_counts_the_supplementary_hours() -> None:
+    """The hours of the week say nothing of the share of a year."""
+    rule = _rule("metalmeccanico-federmeccanica")
+    event = replace(_event(Decimal(515)), weekly_hours_before=Decimal(30))
+
+    assert rule.full_time_week is None
+    assert rule.hours_before(event) == Decimal(515)
+    assert rule.hours_before_fact == "supplementary_hours_before"
+
+
+@pytest.mark.parametrize(
+    "update",
+    [{"monthly": True}, {"share": None, "daily_shares": (_A, _LONG)}],
+    ids=["monthly", "by-the-day"],
+)
+def test_a_share_of_the_week_is_of_no_other_period(update: dict[str, object]) -> None:
+    """One period alone holds the limit."""
+    with pytest.raises(ValidationError) as raised:
+        _weekly(**update)
+
+    assert raised.value.errors()[0]["msg"] == (
+        "Value error, a share of the full-time week is not monthly nor by the day"
+    )

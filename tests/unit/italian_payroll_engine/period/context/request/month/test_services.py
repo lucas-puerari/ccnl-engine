@@ -16,6 +16,7 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthChange, MonthSegment
+from italian_payroll_engine.compensation.payment_day.models import ExtraMonthPay
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import (
     Apprentice,
@@ -32,7 +33,11 @@ from italian_payroll_engine.period.context.request.month import services
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
-from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from tests.unit.italian_payroll_engine.compensation.duties.test_rules import (
     _request as _duties_request,
@@ -344,3 +349,40 @@ def test_training_end_inserts_one_segment_without_changing_held_hours(
     assert result.stretches[-1][1].base == (Decimal("1652.61") / 2).quantize(
         Decimal("0.01"), ROUND_HALF_UP
     )
+
+
+@pytest.mark.parametrize(
+    ("month", "difference"), [(None, "124.13"), (2, None), (3, "124.13")]
+)
+def test_an_extra_month_reads_the_duties_of_the_month_of_its_pay(
+    month: int | None, difference: str | None
+) -> None:
+    """Duties from 1 March are not in an extra month that is the February pay."""
+    run = PayrollRun.thirteenth(2026, 3)
+    request = replace(
+        _duties_request(HigherDuties("5", date(2026, 3, 1))),
+        run=run,
+        payment_date=date(2026, 3, 31),
+    )
+    regular = replace(request, run=PayrollRun.regular(2026, 3))
+    contract = build_context(regular, bundled_repository(), bundled_policies()).contract
+    rules = () if month is None else (_pay_of(month),)
+    parameters = contract.ccnl.parameters.model_copy(update={"extra_month_pay": rules})
+    ccnl = contract.ccnl.model_copy(update={"parameters": parameters})
+    chain = base_chain(request, contract, request.category)[0]
+
+    result = services.month_chains(
+        request,
+        replace(contract, ccnl=ccnl),
+        request.category,
+        (None, RunKind.THIRTEENTH),
+        (chain, chain),
+    )
+
+    paid = [amount for _, amount in result.month.allowances]
+    assert sum(paid, Decimal()) == Decimal(difference or 0)
+
+
+def _pay_of(month: int) -> ExtraMonthPay:
+    source = RuleProvenance(status=ProvenanceStatus.ASSUMED)
+    return ExtraMonthPay(kind="thirteenth", month=month, provenance=source)

@@ -1,7 +1,8 @@
 """Distribuzione cooperativa art. 75: the levels of the apprentices.
 
 Agreement of 29 March 2024 (CNEL 183889, PDF p. 43): two levels below for the
-first 24 months and one level below for the rest, to levels 4 to 1.  Art. 80
+first 24 months and one level below for the rest, to levels 4 to 1; to level 5
+level 6 for the whole training.  Art. 80
 (pp. 44-45) lists the "3° livello super" and the "4° livello super" among the
 levels, so 4S and 3S are counted, the reading more favourable to the worker.
 
@@ -32,6 +33,7 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 @pytest.mark.parametrize(
     ("level", "months", "pay"),
     [
+        ("5", 6, "1378.97"),
         ("4", 23, "1378.97"),
         ("4", 24, "1641.48"),
         ("4S", 23, "1641.48"),

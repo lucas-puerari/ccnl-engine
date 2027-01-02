@@ -96,12 +96,25 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
 
 
 @pytest.mark.parametrize(
-    "missing", ["indemnified_days", "contractual_treatment", "injury_rule", "month_pay"]
+    "missing",
+    [
+        "indemnified_days",
+        "contractual_treatment",
+        "injury_rule",
+        "month_pay",
+        "recognition",
+    ],
 )
 def test_no_separate_parts_without_covered_days_or_a_clause(missing: str) -> None:
     """The extra parts are neither advanced nor recorded without those prerequisites."""
     span = (date(2026, 3, 5), date(2026, 3, 5))
-    event = WorkInjuryEvent(date(2026, 3, 1), span[1], Decimal(12), Decimal(8))
+    event = WorkInjuryEvent(
+        date(2026, 3, 1),
+        span[1],
+        Decimal(12),
+        Decimal(8),
+        inail_recognized=missing != "recognition",
+    )
     slug, level = (
         ("autoscuole-unasca", "4")
         if missing != "contractual_treatment"

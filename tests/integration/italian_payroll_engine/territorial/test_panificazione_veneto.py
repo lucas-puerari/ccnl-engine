@@ -70,6 +70,16 @@ _ERT = {
     "B3": "6.21",
     "B4": "5.00",
 }
+_ERT_FOOD = {
+    "1S": "144.30",
+    "1": "115.44",
+    "2": "94.35",
+    "3A": "81.03",
+    "3": "68.82",
+    "4": "61.05",
+    "5": "53.28",
+    "6": "42.18",
+}
 
 
 def _run(
@@ -199,13 +209,14 @@ def test_no_province_leaves_the_run_provisional() -> None:
         "PeriodFacts.work_province"
     )
     assert issue.blocks is False
-    assert result.notices == (issue,)
+    assert issue in result.notices
+    assert {i.code for i in result.notices} == {"subsector_default", issue.code}
     assert _territorial_blockers(result) == set()
     milano = _run("IT-MI")
     assert set(result.blockers) == set(milano.blockers)
     assert result.is_payable is milano.is_payable
-    (notice,) = json.loads(result_to_json(result))["derived"]["notices"]["$tuple"]
-    assert '"work_province_unknown"' in json.dumps(notice)
+    notices = json.loads(result_to_json(result))["derived"]["notices"]["$tuple"]
+    (notice,) = [n for n in notices if '"work_province_unknown"' in json.dumps(n)]
     assert '"blocks": false' in json.dumps(notice)
 
 
@@ -303,7 +314,8 @@ def test_the_table_of_the_family_is_bundled() -> None:
     assert ert.amount_by_level is not None
     march = date(2026, 3, 1)
     by_level = ert.amount_by_level.items()
-    assert {code: str(s.value_at(march)) for code, s in by_level} == _ERT
+    amounts = {code: str(s.value_at(march)) for code, s in by_level}
+    assert amounts == _ERT | _ERT_FOOD
     a1s = ert.amount_by_level["A1S"]
     assert [p.valid_from for p in a1s.periods] == [
         date(2022, 7, 1),

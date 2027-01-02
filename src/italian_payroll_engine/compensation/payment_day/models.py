@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -12,7 +12,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     RuleProvenance,
 )
 
-__all__ = ["AccrualYear", "PaymentDay"]
+__all__ = ["AccrualYear", "ExtraMonthPay", "PaymentDay"]
 
 
 class AccrualYear(BaseModel):
@@ -56,6 +56,28 @@ class AccrualYear(BaseModel):
     def last_month(self) -> int:
         """Month they end with, that of the run of the extra month."""
         return (self.first_month - 2) % 12 + 1
+
+
+class ExtraMonthPay(BaseModel):
+    """The month whose pay an extra month is, whenever it is paid.
+
+    Distribuzione cooperativa art. 190 c. 1: the tredicesima "nella misura dovuta
+    al lavoratore nel mese di novembre": an increase, a step or a level from 1
+    December is not in it.  A clause that names the last day of a month ("in
+    godimento al 30 giugno") names the pay of that month.
+
+    Attributes:
+        kind: The extra month.
+        month: The month whose pay it is, 1-12; of the year before when it
+            follows the month of the run.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: Literal["thirteenth", "fourteenth"]
+    month: int = Field(ge=1, le=12)
+    provenance: RuleProvenance
 
 
 class PaymentDay(BaseModel):

@@ -263,16 +263,16 @@
       "variant": "sugar_under_3_22_over_3_25",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sugar Art. 35"
+        "section": "Sugar point 12 (replaces Art. 35)"
       },
       "discriminant": "sugar_under_3_22_over_3_25",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_ferie_and_the_paid_rests"
       ],
-      "remediation": "Recheck the linked tests against sugar point 12 (PDF p. 203) when the text changes"
+      "remediation": "LeaveEntitlementTier can only compare inclusive completed months. Distinguish the day after 36 months from the anniversary itself before changing the cutoff; 37 would delay the three extra annual days for almost a month."
     },
     {
       "id": "apprentice_pay_oil_levels_3_to_9_progression",
@@ -1520,7 +1520,7 @@
       "variant": "sugar_difference",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sugar Art. 27"
+        "section": "Sugar point 8 (replaces Art. 27)"
       },
       "discriminant": "sugar_difference",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.sugar_industry",
@@ -1529,9 +1529,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[None]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[carni]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-level-3-to-3a]"
       ],
-      "remediation": "Recheck the linked tests against sugar point 7 (PDF pp. 192-193) when the text changes. The IAR and the element of Art. 51 bis are out of the pay compared, a declared reading. The caller states both the role sugar_industry and the sub-sector saccarifero: one without the other is refused."
+      "remediation": "Recheck the tabular difference and the fixed-premium gap against Sugar point 8 (PDF pp. 191-192) and point 17(2) (PDF p. 216) when the text changes. Separate team and shift-week cases retain their own rows."
     },
     {
       "id": "higher_duties_sugar_turnist_week",
@@ -3203,14 +3204,33 @@
       "variant": "oil_day_4_night_34_continuous_46",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Oil Art. 31"
+        "section": "Oil point 9(5) (replaces Art. 31)"
       },
       "discriminant": "oil_day_4_night_34_continuous_46",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[day-shift-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-shift-34]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-shift-continuous-46]"
+      ],
+      "remediation": "Declare ShiftWorkEvent.service as continuous_seven_day_rotation for three rotating shifts across all seven days; otherwise the ordinary night band remains 34%. Adding the 30% Sunday or 50% holiday premium to the shift premium still needs separate treatment."
+    },
+    {
+      "id": "shift_work_oil_sunday_holiday_cumulation",
+      "institute": "shift_work",
+      "variant": "oil_sunday_holiday_cumulation",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Oil point 9 (replaces Art. 31)"
+      },
+      "discriminant": "oil_sunday_holiday_cumulation",
+      "rule": "No implemented equivalent",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The 4% and 34% of oil point 9, 5) (PDF p. 270) are in the supplement bands. Missing: the 46% of the night shift on a continuous cycle of seven days, which needs the shift pattern as a fact, and the sum of the shift premium with the 30% of the Sunday and the 50% of the holiday."
+      "remediation": "Oil point 9, PDF p. 269: on the same rotating shift add the Sunday 30% or holiday 50% to the shift rate. Preserve these specific additions instead of taking only the greater percentage."
     },
     {
       "id": "shift_work_sugar_day_10_night_30",
@@ -3390,12 +3410,12 @@
       "variant": "salesman_over_6_years",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sales Art. 10"
+        "section": "Sales protocol Art. 10"
       },
       "discriminant": "salesman_over_6_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-182-1-False-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-182-1-False-travelling_salesperson]",
@@ -3406,7 +3426,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-365-None-True-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[84-365-None-True-travelling_salesperson]"
       ],
-      "remediation": "Recheck the linked tests against Art. 10 of the sales protocol (PDF p. 171) when the text changes. A month is counted as a twelfth of 365 days, a declared reading."
+      "remediation": "Teach the economic cumulation and protection to select the upper band from the day after six years. Both sales roles now use an inclusive completed-month pay band; 73 would underpay after the anniversary."
     },
     {
       "id": "sickness_salesman_up_to_6_years",
@@ -3459,14 +3479,14 @@
       "variant": "sugar_comporto_186_365",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sugar Arts. 47-48"
+        "section": "Sugar point 13 B (replaces Arts. 47-48)"
       },
       "discriminant": "sugar_comporto_186_365",
       "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/sugar_comporto_186_365 per Sugar Arts. 47-48, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Use 186 days through the five-year anniversary and 365 thereafter. The strict job-protection window can express this separately, but the sugar clerical configuration combines pay and protection in cumulation; test and reconcile both paths before declaring exact coverage."
     },
     {
       "id": "sickness_sugar_fixed_term_until_expiry",
@@ -3489,12 +3509,12 @@
       "variant": "sugar_impiegati_service_bands",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sugar Arts. 47-48"
+        "section": "Sugar point 13 B, note 31"
       },
       "discriminant": "sugar_impiegati_service_bands",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.saccarifero.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[11y-day-244]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[11y-day-301]",
@@ -3502,7 +3522,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[6y-day-191]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sickness_pay_of_the_clerks[6y-past-8-months]"
       ],
-      "remediation": "Recheck the linked tests against note 31 of sugar point 13 (PDF p. 209) when the text changes. 8 months are 243 days, two thirds of 365, a declared reading."
+      "remediation": "Teach economic cumulation to switch the clerical pay band on the day after 60 and 120 months. The existing strict anniversary field applies only to separate job-protection windows, not the economic bands. Keep the 186/243/365-day mapping until separately reviewed."
     },
     {
       "id": "sickness_sugar_operai_186_full_179_half",
@@ -3697,16 +3717,16 @@
       "variant": "oil_holiday_sunday_day_pay",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Oil Art. 34"
+        "section": "Oil points 11 and 12 (Art. 34 integration)"
       },
       "discriminant": "oil_holiday_sunday_day_pay",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_a_holiday_on_a_sunday_is_a_twenty_fifth"
       ],
-      "remediation": "Recheck the linked tests against oil points 12 and 16 (PDF pp. 272, 276) when the text changes. The clause is of the day workers and of the 2x5 and 2x6 shifts; the engine pays every worker."
+      "remediation": "The amount is implemented for eligible ordinary workers. Distinguish day workers and 2x5/2x6 shifts from qualifying 3x5/3x6 night rotations, and use an explicit workplace rest election. Request missing facts as notices, not blockers. Point 11 (PDF p. 270) gives qualifying semi-continuous night workers rest in lieu; point 12 (PDF p. 271) allows agreed rest for eligible day and two-shift workers."
     },
     {
       "id": "sunday_holiday_oil_quadri_festive_1_50_1_25",
@@ -3722,6 +3742,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement sunday_holiday/oil_quadri_festive_1_50_1_25 per Oil special Art. 23, reconcile existing bundle and collect variant-specific test."
+    },
+    {
+      "id": "sunday_holiday_oil_sales_day_quota",
+      "institute": "sunday_holiday",
+      "variant": "oil_sales_day_quota",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Oil point 16 (replaces Art. 50)"
+      },
+      "discriminant": "oil_sales_day_quota",
+      "rule": "No implemented equivalent",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Support the sales_representative and travelling_salesperson daily quota of 8/175 (divisor 21.875) without replacing the ordinary 1/25. For OL3, with illustrative monthly pay EUR 2,720.34, the eligible quota is EUR 124.36, not EUR 108.81. Eligibility and rest substitution are separate."
     },
     {
       "id": "sunday_holiday_oil_sunday_30",
@@ -4033,14 +4068,18 @@
       "variant": "oil_prior_operai_half_service",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Oil Art. 27"
+        "section": "Oil point 7(a)-(c) (replaces Art. 27)"
       },
       "discriminant": "oil_prior_operai_half_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.notice.prior_operaio_shares",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/oil_prior_operai_half_service per Oil Art. 27, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[half-credit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[history-unknown]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[no-former-service]"
+      ],
+      "remediation": "State SeniorityFact.operaio_months (zero if there is no former operaio service); check the notice issue if the history is unknown."
     },
     {
       "id": "termination_notice_payment_in_lieu",
@@ -4112,7 +4151,7 @@
       "variant": "salesman_category_service",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sales Art. 13"
+        "section": "Sales protocol Art. 13"
       },
       "discriminant": "salesman_category_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.levels_by_role;work_rules.notice.bands[levels=VP1,VP2]",
@@ -4120,7 +4159,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[five-year-anniversary]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[second]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[ten-year-anniversary]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-travelling_salesperson]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[avicoli-sales_representative]",
@@ -4130,7 +4171,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-travelling_salesperson]"
       ],
-      "remediation": "Recheck the linked tests against Art. 13 of the sales protocol (PDF p. 174) when the text changes. An act received on the very day of the fifth or tenth anniversary stays in the lower band: the engine reads a ceiling as included."
+      "remediation": "Recheck the fifth and tenth anniversary tests in all four tables when Sales Art. 13 (PDF pp. 172-173) changes."
     },
     {
       "id": "termination_notice_salesman_no_travel",

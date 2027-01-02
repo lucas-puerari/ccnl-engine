@@ -12,6 +12,7 @@ seasonal supplement on it.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -21,6 +22,8 @@ from italian_payroll_engine.compensation.proration.hourly.rules import (
 )
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.compensation.proration.results import RunProration
@@ -29,6 +32,7 @@ if TYPE_CHECKING:
 __all__ = [
     "all_inclusive",
     "inclusive_tfr_excluded",
+    "supplement_chain",
     "with_all_inclusive_rate",
     "without_indirect_pay",
 ]
@@ -68,6 +72,33 @@ def with_all_inclusive_rate(
     if selected is None:
         return ccnl
     return without_indirect_pay(ccnl, selected.rate.periods[-1].provenance)
+
+
+def supplement_chain(
+    ccnl: CCNL,
+    roles: frozenset[str] | None,
+    level_code: str,
+    chain: MonthlyPayChain,
+    day: date,
+) -> MonthlyPayChain:
+    """Return the full-time chain the hour of the supplements is taken from.
+
+    With ``hourly_pay.rates_price_supplements`` the hour of overtime, of night
+    or of a holiday is that of the selected rate.  The pay of the month, its
+    taxes and its funds do not read this chain.
+
+    Returns:
+        ``chain`` unchanged, or with the rate in force on ``day`` times the
+        hourly divisor as base salary.
+    """
+    spec = ccnl.parameters.hourly_pay
+    if spec is None or not spec.rates_price_supplements:
+        return chain
+    selected = selected_hourly_rate(spec, roles, level_code)
+    if selected is None:
+        return chain
+    divisor = ccnl.parameters.hourly_divisor.value_at(day)
+    return replace(chain, base=selected.rate.value_at(day) * divisor)
 
 
 def without_indirect_pay(ccnl: CCNL, source: RuleProvenance | None) -> CCNL:

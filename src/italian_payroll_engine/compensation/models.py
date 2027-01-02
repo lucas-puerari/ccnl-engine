@@ -44,6 +44,7 @@ from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 from italian_payroll_engine.compensation.meal.models import MealContribution
 from italian_payroll_engine.compensation.payment_day.models import (
     AccrualYear,
+    ExtraMonthPay,
     PaymentDay,
 )
 from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
@@ -98,6 +99,7 @@ class CCNLParameters(BaseModel):
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
     pay days; ``fourteenth_accrual``: its twelve months, a run of another month refused;
+    ``extra_month_pay``: the month whose pay an extra month is;
     ``fourteenth_hours``: one of more hours than a month (Alimentari, sugar: 226);
     ``additional_months_by_category``: the payments of a category;
     ``hourly_divisor_by_category``: its divisor (Grafica Parte terza art. 3: 170);
@@ -185,6 +187,7 @@ class CCNLParameters(BaseModel):
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
     fourteenth_accrual: AccrualYear | None = None
+    extra_month_pay: tuple[ExtraMonthPay, ...] = ()
     fourteenth_hours: FourteenthHours | None = None
     assistance_contribution: AssistanceContribution | None = None
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)

@@ -40,6 +40,9 @@ from italian_payroll_engine.compensation.legacy_section.services import section_
 from italian_payroll_engine.compensation.option_element.validators import (
     option_element_issues,
 )
+from italian_payroll_engine.compensation.payment_day.validators import (
+    later_level_issue,
+)
 from italian_payroll_engine.compensation.presence.validators import presence_issues
 from italian_payroll_engine.compensation.provincial_pay.rules import (
     provincial_wage_issue,
@@ -278,6 +281,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         valuation_issue(ctx),
         level_start_issue(ctx),
         level_service_issue(ctx),
+        later_level_issue(ctx),
         entry_clause_issue(ctx),
         step_category_issue(ctx),
         full_time_issue(ctx),

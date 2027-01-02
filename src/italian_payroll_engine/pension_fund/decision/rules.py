@@ -10,15 +10,43 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.fund.models import EmployerFund
     from italian_payroll_engine.pension_fund.inputs import PaidAbsenceCashShares
     from italian_payroll_engine.pension_fund.rules import PensionFundTerms
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["carry_cash", "cash_rule", "minimum_extra", "paid_named", "suspend_cash"]
+__all__ = [
+    "carry_cash",
+    "cash_rule",
+    "minimum_extra",
+    "minimum_left_out",
+    "paid_named",
+    "suspend_cash",
+]
 
 _ZERO = Decimal(0)
+
+
+def minimum_left_out(
+    chain: MonthlyPayChain, fund: EmployerFund, level: Level, day: date
+) -> Decimal:
+    """Return the base salary a ``CONTRACTUAL_MINIMUM`` base leaves out.
+
+    The share of the base salary ``fund.minimum_leaves_out`` names for the
+    level, on the base salary the run pays: a part-time worker, an apprentice
+    or a month paid in part leaves out the same share.
+
+    Returns:
+        That amount, zero for a level the fund does not name.
+    """
+    left_out = fund.minimum_leaves_out.get(level.code)
+    if left_out is None:
+        return _ZERO
+    return chain.base * left_out.value_at(day) / level.base_salary.value_at(day)
 
 
 def minimum_extra(chain: MonthlyPayChain, fund: EmployerFund) -> Decimal:

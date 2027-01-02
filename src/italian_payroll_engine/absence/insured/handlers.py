@@ -44,6 +44,11 @@ from italian_payroll_engine.absence.insured.injury.integration.rules import (
     worker_rules,
 )
 from italian_payroll_engine.absence.insured.injury.payer.rules import injury_payer
+from italian_payroll_engine.absence.insured.injury.refusal.rules import (
+    injury_cover,
+    refusal_issues,
+    refused_pay,
+)
 from italian_payroll_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
@@ -306,6 +311,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     paid = paid_span(rules, event, span)
     left_open = disease_notice(rules, event, span[1])
     pay, rules = with_hourly_injury(pay, rules, terms, event, paid)
+    pay = refused_pay(pay, rules, event)
     advanced = employer_advances(rules, terms, event.injury_on)
     effect = post_lines(
         (
@@ -319,20 +325,23 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.decisions = [
         _decision(INJURY, terms, span, pay, modelled=bool(rules), advanced=advanced)
     ]
-    effect.cover = day_cover(pay)
+    effect.cover = injury_cover(pay, event)
     effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     fund = None if rules is None else rules.direct_fund_offset
     effect.issues.extend(direct_fund_issues(fund, event, span[1], pay.days))
-    effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
-    effect.issues.extend((*left_open, *insurer_issues(clause, rules, pay.indemnity)))
     effect.issues.extend((
+        *asked,
+        *probation_issues(rules, terms, event.injury_on),
+        *left_open,
+        *insurer_issues(clause, rules, pay.indemnity),
         *asked_days,
         *asked_wage,
         *historical_issues,
         *insurer_basis_issues(rules, event, pay.indemnity),
         *comporto_issues,
         *payer_issues,
+        *refusal_issues(event),
     ))
     effect.issues.extend(quota_week_issues(held.quota, INJURY))
     effect.sickness_episode = recorded

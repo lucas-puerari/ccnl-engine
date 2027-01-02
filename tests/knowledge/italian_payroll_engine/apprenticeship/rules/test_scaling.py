@@ -9,13 +9,14 @@ plus the other allowances at full value.  No seniority is declared.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine import Employment
-from italian_payroll_engine.inputs import Apprentice
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
 from tests.knowledge.italian_payroll_engine.support import COMMERCIO, regular_period
 
 if TYPE_CHECKING:
@@ -179,6 +180,41 @@ def test_igiene_pay_within_each_training_period(
         assert _base_salary(result) == (_D(base) * percent / 100).quantize(
             _D("0.01"), rounding=ROUND_HALF_UP
         ), elapsed
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+@pytest.mark.parametrize(
+    ("level", "duration", "hired", "last_training_base", "qualified_base"),
+    [
+        ("D2", 30, date(2023, 9, 1), "1295.42", "1439.36"),
+        ("D1", 30, date(2023, 9, 1), "1626.49", "1807.21"),
+        ("C2", 30, date(2023, 9, 1), "1806.39", "2007.10"),
+        ("C1", 36, date(2023, 3, 1), "2041.33", "2148.77"),
+    ],
+    ids=["D2", "D1", "C2", "C1"],
+)
+def test_igiene_qualified_pay_at_the_end(
+    level: str, duration: int, hired: date, last_training_base: str, qualified_base: str
+) -> None:
+    """Art. 14 c. 5 p. 41: 30/36 total months; minima at p. 96.
+
+    In February the last band pays 90% (D2, D1, C2) or 95% (C1) of the
+    minimum. In March the normal term is over and it pays 100%.
+    """
+    for month, elapsed, base in (
+        (2, duration - 1, last_training_base),
+        (3, duration, qualified_base),
+    ):
+        result = regular_period(
+            month=month,
+            employment=Employment(
+                ccnl_id="igiene-ambientale-utilitalia",
+                level_code=level,
+                employment_period=EmploymentPeriod(hired),
+                contract_type=Apprentice(months_elapsed=elapsed),
+            ),
+        )
+        assert _base_salary(result) == _D(base)
 
 
 def test_under_classification_track_records_no_scaling() -> None:

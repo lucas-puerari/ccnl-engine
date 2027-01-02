@@ -15,6 +15,7 @@ from italian_payroll_engine.compensation.change.rules import (
 )
 from italian_payroll_engine.compensation.change.stretch.models import MonthChains
 from italian_payroll_engine.compensation.duties.rules import terms_day, with_duties
+from italian_payroll_engine.compensation.payment_day.rules import pay_until
 from italian_payroll_engine.employment.contract.types import Permanent
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
@@ -234,6 +235,10 @@ def month_chains(
     if stretch is not None:
         return stretch
     day, ccnl = terms_day(request, kind), contract.ccnl
+    until = pay_until(
+        ccnl.parameters.extra_month_pay, request.run, request.employment_period
+    )
+    day = day if until is None else min(day, until)
     whole, full_time = chains
     return MonthChains(
         with_duties(whole, request, ccnl, day),

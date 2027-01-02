@@ -74,6 +74,8 @@ class HourlyParentalLeaveEvent:
             regulates the leave by the hour, in place of the general
             criterion of art. 32 c. 1-ter D.Lgs. 151/2001; ``None`` when not
             stated.
+        taken_by_father: Whether the father takes the leave, for a CCNL that tops
+            up his in another way; ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a field is of the wrong type, the days are
@@ -92,6 +94,7 @@ class HourlyParentalLeaveEvent:
     individual_income: Decimal | None = None
     local_hourly_agreement: bool | None = None
     entered_family_on: date | None = None
+    taken_by_father: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         name = "HourlyParentalLeaveEvent"
@@ -105,9 +108,9 @@ class HourlyParentalLeaveEvent:
             self.taken, ParentalLeaveTaken, f"{name}.taken", feature=_PARENTAL
         )
         require_bool(self.single_parent, f"{name}.single_parent", feature=_PARENTAL)
-        if self.local_hourly_agreement is not None:
-            field = f"{name}.local_hourly_agreement"
-            require_bool(self.local_hourly_agreement, field, feature=_PARENTAL)
+        for fact in ("local_hourly_agreement", "taken_by_father"):
+            if (stated := getattr(self, fact)) is not None:
+                require_bool(stated, f"{name}.{fact}", feature=_PARENTAL)
         require_decimal(
             self.individual_income,
             f"{name}.individual_income",

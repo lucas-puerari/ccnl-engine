@@ -8,7 +8,7 @@
 | **Codice CNEL** | H016 |
 | **Ultimo rinnovo** | 29 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 77 |
+| **Clausole con risposta** | 100 su 102 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -81,112 +81,151 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 6 clausole, 4 calcolate"
+??? note "Paga base: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di vacanza contrattuale (2 clausole) | Art. 9(A) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Minimo tabellare | Art. 185 (protocollo 2022) | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 185 (rinnovo 2019) | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 185 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 43(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Indennità di vacanza contrattuale | Art. 9 A c. 5, p. 3 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Indennità di vacanza contrattuale | Art. 9 A, p. 4 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | Art. 185, p. 70 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 185, p. 70 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Minimo tabellare | Art. 43 c. 2, p. 22 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Inquadramento e apprendistato: 19 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento (8 clausole) | Art. 44 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Categoria di inquadramento | Art. 44, II livello, profilo 8 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Categoria di inquadramento | Art. 44, III parametro 180 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Categoria di inquadramento | Art. 44, IV parametro 155 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Categoria di inquadramento | Art. 69 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Categoria di inquadramento | Art. 72 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Categoria di inquadramento (2 clausole) | Art. 76 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Categoria di inquadramento | Art. 80 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Categoria di inquadramento | Art. 81 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Retribuzione per promozione (2 clausole) | Art. 45 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Scatti di anzianità | Art. 182 c. 4, p. 98 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 2 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 19 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Categoria di inquadramento (2 clausole) | Art. 44, nota 1, p. 34 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Categoria di inquadramento | Art. 44, nota, p. 30 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Categoria di inquadramento | Art. 44, p. 25 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento (2 clausole) | Art. 44, p. 26 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 44, p. 27 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 44, p. 30 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento (3 clausole) | Art. 44, p. 34 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 70 c. 1, p. 39 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 72 c. 1, p. 41 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento (2 clausole) | Art. 75 c. 1, p. 43 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Categoria di inquadramento | Art. 80, p. 44 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 81, p. 45 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Retribuzione per promozione | Art. 45, p. 35 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Retribuzione per promozione | Art. 47, p. 35 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Provvigioni | Allegato 9, p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Tredicesima | Art. 190 | calcolata |
-    | Una tantum contrattuale | Addendum 29 marzo 2024 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Tredicesima | Art. 190 c. 1, p. 102 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Una tantum contrattuale | Addendum 29 marzo 2024, p. 73 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Orario, straordinari e turni: 1 clausola, 0 calcolate"
+??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Orario di lavoro | Art. 145 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Orario di lavoro | Art. 113 cc. 1, 5, p. 75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Orario di lavoro | Art. 124 cc. 1, 4, 9, p. 79 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Orario di lavoro | Art. 147 c. 1, p. 59 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Sospensione dal lavoro | Art. 179 c. 1, p. 97 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
+    | Straordinario | Art. 123 c. 1, p. 79 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Straordinario | Art. 126 c. 1, p. 80 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
-??? note "Ferie, permessi e congedi: 10 clausole, 2 calcolate"
+??? note "Domeniche e festività: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Permessi per rappresentanti sindacali | Art. 17 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Domeniche e festività | Art. 132 c. 1, p. 82 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+
+??? note "Ferie, permessi e congedi: 14 clausole, 8 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Permessi per rappresentanti sindacali | Art. 17 c. 3, p. 9 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Permessi retribuiti | Allegato 13, punto III, p. 157 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Permessi retribuiti | Art. 115 | calcolata |
-    | Permessi retribuiti | Art. 147 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Permessi retribuiti | Art. 147(1) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi retribuiti | Art. 17 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi retribuiti | Art. 171 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi retribuiti | Art. 172 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi retribuiti | Art. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Congedo vittime di violenza [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Permessi retribuiti | Art. 118 c. 2, p. 77 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Permessi retribuiti | Art. 142 c. 2, p. 85 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 147 c. 1, p. 60 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Permessi retribuiti | Art. 171 c. 7, p. 66 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Permessi retribuiti | Art. 172, p. 67 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Permessi retribuiti | Art. 68, p. 38 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Permessi retribuiti | Artt. 138-140, 144 (p. 83-86), p. 84 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
+    | Permessi retribuiti | Congedo per donne vittime di violenza c. 6, p. 21 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Permessi retribuiti | Congedo per donne vittime di violenza cc. 1, 4, p. 21 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Permessi retribuiti | Sicurezza sul lavoro, p. 89 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 4 clausole, 0 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 162 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 166 | non ancora calcolata |
-    | Infortunio sul lavoro | Artt. 164 e 166 | non ancora calcolata |
-    | Malattia | Art. 162(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 162 c. 1, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Infortunio sul lavoro (2 clausole) | Art. 166 c. 1, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Infortunio sul lavoro | Art. 166 cc. 2-5, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Malattia | Art. 162 c. 1 III, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Malattia | Art. 162 c. 3, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Malattia | Art. 164 c. 6, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Malattia | Art. 164 cc. 4-5, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Malattia | art. 167, p. 93 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
-??? note "Maternità, paternità e famiglia: 12 clausole, 0 calcolate"
+??? note "Maternità, paternità e famiglia: 12 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità (2 clausole) | Art. 169 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo di maternità | Art. 169(8) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo di maternità | Art. 169(9) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo di maternità | Art. 173 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo parentale (3 clausole) | Art. 170 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo parentale | Art. 170(6) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo parentale | Il primo anno con il tuo bambino [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Congedo parentale | Permessi per paternità [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Riposi per allattamento | Art. 171 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo di maternità | Art. 169 c. 3, p. 62 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Congedo di maternità | Art. 169 c. 7, p. 63 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Congedo di maternità | Art. 169 c. 8, p. 63 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Congedo di maternità | Art. 169 c. 9, p. 64 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Congedo di maternità | Art. 173 c. 4, p. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Congedo parentale | Art. 170 c. 1, p. 64 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Congedo parentale | Art. 170 c. 6, p. 65 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Congedo parentale | Art. 170 c. 6, p. 65 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Congedo parentale | Art. 170 c. 7, p. 65 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Congedo parentale | Il primo anno con il tuo bambino, p. 67 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Congedo parentale | Permessi per paternità c. 1, p. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Riposi per allattamento | Art. 171 c. 4, p. 66 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 1 clausola, 0 calcolate"
+??? note "Indennità, trasferte e rimborsi: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Rimborso spese legali | Art. 48 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Indennità di cassa | Art. 188, p. 102 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Rimborso per trasferimento | Artt. 153 c. 2, 57, p. 88 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
+    | Rimborso spese legali | Art. 48, p. 35 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 6 clausole, 1 calcolata"
+??? note "Part-time e contratti a termine: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 106(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
-    | Part-time | Art. 108(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Part-time (2 clausole) | Art. 109(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Part-time | Art. 109(5) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Part-time | Art. 74 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Part-time | Art. 106 c. 3, p. 52 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Part-time | Art. 108 c. 3, p. 54 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Part-time (2 clausole) | Art. 109 c. 4, p. 55 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Part-time | Art. 109 c. 5, p. 56 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Part-time | Art. 74 c. 1, p. 42 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 8 clausole, 7 calcolate"
+??? note "Fondi, previdenza e welfare: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Fondo sanitario | Art. 16 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Fondo sanitario | Allegato 10 art. 1, p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Fondo sanitario (2 clausole) | Art. 16 c. 2, p. 5 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Fondo sanitario | Art. 16 c. 3, p. 5 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Fondo sanitario | Art. 16 c. 4, p. 5 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
+    | Fondo sanitario | Art. 16 c. 6, p. 5 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
     | Fondo sanitario | Art. 16(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
-    | Fondo sanitario (3 clausole) | Art. 16(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
     | Fondo sanitario | Art. 16(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
-    | Fondo sanitario | Art. 16(6) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Previdenza complementare | Art. 78 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
+    | Previdenza complementare | Art. 15 c. 3, p. 27 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Previdenza complementare | Art. 77, p. 44 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Art. 26 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Assemblea sindacale retribuita | Art. 26(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Distacco sindacale retribuito | Art. 30 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Permessi sindacali RSU (2 clausole) | Art. 22(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
-    | Trattenuta per assenza | Artt. 187 e 207 | non ancora calcolata |
-    | Trattenute sindacali | Art. 18 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 26 c. 4, p. 13 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Assemblea sindacale retribuita | p. 122 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
+    | Distacco sindacale retribuito | Art. 28 c. 1, p. 13 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Multa disciplinare | Art. 208 c. 1, p. 107 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Permessi sindacali RSU (2 clausole) | Art. 22 c. 2, p. 11 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
+    | Trattenuta per assenza | Art. 207 c. 2, p. 107 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Trattenute sindacali | Art. 18 c. 1, p. 9 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Fine del rapporto e TFR: 1 clausola, 0 calcolate"
+??? note "Fine del rapporto e TFR: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 70 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Calcolo del TFR | Art. 202 c. 3, p. 106 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
+    | Preavviso | Art. 71, p. 39 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

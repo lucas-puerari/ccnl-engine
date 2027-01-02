@@ -1,7 +1,7 @@
 """The validity window of each contract predicts which runs of 2026 compute.
 
 A scan of the whole bundle: every CCNL, each month of 2026 and each level at
-least once.  A run whose competence date the window of
+least once while the level is in force.  A run whose competence date the window of
 :attr:`ContractSummary.validity` covers must compute; a run outside it may
 compute (it reads no rule outside the window) or raise
 :class:`~italian_payroll_engine.MissingRuleError` on a date outside the window.  No
@@ -109,19 +109,29 @@ def _runs(ccnl: CCNL) -> Iterator[tuple[str, int]]:
     """Yield ``(level, month)``: every month, every level at least once.
 
     Yields:
-        The level of month ``m`` rotates over the levels; the levels past the
-        twelfth run in the month of their position.
+        Rotate levels across the months, then cover any missed level and the
+        levels past the twelfth, moving their runs earlier if a level expires.
     """
-    codes = [level.code for level in ccnl.levels]
-    for month in range(1, 13):
-        valid_codes = [
-            level.code
-            for level in ccnl.levels
+    months_by_code = {
+        level.code: [
+            month
+            for month in range(1, 13)
             if level.valid_until is None or date(_YEAR, month, 1) < level.valid_until
         ]
-        yield valid_codes[(month - 1) % len(valid_codes)], month
-    for index, code in enumerate(codes[12:], start=12):
-        yield code, index % 12 + 1
+        for level in ccnl.levels
+    }
+    covered: set[str] = set()
+    for month in range(1, 13):
+        valid_codes = [
+            code for code, months in months_by_code.items() if month in months
+        ]
+        code = valid_codes[(month - 1) % len(valid_codes)]
+        covered.add(code)
+        yield code, month
+    for index, (code, months) in enumerate(months_by_code.items()):
+        if months and (index >= 12 or code not in covered):
+            month = index % 12 + 1
+            yield code, month if month in months else months[0]
 
 
 def _subsector(ccnl: CCNL, level_code: str) -> str | None:
