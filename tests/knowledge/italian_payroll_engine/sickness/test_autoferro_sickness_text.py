@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Any
 
 import pytest
 
@@ -31,13 +30,14 @@ _PARTS = ("_abs", "_inps", "_crnz", "_intg")
 _END = date(2026, 9, 30)
 
 
-def _sick(since: date, *, serious: bool = False, **worker: Any) -> list[Decimal]:
+def _sick(since: date, *, serious: bool = False, **worker: object) -> list[Decimal]:
     """Run a sick September 2026.
 
     Returns:
         The absence, the INPS indemnity, the waiting days and the top-up.
     """
-    result = run(SicknessEpisode("s", since, _END, serious_illness=serious), **worker)
+    episode = SicknessEpisode("s", since, _END, serious_illness=serious)
+    result = run(episode, **worker)  # type: ignore[arg-type]
     return [sum(paid(result, f"_evt0{p}"), Decimal(0)) for p in _PARTS]
 
 
@@ -124,7 +124,7 @@ def test_the_auxiliary_staff_have_75_per_cent_from_day_4_to_20(
 
 
 def test_an_auxiliary_apprentice_has_the_indemnity_alone() -> None:
-    """ "Le indennità a carico del datore di lavoro non sono dovute"."""
+    """Allegato A art. 7: the employer owes an apprentice no top-up."""
     amounts = _sick(
         date(2026, 9, 1), level="151", contract_type=Apprentice(months_elapsed=10)
     )

@@ -7,7 +7,7 @@ contingenza and TDR 1,965.57, a scatto 26.85, EDR 2024 40.00.
 from __future__ import annotations
 
 from datetime import date
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
@@ -16,6 +16,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 if TYPE_CHECKING:
     from decimal import Decimal
 
+    from italian_payroll_engine import PeriodFacts
     from italian_payroll_engine.event.types import WorkEvent
     from italian_payroll_engine.period.results import PeriodResult
 
@@ -25,10 +26,11 @@ CCNL = "autoferrotranvieri-internavigatori"
 def run(
     *events: WorkEvent,
     level: str = "175",
-    category: WorkerCategory = WorkerCategory.OPERAIO,
+    category: WorkerCategory | None = WorkerCategory.OPERAIO,
     month: int = 9,
     period: EmploymentPeriod | None = None,
-    **worker: Any,
+    facts: PeriodFacts | None = None,
+    **worker: object,
 ) -> PeriodResult:
     """Calculate a month of 2026 of a worker hired on 1 January 2020.
 
@@ -45,7 +47,8 @@ def run(
         category=category,
         employment_period=period or EmploymentPeriod(date(2020, 1, 1)),
         employer=EmployerProfile(headcount=Headcount(80)),
-        **worker,
+        facts=facts,
+        **worker,  # type: ignore[arg-type]
     )
 
 

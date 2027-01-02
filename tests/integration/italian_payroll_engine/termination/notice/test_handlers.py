@@ -457,7 +457,7 @@ def test_the_cause_decides_who_owes(
             "fact",
         ),
         (
-            {"ccnl": "autoferrotranvieri-internavigatori", "level": "100"},
+            {"ccnl": "autoferrotranvieri-internavigatori", "level": "130"},
             _notice(date(2026, 3, 10)),
             "notice_rule_missing",
             "rule",

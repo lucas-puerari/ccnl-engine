@@ -101,7 +101,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 14 (tredicesima in December + quattordicesima in June). Confirmed from CCNL Art. 40 (tredicesima) and Art. 41 (quattordicesima). Source: Thaler 2022 CCNL summary."
+        "text": "ADDITIONAL MONTHS: 14. Tredicesima in December (art. 18 of the CCNL 23 luglio 1976) and quattordicesima in July (art. 19; both in CNEL deposit 735, a typed transcription without pages). The engine pays the quattordicesima on the run the caller asks for."
       },
       {
         "kind": "info",
@@ -117,7 +117,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: CCNL Art. 36-bis (apprendistato professionalizzante). No wage reduction: the apprentice earns 100% of the destination parametro from day one; the track therefore covers every parametro. Source: Art. 36-bis per AGENS circular 20/03/2025."
+        "text": "APPRENTICESHIP: art. 22 of the accordo 28 November 2015 (CNEL deposit 1567, signed), pp. 38-39. C. 8: 'L'assunzione dell'apprendista avviene al parametro di accesso del profilo professionale al quale è finalizzata l'attività formativa'. No reduction: the apprentice has the whole pay of that parametro. State the access parametro, 140 for a driver and not the 175 of the sixteenth year."
       },
       {
         "kind": "source",
@@ -125,7 +125,7 @@
       },
       {
         "kind": "info",
-        "text": "LEVELS: 33 parametri from 100 to 250. The CCNL classification assigns one or more job profiles per parametro; this file models one level per parametro as the economic unit. Descriptions are representative summaries; multiple job profiles exist at each parametro."
+        "text": "LEVELS: 33 parametri from 100 to 250. The CCNL classification assigns one or more job profiles per parametro; this file models one level per parametro as the economic unit. Descriptions are representative summaries; multiple job profiles exist at each parametro. The table of March 2025 prints a 34th row, parametro 207 'ad esaurimento' (tabellare 1,487.78 from March 2025, 1,606.07 from August 2026, EDR 47.31), closed to new staff since 2001: not in this file."
       },
       {
         "kind": "info",
@@ -133,11 +133,11 @@
       },
       {
         "kind": "source",
-        "text": "TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (art. 17 of the Testo unico, CNEL deposit 735): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 20% in rotating shifts and 30% outside them since 1 January 1984 (10% and 15% before), cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000, CNEL deposit 728: every element of the level, the seniority and the fixed allowances but the EDR 2024) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller."
+        "text": "TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (art. 17 of the Testo unico, CNEL deposit 735): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 20% in rotating shifts and 30% outside them since 1 January 1984 (10% and 15% before), cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000, CNEL deposit 728: every element of the level, the seniority and the fixed allowances but the EDR 2024) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller. DECLARED READING on the TDR: art. 22 of the accordo 25 July 1997 (CNEL deposit 746, a typed transcription) keeps the TDR out of the overtime hour, while the accordo 27 November 2000, later, lists it in the retribuzione normale on which the hour is worked out. It is kept in, the reading more favourable to the worker: 0.34 EUR an hour at parametro 175."
       },
       {
         "kind": "source",
-        "text": "WORKER CATEGORY: the INPS rates and sickness cover read the qualifica (operaio or impiegato), and the classification of the CCNL 27 novembre 2000 (art. 2, profiles and parametri, pp. 72-76; derivation tables E.1/1-E.1/4, pp. 83-85) names areas and profiles, not qualifiche. The old qualifiche of the derivation tables, with art. 4/A.2 (personale operaio) and 4/A.3 (impiegati tecnici ed amministrativi) of 1976 (p. 7), settle the category only where a parametro holds the profiles of one area: 155 is only the operatore qualificato di ufficio (parametro 2°) of the area amministrazione e servizi (old segretario, operatore CED): impiegato; 160 is only the operatore qualificato (parametro 2°) of the area manutenzione, impianti e officine (old 'operaio qualificato'): operaio. Every other parametro mixes areas (130: operatore di ufficio and operatore di manutenzione; 140: operatore di esercizio, capo treno, operatore qualificato di ufficio and di manutenzione; 175: operatore di esercizio and collaboratore di ufficio) or holds the esercizio staff, whose qualifica the CCNL and the INPS sources read do not state, or area 1, whose workers the company names quadri (CCNL 27 novembre 2000 art. 2 lett. A punto 8, p. 70): the request states Employment.category for them."
+        "text": "WORKER CATEGORY: the INPS rates and the sickness cover read the qualifica. The table 'IMPIEGATI/OPERAI' of 19 September 2005 (accordo 28 November 2015, All. 3, pp. 72-76, signed) gives it by profile. Settled by the parametro: 155 is only the operatore qualificato di ufficio (impiegato); 160 is only the operatore qualificato of maintenance (operaio); 100, 110, 116 and 121 are area 4, 'mansioni generiche', all operai (p. 76). Elsewhere the request states Employment.category. By profile: drivers, macchinisti, capi treno, station, FTA, port cableway, maintenance and auxiliary operators of area 3 are operai; the offices, area 1, the coordinators and the technical units of area 2 are impiegati. So 140 and 175 are operai for drivers and impiegati for the office, 130 operaio in maintenance and impiegato in the office. A profile marked (*) can be the other one 'sulla base delle effettive funzioni assegnate aziendalmente' (p. 72): addetto all'esercizio, capostazione, specialista FTA, addetto and assistente alla mobilità among them. The quadri are those the company names (accordo 27 November 2000, art. 2 lett. A point 8)."
       },
       {
         "kind": "source",
@@ -149,7 +149,7 @@
       },
       {
         "kind": "missing",
-        "text": "Termination notice is not calculated. Under R.D. 148/1931 Annex A art. 30, written resignation takes effect when the employer accepts it, normally within a month; a pending dismissible offence can suspend acceptance. Art. 70 of the 1976 agreement gives 15 calendar days for eligible manual staff in the narrow ANAC scope, not the general workforce. Auxiliary mobility and ANAC clerical notice remain separate.",
+        "text": "Termination notice is calculated only for the auxiliary mobility staff of area 3 (parametri 138, 151 and 154: 45, 60 and 75 days, Allegato A of 2000, art. 13). Under R.D. 148/1931 Annex A art. 30, written resignation takes effect when the employer accepts it, normally within a month; a pending dismissible offence can suspend acceptance. Art. 70 of the 1976 agreement gives 15 calendar days for eligible manual staff in the narrow ANAC scope, not the general workforce. Auxiliary mobility and ANAC clerical notice remain separate.",
         "capability": "termination_notice",
         "provenance": {
           "status": "derived",
@@ -1228,6 +1228,129 @@
           },
           "transformation": "Paid on the days of ferie of art. 10 c. 1 alone, not on the four days of art. 29 of 2015; 'comprensiva dell'incidenza su tutti gli istituti di legge e di contratto' and out of the TFR. DECLARED READING: the leave not taken that is paid at the end carries it too, because 'La retribuzione delle predette giornate è costituita' by the retribuzione normale 'oltre che dalla indennità retribuzione ferie'; on the other reading ('esclusivamente nelle giornate di ferie') the day paid at the end is without the 8 euro. A company agreement on leave pay in force on 10 May 2022 replaces it ('è sostituita'): an employer that has one leaves these amounts out."
         }
+      },
+      {
+        "code": "INDENNITA_TURNO",
+        "description": "Indennità di turno, 1,000 lire for each day worked in shifts",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2002-01-01",
+              "valid_until": null,
+              "value": "0.52"
+            }
+          ]
+        },
+        "role": "turni_avvicendati",
+        "uncommon_role": true,
+        "day_kind": "work",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "Titolo IX, Indennità di turno (CCNL 17 giugno 1982)",
+            "quote": "raddoppio dell'indennità di presenza e di turno di cui all'accordo 21 maggio 1981, punti 4) e 5a)"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
+          },
+          "transformation": "500 lire doubled from 1 April 1984. No later text read abolishes it, while the indennità di presenza is abolished by name from 1 September 1989."
+        }
+      },
+      {
+        "code": "INDENNITA_DOMENICALE",
+        "description": "Indennità domenicale, 11,250 lire for each Sunday worked",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2002-01-01",
+              "valid_until": null,
+              "value": "5.81"
+            }
+          ]
+        },
+        "role": "lavoro_domenicale",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "Titolo IX, Indennità domenicale (CCNL 28 luglio 1989, punto 7)",
+            "quote": "passando a complessive lire 11.250 per ogni effettiva giornata lavorata in domenica"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
+          },
+          "transformation": "State the Sundays in PeriodFacts.qualifying_presence_days. None for a Sunday that was the weekly rest."
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "tpl_salute",
+        "description": "Fondo TPL Salute, assistenza sanitaria integrativa",
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "Fondo Tpl Salute",
+            "quote": "il contributo annuo a carico azienda per il finanziamento del Fondo TPL Salute sarà pari a € 144,00 (€ 12,00/mese, comprensive del contributo annuo stabilito dall'articolo 38 lett. b) dell'Accordo Nazionale 28 novembre 2015) per ogni lavoratore in forza a tempo indeterminato, ivi compresi gli apprendisti",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2023-01-01"
+          }
+        }
       }
     ]
   },
@@ -1547,7 +1670,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "operaio"
     },
     {
       "code": "110",
@@ -1864,7 +1988,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "operaio"
     },
     {
       "code": "116",
@@ -2181,7 +2306,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "operaio"
     },
     {
       "code": "121",
@@ -2498,7 +2624,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "operaio"
     },
     {
       "code": "123",
@@ -2815,7 +2942,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "130",
+          "after_months": 96,
+          "condition": "who are operatore funivie portuali",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-732",
+                "title": "Verbale 10 ottobre 2001, funivie portuali (CNEL deposit 732, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/732",
+                "published_on": "2001-10-10",
+                "sha256": "d66b0d9822e77f9f2f61909e168794ece7bbbb93e4e063e61af18f8549f59983"
+              },
+              "section": "C.1/11",
+              "quote": "operatore funivie portuali 123 parametro di accesso dopo 8 anni di svolgimento delle \" 130 mansioni proprie della figura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2001-10-10"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "129",
@@ -3132,7 +3290,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "145",
+          "after_months": 108,
+          "condition": "who are marinaio of the Venice navigation",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "Marinaio - parametro 129 (dopo 9 anni di mansioni effettive passa al parametro 145)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "130",
@@ -3449,7 +3638,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "139",
+          "after_months": 48,
+          "condition": "who are operatore funivie portuali, twelve years in the job in all",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-732",
+                "title": "Verbale 10 ottobre 2001, funivie portuali (CNEL deposit 732, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/732",
+                "published_on": "2001-10-10",
+                "sha256": "d66b0d9822e77f9f2f61909e168794ece7bbbb93e4e063e61af18f8549f59983"
+              },
+              "section": "C.1/11",
+              "quote": "dopo 12 anni di svolgimento delle \" 139 mansioni proprie della figura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2001-10-10"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "135",
@@ -4400,7 +4620,66 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "143",
+          "after_months": 72,
+          "condition": "who are operatore di stazione",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-728",
+                "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+                "published_on": "2000-11-27",
+                "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+              },
+              "section": "art. 2 lett. c",
+              "quote": "operatore di stazione 139 parametro di accesso dopo 6 anni di svolgimento mansioni \" \" \" 143 proprie della figura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-11-27"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        },
+        {
+          "to": "145",
+          "after_months": 48,
+          "condition": "who are operatore FTA, with or without the licence to operate the cableway (with it, from the day it is obtained)",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-731",
+                "title": "Accordo nazionale 4 aprile 2001, funicolari (CNEL deposit 731, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/731",
+                "published_on": "2001-04-04",
+                "sha256": "2006808956233fc6e49baf6fce4c15546f85a347dc611432626715a3653d478a"
+              },
+              "section": "C.1/7 note 1",
+              "quote": "Decorsi, comunque, 4 anni acquisisce il parametro 145, anche se non è in possesso dell'abilitazione alla \"manovra degli impianti a fune\""
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2001-04-04"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "140",
@@ -4698,6 +4977,48 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ASSEGNO_PEREQUATIVO",
+          "description": "Assegno perequativo from the fifth year at the entry parametro (operatore di esercizio, macchinista, capo treno)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2005-01-01",
+                "valid_until": null,
+                "value": "18.00"
+              }
+            ]
+          },
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "role": "assegno_perequativo",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 5",
+              "quote": "dal mese successivo a quello di maturazione di 4 anni di anzianità specifica ai sensi dell'art. 2, lett. c), dell'accordo nazionale 27 novembre 2000, è riconosciuto un assegno perequativo lordo di _ 18 che rientra nella retribuzione normale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The transcription lost the euro sign ('lordo di _ 18'). Hired after 27 November 2000 as operatore di esercizio, macchinista or capo treno with the licences: the role assegno_perequativo. It ends at the next parametro."
+          }
         }
       ],
       "provenance": {
@@ -4717,7 +5038,96 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "158",
+          "after_months": 96,
+          "condition": "who are operatore di esercizio (eight years of actual driving), capo treno, guardialinee, manovratore or operatore qualificato of the port cableways",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "158 dopo 8 anni di guida effettiva (1)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        },
+        {
+          "to": "160",
+          "after_months": 72,
+          "condition": "who are operatore qualificato of maintenance",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-728",
+                "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+                "published_on": "2000-11-27",
+                "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+              },
+              "section": "art. 2 lett. c",
+              "quote": "operatore qualificato 140 parametro di accesso dopo 6 anni di svolgimento \" \" 160 mansioni proprie della figura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-11-27"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        },
+        {
+          "to": "155",
+          "after_months": 72,
+          "condition": "who are operatore qualificato di ufficio",
+          "category": "impiegato",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-728",
+                "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+                "published_on": "2000-11-27",
+                "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+              },
+              "section": "art. 2 lett. c",
+              "quote": "operatore qualificato di ufficio 140 parametro di accesso dopo 6 anni di svolgimento mansioni \" \" 155 proprie della figura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-11-27"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "143",
@@ -5351,7 +5761,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "158",
+          "after_months": 60,
+          "condition": "who are operatore FTA with the licence, eight years in the job and five of them operating the cableway (the years at 139 count)",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "Dopo 8 anni di svolgimento delle mansioni proprie della figura (2) di cui almeno 5 anni di svolgimento delle mansioni di \"manovra degli impianti a fune\""
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "151",
@@ -5966,6 +6407,48 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "ASSEGNO_PEREQUATIVO",
+          "description": "Assegno perequativo from the fifth year at the entry parametro (operatore di esercizio, macchinista, capo treno)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2005-01-01",
+                "valid_until": null,
+                "value": "18.00"
+              }
+            ]
+          },
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "role": "assegno_perequativo",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 5",
+              "quote": "dal mese successivo a quello di maturazione di 4 anni di anzianità specifica ai sensi dell'art. 2, lett. c), dell'accordo nazionale 27 novembre 2000, è riconosciuto un assegno perequativo lordo di _ 18 che rientra nella retribuzione normale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The transcription lost the euro sign ('lordo di _ 18'). Hired after 27 November 2000 as operatore di esercizio, macchinista or capo treno with the licences: the role assegno_perequativo. It ends at the next parametro."
+          }
         }
       ],
       "provenance": {
@@ -5985,7 +6468,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "165",
+          "after_months": 96,
+          "condition": "who are macchinista, eight years of actual driving",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "165 Dopo 8 anni di condotta effettiva (6)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "154",
@@ -6937,7 +7451,67 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "175",
+          "after_months": 96,
+          "condition": "who are operatore di esercizio with sixteen years of actual driving, or operatore FTA",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "175 dopo 16 anni di guida effettiva (1)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        },
+        {
+          "to": "165",
+          "after_months": 96,
+          "condition": "who are capo treno, guardialinee, manovratore or operatore qualificato of the port cableways, sixteen years in the job",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "165 Dopo 16 anni di svolgimento delle mansioni di capo treno (5)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "160",
@@ -7572,7 +8146,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "183",
+          "after_months": 96,
+          "condition": "who are macchinista, sixteen years of actual driving",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "183 Dopo 16 anni di condotta effettiva (6)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "170",
@@ -8206,7 +8811,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "183",
+          "after_months": 60,
+          "condition": "who are operatore di esercizio, twenty-one years of actual driving",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "183 dopo 21 anni di guida effettiva (1)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "178",
@@ -9157,7 +9793,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "190",
+          "after_months": 60,
+          "condition": "who are macchinista, twenty-one years of actual driving",
+          "category": "operaio",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-734",
+                "title": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+                "published_on": "2004-12-14",
+                "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e"
+              },
+              "section": "art. 4",
+              "quote": "190 Dopo 21 anni di condotta effettiva (6)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2004-12-14"
+            },
+            "transformation": "The years are those of the job in the company (art. 2 lett. C.2 of 2000, kept in 2004): military service, unpaid leave and other jobs are left out, like absences past 360 days; maternity, injury and union leave count. The run counts the months at the level and gives a notice: the level stays a fact of the caller."
+          }
+        }
+      ]
     },
     {
       "code": "188",
@@ -11834,7 +12501,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "1e448274ffa55a4bcf6ed64d1b069565bc3a0ac23632edaff1445a5cbefaede5",
+    "source_hash": "eaba3c82dbdfa2b0fa663cb89870adbaae73841d163ab3ccdd97ee53bbdde24c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12116,6 +12783,90 @@
             "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           },
           "shift_workers": false
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare of part time, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2015-11-28",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1567",
+                "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                "published_on": "2015-11-28",
+                "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+              },
+              "section": "art. 20 c. 8",
+              "quote": "Le ore supplementari saranno compensate con la maggiorazione del 10% della retribuzione oraria",
+              "page": "35"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2015-11-28"
+            },
+            "transformation": "DECLARED READING: the hour holds the twelfths of the 13th and 14th, as the overtime hour. Art. 27 c. 4 (p. 45) leaves them out in words for other hours and c. 8 does not. On the other reading ten hours at parametro 175 with three scatti are 115.42, not 134.66."
+          }
+        },
+        {
+          "code": "OT_ELASTICA",
+          "description": "Part time: hours moved or added by an elastic clause, 5%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2015-11-28",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione",
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1567",
+                "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                "published_on": "2015-11-28",
+                "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+              },
+              "section": "art. 20 cc. 20-21",
+              "quote": "del 5 %, calcolata sulla base della quota oraria della retribuzione di cui all’art. 3, punto 1., dell’AN 27 novembre 2000",
+              "page": "36"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2015-11-28"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -12655,7 +13406,43 @@
             "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         }
-      ]
+      ],
+      "supplementary_excess": {
+        "share": "0.20",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2015-11-28",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1567",
+              "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+              "published_on": "2015-11-28",
+              "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+            },
+            "section": "art. 20 cc. 6-7",
+            "quote": "Il numero massimo di ore di lavoro supplementare effettuabili in ragione d’anno è pari al 20% della durata dell’orario di lavoro a tempo parziale riferito ad un anno",
+            "page": "34-35"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2015-11-28"
+          },
+          "transformation": "Past the 20% the hours have the overtime premium, 10% by day. By night or on a holiday state them as overtime of that kind."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -12712,6 +13499,42 @@
             "TRATT_INTEGRATIVO",
             "TRATT_INTEGRATIVO_50"
           ]
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "child_sickness",
+          "shares": [
+            {
+              "valid_from": "2015-11-28",
+              "share": "1"
+            }
+          ],
+          "longest_days": 10,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1567",
+                "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                "published_on": "2015-11-28",
+                "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+              },
+              "section": "art. 33 c. 2",
+              "quote": "per un massimo di dieci giornate intere retribuite",
+              "page": "52"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2015-11-28"
+            },
+            "transformation": "Ten days a year for each child: the caller counts them over the year."
+          }
         }
       ]
     },
@@ -13328,6 +14151,31 @@
             "verified_at": "2026-12-23T18:26:45Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-autoferrotranvieri-internavigatori-work-injury-pay"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "art. 52",
+            "quote": "compete al lavoratore un periodo di congedo di 15 giorni consecutivi di calendario con decorrenza della retribuzione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
           }
         }
       }
@@ -15210,7 +16058,161 @@
           "transformation": "Kept in force by All. 3 art. 3 c. 10 of 2015 (p. 70). Apprentices: 'rispettivamente nell'80% e nel 90%'. Parametri 138, 151 and 154 hold this staff alone."
         }
       }
-    }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "138",
+            "151",
+            "154"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "138",
+            "151",
+            "154"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "138",
+            "151",
+            "154"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 75
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-728",
+            "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+            "published_on": "2000-11-27",
+            "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+          },
+          "section": "Allegato A art. 13",
+          "quote": "per i lavoratori appartenenti all'area professionale 3: 45 giorni di calendario"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2000-11-27"
+        },
+        "transformation": "Auxiliary mobility staff of area 3 alone, 45, 60 and 75 days up to five, up to ten and past ten years. Areas 1, 2 and 4 share their parametri with staff under the R.D. 148/1931, for whom no national notice exists."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "art. 53",
+            "quote": "potranno usufruire, a richiesta, di permessi retribuiti, nella misura massima di 150 ore triennali pro-capite"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
+          }
+        }
+      }
+    },
+    "damage_instalments": {
+      "monthly_share": "0.05",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-1567",
+            "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+            "published_on": "2015-11-28",
+            "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+          },
+          "section": "art. 34 lett. A c. 1",
+          "quote": "trattenute rateali sul loro stipendio nella misura del 5% della retribuzione normale per ogni periodo di paga",
+          "page": "53"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2015-11-28"
+        },
+        "transformation": "The engine takes 5% of the pay without the scatti, 98.28 at parametro 175; 'retribuzione normale' has them, 102.31 with three: less is withheld, never more."
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "138",
+          "151",
+          "154"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A art. 14",
+            "quote": "multa in misura non eccedente l'importo di 4 ore della retribuzione normale"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "reviews": [
