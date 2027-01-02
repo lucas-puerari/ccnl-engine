@@ -8639,8 +8639,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8694,8 +8693,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8749,8 +8747,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8804,8 +8801,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8859,8 +8855,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8914,8 +8909,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -8968,8 +8962,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9020,8 +9013,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9072,8 +9064,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9124,8 +9115,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9176,8 +9166,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9228,8 +9217,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -9927,8 +9915,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -9982,8 +9969,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -10037,8 +10023,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -10092,8 +10077,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -10147,8 +10131,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -10202,8 +10185,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -10256,8 +10238,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -10308,8 +10289,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -10360,8 +10340,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -10412,8 +10391,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -10464,8 +10442,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -10516,8 +10493,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11336,8 +11312,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11391,8 +11366,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11446,8 +11420,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11501,8 +11474,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11556,8 +11528,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11611,8 +11582,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -11665,8 +11635,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11717,8 +11686,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11769,8 +11737,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11821,8 +11788,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11873,8 +11839,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -11925,8 +11890,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -12905,8 +12869,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -12960,8 +12923,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -13015,8 +12977,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -13070,8 +13031,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -13125,8 +13085,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -13180,8 +13139,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -13234,8 +13192,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -13286,8 +13243,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -13338,8 +13294,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -13390,8 +13345,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -13442,8 +13396,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -13494,8 +13447,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -14451,8 +14403,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14506,8 +14457,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14561,8 +14511,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14616,8 +14565,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14671,8 +14619,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14726,8 +14673,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -14780,8 +14726,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -14832,8 +14777,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -14884,8 +14828,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -14936,8 +14879,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -14988,8 +14930,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -15040,8 +14981,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -15949,8 +15889,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16004,8 +15943,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16059,8 +15997,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16114,8 +16051,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16169,8 +16105,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16224,8 +16159,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -16278,8 +16212,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -16330,8 +16263,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -16382,8 +16314,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -16434,8 +16365,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -16486,8 +16416,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -16538,8 +16467,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -17447,8 +17375,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17502,8 +17429,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17557,8 +17483,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17612,8 +17537,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17667,8 +17591,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17722,8 +17645,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -17776,8 +17698,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -17828,8 +17749,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -17880,8 +17800,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -17932,8 +17851,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -17984,8 +17902,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -18036,8 +17953,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -18461,8 +18377,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-05-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0.00"
               },
               {
                 "valid_from": "2024-05-01",
@@ -18597,8 +18512,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18652,8 +18566,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18707,8 +18620,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18762,8 +18674,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18817,8 +18728,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18872,8 +18782,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2022-04-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2022-04-01",
@@ -18926,8 +18835,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -18978,8 +18886,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -19030,8 +18937,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -19082,8 +18988,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -19134,8 +19039,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -19186,8 +19090,7 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2023-01-01",
-                "value": null,
-                "gap_kind": "not_applicable"
+                "value": "0"
               },
               {
                 "valid_from": "2023-01-01",
@@ -19353,7 +19256,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "aeac578dd8340c81d563dc341d5a86572cdaac6d656db14c69a5a8413283bfac",
+    "source_hash": "34d4debd9673e7a81528a24d3da554b16be665949022dabc602c592446511f03",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

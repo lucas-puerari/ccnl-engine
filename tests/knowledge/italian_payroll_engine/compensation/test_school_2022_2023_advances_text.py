@@ -36,9 +36,9 @@ def test_2022_2023_school_advances() -> None:
     )
     for day, expected in dates:
         assert ivc.monthly.value_at(day) == Decimal(expected)
-    assert not ivc.monthly.applies_on(date(2022, 3, 31))
+    assert ivc.monthly.value_at(date(2022, 3, 31)) == 0
     assert not ivc.monthly.applies_on(date(2024, 1, 1))
-    assert not supplement.monthly.applies_on(date(2022, 12, 31))
+    assert supplement.monthly.value_at(date(2022, 12, 31)) == 0
     assert supplement.monthly.value_at(date(2023, 1, 31)) == Decimal("20.15")
     assert supplement.monthly.value_at(date(2023, 2, 1)) == Decimal("20.53")
     assert not supplement.monthly.applies_on(date(2024, 1, 1))

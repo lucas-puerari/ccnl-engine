@@ -81,8 +81,11 @@ def test_criminal_event_shares() -> None:
         reason="criminal_case_suspension",
         suspends_accrual=False,
     )
-    for agreement in ("istruzione-ricerca-aran", "afam-aran"):
-        shares = reduced_shares(load_ccnl(agreement), (event,))
+    for agreement, level in (
+        ("istruzione-ricerca-aran", "ASSISTENTE"),
+        ("afam-aran", "OPERATORE"),
+    ):
+        shares = reduced_shares(load_ccnl(agreement), (event,), level)
         assert (with_reduced_pay(_rateo(), shares).fraction * Decimal(1200)).quantize(
             Decimal("0.01")
         ) == Decimal(75)

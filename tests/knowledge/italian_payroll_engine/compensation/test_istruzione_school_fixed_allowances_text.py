@@ -117,13 +117,13 @@ def test_2024_ata_cia_increase_and_classification() -> None:
         ("COLLABORATORE_SCOLASTICO", date(2024, 1, 1), "84.30"),
         ("OPERATORE", date(2024, 1, 1), "84.30"),
         ("ASSISTENTE", date(2024, 1, 1), "92.90"),
-        ("FUNZIONARIO_ED_ESPERTO", date(2024, 4, 30), None),
+        ("FUNZIONARIO_ED_ESPERTO", date(2024, 4, 30), "0.00"),
         ("FUNZIONARIO_ED_ESPERTO", date(2024, 5, 1), "104.00"),
         ("FUNZIONARIO_ED_ESPERTO", date(2024, 12, 31), "104.00"),
         ("FUNZIONARIO_ED_ESPERTO", date(2025, 1, 1), "109.50"),
     ):
         got = historical_allowance(level, "CIA", day)
-        assert got == (None if expected is None else Decimal(expected))
+        assert got == Decimal(expected)
 
 
 def historical_allowance(level: str, code: str, day: date) -> Decimal | None:

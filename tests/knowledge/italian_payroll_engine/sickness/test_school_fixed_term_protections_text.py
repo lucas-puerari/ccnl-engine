@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -18,6 +19,9 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
     gross_before_public_tfr,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 
@@ -40,24 +44,32 @@ def test_therapy_day_and_hourly_visit(role: str, end: date, pay: str) -> None:
     An ATA visit of two hours after sixteen used reaches the 18-hour cap.
     The short appointment's deduction is 1,514.59 / 156 x 2 x 0.50 = 9.71.
     """
-    common = {
-        "ccnl_id": "istruzione-ricerca-aran",
-        "level_code": "COLLABORATORE_SCOLASTICO",
-        "category": WorkerCategory.OPERAIO,
-        "roles": frozenset({role}),
-        "contract_type": FixedTerm(
-            naspi_exclusion=NaspiExclusion.PUBLIC_ADMINISTRATION
-        ),
-        "employment_period": EmploymentPeriod(date(2025, 9, 1), end),
-    }
-    therapy = commercio_run(
+
+    def run(event: SicknessEpisode | MedicalVisitEvent) -> PeriodResult:
+        """Use the same established appointment for every medical event.
+
+        Returns:
+            The March payslip.
+        """
+        return commercio_run(
+            event,
+            ccnl_id="istruzione-ricerca-aran",
+            level_code="COLLABORATORE_SCOLASTICO",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset({role}),
+            contract_type=FixedTerm(
+                naspi_exclusion=NaspiExclusion.PUBLIC_ADMINISTRATION
+            ),
+            employment_period=EmploymentPeriod(date(2025, 9, 1), end),
+        )
+
+    therapy = run(
         SicknessEpisode(
             "therapy", _DAY, _DAY, serious_illness=True, excluded_comporto_days=(_DAY,)
-        ),
-        **common,
+        )
     )
     assert gross_before_public_tfr(therapy, paid=True) == Decimal(pay)
-    visit = commercio_run(MedicalVisitEvent(_DAY, Decimal(2), Decimal(16)), **common)
+    visit = run(MedicalVisitEvent(_DAY, Decimal(2), Decimal(16)))
     assert visit.unpaid_absence_deduction == (Decimal("9.71") if role == _SHORT else 0)
     notices = [i.code for i in visit.issues if i.code.startswith("medical_visit_")]
     assert notices == (["medical_visit_hourly_rate_reading"] if role == _SHORT else [])
@@ -66,7 +78,5 @@ def test_therapy_day_and_hourly_visit(role: str, end: date, pay: str) -> None:
         for d in visit.decisions
         if d.reason_code == "medical_visit_hourly"
     ] == [Decimal(18)]
-    excessive = commercio_run(
-        MedicalVisitEvent(_DAY, Decimal("2.01"), Decimal(16)), **common
-    )
+    excessive = run(MedicalVisitEvent(_DAY, Decimal("2.01"), Decimal(16)))
     assert any(i.code == "medical_visit_hours_exceeded" for i in excessive.issues)
