@@ -6,7 +6,11 @@ Consulta il bundle dei dati quando devi verificare le fonti caricate dal motore 
 
 ## Struttura { #layout }
 
-Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/italian_payroll_engine/knowledge/`. `knowledge/manifest.json` indicizza ciascuna risorsa una sola volta: identità (`dataset_id`), percorso, dataset, anno, ambito, modello, versione dello schema, validità o motivo della sua assenza, identificativo e versione dell'insieme di regole, hash, responsabile e nome della copia compressa nel wheel. Ogni risorsa ha un hash del contenuto. I registri gestiti dal motore privi di un insieme di regole e i formati precedenti privi di versione esplicita dello schema riportano una nota al posto del metadato mancante.
+Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/italian_payroll_engine/knowledge/`.
+
+`knowledge/manifest.json` indicizza ciascuna risorsa una sola volta: identità (`dataset_id`), percorso, dataset, anno, ambito, modello, versione dello schema, validità o motivo della sua assenza, identificativo e versione dell'insieme di regole, hash, responsabile e nome della copia compressa nel wheel.
+
+Ogni risorsa ha un hash del contenuto. I registri gestiti dal motore privi di un insieme di regole e i formati precedenti privi di versione esplicita dello schema riportano una nota al posto del metadato mancante.
 
 | Dataset | Contenuto |
 |---|---|
