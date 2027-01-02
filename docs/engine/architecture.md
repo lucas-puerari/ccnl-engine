@@ -22,7 +22,8 @@ api -> application -> service -> domain
 - `domain` importa solo `domain`; `service` non importa `application`.
 - `api` importa `application` e metadati come la versione del bundle, mai direttamente un loader.
 - Solo `italian_payroll_engine/__init__.py` e i namespace pubblici importano `api`.
-- Un concetto importa concetti dello stesso livello o di uno inferiore: orchestrazione, calcolo, norme. Vedi [livelli delle dipendenze](architecture-contract.md#dependency-tiers). Sono ammessi cicli nello stesso livello. `scripts/architecture/check.py` controlla livelli, eccezioni agli import verso l'alto elencate per modulo nel contratto e limite di 500 righe per modulo rispetto a una baseline che può solo ridursi. Lo eseguono `make check` e CI.
+- Un concetto importa concetti dello stesso livello o di uno inferiore: orchestrazione, calcolo, norme. Vedi [livelli delle dipendenze](architecture-contract.md#dependency-tiers). Sono ammessi cicli nello stesso livello.
+- `scripts/architecture/check.py` controlla i livelli e le eccezioni agli import verso l'alto, elencate per modulo nel contratto. Controlla anche il limite di 500 righe per modulo, rispetto a una baseline che può solo ridursi. Lo eseguono `make check` e CI.
 - `italian_payroll_engine.version` contiene le versioni del motore e del bundle. La serie del bundle sta in `bundle/facade.py`. Ogni livello tranne `domain` può importare questi metadati. Gli `__init__.py` contengono solo una docstring, salvo la radice e `italian_payroll_engine.catalog`, che espongono i namespace pubblici.
 
 ## API pubblica { #public-api }
@@ -38,7 +39,9 @@ L'API pubblica comprende `italian_payroll_engine` e cinque moduli namespace. Rie
 | `italian_payroll_engine.catalog` | Contratti inclusi, identità e stato di verifica dell'insieme di regole, catalogo delle funzioni, prima dell'esecuzione |
 | `italian_payroll_engine.repository.ports` | Interfacce e adattatori del repository per caricare insiemi di regole |
 
-Ogni nome ha un solo percorso tra i sei moduli: niente alias. Aggiungi un nome al namespace pertinente, salvo che serva all'esempio con una richiesta nella docstring della radice o sia un errore. Restano interni i tipi raggiungibili dai tipi pubblici che chi chiama non costruisce, non usa nel pattern matching né intercetta, come stato interno e varianti delle voci paga.
+Ogni nome ha un solo percorso tra i sei moduli: niente alias. Aggiungi un nome al namespace pertinente. Va invece nella radice se serve all'esempio con una richiesta nella docstring della radice, o se è un errore.
+
+Alcuni tipi sono raggiungibili dai tipi pubblici ma restano interni: chi chiama non li costruisce, non li usa nel pattern matching e non li intercetta. Sono per esempio lo stato interno e le varianti delle voci paga.
 
 `tests/integration/italian_payroll_engine/api/test_public_exports.py` fissa ogni `__all__`, verifica che i moduli non si sovrappongano e vincola README, `docs/examples` e test smoke del wheel ai sei moduli. `tests/integration/italian_payroll_engine/api/test_reference.py` allinea `docs/api/`: una direttiva per nome pubblico, nessuna per moduli interni.
 
@@ -67,4 +70,10 @@ Se un modulo supera il limite, sposta parte del contenuto in una directory di so
 
 ## Struttura dei test { #test-layout }
 
-La suite distingue `knowledge` (riferimenti normativi, casi legali, cedolini di riferimento e osservati), `unit` (un solo modulo, mai un cedolino intero) e `integration` (API pubblica, loader, collegamenti, script, demo). I percorsi rispecchiano il modulo e il file prende il nome dal ruolo: `src/italian_payroll_engine/contribution/naspi/services.py` corrisponde a `tests/unit/italian_payroll_engine/contribution/naspi/test_services.py`. Vedi [albero dei test](architecture-contract-layout.md#test-tree). `tests/README.md` definisce regole, responsabilità dei livelli e cartelle dati; `scripts/quality/test_tree/check.py` verifica la corrispondenza.
+La suite ha tre cartelle:
+
+- `knowledge`: riferimenti normativi, casi legali, cedolini di riferimento e osservati;
+- `unit`: un solo modulo, mai un cedolino intero;
+- `integration`: API pubblica, loader, collegamenti, script, demo.
+
+I percorsi rispecchiano il modulo e il file prende il nome dal ruolo: `src/italian_payroll_engine/contribution/naspi/services.py` corrisponde a `tests/unit/italian_payroll_engine/contribution/naspi/test_services.py`. Vedi [albero dei test](architecture-contract-layout.md#test-tree). `tests/README.md` definisce regole, responsabilità dei livelli e cartelle dati; `scripts/quality/test_tree/check.py` verifica la corrispondenza.
