@@ -271,3 +271,21 @@ def test_the_notice_of_the_intermedi_and_operai() -> None:
         (48, 12),
         (None, 20),
     ]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_cash_handling_of_a_clerk() -> None:
+    """Art. 56, p. 126, which the oil rules leave: 7% of 1492.72 + 517.21."""
+    result = commercio_run(
+        ccnl_id=_ID,
+        level_code="OL7",
+        category=_I,
+        roles=frozenset({"maneggio_denaro"}),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector=_OIL, second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [i.amount for i in result.pay_items if "MANEGGIO_DENARO" in i.item_id] == [
+        Decimal("140.70")
+    ]

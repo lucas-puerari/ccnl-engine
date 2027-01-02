@@ -97,7 +97,7 @@
       },
       {
         "kind": "info",
-        "text": "OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector."
+        "text": "OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector. The operatori di vendita of the sector (levels OL4 and OL6) take the sickness of the sales protocol, which the oil rules do not replace, and the notice of the oil table; the 6.5% for their cash handling is not loaded."
       },
       {
         "kind": "info",
@@ -5830,6 +5830,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -6225,6 +6273,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -6578,6 +6674,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -6931,6 +7075,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -7284,6 +7476,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -7637,6 +7877,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -7990,6 +8278,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -8343,6 +8679,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -8696,6 +9080,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -9049,6 +9481,54 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'. The oil and margarine rules (PDF pp. 245-287) replace other articles and not this one.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ],
       "ladder": "olio_margarina",
@@ -9522,7 +10002,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "fcaa5057fe6a3350d71bf363546612f1d488353b1d2ca750b01b557d773cf4e5",
+    "source_hash": "dfc8231bab1d980d0f2ecc59e835274017ffc0a0d967719819d91725d1f66a4a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14410,6 +14890,51 @@
           "hour_threshold_per_week": "48"
         },
         {
+          "code": "SACC_OT_NOTTURNO_TURNO",
+          "description": "Straordinario notturno in turno (saccarifero)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "saccarifero"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "196",
+              "section": "Disposizioni specifiche industria saccarifera, punto 10, a), d) e g)",
+              "quote": "Tali maggiorazioni si cumulano con quella del 40% prevista per il lavoro straordinario oltre la 40a e fino alla 48,2 ora settimanale (a + d) [...] g) il lavoro straordinario notturno effettuato tra le ore 22 e le 6 e il lavoro straordinario festivo sono compensati con la maggiorazione del 60%"
+            },
+            "transformation": "40% and the 30% of the night shift up to the 48th hour. DECLARED READING: the letter of the sum names both shift premiums and letter g) prints 60% for any night overtime; the worker-favourable of the two.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "shift_workers": true
+        },
+        {
           "code": "SACC_OT_NOTTURNO",
           "description": "Straordinario notturno (saccarifero)",
           "kind": "percentage",
@@ -14443,7 +14968,7 @@
               "section": "Disposizioni specifiche industria saccarifera, punto 10",
               "quote": "g) il lavoro straordinario notturno effettuato tra le ore 22 e le 6 e il lavoro straordinario festivo sono compensati con la maggiorazione del 60%;"
             },
-            "transformation": "60%. The sum of a) and d) for an overtime hour inside a night shift, 70%, is not read over the letter of g), which names the overtime between 22 and 6: declared.",
+            "transformation": "60% for the night overtime outside the shifts.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -14451,7 +14976,54 @@
               "effective_from": "2023-12-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "shift_workers": false
+        },
+        {
+          "code": "SACC_OT_NOTTURNO_TURNO_OLTRE_48",
+          "description": "Straordinario notturno in turno oltre la 48a ora (saccarifero)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "saccarifero"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "196",
+              "section": "Disposizioni specifiche industria saccarifera, punto 10, a), d) e g)",
+              "quote": "Tali maggiorazioni si cumulano con quella del 40% prevista per il lavoro straordinario oltre la 40a e fino alla 48,2 ora settimanale (a + d) [...] g) il lavoro straordinario notturno effettuato tra le ore 22 e le 6 e il lavoro straordinario festivo sono compensati con la maggiorazione del 60%"
+            },
+            "transformation": "Past the 48th hour the shift premiums are not added: the 60% of letter g).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "shift_workers": true,
+          "hour_threshold_per_week": "48"
         },
         {
           "code": "SACC_OT_FESTIVO",
@@ -24776,7 +25348,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -24796,10 +25368,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -24816,7 +25385,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -24836,10 +25405,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -24863,7 +25429,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -24883,10 +25449,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -24945,7 +25508,7 @@
                     "valid_until": null,
                     "value": "32.85",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -24965,10 +25528,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -24980,7 +25540,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25000,10 +25560,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25198,7 +25755,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25218,10 +25775,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25238,7 +25792,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25258,10 +25812,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -25285,7 +25836,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25305,10 +25856,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25367,7 +25915,7 @@
                     "valid_until": null,
                     "value": "36.13",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25387,10 +25935,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -25402,7 +25947,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25422,10 +25967,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25620,7 +26162,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25640,10 +26182,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25660,7 +26199,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25680,10 +26219,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -25707,7 +26243,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25727,10 +26263,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -25789,7 +26322,7 @@
                     "valid_until": null,
                     "value": "39.42",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25809,10 +26342,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -25824,7 +26354,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -25844,10 +26374,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26042,7 +26569,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26062,10 +26589,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26082,7 +26606,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26102,10 +26626,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -26212,7 +26733,7 @@
                     "valid_until": null,
                     "value": "42.70",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26232,10 +26753,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -26247,7 +26765,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26267,10 +26785,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26465,7 +26980,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26485,10 +27000,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26505,7 +27017,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26525,10 +27037,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -26552,7 +27061,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26572,10 +27081,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26634,7 +27140,7 @@
                     "valid_until": null,
                     "value": "47.63",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26654,10 +27160,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -26669,7 +27172,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26689,10 +27192,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26887,7 +27387,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26907,10 +27407,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -26927,7 +27424,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -26947,10 +27444,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -27057,7 +27551,7 @@
                     "valid_until": null,
                     "value": "54.20",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27077,10 +27571,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -27092,7 +27583,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27112,10 +27603,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27310,7 +27798,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27330,10 +27818,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27350,7 +27835,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27370,10 +27855,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -27397,7 +27879,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27417,10 +27899,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27479,7 +27958,7 @@
                     "valid_until": null,
                     "value": "65.69",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27499,10 +27978,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -27514,7 +27990,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27534,10 +28010,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27732,7 +28205,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27752,10 +28225,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27772,7 +28242,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27792,10 +28262,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               },
               "months_per_year": 13,
@@ -27819,7 +28286,7 @@
                 ]
               },
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27839,10 +28306,7 @@
                   "model": "claude-opus-5-5",
                   "extraction_timestamp": "2026-10-13T07:32:46Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-10-13T07:32:46Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-10-13-ai-production"
+                  "verification_status": "unverified"
                 }
               }
             },
@@ -27943,7 +28407,7 @@
                     "valid_until": null,
                     "value": "75.55",
                     "provenance": {
-                      "status": "verified",
+                      "status": "derived",
                       "location": {
                         "source_document": {
                           "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27963,10 +28427,7 @@
                         "model": "claude-opus-5-6",
                         "extraction_timestamp": "2026-12-23T16:39:28Z",
                         "effective_from": "2027-01-01",
-                        "verified_by": "claude-opus-5-6",
-                        "verified_at": "2026-12-23T16:39:28Z",
-                        "verification_status": "verified",
-                        "review_id": "2026-12-23-ai-second-level-element"
+                        "verification_status": "unverified"
                       }
                     }
                   }
@@ -27978,7 +28439,7 @@
               "indemnity_relevant": false,
               "replaced_by": "second_level_premium",
               "provenance": {
-                "status": "verified",
+                "status": "derived",
                 "location": {
                   "source_document": {
                     "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -27998,10 +28459,7 @@
                   "model": "claude-opus-5-6",
                   "extraction_timestamp": "2026-12-23T16:39:28Z",
                   "effective_from": "2023-12-01",
-                  "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-23T16:39:28Z",
-                  "verification_status": "verified",
-                  "review_id": "2026-12-23-ai-second-level-element"
+                  "verification_status": "unverified"
                 }
               }
             },

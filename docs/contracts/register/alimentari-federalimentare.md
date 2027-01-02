@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 304 verified / 196 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 274 verified / 237 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -330,7 +330,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Sugar-industry supplementary rule 25 (PDF p. 230): the once-only award at 25 uninterrupted years, one normal month for the impiegati and 200 normal hours over 174 (punto 14, PDF p. 212) for the operai, and the ratei of 7 and 8 hours a whole year when the employment ends before by death or permanent incapacity (EmploymentPeriod.permanent_incapacity), are modelled for the sugar branch. The uninterrupted company or group service, with the conventional seniority of a direct sugar-sector transfer the dichiarazione aggiuntiva extends to the award, is EmploymentPeriod.uninterrupted_service_started_on.
     
-    OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector.
+    OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector. The operatori di vendita of the sector (levels OL4 and OL6) take the sickness of the sales protocol, which the oil rules do not replace, and the notice of the oil table; the 6.5% for their cash handling is not loaded.
     
     SUGAR (sub-sector saccarifero, with the role sugar_industry for the steps, the award and the higher duties): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. Not modelled: the quattordicesima at 226 hours (the engine pays one month of 174 hours), the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers.
     

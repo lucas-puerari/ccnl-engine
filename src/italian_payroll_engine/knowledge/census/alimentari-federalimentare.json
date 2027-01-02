@@ -814,7 +814,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[clerk-thirteenth]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[clerk]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[operaio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_cash_handling_allowance[operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_cash_handling_of_a_clerk"
       ],
       "remediation": "Recheck the linked tests against Art. 56 (PDF p. 126) when the text changes. Its place in the 13th and the 14th is a declared reading of Art. 54."
     },
@@ -2184,12 +2185,14 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-day-shift]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-and-d-overtime-in-a-night-shift]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[a-overtime]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_hours_over_the_divisor_174[g-night-shift-past-48-hours]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[impiegato]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_printed_rates[operaio]"
       ],
-      "remediation": "Recheck the linked tests against sugar point 10, a), b), d) and g) (PDF p. 196) when the text changes. A night overtime hour inside a shift is paid the 60% of letter g), not the sum of a) and d): declared."
+      "remediation": "Recheck the linked tests against sugar point 10, a), b), d) and g) (PDF p. 196) when the text changes. A night overtime hour inside a shift is paid the sum of a) and d), 70%, up to the 48th hour and the 60% of letter g) after it: a declared reading."
     },
     {
       "id": "overtime_sugar_discontinuous_40_20",
@@ -3391,6 +3394,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_a_month_of_sickness_past_the_fifth[sales]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-151-1-False-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-151-1-False-travelling_salesperson]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_sickness_pay_of_the_sales_staff[60-152-0.50-False-sales_representative]",
@@ -4088,6 +4092,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[second]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-travelling_salesperson]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[avicoli-sales_representative]",

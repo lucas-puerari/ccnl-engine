@@ -14,8 +14,13 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine import (
+    EmployerProfile,
+    Headcount,
+    PayrollRun,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
@@ -23,6 +28,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
+from italian_payroll_engine.pay_item.facade import NoticeIndemnityItem
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
@@ -188,3 +194,72 @@ def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None
             terms[2],
         ], (level, cause)
         assert notice.level_override(level, frozenset()) is None
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("roles", "integration"),
+    [(frozenset[str](), "2637.04"), (frozenset({_SALES[0]}), "1318.52")],
+    ids=["clerk", "sales"],
+)
+def test_a_month_of_sickness_past_the_fifth(
+    roles: frozenset[str], integration: str
+) -> None:
+    """Art. 10, p. 171: sick from 1 October, half pay from the 153rd day.
+
+    The 153rd day is Monday 2 March.  Level 2 earns 1987.80 + 530.51 + 10.33 +
+    108.40 = 2637.04 a month: the clerk is within the 186 days of Art. 47, the
+    salesman of the first category gets half, 1318.52.
+    """
+    hired = date(2025, 4, 1)
+    result = commercio_run(
+        SicknessEpisode("long", date(2025, 10, 1), date(2026, 3, 31)),
+        ccnl_id=_ID,
+        level_code="2",
+        category=_I,
+        roles=roles,
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector="carni", second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(hired),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    assert [
+        d.inputs["employer_integration"]
+        for d in result.decisions
+        if "employer_integration" in d.inputs
+    ][:1] == [Decimal(integration)]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("level", "amount"), [("2", "3066.65"), ("3", "1270.14")], ids=["first", "second"]
+)
+def test_the_indemnity_of_a_salesman_without_notice(level: str, amount: str) -> None:
+    """Art. 13, p. 174, after one year: one month, 30 days, and 15 days.
+
+    The year has no EDR and no IAR in the 14th (Art. 5, p. 167).  Level 2:
+    (2637.04 x 14 - 10.33 - 108.40) / 360 x 30 = 3066.65.  Level 3: 1566.16 +
+    522.32 + 10.33 + 85.41 = 2184.22, (2184.22 x 14 - 10.33 - 85.41) / 360 x 15
+    = 1270.14.
+    """
+    ended = date(2026, 3, 31)
+    hired = date(2025, 4, 1)
+    result = commercio_run(
+        NoticeIndemnityEvent(ended),
+        payment_date=ended,
+        ccnl_id=_ID,
+        level_code=level,
+        category=_I,
+        roles=frozenset({_SALES[1]}),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector="carni", second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(
+            hired, ended, TerminationCause.DISMISSAL, just_cause=False
+        ),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    assert [
+        i.amount for i in result.pay_items if isinstance(i, NoticeIndemnityItem)
+    ] == [Decimal(amount)]

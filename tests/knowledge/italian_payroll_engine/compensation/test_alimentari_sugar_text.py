@@ -159,9 +159,36 @@ def test_a_sugar_quadro_keeps_the_function_allowance() -> None:
             id="a-and-d-overtime-in-a-day-shift",
         ),
         pytest.param(
-            OvertimeEvent(_DAY, hours=Decimal(8), kind=OvertimeKind.NIGHT),
+            OvertimeEvent(
+                _DAY,
+                hours=Decimal(8),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=False,
+            ),
             "138.06",
             id="g-night-overtime",
+        ),
+        pytest.param(
+            OvertimeEvent(
+                _DAY,
+                hours=Decimal(8),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=True,
+                weekly_hours_before=Decimal(40),
+            ),
+            "146.69",
+            id="a-and-d-overtime-in-a-night-shift",
+        ),
+        pytest.param(
+            OvertimeEvent(
+                _DAY,
+                hours=Decimal(8),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=True,
+                weekly_hours_before=Decimal(48),
+            ),
+            "138.06",
+            id="g-night-shift-past-48-hours",
         ),
         pytest.param(
             ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY),
@@ -180,7 +207,9 @@ def test_the_hours_over_the_divisor_174(event: WorkEvent, amount: str) -> None:
 
     (1325.21 + 517.65 + 33.90) / 174 = 10.78598 an hour; eight hours are
     86.2878: times 1.40, 1.50 (40% and the 10% of the shift) and 1.60 for the
-    overtime, 10% and 30% for the shifts.
+    overtime, 10% and 30% for the shifts.  "Tali maggiorazioni si cumulano con
+    quella del 40%" up to the 48th hour: 40% and the 30% of the night shift are
+    1.70, then the 60% of letter g) alone.
     """
     result = _run(event)
     assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")] == [
@@ -211,7 +240,9 @@ def test_the_printed_rates(category: WorkerCategory) -> None:
         ("weekday", True, None): "0.50",
         ("weekday", False, None): "0.40",
         ("weekday", False, Decimal(48)): "0.50",
-        ("night", None, None): "0.60",
+        ("night", True, None): "0.70",
+        ("night", False, None): "0.60",
+        ("night", True, Decimal(48)): "0.60",
         ("holiday", None, None): "0.60",
         ("night_holiday", None, None): "0.60",
     }
