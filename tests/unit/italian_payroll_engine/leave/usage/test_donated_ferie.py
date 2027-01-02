@@ -18,6 +18,7 @@ from tests.unit.italian_payroll_engine.working_time.category.builders import con
 _DAY = date(2026, 3, 10)
 _FERIE = LeaveBucket.FERIE
 _HOSPITAL = "sanita-privata-aiop-aris"
+_DONATION_ERROR = ("LeaveTakenEvent.donation", "leave")
 
 
 def _event(days: str, donation: FerieDonation, day: int = 10) -> LeaveTakenEvent:
@@ -86,22 +87,27 @@ def test_multiple_spells_cannot_use_more_than_was_received() -> None:
 
 def test_spells_in_one_period_must_share_the_same_annual_statement() -> None:
     """Different opening usage cannot be used to reset the remaining balance."""
-    with pytest.raises(InvalidInputError, match="same annual donation statement"):
+    with pytest.raises(
+        InvalidInputError, match="same annual donation statement"
+    ) as caught:
         _take(
             _event("1", FerieDonation(Decimal(30), Decimal(28))),
             _event("1", FerieDonation(Decimal(30), Decimal(29)), 11),
         )
+    assert (caught.value.field, caught.value.feature) == _DONATION_ERROR
 
 
 def test_the_clause_does_not_apply_to_other_agreements_or_permit_buckets() -> None:
     """The new fact is neither a generic transfer rule nor a permit credit."""
     grant = FerieDonation(Decimal(2), Decimal(0))
-    with pytest.raises(InvalidInputError, match="no donated ferie rule"):
+    with pytest.raises(InvalidInputError, match="no donated ferie rule") as caught:
         _take(_event("1", grant), ccnl="commercio-confcommercio", level="4")
+    assert (caught.value.field, caught.value.feature) == _DONATION_ERROR
     with pytest.raises(InvalidInputError, match="no donated ferie rule"):
         _check_donation((_event("1", grant),), None)
-    with pytest.raises(InvalidInputError, match="only be used for ferie"):
+    with pytest.raises(InvalidInputError, match="only be used for ferie") as caught:
         LeaveTakenEvent(_DAY, LeaveBucket.ROL, Decimal(1), donation=grant)
+    assert (caught.value.field, caught.value.feature) == _DONATION_ERROR
 
 
 @pytest.mark.parametrize("field", ["received", "used_before", "returned"])
@@ -109,8 +115,9 @@ def test_quantities_must_be_nonnegative(field: str) -> None:
     """A minus sign must not disguise an excess grant or a missing return."""
     stated = {"received": Decimal(1), "used_before": Decimal(0), "returned": Decimal(0)}
     stated[field] = Decimal("-0.01")
-    with pytest.raises(InvalidInputError, match=rf"FerieDonation\.{field}"):
+    with pytest.raises(InvalidInputError, match=rf"FerieDonation\.{field}") as caught:
         FerieDonation(**stated)
+    assert caught.value.feature == "leave"
 
 
 def test_zero_use_cannot_hide_a_negative_quantity_or_an_exhausted_grant() -> None:
@@ -127,5 +134,14 @@ def test_zero_use_cannot_hide_a_negative_quantity_or_an_exhausted_grant() -> Non
 
 def test_the_optional_statement_has_a_checked_type() -> None:
     """A number alone is not evidence of prior usage or returned days."""
-    with pytest.raises(InvalidInputError, match=r"LeaveTakenEvent\.donation"):
+    with pytest.raises(InvalidInputError, match=r"LeaveTakenEvent\.donation") as caught:
         LeaveTakenEvent(_DAY, _FERIE, Decimal(1), donation=1)  # type: ignore[arg-type]
+    assert (caught.value.field, caught.value.feature) == _DONATION_ERROR
+
+
+def test_a_donated_spell_listed_first_does_not_stop_the_personal_one() -> None:
+    """The order of the events does not change what is taken from the balance."""
+    donation = FerieDonation(Decimal(30), Decimal(0))
+    own = LeaveTakenEvent(_DAY.replace(day=11), _FERIE, Decimal(1))
+
+    assert _take(_event("1", donation), own) == Decimal(4)
