@@ -8,7 +8,7 @@
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 216 su 216 |
+| **Clausole con risposta** | 217 su 217 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -107,13 +107,13 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Scatti di anzianità (17 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Scatti di anzianità | Art. 56 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Inquadramento e apprendistato: 38 clausole, 38 calcolate"
+??? note "Inquadramento e apprendistato: 39 clausole, 39 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 23 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato | Art. 23(13) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato (2 clausole) | Art. 23(14) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Apprendistato | Art. 23(9) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Apprendistato (2 clausole) | Art. 23(9) [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Apprendistato | Artt. 23 e 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Allegato 6 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Art. 46 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
@@ -241,13 +241,13 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
         | 0 | 9 | 85% del livello finale |
         | 9 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli B, C, D, B2, B3, C1"
+    ??? note "Per i livelli B, C, B2, B3, C1"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 85% del livello finale |
         | 12 | fine | 90% del livello finale |
 
-    ??? note "Per i livelli B, C, D, D2, D4"
+    ??? note "Per i livelli D, D2, D4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 85% del livello finale |

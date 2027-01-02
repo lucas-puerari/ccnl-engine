@@ -9230,7 +9230,6 @@
       "destination_levels": [
         "B",
         "C",
-        "D",
         "B2",
         "B3",
         "C1"
@@ -9252,8 +9251,6 @@
       "type": "percentage",
       "name": "Apprendistato professionalizzante 36 mesi",
       "destination_levels": [
-        "B",
-        "C",
         "D",
         "D2",
         "D4"
@@ -9507,7 +9504,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "764623887344921e7e2225872ffd627292f695878675842ad5b4a2de14459123",
+    "source_hash": "376ebb77f45c9bb2fcda2aff94e5d503670bc258bd8df3df17e46031ae16460e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
