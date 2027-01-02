@@ -4118,7 +4118,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7966a5cda6f3ed617e801cda7efb96b75c1b211045adb6949388427cd3358c4e",
+      "source_hash": "8dbb6da45e6f56825455f5e382531c8f191746b21d89eea149633aec69f6e1cc",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/metalmeccanica-cooperative.json.gz",
