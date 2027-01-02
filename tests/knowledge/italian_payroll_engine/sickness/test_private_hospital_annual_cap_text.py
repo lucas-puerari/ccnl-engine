@@ -69,3 +69,46 @@ def test_therapy_only_spell_leaves_one_of_two_illnesses_available() -> None:
     assert third_illness.unpaid_absence_deduction == Decimal("57.94")
     assert second_illness.period_gross == Decimal("1564.38")
     assert third_illness.period_gross == Decimal("1506.44")
+
+
+def test_serious_illness_needs_dates_for_the_post_cap_exemption() -> None:
+    """Third illness, days 180-182: 57.94 on day 180, and only certified days after."""
+    first = SicknessEpisode("a", date(2026, 1, 1), date(2026, 1, 4))
+    second = SicknessEpisode("b", date(2026, 2, 1), date(2026, 2, 4))
+    zero = PeriodState.zero()
+    opening = replace(
+        zero, accrual=replace(zero.accrual, sickness_episodes=(first, second))
+    )
+    current = SicknessEpisode(
+        "third",
+        date(2026, 3, 10),
+        date(2026, 3, 12),
+        prior_inps_days_in_year=179,
+        serious_illness=True,
+    )
+    undated, dated = (
+        commercio_run(
+            event,
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code="A1",
+            category=WorkerCategory.OPERAIO,
+            opening=opening,
+        )
+        for event in (
+            current,
+            replace(current, excluded_comporto_days=(date(2026, 3, 11),)),
+        )
+    )
+    assert (
+        undated.unpaid_absence_deduction
+        == dated.unpaid_absence_deduction
+        == Decimal("173.82")
+    )
+    assert undated.period_gross == Decimal("1564.38")
+    assert dated.period_gross == Decimal("1622.32")
+    (notice,) = (
+        i for i in undated.issues if i.code == "sickness_therapy_dates_unstated"
+    )
+    assert not notice.blocks
+    assert "SicknessEpisode.excluded_comporto_days" in notice.message
+    assert all(i.code != notice.code for i in dated.issues)

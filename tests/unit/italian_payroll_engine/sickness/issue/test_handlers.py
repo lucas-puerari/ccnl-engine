@@ -15,6 +15,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from italian_payroll_engine.sickness.cumulation.results import CumulationReport
 from italian_payroll_engine.sickness.day.annual.rules import JobState
@@ -54,6 +55,43 @@ def rules() -> SickPayRules:
     """
     work = present(load_ccnl("metalmeccanico-federmeccanica").work_rules)
     return SickPayRules(load_sick_pay_rates(), True, present(work.sickness_rules))
+
+
+@pytest.mark.parametrize(
+    ("configured", "serious", "dates", "notified"),
+    [
+        (True, True, None, True),
+        (True, True, (), True),
+        (True, True, (_FIRST,), False),
+        (True, False, None, False),
+        (True, None, None, False),
+        (False, True, None, False),
+        (None, True, None, False),
+    ],
+)
+def test_therapy_notice_only_requests_missing_certification_under_the_clause(
+    rules: SickPayRules,
+    configured: bool | None,
+    serious: bool | None,
+    dates: tuple[date, ...] | None,
+    notified: bool,
+) -> None:
+    """The notice asks for certified dates without blocking payroll."""
+    ccnl = rules.ccnl.model_copy(update={"post_inps_certified_days_only": configured})
+    terms = SicknessTerms(
+        rules=None if configured is None else replace(rules, ccnl=ccnl)
+    )
+    episode = replace(_EPISODE, serious_illness=serious, excluded_comporto_days=dates)
+    notices = handlers.episode_window_notices(episode, _PAY, terms)
+    if not notified:
+        assert notices == ()
+        return
+    (notice,) = notices
+    assert notice.code == "sickness_therapy_dates_unstated"
+    assert notice.status is CalculationStatus.PROVISIONAL
+    assert notice.blocks is False
+    assert notice.cause is IssueCause.CONDITION
+    assert "SicknessEpisode.excluded_comporto_days" in notice.message
 
 
 @pytest.mark.parametrize(

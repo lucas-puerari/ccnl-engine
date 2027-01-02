@@ -264,7 +264,9 @@ def _post_cap(
     limit = rules.ccnl.post_inps_max_episodes
     if limit is None or not exhausted or not rules.inps_cover:
         return kind
-    if episode.serious_illness or day in (episode.excluded_comporto_days or ()):
+    if day in (episode.excluded_comporto_days or ()) or (
+        episode.serious_illness and not rules.ccnl.post_inps_certified_days_only
+    ):
         return kind
     if (
         not rules.inps_denied

@@ -22,7 +22,10 @@ from italian_payroll_engine.sickness.cumulation.year.contract_length.rules impor
 )
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.history.models import relapse_chain
-from italian_payroll_engine.sickness.issue.condition.rules import condition_issues
+from italian_payroll_engine.sickness.issue.condition.rules import (
+    condition_issues,
+    therapy_date_notice,
+)
 from italian_payroll_engine.sickness.issue.continuous.rules import continuous_issues
 from italian_payroll_engine.sickness.issue.daily_share import rules as share
 from italian_payroll_engine.sickness.issue.restart.rules import restart_issues
@@ -324,11 +327,12 @@ def episode_decision(
 def episode_window_notices(
     event: SicknessEpisode, pay: EpisodePay | None, terms: SicknessTerms
 ) -> tuple[CalculationIssue, ...]:
-    """Explain when earlier sickness episodes have not been counted.
+    """Explain the illness count and any missing input for the therapy exception.
 
     Returns:
-        A notice for an earlier episode outside the relapse chain if no
-        cross-episode rule or intentional per-illness reading was applied.
+        Notices for missing dates or aggregate INPS history, and for earlier
+        spells outside the relapse chain if no cross-episode rule or intentional
+        per-illness reading applies.
     """
     ccnl = None if terms.rules is None else terms.rules.ccnl
     earlier = terms.history.earlier(event)
@@ -340,7 +344,9 @@ def episode_window_notices(
             for e in (*earlier, event)
         )
     )
-    notices = (_AGGREGATE_NOTICE,) if aggregate else ()
+    notices = therapy_date_notice(event, ccnl)
+    if aggregate:
+        notices = (*notices, _AGGREGATE_NOTICE)
     cumulated = (pay is not None and pay.report is not None) or (
         ccnl is not None
         and (ccnl.comporto_calendar_year or bool(ccnl.comporto_windows))

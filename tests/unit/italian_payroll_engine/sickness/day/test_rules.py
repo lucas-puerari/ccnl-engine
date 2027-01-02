@@ -226,6 +226,58 @@ def test_episode_count_uses_only_dates_through_the_day_in_this_year() -> None:
     assert illnesses_in_year(spell, (), future, therapy_only_exempt=True) == 1
 
 
+@pytest.mark.parametrize(
+    ("dates", "certified_only", "serious", "expected"),
+    [
+        (None, True, True, (_ONE, _ZERO, _ZERO)),
+        ((), True, True, (_ONE, _ZERO, _ZERO)),
+        ((date(2026, 3, 11),), True, True, (_ONE, _ONE, _ZERO)),
+        ((date(2026, 3, 11),), True, None, (_ONE, _ONE, _ZERO)),
+        (None, False, True, (_ONE, _ONE, _ONE)),
+        (None, False, False, (_ONE, _ZERO, _ZERO)),
+    ],
+)
+def test_only_certified_therapy_days_override_the_post_inps_limit_when_required(
+    dates: tuple[date, ...] | None,
+    certified_only: bool,
+    serious: bool | None,
+    expected: tuple[Decimal, Decimal, Decimal],
+) -> None:
+    """The third illness earns day 180, and only its certified days after it."""
+    first, last = date(2026, 3, 10), date(2026, 3, 12)
+    earlier = SicknessHistory((
+        _episode("a", date(2026, 1, 1), date(2026, 1, 4)),
+        _episode("b", date(2026, 2, 1), date(2026, 2, 4)),
+    ))
+    episode = SicknessEpisode(
+        "third",
+        first,
+        last,
+        prior_inps_days_in_year=179,
+        serious_illness=serious,
+        excluded_comporto_days=dates,
+        hospital_stays=((first, last),),
+    )
+    clause = _FULL.model_copy(
+        update={
+            "post_inps_max_episodes": 2,
+            "post_inps_certified_days_only": certified_only,
+        }
+    )
+    segments = classify_days(episode, (first, last), earlier, _rules(clause))
+    assert (
+        tuple(
+            next(
+                segment.employer_rate
+                for segment in segments
+                if segment.first <= day <= segment.last
+            )
+            for day in (first, date(2026, 3, 11), last)
+        )
+        == expected
+    )
+
+
 def test_first_days_are_the_waiting_period() -> None:
     """Days 1-3 are carenza, integrated at the CCNL carenza rate."""
     rules = SicknessRules(

@@ -9234,7 +9234,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "eae0d81f4b7ab98afe8f9a303b5684e4afef8c35bded5e3f2ddfa8376de6f983",
+    "source_hash": "51139247bde103815955f9a15c1ebf2132132749848d5b90b4dab1430fd24efe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11056,6 +11056,7 @@
     "sickness_rules": {
       "post_inps_max_episodes": 2,
       "post_inps_therapy_only_exempt": true,
+      "post_inps_certified_days_only": true,
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,
@@ -11095,7 +11096,7 @@
               "extraction_timestamp": "2026-12-31T07:52:55.366103+00:00",
               "verification_status": "unverified"
             },
-            "transformation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full on the Art. 58 target within or beyond job-protection limits. Keep the ordinary sickness deduction, statutory indemnity and 365-day count unchanged. The prolonged hospital relapse and unpaid leave extension remain separate. Art. 43 does not say whether exclusively certified spells use one of the two post-INPS illness slots. Declared worker-favourable reading: count a sickness chain only if it includes ordinary sickness in the calendar year through the assessed day; a spell of exclusively certified dates does not use a slot."
+            "transformation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full on the Art. 58 target within or beyond job-protection limits and the post-INPS 180-day/two-illness limit. A serious_illness flag without certified dates does not waive that limit; issue a non-blocking request for SicknessEpisode.excluded_comporto_days. Keep the ordinary sickness deduction, statutory indemnity and 365-day count unchanged. The prolonged hospital relapse and unpaid leave extension remain separate. Art. 43 does not say whether exclusively certified spells use one of the two post-INPS illness slots. Declared worker-favourable reading: count a sickness chain only if it includes ordinary sickness in the calendar year through the assessed day; a spell of exclusively certified dates does not use a slot."
           }
         },
         "hospital_relapse": {

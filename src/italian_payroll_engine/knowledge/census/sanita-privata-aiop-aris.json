@@ -2622,9 +2622,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_a_certified_therapy_day_pays_the_daily_quota_past_day_365",
-        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not"
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not",
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_serious_illness_needs_dates_for_the_post_cap_exemption"
       ],
-      "remediation": "Pay the full Art. 58 daily target on certified therapy and incapacitating after-effect dates even after ordinary full pay is exhausted. Ordinary sickness and statutory INPS keep their separate bases."
+      "remediation": "Pay the full Art. 58 daily target only on certified related hospital, day hospital, therapy and incapacitating after-effect dates even after ordinary full pay or post-INPS integration is exhausted. A bare serious-illness flag does not waive the annual limit; give a non-blocking notice requesting SicknessEpisode.excluded_comporto_days. Ordinary sickness and statutory INPS keep their separate bases."
     },
     {
       "id": "sickness_post_inps_episodes",

@@ -136,6 +136,8 @@ class SicknessRules(BaseModel):
             and certified protected days follow their own rules.
         post_inps_therapy_only_exempt: Exclude a spell of exclusively certified
             life-saving therapy days from the post-INPS illness count.
+        post_inps_certified_days_only: Allow only certified therapy dates to
+            bypass the post-INPS illness limit, not a bare serious illness flag.
         integration_follows_indemnity: No integration of an indemnity INPS denies,
             nor of the part it does not pay in hospital (Turismo art. 228 cc. 4-5).
         waiting_days_follow_indemnity: With it, no waiting day either.
@@ -280,6 +282,7 @@ class SicknessRules(BaseModel):
     integration_follows_indemnity: bool = False
     post_inps_max_episodes: int | None = Field(default=None, ge=1)
     post_inps_therapy_only_exempt: bool = False
+    post_inps_certified_days_only: bool = False
     waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
