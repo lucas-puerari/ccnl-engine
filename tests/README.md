@@ -52,7 +52,9 @@ to the module it checks makes the campaign faster.
 module at low priority with `MUTATION_WORKERS` (2) children, then checks the
 scores of the modules the glob matches, without touching
 `scripts/quality/mutation/record.json`; without `MODULE` it runs every module
-and rewrites that record.
+and rewrites that record. The record is the last whole campaign: a pull request
+that adds a module does not repeat it, because its required check scores every
+module added or changed, and a release runs the whole campaign on its commit.
 
 Under each category the path mirrors the code: a directory of
 `tests/<category>/italian_payroll_engine/` is a directory of `src/italian_payroll_engine/`, or

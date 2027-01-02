@@ -40,7 +40,9 @@ the modules scored and the counts, and the workflows keep it as an
 artifact.  A check whose perimeter is the whole of ``source_paths`` also
 writes the versioned record :data:`RECORD`
 (``scripts/quality/mutation/record.json``): the last full campaign the
-repository vouches for.  A check of fewer modules (``--changed-since`` or
+repository vouches for.  A module added later is not in it: the pull request
+that brings it scores it alone, and the release measures the whole perimeter
+again on its own commit.  A check of fewer modules (``--changed-since`` or
 ``--modules``) never rewrites it, and its artifact says ``"scope":
 "partial"``, so the release dossier, which requires the whole perimeter,
 refuses it.

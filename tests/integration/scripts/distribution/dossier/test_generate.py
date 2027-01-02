@@ -29,7 +29,7 @@ def _head() -> str:
 
 def _record(**changes: object) -> dict[str, Any]:
     record: dict[str, Any] = json.loads(RECORD.read_text(encoding="utf-8"))
-    record["commit"] = _head()
+    record |= {"commit": _head(), "perimeter": list(source_paths())}
     record.update(changes)
     return record
 
