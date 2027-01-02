@@ -1,11 +1,13 @@
 """AIOP-ARIS Art. 75 pp. 99-100: money measured by the pay to month-end."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.events import AbsenceEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
 from italian_payroll_engine.ledger.models import AccountKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -14,10 +16,10 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 
 def test_death_balance_is_separate_from_wages_and_tfr() -> None:
-    """March 17-31 has 13 pay days. (1506.44 + 103.29) x 13/26 = 804.87.
+    """Accrued pay is 753.22 + 51.65 = 804.87 after component rounding.
 
-    At the TFR rate of 20%, tax on the entire noncontributory award is 160.97.
-    Pay through the death date also has 13 pay days, and remains ordinary pay.
+    The award completes the ordinary 1609.73, so is 804.86, with tax of
+    160.97 at the 20% TFR rate. Accrued pay remains ordinary pay.
     """
     hired, ends = date(2020, 1, 1), date(2026, 3, 16)
     tfr = TerminationTFREvent(
@@ -34,8 +36,12 @@ def test_death_balance_is_separate_from_wages_and_tfr() -> None:
         for cause in (TerminationCause.DEATH, TerminationCause.RESIGNATION)
     )
     (balance,) = (i for i in death.pay_items if i.kind == "death_month_balance_item")
-    assert balance.amount == Decimal("804.87")
-    assert death.period_gross - resignation.period_gross == Decimal("804.87")
+    (decision,) = (
+        d for d in death.decisions if d.reason_code == "death_month_balance_due"
+    )
+    assert decision.inputs["accrued_wage"] == Decimal("804.87")
+    assert balance.amount == Decimal("804.86")
+    assert death.period_gross - resignation.period_gross == Decimal("804.86")
     assert [
         entry.amount
         for entry in death.ledger_entries
@@ -46,3 +52,25 @@ def test_death_balance_is_separate_from_wages_and_tfr() -> None:
     assert death.extra_months == resignation.extra_months
     assert death.closing_state.termination.death_month_balance_paid_by is not None
     assert death.progressives.tfr_accrued == resignation.progressives.tfr_accrued
+
+
+def test_balance_preserves_same_month_hire_and_unpaid_absence() -> None:
+    """19/26 of 1467.45 is 1072.37; 6/26 is 338.64; one day costs 56.44."""
+    hired, ends = date(2026, 3, 10), date(2026, 3, 16)
+    unpaid = AbsenceEvent(date(2026, 3, 11), Decimal(6), working_days=1)
+    death, continued = (
+        commercio_run(
+            unpaid,
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code="A",
+            employment_period=period,
+        )
+        for period in (
+            EmploymentPeriod(hired, ends, TerminationCause.DEATH),
+            EmploymentPeriod(hired),
+        )
+    )
+    (balance,) = (i for i in death.pay_items if i.kind == "death_month_balance_item")
+    assert continued.paid_gross == death.paid_gross == Decimal("1015.93")
+    assert death.paid_gross - balance.amount == Decimal("282.20")
+    assert balance.amount == Decimal("733.73")

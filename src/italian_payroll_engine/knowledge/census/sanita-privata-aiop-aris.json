@@ -1103,9 +1103,10 @@
       "calculation": "death_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_death_balance_is_separate_from_wages_and_tfr"
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_death_balance_is_separate_from_wages_and_tfr",
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_balance_preserves_same_month_hire_and_unpaid_absence"
       ],
-      "remediation": "Pay the share of the monthly wage from the day after death through month-end to the persons entitled, separately from TFR and notice. Apply separate tax. L. 153/1969 art. 12(4)(b) excludes sums arising from termination other than notice indemnity."
+      "remediation": "Pay the ordinary wage due without a death less the ordinary wage accrued through death, using the same payroll proration and retaining hiring and unpaid absence reductions. Pay the difference to the persons entitled, separately from TFR and notice. Apply separate tax. L. 153/1969 art. 12(4)(b) excludes sums arising from termination other than notice indemnity."
     },
     {
       "id": "disciplinary_deduction_disciplinary_suspension_ten_days",

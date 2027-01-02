@@ -80,6 +80,9 @@ from italian_payroll_engine.period.decision.override.services import (
 )
 from italian_payroll_engine.period.decision.services import base_stage_decisions
 from italian_payroll_engine.period.payslip.services import check_absences_within_pay
+from italian_payroll_engine.period.step.input.death.services import (
+    run_death_month_balance,
+)
 from italian_payroll_engine.period.step.input.services import (
     amounts_input,
     variable_events,
@@ -95,7 +98,6 @@ from italian_payroll_engine.severance.revaluation.services import (
 from italian_payroll_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
-from italian_payroll_engine.termination.death.month.services import death_month_balance
 from italian_payroll_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
@@ -183,7 +185,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         season_end_bonus(ctx),
         attendance_award(ctx),
         end_sum(ctx),
-        death_month_balance(ctx),
+        run_death_month_balance(ctx),
         overrun_surcharge(ctx),
         ratei,
         ferie,

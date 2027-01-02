@@ -653,7 +653,7 @@
       "clause": "Art. 75",
       "text": 0,
       "page": 100,
-      "quote": "le indennità di cui agli artt. 72-73 del presente contratto (preavviso, anzianità) devono essere liquidate agli aventi diritto […] Agli aventi diritto verrà erogata, in aggiunta alle indennità di cui sopra, una somma pari alla retribuzione che sarebbe stata corrisposta fino al termine del mese in cui si verifica il decesso.",
+      "quote": "Agli aventi diritto verrà erogata, in aggiunta alle indennità di cui sopra, una somma pari alla retribuzione che sarebbe stata corrisposta fino al termine del mese in cui si verifica il decesso.",
       "requirement_ids": [
         "death_benefit_balance_of_month"
       ]

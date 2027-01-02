@@ -9234,7 +9234,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "baa9a5147b08feab3c2a3877e0004948a42a759ef57a32300121737d8437c85a",
+    "source_hash": "66e8be32cfdfbbc49c282364b12a604b5f4f5f561730e476b5684de110b739ea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9253,7 +9253,7 @@
         "section": "Art. 75",
         "quote": "Agli aventi diritto verrà erogata, in aggiunta alle indennità di cui sopra, una somma pari alla retribuzione che sarebbe stata corrisposta fino al termine del mese in cui si verifica il decesso."
       },
-      "transformation": "On death, pay the persons entitled the remaining paid time in the month, after the death date, on the ordinary monthly cash wage. Use the share of the stated schedule, otherwise the ordinary 26ths. The sum arises solely on termination, separate from accrued wages, notice, TFR and the thirteenth. Apply TUIR arts. 7(3), 17(1)(a) and 19(2); exclude it from contributions under L. 153/1969 art. 12(4)(b)."
+      "transformation": "On death, pay the persons entitled the difference between the ordinary wage due without the death and the ordinary wage accrued through the death date. Use the engine's ordinary pay calculations on both spans; retain the hire date, work schedule and unpaid absences. Do not separately prorate the time after death. The sum arises solely on termination, separate from accrued wages, notice, TFR and the thirteenth. Apply TUIR arts. 7(3), 17(1)(a) and 19(2); exclude it from contributions under L. 153/1969 art. 12(4)(b)."
     },
     "notice": {
       "bands": [

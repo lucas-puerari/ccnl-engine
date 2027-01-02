@@ -182,6 +182,19 @@ def build_context(
     Returns:
         The run context.
     """
+    return with_outcomes(build_pay_context(request, repo, resolver))
+
+
+def build_pay_context(
+    request: PeriodCalculationRequest,
+    repo: KnowledgeRepository,
+    resolver: PolicyResolver,
+) -> RunContext:
+    """Prepare monthly pay without assessing the downstream run outcomes.
+
+    Returns:
+        The pay context used by the regular run and counterfactual wage quotes.
+    """
     ccnl = resolve_ccnl(repo, request.ccnl_id)
     request = on_term_level(with_entry_profile(request, ccnl), ccnl)
     request, defaulted_subsector = with_level_material(request, repo)
@@ -301,43 +314,41 @@ def build_context(
                 contract.ccnl.parameters.presence_part_time_proration, request
             )[1],
         )
-    return with_outcomes(
-        _remember_completion(
-            RunContext(
-                request=request,
-                defaulted_subsector=defaulted_subsector,
-                public_regime_notice=public_regime_notice,
-                tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
-                repo=repo,
-                resolver=resolver,
-                contract=contract,
-                withholding_schedule=schedule,
-                withholding=withholding,
-                worker_category=worker_category,
-                chain=chain,
-                apprenticeship=apprenticeship,
-                payment=payment,
-                upcoming_gross=upcoming_gross,
-                accrual=accrual,
-                var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
-                policy_context=PolicyContext(
-                    year=fiscal_year,
-                    as_of=competence,
-                    ccnl_id=contract.ccnl.meta.ccnl_id,
-                    sector=contract.ccnl.meta.tax_sector,
-                    gross_ytd=opening.cash.earnings.gross,
-                ),
-                cp=CompetencePeriod(
-                    year=request.period_id.year, month=request.period_id.month
-                ),
-                regular_chain=regular_chain,
-                ratei_chain=ratei,
-                proration=proration,
-                settlements=settlements,
-                full_time_chain=full_time,
-                month_chains=month,
-                qualified_chain=qualified_chain(request, contract, worker_category),
+    return _remember_completion(
+        RunContext(
+            request=request,
+            defaulted_subsector=defaulted_subsector,
+            public_regime_notice=public_regime_notice,
+            tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
+            repo=repo,
+            resolver=resolver,
+            contract=contract,
+            withholding_schedule=schedule,
+            withholding=withholding,
+            worker_category=worker_category,
+            chain=chain,
+            apprenticeship=apprenticeship,
+            payment=payment,
+            upcoming_gross=upcoming_gross,
+            accrual=accrual,
+            var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
+            policy_context=PolicyContext(
+                year=fiscal_year,
+                as_of=competence,
+                ccnl_id=contract.ccnl.meta.ccnl_id,
+                sector=contract.ccnl.meta.tax_sector,
+                gross_ytd=opening.cash.earnings.gross,
             ),
-            completed,
-        )
+            cp=CompetencePeriod(
+                year=request.period_id.year, month=request.period_id.month
+            ),
+            regular_chain=regular_chain,
+            ratei_chain=ratei,
+            proration=proration,
+            settlements=settlements,
+            full_time_chain=full_time,
+            month_chains=month,
+            qualified_chain=qualified_chain(request, contract, worker_category),
+        ),
+        completed,
     )
