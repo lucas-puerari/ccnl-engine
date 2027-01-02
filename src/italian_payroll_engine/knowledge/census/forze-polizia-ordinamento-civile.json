@@ -312,11 +312,15 @@
         "section": "Art. 13"
       },
       "discriminant": "travel_2009",
-      "rule": "No operative bundle value/reader for mission_allowance_travel_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.travel_hours_amount",
       "calculation": "mission_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "D.P.R. 51/2009 art. 13 (p. 17). Open: c. 7, 8.00 more for each hour of the journey beyond the daily turn, not with overtime. Engine work: a mission amount for stated hours of journey; until then the caller states it with daily_amount. Tickets and hotels (cc. 1-3) are refunds of the actual cost."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[mean-of-two-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[no-allowance-to-increase]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[two-hours]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 13 c. 7 (p. 17): 8.00 more for each hour of the journey (travel_hours, the mean of the days of the event). The employer states only the hours beyond the daily turn that are not paid as overtime (D.P.R. 254/1999 art. 6 c. 3). Declared reading: it increases the mission allowance, so a mission without one has none; an event with its own daily_amount must hold it. Tickets and hotels (cc. 1-3) are refunds of the actual cost."
     },
     {
       "id": "mission_allowance_travel_2022",
@@ -331,6 +335,14 @@
       "calculation": "mission_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[fraction-dropped]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[half-hour-is-a-whole-one]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[seven-on-two-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[thirty-six]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[thirty]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[three-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[twenty-on-two-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[two-days]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[a-whole-day]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[eight-at-forty-percent]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[four]",
@@ -343,7 +355,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[second-event]",
         "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[stated]"
       ],
-      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). The hours past whole days stay at 40%: eight or more are a second event, fewer are stated with daily_amount at 0.40 an hour. Declared reading: the hours are rounded, the threshold of eight hours is not (7.75 hours pay 8.00, eight pay 3.20 and a meal)."
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). One event is one mission with all its hours (mission_hours) and the dates it touches (days): past 24 hours each rounded hour stays at 0.40 (L. 836/1973 art. 1). Declared reading: the hours are rounded, the threshold of eight hours is not (7.75 hours pay 8.00, eight pay 3.20 and a meal)."
     },
     {
       "id": "mountain_rescue_allowance_specialist_2022",
@@ -437,11 +449,15 @@
         "section": "Art. 11"
       },
       "discriminant": "general",
-      "rule": "No operative bundle value/reader for organ_donor_leave_general in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "organ_donor_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "D.P.R. 226/2026 art. 11 (p. 35), from 19 December 2026: congedo straordinario for the days of tests and surgery, so the first day of each period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39). Engine work: a paid leave with a reduced first day; agente 2026: 2,419.05 / 30 / 3 = 26.88 a period."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "D.P.R. 226/2026 art. 11 (p. 35), from 19 December 2026: congedo straordinario for the days of tests and surgery. The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "overtime_rank_2021",
@@ -568,11 +584,16 @@
         "section": "Art. 8"
       },
       "discriminant": "child_3_14",
-      "rule": "No operative bundle value/reader for parental_leave_child_3_14 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.insured_absence.employer_paid[child_sickness]",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Past the third birthday ten working days a year without pay up to fourteen years from 19 December 2026 (D.P.R. 226/2026 art. 8, p. 35), five up to eight years before; until the third birthday five working days a year paid whole, beyond the 45 days of c. 1 (D.P.R. 39/2018 art. 8 cc. 3-4, p. 15). Engine work: a clause that counts working days, not calendar ones. The run is blocked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[fifth-of-the-year]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[five-paid]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[past-three-years]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[sixth]"
+      ],
+      "remediation": "Five working days a year paid whole until the third birthday (D.P.R. 39/2018 art. 8 c. 3, p. 15); the others, and those after it, are unpaid. The caller states whether they accrue (suspends_accrual): the c. 4-bis that keeps the thirteenth is only in the articles of the military police (D.P.R. 39/2018 art. 25). The employer checks the limit of the unpaid days: ten a year up to fourteen years from 19 December 2026 (D.P.R. 226/2026 art. 8, p. 35), five up to eight before."
     },
     {
       "id": "parental_leave_general",
@@ -598,11 +619,15 @@
         "section": "Art. 7"
       },
       "discriminant": "paternity",
-      "rule": "No operative bundle value/reader for parental_leave_paternity in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The ten days of art. 27-bis D.Lgs. 151/2001 are paid (D.P.R. 39/2018 art. 8 c. 7). Open: the five days of congedo straordinario at the birth (D.P.R. 226/2026 art. 7, p. 34, from 19 December 2026), whose first day loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39). Engine work: a paid leave with a reduced first day; agente 2026: 26.88 a period."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "The ten days of art. 27-bis D.Lgs. 151/2001 are paid (D.P.R. 39/2018 art. 8 c. 7). The five days of congedo straordinario at the birth start on 19 December 2026 (D.P.R. 226/2026 art. 7, p. 34). The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "penitentiary_allowance_general",
@@ -737,11 +762,15 @@
         "section": "Art. 27"
       },
       "discriminant": "scientific_2022",
-      "rule": "No operative bundle value/reader for professional_leave_scientific_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "professional_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "D.P.R. 57/2022 art. 27 (p. 44): eight days a year within the congedo straordinario of D.P.R. 395/1995 art. 15 c. 1, so the first day of each period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39). Engine work: a paid leave with a reduced first day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 27 (p. 44): eight days a year within the congedo straordinario of D.P.R. 395/1995 art. 15 c. 1. The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "relocation_allowance_housing_2009",
@@ -752,11 +781,15 @@
         "section": "Art. 14"
       },
       "discriminant": "housing_2009",
-      "rule": "No operative bundle value/reader for relocation_allowance_housing_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.relocation_settlement",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "D.P.R. 51/2009 art. 14 c. 5 (p. 18), for a transfer by authority without lodging: once 1,500.00 with dependants, 775.00 without. Engine work: a lump sum of first settlement with the exemption of art. 51 c. 7 TUIR. The rent of c. 2 is the refund transfer_rent (row relocation_allowance_housing_2022)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[alone]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[exemption-part-used]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[with-the-family]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 14 c. 5 (p. 18): once 1,500.00 when the dependent family moves, 775.00 otherwise, half of it exempt up to the yearly total (art. 51 c. 7 TUIR). The employer checks the transfer by authority and that no lodging is given, and states the family that moves."
     },
     {
       "id": "relocation_allowance_housing_2022",

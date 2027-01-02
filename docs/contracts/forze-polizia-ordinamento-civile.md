@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 53 su 67 |
+| **Clausole con risposta** | 59 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -127,7 +127,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività | Art. 14 | calcolata |
     | Domeniche e festività | Art. 15 | calcolata |
 
-??? note "Ferie, permessi e congedi: 7 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze dal lavoro | D.P.R. 737/1981, Art. 4 (per analogia) | calcolata, lettura da confermare |
@@ -135,8 +135,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo straordinario | Art. 7 c. 1 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2026-10-13;226~art7) | non cambia la busta paga |
     | Ferie | Art. 28 | non cambia la busta paga |
     | Permessi brevi | Art. 10 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
-    | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Permessi per attività scientifica | Art. 27 | calcolata |
+    | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
 
 ??? note "Malattia e infortunio: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -145,16 +145,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Art. 17 | calcolata, lettura da confermare |
     | Malattia | Art. 29 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo parentale | Art. 19 | non ancora calcolata |
     | Congedo parentale | Art. 26 | non ancora calcolata |
-    | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Rimborso spese per asilo nido | Art. 20 | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 29 clausole, 21 calcolate"
+??? note "Indennità, trasferte e rimborsi: 29 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità artificieri | Art. 20 | calcolata |
@@ -162,7 +162,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di comando | Art. 14 | calcolata |
     | Indennità di comando | Art. 15 | calcolata |
     | Indennità di controllo del territorio | Art. 16 | calcolata |
-    | Indennità di missione | Art. 13 | non ancora calcolata |
+    | Indennità di missione | Art. 13 | calcolata |
     | Indennità di missione (2 clausole) | Art. 9 | calcolata |
     | Indennità di pattuglia | Art. 9 | calcolata |
     | Indennità di rischio | Art. 10 | non cambia la busta paga |
@@ -173,7 +173,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di specializzazione | Art. 12 | calcolata |
     | Indennità di specializzazione | Art. 13 | calcolata |
     | Indennità di specializzazione | Art. 16 | calcolata |
-    | Indennità di trasferimento | Art. 14 | non ancora calcolata |
+    | Indennità di trasferimento | Art. 14 | calcolata |
     | Indennità di trasferimento | Art. 23 | calcolata |
     | Indennità istruttori di paracadutismo | Art. 15 | calcolata |
     | Indennità operativa | Art. 11 | non ancora calcolata |

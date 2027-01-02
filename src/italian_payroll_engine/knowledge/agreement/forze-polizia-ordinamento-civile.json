@@ -23751,7 +23751,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "c2789f28560672b6fe98ba97b79c103dfa5b33a1306aca0bf33397970ff3e49f",
+    "source_hash": "36862cb2586b812b3dbb1e55d6b7ab33d39c48648582875663c3f98759867ded",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -35460,7 +35460,57 @@
           "verification_status": "unverified"
         }
       },
-      "declared_reading": true
+      "declared_reading": true,
+      "reasons": [
+        {
+          "reason": "extraordinary_leave_first_day",
+          "shares": [
+            {
+              "valid_from": "1996-01-01",
+              "share": "0.6666666666666666666666666666"
+            }
+          ],
+          "longest_days": 1,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legge-537-1993-art-3",
+                "title": "L. 24 dicembre 1993 n. 537, art. 3 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1993-12-24;537~art3",
+                "sha256": "53e5784b3024b9622492a995c770f5564e46182cbe59872281cd97dbd86c91ed"
+              },
+              "section": "Art. 3(39)",
+              "quote": "Per il primo giorno di ogni periodo ininterrotto di congedo straordinario spettano al pubblico dipendente tutti gli assegni, ridotti di un terzo"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1996-01-01"
+            },
+            "transformation": "Two thirds of the day are paid, one third is deducted. The event is the first day alone of each unbroken period; the other days are paid whole and need no event. Not for the leave of art. 37 c. 2 D.P.R. 3/1957 (marriage, exams, treatment of the disabled of war or service) and the serious illnesses (c. 40).",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "dpr-395-1995-art-15",
+                    "title": "D.P.R. 31 luglio 1995 n. 395, art. 15 (Normattiva)",
+                    "kind": "dpr",
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art15",
+                    "sha256": "a7d7e37ec73ce962a8f90429fd034664182aa2e8a1e2003fdf525f484eb8d632"
+                  },
+                  "section": "Art. 15(1)",
+                  "quote": "il congedo straordinario è disciplinato dalla normativa prevista dall' art. 3 della legge 24 dicembre 1993, n. 537"
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -36085,8 +36135,22 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "24.00 euro for 24 hours, 1.00 an hour (L. 836/1973 art. 3). Fractions under 30 minutes are dropped, the others are a whole hour; nothing for a day mission under four hours. From eight hours the meals, and the lodging over twelve hours, are refunded and the hourly and daily measures are paid at 40%: 0.40 an hour, 9.60 for 24 hours; the whole measure cannot be chosen instead. The hours left past whole days stay at 40%: eight or more are a second event, fewer are stated with daily_amount at 0.40 for each rounded hour (the bands under eight hours are for a whole mission that short). The whole daily measure of D.P.R. 147/1990 art. 8 c. 7, night missions under four hours and the flat 110.00 euro are stated by the caller (daily_amount).",
+        "transformation": "24.00 euro for 24 hours, 1.00 an hour (L. 836/1973 art. 3). Fractions under 30 minutes are dropped, the others are a whole hour; nothing for a day mission under four hours. From eight hours the meals, and the lodging over twelve hours, are refunded and the hourly and daily measures are paid at 40%: 0.40 an hour, 9.60 for 24 hours; the whole measure cannot be chosen instead. The event is one mission with all its hours: past 24 hours each rounded hour stays at 0.40, so 30 hours are 12.00. The whole daily measure of D.P.R. 147/1990 art. 8 c. 7, night missions under four hours and the flat 110.00 euro are stated by the caller (daily_amount).",
         "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legge-836-1973-art-1",
+                "title": "L. 18 dicembre 1973 n. 836, art. 1 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1973-12-18;836~art1",
+                "sha256": "2608766b4d67d04ec93953a1d03728cff592b931b746eab357f080dd0fac5f92"
+              },
+              "section": "Art. 1",
+              "quote": "Per le ore residuali spettano le indennità orarie di cui all'articolo 3 della presente legge"
+            }
+          },
           {
             "status": "derived",
             "location": {
@@ -36219,6 +36283,100 @@
             "effective_from": "2022-01-01"
           },
           "transformation": "Storage of the furniture while the lodging is not available. The employer checks the limit: the engine does not cap the amount."
+        }
+      },
+      "mission_day_hours": "24",
+      "travel_hours_amount": {
+        "periods": [
+          {
+            "valid_from": "2009-01-01",
+            "valid_until": null,
+            "value": "8.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+                  "title": "D.P.R. 16 aprile 2009 n. 51, GU n. 119 del 25 maggio 2009, supplemento ordinario 77/L",
+                  "kind": "legge",
+                  "url": "https://www.gazzettaufficiale.it/eli/gu/2009/05/25/119/so/77/sg/pdf",
+                  "sha256": "778e13a8366ebc22c47690cb1caf9abb7ba09ef0d00488c2a40861fdfaf8e658",
+                  "published_on": "2009-05-25"
+                },
+                "page": "17",
+                "section": "Art. 13(7)",
+                "quote": "è elevata ad euro 8,00 per ogni ora."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2009-01-01"
+              },
+              "transformation": "8.00 euro more for each hour of the journey beyond the daily turn (travel_hours, the mean of the days of the event), not together with overtime: the employer checks both. It increases the mission allowance, so it is not paid where that is not due (declared reading).",
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "dpr-254-1999-art-6",
+                      "title": "D.P.R. 16 marzo 1999 n. 254, art. 6 (Normattiva)",
+                      "kind": "dpr",
+                      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1999-03-16;254~art6",
+                      "sha256": "dc2042aa3c8be27a66905f57a56f219e70fa2456479b3ef581ec2780040d364c"
+                    },
+                    "section": "Art. 6(3)",
+                    "quote": "a condizione che il personale stesso sia impiegato oltre la durata del turno giornaliero. Tale maggiorazione non è cumulabile con il compenso per lavoro straordinario."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "relocation_settlement": {
+        "alone": {
+          "periods": [
+            {
+              "valid_from": "2009-05-26",
+              "valid_until": null,
+              "value": "775.00"
+            }
+          ]
+        },
+        "family": {
+          "periods": [
+            {
+              "valid_from": "2009-05-26",
+              "valid_until": null,
+              "value": "1500.00"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+              "title": "D.P.R. 16 aprile 2009 n. 51, GU n. 119 del 25 maggio 2009, supplemento ordinario 77/L",
+              "kind": "legge",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2009/05/25/119/so/77/sg/pdf",
+              "sha256": "778e13a8366ebc22c47690cb1caf9abb7ba09ef0d00488c2a40861fdfaf8e658",
+              "published_on": "2009-05-25"
+            },
+            "page": "18",
+            "section": "Art. 14(5)",
+            "quote": "è dovuta in un'unica soluzione, all'atto del trasferimento del nucleo familiare nella nuova sede di servizio, o nelle località viciniori consentite, un'indennità di euro 1.500,00. Tale indennità è corrisposta nella misura di euro 775,00 al personale senza famiglia a carico o al seguito."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2009-05-26"
+          },
+          "transformation": "1,500.00 euro once for a transfer by authority, when the dependent family moves to the new place; 775.00 without a dependent family that moves. Not with a service lodging or one given by the administration. The employer checks these conditions. It is an allowance of first settlement of art. 51 c. 7 TUIR."
         }
       }
     },
@@ -36404,6 +36562,37 @@
               "review_id": "2026-12-24-ai-forze-polizia-ordinamento-civile-marriage-and-medical-hours"
             },
             "transformation": "Our reading: the hours are paid whole. C. 1 gives them to every employee of a public employer and c. 2 gives them the rules of the life-saving therapies. No clause of the police on those was found; art. 71 c. 1 D.L. 112/2008 only takes them out of the cut of the pay in sickness. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 5,
+          "child_age_years": 3,
+          "working_days": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-2018-05-02-100-so-21-dpr-39-2018",
+                "title": "D.P.R. 15 marzo 2018 n. 39, GU n. 100 del 2 maggio 2018, supplemento ordinario 21/L",
+                "kind": "legge",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2018/05/02/100/so/21/sg/pdf",
+                "sha256": "096aeb638c20681ea0aafc9d526937a1b6be8269d282fb949946ff07622863b1",
+                "published_on": "2018-05-02"
+              },
+              "page": "15",
+              "section": "Art. 8(3)",
+              "quote": "fino ad un massimo di cinque giorni lavorativi nell'arco di ciascun anno oltre il limite dei quarantacinque giorni di cui al comma 1."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2018-05-03"
+            },
+            "transformation": "Five working days a year paid whole until the third birthday, beyond the 45 days of the parental leave. The days past them, and from the third birthday those of art. 8 c. 4, have no pay: ten working days a year up to fourteen years from 19 December 2026 (D.P.R. 226/2026 art. 8), five up to eight years before. The employer keeps the count of the unpaid days."
           }
         }
       ]

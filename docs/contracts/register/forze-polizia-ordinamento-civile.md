@@ -10,7 +10,7 @@
 | **Lavoratori** | 133.775 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 53 su 67 |
+| **Clausole con risposta** | 59 su 67 |
 
 [← Scheda del contratto](../forze-polizia-ordinamento-civile.md)
 
