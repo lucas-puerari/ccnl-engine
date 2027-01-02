@@ -265,9 +265,11 @@
       "discriminant": "functionaries_98",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 74 c. 3 p. 92: \"98 Euro/mese\" replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50 (109.50); no computed month uses 98."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
+      ],
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "ata_allowance_school",
@@ -284,9 +286,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[ASSISTENTE-104.20]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[FUNZIONARIO_ED_ESPERTO-116.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
       ],
-      "remediation": "Art. 73 c. 1 lett. c p. 91: \"compenso individuale accessorio\"; current 2027 Tabella A5 p. 17 pays 94.60/104.20/116.60 monthly."
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "ata_allowance_school_2024_area",
@@ -299,9 +302,11 @@
       "discriminant": "school_2024_area",
       "rule": "ccnl/istruzione-ricerca-aran:ata_allowance",
       "calculation": "ata_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Tabella E1.4 p. 255: \"Compenso Individuale Accessorio (CIA)\" at 98,00 for Funzionari; replaced on 1 January 2025 by 2022-24 Tabella A5 p. 50."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_fixed_allowances_text.py::test_2024_ata_cia_increase_and_classification"
+      ],
+      "remediation": "Art. 74 cc. 3-4 and E1.3-E1.4 establish 79.40 and 87.50 in the old areas and 98.00 only for the new functionary area from 1 May 2024; A5 adds 4.90/5.40 from January and 6.00 when the functionary area applies. In 2024 pay 84.30/92.90/104.00 respectively; 2025 and 2027 rates unchanged."
     },
     {
       "id": "back_pay_reinstated_acquittal",
