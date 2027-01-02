@@ -699,6 +699,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_of_a_healthcare_manager[day]",
         "tests/unit/italian_payroll_engine/working_time/test_dirigenza_fc_healthcare_overtime.py::test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor"
       ],
       "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
@@ -716,6 +717,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_of_a_healthcare_manager[night-holiday]",
         "tests/unit/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_dirigenza_night_holiday_overtime_from_march_2020[day0-1.50]"
       ],
       "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
