@@ -714,6 +714,7 @@
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -755,6 +756,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -782,6 +807,7 @@
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -823,6 +849,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -851,6 +901,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -892,6 +943,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -921,6 +996,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -962,6 +1038,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -1948,6 +2048,7 @@
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1989,6 +2090,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2016,6 +2141,7 @@
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2057,6 +2183,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2085,6 +2235,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2126,6 +2277,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2155,6 +2330,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2196,6 +2372,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3357,6 +3557,7 @@
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3398,6 +3599,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3425,6 +3650,7 @@
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3466,6 +3692,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3494,6 +3744,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3535,6 +3786,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3564,6 +3839,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3605,6 +3881,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -4923,6 +5223,7 @@
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4964,6 +5265,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -4991,6 +5316,7 @@
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5032,6 +5358,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -5060,6 +5410,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5101,6 +5452,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -5130,6 +5505,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5171,6 +5547,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6360,6 +6760,7 @@
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6401,6 +6802,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6428,6 +6853,7 @@
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6469,6 +6895,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6497,6 +6947,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6538,6 +6989,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6567,6 +7042,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6608,6 +7084,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -7870,7 +8370,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "bd93cb558a2c1ed33eb3dbbdbefa4ba6ddb26f023d2498ff43aaf93a8b1b2435",
+    "source_hash": "fa0416e4f8efdddbd85b7daaf7972cd6987c70e963a19b495223b0f3b99e1b88",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -9891,9 +10391,12 @@
           "verification_status": "unverified",
           "effective_from": "2025-10-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 27 October 2025 art. 40(11)-(12) and CCNL 2 November 2022 arts. 92(1) and 93(1): tabular pay, professional qualification and specific professional allowances, nursing and patient protection allowances, and fixed function and position pay are basic. Radiological risk and judicial police allowances are accessory. Contract renewal advances stay paid. Art. 40(11)-(12) preserves accessory pay for certified post-hospital convalescence; art. 42(1)-(2) preserves individual pay for a recognised, still eligible service cause."
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 27 October 2025 art. 40(11)-(12) and CCNL 2 November 2022 arts. 92(1) and 93(1): tabular pay, professional qualification and specific professional allowances, nursing and patient protection allowances, and fixed function and position pay are basic. Radiological risk, judicial police and bilingual allowances are accessory, and so is the variable part of the function or position allowance (Art. 92(1)(b), PDF p. 136: 'indennità di funzione di parte variabile'; Art. 93(1)(b), p. 137: 'indennità di posizione di parte variabile'), which the caller states as the individual element assignment_variable. Contract renewal advances stay paid. Art. 40(11)-(12) preserves accessory pay for certified post-hospital convalescence; art. 42(1)-(2) preserves individual pay for a recognised, still eligible service cause."
       },
       "first_days_without_accessory_pay": 10,
+      "individual_accessory_pay_codes": [
+        "assignment_variable"
+      ],
       "hospital_convalescence_preserves_accessory": true,
       "service_cause_full_pay": true,
       "medical_visit_hours_limit": "18",

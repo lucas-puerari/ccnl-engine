@@ -2,7 +2,9 @@
 
 One March 2026 day, in EUR (round the full quota and the cut separately):
 - Health, Art. 92: 87.60 - 103.29 / 26 = 83.63 (radiological risk);
-  86.71 - 80.00 / 26 = 83.63 (judicial police).
+  86.71 - 80.00 / 26 = 83.63 (judicial police);
+  95.17 - 300.00 / 26 = 83.63 (bilingual, B2), the day being the sum of the
+  rounded quotas 79.87 + 0.80 + 2.96 + 11.54.
 - Nurse, Art. 92: (2,076.58 + 20.77 + 76.92 + 87.79 + 36.15) / 26
   = 88.40. Nursing and specific professional allowances remain basic.
 - Local, Art. 74: 78.91 - 32.06 / 26 = 77.68 (compartment allowance).
@@ -92,6 +94,7 @@ def _case(
     [
         _case(_HEALTH, "PROFESSIONISTI", ("rischio_radiologico",), "87.60", "83.63"),
         _case(_HEALTH, "PROFESSIONISTI", ("polizia_giudiziaria",), "86.71", "83.63"),
+        _case(_HEALTH, "PROFESSIONISTI", ("bilingual_regional_b2",), "95.17", "83.63"),
         _case(_HEALTH, "PROFESSIONISTI", ("infermiere",), "88.40", "88.40"),
         _case("funzioni-locali-aran", "ISTRUTTORI", (), "78.91", "77.68"),
         _case("funzioni-centrali-aran", "FUNZIONARI", (), "74.27", "74.27"),
@@ -214,6 +217,25 @@ def test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not() -> N
 def test_protected_first_day_keeps_fixed_accessory(episode: SicknessEpisode) -> None:
     """Qualified service cause or therapy keeps the whole EUR 87.60 quota."""
     assert _sum(_radiology(episode), "sickness_item") == Decimal("87.60")
+
+
+@pytest.mark.census("sanita-aran")
+def test_the_variable_part_of_the_assignment_is_accessory() -> None:
+    """2019-2021 Art. 92 c. 1 b, PDF p. 136: "indennità di funzione di parte variabile".
+
+    A medium assignment of 4,000 / 13 = 307.69 with 130.00 a month of variable
+    part: (2,076.58 + 20.77 + 307.69 + 130.00) / 26 = 97.50, less 130 / 26 = 5.00
+    on an ordinary first day. The fixed part is fundamental pay and stays.
+    """
+    result = commercio_run(
+        SicknessEpisode("ordinary", _MONDAY, _MONDAY),
+        ccnl_id=_HEALTH,
+        level_code="PROFESSIONISTI",
+        roles=frozenset({"incarico_medio"}),
+        individual_elements=(IndividualElement("assignment_variable", Decimal(130)),),
+    )
+    assert _sum(result, "absence_deduction") == Decimal("97.50")
+    assert _sum(result, "sickness_item") == Decimal("92.50")
 
 
 @pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")

@@ -2243,15 +2243,17 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[first-nine-months]",
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[six-at-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_a_whole_month_of_sickness[three-at-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-bilingual_regional_b2]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-infermiere]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_relapse_shares_the_ten_days_but_a_new_illness_restarts_them",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_convalescence_keeps_accessory_but_the_next_ordinary_day_does_not"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory"
       ],
-      "remediation": "The 100%, 90% and 50% bands remain; the ten-day statutory cut now removes radiological risk and judicial police allowances, without cutting the basic nursing allowances."
+      "remediation": "PDF p. 60: 100%, 90% and 50% bands. The first ten days lose radiological, police and bilingual allowances and the variable function part (assignment_variable), never the basic nursing allowances."
     },
     {
       "id": "sickness_probation",
