@@ -514,10 +514,10 @@
     {
       "id": "apprenticeship",
       "variant": "grade_1b_2b",
-      "clause": "Art. 14 tabella",
-      "text": 2,
-      "page": 51,
-      "quote": "1B        15         80%",
+      "clause": "Art. 14 c. 5",
+      "text": 0,
+      "page": 41,
+      "quote": "1B                    15            80%           15        90%       -                                  30",
       "requirement_ids": [
         "apprenticeship_grade_1b_2b"
       ]
@@ -525,10 +525,10 @@
     {
       "id": "apprenticeship",
       "variant": "grade_3b",
-      "clause": "Art. 14 tabella",
-      "text": 2,
-      "page": 51,
-      "quote": "3B        12         75%",
+      "clause": "Art. 14 c. 5",
+      "text": 0,
+      "page": 41,
+      "quote": "3B                    12            75%           12        85%             6            90%             30",
       "requirement_ids": [
         "apprenticeship_grade_3b"
       ]
@@ -536,10 +536,10 @@
     {
       "id": "apprenticeship",
       "variant": "grade_4b_q",
-      "clause": "Art. 14 tabella",
-      "text": 2,
-      "page": 51,
-      "quote": "4B        12         85%",
+      "clause": "Art. 14 c. 5",
+      "text": 0,
+      "page": 41,
+      "quote": "4B                    12            85%           12        90%           12             95%             36",
       "requirement_ids": [
         "apprenticeship_grade_4b_q"
       ]
@@ -906,6 +906,17 @@
       "requirement_ids": [
         "base_salary_legacy_ad_personam"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_j_january",
+      "requirement_ids": [
+        "base_salary_legacy_j_january"
+      ],
+      "clause": "Art. 27 renewal; Art. 15 D c. 3 a p. 69",
+      "text": 0,
+      "page": 96,
+      "quote": "J             80 1.226,54 €"
     },
     {
       "id": "base_salary",

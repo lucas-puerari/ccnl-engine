@@ -692,57 +692,60 @@
       "institute": "apprenticeship",
       "variant": "grade_1b_2b",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_1b_2b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[D2]"
       ],
-      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15."
+      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15. Normal training lasts 30 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_grade_3b",
       "institute": "apprenticeship",
       "variant": "grade_3b",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_3b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[C2]"
       ],
-      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively."
+      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively. Normal training lasts 30 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_grade_4b_q",
       "institute": "apprenticeship",
       "variant": "grade_4b_q",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_4b_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[C1]"
       ],
-      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods."
+      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods. Normal training lasts 36 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_net_pay_ceiling",
@@ -1323,6 +1326,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
       ],
       "remediation": "State the amount as a non-absorbable individual element."
+    },
+    {
+      "id": "base_salary_legacy_j_january",
+      "institute": "base_salary",
+      "variant": "legacy_j_january",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 27 renewal; Art. 15 D c. 3 a p. 69"
+      },
+      "discriminant": "legacy_j_january",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[J].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_legacy_j_merges_in_february"
+      ],
+      "remediation": "Use J for January (EUR 1,226.54) and D2 from February (EUR 1,439.36); January D2 means old 1B (EUR 1,355.01). Prior service and company progression are separate clauses."
     },
     {
       "id": "base_salary_level_table_j_to_q_2024",

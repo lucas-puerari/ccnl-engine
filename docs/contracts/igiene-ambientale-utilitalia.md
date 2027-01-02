@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 261 su 526 |
+| **Clausole con risposta** | 262 su 527 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -33,6 +33,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.839,19 € | 1.871,02 € | 1.906,39 € | 1.941,76 € | +35,37 € | 10,33 € | 1.849,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D1&shown=1839.19+from+2026-10-01%3B+1871.02+from+2027-01-01%3B+1906.39+from+2027-08-01%3B+1941.76+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2s** | 1.663,25 € | 1.692,03 € | 1.724,01 € | 1.755,99 € | +31,98 € | 10,33 € | 1.673,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2s&shown=1663.25+from+2026-10-01%3B+1692.03+from+2027-01-01%3B+1724.01+from+2027-08-01%3B+1755.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.439,36 € | 1.464,27 € | 1.491,95 € | 1.519,63 € | +27,68 € | 10,33 € | 1.449,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2&shown=1439.36+from+2026-10-01%3B+1464.27+from+2027-01-01%3B+1491.95+from+2027-08-01%3B+1519.63+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **J** | 1.226,54 € | 1.226,54 € | 1.226,54 € | 1.226,54 € | - | 10,33 € | 1.236,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=J&shown=1226.54+from+2026-10-01%3B+1226.54+from+2027-01-01%3B+1226.54+from+2027-08-01%3B+1226.54+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -97,7 +98,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 59 clausole, 30 calcolate"
+??? note "Paga base: 60 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 15, nota 7 | calcolata |
@@ -138,6 +139,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 27 c. 3 | calcolata |
     | Minimo tabellare | Art. 27 c. 4 | calcolata |
     | Minimo tabellare | Art. 27 chiarimento | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 27 rinnovo; Art. 15 D c. 3 a p. 69 | calcolata |
     | Minimo tabellare | Art. 27 tabella | non ancora calcolata |
     | Minimo tabellare | Art. 28 | calcolata |
     | Minimo tabellare | Art. 44 bis c. 10 | calcolata |
@@ -182,10 +184,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Inquadramento e apprendistato: 58 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato (3 clausole) | Art. 14 c. 5 | calcolata |
     | Apprendistato | Art. 14 comma 10 | non ancora calcolata |
     | Apprendistato | Art. 14 comma 30 | non ancora calcolata |
     | Apprendistato | Art. 14 comma 5 | calcolata |
-    | Apprendistato (3 clausole) | Art. 14 tabella | calcolata |
     | Categoria di inquadramento (4 clausole) | Allegato 15 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Appendice B Art. 15 | non ancora calcolata |
     | Categoria di inquadramento | Appendice B Art. 16 comma 11 | non ancora calcolata |
@@ -568,7 +570,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     Per avere la paga di un'ora si divide la paga del mese per 169.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97.
+    **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97; [CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 96.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/igiene-ambientale-utilitalia.md): fonti, controlli e limiti.
