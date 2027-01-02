@@ -211,3 +211,18 @@ def test_the_premio_di_fedelta_of_may(hired: date, premium: str) -> None:
 
     assert _item(result, "loyalty_premium") == Decimal(premium)
     assert tfr_quota(result) == Decimal("388.63" if premium != "0" else "193.93")
+
+
+def test_the_sanedil_share_of_art_110_bis() -> None:
+    """0.26% of minimo, contingenza and EDR, and the 10% of INPS solidarity.
+
+    Level 6 in May 2026 without a work province, so without the premio di
+    produzione: 2,011.23 + 529.63 + 10.33 = 2,551.19, x 0.26% = 6.63; the
+    scatto is not in the base.
+    """
+    result = _run()
+
+    assert (
+        _item(result, "sanedil_2026-05-regular_er"),
+        _item(result, "sanedil_2026-05-regular_solidarity"),
+    ) == (Decimal("6.63"), Decimal("0.66"))
