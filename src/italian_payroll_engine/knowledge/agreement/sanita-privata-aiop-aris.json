@@ -9090,7 +9090,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "04b198897ba18ab28b8d70600fc110598c9bd996e5916abdcf2bdea6785652a2",
+    "source_hash": "32b7fb7ddae258b8c9325d7e9c4e050d0df1f8a695e1584dfdaa55f680a74adc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10809,6 +10809,7 @@
       }
     },
     "sickness_rules": {
+      "post_inps_max_episodes": 2,
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,

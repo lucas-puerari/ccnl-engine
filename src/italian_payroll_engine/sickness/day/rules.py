@@ -53,6 +53,7 @@ from italian_payroll_engine.sickness.day.worker.rules import (
     training_waiting_rate,
     worker_rate,
 )
+from italian_payroll_engine.sickness.event.rules import illnesses_in_year
 from italian_payroll_engine.sickness.history.models import unbroken_since
 from italian_payroll_engine.sickness.holiday.rules import gross_holiday_boundary
 from italian_payroll_engine.sickness.hospital.inpatient.rules import inpatient_day
@@ -247,6 +248,29 @@ def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobSt
     return JobState.PAID if pays else JobState.UNPAID
 
 
+def _post_cap(
+    kind: _Day,
+    rules: SickPayRules,
+    episode: SicknessEpisode,
+    earlier: tuple[SicknessEpisode, ...],
+    day: date,
+    exhausted: bool,
+) -> _Day:
+    """Apply the contractual illness count only once the INPS cap is exceeded.
+
+    Returns:
+        The unchanged treatment, or the day with no employer integration.
+    """
+    limit = rules.ccnl.post_inps_max_episodes
+    if limit is None or not exhausted or not rules.inps_cover:
+        return kind
+    if episode.serious_illness or day in (episode.excluded_comporto_days or ()):
+        return kind
+    if not rules.inps_denied and illnesses_in_year(episode, earlier, day) <= limit:
+        return kind
+    return replace(kind, worker_rate=kind.inps_rate, ccnl_rate=None)
+
+
 def _walk(
     episode: SicknessEpisode,
     span: tuple[date, date],
@@ -272,10 +296,13 @@ def _walk(
     if required is not None and stated is not None and stated < required:
         rules = replace(rules, inps_cover=False)
     rules = recognised_share(rules, episode)
+    first, last = span
+    inps.seed_prior(episode, first, rules)
+    covered_days = inps.used
     if rules.inps_denied:
         inps = inps.apart(episode.episode_id)
     stays = episode.hospital_stays or ()
-    first, last = span
+    earlier = history.earlier(episode)
     for step in range((last - first).days + 1):
         day = first + timedelta(days=step)
         index = offset + (day - episode.started_on).days + 1
@@ -305,7 +332,9 @@ def _walk(
                 index, day, effective, inps, free, extra, hospital=stay, within=False
             )
             job = _job_state(alone, rules, index, chain_days)
-        within, state = inps.pays(day, since, rules.inps.annual_max_days, job)
+        annual_limit = rules.inps.annual_max_days
+        exhausted = covered_days.get(day.year, 0) >= annual_limit
+        within, state = inps.pays(day, since, annual_limit, job)
         kind = _classify(
             index,
             day,
@@ -319,6 +348,7 @@ def _walk(
         )
         if rules.inps_cover and kind.kind not in _NO_INPS:
             kind = replace(kind, restart=state)
+        kind = _post_cap(kind, effective, episode, earlier, day, exhausted)
         yield (
             day,
             index,

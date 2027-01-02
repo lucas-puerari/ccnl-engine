@@ -8,7 +8,7 @@
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 186 su 191 |
+| **Clausole con risposta** | 187 su 192 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -168,12 +168,12 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Permessi retribuiti | Art. 78 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Permessi retribuiti | Art. 79 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (2 clausole) | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Malattia | Art. 43 | calcolata |
-    | Malattia (3 clausole) | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Malattia (4 clausole) | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

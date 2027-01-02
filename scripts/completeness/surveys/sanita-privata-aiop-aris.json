@@ -1475,6 +1475,17 @@
     },
     {
       "id": "sickness",
+      "variant": "post_inps_episodes",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 60,
+      "quote": "o se non è indennizzata a causa del superamento dei 180 giorni nell’anno solare in caso di assenza per non più di due episodi morbosi",
+      "requirement_ids": [
+        "sickness_post_inps_episodes"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "lifesaving_full_pay",
       "clause": "Art. 43",
       "text": 0,

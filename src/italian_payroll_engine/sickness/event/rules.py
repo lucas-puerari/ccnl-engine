@@ -18,6 +18,10 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.sickness.base.normal.rules import normal_share
 from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
 from italian_payroll_engine.sickness.event.year.rules import band_rate
+from italian_payroll_engine.sickness.history.models import (
+    INJURY_RECORD_PREFIX,
+    relapse_chain,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -76,6 +80,24 @@ def _numbers(treatment: YearTreatment) -> tuple[int, int]:
         if e.relapse_of is None and date(start.year, 1, 1) <= e.started_on < start
     ]
     return 1 + same.count(False), 1 + len(same) - same.count(True)
+
+
+def illnesses_in_year(
+    episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...], day: date
+) -> int:
+    """Count the illnesses that have touched the calendar year through ``day``.
+
+    Returns:
+        The number of distinct recorded sickness chains, including the current
+        one and excluding injury records kept only for job protection.
+    """
+    first = date(day.year, 1, 1)
+    return len({
+        relapse_chain(e, earlier)[-1].episode_id
+        for e in (*earlier, episode)
+        if e.within(first, day) is not None
+        and not e.episode_id.startswith(INJURY_RECORD_PREFIX)
+    })
 
 
 def _year_days(treatment: YearTreatment, day: date) -> int:

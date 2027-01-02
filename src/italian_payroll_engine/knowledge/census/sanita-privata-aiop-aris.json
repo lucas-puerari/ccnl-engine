@@ -2291,6 +2291,23 @@
       "remediation": "Pay the full Art. 58 daily target on certified therapy and incapacitating after-effect dates even after ordinary full pay is exhausted. Ordinary sickness and statutory INPS keep their separate bases."
     },
     {
+      "id": "sickness_post_inps_episodes",
+      "institute": "sickness",
+      "variant": "post_inps_episodes",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "post_inps_episodes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_two_or_three_illnesses_at_the_inps_limit"
+      ],
+      "remediation": "After 180 INPS days in the calendar year, integrate only where at most two distinct illnesses including the current one are recorded. Count certified relapses together; accept aggregate-only days with a notice."
+    },
+    {
       "id": "specific_allowance_administrative_87_79",
       "institute": "specific_allowance",
       "variant": "administrative_87_79",

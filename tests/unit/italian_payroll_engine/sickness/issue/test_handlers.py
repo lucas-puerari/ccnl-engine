@@ -320,6 +320,29 @@ def test_episode_issues_include_a_continuous_comporto_notice(
     assert (issue.status, issue.blocks) == (CalculationStatus.PROVISIONAL, False)
 
 
+@pytest.mark.parametrize(
+    ("prior", "year", "expected"),
+    [(180, 2026, True), (180, 2025, False), (None, 2026, False)],
+)
+def test_aggregate_episode_assumption_is_non_blocking(
+    rules: SickPayRules, prior: int | None, year: int, expected: bool
+) -> None:
+    """An undated annual total only affects the calendar year it describes."""
+    ccnl = rules.ccnl.model_copy(
+        update={"post_inps_max_episodes": 2, "comporto_per_illness": True}
+    )
+    past = SicknessEpisode(
+        "imported", date(year, 1, 1), date(year, 1, 1), prior_inps_days_in_year=prior
+    )
+    terms = SicknessTerms(
+        history=SicknessHistory((past,)), rules=replace(rules, ccnl=ccnl)
+    )
+    found = handlers.episode_window_notices(_EPISODE, _PAY, terms)
+    assert [(i.code, i.blocks) for i in found] == (
+        [("sickness_annual_episodes_assumed", False)] if expected else []
+    )
+
+
 @pytest.mark.parametrize("per_illness", [True, False])
 def test_window_notice_respects_an_intentional_per_illness_reading(
     rules: SickPayRules, per_illness: bool

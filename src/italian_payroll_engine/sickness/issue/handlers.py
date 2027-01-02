@@ -61,6 +61,18 @@ _WINDOW_NOTICE = CalculationIssue(
     cause=IssueCause.CONDITION,
     blocks=False,
 )
+_AGGREGATE_NOTICE = CalculationIssue(
+    code="sickness_annual_episodes_assumed",
+    message=(
+        "The annual INPS history includes aggregate days without episode records. "
+        "For post-cap integration, assume at most two illnesses unless the dated "
+        "records already establish more."
+    ),
+    status=CalculationStatus.FINAL,
+    capability=CAPABILITY,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
 #: Reason of an episode paid from the CCNL and INPS rules.
 PAID = "sickness_episode_paid"
 #: The CCNL defines no sickness rule: nothing is posted.
@@ -319,6 +331,16 @@ def episode_window_notices(
         cross-episode rule or intentional per-illness reading was applied.
     """
     ccnl = None if terms.rules is None else terms.rules.ccnl
+    earlier = terms.history.earlier(event)
+    aggregate = (
+        ccnl is not None
+        and ccnl.post_inps_max_episodes is not None
+        and any(
+            e.prior_inps_days_in_year and e.started_on.year == event.started_on.year
+            for e in (*earlier, event)
+        )
+    )
+    notices = (_AGGREGATE_NOTICE,) if aggregate else ()
     cumulated = (pay is not None and pay.report is not None) or (
         ccnl is not None
         and (ccnl.comporto_calendar_year or bool(ccnl.comporto_windows))
@@ -327,8 +349,6 @@ def episode_window_notices(
     # illness is counted over the episode by design: no notice.
     equity = ccnl is not None and (ccnl.comporto_by_equity or ccnl.comporto_per_illness)
     chain = relapse_chain(event, terms.history.episodes)
-    if not (cumulated or equity) and any(
-        e not in chain for e in terms.history.earlier(event)
-    ):
-        return (_WINDOW_NOTICE,)
-    return ()
+    if not (cumulated or equity) and any(e not in chain for e in earlier):
+        return (*notices, _WINDOW_NOTICE)
+    return notices

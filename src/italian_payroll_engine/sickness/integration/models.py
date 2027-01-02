@@ -130,6 +130,10 @@ class SicknessRules(BaseModel):
         carenza_first_day_min_days: The first waiting day is paid only when
             the sickness lasts more than this many calendar days (Turismo
             art. 228 c. 5); ``None`` pays it as the others.
+        post_inps_max_episodes: Maximum distinct sicknesses touching a calendar
+            year for integration after the statutory annual INPS cap, counting
+            relapses in the same illness (AIOP-ARIS Art. 43). Serious illness
+            and certified protected days follow their own rules.
         integration_follows_indemnity: No integration of an indemnity INPS denies,
             nor of the part it does not pay in hospital (Turismo art. 228 cc. 4-5).
         waiting_days_follow_indemnity: With it, no waiting day either.
@@ -272,6 +276,7 @@ class SicknessRules(BaseModel):
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
     integration_follows_indemnity: bool = False
+    post_inps_max_episodes: int | None = Field(default=None, ge=1)
     waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
