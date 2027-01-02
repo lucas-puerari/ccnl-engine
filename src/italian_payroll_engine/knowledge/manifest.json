@@ -4878,7 +4878,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "41437c7a97bcfb07e41c0eb38c37ace3231f8d17af3ac414890e0dcfa71abc1c",
+      "source_hash": "c009b5efa25843bb9377277d45d25cf26a7ce3f3ee7c1642c15e3826c5bb8cab",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/tessile-moda-artigianato-confartigianato.json.gz",

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -80,7 +80,7 @@ def test_the_element_of_a_firm_outside_the_funds(funds: set[str], extra: str) ->
 
 def test_the_element_follows_the_hours_of_a_part_timer() -> None:
     """Twenty hours of forty: 15.00 and 12.50."""
-    half = {
+    half: dict[str, Any] = {
         "weekly_hours": WeeklyHours(Decimal(20)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
     }
@@ -100,7 +100,7 @@ def test_a_short_fixed_term_is_not_enrolled(
     end: date, first_end: date | None, extra: int
 ) -> None:
     """Hired on 1 September 2025: under 12 months the 30.00 of the EBNA alone."""
-    term = {
+    term: dict[str, Any] = {
         "contract_type": FixedTerm(term_ends_on=end, first_term_ends_on=first_end),
         "employment_period": EmploymentPeriod(date(2025, 9, 1), end),
     }
@@ -123,7 +123,7 @@ def test_who_handles_money(
     subsector: str | None, level: str, category: WorkerCategory, paid: str
 ) -> None:
     """Six per cent of the minimo with the role maneggio_denaro."""
-    facts = {"subsector": subsector, "level_code": level, "category": category}
+    facts: dict[str, Any] = {"subsector": subsector, "level_code": level, "category": category}
     role = frozenset({"maneggio_denaro"})
     extra = _pay(roles=role, **facts).period_gross - _pay(**facts).period_gross
     assert extra == Decimal(paid)

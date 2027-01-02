@@ -8,7 +8,7 @@
 | **Codice CNEL** | V751 |
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 14 |
+| **Clausole con risposta** | 31 su 44 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -133,15 +133,17 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
-Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+20 giorni di ferie all'anno, a tempo pieno.
 
-| Anzianità | Giorni all'anno |
-|---|---:|
-| All'inizio | 20 |
-| Dopo 10 anni | 22 |
-| Dopo 15 anni | 23 |
+- Con la settimana di 6 giorni: 24 giorni.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+Alcuni gruppi hanno regole diverse:
+
+- Settore chimica: all'inizio 20 giorni, dopo 10 anni 22 giorni, dopo 15 anni 23 giorni.
+- Settore vetro: all'inizio 20 giorni, dopo 10 anni 22 giorni, dopo 15 anni 23 giorni.
+- Settore ceramica: all'inizio 20 giorni, dopo 12 anni 21 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -165,27 +167,100 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
+??? note "Paga base: 2 clausole, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Verbale del 24 luglio 2024, art. 67 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 73 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 67 | calcolata |
+    | Scatti di anzianità | Art. 67, Settore occhialeria | calcolata |
+
+??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 68, punto 7 - Retribuzione | calcolata |
+    | Mansioni superiori | Art. 99 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Somma una tantum | Art. 32 | non ancora calcolata |
+    | Tredicesima | Artt. 53, 107, 116 | calcolata |
+
+??? note "Orario, straordinari e turni: 5 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Artt. 44, 45 | non ancora calcolata |
+    | Lavoro a turni | Art. 46 | non ancora calcolata |
+    | Lavoro notturno | Art. 43 | calcolata |
+    | Orario di lavoro | Art. 48 | non ancora calcolata |
+    | Orario flessibile | Art. 41 | non ancora calcolata |
+
+??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro festivo | Artt. 43, 47, 111, 115 | calcolata |
+    | Maggiorazione per festività | Art. 36 | calcolata |
+
+??? note "Ferie, permessi e congedi: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 84 bis | calcolata |
+    | Ferie | Art. 52 | calcolata |
+    | Permessi per lutto | Artt. 51, 55 | non ancora calcolata |
+    | Permessi retribuiti | Art. 49 | calcolata |
+    | Permessi retribuiti | Artt. 49, 50 | calcolata |
+
+??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 110 | calcolata |
-    | Infortunio sul lavoro | Art. 110 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 97 | non ancora calcolata |
-    | Malattia (3 clausole) | Art. 109 | calcolata |
-    | Malattia (2 clausole) | Art. 109 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 118 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 110 | non cambia la busta paga |
+    | Infortunio sul lavoro | Art. 97 | non cambia la busta paga |
+    | Malattia (5 clausole) | Art. 109 | calcolata |
+    | Malattia (2 clausole) | Art. 118 | calcolata |
     | Malattia | Art. 97 | calcolata |
     | Malattia | Art. 97 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+??? note "Maternità, paternità e famiglia: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata, lettura da confermare |
+    | Congedo di maternità | Art. 65 | calcolata |
+    | Congedo di maternità | Art. 65, Settore Chimica e Settore Ceramica | non ancora calcolata |
+    | Congedo matrimoniale | Art. 64 | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Artt. 86, 114 | calcolata |
+    | Indennità di trasferta | Art. 85 | non cambia la busta paga |
+
+??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 71 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 23 | calcolata |
+    | Fondo pensione | Art. 25 | non cambia la busta paga |
+    | Fondo sanitario | Art. 24 | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 102 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata |
+
+??? note "Altro: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a domicilio | Art. 112 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

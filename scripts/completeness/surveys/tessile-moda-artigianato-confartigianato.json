@@ -320,13 +320,13 @@
       ]
     },
     {
-      "id": "multi_period_hours",
+      "id": "flexible_hours",
       "variant": "flexibility_premium",
       "clause": "Art. 41",
       "page": 76,
       "quote": "contrattuale verrà corrisposta la maggiorazione del 12 %",
       "requirement_ids": [
-        "multi_period_hours_flexibility_premium"
+        "flexible_hours_flexibility_premium"
       ]
     },
     {

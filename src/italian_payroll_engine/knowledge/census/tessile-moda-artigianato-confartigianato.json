@@ -162,6 +162,21 @@
       "remediation": "A fine of three hours of pay at most, EUR 26.90 at level 3. Encode fine_caps and prove it; the suspension of three days is the ordinary unpaid absence."
     },
     {
+      "id": "flexible_hours_flexibility_premium",
+      "institute": "flexible_hours",
+      "variant": "flexibility_premium",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 41"
+      },
+      "discriminant": "flexibility_premium",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Hours over the week of a flexible schedule, at most 100 a year in the Area Tessile/Moda and 96 in the other: 12% from 1 August 2024, paid in the weeks above the normal hours. At level 3, EUR 1.08 an hour, EUR 107.59 for 100 hours. Add a multiweek band of 12% and prove it."
+    },
+    {
       "id": "health_fund_sanarti",
       "institute": "health_fund",
       "variant": "sanarti",
@@ -334,21 +349,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "The maternity rule has no sub-sector: in chimica, gomma plastica and vetro the top-up lasts the whole compulsory leave, also past five months (about EUR 70 a month at level 3); in ceramica nothing is due when the absence after the birth lasts more than 7 months (up to EUR 350 paid too much at level D). Add a maternity rule to SubsectorRules with no month cap, and a condition on the absence after the birth."
-    },
-    {
-      "id": "multi_period_hours_flexibility_premium",
-      "institute": "multi_period_hours",
-      "variant": "flexibility_premium",
-      "source": {
-        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
-        "section": "Art. 41"
-      },
-      "discriminant": "flexibility_premium",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
-      "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Hours over the week of a flexible schedule, at most 100 a year in the Area Tessile/Moda and 96 in the other: 12% from 1 August 2024, paid in the weeks above the normal hours. At level 3, EUR 1.08 an hour, EUR 107.59 for 100 hours. Add a multiweek band of 12% and prove it."
     },
     {
       "id": "night_work_ordinary_hours",

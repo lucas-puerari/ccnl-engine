@@ -18,11 +18,7 @@ from italian_payroll_engine import (
     InvalidInputError,
     PayrollEngine,
 )
-from italian_payroll_engine.inputs import (
-    CalendarOverride,
-    CalendarOverrideReason,
-    WorkCalendar,
-)
+from italian_payroll_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
 from italian_payroll_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
