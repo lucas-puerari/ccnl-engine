@@ -45,6 +45,28 @@
     },
     {
       "id": "annual_leave",
+      "variant": "excess_used_recovery",
+      "clause": "Art. 31 c. 6",
+      "text": 0,
+      "page": 84,
+      "quote": "si provvederà al recupero della retribuzione corrispondente",
+      "requirement_ids": [
+        "annual_leave_excess_used_recovery"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_conversion",
+      "clause": "Art. 31 c. 1",
+      "text": 0,
+      "page": 84,
+      "quote": "sono computati per 1,2 ciascuno, sia agli effetti del computo del periodo di ferie che agli effetti della retribuzione relativa",
+      "requirement_ids": [
+        "annual_leave_five_day_conversion"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "four_weeks",
       "clause": "Art. 31",
       "text": 0,
@@ -89,6 +111,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "apprentice_documented_extension",
+      "clause": "Art. 20 c. 7",
+      "text": 0,
+      "page": 32,
+      "quote": "superiori a trenta giorni di calendario, è possibile prolungare il periodo di apprendistato per una durata pari al periodo dell’evento",
+      "requirement_ids": [
+        "base_salary_apprentice_documented_extension"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "apprentice_first_18_months",
       "clause": "Art. 20 c. 11",
       "text": 0,
@@ -107,6 +140,17 @@
       "quote": "inerente alle mansioni svolte oppure richiesta all’atto dell’assunzione",
       "requirement_ids": [
         "base_salary_apprentice_graduate_30_months"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_prior_service_credit",
+      "clause": "Art. 20 c. 15",
+      "text": 0,
+      "page": 33,
+      "quote": "deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni",
+      "requirement_ids": [
+        "base_salary_apprentice_prior_service_credit"
       ]
     },
     {
@@ -484,6 +528,17 @@
       ]
     },
     {
+      "id": "crm_bpo_time_flex",
+      "variant": "second_period_deficit",
+      "clause": "CRM/BPO Art. 1 B.1",
+      "text": 0,
+      "page": 130,
+      "quote": "le stesse saranno considerate coperte a titolo di permessi ROL/Ex festività",
+      "requirement_ids": [
+        "crm_bpo_time_flex_second_period_deficit"
+      ]
+    },
+    {
       "id": "disciplinary_deduction",
       "variant": "fine_max_three_hours",
       "clause": "Art. 46",
@@ -492,6 +547,17 @@
       "quote": "c. multa non superiore a tre ore della retribuzione base;",
       "requirement_ids": [
         "disciplinary_deduction_fine_max_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "precautionary_dismissal_backdate",
+      "clause": "Art. 49 cc. 1-2",
+      "text": 0,
+      "page": 115,
+      "quote": "Ove il licenziamento venga applicato, esso avrà effetto dal momento della disposta sospensione",
+      "requirement_ids": [
+        "disciplinary_deduction_precautionary_dismissal_backdate"
       ]
     },
     {
@@ -788,6 +854,17 @@
       "quote": "corrisposta la normale retribuzione, con deduzione di quanto la stessa abbia diritto di percepire",
       "requirement_ids": [
         "maternity_leave_full_pay_net_inps"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "more_favourable_sickness_overlap",
+      "clause": "Art. 38 c. 3",
+      "text": 0,
+      "page": 99,
+      "quote": "sempreché dette disposizioni risultino più favorevoli alla lavoratrice interessata",
+      "requirement_ids": [
+        "maternity_leave_more_favourable_sickness_overlap"
       ]
     },
     {
@@ -1130,6 +1207,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "violence_company_extension",
+      "clause": "Art. 32 c. 20",
+      "text": 0,
+      "page": 90,
+      "quote": "la durata del congedo e la relativa copertura economica potrà essere prolungata di ulteriori 3 mesi",
+      "requirement_ids": [
+        "paid_leave_violence_company_extension"
+      ]
+    },
+    {
       "id": "paid_study_leave",
       "variant": "cap_150_hours_triennium",
       "clause": "Art. 33",
@@ -1138,6 +1226,17 @@
       "quote": "2. I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite per triennio,",
       "requirement_ids": [
         "paid_study_leave_cap_150_hours_triennium"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "course_and_collective_pool",
+      "clause": "Art. 33 cc. 2, 4, 7",
+      "text": 0,
+      "page": 91,
+      "quote": "si svolga per un numero di ore doppio di quelle richieste come permesso retribuito",
+      "requirement_ids": [
+        "paid_study_leave_course_and_collective_pool"
       ]
     },
     {
@@ -1160,6 +1259,17 @@
       "quote": "spettanti per legge coincidenti con i giorni di ciascun esame, di ulteriori nove giorni lavorativi",
       "requirement_ids": [
         "paid_study_leave_university_nine_days"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
+      "variant": "university_repeated_exam",
+      "clause": "Art. 34 c. 5",
+      "text": 0,
+      "page": 92,
+      "quote": "I permessi non saranno retribuiti per gli esami universitari che siano stati sostenuti per più di due volte nello stesso anno accademico",
+      "requirement_ids": [
+        "paid_study_leave_university_repeated_exam"
       ]
     },
     {
@@ -1450,6 +1560,17 @@
     },
     {
       "id": "seniority",
+      "variant": "non_absorption",
+      "clause": "Art. 41 c. 4",
+      "text": 0,
+      "page": 104,
+      "quote": "Gli assegni periodici di anzianità non potranno essere assorbiti da precedenti o successivi assegni",
+      "requirement_ids": [
+        "seniority_non_absorption"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "promotion_keeps_steps",
       "clause": "Art. 41 c. 3",
       "text": 0,
@@ -1567,6 +1688,28 @@
       "quote": "periodo di tre anni precedente ogni nuovo ultimo episodio morboso.",
       "requirement_ids": [
         "sickness_rolling_three_years"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "seniority_excluded_lookback_pause",
+      "clause": "Art. 36 c. 18",
+      "text": 0,
+      "page": 97,
+      "quote": "Le assenze dal servizio non utili ai fini del riconoscimento dell’anzianità sospendono il periodo triennale",
+      "requirement_ids": [
+        "sickness_seniority_excluded_lookback_pause"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "unpaid_protection_extension",
+      "clause": "Art. 36 c. 15",
+      "text": 0,
+      "page": 97,
+      "quote": "non sarà ritenuto utile ai fini del trattamento di fine rapporto di lavoro né ad alcun altro effetto",
+      "requirement_ids": [
+        "sickness_unpaid_protection_extension"
       ]
     },
     {
@@ -1747,6 +1890,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "weekly_hourly_quota",
+      "clause": "Art. 28 c. 4",
+      "text": 0,
+      "page": 78,
+      "quote": "ragguagliata ad 1/6 dell’orario settimanale normale per i lavoratori non retribuiti in misura fissa",
+      "requirement_ids": [
+        "sunday_holiday_weekly_hourly_quota"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "weekly_rest_day_without_rest",
       "clause": "Art. 28 c. 1",
       "text": 0,
@@ -1780,6 +1934,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "apprentice_notice_pay_basis",
+      "clause": "Art. 20 c. 8",
+      "text": 0,
+      "page": 32,
+      "quote": "Durante il periodo di preavviso continua ad applicarsi la disciplina del contratto di apprendistato",
+      "requirement_ids": [
+        "termination_notice_apprentice_notice_pay_basis"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "areas_a_b",
       "clause": "Art. 50",
       "text": 0,
@@ -1798,6 +1963,17 @@
       "quote": "Anni di servizio         Aree Professionali A e B            Aree Professionali C e D",
       "requirement_ids": [
         "termination_notice_areas_c_d"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "comporto_dismissal_and_withdrawal",
+      "clause": "Arts. 36 c. 14 and 37 c. 5",
+      "text": 0,
+      "page": 98,
+      "quote": "ivi compresa l’indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_comporto_dismissal_and_withdrawal"
       ]
     },
     {
@@ -1919,6 +2095,39 @@
       "quote": "natalizia, una tredicesima mensilità di importo ragguagliato all’intera retribuzione mensile",
       "requirement_ids": [
         "thirteenth_month_annual_full_pay"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "insured_suspension_quota",
+      "clause": "Art. 42 dichiarazione a verbale",
+      "text": 0,
+      "page": 106,
+      "quote": "è a carico dell’azienda esclusivamente ad integrazione della parte di tale quota indennizzata",
+      "requirement_ids": [
+        "thirteenth_month_insured_suspension_quota"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "probation_confirmation",
+      "clause": "Art. 42 cc. 3-4",
+      "text": 0,
+      "page": 106,
+      "quote": "Il periodo di prova seguito da conferma è considerato utile per il calcolo dei dodicesimi",
+      "requirement_ids": [
+        "thirteenth_month_probation_confirmation"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "no_rest_election_cash_timing",
+      "clause": "Art. 30 banca ore",
+      "text": 0,
+      "page": 83,
+      "quote": "nel periodo di paga successivo al suddetto bimestre e con la retribuzione del mese dell’effettuazione della prestazione straordinaria",
+      "requirement_ids": [
+        "time_bank_no_rest_election_cash_timing"
       ]
     },
     {

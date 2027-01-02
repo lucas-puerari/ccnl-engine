@@ -121,7 +121,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `art15_deductions` | Detrazioni art. 15 TUIR al conguaglio per gli oneri trattenuti o erogati dal datore (art. 23 c. 3 DPR 600/1973): spese sanitarie e premi assicurativi | core | net | native | decided | decision | `current_year.art15_expenses` | nessuna | attuato | nessuna regola inclusa |
 | `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1128 / 237 / 0 / 0 |
 | `night_work` | Lavoro notturno | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 379 / 17 / 0 / 0 |
-| `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 814 / 164 / 0 / 0 |
+| `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 814 / 166 / 0 / 0 |
 | `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 405 / 107 / 0 / 0 |
 | `standby` | Reperibilità (importi del CCNL per livello) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
 | `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 138 / 0 / 0 / 0 |
