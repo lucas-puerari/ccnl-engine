@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.criminal.rules import REASON
+from italian_payroll_engine.absence.criminal.rules import REASON, applicable_rule
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
@@ -27,7 +27,9 @@ if TYPE_CHECKING:
 _ONE = Decimal(1)
 
 
-def reduced_shares(ccnl: CCNL, events: Iterable[WorkEvent]) -> dict[date, Decimal]:
+def reduced_shares(
+    ccnl: CCNL, events: Iterable[WorkEvent], level_code: str | None = None
+) -> dict[date, Decimal]:
     """Return the lowest stated pay share for each reduced-pay absence day.
 
     Returns:
@@ -40,14 +42,19 @@ def reduced_shares(ccnl: CCNL, events: Iterable[WorkEvent]) -> dict[date, Decima
     result: dict[date, Decimal] = {}
     listed = tuple(events)
     for event in listed:
-        shares = _event_shares(ccnl, event, listed)
+        if clause.preserve_parental and isinstance(event, ParentalLeaveEvent):
+            continue
+        shares = _event_shares(ccnl, event, listed, level_code)
         for day, share in shares.items():
             result[day] = min(result.get(day, _ONE), share)
     return result
 
 
 def _event_shares(
-    ccnl: CCNL, event: WorkEvent, events: tuple[WorkEvent, ...]
+    ccnl: CCNL,
+    event: WorkEvent,
+    events: tuple[WorkEvent, ...],
+    level_code: str | None = None,
 ) -> dict[date, Decimal]:
     """Use the agreement's absence rates.
 
@@ -58,7 +65,7 @@ def _event_shares(
     if work is None:
         return {}
     if isinstance(event, AbsenceEvent):
-        return _absence_shares(ccnl, event)
+        return _absence_shares(ccnl, event, level_code)
     if isinstance(event, ParentalLeaveEvent):
         return _parental_shares(ccnl, event)
     if isinstance(event, SicknessEpisode):
@@ -66,7 +73,9 @@ def _event_shares(
     return {}
 
 
-def _absence_shares(ccnl: CCNL, event: AbsenceEvent) -> dict[date, Decimal]:
+def _absence_shares(
+    ccnl: CCNL, event: AbsenceEvent, level_code: str | None = None
+) -> dict[date, Decimal]:
     """Return the named absence's share, unless its accrual is suspended.
 
     Returns:
@@ -75,8 +84,8 @@ def _absence_shares(ccnl: CCNL, event: AbsenceEvent) -> dict[date, Decimal]:
     work = ccnl.work_rules
     if work is None or event.suspends_accrual is True:
         return {}
-    if event.reason == REASON and work.criminal_suspension:
-        return dict.fromkeys(event.days, work.criminal_suspension.table_share)
+    if event.reason == REASON and (rule := applicable_rule(ccnl, level_code)):
+        return dict.fromkeys(event.days, rule.table_share)
     rules = work.absence_rules
     if rules is None or event.reason is None:
         return {}

@@ -66,7 +66,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "For a qualifying exit, Art. 9 uses normal pay without overtime or items tied to actual service but does not state a divisor. Require employer-confirmed eligibility and a verified gross day amount before settling approved days. For one eligible day worth EUR 100 on the employer's settlement, the missing gross line is EUR 100; this example neither prescribes a divisor nor establishes eligibility. Do not copy Art. 69(6), which is specific to the technical and administrative allowance."
+      "remediation": "Art. 9(1),(13) pp. 8-9: ordinary pay without overtime or attendance items. No divisor found; confirm eligibility and a sourced gross day value."
     },
     {
       "id": "annual_leave_five_day_teaching_26_28",
@@ -117,7 +117,7 @@
       "calculation": "annual_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2005 Art. 9(5) p. 8, \"tranne che per il personale tecnico e amministrativo\", was replaced by 2010 Art. 6 p. 5 (\"il sabato è considerato non lavorativo\") on 4 August 2010; last possible day 3 August 2010."
+      "remediation": "2005 Art. 9(5) p. 8: tranne che per il personale tecnico e amministrativo. 2010 Art. 6 p. 5 replaces c. 5 and removes the exception; 26/28 days now."
     },
     {
       "id": "annual_leave_four_additional_rest_days",
@@ -184,7 +184,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Keep the teacher probation cash-out unpriced until there is an authoritative day value or divisor for this calculation. A confirmed EUR 100 eligible day yields EUR 100, without importing the CIA divisor."
+      "remediation": "2010 Art. 10(6) p. 7: pay unused accrued days, but no daily value is stated. One approved EUR 100 day is EUR 100; do not borrow the CIA divisor."
     },
     {
       "id": "ata_allowance_afam",
@@ -214,9 +214,11 @@
       "discriminant": "reinstated_acquittal",
       "rule": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "calculation": "back_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accept a caller-priced arrears adjustment net of the eligible paid suspension sums, omitting overtime and presence pay. EUR 2,000 eligible less EUR 1,000 previously paid leaves EUR 1,000 gross."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_reinstatement_posts_reconciled_back_pay"
+      ],
+      "remediation": "Post same-year reconciled arrears from the employer: include fixed pay and CIA, subtract prior amounts, and exclude attendance premiums and overtime."
     },
     {
       "id": "base_salary_administrative_2024",
@@ -246,7 +248,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2022-2024 Tabella D2 pp. 61-62, \"Dal 1.1.2024\", was replaced by the 2025-2027 Tabella D2 p. 29 (\"Dal 1.1.2025\", then \"Dal 1.1.2026\"); no 2024/2025 public-sector month is computable, replaced 1 January 2026."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "base_salary_afam_accompanists",
@@ -329,7 +331,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "Use the July 2026 D2 staff salaries for supported months; January 2024 B4 staff totals only price the earlier period."
     },
     {
       "id": "base_salary_afam_staff_equalisation_embedded",
@@ -344,7 +346,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "Jan 2024 C4 p. 249, Conglobamento: the staff equalisation is inside the later salary tables, not a second payment in supported months."
     },
     {
       "id": "base_salary_afam_staff_historical",
@@ -359,7 +361,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "The A4 staff figures are increases, not standalone monthly pay; do not add them to the new staff tables."
     },
     {
       "id": "base_salary_afam_teachers_2021",
@@ -374,7 +376,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "Teacher B4 totals do not determine salary in the latest period. Use the applicable D2 teaching band instead."
     },
     {
       "id": "base_salary_afam_teachers_equalisation_embedded",
@@ -389,7 +391,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "Jan 2024 C4 p. 250, Conglobamento: retain the teacher equalisation inside the newer tabellare; do not add a separate line."
     },
     {
       "id": "base_salary_afam_teachers_historical",
@@ -404,7 +406,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
+      "remediation": "The historic A4 teaching increases apply to their earlier periods only and must not be added to D2 totals."
     },
     {
       "id": "base_salary_former_grade_restoration",
@@ -419,7 +421,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Require confirmation of the current rule and the counterfactual grade and salary band; a confirmed EUR 1,900 band replaces EUR 2,100 rather than producing a separate allowance."
+      "remediation": "2005 Art. 45(2) p. 32: get the approved restored grade and continuous band. Whether 2024 Art. 166 displaces this legacy return remains unresolved."
     },
     {
       "id": "base_salary_overseas_iis_offset",
@@ -432,9 +434,28 @@
       "discriminant": "overseas_iis_offset",
       "rule": "una ritenuta sullo stipendio metropolitano",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Establish whether the legacy overseas population remains in scope and obtain the exact pre-consolidation IIS amount. Apply any surviving offset to gross salary, not as a net sanction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_qualifying_overseas_iis_reduces_cash_not_pensionable_pay"
+      ],
+      "remediation": "Confirm overseas ineligibility for IIS and the personal 2001 amount; deduct it from regular cash pay, not from pensionable pay. No partial-month rule inferred."
+    },
+    {
+      "id": "base_salary_precautionary_suspension",
+      "institute": "base_salary",
+      "variant": "precautionary_suspension",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 26(1) (PDF p. 40)"
+      },
+      "discriminant": "precautionary_suspension",
+      "rule": "con conservazione della retribuzione.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_precautionary_hold_keeps_ordinary_pay"
+      ],
+      "remediation": "Keep ordinary pay during the approved hold; no deduction before the final sanction. Prior-month recovery remains a separate rule."
     },
     {
       "id": "base_salary_researcher_2024",
@@ -519,7 +540,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_afam_teacher_fine_text.py::test_four_hours_of_researcher_pay_caps_the_fine"
       ],
-      "remediation": "January 2024 PDF pp. 183 and 185: Art. 154(3) caps the fine at four paid hours. Derive a divisor for this fine only from the researcher's 350 total annual hours under Art. 151(2), not the 175-hour teaching limit or the teacher's 324 hours."
+      "remediation": "Jan 2024 Arts. 151(2), 154(3) pp. 183, 185: cap at four paid hours using 350 annual hours for this fine only; not the 175-hour teaching limit."
     },
     {
       "id": "disciplinary_fine_afam_teacher_four_hours",
@@ -549,9 +570,11 @@
       "discriminant": "technical_administrative_four_hours",
       "rule": "multa di importo pari a quattro ore di retribuzione",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Source the hourly remuneration basis and budget destination before adding these levels to fine_caps. A hypothetical EUR 15 hour caps withholding at EUR 60; weekly hours alone do not establish that rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_technical_staff_four_hour_fine_cap"
+      ],
+      "remediation": "Cap the fine at four ordinary hours, using 156 only for the fine. Route proceeds through the employer budget for staff social activities."
     },
     {
       "id": "disciplinary_suspension_paid_hold_final_sanction",
@@ -566,7 +589,24 @@
       "calculation": "disciplinary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Correct previously paid hold days only to the extent they overlap the final sanction. Use a single caller-priced gross adjustment for past days and leave current unpaid days on the current period."
+      "remediation": "Art. 26(2) p. 40: include hold days in the final sanction. A prior-month gross recovery is still needed; do not deduct those dates again this month."
+    },
+    {
+      "id": "disciplinary_suspension_paid_hold_same_month_sanction",
+      "institute": "disciplinary_suspension",
+      "variant": "paid_hold_same_month_sanction",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 26(2) (PDF p. 40)"
+      },
+      "discriminant": "paid_hold_same_month_sanction",
+      "rule": "il periodo dell'allontanamento cautelativo deve essere computato nella sanzione",
+      "calculation": "disciplinary_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_same_month_final_sanction_includes_paid_hold_days"
+      ],
+      "remediation": "When the decision is in the open payroll month, post the final unpaid span once, including overlap with the paid hold. Do not retain a second hold event."
     },
     {
       "id": "fixed_allowance_afam_rpr_position_2025",
@@ -614,9 +654,10 @@
       "calculation": "individual_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[ASSISTENTE-0-2026-CIA-126.98]"
       ],
-      "remediation": "Recheck the collected scenario against the signed text after renewal."
+      "remediation": "Use the assistant CIA row, not the operator rate or the subsequent increase."
     },
     {
       "id": "individual_allowance_technical_administrative",
@@ -655,7 +696,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_temporary_cia_text.py::test_part_of_tenth_month",
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_temporary_cia_text.py::test_eligible_academic_year_vacancy"
       ],
-      "remediation": "Art. 69(3), (5)-(6) pp. 54-55: caller supplies the fixed-term appointment role; vacant posts for the academic year receive CIA, didactic-term appointments get at most ten months of each academic year, and a part month pays one thirtieth per day."
+      "remediation": "Art. 69(3),(5)-(6) pp. 54-55: identify academic or didactic appointment; latter capped at ten months. Use a thirtieth of CIA per day in a partial month."
     },
     {
       "id": "maternity_leave_full_fixed_pay",
@@ -716,13 +757,16 @@
         "section": "Art. 170"
       },
       "discriminant": "hourly_vs_daily_deduction",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (medical-visit hourly/daily treatment missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.medical_visit_hours_limit",
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_afam_daily_and_hourly_visit"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_technical_staff_have_the_visit_hours[academic_year_or_didactic_appointment-0]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_technical_staff_have_the_visit_hours[short_fixed_term_appointment-9.77]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_afam_daily_and_hourly_visit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[afam-aran-ASSISTENTE]"
       ],
-      "remediation": "2024 art. 170 pp. 199-200: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 62.08 deducted, EUR 57.85 sick pay: EUR 4.23/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "Art. 170 pp. 200-202: caller supplies scheduled and previously used hours. One full day loses EUR 62.08 - 57.85 = 4.23 CIA; hourly loses EUR 0. The bank follows part-time hours (c. 7); six hourly hours are one sickness day (c. 4). Fixed-term technical staff have it through 2005 art. 13(1) (declared reading), at the pay rate of their sickness."
     },
     {
       "id": "notice_period_seniority_2_3_4_months",
@@ -789,7 +833,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reject otherwise payable overtime, travel and hardship or risk events dated on an approved agile-work day; a EUR 25 overtime claim pays zero, while ordinary salary is unchanged."
+      "remediation": "Art. 14(3) p. 25: no overtime, travel, hardship or risk pay on agile days. A dated work-mode guard is not available; normal salary stays due."
     },
     {
       "id": "paid_leave_safety_delegate",
@@ -883,7 +927,7 @@
       "calculation": "paid_special_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "AFAM 2010 PDF pp. 4-5: up to eight paid days per academic year for permanent staff, including travel. The employer supplies the approved dates and retains normal monthly pay; payroll neither posts a separate amount nor needs a balance. The 2024 Art. 168 hours bank is a separate entitlement."
+      "remediation": "2010 Art. 4(1) pp. 4-5: eight approved days with travel, at ordinary salary. Do not deduct them or charge them to the Art. 168 hours bank."
     },
     {
       "id": "paid_special_leave_marriage_and_bereavement",
@@ -934,6 +978,26 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_horizontal_part_time_pay_and_paid_leave"
       ],
       "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
+    },
+    {
+      "id": "pension_fund_espero_cash_base",
+      "institute": "pension_fund",
+      "variant": "espero_cash_base",
+      "source": {
+        "document_id": "fondo-espero-scheda-destinatari-2026",
+        "section": "Public schedule note (4); founding agreement art. 11(2)"
+      },
+      "discriminant": "espero_cash_base",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].contribution_base",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[OPERATORE-False-15.24]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-False-27.55]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-True-25.23]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[RICERCATORE-False-21.68]"
+      ],
+      "remediation": "Each party pays 1% on tabellare by band (including conglobated IIS), thirteenth and professional pay. RPR is read as the research counterpart of RPD. CIA and other unnamed accessories are not in the cash contribution base; the statutory TFR base and notional fund allocation are separate."
     },
     {
       "id": "pension_fund_espero_joining_fee",
@@ -1109,9 +1173,12 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-0-2026-RPD_0-231.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-15-2026-RPD_15-283.91]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-28-2026-RPD_28-351.92]"
       ],
-      "remediation": "Recheck the collected scenario against the signed text after renewal."
+      "remediation": "Pay the teachers RPD band for the actual service and payable month; do not treat it as thirteenth-month salary."
     },
     {
       "id": "responsibility_allowance_afam",
@@ -1167,15 +1234,19 @@
       "institute": "role_allowance",
       "variant": "afam_admin",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
+        "document_id": "ccnl-ir-2022-2024",
+        "section": "Tabella D5, note 1 e 2"
       },
       "discriminant": "afam_admin",
-      "rule": "ccnl/afam-aran:role_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#levels.fixed_allowances[IND_AMMINISTRAZIONE].monthly",
       "calculation": "role_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 173(1)(b), p. 202: “indennità di amministrazione”; 2022-2024 Tabella D5, p. 63: “previgente voce retributiva denominata indennità di amministrazione” last applies 30 April 2024."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day0-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day1-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day2-RET_POSIZIONE-422.79]"
+      ],
+      "remediation": "D5 PDF p. 65 notes 1–2 and E3.6: January–April EP1/EP2 gets (EUR 2,721.14 + 73.43) / 12 = EUR 232.88 per month (twelve assumed). From May the successor fixed rate is EUR 422.79. The locally assessed variable component is separate."
     },
     {
       "id": "role_allowance_teacher_director",
@@ -1198,7 +1269,7 @@
       "variant": "teacher_director_fixed",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base and row e), p. 62"
+        "section": "Table B, fixed base and row e), GU p. 80"
       },
       "discriminant": "teacher_director",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
@@ -1207,7 +1278,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
       ],
-      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "role_allowance_teacher_director_isia",
@@ -1215,7 +1286,7 @@
       "variant": "teacher_director_isia",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base, p. 62"
+        "section": "Table B, fixed base, GU p. 80"
       },
       "discriminant": "teacher_director_isia",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
@@ -1224,7 +1295,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
       ],
-      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1241,7 +1312,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_assistant_sanction_delays_first_step"
       ],
-      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
+      "remediation": "Apply the approved delay to technical or administrative progression, not to the underlying current salary band."
     },
     {
       "id": "salary_step_teacher_suspension_two_year_delay",
@@ -1258,7 +1329,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_teacher_sanction_delays_step"
       ],
-      "remediation": "Computed with the employer-reported signed step-month adjustment; keep documented eligibility decisions in the caller facts."
+      "remediation": "Use the signed adjustment for the teaching suspension; do not infer a delay from an absence alone."
     },
     {
       "id": "sickness_afam_probation",
@@ -1291,9 +1362,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_paid_month_boundaries[30-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[academic_year_or_didactic_appointment-1009.35]"
       ],
-      "remediation": "Art. 13(3)-(4), pp. 12-13: fixed-term academic or didactic appointment, first 30 sick days at 100%, next 60 at 50%, restarting each November; caller supplies the eligible role."
+      "remediation": "Art. 13(3)-(4) pp. 12-13: identify academic or didactic fixed-term hire; 30 sick days at full pay, 60 at half, reset each November. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_fixed_term_thirty_days_half_pay",
@@ -1310,9 +1382,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[29-50]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[30-0]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[short_fixed_term_appointment-504.68]"
       ],
-      "remediation": "AFAM 2010 PDF p. 6: caller identifies the short fixed-term appointment separately from the academic or didactic appointment tiers and supplies employment end. Thirty eligible days at half pay, measured in a one-year lookback; the text does not specify a fixed reset date."
+      "remediation": "2010 Art. 7(1) p. 6: identify a short fixed-term hire and its end. Pay up to 30 eligible days at half pay; no fixed reset date is stated. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
@@ -1340,13 +1413,15 @@
         "section": "Art. 11(9)"
       },
       "discriminant": "serious_pathology_full_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation (serious pathology exclusions missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_service_cause_and_therapies_keep_the_whole_pay[therapy-academic_year_or_didactic_appointment]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_service_cause_and_therapies_keep_the_whole_pay[therapy-short_fixed_term_appointment]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_sickness_text.py::test_certified_therapy_keeps_full_pay"
       ],
-      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts."
+      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts. Fixed-term staff have it through art. 13(1) p. 12 (declared reading)."
     },
     {
       "id": "suspension_indemnity_criminal_pending",
@@ -1357,13 +1432,15 @@
         "section": "Art. 27(7)-(9)"
       },
       "discriminant": "criminal_pending",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (criminal suspension indemnity missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.criminal_suspension",
       "calculation": "suspension_indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[afam-aran-OPERATORE-impiegato-36-1523.83]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[afam-aran-DOCENTE_PRIMA_FASCIA-1844.69]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[afam-aran-OPERATORE-1018.11]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[afam-aran-OPERATORE-impiegato-36-1552.86]"
       ],
-      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 790.95 including EUR 29.03 seniority; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
+      "remediation": "Art. 27(7)-(9) pp. 41-42: half table plus eligible seniority. Do not infer RIA or family allowance; use known facts and report omissions. The seniority band is inside the tabellare and halved with it; art. 152 p. 183 includes teachers."
     },
     {
       "id": "teacher_allowance_afam",
@@ -1393,9 +1470,11 @@
       "discriminant": "fixed_term_expiry",
       "rule": "senza diritto al preavviso, alla scadenza del termine indicato nel contratto individuale.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "At natural expiry do not submit a notice indemnity. An automated guard would need to distinguish expiry from early termination before refusing the event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_agreed_fixed_term_expiry_pays_no_notice"
+      ],
+      "remediation": "Close on the agreed term with no notice event: accrued thirteenth remains payable. Do not treat early dismissal as expiry."
     },
     {
       "id": "termination_retiree_pension_increases",
@@ -1410,7 +1489,7 @@
       "calculation": "termination",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Not payroll of the employer: the pension fund recalculates the pension of a former employee with the later increases. The increases enter the pay, the notice and the TFR of the rows of this article."
+      "remediation": "July 2026 Art. 17(2) p. 14: sono computati ai fini previdenziali. The pension administrator recalculates pensions, not the employer payslip."
     },
     {
       "id": "termination_teacher_probation_exit",
@@ -1427,7 +1506,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice"
       ],
-      "remediation": "AFAM 2010 PDF p. 7: after half the teacher probation period, the existing rules verify final salary, the accrued thirteenth and zero notice pay. Art. 10(6) gives pay for unused accrued leave but no divisor. The ordinary settlement in 2005 Art. 9(13) p. 9 refers to normal pay in Art. 9(1) p. 8, not a daily divisor. Keep this open pending a sourced day valuation and confirmed eligibility; one approved day at an employer-confirmed EUR 100 would add EUR 100 gross. January 2024 Art. 167 repeals Art. 11, not Art. 10."
+      "remediation": "2010 Art. 10(4),(6) p. 7: final salary, thirteenth and waived notice tested; unused leave still needs a sourced gross daily value."
     },
     {
       "id": "termination_tfr_afam",
@@ -1459,7 +1538,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 31, p. 43: \"con decorrenza dall’1/1/2024\"; Tabella D2 2025-2027, p. 32: \"Dal 1.1.2025\" replaces it on 1 January 2025. No computed month uses the older table."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "termination_tfr_salary_increase_at_cessation",
@@ -1506,9 +1585,11 @@
       "discriminant": "disciplinary_exit",
       "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "April 2018 Art. 1(10) p. 11 and January 2024 Art. 1(16) p. 13 preserve compatible, unreplaced clauses; neither text specifically replaces this exclusion. Confirm statutory compatibility before suppressing the exit accrual. If applicable: six months at EUR 2,400 annual thirteenth: EUR 1,200 to zero. No current dismissal-specific option was found."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_afam_and_university_final_ratei[afam-aran-DOCENTE_PRIMA_FASCIA-653.49]"
+      ],
+      "remediation": "Art. 67(5) p. 54 excludes unpaid ratei on a stated disciplinary dismissal: EUR 653.49 to EUR 0 for three months of a teacher. When the ground is unstated the ratei stay, with a notice; resignation stays payable. Ratei already paid are not recovered."
     },
     {
       "id": "thirteenth_month_monthly_proration",
@@ -1575,7 +1656,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/severance/test_afam_tfr_text.py::test_secondment_preserves_accruals_as_continuous_employment"
       ],
-      "remediation": "AFAM 2010 PDF p. 6: record continuous employment and actual scheme facts; do not record a termination or unpaid suspension. This preserves credited service, pensionable pay and TFR accrual, not a separate payment or a pension award."
+      "remediation": "2010 Art. 9(5) p. 6: keep employment continuous and retain pensionable and TFR pay for the listed secondments; no duplicate wage line."
     },
     {
       "id": "travel_allowance_historic_domestic_daily_and_meals",
@@ -1590,7 +1671,24 @@
       "calculation": "travel_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "€20.65 domestic per diem was abolished by L. 266/2005 art. 1(213) effective 2006; bundle explicitly marks none_by_law, so not payable in 2026-2027 (documented expense reimbursement is separate)."
+      "remediation": "2005 Art. 14 pp. 13-15: the EUR 20.65 domestic diaria was suppressed from 2006. Documented expense repayment is an independent cash item."
+    },
+    {
+      "id": "travel_allowance_recalled_from_leave",
+      "institute": "travel_allowance",
+      "variant": "recalled_from_leave",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 9(10) (PDF p. 9)"
+      },
+      "discriminant": "recalled_from_leave",
+      "rule": "il personale ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno nella località dalla quale è stato richiamato",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_discipline_and_expiry_text.py::test_recall_from_annual_leave_reimburses_approved_receipts"
+      ],
+      "remediation": "Reimburse approved outbound and return receipts and unused leave costs; keep the exempt share separate from the reimbursed cash."
     },
     {
       "id": "unpaid_leave_disciplinary_suspension",
@@ -1607,7 +1705,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_afam_reading_absences_text.py::test_approved_unpaid_time[disciplinary]"
       ],
-      "remediation": "For an employer-approved disciplinary day post the settled unpaid time as disciplinary_suspension, using the confirmed hourly value; the employer controls sanction length."
+      "remediation": "Post approved disciplinary days at the confirmed amount; the employer controls sanction length. Use disciplinary_suspension for the unpaid event."
     },
     {
       "id": "unpaid_leave_fixed_term_exams",
@@ -1659,7 +1757,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[other_public_employment]",
         "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[public_probation]"
       ],
-      "remediation": "AFAM 2010 PDF p. 5: the employer approves the one-year leave and reports the unpaid absence for the originating employment. The payroll engine prices those dates; it does not decide eligibility or pay from the other employment."
+      "remediation": "2010 Art. 5(1) p. 5: use the approved unpaid dates on the original contract; do not pay the destination job on that payroll."
     },
     {
       "id": "unpaid_leave_outside_appointment",
@@ -1693,7 +1791,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_afam_public_employment_leave_text.py::test_approved_public_employment_leave_stops_ordinary_pay[technical_staff_new_probation]"
       ],
-      "remediation": "January 2024 PDF pp. 198-199: permanent technical or administrative staff who passed the original probation keep their home post unpaid during the destination's formal probation after winning a new competition. The employer supplies the approved dates and retains the original employment; payroll prices those dates only."
+      "remediation": "Jan 2024 Art. 167(9) pp. 198-199: keep the original post unpaid during approved external probation; price only the stated dates."
     },
     {
       "id": "unpaid_leave_technical_temporary_appointment",
@@ -1792,9 +1890,11 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[DOCENTE_PRIMA_FASCIA-1469.17-252.34-1093.48]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[RICERCATORE-1156.19-202.01-875.39]"
       ],
-      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
+      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery. Art. 11(8)(a) excludes academic RPD/RPR; this matches the existing normal-pay injury calculation. The distinct service-cause and serious illness clauses restore whole pay."
     }
   ]
 }

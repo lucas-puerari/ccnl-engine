@@ -36,6 +36,36 @@
       "sha256": "b1d1cf50c4535852f8b202061679d00e8283129935349e395c00dae06210c077",
       "version": "School 2002-2005 signed agreement and annexed instruments",
       "signed_on": "2003-07-24"
+    },
+    {
+      "url": "https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%203224%20del%2030-08-2018.pdf",
+      "sha256": "2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1",
+      "version": "INPS messaggio n. 3224 del 30 agosto 2018",
+      "signed_on": "2018-08-30"
+    },
+    {
+      "url": "https://www.snals.it/notizie/25-07-2008-n-sequenze-contrattuali",
+      "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
+      "version": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
+      "signed_on": "2008-07-25"
+    },
+    {
+      "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2022/SCUOLA-IVC-2022.pdf",
+      "sha256": "d63a1f1aa6dc525e529f803edeba6dae8106687b5c332791f382235370da4fd8",
+      "version": "RGS, IVC 2022 Comparto Scuola",
+      "signed_on": "2023-01-13"
+    },
+    {
+      "url": "https://www.tecnicadellascuola.it/wp-content/uploads/2023/01/Ministero-Economia-e-Finanze-Tabella-emolumento-accessorio-una-tantum-2023-scuola.pdf",
+      "sha256": "3c5e45302b7f1943209eda6147873bd31281f59a8bab8fbf628e51132c4df180",
+      "version": "MEF, Emolumento accessorio una tantum 2023 - Scuola",
+      "signed_on": "2023-01-25"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+      "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa",
+      "version": "CCNI 31 agosto 1999, GU 212, S.O. 171",
+      "signed_on": "1999-08-31"
     }
   ],
   "institutes": [
@@ -97,7 +127,7 @@
     {
       "id": "allowance",
       "variant": "ata_cia_fixed_term_proration",
-      "clause": "Art. 82",
+      "clause": "Art. 82 cc. 5, 7-8 (annual and through-teaching appointments)",
       "text": 3,
       "page": 75,
       "quote": "detto compenso è liquidato al personale in ragione di 1/30 per ciascun giorno di",
@@ -207,7 +237,7 @@
     {
       "id": "ata_allowance",
       "variant": "functionaries_98",
-      "clause": "Art. 74",
+      "clause": "Art. 74 / 2022-24 Tabella A5",
       "text": 2,
       "page": 92,
       "quote": "98 Euro/mese per dodici",
@@ -218,7 +248,7 @@
     {
       "id": "ata_allowance",
       "variant": "school",
-      "clause": "Art. 73",
+      "clause": "Art. 73 / 2022-24 Tabella A5",
       "text": 2,
       "page": 91,
       "quote": "il compenso individuale accessorio per il personale ATA",
@@ -229,7 +259,7 @@
     {
       "id": "ata_allowance",
       "variant": "school_2024_area",
-      "clause": "Tabella E1.4",
+      "clause": "Tabella E1.4 / 2022-24 Tabella A5",
       "text": 2,
       "page": 255,
       "quote": "Funzionari                                            98,00",
@@ -317,7 +347,7 @@
     {
       "id": "base_salary",
       "variant": "school_2024",
-      "clause": "Art. 12",
+      "clause": "Art. 12 (historical gross schedule)",
       "text": 1,
       "page": 24,
       "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
@@ -350,7 +380,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2021",
-      "clause": "Tabella B1",
+      "clause": "Tabella B1 (historical gross schedule)",
       "text": 2,
       "page": 238,
       "quote": "Tabella B1 – SCUOLA",
@@ -361,7 +391,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2024",
-      "clause": "Tabella E1.5",
+      "clause": "Tabella E1.5 (historical gross schedule)",
       "text": 2,
       "page": 256,
       "quote": "16.427,76",
@@ -372,7 +402,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2024_increment",
-      "clause": "Tabella A1",
+      "clause": "Tabella A1 (historical gross schedule)",
       "text": 1,
       "page": 48,
       "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
@@ -977,7 +1007,7 @@
     {
       "id": "medical_leave",
       "variant": "ata_daily",
-      "clause": "Art. 69",
+      "clause": "Art. 69 and Art. 35 c. 1",
       "text": 2,
       "page": 87,
       "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
@@ -988,7 +1018,7 @@
     {
       "id": "medical_leave",
       "variant": "ata_hourly",
-      "clause": "Art. 69",
+      "clause": "Art. 69 and Art. 35 c. 1",
       "text": 2,
       "page": 87,
       "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio",
@@ -1021,7 +1051,7 @@
     {
       "id": "night_work",
       "variant": "school",
-      "clause": "Art. 80",
+      "clause": "Art. 80 (modeled rates from 2024)",
       "text": 2,
       "page": 96,
       "quote": "Le indennità di lavoro notturno e/o festivo",
@@ -1087,7 +1117,7 @@
     {
       "id": "overtime",
       "variant": "school_ata_area_rates",
-      "clause": "Tabella E1.7",
+      "clause": "Tabella E1.7 (modeled rates from 2024)",
       "text": 2,
       "page": 257,
       "quote": "OPERATORI/COLLABORATORI",
@@ -1109,7 +1139,7 @@
     {
       "id": "overtime",
       "variant": "school_teacher_activity_rates",
-      "clause": "Tabella E1.6",
+      "clause": "Tabella E1.6 (modeled rates from 2024)",
       "text": 2,
       "page": 257,
       "quote": "€ 55,00",
@@ -1120,7 +1150,7 @@
     {
       "id": "overtime",
       "variant": "teacher_excess_hours",
-      "clause": "Art. 45",
+      "clause": "Art. 45 (prior ordinary excess-hour terms retained by reference)",
       "text": 2,
       "page": 67,
       "quote": "Le attività aggiuntive e le ore eccedenti d’insegnamento restano disciplinate",
@@ -1307,7 +1337,7 @@
     {
       "id": "parental_leave",
       "variant": "first_thirty",
-      "clause": "Art. 34",
+      "clause": "Art. 34 cc. 1, 3 (hourly use follows D.Lgs. 151/2001)",
       "text": 2,
       "page": 55,
       "quote": "sono retribuiti per intero, con esclusione dei compensi per lavoro straordinario",
@@ -1461,7 +1491,7 @@
     {
       "id": "role_allowance",
       "variant": "dsga_fixed",
-      "clause": "Art. 56",
+      "clause": "Art. 56 / 2022-24 Tabella A4",
       "text": 2,
       "page": 75,
       "quote": "pari ad Euro\n   2.764,20 annui lordi",
@@ -1593,7 +1623,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_long",
-      "clause": "Art. 35",
+      "clause": "Art. 35 cc. 3-4, 11",
       "text": 2,
       "page": 56,
       "quote": "per intero nel primo mese di\n   assenza, nella misura del 50% nel secondo e terzo mese",
@@ -1604,7 +1634,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_short",
-      "clause": "Art. 35",
+      "clause": "Art. 35 cc. 6, 11",
       "text": 2,
       "page": 56,
       "quote": "30\n   giorni annuali per ciascun anno scolastico, retribuiti al 50%",
@@ -1670,7 +1700,7 @@
     {
       "id": "sickness",
       "variant": "service_cause",
-      "clause": "Art. 20",
+      "clause": "Art. 20 cc. 2-3",
       "text": 3,
       "page": 32,
       "quote": "al lavoratore spetta l'intera retribuzione per tutto il\nperiodo",
@@ -1703,10 +1733,10 @@
     {
       "id": "suspension_allowance",
       "variant": "criminal_case",
-      "clause": "Art. 27",
+      "clause": "Art. 27 c. 7 (scope: Art. 22 c. 1)",
       "text": 2,
       "page": 42,
-      "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti",
+      "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti.",
       "requirement_ids": [
         "suspension_allowance_criminal_case"
       ]
@@ -1780,7 +1810,7 @@
     {
       "id": "termination_tfr",
       "variant": "school_2024",
-      "clause": "Art. 12",
+      "clause": "Art. 12 (historical gross schedule)",
       "text": 1,
       "page": 24,
       "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi",
@@ -2066,7 +2096,7 @@
     {
       "id": "thirteenth_month",
       "variant": "disciplinary_exit",
-      "clause": "Art. 80(5)",
+      "clause": "Art. 80 c. 5",
       "text": 3,
       "page": 74,
       "quote": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
@@ -2091,7 +2121,7 @@
       "clause": "March 2001 Espero agreement Art. 11(2)",
       "text": 5,
       "page": 481,
-      "quote": "Eventuali voci ulteriori, utili al fine del trattamento di fine rapporto, saranno definite tra le parti,",
+      "quote": "posizione stipendiale, indennità integrativa speciale e tredicesima mensilità",
       "requirement_ids": [
         "pension_fund_espero_base_per_component"
       ]
@@ -2149,6 +2179,72 @@
       "quote": "una quota di iscrizione al fondo nella misura prevista dal Consiglio di Amministrazione.",
       "requirement_ids": [
         "pension_fund_espero_joining_fee"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "separate_perequativo",
+      "clause": "§3",
+      "text": 6,
+      "page": 2,
+      "quote": "non concorre alla determinazione della prestazione, né ai fini del TFS (Indennità di buonuscita e Indennità premio di servizio) né ai fini del TFR",
+      "requirement_ids": [
+        "termination_tfr_separate_perequativo"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata_legacy_award",
+      "clause": "Art. 2 cc. 2-4",
+      "text": 7,
+      "page": null,
+      "quote": "da corrispondere in tredici mensilità",
+      "requirement_ids": [
+        "position_allowance_ata_annual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ivc_2022_2023",
+      "clause": "RGS school IVC table (Art. 12 c. 1)",
+      "text": 8,
+      "page": 1,
+      "quote": "IVC mensile (in euro)",
+      "requirement_ids": [
+        "base_salary_school_ivc_2022_2023"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_supplement_2023",
+      "clause": "MEF school supplement (L. 197/2022 art. 1 c. 330)",
+      "text": 9,
+      "page": 1,
+      "quote": "UNA TANTUM MENSILE",
+      "requirement_ids": [
+        "base_salary_school_supplement_2023"
+      ]
+    },
+    {
+      "id": "bonus_lump_sum",
+      "variant": "school_2022_23_service",
+      "clause": "Art. 75 cc. 1-3",
+      "text": 2,
+      "page": 92,
+      "quote": "di Euro 63,84 per i docenti e di Euro 44,11 per il personale ATA.",
+      "requirement_ids": [
+        "bonus_lump_sum_school_2022_23_service"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_rpd_calendar_quota",
+      "clause": "Art. 25 c. 5, referred to by CCNL 2003 Art. 81 c. 3",
+      "text": 10,
+      "page": 24,
+      "quote": "in ragione di 1/30 per ciascun giorno di servizio prestato o situazioni di stato assimilate al servizio.",
+      "requirement_ids": [
+        "fixed_allowance_school_rpd"
       ]
     }
   ],

@@ -66,7 +66,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements[hired3-5-26]"
       ],
-      "remediation": "2024 Art. 95(3-5), p. 113: first-three-year five-day 26/12; six-day 30/12."
+      "remediation": "2024 Art. 95(3-5), p. 113: first-three-year five-day 26/12; six-day 30/12. The five-day schedule is modelled separately from the six-day schedule."
     },
     {
       "id": "annual_leave_no_cashout",
@@ -126,11 +126,11 @@
         "section": "Art. 95 c. 11"
       },
       "discriminant": "recall_expenses",
-      "rule": "spese documentate per il viaggio di rientro in sede",
+      "rule": "nonché all’indennità di missione per la durata del medesimo viaggio",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Physical p. 114: sequence Art. 2 imports holiday recall protection, including reimbursement of documented travel and interrupted holiday costs. Do not infer a daily mission allowance or model the reimbursement as leave cashout."
+      "remediation": "CCNL 18.1.2024 art. 95(11), PDF p. 114: documented return and resumption travel and unused holiday costs are reimbursable, and the clause also names a mission allowance for the travel time. The text gives no rate. Law 266/2005 art. 1(213) suppresses analogous public-sector travel allowances. Do not infer a rate or convert the claim into leave cashout; only an applicable employer-confirmed allowance can be stated separately via TravelAllowanceEvent."
     },
     {
       "id": "annual_leave_sickness_accrual",
@@ -198,7 +198,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2026-2750.00-550.00]"
       ],
-      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6. Sequence art. 1(3) starts the profile on 25 February, before the 1 March uprating."
     },
     {
       "id": "base_salary_12_a_17_2026_02_25",
@@ -973,9 +973,10 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[universita-tecnologi-aran-TECNOLOGO]"
       ],
-      "remediation": "2024 Art. 101(1-2), p. 119: 18-hour cap, hourly leave does not change sequence salary."
+      "remediation": "2024 Art. 101(1-2), p. 119: 18-hour cap, hourly leave does not change sequence salary. The bank follows part-time hours (c. 7). The sequence covers permanent technologists only."
     },
     {
       "id": "medical_visit_leave_hourly_day_conversion",
@@ -1753,9 +1754,10 @@
       "calculation": "suspension_pay",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[universita-tecnologi-aran-TECNOLOGO-2186.34]",
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_half_of_sequence_table_during_criminal_case"
       ],
-      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile."
+      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile. The position step is inside the tabellare: at thirty years half of EUR 4,252.68 is EUR 2,126.34."
     },
     {
       "id": "suspension_pay_custody",
@@ -2055,9 +2057,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_no_signed_forfeiture_for_research_and_technologists[universita-tecnologi-aran-TECNOLOGO-805.45]",
         "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_thirteenth_is_the_technologist_tabular_month"
       ],
-      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters."
+      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters. Ratei stay due on a disciplinary dismissal: the sequence refers to no rule that takes them away (declared reading)."
     },
     {
       "id": "union_dues_delegated",

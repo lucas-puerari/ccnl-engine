@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 144 su 149 |
+| **Clausole con risposta** | 145 su 150 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -192,7 +192,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 23 clausole, 16 calcolate"
+??? note "Indennità, trasferte e rimborsi: 24 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Art. 9 cc. 2-4 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
@@ -207,6 +207,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità fissa contrattuale | Art. 14; Tabella C6 | calcolata |
     | Indennità fissa contrattuale | Art. 44, comma 3 | calcolata |
     | Indennità fissa contrattuale | Art. 44, commi 1-2 | calcolata |
+    | Indennità fissa contrattuale | Art. 5, comma 1 | calcolata |
     | Indennità fissa contrattuale | Art. 69-71 | non cambia la busta paga |
     | Indennità fissa contrattuale | Art. 6; Tabella C | non cambia la busta paga |
     | Indennità fissa contrattuale | Tabella C5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |

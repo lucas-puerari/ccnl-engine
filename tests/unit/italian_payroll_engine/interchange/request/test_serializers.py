@@ -148,6 +148,7 @@ from italian_payroll_engine.leave.study.models import StudyPermitKind
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
+    PaidAbsenceCashShares,
     PensionFundEnrolment,
 )
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
@@ -440,7 +441,15 @@ def _employment(contract: Contract) -> Employment:
         contribution_history=ContributionHistory(date(2001, 9, 1)),
         impatriati=ImpatriatiRegime(date(2024, 3, 1), minor_child=True),
         sector=next(iter(EmploymentSector)),
-        pension_fund=PensionFundEnrolment("cometa", Decimal("0.012"), True),
+        pension_fund=PensionFundEnrolment(
+            "cometa",
+            Decimal("0.012"),
+            True,
+            paid_absence_cash_shares=PaidAbsenceCashShares(
+                employer=Decimal("12.34"),
+                employee=Decimal("23.45"),
+            ),
+        ),
         tfr_fund=TfrFundBalance(2025, Decimal("8000.00")),
         tfr_treasury_fund=True,
         individual_elements=(

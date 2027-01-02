@@ -234,6 +234,8 @@ class Allowance(BaseModel):
     absorbed_by_absorbable_only: bool = False
     absorbed_share: Decimal | None = Field(default=None, gt=0, lt=1)
     absorbing_codes: tuple[str, ...] = ()
+    calendar_thirtieths: bool = False
+    payment_notices_by_role: dict[str, str] = Field(default_factory=dict)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

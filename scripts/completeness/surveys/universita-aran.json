@@ -61,7 +61,7 @@
       "clause": "Art. 95 c. 11",
       "text": 0,
       "page": 114,
-      "quote": "il dipendente ha diritto al rimborso delle\n   spese documentate per il viaggio di rientro in sede",
+      "quote": "nonché all’indennità di missione per la durata del medesimo viaggio",
       "requirement_ids": [
         "annual_leave_recall_expenses"
       ]
@@ -69,7 +69,7 @@
     {
       "id": "fixed_allowance",
       "variant": "decentralised_monthly",
-      "clause": "Art. 120 c. 5",
+      "clause": "Art. 120(5), art. 87(3); 28 March 2006 art. 10(E)",
       "text": 0,
       "page": 143,
       "quote": "Restano confermati i valori della indennità di cui all’art. 41, comma 4 del CCNL",
@@ -124,7 +124,7 @@
     {
       "id": "annual_leave",
       "variant": "new_hire_five_days",
-      "clause": "Art. 95 cc. 3-5",
+      "clause": "Art. 95 cc. 2–5",
       "text": 0,
       "page": 113,
       "quote": "a 28 e 26, comprensivi delle due giornate",
@@ -333,7 +333,7 @@
     {
       "id": "disciplinary_deduction",
       "variant": "fines_and_suspension",
-      "clause": "Art. 24 c. 1 c, Art. 25 cc. 3-5",
+      "clause": "Art. 24(1)(c), art. 25(3–5); 2008 art. 25(1), art. 63(2); CEL sequence art. 2(3–4)",
       "text": 0,
       "page": 32,
       "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
@@ -916,7 +916,7 @@
     {
       "id": "seniority",
       "variant": "differential_collaboratori",
-      "clause": "Allegato G, art. 86",
+      "clause": "Allegato G, art. 86 (printed p. 221)",
       "text": 0,
       "page": 223,
       "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
@@ -927,7 +927,7 @@
     {
       "id": "seniority",
       "variant": "differential_ep",
-      "clause": "Allegato G, art. 86",
+      "clause": "Allegato G, art. 86 (printed p. 221)",
       "text": 0,
       "page": 223,
       "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
@@ -938,7 +938,7 @@
     {
       "id": "seniority",
       "variant": "differential_funzionari",
-      "clause": "Allegato G, art. 86",
+      "clause": "Allegato G, art. 86 (printed p. 221)",
       "text": 0,
       "page": 223,
       "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
@@ -949,7 +949,7 @@
     {
       "id": "seniority",
       "variant": "differential_operatori",
-      "clause": "Allegato G, art. 86",
+      "clause": "Allegato G, art. 86 (printed p. 221)",
       "text": 0,
       "page": 223,
       "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
@@ -1004,7 +1004,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term",
-      "clause": "Art. 105 c. 1 b",
+      "clause": "Art. 105 c. 1 b; CCNL 2008 art. 35 c. 15",
       "text": 0,
       "page": 125,
       "quote": "in misura proporzionalmente rapportata al periodo in cui è corrisposto il trattamento economico",
@@ -1015,7 +1015,7 @@
     {
       "id": "sickness",
       "variant": "full_reduced_bands",
-      "clause": "Art. 35 cc. 1, 8",
+      "clause": "Art. 35 cc. 1, 8, 15; art. 39 c. 2",
       "text": 3,
       "page": 28,
       "quote": "a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
@@ -1180,10 +1180,10 @@
     {
       "id": "thirteenth_month",
       "variant": "probation_termination",
-      "clause": "Art. 20 c. 9",
-      "text": 3,
-      "page": 17,
-      "quote": "compresi i\nratei della tredicesima mensilità;",
+      "clause": "Art. 94 c. 9",
+      "text": 0,
+      "page": 112,
+      "quote": "compresi i ratei della tredicesima mensilità",
       "requirement_ids": [
         "thirteenth_month_probation_termination"
       ]
@@ -1356,7 +1356,7 @@
     {
       "id": "workplace_injury",
       "variant": "full_pay",
-      "clause": "Art. 39 c. 1",
+      "clause": "Art. 39 c. 1; art. 35 c. 15; art. 31 c. 2",
       "text": 3,
       "page": 30,
       "quote": "In tali periodi al dipendente spetta l'intera retribuzione",
@@ -1499,7 +1499,7 @@
     {
       "id": "overtime",
       "variant": "december_2025_cutover",
-      "clause": "Art. 23 cc. 2-3 and Table B4",
+      "clause": "Art. 19(1), Art. 23 and B4; before cutover, 2008 art. 86(3) and 2025–27 art. 9(1)",
       "text": 1,
       "page": 33,
       "quote": "La misura oraria dei compensi per lavoro straordinario è quella indicata nella\n   Tabella B4.",
@@ -1521,7 +1521,7 @@
     {
       "id": "seniority",
       "variant": "university_differentials_table",
-      "clause": "Allegato G",
+      "clause": "Allegato G (printed p. 221), art. 86",
       "text": 0,
       "page": 223,
       "quote": "TABELLA DIFFERENZIALI STIPENDIALI UNIVERSITÀ",
@@ -1648,6 +1648,28 @@
       "quote": "la concessione di\n   benefici di natura assistenziale e sociale",
       "requirement_ids": [
         "welfare_university"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "text": 3,
+      "page": 65,
+      "clause": "Art. 93(1)(g), retaining D.Lgs.C.P.S. 263/1946 art. 7(3)",
+      "quote": "la normativa vigente sulla 13.ma mensilità",
+      "requirement_ids": [
+        "thirteenth_month_disciplinary_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "reduced_pay",
+      "text": 3,
+      "page": 65,
+      "clause": "Art. 93(1)(g), retaining D.Lgs.C.P.S. 263/1946 art. 7(3)",
+      "quote": "la normativa vigente sulla 13.ma mensilità",
+      "requirement_ids": [
+        "thirteenth_month_reduced_pay"
       ]
     }
   ],

@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 180 su 194 |
+| **Clausole con risposta** | 195 su 198 |
 
 [← Scheda del contratto](../istruzione-ricerca-aran.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 60 verified / 62 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 60 verified / 161 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -181,19 +181,19 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | Fondo Scuola Espero, Scheda I costi, 17 December 2026 | altro | — | [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) |
 
 ??? note "Note di copertura"
-    Platea ~1,2M: ~800k docenti (infanzia, primaria, secondaria I e II), ~230k ATA scuola, ~130k personale università e ricerca, ~80k AFAM (quifinanza.it).
+    Workforce counts are not used in payroll. Published press estimates are descriptive only; no headcount is inferred for an employer or this school section.
     
     RPD (Retribuzione Professionale Docenti, art. 83 CCNL 2007; Tabella A3): the same for every order of school, by service seniority (0-14, 15-27, 28 and over years), on 12 monthly payments: 205.10 / 252.10 / 320.30 from 1 January 2025, 210.40 / 258.70 / 328.60 from 1 January 2027; the worker's recognised seniority (Employment.seniority) chooses the band.
     
-    Layer 2 implemented. Part-time: engine scales by part_time_pct. Fixed-term: PA is excluded from NASpI addizionale (lavoratori delle pubbliche amministrazioni in statutory exclusion list per INPS guidance); fixed_term_additional_rate=0.000 in tax file. Apprenticeship: no ARAN CCNL defines percentage or under-classification tracks; narrow high-qualification form under D.Lgs. 81/2015 Art. 47 exists for research profiles but is not operationalized in any examined CCNL.
+    Part time uses the stated contractual ratio. L. 92/2012 art. 2 c. 29 excludes public-administration employees from NASpI addizionale. The high-qualification apprenticeship mentioned in D.Lgs. 81/2015 art. 47 is not modeled as a school wage track.
     
-    Personale università, ricerca e AFAM: non modellato separatamente (trattamento retributivo distinto con sezioni specifiche nel CCNL). SIMPLIFICATION: unico JSON copre principalmente la scuola.
+    This knowledge file implements the Scuola section. University, technologist, research and AFAM have their own agreement files.
     
-    Hourly divisor 156 = 36h/settimana × 52/12, the hourly rate of the ATA staff. The docenti (orario cattedra, 18 hours of teaching) need no INAIL daily base: the staff of the State schools takes no INAIL indemnity of temporary inability (gestione per conto dello Stato) and the school pays the whole pay of an injury (insured_absence.injury).
+    ATA: 156 is derived from 36 hours x 52 / 12 (2007 art. 51 c. 1). For teachers, retain 156 as the worker-favourable deduction reading, not a signed teacher divisor: D.Lgs. 297/1994 art. 595 fixes no numeric divisor. For hourly supplements requiring a derived base, the minimo_tabellare is a declared reading, not a verified ordinary rate (2007 art. 16 c. 4 only says retribuzione spettante). Scheduled school pay, not INAIL daily indemnity, covers eligible State-school injury.
     
-    PENSION FUND. Fondo Scuola Espero (1% + 1%); enrolment is a fact, the silenzio-assenso of the hires from 2019 is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual.
+    Espero enrollment must be stated; the engine does not infer silent assent or fixed-term enrollment eligibility. 1% + 1% is sourced to Art. 11(2) and the information sheet. The still wider TFR-based cash contribution and pre-2026 rate gap are declared; the TFR conferred stays a notional INPS accrual.
     
-    ASSICURAZIONE SOCIALE VITA. The employers of this CCNL are Amministrazioni dello Stato (the State schools; the forze di polizia), which INPS circ. 104/2014 leaves out of the Assicurazione Sociale Vita (ex ENPDEP): meta.public_life_insurance is false.
+    Declared scope: State-school employers modeled here are outside ex ENPDEP. The bundle cites INPS circ. 104/2014 for the classification; that primary circular was not independently read for this review.
     
     LEVELS. The Tabelle A1 and A2 of the CCNL 2022-2024 (from 1.1.2024) list 'Docente scuola dell'infanzia ed elementare' and 'Docente diplomato istituti sec. II grado' as two rows with the same amounts (22,420.48 a year in the first band): two levels with the same minimum, DOCENTE_INFANZIA_PRIMARIA and DOCENTE_DIPLOMATO_SECONDARIA, since only the first owes the ENAM.
     
@@ -203,11 +203,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     FASCE STIPENDIALI: the six fasce of anzianità di servizio (0-8, 9-14, 15-20, 21-27, 28-34, da 35) are paid as five seniority steps after 9, 15, 21, 28 and 35 years, each the difference between the monthly tabellari of two fasce (CCNL 2019-2021 Tabelle C1 and E1.5, 2022-2024 and 2025-2027 Tabella A2). The seniority is the anzianità di servizio recognised for the fasce (ricostruzione di carriera), which the caller states; the engine does not reconstruct it. The scuola media and the laureato di II grado have the same first fascia and differ above it: two levels, DOCENTE_SECONDARIA and DOCENTE_LAUREATO_SECONDARIA_II.
     
-    FROM 1.1.2022 TO 31.1.2023: the tabellare dal 1.1.2021 of Tabella C1 of the CCNL 2019-2021 (column 1) and, apart, the elemento perequativo by fascia (column 2, 12 instalments assumed), conglobated in the tabellare from 1.2.2023.
+    FROM 1.1.2022 TO 31.1.2023: the tabellare dal 1.1.2021 of Tabella C1 of the CCNL 2019-2021 (column 1) and, apart, the elemento perequativo by fascia (column 2, 12 instalments assumed), conglobated in the tabellare from 1.2.2023. Exclude separate EP from TFS and TFR (INPS 3224 §3); apply the published MEF/RGS anticipation bands separately for 2022 and 2023 and the distinct statutory 2023 supplement.
     
     SALARY TABLES: monthly tabellare = annual tabellare of the fascia 0-8 over 12 (the tables are 'per 12 mensilità cui aggiungere la 13^ mensilità'). 1.2.2023-31.12.2023: CCNL 2019-2021 Tabelle C1 and E1.5; 2024: CCNL 2022-2024 Tabella A2; 2025, 2026, 2027: CCNL 2025-2027 Tabella A2.
     
-    CNEL S305 da kitech.it per comparto Istruzione e Ricerca personale docente. Confermato coerente con S325 (area dirigenza IR).
+    S305 is the declared agreement identifier for the Comparto Istruzione e Ricerca. This is classification metadata, not a payroll entitlement or an independent confirmation of S325.
     
 
 ## Prove { #prove }
