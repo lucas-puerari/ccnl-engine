@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 10 |
+| **Clausole con risposta** | 12 su 14 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -55,9 +55,11 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
-22 giorni di ferie all'anno, a tempo pieno.
+21,62 giorni di ferie all'anno, a tempo pieno.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+- Con la settimana di 6 giorni: 25,95 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -86,6 +88,14 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Apprendistato | Art. 58 | calcolata |
     | Apprendistato | Art. 58 (PDF p. 113) | calcolata |
+
+??? note "Ferie, permessi e congedi: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Ferie | Art. 29 (PDF p. 70) | calcolata |
+    | Ferie | Art. 30 (PDF p. 71) | calcolata |
+    | Permessi retribuiti | Art. 22 (PDF p. 62) | calcolata |
+    | Permessi retribuiti | Art. 28 (PDF p. 69) | calcolata |
 
 ??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

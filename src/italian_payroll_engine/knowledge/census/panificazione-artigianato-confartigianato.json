@@ -18,6 +18,44 @@
       "remediation": "Read Art. 31 independently before posting the derived missed-hours rule; Part II is inapplicable. The B4 hand sum is EUR 1,589.36 times 8 over 173 = EUR 73.50, versus EUR 61.13 at 1/26."
     },
     {
+      "id": "annual_leave_accrual_by_month",
+      "institute": "annual_leave",
+      "variant": "accrual_by_month",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 30 (PDF p. 71)"
+      },
+      "discriminant": "accrual_by_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[sixteen-days]"
+      ],
+      "remediation": "A fraction of 15 days counts for ferie and days of rest; art. 22 (p. 62) asks more than 15 for the 16 hours."
+    },
+    {
+      "id": "annual_leave_hours_173",
+      "institute": "annual_leave",
+      "variant": "hours_173",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 29 (PDF p. 70)"
+      },
+      "discriminant": "hours_173",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_leave_left_at_the_end[six-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[operaio]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[six-days]"
+      ],
+      "remediation": "DECLARED READING: 173 hours are 21.625 days of 8 hours or 25.95 of 6 h 40. The 30 days of the apprentices up to 16 years of age have no input."
+    },
+    {
       "id": "apprenticeship_bakery_percentages",
       "institute": "apprenticeship",
       "variant": "bakery_percentages",
@@ -55,6 +93,44 @@
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_confirmed_apprentice_net_cap"
       ],
       "remediation": "The rule carries no reading status: another model still has to read Art. 58."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 28 (PDF p. 69)"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.leave_rules.permits[1]",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_january",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[operaio]"
+      ],
+      "remediation": "Four days a year: 32 hours on five days, 26.67 on six. To be taken by 31 December, not carried over (p. 70): what is left at the year end is not paid."
+    },
+    {
+      "id": "paid_leave_permits_16h",
+      "institute": "paid_leave",
+      "variant": "permits_16h",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 22 (PDF p. 62)"
+      },
+      "discriminant": "permits_16h",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.leave_rules.permits[0]",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_leave_left_at_the_end[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_permits_of_the_year_before_are_paid_in_january",
+        "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[operaio]"
+      ],
+      "remediation": "The hours not taken are paid by 31 January of the next year."
     },
     {
       "id": "sickness_certified_disability",

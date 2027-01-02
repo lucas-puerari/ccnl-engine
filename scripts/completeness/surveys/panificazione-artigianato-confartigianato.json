@@ -26,6 +26,28 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "accrual_by_month",
+      "clause": "Art. 30",
+      "text": 1,
+      "page": 71,
+      "quote": "pari o superiori a 15 giorni, daranno luogo alla matura-\nzione di 1/12",
+      "requirement_ids": [
+        "annual_leave_accrual_by_month"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "hours_173",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 70,
+      "quote": "pari a 173 ore a far data dal 1° luglio 1993, e per il settore della pani-\nficazione a far data dal 1° gennaio 1995",
+      "requirement_ids": [
+        "annual_leave_hours_173"
+      ]
+    },
+    {
       "id": "apprenticeship",
       "variant": "bakery_percentages",
       "clause": "Art. 58",
@@ -44,6 +66,28 @@
       "quote": "regola si applica al lavoratore ex apprendista che continui a godere del più favorevole",
       "requirement_ids": [
         "apprenticeship_confirmed_net_cap"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 28",
+      "text": 1,
+      "page": 69,
+      "quote": "altrettanti permessi giornalieri retribuiti",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "permits_16h",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 62,
+      "quote": "avrà diritto a permessi retribuiti pari a 16 ore per anno solare",
+      "requirement_ids": [
+        "paid_leave_permits_16h"
       ]
     },
     {
