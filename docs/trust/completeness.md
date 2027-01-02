@@ -18,7 +18,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 111/112 | 1 requisiti, 3 esame, 1 periodo | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 114/115 | 1 requisiti, 3 esame, 1 periodo | 0 | 3 |
 | [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 145/150 | 5 requisiti, 19 esame | 0 | 3 |
 | [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 197/198 | 1 requisiti, 5 esame, 1 periodo | 0 | 3 |
 | [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 150/151 | 1 requisiti, 2 esame | 0 | 3 |

@@ -1032,6 +1032,58 @@
       "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
     },
     {
+      "id": "pension_fund_espero_member_election",
+      "institute": "pension_fund",
+      "variant": "espero_member_election",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 14(3) (PDF p. 9)"
+      },
+      "discriminant": "espero_member_election",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].cash_suspension",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[member-election]"
+      ],
+      "remediation": "Use the confirmed collection status; an effective election pauses both shares without moving TFR. Restore the elected rate when collections resume."
+    },
+    {
+      "id": "pension_fund_espero_paid_absence_carry",
+      "institute": "pension_fund",
+      "variant": "espero_paid_absence_carry",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 11(3) (PDF p. 7)"
+      },
+      "discriminant": "espero_paid_absence_carry",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].paid_absence_carry",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[illness-carried]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[illness-same-pay]"
+      ],
+      "remediation": "Enter the two regular shares of the month before the paid sickness, injury or maternity (PensionFundEnrolment.paid_absence_cash_shares). Without them the shares stay on the full named pay of the month, which is the same amount unless the pay changed since the month before."
+    },
+    {
+      "id": "pension_fund_espero_unpaid_suspension",
+      "institute": "pension_fund",
+      "variant": "espero_unpaid_suspension",
+      "source": {
+        "document_id": "espero-founding-agreement-2001",
+        "section": "Art. 13(3) (PDF p. 8)"
+      },
+      "discriminant": "espero_unpaid_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].cash_suspension",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_shares_in_illness_and_while_suspended[unpaid-suspension]"
+      ],
+      "remediation": "Keep membership and report the unpaid dates plus effective cash suspension; residual earnings do not restart either share."
+    },
+    {
       "id": "personal_allowance_former_ep2_13_months",
       "institute": "personal_allowance",
       "variant": "former_ep2_13_months",

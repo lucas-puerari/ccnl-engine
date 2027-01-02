@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 111 su 112 |
+| **Clausole con risposta** | 114 su 115 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -196,9 +196,12 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Part-time | Art. 42 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 2 clausole, 2 calcolate"
+??? note "Fondi, previdenza e welfare: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Fondo pensione | Art. 11(3) (PDF p. 7) | calcolata |
+    | Fondo pensione | Art. 13(3) (PDF p. 8) | calcolata |
+    | Fondo pensione | Art. 14(3) (PDF p. 9) | calcolata |
     | Fondo pensione | Spese di adesione [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) | calcolata |
     | Fondo pensione | nel testo | calcolata |
 

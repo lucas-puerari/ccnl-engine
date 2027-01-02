@@ -4599,6 +4599,52 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "paid_absence_carry": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "espero-founding-agreement-2001",
+              "title": "Accordo istitutivo Fondo Scuola Espero, 14 marzo 2001",
+              "kind": "altro",
+              "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+              "published_on": "2001-03-14",
+              "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0"
+            },
+            "page": "7",
+            "section": "Art. 11(3)",
+            "quote": "in tali casi la contribuzione sarà pari a quella versata al fondo nell’ultimo mese solare precedente gli eventi citati."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:30:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "For qualifying paid sickness, injury and paid maternity, carry the employer-confirmed ordinary employee and employer cash shares from the calendar month before the absence began. Exclude fees and unrelated compulsory contributions. Do not recalculate with current gross or change the notional TFR destination; borderline and split periods use confirmed fund treatment. AFAM takes the contributions of this agreement: CCNL 16 February 2005 art. 60, PDF p. 51; the fund sheet of 28 October 2026, p. 1, names the AFAM employees."
+        },
+        "cash_suspension": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "espero-founding-agreement-2001",
+              "title": "Accordo istitutivo Fondo Scuola Espero, 14 marzo 2001",
+              "kind": "altro",
+              "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+              "published_on": "2001-03-14",
+              "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0"
+            },
+            "page": "8-9",
+            "section": "Arts. 13(3), 14(3)",
+            "quote": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:30:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Stop both voluntary cash shares without ending membership for a confirmed effective election or an unpaid suspension under Art. 13(3). Statute Art. 8(7), physical p. 6, preserves the TFR destination and allows resumption. The caller supplies the effective collection status and the unpaid dates where applicable; no filing deadline or split period is inferred. AFAM takes the contributions of this agreement: CCNL 16 February 2005 art. 60, PDF p. 51; the fund sheet of 28 October 2026, p. 1, names the AFAM employees."
         }
       }
     ],
@@ -6475,7 +6521,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "cab151966203c8af22956ea2908095f2fe5dc8e7b908c0e11f95874aab870079",
+    "source_hash": "8003d7d52f12f1670493fbedd9c66e3230d0358b76b82dc923320a12374a3638",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
