@@ -111,11 +111,23 @@ def test_a_strike_leaves_the_comparto_allowance(
     assert _off(hours, days, "strike") == Decimal(off)
 
 
-@pytest.mark.parametrize("code", ["differenziale", "ria", "posizione_eq"])
-def test_a_short_strike_takes_off_the_individual_pay_too(code: str) -> None:
-    """Art. 83 c. 1, on letter c): (2,019.63 + 100.00) / 156 x 2 = 27.17."""
+@pytest.mark.parametrize(
+    ("code", "off"),
+    [
+        ("differenziale", "27.17"),
+        ("ria", "27.17"),
+        ("posizione_eq", "27.17"),
+        ("assegno_personale_continuativo", "27.17"),
+        ("tempo_potenziato_ridotto", "25.89"),
+    ],
+)
+def test_a_short_strike_takes_off_the_individual_pay_too(code: str, off: str) -> None:
+    """Art. 83 c. 1, on letter c): (2,019.63 + 100.00) / 156 x 2 = 27.17.
+
+    Pay the letter does not name stays: 2,019.63 / 156 x 2 = 25.89.
+    """
     element = IndividualElement(code, Decimal(100))
-    assert _off("2", None, "strike", (element,)) == Decimal("27.17")
+    assert _off("2", None, "strike", (element,)) == Decimal(off)
 
 
 @pytest.mark.parametrize(

@@ -2218,13 +2218,11 @@
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[differenziale]",
-        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[posizione_eq]",
-        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[ria]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
       ],
-      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103): the hour holds every individual element, as letter c) of Art. 74(2)."
+      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103): the hour holds the elements of letter c) of Art. 74(2), p. 95, by code."
     },
     {
       "id": "sunday_holiday_midweek_shift",

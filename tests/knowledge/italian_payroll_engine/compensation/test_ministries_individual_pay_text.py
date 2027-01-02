@@ -178,9 +178,23 @@ def test_overtime_hour_takes_the_differentials_alone(code: str, amount: str) -> 
     assert item.amount == Decimal(amount)
 
 
-@pytest.mark.parametrize("code", ["differenziale_stipendiale", "ria"])
-def test_short_strike_takes_off_the_individual_pay(code: str) -> None:
-    """c84769 art. 81(1), p. 93: two hours, 1,934.56 / 156 x 2 = 24.80."""
+@pytest.mark.parametrize(
+    ("code", "amount"),
+    [
+        pytest.param("differenziale_stipendiale", "24.80", id="differential"),
+        pytest.param("ria", "24.80", id="ria"),
+        pytest.param("assegno_personale", "24.80", id="personal-allowance"),
+        pytest.param("indennita_posizione_organizzativa", "23.52", id="position"),
+        pytest.param("indennita_specifiche_responsabilita", "23.52", id="duty"),
+    ],
+)
+def test_short_strike_takes_off_the_individual_pay(code: str, amount: str) -> None:
+    """c84769 art. 81(1), p. 93, on letter b) of c209278 art. 29(2), p. 46.
+
+    The letter holds the RIA and the personal allowances: two hours are
+    1,934.56 / 156 x 2 = 24.80. Position and responsibility pay are not in it:
+    1,834.56 / 156 x 2 = 23.52.
+    """
     strike = AbsenceEvent(
         _DAY,
         Decimal(2),
@@ -194,7 +208,7 @@ def test_short_strike_takes_off_the_individual_pay(code: str) -> None:
         level_code="ASSISTENTI",
         individual_elements=_element(code, "100.00"),
     )
-    assert _of_kind(result, "absence_deduction") == Decimal("24.80")
+    assert _of_kind(result, "absence_deduction") == Decimal(amount)
 
 
 def test_fine_cap_counts_the_differential() -> None:

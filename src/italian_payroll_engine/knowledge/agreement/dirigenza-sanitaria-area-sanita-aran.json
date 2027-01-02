@@ -216,7 +216,7 @@
           "verification_status": "unverified",
           "effective_from": "2024-01-24"
         },
-        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 5). Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5, which the clause leaves untouched."
+        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 5). Parental leave is left out, as the clause leaves the law untouched: D.Lgs. 151/2001 art. 34 c. 5 (Normattiva, sha256 a1dae15540fdfb4afc6bc417ca4034154cd251cde1afa651ad4869abff296fd1, read on 2 January 2027): 'I periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi, tredicesima mensilità o gratifica natalizia, ad eccezione degli emolumenti accessori connessi all'effettiva presenza in servizio'."
       }
     },
     "accrual_rule": {
@@ -4157,7 +4157,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "b9e8b352b9dd561aac386f22414605f9e6d4f2c6c8782df527192b45bf88dee1",
+    "source_hash": "70bd991dbe41e588e47fc9e8d45316d635e5f8997f00f7d0b3a6c93328051656",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

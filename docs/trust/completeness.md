@@ -37,7 +37,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [logistica-trasporto-confetra-viaggiante](../contracts/register/logistica-trasporto-confetra-viaggiante.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [metalmeccanico-artigianato](../contracts/register/metalmeccanico-artigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
 | [metalmeccanico-confapi](../contracts/register/metalmeccanico-confapi.md#prove) | ai_verified | 185/185 | 0 | 0 | 4 |
-| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 161/170 | 9 requisiti, 9 esame | 0 | 3 |
+| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 161/170 | 9 requisiti, 9 esame, 1 errori | 0 | 3 |
 | [cooperative-sociali](../contracts/register/cooperative-sociali.md#prove) | ai_verified | 117/117 | 0 | 0 | 3 |
 | [multiservizi-anip](../contracts/register/multiservizi-anip.md#prove) | draft | 78/81 | 3 requisiti, 3 esame | 2 | 3 |
 | [multiservizi-cooperative-confapi](../contracts/register/multiservizi-cooperative-confapi.md#prove) | ai_verified | 78/78 | 0 | 0 | 4 |
@@ -48,14 +48,14 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 65/330 | 265 requisiti, 262 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |
-| [funzioni-centrali-aran](../contracts/register/funzioni-centrali-aran.md#prove) | draft | 150/170 | 20 requisiti, 21 esame | 0 | 3 |
+| [funzioni-centrali-aran](../contracts/register/funzioni-centrali-aran.md#prove) | draft | 150/170 | 20 requisiti, 21 esame, 1 errori | 0 | 3 |
 | [edilizia-artigianato-cna](../contracts/register/edilizia-artigianato-cna.md#prove) | ai_verified | 208/208 | 0 | 0 | 3 |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#prove) | ai_verified | 155/155 | 0 | 0 | 3 |
 | [tessile-smi](../contracts/register/tessile-smi.md#prove) | ai_verified | 232/232 | 0 | 0 | 3 |
 | [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 214/214 | 0 | 1 | 3 |
 | [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 6/14 | 8 requisiti, 9 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
-| [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 62/70 | 8 requisiti, 13 esame, 1 funzioni | 0 | 3 |
+| [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 62/70 | 8 requisiti, 13 esame, 1 errori, 1 funzioni | 0 | 3 |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/register/dirigenza-sanitaria-area-sanita-aran.md#prove) | draft | 91/101 | 10 requisiti, 12 esame | 0 | 3 |
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 105/117 | 12 requisiti, 14 esame | 0 | 3 |
 | [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 22/174 | 152 requisiti, 148 esame | 0 | 3 |

@@ -245,7 +245,7 @@
           "verification_status": "unverified",
           "effective_from": "2018-02-13"
         },
-        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 6). Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5, which the clause leaves untouched. The joint declaration 2 of the CCNL of 6 August 2026 (PDF p. 37) says the same."
+        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 6). Parental leave is left out, as the clause leaves the law untouched: D.Lgs. 151/2001 art. 34 c. 5 (Normattiva, sha256 a1dae15540fdfb4afc6bc417ca4034154cd251cde1afa651ad4869abff296fd1, read on 2 January 2027): 'I periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi, tredicesima mensilità o gratifica natalizia, ad eccezione degli emolumenti accessori connessi all'effettiva presenza in servizio'. The joint declaration 2 of the CCNL of 6 August 2026 (PDF p. 37) says the same."
       }
     },
     "accrual_rule": {
@@ -13510,7 +13510,7 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension; a short strike takes off every element. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension. A short strike also takes off ria and assegno_personale (a continuing personal allowance that is not absorbed), not position or responsibility pay. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
       }
     ]
   },
@@ -13520,7 +13520,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "c2bbd61830b49373f0904740d4c9412d100742be2ec7dd75430328dd6e8203c9",
+    "source_hash": "140dffbf7f177c80d5d066a5f2e208d46c933699a2fbea8d6aa2a80d769168ff",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -14809,7 +14809,12 @@
         {
           "reason": "strike",
           "hourly_base": true,
-          "individual_pay": true,
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022",
+            "ria",
+            "assegno_personale"
+          ],
           "provenance": {
             "status": "derived",
             "location": {

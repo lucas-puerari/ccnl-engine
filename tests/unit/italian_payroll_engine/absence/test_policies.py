@@ -408,7 +408,7 @@ def _personal(code: str) -> Allowance:
     )
 
 
-def _with_codes(*, individual_pay: bool) -> CCNL:
+def _with_codes(strike_codes: tuple[str, ...] | None) -> CCNL:
     """Limit the hourly base to the element ``kept``, and strike on that base.
 
     Returns:
@@ -420,7 +420,7 @@ def _with_codes(*, individual_pay: bool) -> CCNL:
     strike = AbsenceReason(
         reason="strike",
         hourly_base=True,
-        individual_pay=individual_pay,
+        individual_codes=strike_codes,
         provenance=source,
     )
     elements = IndividualElementsRule(
@@ -444,16 +444,17 @@ def _with_codes(*, individual_pay: bool) -> CCNL:
 
 
 @pytest.mark.parametrize(
-    ("individual_pay", "held", "amount"),
+    ("codes", "held", "amount"),
     [
-        (True, {"kept": 26, "ria": 52}, "63"),
-        (False, {"kept": 26, "ria": 52}, "61"),
-        (True, {}, "60"),
+        (("kept", "ria"), {"kept": 26, "ria": 52, "duty": 78}, "63"),
+        (None, {"kept": 26, "ria": 52, "duty": 78}, "61"),
+        ((), {"kept": 26, "ria": 52, "duty": 78}, "60"),
+        (("kept", "ria"), {}, "60"),
     ],
-    ids=["every-element", "the-codes-of-the-base", "no-element"],
+    ids=["the-codes-of-the-strike", "those-of-the-base", "none", "no-element"],
 )
-def test_a_strike_on_the_individual_pay_holds_every_element(
-    *, individual_pay: bool, held: dict[str, int], amount: str
+def test_a_strike_holds_the_elements_its_clause_names(
+    codes: tuple[str, ...] | None, held: dict[str, int], amount: str
 ) -> None:
     """(1560 + 26 + 52) / 26 is 63; the codes of the base alone give 61."""
     chain = replace(
@@ -464,7 +465,7 @@ def test_a_strike_on_the_individual_pay_holds_every_element(
             (_personal(code), Decimal(value)) for code, value in held.items()
         ),
     )
-    terms = _terms(_with_codes(individual_pay=individual_pay), chain=chain)
+    terms = _terms(_with_codes(codes), chain=chain)
 
     strike = resolve_absence(replace(_absence(1), reason="strike"), terms)
 

@@ -77,8 +77,8 @@ class AbsenceReason(BaseModel):
             leave. Stating its reason confirms eligibility and approval.
         hourly_base: Whether the days divide the pay of the hourly base,
             where the clause on the other absences names more elements.
-        individual_pay: Whether that pay holds every individual element of the
-            worker, whatever codes the hourly base is limited to.
+        individual_codes: Individual elements that pay holds, in place of the
+            general rule on them; ``None`` for the general rule.
         provenance: The clause.
     """
 
@@ -96,13 +96,13 @@ class AbsenceReason(BaseModel):
     longest_days: int | None = Field(default=None, ge=1)
     approved_leave_months: int | None = Field(default=None, ge=1)
     hourly_base: bool = False
-    individual_pay: bool = False
+    individual_codes: tuple[str, ...] | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _one_effect(self) -> Self:
-        if self.individual_pay and not self.hourly_base:
-            msg = "individual_pay needs hourly_base"
+        if self.individual_codes is not None and not self.hourly_base:
+            msg = "individual_codes needs hourly_base"
             raise ValueError(msg)
         if self.approved_leave_months is not None and not self.suspends_accrual:
             msg = "approved unpaid leave must suspend accrual"

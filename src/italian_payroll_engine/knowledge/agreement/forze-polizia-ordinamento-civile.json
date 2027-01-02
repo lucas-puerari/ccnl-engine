@@ -198,7 +198,7 @@
           "section": "Art. 7, comma 3",
           "quote": "il relativo rateo della gratificazione è ridotto nella stessa proporzione della riduzione di dette competenze"
         },
-        "transformation": "Reduce the rateo of a period of half pay as the pay: aspettativa for illness after twelve months and the assegno alimentare. Declared reading for the suspension: a period paid by the assegno is one of reduced pay, not one without pay. Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5."
+        "transformation": "Reduce the rateo of a period of half pay as the pay: aspettativa for illness after twelve months and the assegno alimentare. Declared reading for the suspension: a period paid by the assegno is one of reduced pay, not one without pay. Parental leave is left out: D.P.R. 57/2022 art. 26 c. 1, 'i periodi di congedo parentale [...] sono computati nell'anzianità di servizio, compresi gli effetti relativi alla maturazione del congedo ordinario e alla tredicesima mensilità', and D.Lgs. 151/2001 art. 34 c. 5 (Normattiva, sha256 a1dae15540fdfb4afc6bc417ca4034154cd251cde1afa651ad4869abff296fd1, read on 2 January 2027): 'I periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi, tredicesima mensilità o gratifica natalizia, ad eccezione degli emolumenti accessori connessi all'effettiva presenza in servizio'."
       }
     },
     "thirteenth_disciplinary_exit": {
@@ -23787,7 +23787,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "127103f910441493687acc927aba61cef1121b364384dd32e80e0a75ddecb15d",
+    "source_hash": "51920913eb49ee4119253852722585955852df7d324fcf5dd0ea910dd00d5548",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -36707,7 +36707,7 @@
             "extraction_timestamp": "2027-01-02T14:22:00+00:00",
             "verification_status": "unverified"
           },
-          "transformation": "The pensionable allowance counts for the assegno alimentare: agente in 2026 (1,801.53 + 617.52) / 2 = 1,209.53. The text names no seniority allowance, so the assegno funzionale stays out."
+          "transformation": "The pensionable allowance counts for the assegno alimentare: agente in 2026 (1,801.53 + 617.52) / 2 = 1,209.53. The assegno funzionale and the RIA stay out: D.P.R. 226/2026 art. 2 c. 4, 'Nello stipendio di cui al comma 1 non confluiscono la retribuzione individuale di anzianità maturata al 1° gennaio 2005, l'assegno funzionale', and art. 3 gives effect on the assegno alimentare to the stipends alone."
         }
       },
       "provenance": {

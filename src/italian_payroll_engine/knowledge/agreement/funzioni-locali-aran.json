@@ -2290,7 +2290,7 @@
       },
       {
         "kind": "info",
-        "text": "CODES OF THE INDIVIDUAL ELEMENTS. State differenziale, differenziale_coordinamento, assegno_personale_non_riassorbibile (art. 29 c. 4 CCNL 22.1.2004) and assegno_personale_riassorbibile (art. 15 c. 3 CCNL 16.11.2022): they enter the hour of overtime and of ordinary night, holiday and rest day work (CCNL 16.11.2022 art. 74 c. 2 lett. b), pp. 94-95). ria, posizione_eq, posizione_eq_ente_utilizzatore and maggiorazione_posizione_eq enter the shift supplements and a short strike with them (lett. c)). A suspension for a criminal case halves the tabellare and the two differentials. An element with another code enters none of them but the strike."
+        "text": "CODES OF THE INDIVIDUAL ELEMENTS. State differenziale, differenziale_coordinamento, assegno_personale_non_riassorbibile (art. 29 c. 4 CCNL 22.1.2004) and assegno_personale_riassorbibile (art. 15 c. 3 CCNL 16.11.2022): they enter the hour of overtime and of ordinary night, holiday and rest day work (CCNL 16.11.2022 art. 74 c. 2 lett. b), pp. 94-95). ria, posizione_eq, posizione_eq_ente_utilizzatore, maggiorazione_posizione_eq and assegno_personale_continuativo (any other continuing personal allowance that is not absorbed) enter the shift supplements and a short strike with them (lett. c)). A suspension for a criminal case halves the tabellare and the two differentials. An element with another code enters none of them."
       }
     ]
   },
@@ -2300,7 +2300,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "5cc99015caa3aa83ee6ec599349f805c3d8f2e788e7434b10b9c90048e668257",
+    "source_hash": "5195b428857c1084ec7925153c203ace086882af62783910e8be647700a36247",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2621,6 +2621,7 @@
             "differenziale_coordinamento",
             "assegno_personale_non_riassorbibile",
             "assegno_personale_riassorbibile",
+            "assegno_personale_continuativo",
             "ria",
             "posizione_eq",
             "posizione_eq_ente_utilizzatore",
@@ -2833,6 +2834,7 @@
             "differenziale_coordinamento",
             "assegno_personale_non_riassorbibile",
             "assegno_personale_riassorbibile",
+            "assegno_personale_continuativo",
             "ria",
             "posizione_eq",
             "posizione_eq_ente_utilizzatore",
@@ -2885,6 +2887,7 @@
             "differenziale_coordinamento",
             "assegno_personale_non_riassorbibile",
             "assegno_personale_riassorbibile",
+            "assegno_personale_continuativo",
             "ria",
             "posizione_eq",
             "posizione_eq_ente_utilizzatore",
@@ -2938,6 +2941,7 @@
             "differenziale_coordinamento",
             "assegno_personale_non_riassorbibile",
             "assegno_personale_riassorbibile",
+            "assegno_personale_continuativo",
             "ria",
             "posizione_eq",
             "posizione_eq_ente_utilizzatore",
@@ -3130,7 +3134,17 @@
         {
           "reason": "strike",
           "hourly_base": true,
-          "individual_pay": true,
+          "individual_codes": [
+            "differenziale",
+            "differenziale_coordinamento",
+            "assegno_personale_non_riassorbibile",
+            "assegno_personale_riassorbibile",
+            "assegno_personale_continuativo",
+            "ria",
+            "posizione_eq",
+            "posizione_eq_ente_utilizzatore",
+            "maggiorazione_posizione_eq"
+          ],
           "provenance": {
             "status": "derived",
             "location": {

@@ -240,20 +240,17 @@ def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | Non
     return None if named else rules.base_excluded
 
 
-def _whole_individual_pay(
-    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+def _individual_codes(
+    event: AbsenceEvent, rules: AbsenceRules
 ) -> tuple[str, ...] | None:
-    """Return the elements of a reason whose clause names the individual pay.
+    """Return the individual elements the clause of a reason names.
 
     Returns:
-        The codes of all those of the worker; ``None`` for the general rule.
+        Their codes; ``None`` for the general rule.
     """
-    chain = terms.chain
-    if chain is None or not any(
-        r.individual_pay and r.reason == event.reason for r in rules.reasons
-    ):
-        return None
-    return tuple(code for code, _ in individual(chain)) or None
+    return next(
+        (r.individual_codes for r in rules.reasons if r.reason == event.reason), None
+    )
 
 
 def pay_divided(
@@ -274,7 +271,7 @@ def pay_divided(
         FEATURE,
         method,
         excluded=excluded,
-        individual_codes=_whole_individual_pay(event, terms, rules),
+        individual_codes=_individual_codes(event, rules),
     )
     prorated = rules.service_prorated_allowances
     if prorated:

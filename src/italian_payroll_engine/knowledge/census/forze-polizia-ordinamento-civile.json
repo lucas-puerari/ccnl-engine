@@ -255,7 +255,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_half_of_the_stipend_and_of_the_pensionable_allowance[with-family-allowance]",
         "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_half_of_the_stipend_and_of_the_pensionable_allowance[without-the-functional-one]"
       ],
-      "remediation": "Half of the stipend and of the pensionable allowance (L. 34/1984 art. 3), 1,209.53 for an agente in 2026. DECLARED READING: the text says 'non superiore alla metà', the whole half is paid, as art. 6 of D.P.R. 737/1981 fixes for the disciplinary suspension. State family allowances as BonusEvent and ria_monthly zero."
+      "remediation": "Half of the stipend and of the pensionable allowance (L. 34/1984 art. 3), 1,209.53 for an agente in 2026. DECLARED READING: the text says 'non superiore alla metà', the whole half is paid, as art. 6 of D.P.R. 737/1981 fixes for the disciplinary suspension. The functional allowance is not in the stipend (D.P.R. 226/2026 art. 2 c. 4). State family allowances as BonusEvent and ria_monthly zero."
     },
     {
       "id": "extraordinary_leave_attendance",
@@ -1249,7 +1249,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_a_month_at_half_pay_costs_half_a_rateo"
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_a_month_at_half_pay_costs_half_a_rateo",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_an_illness_at_half_pay_cuts_its_days",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_parental_leave_cuts_no_rateo",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_the_suspended_month_cuts_the_rateo_by_itself"
       ],
       "remediation": "The rateo of a period of reduced pay is cut as the pay: 100.79 for a month at half pay of an agente. Parental leave keeps it whole (D.Lgs. 151/2001 art. 34 c. 5). DECLARED READING: the suspension paid by the assegno alimentare reduces it and does not cancel it."
     },
