@@ -135,8 +135,8 @@ def test_the_allowance_of_a_duty_is_added_to_the_month(
     """Monthly amounts of the decrees, out of the thirteenth month.
 
     D.P.R. 57/2022 art. 20 p. 42; D.P.R. 53/2025 artt. 11-15 pp. 49-50; D.P.R.
-    51/2009 art. 12 c. 3 p. 17 and table 2 p. 38.  NOCS, D.P.R. 57/2022 art. 13 p. 40: half the
-    table, as the pensionable allowance is the larger of the two (L. 505/1978
+    51/2009 art. 12 c. 3 p. 17 and table 2 p. 38.  NOCS, D.P.R.
+    57/2022 art. 13 p. 40: half the table, as the pensionable allowance is the larger of the two (L. 505/1978
     art. 1): 228.00 / 2 = 114.00; 343.44 / 2 = 171.72; 632.91 / 2 = 316.46.
     """
     month, extra = PayrollRun.regular(2026, 9), PayrollRun.thirteenth(2026, 12)

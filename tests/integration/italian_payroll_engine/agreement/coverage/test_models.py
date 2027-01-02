@@ -105,6 +105,10 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("sanita-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 7,
     # Art. 4 B c. 7: the IVC at 50% from July 2025 (16 levels).
     ("federcasa", _NOT_APPLICABLE, date(2025, 7, 1)): 16,
+    # D.P.R. 53/2025 artt. 11-15: four role allowances of the 21 ranks and that of
+    # the three officials from 2024; the negotiators of the prison police from 2025.
+    ("forze-polizia-ordinamento-civile", _NOT_APPLICABLE, date(2024, 1, 1)): 87,
+    ("forze-polizia-ordinamento-civile", _NOT_APPLICABLE, date(2025, 1, 1)): 21,
 }
 
 
