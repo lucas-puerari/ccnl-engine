@@ -149,16 +149,37 @@ def _accrual_reading(clause: ReducedPayRule | None) -> str:
     )
 
 
-def _retained_table(rule: CriminalSuspensionRule, chain: MonthlyPayChain) -> Decimal:
+def _table_elements(
+    rule: CriminalSuspensionRule, chain: MonthlyPayChain, level_code: str | None
+) -> Decimal:
+    """Sum the elements of the worker the clause counts in the table pay.
+
+    Returns:
+        Their monthly amount, zero without a clause for the level.
+    """
+    named_elements = rule.table_elements
+    if named_elements is None or (
+        named_elements.level_codes and level_code not in named_elements.level_codes
+    ):
+        return Decimal(0)
+    return sum(
+        (v for a, v in chain.allowances if a.code in named_elements.codes), Decimal(0)
+    )
+
+
+def _retained_table(
+    rule: CriminalSuspensionRule, chain: MonthlyPayChain, level_code: str | None
+) -> Decimal:
     """Price tabellare separately from the caller's RIA.
 
     Returns:
         The retained table pay, including any retained scale steps.
     """
+    table = chain.base + _table_elements(rule, chain, level_code)
     if rule.table_includes_seniority:
-        return money((chain.base + chain.seniority) * rule.table_share)
+        return money((table + chain.seniority) * rule.table_share)
     seniority = chain.seniority if rule.seniority_whole else Decimal(0)
-    return money(chain.base * rule.table_share) + seniority
+    return money(table * rule.table_share) + seniority
 
 
 def price(
@@ -200,7 +221,7 @@ def price(
     normal = run_chain.base + run_chain.seniority + run_chain.allowances_total
     monthly = chain.base + chain.seniority + chain.allowances_total
     ria = event.ria_monthly or Decimal(0)
-    due = _retained_table(rule, chain) + ria
+    due = _retained_table(rule, chain, terms.level_code) + ria
     difference = max(Decimal(0), monthly - due)
     amount = min(normal, money(difference * portion))
     settled = replace(event, hourly_rate=amount / event.hours, no_pay_due=False)

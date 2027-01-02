@@ -63,6 +63,7 @@ from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.components.rules import (
     SENIORITY,
     in_kind,
+    individual,
 )
 from italian_payroll_engine.working_time.hourly.validators import (
     Unstated,
@@ -239,6 +240,22 @@ def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | Non
     return None if named else rules.base_excluded
 
 
+def _whole_individual_pay(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> tuple[str, ...] | None:
+    """Return the elements of a reason whose clause names the individual pay.
+
+    Returns:
+        The codes of all those of the worker; ``None`` for the general rule.
+    """
+    chain = terms.chain
+    if chain is None or not any(
+        r.individual_pay and r.reason == event.reason for r in rules.reasons
+    ):
+        return None
+    return tuple(code for code, _ in individual(chain)) or None
+
+
 def pay_divided(
     event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
 ) -> HourlyBase:
@@ -251,7 +268,14 @@ def pay_divided(
     """
     day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
-    base = terms.base(day, FIELD, FEATURE, method, excluded=excluded)
+    base = terms.base(
+        day,
+        FIELD,
+        FEATURE,
+        method,
+        excluded=excluded,
+        individual_codes=_whole_individual_pay(event, terms, rules),
+    )
     prorated = rules.service_prorated_allowances
     if prorated:
         base = base.without(prorated)

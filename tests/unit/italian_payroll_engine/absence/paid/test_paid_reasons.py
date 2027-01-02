@@ -112,3 +112,10 @@ def test_a_reason_of_the_hourly_base_alone_is_valid() -> None:
     data = {**_paid()[0].model_dump(), "shares": [], "hourly_base": True}
 
     assert AbsenceReason.model_validate(data).hourly_base
+
+
+def test_the_individual_pay_is_that_of_the_hourly_base() -> None:
+    """It says nothing about a reason with shares."""
+    data = _paid()[0].model_dump() | {"individual_pay": True}
+    with pytest.raises(ValidationError, match="individual_pay needs hourly_base"):
+        AbsenceReason.model_validate(data)

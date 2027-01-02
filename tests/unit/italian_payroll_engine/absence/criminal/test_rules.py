@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.absence.criminal.models import SuspensionElements
 from italian_payroll_engine.absence.criminal.rules import (
     named,
     named_suspension_quota,
@@ -350,3 +351,52 @@ def test_price_limits_the_monthly_difference_to_run_pay(
     assert accrual.code == "criminal_suspension_accrual_reading"
     assert family.code == "criminal_suspension_family"
     assert ("reduced in proportion" in accrual.message.casefold()) is reduced
+
+
+@pytest.mark.parametrize(
+    ("levels", "includes_seniority", "deduction"),
+    [
+        ((), False, "650"),
+        (("COLLABORATORE_SCOLASTICO",), False, "650"),
+        (("DIRIGENTE",), False, "700"),
+        ((), True, "700"),
+    ],
+    ids=["every-level", "its-level", "another-level", "with-the-scale"],
+)
+def test_the_elements_of_the_clause_take_the_share_of_the_table(
+    levels: tuple[str, ...], deduction: str, *, includes_seniority: bool
+) -> None:
+    """Of 1000 + 100 steps + 100 differential + 100 RIA, 1300 a month.
+
+    Half of 1000 + 100 and the steps whole are 650; without the differential
+    600; half of 1000 + 100 + 100 is 600. The RIA is never halved here.
+    """
+    model = next(a for level in _SCHOOL.levels for a in level.fixed_allowances)
+    held = tuple(
+        (model.model_copy(update={"code": code, "individual": True}), Decimal(100))
+        for code in ("differential", "ria")
+    )
+    work = present(_SCHOOL.work_rules)
+    rule = present(work.criminal_suspension)
+    clause = rule.model_copy(
+        update={
+            "table_includes_seniority": includes_seniority,
+            "seniority_whole": True,
+            "table_elements": SuspensionElements(
+                codes=("differential",),
+                level_codes=levels,
+                provenance=rule.provenance,
+            ),
+        }
+    )
+    ccnl = _SCHOOL.model_copy(
+        update={"work_rules": work.model_copy(update={"criminal_suspension": clause})}
+    )
+    terms = replace(
+        _SCHOOL_TERMS,
+        ccnl=ccnl,
+        pay_chain=MonthlyPayChain(Decimal(1000), Decimal(100), held),
+    )
+    event = replace(_EVENT, event_date=_MARCH[0], end_date=_MARCH[1])
+
+    assert price(event, terms)[1][0].amount == -Decimal(deduction)
