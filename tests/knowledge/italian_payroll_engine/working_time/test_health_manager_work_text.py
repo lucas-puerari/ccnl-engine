@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -18,6 +19,7 @@ from italian_payroll_engine import (
     PeriodResult,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -143,6 +145,50 @@ def test_price_of_an_authorised_event(
     30); one guard at 100, 120 or 640 (Arts. 29 and 21); 2.5 x 80 (Art. 21).
     """
     assert paid(_march(agreement, event), "_evt0") == Decimal(amount)
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+@pytest.mark.parametrize(
+    ("service", "hours", "amount"),
+    [
+        pytest.param("ordinary_guard", "6", "50.00", id="ordinary-half"),
+        pytest.param("ordinary_guard", "9", "75.00", id="ordinary-nine-hours"),
+        pytest.param("ordinary_guard", "12", "100.00", id="ordinary-whole"),
+        pytest.param("emergency_guard", "6", "60.00", id="emergency-half"),
+        pytest.param("emergency_guard", "9", "90.00", id="emergency-nine-hours"),
+        pytest.param("emergency_guard", "12", "120.00", id="emergency-whole"),
+    ],
+)
+def test_short_daytime_guard_is_prorated(
+    agreement: str, service: str, hours: str, amount: str
+) -> None:
+    """Art. 29 c. 6 (CCNL of 23 January 2024, p. 53): a guard is twelve hours.
+
+    A shorter daytime turn, of six hours at least, is paid in proportion:
+    6/12 and 9/12 of 100 are 50 and 75, of 120 they are 60 and 90. At night
+    the clause has no proportion, so the same hours are paid whole.
+    """
+    day = ShiftWorkEvent(
+        _DAY, kind=ShiftKind.DAY, shifts=1, hours=Decimal(hours), service=service
+    )
+    assert paid(_march(agreement, day), "_evt0") == Decimal(amount)
+    night = replace(day, kind=ShiftKind.NIGHT)
+    whole = {"ordinary_guard": 100, "emergency_guard": 120}[service]
+    assert paid(_march(agreement, night), "_evt0") == Decimal(whole)
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+def test_daytime_guard_under_six_hours_is_no_guard(agreement: str) -> None:
+    """Art. 29 c. 6: the shorter turns are "comunque non inferiori a sei ore"."""
+    event = ShiftWorkEvent(
+        _DAY,
+        kind=ShiftKind.DAY,
+        shifts=1,
+        hours=Decimal("5.5"),
+        service="ordinary_guard",
+    )
+    with pytest.raises(InvalidInputError, match="no turn under 6 hours"):
+        _march(agreement, event)
 
 
 @pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])

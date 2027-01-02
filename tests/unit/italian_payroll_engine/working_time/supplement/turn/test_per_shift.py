@@ -179,3 +179,95 @@ def test_the_shift_of_a_paid_day_off_has_no_turn() -> None:
         ShiftWorkEvent(_DAY, hours=Decimal(8), shifts=-1)
     with pytest.raises(InvalidInputError, match=">= 1"):
         NightShiftEvent(_DAY, hours=Decimal(8), shifts=0)
+
+
+@pytest.mark.parametrize(
+    ("hours", "shifts", "turns", "amount"),
+    [
+        pytest.param(None, 1, "1", "100.00", id="hours-not-stated"),
+        pytest.param("6", 1, "0.5", "50.00", id="at-the-minimum"),
+        pytest.param("11.5", 1, None, "95.83", id="under-the-whole"),
+        pytest.param("12", 1, "1", "100.00", id="whole"),
+        pytest.param("13", 1, "1", "100.00", id="over-the-whole"),
+        pytest.param("18", 2, "1.5", "150.00", id="one-whole-and-one-half"),
+    ],
+)
+def test_a_short_turn_is_paid_in_proportion(
+    hours: str | None, shifts: int, turns: str | None, amount: str
+) -> None:
+    """A turn of 12 hours pays 100: 11.5 hours pay 11.5 / 12 of it, 95.83."""
+    band = _turn_band(whole_shift_hours="12", minimum_shift_hours="6")
+    event = NightShiftEvent(
+        _DAY, hours=None if hours is None else Decimal(hours), shifts=shifts
+    )
+
+    pay, counted = shift_pay(event, band, Decimal(100), HourlyTerms(), _WHERE)
+
+    assert pay == Decimal(amount)
+    assert turns is None or counted == Decimal(turns)
+
+
+@pytest.mark.parametrize(("hours", "shifts"), [("5.99", 1), ("11.99", 2)])
+def test_a_turn_under_the_minimum_is_rejected(hours: str, shifts: int) -> None:
+    """Six hours a turn at least; the rejection names the hours."""
+    band = _turn_band(whole_shift_hours="12", minimum_shift_hours="6")
+    event = NightShiftEvent(_DAY, hours=Decimal(hours), shifts=shifts)
+
+    with pytest.raises(InvalidInputError) as raised:
+        shift_pay(event, band, Decimal(100), HourlyTerms(), _WHERE)
+
+    assert raised.value.field == "NightShiftEvent.hours"
+    assert raised.value.feature == "night_work"
+    assert "band TURN pays no turn under 6 hours" in str(raised.value)
+    remediation = raised.value.remediation or ""
+    assert "only the turns of the minimum length" in remediation
+
+
+def test_hours_of_a_short_turn_do_not_replace_the_turns() -> None:
+    """With hours alone the turns are still asked for, minimum or not."""
+    band = _turn_band(whole_shift_hours="12", minimum_shift_hours="6")
+    event = NightShiftEvent(_DAY, hours=Decimal(1))
+
+    with pytest.raises(InvalidInputError) as raised:
+        shift_pay(event, band, Decimal(100), HourlyTerms(), _WHERE)
+
+    assert raised.value.field == "NightShiftEvent.shifts"
+
+
+@pytest.mark.parametrize(
+    ("fields", "why"),
+    [
+        pytest.param(
+            {"per_shift": False, "whole_shift_hours": "12"},
+            "TURN has the hours of a whole turn and is not paid by the turn",
+            id="per-hour",
+        ),
+        pytest.param(
+            {"whole_shift_hours": "12", "half_day_hours": "4", "shift_divisor": 25},
+            "TURN has the hours of a whole turn and is not paid by the turn",
+            id="half-days",
+        ),
+        pytest.param(
+            {"whole_shift_hours": "12", "minimum_shift_hours": "12"},
+            "TURN has a minimum turn that is not shorter than the whole one",
+            id="minimum-as-long",
+        ),
+        pytest.param(
+            {"minimum_shift_hours": "0.5"},
+            "TURN has a minimum turn that is not shorter than the whole one",
+            id="minimum-alone",
+        ),
+    ],
+)
+def test_the_hours_of_a_turn_are_of_a_band_paid_by_the_turn(
+    fields: dict[str, object], why: str
+) -> None:
+    """The proportion needs a turn, and a minimum under its whole length."""
+    with pytest.raises(ValueError, match=why):
+        _turn_band(**fields)
+
+
+def test_a_minimum_just_under_the_whole_turn_is_allowed() -> None:
+    """11.99 hours of 12 are a valid minimum."""
+    band = _turn_band(whole_shift_hours="12", minimum_shift_hours="11.99")
+    assert band.minimum_shift_hours == Decimal("11.99")

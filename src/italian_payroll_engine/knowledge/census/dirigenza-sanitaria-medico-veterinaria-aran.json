@@ -658,9 +658,12 @@
       "calculation": "src/italian_payroll_engine: night_guard",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[emergency-guard-dirigenza-sanitaria-medico-veterinaria-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[emergency-guard-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[emergency-half-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[emergency-nine-hours-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[emergency-whole-dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Classify a qualifying in-hours emergency guard separately to pay EUR 120 in place of EUR 100."
+      "remediation": "Classify a qualifying in-hours emergency guard separately to pay EUR 120 in place of EUR 100. State the hours of a daytime turn between six and twelve hours, paid in proportion (art. 29 c. 6, PDF p. 53)."
     },
     {
       "id": "night_guard_ordinary",
@@ -675,9 +678,12 @@
       "calculation": "src/italian_payroll_engine: night_guard",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-guard-dirigenza-sanitaria-medico-veterinaria-aran]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-guard-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[ordinary-half-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[ordinary-nine-hours-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_short_daytime_guard_is_prorated[ordinary-whole-dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Price each ordinary in-hours night or holiday guard at EUR 100, inclusive of the ordinary night and holiday supplements."
+      "remediation": "Price each ordinary in-hours night or holiday guard at EUR 100, inclusive of the ordinary night and holiday supplements. State the hours of a daytime turn between six and twelve hours, paid in proportion (art. 29 c. 6, PDF p. 53)."
     },
     {
       "id": "night_holiday_2019_holiday_over_half",

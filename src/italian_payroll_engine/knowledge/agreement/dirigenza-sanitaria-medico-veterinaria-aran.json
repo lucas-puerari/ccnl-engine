@@ -5403,7 +5403,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "c6f1ef2ee4b71929bb37c20a86da798042505233aa28f592948c5c0e4d9f8dfb",
+    "source_hash": "5d9de107b7486828a3f5784d9e44fe573f5125d60c454d277cdb48823be917cb",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6037,6 +6037,8 @@
           "ordinary_tax": true,
           "tfr": "excluded",
           "per_shift": true,
+          "whole_shift_hours": "12",
+          "minimum_shift_hours": "6",
           "provenance": {
             "status": "derived",
             "location": {
@@ -6047,9 +6049,9 @@
                 "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
                 "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
               },
-              "page": "52",
-              "section": "Art. 29(5)(a)",
-              "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo;"
+              "page": "52-53",
+              "section": "Art. 29(5)(a), (6)",
+              "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo; [...] Turni di durata minore in fascia oraria diurna, comunque non inferiori a sei ore, determinano il riproporzionamento delle remunerazioni di cui al comma 5."
             },
             "extraction": {
               "method": "ai",
@@ -6058,7 +6060,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-02-01"
             },
-            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances. State the hours of a daytime turn under twelve: it is paid in proportion, and no turn is under six. A night turn is always whole."
           }
         },
         {
@@ -6121,6 +6123,8 @@
           "ordinary_tax": true,
           "tfr": "excluded",
           "per_shift": true,
+          "whole_shift_hours": "12",
+          "minimum_shift_hours": "6",
           "provenance": {
             "status": "derived",
             "location": {
@@ -6131,9 +6135,9 @@
                 "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
                 "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
               },
-              "page": "52",
-              "section": "Art. 29(5)(a)",
-              "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso."
+              "page": "52-53",
+              "section": "Art. 29(5)(a), (6)",
+              "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso. [...] Turni di durata minore in fascia oraria diurna, comunque non inferiori a sei ore, determinano il riproporzionamento delle remunerazioni di cui al comma 5."
             },
             "extraction": {
               "method": "ai",
@@ -6142,7 +6146,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-02-01"
             },
-            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances. State the hours of a daytime turn under twelve: it is paid in proportion, and no turn is under six. A night turn is always whole."
           }
         },
         {
