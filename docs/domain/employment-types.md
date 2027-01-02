@@ -14,7 +14,11 @@ Scegli un tipo di `italian_payroll_engine.inputs` e passalo come `Employment.con
 
 È un contratto con una data di fine. Lo regolano gli artt. 19 e 21 del D.Lgs. 81/2015. La **causale** è il motivo che giustifica una durata più lunga. La **proroga** sposta la data di fine; il **rinnovo** è un nuovo contratto dopo la fine del precedente.
 
-- **Durata.** Il contratto può durare fino a 12 mesi senza causale. Può durare di più, fino a 24 mesi, solo con almeno una causale (art. 19 c. 1, testo in vigore dal 28 giugno 2026): a) un caso previsto dai contratti collettivi dell'art. 51; b) se mancano quei casi, nei contratti collettivi applicati in azienda, un'esigenza tecnica, organizzativa o produttiva individuata dalle parti (in quel testo questa possibilità ha come termine il 31 dicembre 2026); b-bis) la sostituzione di altri lavoratori.
+- **Durata.** Il contratto può durare fino a 12 mesi senza causale. Può durare di più, fino a 24 mesi, solo con almeno una causale (art. 19 c. 1, testo in vigore dal 28 giugno 2026):
+
+    - a) un caso previsto dai contratti collettivi dell'art. 51;
+    - b) se mancano quei casi, nei contratti collettivi applicati in azienda, un'esigenza tecnica, organizzativa o produttiva individuata dalle parti (in quel testo questa possibilità ha come termine il 31 dicembre 2026);
+    - b-bis) la sostituzione di altri lavoratori.
 - **Senza causale oltre 12 mesi,** il contratto diventa a tempo indeterminato dal giorno in cui supera i 12 mesi (art. 19 c. 1-bis).
 - **Più contratti.** Tra lo stesso datore e lo stesso lavoratore, per mansioni di pari livello e categoria legale, i contratti a termine non superano in tutto 24 mesi, anche se separati da interruzioni. Contano anche le missioni di pari livello e categoria svolte, per lo stesso datore, da lavoratori che l'agenzia di somministrazione ha assunto a termine. I contratti collettivi possono disporre diversamente, e le attività stagionali sono escluse. Oltre il limite il rapporto diventa a tempo indeterminato (art. 19 c. 2).
 - **Un contratto in più.** Fermo il limite del c. 2, le stesse parti possono stipularne un altro, di 12 mesi al massimo, presso la direzione territoriale del lavoro (art. 19 c. 3).
@@ -66,9 +70,13 @@ Il motore sceglie il percorso del livello di destinazione. Se il CCNL ne prevede
 --8<-- "docs/examples/apprenticeship/example.py"
 ```
 
-Quando la formazione ha una fine datata (`training_months` nel percorso o `Apprentice.training_ends_on`), i giorni successivi sono pagati al livello raggiunto. Il mese in cui termina è diviso come per una promozione: fino alla fine della formazione paga da apprendista, poi al nuovo livello. Datore di lavoro e lavoratore mantengono le aliquote dell'apprendistato per dodici mesi dalla fine (D.Lgs. 81/2015 art. 47 c. 7; circ. INPS 108/2018 par. 3.2-3.3). Fa eccezione chi è stato assunto dalla mobilità o tra i beneficiari di un'indennità di disoccupazione ai sensi dell'art. 47 c. 4: indica `Apprentice.hired_on_unemployment_benefit=True`. Se non lo indichi, le aliquote restano quelle dell'apprendistato per dodici mesi e il risultato segnala il fatto mancante.
+Quando la formazione ha una fine datata (`training_months` nel percorso o `Apprentice.training_ends_on`), i giorni successivi sono pagati al livello raggiunto. Il mese in cui termina è diviso come per una promozione: fino alla fine della formazione paga da apprendista, poi al nuovo livello.
 
-Un CCNL può anticipare la fine del primo periodo se l'apprendista è valutato idoneo (Lavanderie industriali art. 45, livello A2: 12 mesi invece di 20). Indica l'esito con `Apprentice.valuation_passed`. Senza esito, il motore paga l'intero primo periodo. Nei mesi in cui l'esito cambierebbe la paga, mostra entrambi gli importi in un avviso, senza bloccare il cedolino. I periodi dipendono dal giorno dell'assunzione: chi è stato assunto prima del rinnovo mantiene quelli precedenti.
+Datore di lavoro e lavoratore mantengono le aliquote dell'apprendistato per dodici mesi dalla fine (D.Lgs. 81/2015 art. 47 c. 7; circ. INPS 108/2018 par. 3.2-3.3). Fa eccezione chi è stato assunto dalla mobilità o tra i beneficiari di un'indennità di disoccupazione ai sensi dell'art. 47 c. 4: indica `Apprentice.hired_on_unemployment_benefit=True`. Se non lo indichi, le aliquote restano quelle dell'apprendistato per dodici mesi e il risultato segnala il fatto mancante.
+
+Un CCNL può anticipare la fine del primo periodo se l'apprendista è valutato idoneo (Lavanderie industriali art. 45, livello A2: 12 mesi invece di 20). Indica l'esito con `Apprentice.valuation_passed`.
+
+Senza esito, il motore paga l'intero primo periodo. Nei mesi in cui l'esito cambierebbe la paga, mostra entrambi gli importi in un avviso, senza bloccare il cedolino. I periodi dipendono dal giorno dell'assunzione: chi è stato assunto prima del rinnovo mantiene quelli precedenti.
 
 ## Tempo parziale { #part-time-tempo-parziale }
 
@@ -78,7 +86,9 @@ Il tempo parziale non è un tipo di contratto: si applica a tutti e tre i rappor
 - **Verticale**: giornate intere solo in alcuni giorni della settimana oppure solo in alcuni mesi. Imposta `Employment.work_pattern` con un `WorkPattern`: ore dei sette giorni, da lunedì, la cui somma è `weekly_hours`, e/o i `months` lavorati.
 - **Misto**: unisce i due schemi, per esempio 8 ore da lunedì a mercoledì da gennaio a giugno.
 
-Fuori da `WorkPattern.months` non c'è paga mensile né minimale INPS, perché il minimale orario dell'art. 11 c. 1 non ha ore da contare. Non maturano ratei di tredicesima o quattordicesima, ferie e permessi. Nei mesi lavorati si applica la proporzione delle ore settimanali. Le ore dei singoli giorni sono validate rispetto a `weekly_hours`, che da solo determina la proporzione. Vedi [Componenti della paga](../engine/pay-components-part-time.md#part-time) per i limiti del modello.
+Fuori da `WorkPattern.months` non c'è paga mensile né minimale INPS, perché il minimale orario dell'art. 11 c. 1 non ha ore da contare. Non maturano ratei di tredicesima o quattordicesima, ferie e permessi.
+
+Nei mesi lavorati si applica la proporzione delle ore settimanali. Le ore dei singoli giorni sono controllate rispetto a `weekly_hours`, che da solo determina la proporzione. Vedi [Componenti della paga](../engine/pay-components-part-time.md#part-time) per i limiti del modello.
 
 **Riferimento API:** [`Permanent`](../api/inputs.md), [`FixedTerm`](../api/inputs.md), [`Apprentice`](../api/inputs.md), [`WeeklyHours`](../api/inputs.md), [`WorkPattern`](../api/inputs.md)
 
