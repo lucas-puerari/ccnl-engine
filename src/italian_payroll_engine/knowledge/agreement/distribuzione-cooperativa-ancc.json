@@ -980,7 +980,27 @@
           }
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "on_promotion": {
+        "at_next_increment": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "98",
+            "section": "Art. 182 c. 4",
+            "quote": "In occasione del nuovo scatto l'importo degli scatti maturati successivamente al 1º gennaio 1974 saranno calcolati in base ai valori indicati nella tabella di cui al presente articolo, senza liquidazione di arretrati per gli scatti maturati per il periodo pregresso."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -3686,7 +3706,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "1cabb97ffa4803eed5f965afe247e1b06cc02af36b4794bf5e15b08220c36a5e",
+    "source_hash": "a3e7175070ffd0d216cdac4404c007442892769f8e703db68d2bbb6136f0c794",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3909,6 +3929,197 @@
               "review_id": "2026-11-14-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Supplementary hours of a part time, 35% all-inclusive (art. 108 c. 3)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "54",
+              "section": "Art. 108 c. 3",
+              "quote": "la maggiorazione forfettariamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolarsi sulla quota oraria della retribuzione di fatto di cui all'art. 184."
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part-time hours moved under an elastic clause, 1.5% (art. 109 c. 4)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "55",
+              "section": "Art. 109 c. 4",
+              "quote": "le ore di lavoro normali effettivamente oggetto di variazione verranno retribuite con una maggiorazione pari all'1,5%"
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part-time hours added under an elastic clause, 36.5% (art. 109 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.365"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "56",
+              "section": "Art. 109 c. 5",
+              "quote": "verranno retribuite con la quota oraria della retribuzione di fatto e con la maggiorazione del 35% +1,5% (36,50%)"
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_DIURNO_PREPOSTI",
+          "description": "Staff with directive duties: no pay for weekday overtime (art. 123 c. 1)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "79",
+              "section": "Art. 123 c. 1",
+              "quote": "è tenuto a prestare servizio anche dopo l'orario di lavoro per il tempo strettamente necessario per il regolare svolgimento delle funzioni, senza compenso per il lavoro straordinario."
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_PREPOSTI",
+          "description": "Staff with directive duties: no pay for weekday overtime (art. 123 c. 1)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "79",
+              "section": "Art. 123 c. 1",
+              "quote": "è tenuto a prestare servizio anche dopo l'orario di lavoro per il tempo strettamente necessario per il regolare svolgimento delle funzioni, senza compenso per il lavoro straordinario."
+            },
+            "transformation": "The clause read as written."
+          },
+          "hour_threshold_per_week": 48
         }
       ],
       "hourly_divisor_weekly_hours": 38,
@@ -4261,7 +4472,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-overtime-rates"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "ANCC_RIPOSO",
@@ -4304,7 +4516,51 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "80",
+            "section": "Art. 126 c. 1",
+            "quote": "verranno retribuite con la quota oraria della retribuzione di fatto, di cui all'art. 184 e con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione normale di cui all'art. 183"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "elastic_allowance": {
+        "minimum_yearly": "155",
+        "band_rates": {
+          "OT_CLAUSOLA_COLLOCAZIONE": "0"
+        },
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "55-56",
+            "section": "Art. 109 c. 4",
+            "quote": "In alternativa le parti interessate possono concordare un'indennità annuale pari ad almeno 155,00 euro, da corrispondere per quote mensili. Tale indennità non incide sugli istituti indiretti e differiti, di legge e di contratto, ivi compreso il trattamento di fine rapporto."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4374,6 +4630,27 @@
             {
               "weekly_hours": "38",
               "hours": "32"
+            },
+            {
+              "weekly_hours": "38.5",
+              "hours": "32",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-h016-92765",
+                    "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                    "published_on": "2011-12-22",
+                    "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+                  },
+                  "page": "157-158",
+                  "section": "Allegato 13, III",
+                  "quote": "con l’adozione dell’orario settimanale di 38 ore e mezzo residuano 32 ore"
+                },
+                "transformation": "A week of 38.5 hours leaves 32 of the 104 hours (72 absorbed: the 32 of the abolished holidays and 40 of the 72 of reduction); the 16 hours more of the firms with over 15 employees cannot be absorbed: 48 in all. DECLARED READING: given to every firm, since the absorption knows no size."
+              }
             }
           ],
           "provenance": {
@@ -4422,6 +4699,27 @@
             {
               "weekly_hours": "38",
               "hours": "48"
+            },
+            {
+              "weekly_hours": "38.5",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-h016-92765",
+                    "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                    "published_on": "2011-12-22",
+                    "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+                  },
+                  "page": "157-158",
+                  "section": "Allegato 13, III",
+                  "quote": "con l’adozione dell’orario settimanale di 38 ore e mezzo residuano 32 ore"
+                },
+                "transformation": "A week of 38.5 hours leaves 32 of the 104 hours (72 absorbed: the 32 of the abolished holidays and 40 of the 72 of reduction); the 16 hours more of the firms with over 15 employees cannot be absorbed: 48 in all. DECLARED READING: given to every firm, since the absorption knows no size."
+              }
             }
           ],
           "ramp": {
@@ -4659,6 +4957,36 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-leave-termination"
           }
+        }
+      },
+      "flexibility": {
+        "normal_weekly_hours": "40",
+        "bands": [
+          {
+            "up_to_hours": "44",
+            "minutes": "45",
+            "programme_weeks": 24
+          }
+        ],
+        "calendar_year": true,
+        "payout_months_after": 12,
+        "premium_band": "OT_DIURNO",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "77",
+            "section": "Art. 118 c. 2",
+            "quote": "l'incremento del monte ore annuo di permessi retribuiti, di cui all'art. 115, sarà pari a 45 minuti per ciascuna settimana di superamento dell'orario normale settimanale."
+          },
+          "transformation": "The clause read as written."
         }
       }
     },
@@ -4980,7 +5308,7 @@
       "starts": "first_or_sixteenth",
       "tfr_base": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "uiltucs-ccnl-distribuzione-cooperativa-2011",
@@ -4994,19 +5322,10 @@
           "section": "Art. 200 (termini del preavviso), art. 201, art. 202 c. 3",
           "quote": "I. fino a cinque anni di servizio compiuti: Quadri e I livello 60 giorni; II e III livello 30 giorni; IV e V livello 20 giorni; VI livello 15 giorni [...] I giorni di cui ai punti I), II) e III) del primo comma si intendono di calendario. 3. I termini di preavviso di cui sopra decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Art. 200: calendar days, the same for dismissal and resignation (art. 197 c. 1 refers resignation to art. 200). Quadri and I (Q, 1) 60, 90, 120; II and III (2, 3S, 3) 30, 45, 60; IV and V (4S, 4, 5) 20, 30, 45; VI (6) 15, 20, 20; up to 5 completed years (60 months), over 5 up to 10 (120), over 10. The super parameters 3S and 4S are profiles within the III and IV levels (classification, PDF pp. 95-96 and 99-101). From the next 1st or 16th (c. 3). Art. 202 c. 3 IV excludes 'le indennità sostitutive di preavviso' from the TFR base: tfr_base false. The renewals of 2019 (art. 185 only) and 29 March 2024 (in force to 31 March 2027, art. 226) leave arts. 197-202 unchanged.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-16T08:55:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-16-ai-ancc-notice",
-          "effective_from": "2011-01-01"
-        },
+        "transformation": "Art. 200: calendar days, the same for dismissal and resignation (art. 197 c. 1 refers resignation to art. 200). Quadri and I (Q, 1) 60, 90, 120; II and III (2, 3S, 3) 30, 45, 60; IV and V (4S, 4, 5) 20, 30, 45; VI (6) 15, 20, 20; up to 5 completed years (60 months), over 5 up to 10 (120), over 10. The super parameters 3S and 4S are profiles within the III and IV levels (classification, PDF pp. 95-96 and 99-101). From the next 1st or 16th (c. 3). Art. 202 c. 3 IV excludes 'le indennità sostitutive di preavviso' from the TFR base: tfr_base false. The renewals of 2019 (art. 185 only) and 29 March 2024 (in force to 31 March 2027, art. 226) leave arts. 197-202 unchanged. Art. 71 of the renewal of 29 March 2024 (CNEL 183889, p. 39: 'un preavviso scritto pari a 30 giorni decorrente della scadenza del periodo di formazione'): 30 days for a withdrawal at the end of an apprenticeship, apprentice_end_days, from the end of the training.",
         "note": "Art. 201: the indemnity is the retribuzione di fatto of the period including the ratei of 13th and 14th; the engine pays the pay of the period. Not modelled: the employer's waiver of a resignation notice (art. 197 c. 3-4)."
-      }
+      },
+      "apprentice_end_days": 30
     },
     "insured_absence": {
       "injury": {
@@ -5040,6 +5359,27 @@
           "note": "Not computed: an indemnity INAIL refuses or reduces, and 180 days summed over the injuries of a year. The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
         },
         "net_basis": true
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+          },
+          "page": "106",
+          "section": "Art. 202 c. 3 III",
+          "quote": "i compensi per lavoro straordinario e supplementare, per lavoro festivo e per il lavoro prestato in regime di flessibilità ed elasticità di cui all'art. 109"
+        },
+        "transformation": "Overtime and holiday work out; the ordinary night premium of art. 121 is not in the list and follows the law."
       }
     }
   }
