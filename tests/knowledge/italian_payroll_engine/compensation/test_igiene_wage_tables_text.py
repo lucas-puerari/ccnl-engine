@@ -95,7 +95,11 @@ def test_general_monthly_minima(effective: str) -> None:
     """Assert every printed amount, including the October-only changes."""
     day = date.fromisoformat(effective)
     expected = dict(zip(_ORDER, map(Decimal, _TABLES[effective].split()), strict=True))
-    assert {level.code for level in load_ccnl(_AGREEMENT).levels} == expected.keys()
+    assert {
+        level.code
+        for level in load_ccnl(_AGREEMENT).levels
+        if level.valid_until is None or day < level.valid_until
+    } == expected.keys() | ({"J"} if day == date(2026, 1, 1) else set())
     for code, amount in expected.items():
         month = _month(code, day, date(2025, 7, 1))
         assert [
@@ -103,6 +107,25 @@ def test_general_monthly_minima(effective: str) -> None:
             for item in month.pay_items
             if item.kind == "base_salary_earning"
         ] == [amount], code
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+def test_legacy_j_merges_in_february() -> None:
+    """Art. 27 p. 96: J 1,226.54, not the 1B rate of 1,355.01.
+
+    Art. 15 D p. 69: J flows into D2 from 1 February; p. 96 gives 1,439.36.
+    January gross with Art. 27 c. 4 p. 91 allowances is 1,226.54 + 10.33 + 50.
+    """
+    hired = date(2025, 7, 1)
+    january = _month("J", date(2026, 1, 1), hired)
+    february = _month("D2", date(2026, 2, 1), hired)
+    assert january.period_gross == Decimal("1286.87")
+    for result, amount in ((january, "1226.54"), (february, "1439.36")):
+        assert [
+            item.amount
+            for item in result.pay_items
+            if item.kind == "base_salary_earning"
+        ] == [Decimal(amount)]
 
 
 @pytest.mark.census("igiene-ambientale-utilitalia")

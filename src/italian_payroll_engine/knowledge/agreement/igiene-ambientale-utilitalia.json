@@ -77,7 +77,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "JANUARY 2026 (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) takes effect on 1 February 2026; until then the old levels (Q, 8, 7A, 7B ... 1A, 1B, J) are paid the base parametrale 'nei valori vigenti al 1º luglio 2025' (p. 94). The TABELLA NUOVI PARAMETRI E CONFLUENZE (pp. 70-71, 96) maps each old level onto one new level, so January 2026 is modelled under the new codes with the 01-07-2025 value of the old level each one comes from; the seniority increments of art. 30, the conversion amounts of art. 65 lett. A bis, the EDR, the indennità integrativa, the divisor 169 (art. 28) and the fourteenth month (art. 31) are those of the old levels in January too. Both 1B and J flow into D2: D2 takes the 1B value (1.355,01), by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 is paid the D2 (1B) minimum, 128,47 above the J minimum of 1.226,54, which no code of the file holds."
+        "text": "JANUARY 2026 (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) takes effect on 1 February 2026; until then the old levels (Q, 8, 7A, 7B ... 1A, 1B, J) are paid the base parametrale 'nei valori vigenti al 1º luglio 2025' (p. 94). The TABELLA NUOVI PARAMETRI E CONFLUENZE (pp. 70-71, 96) maps the old levels onto the new levels, so January 2026, apart from J, is modelled under the new codes with the 01-07-2025 value of the old level each one comes from; the seniority increments of art. 30, the conversion amounts of art. 65 lett. A bis, the EDR, the indennità integrativa, the divisor 169 (art. 28) and the fourteenth month (art. 31) are those of the old levels in January too. Art. 27 renewal, 01-07-2025 column, consolidated PDF p. 96 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"J             80 1.226,54 €\". Art. 15 D c. 3 a, consolidated PDF p. 69 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"il livello J con decorrenza 1º febbraio 2026 confluisce nel nuovo livello D2\". Use J for January and D2 from February. D2 represents old 1B in January."
       },
       {
         "kind": "info",
@@ -127,7 +127,7 @@
       {
         "kind": "source",
         "capability": "sickness",
-        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06)."
+        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06). Art. 43 G c. 2, consolidated PDF p. 122 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"Le trattenute vengono effettuate prioritariamente dall'indennità integrativa mensile\". Deduct first from each month's integrative allowance up to its EUR 50; recover year-end debt from the following first quarter's allowance within the annual ceiling, then if needed from the CRA or equivalent. The current payroll deducts from event employer pay instead; this note does not change calculation."
       },
       {
         "kind": "source",
@@ -1666,7 +1666,24 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 30,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "41",
+          "section": "Art. 14 c. 5, Durata complessiva contratto",
+          "quote": "1B                    15            80%           15        90%       -                                  30"
+        },
+        "transformation": "Normal training duration; keep the last band open for valid extensions. State Apprentice.training_ends_on for an extended term."
+      }
     },
     {
       "type": "percentage",
@@ -1690,7 +1707,24 @@
           "months_until": null,
           "percentage": "0.90"
         }
-      ]
+      ],
+      "training_months": 30,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "41",
+          "section": "Art. 14 c. 5, Durata complessiva contratto",
+          "quote": "3B                    12            75%           12        85%             6            90%             30"
+        },
+        "transformation": "Normal training duration; keep the last band open for valid extensions. State Apprentice.training_ends_on for an extended term."
+      }
     },
     {
       "type": "percentage",
@@ -1719,7 +1753,24 @@
           "months_until": null,
           "percentage": "0.95"
         }
-      ]
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "41",
+          "section": "Art. 14 c. 5, Durata complessiva contratto",
+          "quote": "4B                    12            85%           12        90%           12             95%             36"
+        },
+        "transformation": "Normal training duration; keep the last band open for valid extensions. State Apprentice.training_ends_on for an extended term."
+      }
     }
   ],
   "levels": [
@@ -1757,7 +1808,7 @@
                 "verification_status": "verified",
                 "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
               },
-              "transformation": "The retribuzione base parametrale of the old level 1B (parametro 88,38), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes. Both 1B and J flow into D2: D2 takes the 1B value, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 is paid the D2 (1B) minimum, 128,47 above the J minimum of 1.226,54, which no code of the file holds."
+              "transformation": "The retribuzione base parametrale of the old level 1B (parametro 88,38), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes. Only old 1B uses this January value; J has its own level until February."
             }
           },
           {
@@ -9708,6 +9759,150 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "J",
+      "order": 0,
+      "description": "Legacy entry level J",
+      "valid_until": "2026-02-01",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "1226.54",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "servizi-ambientali-testo-consolidato-2026",
+                  "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 renewal, 01-07-2025 column",
+                "quote": "J             80 1.226,54 €"
+              },
+              "transformation": "Art. 15 D c. 3 a, consolidated PDF p. 69 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"il livello J con decorrenza 1º febbraio 2026 confluisce nel nuovo livello D2\". Use J for January and D2 from February. D2 represents old 1B in January."
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento Distinto della Retribuzione (Accordo Interconfederale 31/07/1992)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "10.33",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                      "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                      "kind": "associazione",
+                      "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                      "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                    },
+                    "page": "91",
+                    "section": "Art. 27, comma 4(d)",
+                    "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
+                  },
+                  "transformation": "'per 13 mensilità': paid in the 13th (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. d - Retribuzione globale",
+              "quote": "d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità."
+            },
+            "transformation": "Thirteen payments (months_per_year 13); art. 31 lett. B (p. 101) leaves it out of the 14th."
+          }
+        },
+        {
+          "code": "INDEMN_INT",
+          "description": "Indennita Integrativa Mensile (Art. 32 lett. d)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "50.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                      "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                      "kind": "associazione",
+                      "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                      "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                    },
+                    "page": "103",
+                    "section": "Art. 32 punto 1 lett. D",
+                    "quote": "È riconosciuta una indennità integrativa mensile di importo fisso pari a € 50,00"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "91",
+              "section": "Art. 27 c. 4 lett. c - Retribuzione globale",
+              "quote": "c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità;"
+            },
+            "transformation": "Twelve payments (months_per_year 12): art. 31 (p. 101) leaves it out of the 13th and of the 14th. Art. 27, Chiarimento a verbale, consolidated p. 92 (same source): ‘è computabile unicamente’ in the sickness, injury and maternity/paternity treatments named there. Hence the monthly allowance is not in the termination notice or unused leave indemnity base. Its ordinary monthly payment and its inclusion in sickness, injury and maternity pay are unchanged. Out of the TFR base: neither the closed list of art. 71 cc. 2-3 (p. 177) nor that of Appendix A (pp. 186-187) names it."
+          },
+          "indemnity_relevant": false,
+          "tfr_relevant": false
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          },
+          "page": "69",
+          "section": "Art. 15 D c. 3 a",
+          "quote": "il livello J con decorrenza 1º febbraio 2026 confluisce nel nuovo livello D2"
+        },
+        "transformation": "J ceases at the start of February 2026."
+      }
     }
   ],
   "ruleset": {
@@ -9716,7 +9911,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "b86b63a46600424d25e7d49d2242f2bbb6ac1adb115410cfe5aa777eb5ca6812",
+    "source_hash": "628928c5f3250dafa7974c644965d5f3f1269ba7b4f9aa68bb31fb653996c567",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -11332,7 +11527,7 @@
               "section": "Art. 41 A cc. 5, 6 e 10",
               "quote": "10. Agli effetti della retribuzione, dette ore saranno calcolate come ore feriali diurne della retribuzione individuale del lavoratore."
             },
-            "transformation": "The individual pay of art. 27 c. 3: the base and the steps, without the EDR and the 50.00. 150 hours a school year, two a day."
+            "transformation": "The engine adds the individual elements to minimo_e_anzianita under work_rules.time_supplements.individual_elements (Art. 27 c. 3 p. 91). This excludes EDR and the EUR 50 integrative allowance. Divide by 169 (Art. 28 c. 2 p. 97). The caller counts up to 150 hours per school year."
           }
         },
         {
@@ -11897,7 +12092,7 @@
           "section": "Art. 33 c. 4 lett. b",
           "quote": "b) trasferta di durata superiore alle 12 ore e fino a 24 ore: - in aggiunta a quanto previsto dal precedente comma 3, spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale."
         },
-        "transformation": "Half of 1/26 of the retribuzione individuale (art. 27 c. 3: base, steps, merit, ad personam), without the EDR and the 50 euro of the integrative allowance. It enters no TFR base: art. 71 cc. 2-3 (p. 177) lists the elements and does not name it."
+        "transformation": "The clause uses half of monthly individual pay over 26 (Art. 27 c. 3 p. 91 and Art. 28 c. 2 p. 97). The current normal base only includes minimum and steps. The pay base includes collective allowances but omits individual elements; hourly requires a different day-trip rule and facts. Neither can replace normal without regressions. Art. 71 cc. 2-3 (p. 177) excludes the allowance from TFR."
       },
       "relocation_months": {
         "alone": "1",
@@ -12764,7 +12959,7 @@
           "section": "Appendice A Art. 16",
           "quote": "2. Il lavoratore che, in forma esplicita e dietro preciso mandato scritto da parte dell'Azienda, sia assegnato temporaneamente a svolgere mansioni appartenenti ad un superiore livello di inquadramento, ha diritto al trattamento economico corrispondente all'attività svolta con il riconoscimento della posizione parametrale B, ove prevista, per il periodo relativo alla sua effettuazione."
         },
-        "transformation": "The difference between the base pay of position B of the higher level and that of the worker. DECLARED READING: it is base pay, so it enters the TFR base."
+        "transformation": "The difference between the base pay of position B of the higher level and that of the worker. DECLARED READING: it is base pay, so it enters the TFR base. Appendix A, Art. 16, Quadri, consolidated PDF p. 182 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"trascorso un periodo di 180 giorni di effettivo svolgimento delle mansioni\". Appendix B, Art. 16 c. 11, consolidated PDF p. 192 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"ovvero per 150 giorni non consecutivi nel periodo di 575 giorni calendariali.\". Appendix A p. 181 preserves four continuous months of effective service for ordinary grades. Appendix B pp. 191-192: J to 4, 120 effective days; 5 to Q, 150 effective days; consecutive or accumulated within 575 calendar days. Neither test applies to substitutions of a worker with job protection, except where the applicable clause provides for confirmation. The configured four months only represents the ordinary Appendix A passage; it does not calculate the exceptions. Temporary pay is unchanged."
       },
       "excluded_roles": []
     },

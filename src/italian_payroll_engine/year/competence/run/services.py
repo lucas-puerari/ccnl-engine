@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.absence.named.rules import with_named_leaves
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.calendar.schedule.models import PayrollSchedule
+from italian_payroll_engine.compensation.payment_day.rules import pay_until
 from italian_payroll_engine.employment.category.models import parse_worker_category
 from italian_payroll_engine.employment.change.services import (
     hours_ratio,
@@ -58,6 +59,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.balance.models import PeriodState
     from italian_payroll_engine.calendar.models import WorkCalendar
     from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.compensation.payment_day.models import ExtraMonthPay
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
     from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
     from italian_payroll_engine.extra_month.parental.services import KindDays
@@ -107,6 +109,7 @@ class YearPlan:
         kind_days: Days that accrue no rateo of one extra month only, the
             months that pay their own ratei included.
         monthly: The ratei of those months, by run id.
+        extra_month_pay: The months whose pay the extra months are.
     """
 
     schedule: PayrollSchedule
@@ -119,6 +122,7 @@ class YearPlan:
     reduced_pay_days: dict[date, Decimal] = field(default_factory=dict)
     kind_days: KindDays = field(default_factory=dict)
     monthly: dict[str, tuple[ExtraMonthAccrual, ...]] = field(default_factory=dict)
+    extra_month_pay: tuple[ExtraMonthPay, ...] = ()
 
     def without(self, kind: ExtraMonthKind) -> frozenset[date]:
         """Return the days that accrue no rateo of the extra month ``kind``.
@@ -230,6 +234,7 @@ def plan_year(
         ),
         kind_days=kind_days,
         monthly=monthly,
+        extra_month_pay=() if ccnl is None else ccnl.parameters.extra_month_pay,
     )
 
 
@@ -253,7 +258,8 @@ def run_request(
         left out as ``uncovered``.
     """
     extra_sched = year_plan.extra_months.get((run.run_kind, run.month))
-    employment = plan.employment_for(run, payment.payment_date)
+    until = pay_until(year_plan.extra_month_pay, run, plan.employment.employment_period)
+    employment = plan.employment_for(run, payment.payment_date, until)
     # A run of the year before paid late (December in January) records its
     # absences in the state after the plan was prepared: they count too.
     stated, unstated = window_days(state.accrual.extra_month_windows)

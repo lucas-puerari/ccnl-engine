@@ -692,57 +692,60 @@
       "institute": "apprenticeship",
       "variant": "grade_1b_2b",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_1b_2b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[D2]"
       ],
-      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15."
+      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15. Normal training lasts 30 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_grade_3b",
       "institute": "apprenticeship",
       "variant": "grade_3b",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_3b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[C2]"
       ],
-      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively."
+      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively. Normal training lasts 30 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_grade_4b_q",
       "institute": "apprenticeship",
       "variant": "grade_4b_q",
       "source": {
-        "document_id": "servizi-ambientali-2022-05-18",
-        "section": "Art. 14 tabella"
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 14 c. 5"
       },
       "discriminant": "grade_4b_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_qualified_pay_at_the_end[C1]"
       ],
-      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods."
+      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods. Normal training lasts 36 months; state Apprentice.training_ends_on for an extended term."
     },
     {
       "id": "apprenticeship_net_pay_ceiling",
@@ -1239,6 +1242,21 @@
       "remediation": "State Employment.higher_duties. DECLARED: the difference is base pay and enters the TFR base."
     },
     {
+      "id": "base_salary_higher_duties_appendix_a_quadri",
+      "institute": "base_salary",
+      "variant": "higher_duties_appendix_a_quadri",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Appendix A, Art. 16, Quadri"
+      },
+      "discriminant": "higher_duties_appendix_a_quadri",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.higher_duties",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only the ordinary four-month Appendix A passage is represented. Track 180 days of actual Quadri duties for permanent attribution; replacement of an absent worker with job protection does not count. No immediate difference to temporary pay."
+    },
+    {
       "id": "base_salary_historical_levels",
       "institute": "base_salary",
       "variant": "historical_levels",
@@ -1323,6 +1341,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
       ],
       "remediation": "State the amount as a non-absorbable individual element."
+    },
+    {
+      "id": "base_salary_legacy_j_january",
+      "institute": "base_salary",
+      "variant": "legacy_j_january",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 27 renewal; Art. 15 D c. 3 a p. 69"
+      },
+      "discriminant": "legacy_j_january",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[J].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_legacy_j_merges_in_february"
+      ],
+      "remediation": "Use J for January (EUR 1,226.54) and D2 from February (EUR 1,439.36); January D2 means old 1B (EUR 1,355.01). Prior service and company progression are separate clauses."
     },
     {
       "id": "base_salary_level_table_j_to_q_2024",
@@ -4531,14 +4566,16 @@
       "variant": "study_hourly_individual",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 41 A comma 10"
+        "section": "Art. 41 A c. 10"
       },
       "discriminant": "study_hourly_individual",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 41 A comma 10); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_hours]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_study_hourly_individual. Calculate study leave using ordinary weekday individual hourly wage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_study_hours_use_individual_hourly_pay"
+      ],
+      "remediation": "State AbsenceEvent.reason study_hours. The hourly base is minimum, steps and individual pay over 169, not EDR or the integrative allowance."
     },
     {
       "id": "paid_leave_union_assemblies",
@@ -6121,6 +6158,21 @@
       "remediation": "State serious_illness and the stays or the days of therapy."
     },
     {
+      "id": "sickness_short_deduction_collection_order",
+      "institute": "sickness",
+      "variant": "short_deduction_collection_order",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 43 G c. 2"
+      },
+      "discriminant": "short_deduction_collection_order",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Documented only: offset the monthly integrative allowance first, then carry year-end debt into the next first quarter within the annual ceiling, then use CRA or equivalent. Two EUR 45 assessments with sufficient employer pay can collect EUR 90 now instead of EUR 50, a EUR 40 timing difference; affected headcount unknown."
+    },
+    {
       "id": "sickness_short_episode_deduction",
       "institute": "sickness",
       "variant": "short_episode_deduction",
@@ -7516,6 +7568,21 @@
       "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_incapacity_advance_three_months. Permit advance up to three global monthly salaries during incapacity appeal."
     },
     {
+      "id": "termination_tfr_ordinary_night_month_threshold",
+      "institute": "termination_tfr",
+      "variant": "ordinary_night_month_threshold",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 71 c. 2"
+      },
+      "discriminant": "ordinary_night_month_threshold",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Automatic threshold needs monthly days actually worked and days with ordinary night work, or an optional caller-supplied monthly eligibility fact. Omitted fact should preserve current payroll with a non-blocking notice. Until then state NightShiftEvent.regular consistently from the contractual ratio. Nine eight-hour nights in 20 worked days at EUR 2,080.19/169 and 33%: EUR 292.47 of TFR base and EUR 21.66 gross accrual at risk; affected headcount unknown."
+    },
+    {
       "id": "termination_tfr_pre_2008_extra_allowances",
       "institute": "termination_tfr",
       "variant": "pre_2008_extra_allowances",
@@ -7916,6 +7983,21 @@
       "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 109: \"superiore a trenta giorni calendariali consecutivi\"."
     },
     {
+      "id": "travel_allowance_individual_daily_base",
+      "institute": "travel_allowance",
+      "variant": "individual_daily_base",
+      "source": {
+        "document_id": "igiene-ambientale-consolidato-2026",
+        "section": "Art. 33 c. 4 b"
+      },
+      "discriminant": "individual_daily_base",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.daily_share",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add a daily share base for minimum, steps, merit and ad personam, excluding EDR and integrativa. At EUR 2,080.19 plus EUR 100 individually: EUR 40.00 today vs EUR 41.93 per qualifying day (EUR 1.93 posted difference). Frequency and affected headcount unknown."
+    },
+    {
       "id": "travel_allowance_overnight",
       "institute": "travel_allowance",
       "variant": "overnight",
@@ -7979,7 +8061,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[long_second]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[short_second]"
       ],
-      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states."
+      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states. Cycle eligibility is implemented; the separate individual_daily_base row tracks the missing individual earnings."
     },
     {
       "id": "travel_allowance_subsistence",
@@ -8013,7 +8095,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[twelve]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[whole_day]"
       ],
-      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states."
+      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states. Cycle eligibility is implemented; the separate individual_daily_base row tracks the missing individual earnings."
     },
     {
       "id": "unemployment_supplement_naspi_initial_amount",
@@ -8431,14 +8513,14 @@
       "variant": "asso_higher_duties_120_150_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 16 comma 11"
+        "section": "Appendix B, Art. 16 c. 11 (pp. 191-192)"
       },
       "discriminant": "asso_higher_duties_120_150_days",
       "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 16 comma 11); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for worker_category_asso_higher_duties_120_150_days. Promote J-4 after 120 and 5-Q after 150 qualifying consecutive or nonconsecutive days in 575-day window."
+      "remediation": "Appendix B pp. 191-192: Appendix A p. 181 preserves four continuous months of effective service for ordinary grades. Appendix B pp. 191-192: J to 4, 120 effective days; 5 to Q, 150 effective days; consecutive or accumulated within 575 calendar days. Neither test applies to substitutions of a worker with job protection, except where the applicable clause provides for confirmation. Track actual duty days by level and calendar window; no immediate difference to temporary pay."
     },
     {
       "id": "worker_category_asso_j_hire_2022_transition",

@@ -167,7 +167,13 @@ def test_the_sickness_pay_of_the_sales_staff(
 @pytest.mark.parametrize("role", _SALES)
 @pytest.mark.parametrize("subsector", [None, "birra_malto", "avicoli", "saccarifero"])
 def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None:
-    """Art. 13, p. 174: terms at 5 and 10 years; "ridotti alla metà" on resignation."""
+    """Sales Art. 13, pp. 172-173: "hanno raggiunto i cinque anni ... e non i dieci".
+
+    Category II dismissal at each anniversary: 30 and 60 days. At level 3
+    base only, 1,566.16 x 30/30 and x 60/30 give 1,566.16 and 3,132.32.
+    Resignation terms are "ridotti alla metà"; the existing half-day rounding
+    is unchanged.
+    """
     rules = load_ccnl(_ID).work_rules
     assert rules is not None
     notice = (
@@ -184,8 +190,8 @@ def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None
         override = notice.level_override(level, frozenset({role}))
         assert override is not None
         found = [
-            notice.band(override.table_level, cause, months, _I, part_month=True)
-            for months in (59, 60, 119, 120)  # and some days
+            notice.band(override.table_level, cause, months, _I, part_month=part)
+            for months, part in ((59, True), (60, False), (119, True), (120, False))
         ]
         assert [(b.months or 0, b.days or 0) for b in found if b] == [
             terms[0],
@@ -233,18 +239,28 @@ def test_a_month_of_sickness_past_the_fifth(
 
 @pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
-    ("level", "amount"), [("2", "3066.65"), ("3", "1270.14")], ids=["first", "second"]
+    ("level", "hired", "step_adjustment", "amount"),
+    [
+        ("2", date(2025, 4, 1), 0, "3066.65"),
+        ("3", date(2025, 4, 1), 0, "1270.14"),
+        ("3", date(2021, 3, 31), -60, "2540.28"),
+        ("3", date(2016, 3, 31), -120, "5080.56"),
+    ],
+    ids=["first", "second", "five-year-anniversary", "ten-year-anniversary"],
 )
-def test_the_indemnity_of_a_salesman_without_notice(level: str, amount: str) -> None:
-    """Art. 13, p. 174, after one year: one month, 30 days, and 15 days.
+def test_the_indemnity_of_a_salesman_without_notice(
+    level: str, hired: date, step_adjustment: int, amount: str
+) -> None:
+    """Sales Art. 13, p. 173: "hanno raggiunto" five or ten years, 30 or 60 days.
 
-    The year has no EDR and no IAR in the 14th (Art. 5, p. 167).  Level 2:
-    (2637.04 x 14 - 10.33 - 108.40) / 360 x 30 = 3066.65.  Level 3: 1566.16 +
-    522.32 + 10.33 + 85.41 = 2184.22, (2184.22 x 14 - 10.33 - 85.41) / 360 x 15
-    = 1270.14.
+    There is no EDR or IAR in the 14th (Art. 5). Level 2 at 30 days:
+    (2637.04 x 14 - 10.33 - 108.40) / 360 x 30 = 3066.65. Level 3 before
+    any pay increments: 1566.16 + 522.32 + 10.33 + 85.41 = 2184.22.
+    (2184.22 x 14 - 10.33 - 85.41) / 360 x 15, 30 or 60 gives 1270.14,
+    2540.28 or 5080.56. Step service is held at zero for the anniversary cases
+    to isolate the notice term.
     """
     ended = date(2026, 3, 31)
-    hired = date(2025, 4, 1)
     result = commercio_run(
         NoticeIndemnityEvent(ended),
         payment_date=ended,
@@ -258,7 +274,12 @@ def test_the_indemnity_of_a_salesman_without_notice(level: str, amount: str) -> 
         employment_period=EmploymentPeriod(
             hired, ended, TerminationCause.DISMISSAL, just_cause=False
         ),
-        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        seniority=SeniorityFact(
+            0,
+            hired,
+            SenioritySource.EMPLOYER_RECORDS,
+            step_months_adjustment=step_adjustment,
+        ),
     )
     assert [
         i.amount for i in result.pay_items if isinstance(i, NoticeIndemnityItem)

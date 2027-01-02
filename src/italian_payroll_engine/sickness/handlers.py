@@ -67,6 +67,9 @@ from italian_payroll_engine.sickness.pay.reference.historical.rules import (
 from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (
     hospital_daily_allowance,
 )
+from italian_payroll_engine.sickness.pay.tuberculosis.rules import (
+    tuberculosis_allowance,
+)
 from italian_payroll_engine.sickness.short.rules import (
     short_notice,
     with_short_deduction,
@@ -297,7 +300,10 @@ def _handle_sickness_episode(
     if pay is None:
         return effect
     effect.items, effect.intents, deltas = _postings(
-        pay, ctx, hospital_daily_allowance(event, pay, terms)
+        pay,
+        ctx,
+        hospital_daily_allowance(event, pay, terms)
+        + tuberculosis_allowance(event, pay, terms),
     )
     adjustment = carenza_adjustment(event, terms)
     if adjustment is not None:

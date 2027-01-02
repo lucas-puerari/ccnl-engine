@@ -1,10 +1,12 @@
-"""Rate of the part-time supplementary hours past a yearly share.
+"""Rate of the part-time supplementary hours past a share of the agreed time.
 
 Federmeccanica (CCNL 5 February 2021, p. 58): 10% until the supplementary
 hours exceed 50% of the agreed annual part-time hours, 20% on the excess;
 Logistica Confetra art. 56: 18% up to 30% of the agreed annual hours, 40% on
-the excess.  The supplementary hours worked earlier in the year and the
-agreed annual hours are facts of the timesheet
+the excess.  Panificazione artigianato art. 37: 10% up to 85% of the full-time
+week, 20% past it, the hours already worked in the week being
+``OvertimeEvent.weekly_hours_before``.  The supplementary hours worked earlier
+in the year and the agreed annual hours are facts of the timesheet
 (``OvertimeEvent.supplementary_hours_before`` and ``agreed_annual_hours``);
 without them only the base band applies and the run has a missing-fact
 issue.
@@ -81,6 +83,10 @@ class SupplementaryExcess(BaseModel):
         monthly: Apply the share to agreed monthly rather than annual hours.
         annual_when_stated: In a monthly rule, accept annual hours without
             monthly hours for an approved schedule active only in some months.
+        full_time_week: Hours of the full-time week the share is of, when the
+            limit is on every hour of the week (Panificazione artigianato art.
+            37: "85% dell'orario a tempo pieno settimanale"); ``None`` for a
+            limit on the supplementary hours of the year or the month.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -91,18 +97,40 @@ class SupplementaryExcess(BaseModel):
     provenance: RuleProvenance
     monthly: bool = False
     annual_when_stated: bool = False
+    full_time_week: Decimal | None = Field(default=None, gt=0)
 
     def agreed_hours(self, event: OvertimeEvent) -> Decimal | None:
         """Select the monthly or annual threshold period from the event.
 
         Returns:
-            The agreed hours for that period, or ``None`` if not stated.
+            The agreed hours for that period, or ``None`` if not stated; the
+            full-time week of a weekly limit.
         """
+        if self.full_time_week is not None:
+            return self.full_time_week
         if not self.monthly:
             return event.agreed_annual_hours
         if self.annual_when_stated and event.agreed_monthly_hours is None:
             return event.agreed_annual_hours
         return event.agreed_monthly_hours
+
+    def hours_before(self, event: OvertimeEvent) -> Decimal | None:
+        """Select the earlier hours of the event the limit counts.
+
+        Returns:
+            Every hour of the week for a weekly limit, else the supplementary
+            hours of the period; ``None`` if not stated.
+        """
+        if self.full_time_week is not None:
+            return event.weekly_hours_before
+        return event.supplementary_hours_before
+
+    @property
+    def hours_before_fact(self) -> str:
+        """Name the input of the earlier hours the limit counts."""
+        if self.full_time_week is not None:
+            return "weekly_hours_before"
+        return "supplementary_hours_before"
 
     @property
     def agreed_hours_fact(self) -> str:
@@ -116,6 +144,9 @@ class SupplementaryExcess(BaseModel):
             raise ValueError(msg)
         limits = [s.up_to for s in self.daily_shares]
         stated = [x for x in limits if x is not None]
+        if self.full_time_week is not None and (self.monthly or limits):
+            msg = "a share of the full-time week is not monthly nor by the day"
+            raise ValueError(msg)
         if limits and (limits[-1] is not None or stated != sorted(set(stated))):
             msg = "daily_shares go up by hours, and the last has no limit"
             raise ValueError(msg)
@@ -159,11 +190,11 @@ def with_daily_share(ccnl: CCNL, daily: Decimal | None) -> CCNL:
 
 @dataclass(frozen=True)
 class ExcessRate:
-    """The supplementary hours of an event past the yearly share.
+    """The supplementary hours of an event past the share.
 
     Attributes:
         hours: Hours of the event past the share.
-        threshold: Supplementary hours of the year at which the share ends.
+        threshold: Hours of the year, month or week at which the share ends.
         rate: Premium of those hours.
         unknown: Whether a fact the split needs is missing.
     """
@@ -177,12 +208,12 @@ class ExcessRate:
 def excess_rate(
     event: OvertimeEvent, rule: SupplementaryExcess | None
 ) -> ExcessRate | None:
-    """Return the hours of ``event`` past the yearly share of ``rule``.
+    """Return the hours of ``event`` past the share of ``rule``.
 
     Returns:
         ``None`` for an event that is not supplementary work or a CCNL
         without the clause in force on its day; otherwise the excess,
-        ``unknown`` when the earlier hours or the annual hours are missing.
+        ``unknown`` when the earlier hours or the agreed hours are missing.
     """
     if rule is None or event.kind not in {
         OvertimeKind.SUPPLEMENTARY,
@@ -193,7 +224,7 @@ def excess_rate(
     if period is None or period.is_gap:
         return None
     rate = rule.rate.value_at(event.event_date)
-    before = event.supplementary_hours_before
+    before = rule.hours_before(event)
     agreed = rule.agreed_hours(event)
     if before is None or agreed is None:
         return ExcessRate(rate=rate, unknown=True)

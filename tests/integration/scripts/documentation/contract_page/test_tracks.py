@@ -40,7 +40,7 @@ _AGREEMENTS = sorted(
         ("2 sotto", "5 4", "partenza due livelli sotto", ""),
         ("cicli stagionali operai (livelli 3-5)", "3 4 5", "stagionale operai", ""),
         ("gruppo_1_operai", "3 2", "gruppo 1 operai", ""),
-        ("gruppo_b4_addetti", "B3", "addetti", ""),
+        ("gruppo_b3_addetti", "B3", "addetti", ""),
         ("prof_L6_L8_obiettivo_1", "6 7 8", "aree del Mezzogiorno", ""),
         ("qualifica_diploma", "4", "qualifica e diploma", ""),
         ("professional_annex_twelve", "I II", "allegato 12", ""),

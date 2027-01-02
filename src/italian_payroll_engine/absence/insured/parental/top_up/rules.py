@@ -109,6 +109,9 @@ class ParentalTopUp(BaseModel):
     law leaves unpaid; such a day within the cap has the top-up itself.
     ``earlier_clause_open`` says that the days before ``valid_from`` have
     another clause, not modelled: their leave is reported so.
+    ``only_unindemnified`` is a month after those INPS pays: a day with an
+    indemnity has no top-up and does not use ``max_days`` (Distribuzione
+    cooperativa: "un ulteriore mese di astensione facoltativa").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -116,6 +119,7 @@ class ParentalTopUp(BaseModel):
     rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
     max_days: int | None = Field(default=None, ge=1)
     covers_unindemnified: bool = False
+    only_unindemnified: bool = False
     valid_from: date | None = None
     only_standard_rate: bool = False
     of_monthly_pay: bool = False
@@ -180,7 +184,9 @@ class ParentalTopUp(BaseModel):
             at the standard rate only where the terms of the day say so, and
             with company months on a day known to be paid nothing.
         """
-        if rate is None and not self.covers_unindemnified:
+        if rate is None and not (self.covers_unindemnified or self.only_unindemnified):
+            return False
+        if rate is not None and self.only_unindemnified:
             return False
         if self.valid_from is not None and day < self.valid_from:
             return False

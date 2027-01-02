@@ -230,13 +230,18 @@ class CompetenceYearPlan:
     def timeline(self) -> Timeline:  # noqa: D102 - the employment from each date
         return self._timeline
 
-    def employment_for(self, run: PayrollRun, paid_on: date) -> Employment:
+    def employment_for(
+        self, run: PayrollRun, paid_on: date, pay_until: date | None = None
+    ) -> Employment:
         """Return the employment of ``run`` paid on ``paid_on``.
+
+        ``pay_until`` is the last day of the month whose pay an extra month is,
+        by a clause of the CCNL.
 
         Returns:
             :func:`~italian_payroll_engine.year.competence.apprentice.rules.employment_on`.
         """
-        return employment_on(self._timeline, run, paid_on, self.year)
+        return employment_on(self._timeline, run, paid_on, self.year, pay_until)
 
     def facts_for(self, run: PayrollRun) -> PeriodFacts:
         """Return the facts of ``run``.

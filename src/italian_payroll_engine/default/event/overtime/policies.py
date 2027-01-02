@@ -53,10 +53,15 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "no election to bank overtime: pay the ordinary overtime hour and "
         "its full premium; a rest election must be stated by the caller"
     ),
-    "OvertimeEvent.weekly_hours_before": absence_is_fact(
+    "OvertimeEvent.weekly_hours_before": requires_fact(
+        "overtime",
+        "event.weekly_hours_before",
+        FactEnforcement.REPORTED,
         "unknown preceding hours of the week: threshold-only overtime bands "
         "cannot be selected without this timesheet fact or a caller multiplier; "
-        "the event is rejected when no unthresholded band applies"
+        "the event is rejected when no unthresholded band applies, and "
+        "supplementary hours of a weekly limit take the base band with a "
+        "missing_fact weekly_hours_before",
     ),
     "OvertimeEvent.exempt_quota_hours_before": absence_is_fact(
         "agreed overtime, outside the regime of the quote esenti: no premium "

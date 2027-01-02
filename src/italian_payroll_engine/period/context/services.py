@@ -61,6 +61,7 @@ class RunContext:
     Attributes:
         request: The period calculation request.
         defaulted_subsector: Whether the level supplied an unstated material.
+        defaulted_week: Whether the CCNL supplied an unstated full-time week.
         repo: Knowledge repository the rules are loaded from.
         resolver: Policy resolver of the pay-item kinds.
         contract: CCNL, level, dates and yearly rules.
@@ -122,6 +123,7 @@ class RunContext:
     nurse_overtime_rate: Decimal | None = None
     inps_pay: Decimal = Decimal(0)
     defaulted_subsector: bool = False
+    defaulted_week: bool = False
     public_regime_notice: CalculationIssue | None = None
     tfr_only_pay: Decimal = Decimal(0)
 

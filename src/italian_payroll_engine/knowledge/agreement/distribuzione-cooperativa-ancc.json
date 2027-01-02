@@ -56,6 +56,16 @@
           "43"
         ],
         "jurisdiction": "it"
+      },
+      {
+        "document_id": "cnel-h016-92765",
+        "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+        "published_on": "2011-12-22",
+        "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c",
+        "pages": [],
+        "jurisdiction": "it"
       }
     ],
     "extraction": {
@@ -164,6 +174,25 @@
         "kind": "info",
         "text": "TERMINATION NOTICE (art. 200 of the 2011 text, unchanged by the renewals of 2019 and 2024): calendar days, the same for resignation; Quadri and I 60, 90, 120; II and III 30, 45, 60; IV and V 20, 30, 45; VI 15, 20, 20; up to 5, up to 10, over 10 years; from the next 1st or 16th; indemnity out of the TFR base (art. 202).",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "simplification",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 9 A c. 5, renewal of 2024, CNEL 183889 p. 3): the CCNL expires on 31 March 2027. Without an agreement, 'dopo un periodo di 6 mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d indennità di vacanza contrattuale) per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "limitation": {
+          "variant": "vacancy_allowance_2027",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2027-10-01"
+          },
+          "remediation": "Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 9 from 1 October 2027 at 30% of the 2027 forecast.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The ISTAT forecast of the IPCA net of imported energy for 2027 (June 2027) and the renewal of the CCNL Distribuzione Cooperativa, or its absence on 30 September 2027",
+            "expected_by": "2027-09-30"
+          }
+        }
       }
     ]
   },
@@ -838,6 +867,29 @@
         }
       ]
     },
+    "extra_month_pay": [
+      {
+        "kind": "thirteenth",
+        "month": 11,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "102",
+            "section": "Art. 190 c. 1",
+            "quote": "un importo pari ad una mensilità della retribuzione di fatto di cui all'art. 184 (esclusi gli assegni familiari) nella misura dovuta al lavoratore nel mese di novembre"
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    ],
     "seniority_increments": {
       "cadence_months": 36,
       "maximum_count": 10,
@@ -980,7 +1032,27 @@
           }
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "on_promotion": {
+        "at_next_increment": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "98",
+            "section": "Art. 182 c. 4",
+            "quote": "In occasione del nuovo scatto l'importo degli scatti maturati successivamente al 1º gennaio 1974 saranno calcolati in base ai valori indicati nella tabella di cui al presente articolo, senza liquidazione di arretrati per gli scatti maturati per il periodo pregresso."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1043,7 +1115,7 @@
         "extra_months": false,
         "solidarity_rate": "0.1",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-ancc-rinnovo-2024-183889",
@@ -1057,16 +1129,19 @@
             "section": "Art. 16 Assistenza sanitaria integrativa",
             "quote": "sono iscritti al Fondo Coopersalute i lavoratori dipendenti [...] assunti a tempo indeterminato con contratto a tempo pieno e con contratto a tempo parziale, ad esclusione dei quadri [...] sono iscritti al Fondo Coopersalute i lavoratori [...] assunti con contratto di apprendistato [...] un contributo a carico dell'impresa, pari a: per tutto il personale assunto, iscritto al Fondo Coopersalute, 14,00 euro mensili per ciascun iscritto a partire dal 1° gennaio 2025"
           },
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-14T00:00:00Z",
-            "effective_from": "2025-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-14-ai-funds"
-          }
+          "transformation": "Art. 16 c. 6 (p. 5: 'È dovuta al Fondo Coopersalute una quota una tantum di iscrizione, a carico dell'impresa, pari a 30,00 euro per ciascun iscritto.'): enrolment_fee, 30.00 euro once, in the month the worker is enrolled."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          },
+          "first_only": true
         }
       },
       {
@@ -1126,6 +1201,56 @@
             "review_id": "2026-11-14-ai-funds"
           }
         }
+      },
+      {
+        "code": "contributo_servizio",
+        "description": "Contributo di servizio contrattuale, art. 223 and Allegato 10",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "TERZO_ELEMENTO",
+          "INDENNITA_FUNZIONE"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "156",
+            "section": "Allegato 10 art. 1",
+            "quote": "viene fissato nella misura dello 0,10% sull'ammontare delle retribuzioni mensili lorde e sono tenuti a corrisponderlo tanto le cooperative che i propri dipendenti"
+          },
+          "transformation": "The clause read as written."
+        },
+        "on_statement": true
       }
     ],
     "employer_funds": [
@@ -1176,7 +1301,201 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "27",
+              "section": "Art. 15 c. 3",
+              "quote": "Viene stabilito l'obbligo di effettuare un versamento al momento dell'adesione al Fondo a titolo di iscrizione, pari a euro 15,50 di cui euro 3,62 a carico del dipendente"
+            },
+            "transformation": "The clause read as written."
+          }
         }
+      }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_ADDENDUM_2026",
+        "covers_from": "2023-11-01",
+        "covers_until": "2024-03-31",
+        "installments": [
+          {
+            "paid_in": "2026-01-01",
+            "required_role": "una_tantum_addendum_2024",
+            "amounts": {
+              "Q": "301.04",
+              "1": "273.89",
+              "2": "238.47",
+              "3S": "212.50",
+              "3": "197.15",
+              "4S": "182.99",
+              "4": "170.00",
+              "5": "153.47",
+              "6": "118.06"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "73",
+            "section": "Addendum 29 marzo 2024",
+            "quote": "le imprese che da novembre 2023 a marzo 2024 non hanno aderito all'iniziativa datoriale di erogazione unilaterale salariale pari a € 30,00 mensili erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026."
+          },
+          "transformation": "The clause read as written."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "73",
+              "section": "Addendum 29 marzo 2024",
+              "quote": "erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026"
+            },
+            "transformation": "The addendum states no period and no reduction: the amount is paid whole to who is in service, the reading of the Autoscuole agreement, more favourable to the worker."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "71",
+              "section": "Erogazione Una Tantum",
+              "quote": "saranno riproporzionati per i lavoratori a part-time"
+            },
+            "transformation": "Reading: the rule of the 350 euro of the same renewal."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "73",
+              "section": "Addendum",
+              "quote": "le imprese che da novembre 2023 a marzo 2024 non hanno aderito all'iniziativa datoriale di erogazione unilaterale salariale pari a € 30,00 mensili erogheranno un importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli di inquadramento entro la fine del mese di gennaio 2026."
+            },
+            "transformation": "Pay of November 2023 to March 2024, arrears of earlier years."
+          }
+        },
+        "whole_in_service": true
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-29",
+        "tables_from": "2024-04-01",
+        "source": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "70",
+          "section": "Art. 185, Aumenti retributivi minimi tabellari",
+          "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti salariali"
+        },
+        "minimum_before": {
+          "6": "764.87",
+          "5": "994.33",
+          "4": "1101.43",
+          "4S": "1185.58",
+          "3": "1277.37",
+          "3S": "1376.79",
+          "2": "1545.06",
+          "1": "1774.53",
+          "Q": "1950.45"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "70",
+          "section": "Art. 185, Aumenti retributivi minimi tabellari",
+          "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti salariali"
+        },
+        "allowances": [
+          {
+            "code": "IND_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "reading": "Measured on the paga base, it rises with the renewal: the reading of the Confcommercio agreement, from Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5."
+          }
+        ]
       }
     ]
   },
@@ -1489,6 +1808,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "41.72"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "42.93"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "44.15"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "45.54"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -1752,6 +2117,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "54.23"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "55.81"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "57.39"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "59.20"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -2017,6 +2428,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "60.07"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "61.82"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "63.57"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "65.57"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -2280,6 +2737,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "64.66"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "66.54"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "68.43"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "70.58"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -2545,6 +3048,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "69.67"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "71.70"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "73.73"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "76.05"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -2808,6 +3357,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "75.09"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "77.28"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "79.46"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "81.96"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -3073,6 +3668,52 @@
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "84.27"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "86.72"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "89.18"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "91.98"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -3336,6 +3977,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-distribuzione-cooperativa-terzo-elemento"
             }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "96.78"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "99.60"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "102.42"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "105.64"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
           }
         }
       ],
@@ -3658,6 +4345,52 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di cassa o di maneggio di denaro (art. 188): 5% della paga base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": "2025-12-01",
+                "value": "106.38"
+              },
+              {
+                "valid_from": "2025-12-01",
+                "valid_until": "2026-11-01",
+                "value": "109.48"
+              },
+              {
+                "valid_from": "2026-11-01",
+                "valid_until": "2027-03-01",
+                "value": "112.58"
+              },
+              {
+                "valid_from": "2027-03-01",
+                "valid_until": null,
+                "value": "116.12"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "102",
+              "section": "Art. 188",
+              "quote": "compete un’”indennità di cassa o di maneggio di denaro” nella misura del 5% (cinque per cento) della paga base nazionale conglobata per le rispettive qualifiche."
+            },
+            "transformation": "The clause read as written."
+          }
         }
       ],
       "provenance": {
@@ -3686,7 +4419,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "c83f8140674a1118925eb6f06a2c612e9b8c4cf3ba2b69ffb1d7580de990671f",
+    "source_hash": "f895742226335b9ce669ee172cdb02d9805b3aa84d8db2f28cb39183c26bb141",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3909,6 +4642,197 @@
               "review_id": "2026-11-14-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Supplementary hours of a part time, 35% all-inclusive (art. 108 c. 3)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "54",
+              "section": "Art. 108 c. 3",
+              "quote": "la maggiorazione forfettariamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolarsi sulla quota oraria della retribuzione di fatto di cui all'art. 184."
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_COLLOCAZIONE",
+          "description": "Part-time hours moved under an elastic clause, 1.5% (art. 109 c. 4)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.015"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "55",
+              "section": "Art. 109 c. 4",
+              "quote": "le ore di lavoro normali effettivamente oggetto di variazione verranno retribuite con una maggiorazione pari all'1,5%"
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_AUMENTO",
+          "description": "Part-time hours added under an elastic clause, 36.5% (art. 109 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "0.365"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_on_actual_pay": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "56",
+              "section": "Art. 109 c. 5",
+              "quote": "verranno retribuite con la quota oraria della retribuzione di fatto e con la maggiorazione del 35% +1,5% (36,50%)"
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_DIURNO_PREPOSTI",
+          "description": "Staff with directive duties: no pay for weekday overtime (art. 123 c. 1)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "79",
+              "section": "Art. 123 c. 1",
+              "quote": "è tenuto a prestare servizio anche dopo l'orario di lavoro per il tempo strettamente necessario per il regolare svolgimento delle funzioni, senza compenso per il lavoro straordinario."
+            },
+            "transformation": "The clause read as written."
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_PREPOSTI",
+          "description": "Staff with directive duties: no pay for weekday overtime (art. 123 c. 1)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "Q",
+            "1",
+            "2"
+          ],
+          "hour_paid": false,
+          "role": "preposto_direzione",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "79",
+              "section": "Art. 123 c. 1",
+              "quote": "è tenuto a prestare servizio anche dopo l'orario di lavoro per il tempo strettamente necessario per il regolare svolgimento delle funzioni, senza compenso per il lavoro straordinario."
+            },
+            "transformation": "The clause read as written."
+          },
+          "hour_threshold_per_week": 48
         }
       ],
       "hourly_divisor_weekly_hours": 38,
@@ -4154,6 +5078,31 @@
           }
         }
       ],
+      "default_week": {
+        "hours": "38",
+        "hired_after": "2011-12-22",
+        "later_hire_hours": "40",
+        "subsector_hours": {
+          "piccola_impresa_minore": "40"
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "75",
+            "section": "Art. 113 cc. 1, 5",
+            "quote": "l'orario settimanale di lavoro per i lavoratori assunti successivamente alla data di sottoscrizione del presente accordo di rinnovo è fissato in 40 ore settimanali, con il relativo divisore di cui all'art. 187 (divisore 168)"
+          },
+          "transformation": "Art. 113 c. 1 sets 38 hours; the renewal was signed on 22 December 2011. The small firms of Titolo XV work 40 hours whatever the hire (renewal of 2024, art. 147, p. 59)."
+        }
+      },
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
@@ -4237,7 +5186,7 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "uiltucs-ccnl-cooperazione-2011",
@@ -4251,17 +5200,11 @@
               "section": "Art. 132 c. 1 Lavoro festivo",
               "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni di cui all'art. 131, dovranno essere retribuite come lavoro straordinario festivo"
             },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T00:00:00Z",
-              "effective_from": "2011-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-14-ai-overtime-rates"
-            }
-          }
+            "transformation": "Art. 132 c. 1 sends the hours worked on a holiday to the premium of the holiday overtime, 35%. Art. 202 c. 3 III (CNEL 92765, p. 106: 'i compensi per lavoro straordinario e supplementare, per lavoro festivo') keeps them out of the TFR: tfr excluded. Art. 126 c. 1, to which art. 132 sends, pays the hour on the retribuzione di fatto of art. 184, individual elements included, and the 35% on the retribuzione normale of art. 183: base_of_premium."
+          },
+          "tfr": "excluded",
+          "base": "gross_incl_allowances",
+          "base_of_premium": true
         },
         {
           "code": "ANCC_RIPOSO",
@@ -4304,7 +5247,51 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "80",
+            "section": "Art. 126 c. 1",
+            "quote": "verranno retribuite con la quota oraria della retribuzione di fatto, di cui all'art. 184 e con le seguenti maggiorazioni da calcolare sulla quota oraria della retribuzione normale di cui all'art. 183"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "elastic_allowance": {
+        "minimum_yearly": "155",
+        "band_rates": {
+          "OT_CLAUSOLA_COLLOCAZIONE": "0"
+        },
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "55-56",
+            "section": "Art. 109 c. 4",
+            "quote": "In alternativa le parti interessate possono concordare un'indennità annuale pari ad almeno 155,00 euro, da corrispondere per quote mensili. Tale indennità non incide sugli istituti indiretti e differiti, di legge e di contratto, ivi compreso il trattamento di fine rapporto."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4374,6 +5361,27 @@
             {
               "weekly_hours": "38",
               "hours": "32"
+            },
+            {
+              "weekly_hours": "38.5",
+              "hours": "32",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-h016-92765",
+                    "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                    "published_on": "2011-12-22",
+                    "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+                  },
+                  "page": "157-158",
+                  "section": "Allegato 13, III",
+                  "quote": "con l’adozione dell’orario settimanale di 38 ore e mezzo residuano 32 ore"
+                },
+                "transformation": "A week of 38.5 hours leaves 32 of the 104 hours (72 absorbed: the 32 of the abolished holidays and 40 of the 72 of reduction); the 16 hours more of the firms with over 15 employees cannot be absorbed: 48 in all. DECLARED READING: given to every firm, since the absorption knows no size."
+              }
             }
           ],
           "provenance": {
@@ -4422,6 +5430,27 @@
             {
               "weekly_hours": "38",
               "hours": "48"
+            },
+            {
+              "weekly_hours": "38.5",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-h016-92765",
+                    "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                    "published_on": "2011-12-22",
+                    "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+                  },
+                  "page": "157-158",
+                  "section": "Allegato 13, III",
+                  "quote": "con l’adozione dell’orario settimanale di 38 ore e mezzo residuano 32 ore"
+                },
+                "transformation": "A week of 38.5 hours leaves 32 of the 104 hours (72 absorbed: the 32 of the abolished holidays and 40 of the 72 of reduction); the 16 hours more of the firms with over 15 employees cannot be absorbed: 48 in all. DECLARED READING: given to every firm, since the absorption knows no size."
+              }
             }
           ],
           "ramp": {
@@ -4660,37 +5689,105 @@
             "review_id": "2026-11-14-ai-leave-termination"
           }
         }
+      },
+      "flexibility": {
+        "normal_weekly_hours": "40",
+        "bands": [
+          {
+            "up_to_hours": "44",
+            "minutes": "45",
+            "programme_weeks": 24
+          }
+        ],
+        "calendar_year": true,
+        "payout_months_after": 12,
+        "premium_band": "OT_DIURNO",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "77",
+            "section": "Art. 118 c. 2",
+            "quote": "l'incremento del monte ore annuo di permessi retribuiti, di cui all'art. 115, sarà pari a 45 minuti per ciascuna settimana di superamento dell'orario normale settimanale."
+          },
+          "transformation": "The clause read as written."
+        }
       }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "comporto_calendar_year": true,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "uiltucs-ccnl-cooperazione-2011",
-            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo 2011 (UILTuCS)",
-            "kind": "associazione",
-            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
-            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
           },
-          "page": "182-184",
-          "section": "Artt. 162 c. 1 and 164 cc. 3-5 (malattia)",
-          "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione. [...] una integrazione di quanto il lavoratore percepisce dall'INPS [...] fino al raggiungimento del normale trattamento economico complessivo [...] Ferma restando la corresponsione della normale retribuzione per i primi tre giorni di malattia (periodo di carenza), l'integrazione a carico della cooperativa non è dovuta per i giorni in cui l'INPS non corrisponda, per qualsiasi motivo, l'indennità di malattia da esso dovuta."
+          "page": "91-93",
+          "section": "Art. 164 cc. 3-5 and Dichiarazione a verbale after art. 167; art. 162 c. 1 as renewed in 2024",
+          "quote": "l’integrazione a carico della cooperativa non è dovuta per i giorni in cui l’lNPS non corrisponda, per qualsiasi motivo, l’indennità di malattia da esso dovuta [...] In ogni caso l'ammontare complessivo delle indennità a carico degli Istituti e delle imprese non potrà superare il 100% del normale trattamento economico complessivo netto"
         },
-        "transformation": "The three days of carenza at the normal pay (carenza 1, it was 0.50), the INPS days topped up to the whole pay (full 1), 180 days in the calendar year (max_duration_days with comporto_calendar_year), the days past them unpaid leave. Art. 162 c. 1 is confirmed by the renewal of 29 March 2024 (CNEL 183889, p. 61), which leaves art. 164 unchanged.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T00:00:00Z",
-          "verification_status": "unverified",
-          "effective_from": "2024-03-29"
-        },
-        "note": "Derived: the 2011 text is the union's compilation, not the signed deposit. Not modelled: no top-up on a day INPS does not pay or pays reduced (art. 164 cc. 4-5); the extra month of an oncological worker past the comporto (art. 162 c. 3, 2024)."
-      }
+        "transformation": "The three days of carenza at the normal pay, the INPS days topped up to the normal NET pay (net_basis: the two indemnities together never pass 100% of it), no top-up on a day INPS refuses and a reduced one when INPS pays a reduced indemnity (integration_follows_indemnity). 180 days 'per anno solare' (art. 162 c. 1, confirmed on p. 61 of the 2024 renewal), then unpaid leave. DECLARED READING: 'anno solare' is not defined, so it is the 365 days before each day of absence (Cass. 5288/2023); art. 164 c. 7 says 'anno di calendario' when it means the calendar year. Art. 162 c. 3 (renewal of 2024, p. 61, CNEL 183889: 'in caso di superamento del periodo di comporto verrà riconosciuta una ulteriore mensilità aggiuntiva a carico della Cooperativa'): days 181 to 210 of an oncological worker with at least 50% of invalidity at the whole pay, read as one more paid month."
+      },
+      "net_basis": true,
+      "integration_follows_indemnity": true,
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "day_until": 211,
+          "integration_rate": "1"
+        }
+      ],
+      "tuberculosis_allowance": {
+        "monthly": "15.49",
+        "kept_months": 18,
+        "after_discharge_months": 6,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "91-92",
+            "section": "Art. 163 c. 1 and art. 164 c. 6",
+            "quote": "Il trattamento di malattia di cui sopra è esteso anche al lavoratore affetto da Tbc nel limite massimo di 180 giorni, dopo di che avrà diritto solo ad una indennità integrativa di euro 15,49 mensili per tutto il periodo in cui si mantiene il diritto del lavoratore stesso alla conservazione del posto."
+          },
+          "transformation": "The job is kept eighteen months from the first day of the illness, or six months after the discharge from a hospital stay when that is later (art. 163 c. 1). Declared reading: a month begun or ended inside the period counts by its calendar days."
+        }
+      },
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 12,
+          "window_days": 365,
+          "comporto_days": 180,
+          "serious_comporto_days": 210
+        }
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 180,
+          "serious_comporto_days": 210
+        }
+      ]
     },
     "sunday_holidays": {
       "holidays": [
@@ -4964,7 +6061,7 @@
       "starts": "first_or_sixteenth",
       "tfr_base": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "uiltucs-ccnl-distribuzione-cooperativa-2011",
@@ -4978,19 +6075,10 @@
           "section": "Art. 200 (termini del preavviso), art. 201, art. 202 c. 3",
           "quote": "I. fino a cinque anni di servizio compiuti: Quadri e I livello 60 giorni; II e III livello 30 giorni; IV e V livello 20 giorni; VI livello 15 giorni [...] I giorni di cui ai punti I), II) e III) del primo comma si intendono di calendario. 3. I termini di preavviso di cui sopra decorrono dal primo o dal sedicesimo giorno di ciascun mese."
         },
-        "transformation": "Art. 200: calendar days, the same for dismissal and resignation (art. 197 c. 1 refers resignation to art. 200). Quadri and I (Q, 1) 60, 90, 120; II and III (2, 3S, 3) 30, 45, 60; IV and V (4S, 4, 5) 20, 30, 45; VI (6) 15, 20, 20; up to 5 completed years (60 months), over 5 up to 10 (120), over 10. The super parameters 3S and 4S are profiles within the III and IV levels (classification, PDF pp. 95-96 and 99-101). From the next 1st or 16th (c. 3). Art. 202 c. 3 IV excludes 'le indennità sostitutive di preavviso' from the TFR base: tfr_base false. The renewals of 2019 (art. 185 only) and 29 March 2024 (in force to 31 March 2027, art. 226) leave arts. 197-202 unchanged.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-16T08:55:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-16-ai-ancc-notice",
-          "effective_from": "2011-01-01"
-        },
+        "transformation": "Art. 200: calendar days, the same for dismissal and resignation (art. 197 c. 1 refers resignation to art. 200). Quadri and I (Q, 1) 60, 90, 120; II and III (2, 3S, 3) 30, 45, 60; IV and V (4S, 4, 5) 20, 30, 45; VI (6) 15, 20, 20; up to 5 completed years (60 months), over 5 up to 10 (120), over 10. The super parameters 3S and 4S are profiles within the III and IV levels (classification, PDF pp. 95-96 and 99-101). From the next 1st or 16th (c. 3). Art. 202 c. 3 IV excludes 'le indennità sostitutive di preavviso' from the TFR base: tfr_base false. The renewals of 2019 (art. 185 only) and 29 March 2024 (in force to 31 March 2027, art. 226) leave arts. 197-202 unchanged. Art. 71 of the renewal of 29 March 2024 (CNEL 183889, p. 39: 'un preavviso scritto pari a 30 giorni decorrente della scadenza del periodo di formazione'): 30 days for a withdrawal at the end of an apprenticeship, apprentice_end_days, from the end of the training.",
         "note": "Art. 201: the indemnity is the retribuzione di fatto of the period including the ratei of 13th and 14th; the engine pays the pay of the period. Not modelled: the employer's waiver of a resignation notice (art. 197 c. 3-4)."
-      }
+      },
+      "apprentice_end_days": 30
     },
     "insured_absence": {
       "injury": {
@@ -5005,22 +6093,327 @@
             "rate": "0"
           }
         ],
+        "integration_follows_indemnity": true,
         "provenance": {
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
-              "title": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
-              "kind": "associazione",
-              "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
-              "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
             },
-            "section": "Artt. 164 and 166",
-            "page": "183-185",
-            "quote": "sempre nel limite massimo di 180 giorni e con le stesse modalità di erogazione."
+            "page": "92-93",
+            "section": "Art. 166 and Dichiarazione a verbale after art. 167",
+            "quote": "In ogni caso l'ammontare complessivo delle indennità a carico degli Istituti e delle imprese non potrà superare il 100% del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito effettuando la normale prestazione lavorativa."
           },
-          "note": "Arts. 164(3)-(5) and 166(1): normal gross pay, including full three waiting days and apprentices; calendar-year common retention and reduced or refused statutory awards need separate handling. Favourable reading counts the first absence day after the fully paid accident day. The interest-free loan is not a payroll advance."
+          "transformation": "Art. 166 c. 1 (p. 92: 'L’integrazione a carico dell’impresa cooperativa di cui al 3º, 4º e 5º comma dell’art. 164 è estesa anche ai lavoratori colpiti da infortunio, ivi compresi gli apprendisti, sempre nel limite massimo di 180 giorni'): the three waiting days at the normal pay, then the INAIL days topped up to the normal NET pay (net_basis), as the declaration after art. 167 says for every indemnity; none after day 180. Favourable reading: the first day of absence is counted after the day of the accident, paid whole. Art. 164 c. 5, extended by art. 166 c. 1: no top-up for the days INAIL pays nothing, the waiting days stay (integration_follows_indemnity). C. 4: a reduced indemnity leaves the top-up as if it were whole. The 180 days are counted for each injury: the clause names no year, and this is the reading better for the worker.",
+          "note": "The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
+        },
+        "net_basis": true
+      },
+      "parental": {
+        "rate": "0.3",
+        "max_days": 30,
+        "of_monthly_pay": true,
+        "valid_from": "2024-03-29",
+        "only_unindemnified": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "67",
+            "section": "Il primo anno con il tuo bambino",
+            "quote": "un ulteriore mese di astensione facoltativa per maternità, in aggiunta a quella già usufruita, retribuita dal datore di lavoro con una indennità pari al 30% della mensilità lorda."
+          },
+          "transformation": "The clause read as written: the month comes after the leave INPS pays (only_unindemnified)."
         }
+      },
+      "parental_father": {
+        "rate": "0.3",
+        "max_days": 30,
+        "only_unindemnified": true,
+        "valid_from": "2024-03-29",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "68",
+            "section": "Permessi per paternità",
+            "quote": "al padre lavoratore che, in alternativa alla madre, usufruisce del congedo parentale, di cui alla lett. b) dell'art. 32 del D.lgs. 151/2001, verrà riconosciuto un ulteriore mese di astensione facoltativa dal lavoro, retribuito dal datore di lavoro con la stessa indennità prevista per legge."
+          },
+          "transformation": "'La stessa indennità prevista per legge' is the 30% of art. 34 D.Lgs. 151/2001 on the base INPS pays on, twelfths of the extra months included, and not the 30% of the monthly pay of the mother."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "net_basis": true,
+        "integration_whole_leave": true,
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "68",
+              "section": "Art. 173 c. 4",
+              "quote": "Per le festività cadenti nel periodo di assenza obbligatoria o puerperio, la lavoratrice ha diritto ad una indennità integrativa di quella a carico dell'INPS, da corrispondersi a carico dell'impresa cooperativa in modo da raggiungere complessivamente l'intera quota giornaliera della retribuzione di fatto di cui all'art. 184."
+            },
+            "transformation": "The holidays of art. 131 (closed list, patron saint included)."
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "64",
+            "section": "Art. 169 c. 9",
+            "quote": "l'indennità di cui al comma precedente verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile netta cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "paternity": {
+        "employer_days": 10,
+        "effective_from": "2024-03-29",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "67",
+            "section": "Art. 172",
+            "quote": "sono concessi al padre lavoratore ulteriori dieci giorni usufruibili in modo continuativo o frazionato, in occasione della nascita del figlio con un'indennità giornaliera pari al 100 per cento della retribuzione a carico del datore di lavoro."
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "21",
+            "section": "Congedo per donne vittime di violenza, c. 6",
+            "quote": "il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 100 % della retribuzione corrente."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+          },
+          "page": "106",
+          "section": "Art. 202 c. 3 III",
+          "quote": "i compensi per lavoro straordinario e supplementare, per lavoro festivo e per il lavoro prestato in regime di flessibilità ed elasticità di cui all'art. 109"
+        },
+        "transformation": "Overtime and holiday work out; the ordinary night premium of art. 121 is not in the list and follows the law."
+      }
+    },
+    "higher_duties": {
+      "minimum_allowances": [
+        "CONTINGENZA",
+        "TERZO_ELEMENTO"
+      ],
+      "difference_between_minimums": true,
+      "passage_months": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "35",
+          "section": "Art. 45",
+          "quote": "Nel caso di assegnazione a mansioni superiori il lavoratore ha diritto al trattamento economico corrispondente all'attività svolta, e l'assegnazione stessa diviene definitiva, salva diversa volontà del lavoratore, ove la medesima non abbia avuto luogo per ragioni sostitutive di altro lavoratore in servizio dopo tre mesi continuativi."
+        },
+        "transformation": "The clause read as written."
+      }
+    },
+    "commission_guarantee": {
+      "share": "1.05",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+          },
+          "page": "156",
+          "section": "Allegato 9, Retribuzione a provvigione",
+          "quote": "una media mensile, riferita al periodo non eccedente l'anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata"
+        },
+        "transformation": "The clause read as written."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "85",
+            "section": "Art. 142 c. 2",
+            "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore “pro-capite” per triennio, utilizzabili anche in un solo anno"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "exam_selection": {
+        "annual_days": 15,
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "84",
+            "section": "Art. 141 c. 2",
+            "quote": "Sono riconosciuti permessi retribuiti tutti i giorni di esami e due giorni precedenti gli esami stessi per un massimo di cinque esami l'anno."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "4S",
+          "3",
+          "3S",
+          "2",
+          "1",
+          "Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "107",
+            "section": "Art. 208 c. 1 III",
+            "quote": "multa nella misura non eccedente l'importo di quattro ore di retribuzione"
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "9",
+          "section": "Art. 18 c. 1",
+          "quote": "l'impresa provvederà alla trattenuta del contributo associativo-sindacale ai dipendenti che ne facciano richiesta mediante consegna di una lettera di delega"
+        },
+        "transformation": "The clause does not say on how many payments: twelve monthly payslips, the reading of the Confcommercio agreement."
       }
     }
   }

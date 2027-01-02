@@ -168,6 +168,10 @@ class HourlyPay(BaseModel):
             (:mod:`~italian_payroll_engine.compensation.intermittent.rules`).
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
+        rates_price_supplements: Whether the hour of a selected rate is also that of
+            the overtime, the nights and the holidays (Panificazione artigianato
+            art. 21 quinquies: the 37% is on the "spettanze dovute per la
+            prestazione di lavoro"); false keeps the hour of the level.
         role_minimum: Component minimum of a role priced from a reference level.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
         percentages: Percentages of the hourly elements on the same hours.
@@ -211,6 +215,7 @@ class HourlyPay(BaseModel):
     month: MonthHours | None = None
     every_worker: bool = False
     rates: tuple[HourlyRate, ...] = ()
+    rates_price_supplements: bool = False
     role_minimum: RoleMinimum | None = None
     subsector_rise: SubsectorRise | None = None
     percentages: tuple[HourlyPercentage, ...] = ()
@@ -245,6 +250,9 @@ class HourlyPay(BaseModel):
             raise ValueError(msg)
         if self.subsector_rise is not None and not self.rates:
             msg = "a sub-sector rise needs rates to raise"
+            raise ValueError(msg)
+        if self.rates_price_supplements and not self.rates:
+            msg = "the supplements need rates to be priced on"
             raise ValueError(msg)
         if not (self.categories or self.levels or self.every_worker or self.rates):
             msg = "hourly_pay needs categories, levels, every_worker or rates"
