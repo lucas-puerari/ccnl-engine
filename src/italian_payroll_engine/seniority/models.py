@@ -82,6 +82,9 @@ class SeniorityIncrements(BaseModel):
     "esclusi [...] gli scatti di anzianità maturati").
     ``on_promotion`` states when the increments matured before a promotion
     take the amounts of the new level; ``None`` reprices them at once.
+    ``convert_steps_on_restart`` requires a stated award at a nomination that
+    restarts the clock, when prior service could already have matured a step
+    (Bancari ABI art. 107 c. 2(b)). It does not calculate the conversion.
     ``counted_from_age`` counts the service only after an age; ``freezes``
     leave periods out of it (Bancari ABI art. 103 c. 3); ``hired_until``
     keeps the increments to the staff in service on that day (CED art. 166).
@@ -140,6 +143,7 @@ class SeniorityIncrements(BaseModel):
     )
     tiers: tuple[SeniorityTier, ...] = Field(default=())
     restart_on_promotion: frozenset[str] = frozenset()
+    convert_steps_on_restart: bool = False
     promotion_restart_hired_after: date | None = None
     first_cadence_months: int | None = Field(default=None, gt=0)
     first_cadence_months_by_level: Mapping[str, int] = Field(default_factory=dict)

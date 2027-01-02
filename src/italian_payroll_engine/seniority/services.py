@@ -34,6 +34,7 @@ from italian_payroll_engine.seniority.cohort.rules import (
     frozen_unstated,
 )
 from italian_payroll_engine.seniority.credit.rules import credited_increment_months
+from italian_payroll_engine.seniority.promotion.policies import converted_award_missing
 from italian_payroll_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
     increments_apply,
@@ -120,6 +121,7 @@ class RunSeniority:
             run does not know: they are left out.
         category: Category of the worker, ``None`` when unknown.
         assessment_missing: Whether the run pays a step without its assessment.
+        converted_missing: Whether the restarted clock needs the converted award.
         frozen_missing: Whether the worker keeps increments of an old
             renewal the run does not know: the amount is the later staff's.
     """
@@ -135,6 +137,7 @@ class RunSeniority:
     category: WorkerCategory | None = None
     frozen_missing: bool = False
     assessment_missing: bool = False
+    converted_missing: bool = False
 
     @property
     def required(self) -> bool:
@@ -149,7 +152,12 @@ class RunSeniority:
     @property
     def reason(self) -> str:
         """Reason code of the seniority decision."""
-        if self.missing or self.category_missing or self.frozen_missing:
+        if (
+            self.missing
+            or self.category_missing
+            or self.frozen_missing
+            or self.converted_missing
+        ):
             return REQUIRED_FACT_MISSING
         if not self.increments:
             return NOT_APPLICABLE_BY_CONTRACT
@@ -167,8 +175,8 @@ class RunSeniority:
         """
         if self.category_missing:
             return increments_category_issue(CAPABILITY, self.source)
-        if self.frozen_missing:
-            return frozen_increments_issue(CAPABILITY, self.source, self.category)
+        if self.converted_missing or self.frozen_missing:
+            return self._earned_issue()
         if self.apprenticeship_missing and not self.missing:
             return CalculationIssue(
                 code="apprenticeship_duration_unknown",
@@ -214,6 +222,25 @@ class RunSeniority:
             fact=FACT,
         )
 
+    def _earned_issue(self) -> CalculationIssue:
+        """Explain why the stated steps are required.
+
+        Returns:
+            The blocker for a missing converted or frozen award.
+        """
+        if not self.converted_missing:
+            return frozen_increments_issue(CAPABILITY, self.source, self.category)
+        return CalculationIssue(
+            code="missing_fact",
+            capability=CAPABILITY,
+            message=(
+                "State the converted award in SeniorityFact.earned, even if zero."
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            source=self.source,
+            fact="earned",
+        )
+
 
 def run_seniority(ctx: RunContext) -> RunSeniority:
     """Return the seniority of the run of ``ctx``.
@@ -249,6 +276,14 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
             and request.seniority.step_months_adjustment is None
         ),
         source=None if rules.provenance is None else rules.provenance.location,
+        converted_missing=increments
+        and converted_award_missing(
+            rules,
+            level.code,
+            request.seniority,
+            getattr(request.employment_period, "started_on", None),
+            ctx.contract.tctx.pay,
+        ),
         category_missing=ctx.regular_chain.seniority_by_category,
         category=ctx.worker_category,
         frozen_missing=(increments or not rules.maximum_count)

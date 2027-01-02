@@ -44,15 +44,17 @@ class IndividualElement:
         absorbable: Whether the increases of the CCNL minimo absorb it
             (superminimo assorbibile).  ``False`` keeps it whole on a
             renewal (assegno ad personam non assorbibile).
-        as_of: Day on which :attr:`monthly` is the amount, required for an
-            absorbable element: the increases of the minimo of the level
-            from this day to the competence date of the run reduce it, down
-            to zero.
+        as_of: Day on which :attr:`monthly` is the stated balance, required
+            for either absorption option. Increases under the selected rule
+            after this date reduce that balance, down to zero.
         extra_months: Whether the element is paid on the extra months of
             the CCNL (tredicesima, quattordicesima) too.
         tfr_relevant: Whether the element enters the TFR base (art. 2120
             c. 2 c.c.: every amount paid in connection with the employment,
             unless the agreement excludes it).
+        steps_only: Absorb only newly paid seniority steps, not table
+            renewals, regardless of ``absorbable``. Requires ``as_of``.
+            At a level move state the new balance and its date.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``monthly`` is
@@ -65,20 +67,21 @@ class IndividualElement:
     as_of: date | None = None
     extra_months: bool = True
     tfr_relevant: bool = True
+    steps_only: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         require_code(self.code, "IndividualElement.code", feature=FEATURE)
         require_decimal(
             self.monthly, "IndividualElement.monthly", feature=FEATURE, positive=True
         )
-        for name in ("absorbable", "extra_months", "tfr_relevant"):
+        for name in ("absorbable", "extra_months", "tfr_relevant", "steps_only"):
             require_bool(
                 getattr(self, name), f"IndividualElement.{name}", feature=FEATURE
             )
         require_date(
             self.as_of, "IndividualElement.as_of", feature=FEATURE, optional=True
         )
-        if self.absorbable and self.as_of is None:
+        if (self.absorbable or self.steps_only) and self.as_of is None:
             reject(
                 "IndividualElement.as_of",
                 "the day of the stated amount, required for an absorbable element",

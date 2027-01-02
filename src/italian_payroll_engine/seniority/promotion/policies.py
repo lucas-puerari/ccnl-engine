@@ -9,6 +9,7 @@ from italian_payroll_engine.seniority.freeze.rules import (
     freezes_of_hire,
     months_without_freeze,
 )
+from italian_payroll_engine.seniority.rules import _resolve_seniority_count
 
 if TYPE_CHECKING:
     from datetime import date
@@ -49,3 +50,25 @@ def promotion_months(
         return None
     freezes = freezes_of_hire(freezes_at(rules, level), months, day, hired)
     return months_without_freeze(months, freezes, start.replace(day=1), day)
+
+
+def converted_award_missing(
+    rules: SeniorityIncrements,
+    level: str,
+    fact: SeniorityFact | None,
+    hired: date | None,
+    day: date,
+) -> bool:
+    """Check that a restart does not silently discard a possible award.
+
+    Returns:
+        True when the conversion clause applies and the service on nomination
+        could already have earned an increment at the previous level.
+    """
+    if not rules.convert_steps_on_restart or fact is None or fact.earned is not None:
+        return False
+    promotion = fact.promotion
+    if promotion is None or promotion_months(rules, level, fact, hired, day) is None:
+        return False
+    months = fact.service_months_on(promotion.effective_on) or 0
+    return _resolve_seniority_count(rules, promotion.from_level, None, months) > 0

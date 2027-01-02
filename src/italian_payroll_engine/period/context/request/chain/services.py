@@ -18,27 +18,13 @@ from italian_payroll_engine.compensation.element.models import (
 )
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.compensation.entry.step.rules import step_started_on
-from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
 from italian_payroll_engine.compensation.seasonal.rules import with_seasonal_supplement
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.lodging.services import with_lodging
 from italian_payroll_engine.pay_item.services import _hours_value
-from italian_payroll_engine.pension_fund.conversion.services import (
-    kept_seniority_months,
-    seniority_conversion,
-)
 from italian_payroll_engine.run.models import RunKind
-from italian_payroll_engine.seniority.age.rules import age_rule, months_from_age
-from italian_payroll_engine.seniority.credit.rules import credited_increment_months
-from italian_payroll_engine.seniority.freeze.rules import (
-    freezes_at,
-    freezes_of_hire,
-    months_in_cohort,
-    months_without_freeze,
-)
-from italian_payroll_engine.seniority.maturation.rules import next_january_months
+from italian_payroll_engine.seniority.clock.services import service_clocks
 from italian_payroll_engine.seniority.promotion.rules import before_promotion
-from italian_payroll_engine.seniority.services import seniority_months_at
 from italian_payroll_engine.working_time.flat_pay.rules import job_shared
 
 if TYPE_CHECKING:
@@ -111,57 +97,9 @@ def _category_chain(
         scaling applied to it.
     """
     hired_on = getattr(request.employment_period, "started_on", None)
-    service_on = service_pay_date(
-        contract.tctx.pay, contract.ccnl, request.employment_period
+    months, increment_months = service_clocks(
+        contract.ccnl, request, worker_category, contract.tctx.pay, request.level_code
     )
-    months = seniority_months_at(
-        request.seniority,
-        service_on,
-        contract.ccnl.parameters.seniority_increments.mid_month_days,
-    )
-    if months is not None and seniority_conversion(contract.ccnl, request):
-        months = kept_seniority_months(request)
-    elif months is not None and request.seniority is not None:
-        increments = contract.ccnl.parameters.seniority_increments
-        months = months_without_freeze(
-            months_from_age(
-                months,
-                age_rule(increments.counted_from_age, worker_category),
-                request.seniority.birth_date,
-                hired_on,
-                service_on,
-            ),
-            freezes_of_hire(
-                freezes_at(increments, request.level_code),
-                months,
-                service_on,
-                hired_on,
-            ),
-            request.seniority.as_of,
-            service_on,
-        )
-        months = months_in_cohort(
-            months,
-            increments.hired_until,
-            service_on,
-            hired_on,
-        )
-    # An unknown apprenticeship duration counts the service alone (a lower
-    # bound); other service-gated elements use the ordinary service months.
-    increment_months = credited_increment_months(
-        months, contract.ccnl.parameters.seniority_increments, request
-    )
-    if increment_months is not None and request.seniority is not None:
-        increment_months = max(
-            0, increment_months + (request.seniority.step_months_adjustment or 0)
-        )
-        if (
-            contract.ccnl.parameters.seniority_increments.effective_from
-            == "next_january"
-        ):
-            increment_months = next_january_months(
-                request.seniority, contract.tctx.pay, increment_months
-            )
     chain, scaling = _resolve_chain(
         contract.ccnl,
         contract.level,

@@ -548,9 +548,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_personal_text.py::test_a_promotion_preserves_the_previously_earned_personal_amount"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_personal_text.py::test_a_promotion_preserves_the_previously_earned_personal_amount",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_personal_text.py::test_personal_balance_survives_renewal_but_new_step_absorbs_full_amount"
       ],
-      "remediation": "Employer states EUR 60.44 retained balance after EUR 599.56 promotion; future absorption by seniority steps is not computed."
+      "remediation": "Employer states EUR 60.44 retained balance after EUR 599.56 promotion. Under art. 107 c. 5, use IndividualElement.steps_only=True and state as_of. Table renewals never absorb this element; the engine absorbs the full amount of each newly paid step. At a later level move the employer states the new balance and its date."
     },
     {
       "id": "base_salary_substitute_quadri",
@@ -2245,9 +2246,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_no_element_when_the_table_already_exceeds_three_thousand",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_promotion_shortfall_at_the_cent_boundary",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_relative_absorption_follows_the_nomination_clock[no-paid-step]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_relative_absorption_follows_the_nomination_clock[first-paid-step]"
       ],
-      "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. At a QD3 scatto absorb only EUR 109.61 - EUR 49.54 = EUR 60.07, the difference from QD2, not the whole QD3 step; employer states the updated balance. Future minimo increases absorb the balance automatically."
+      "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. The engine absorbs EUR 95.31 - EUR 41.55 = EUR 53.76 at each newly paid QD3 step and absorbs later table increases only relative to QD2. Do not reduce the stated balance yourself."
     },
     {
       "id": "relocation_allowance_actual_transfer_expenses",
@@ -2703,9 +2706,11 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_new_qd3_step_absorbs_only_the_bare_step_differential"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_new_qd3_step_absorbs_only_the_bare_step_differential",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_relative_absorption_follows_the_nomination_clock[no-paid-step]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_relative_absorption_follows_the_nomination_clock[first-paid-step]"
       ],
-      "remediation": "Employer states the ex intesa 8 dicembre 2007 allowance as an absorbable IndividualElement; no automatic role allowance or prior-pay inference. At a QD3 scatto employer reduces it by the difference EUR 109.61 - EUR 49.54 = EUR 60.07 against the QD2 scatto only; later minimi absorb it through as_of."
+      "remediation": "Employer states the ex intesa 8 dicembre 2007 allowance as an absorbable IndividualElement; no automatic role allowance or prior-pay inference. The engine absorbs EUR 95.31 - EUR 41.55 = EUR 53.76 at each newly paid QD3 step and absorbs later table increases only relative to QD2. Do not reduce the stated balance yourself."
     },
     {
       "id": "role_allowance_retained_quadri",
@@ -3034,11 +3039,14 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_first_paragraph_keeps_the_number_at_new_rates",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]",
-        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4944.87-207.61]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4994.41-147.54]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_requires_the_converted_award_even_if_zero[missing]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_requires_the_converted_award_even_if_zero[zero]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_requires_the_converted_award_even_if_zero[three]"
       ],
-      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment. Art. 107 c. 3 applies the nearest-total rule of c. 2 when the worker has more scatti than their service alone gives. DECLARED READING: the hire-date cutoff on automatic restart preserves employer-certified historic awards, not a condition in art. 94(1); the engine’s ordinary caps are not historic maxima."
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. Under art. 107 c. 5, use IndividualElement.steps_only=True and state as_of. Table renewals never absorb this element; the engine absorbs the full amount of each newly paid step. At a later level move the employer states the new balance and its date. The engine absorbs EUR 95.31 - EUR 41.55 = EUR 53.76 at each newly paid QD3 step and absorbs later table increases only relative to QD2. Do not reduce the stated balance yourself. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment. Art. 107 c. 3 applies the nearest-total rule of c. 2 when the worker has more scatti than their service alone gives. DECLARED READING: the hire-date cutoff on automatic restart preserves employer-certified historic awards, not a condition in art. 94(1); the engine’s ordinary caps are not historic maxima. When the restart applies and recognised service at nomination could have matured a step, SeniorityFact.earned is required: state the converted count and amount, or an explicit zero."
     },
     {
       "id": "seniority_increments_quadri",

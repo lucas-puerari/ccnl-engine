@@ -1,5 +1,6 @@
 """Relative absorption of individual pay against a reference level."""
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -7,10 +8,18 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual.step.rules import (
     _relative_steps,
+    paid_step_increase,
     relative_reduction,
+)
+from italian_payroll_engine.inputs import (
+    EarnedIncrements,
+    EmploymentPeriod,
+    Permanent,
+    SeniorityPromotion,
 )
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
@@ -19,6 +28,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.individual.step.models import (
         RelativeAbsorption,
     )
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _RULES = "italian_payroll_engine.compensation.individual.step.rules."
 
@@ -95,3 +105,100 @@ def test_the_steps_count_the_service_at_the_first_of_each_month(
     )
     assert value == Decimal(20)
     assert asked == [("table", "QD3", None, service) for service in counted]
+
+
+@pytest.mark.parametrize(
+    ("count", "relative", "whole"),
+    [
+        (None, "53.76", "109.61"),
+        (0, "0", "0"),
+        (7, "0", "0"),
+    ],
+)
+def test_absorption_uses_only_steps_paid_by_the_selected_clock(
+    count: int | None,
+    relative: str,
+    whole: str,
+) -> None:
+    """The restart matures in March, but stated awards use their own clock and cap."""
+    ccnl = load_ccnl("bancari-abi")
+    clause = ccnl.parameters.relative_individual_absorption
+    assert clause is not None
+    hired = date(2020, 1, 1)
+    feb, mar = date(2026, 2, 1), date(2026, 3, 1)
+    fact = SeniorityFact(
+        73,
+        feb,
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+    )
+    if count is not None:
+        fact = replace(fact, earned=EarnedIncrements(count, Decimal("109.61") * count))
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            seniority=fact,
+            employment_period=EmploymentPeriod(hired),
+            contract_type=Permanent(),
+            pension_fund=None,
+            roles=frozenset(),
+        ),
+    )
+    assert _relative_steps(ccnl, clause, fact, feb, mar, request=request) == Decimal(
+        relative
+    )
+    assert paid_step_increase(
+        ccnl, "QD3", fact, feb, mar, request=request, category=None
+    ) == Decimal(whole)
+    assert (
+        paid_step_increase(ccnl, "QD3", fact, mar, mar, request=request, category=None)
+        == 0
+    )
+
+
+@pytest.mark.parametrize(("count", "whole"), [(6, "109.61"), (7, "0")])
+def test_stated_award_respects_the_cap_when_service_matures_a_step(
+    count: int, whole: str
+) -> None:
+    """The regular service clock matures in March, but cannot pay an eighth step."""
+    ccnl = load_ccnl("bancari-abi")
+    feb, mar = date(2026, 2, 1), date(2026, 3, 1)
+    fact = SeniorityFact(
+        47,
+        feb,
+        SenioritySource.PAYSLIP,
+        earned=EarnedIncrements(count, Decimal("109.61") * count),
+    )
+    assert paid_step_increase(
+        ccnl, "QD3", fact, feb, mar, request=None, category=None
+    ) == Decimal(whole)
+
+
+def test_a_renewal_cannot_revalue_an_already_absorbed_step() -> None:
+    """The first step was paid at 49.54, even though its rate is now 60."""
+    ccnl = load_ccnl("bancari-abi")
+    feb, mar, apr = (date(2026, m, 1) for m in (2, 3, 4))
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=feb, valid_until=apr, value=Decimal("49.54")),
+            ValidityPeriod(valid_from=apr, valid_until=None, value=Decimal(60)),
+        )
+    )
+    rules = ccnl.parameters.seniority_increments.model_copy(
+        update={
+            "amount_by_level": {"3A4": series},
+        }
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={
+                    "seniority_increments": rules,
+                }
+            )
+        }
+    )
+    fact = SeniorityFact(48, mar, SenioritySource.PAYSLIP)
+    assert paid_step_increase(
+        ccnl, "3A4", fact, feb, apr, request=None, category=None
+    ) == Decimal("49.54")

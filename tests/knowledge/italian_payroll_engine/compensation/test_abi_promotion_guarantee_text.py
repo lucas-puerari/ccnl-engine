@@ -11,6 +11,7 @@ from italian_payroll_engine.compensation.individual.inputs import IndividualElem
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityFact,
+    SeniorityPromotion,
     SenioritySource,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -63,7 +64,10 @@ def test_qd3_minimum_annual_increase_and_next_minimum_absorption() -> None:
 
 
 def test_qd3_step_absorbs_only_the_difference_from_the_qd2_step() -> None:
-    """Art. 94(3-4): 109.61 - 49.54 = 60.07, not 109.61."""
+    """Initial shortfall with already paid steps: 101.44 - (109.61 - 49.54).
+
+    This is not the absorption of a future step under art. 94(3).
+    """
     before = _pay(
         "QD2", 2, months=48, elements=(IndividualElement("old", Decimal(300)),)
     )
@@ -143,8 +147,8 @@ def test_art_107_first_paragraph_keeps_the_number_at_new_rates() -> None:
 @pytest.mark.parametrize(
     ("old_steps", "new_steps", "old_gross", "new_gross", "excess"),
     [
-        (3, 1, "4714.10", "4714.10", "207.61"),
-        (4, 2, "4763.64", "4763.64", "147.54"),
+        (3, 1, "4714.10", "4944.87", "207.61"),
+        (4, 2, "4763.64", "4994.41", "147.54"),
     ],
 )
 def test_art_107_nearest_total_on_both_sides_of_midpoint(
@@ -165,11 +169,60 @@ def test_art_107_nearest_total_on_both_sides_of_midpoint(
         elements=(IndividualElement("old_personal", Decimal(600)),),
     )
     personal = IndividualElement(
-        "promotion_personal", Decimal(excess), absorbable=True, as_of=date(2026, 3, 1)
+        "promotion_personal", Decimal(excess), steps_only=True, as_of=date(2026, 3, 1)
     )
-    after = _pay("QD3", 3, months=new_months, elements=(personal,))
-    assert before == Decimal(old_gross)
+    equalised = _pay("QD3", 3, months=new_months, elements=(personal,))
+    annual_shortfall = Decimal(3000) - (equalised - before) * 13
+    monthly = (annual_shortfall / 13).quantize(Decimal("0.01"))
+    guarantee = IndividualElement(
+        "ex_intesa_2007", monthly, absorbable=True, as_of=date(2026, 3, 1)
+    )
+    after = _pay("QD3", 3, months=new_months, elements=(personal, guarantee))
+    assert before == equalised == Decimal(old_gross)
+    assert monthly == Decimal("230.77")
+    assert (after - before) * 13 == Decimal("3000.01")
     assert after == Decimal(new_gross)
-    assert after - Decimal(excess) - Decimal("4396.88") == (
+    assert after - monthly - Decimal(excess) - Decimal("4396.88") == (
         Decimal(new_steps) * Decimal("109.61")
     )
+
+
+@pytest.mark.parametrize(
+    ("nomination", "march"),
+    [(date(2026, 1, 1), "4496.25"), (date(2022, 3, 15), "4552.10")],
+    ids=["no-paid-step", "first-paid-step"],
+)
+def test_relative_absorption_follows_the_nomination_clock(
+    nomination: date, march: str
+) -> None:
+    """February 4356.02 + 101.44. March absorbs 2.07 plus 53.76 iff paid.
+
+    The first step, when paid, adds 109.61 including ex restructuring.
+    """
+    hire = date(2020, 1, 1)
+    if nomination.year == 2026:
+        hire = date(2010, 1, 1)
+        fact_on, months = nomination, 190
+    else:
+        fact_on, months = hire, 0
+    guarantee = IndividualElement(
+        "ex_intesa_2007", Decimal("101.44"), True, date(2026, 2, 1)
+    )
+    feb, mar, apr = (
+        commercio_run(
+            month=month,
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+            employment_period=EmploymentPeriod(hire),
+            seniority=SeniorityFact(
+                months,
+                fact_on,
+                SenioritySource.PAYSLIP,
+                promotion=SeniorityPromotion(nomination, "QD2"),
+            ),
+            individual_elements=(guarantee,),
+        ).period_gross
+        for month in (2, 3, 4)
+    )
+    assert feb == Decimal("4457.46")
+    assert mar == apr == Decimal(march)

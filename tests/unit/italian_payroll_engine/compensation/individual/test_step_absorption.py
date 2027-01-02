@@ -59,6 +59,7 @@ def test_individual_element_decisions_pass_the_step_inputs(
         "RunContext",
         SimpleNamespace(
             request=SimpleNamespace(individual_elements=_ELEMENTS, seniority=_FACT),
+            worker_category=None,
             contract=SimpleNamespace(
                 ccnl=ccnl, level=level, tctx=SimpleNamespace(pay=_DAY)
             ),

@@ -86,24 +86,15 @@ def earned_seniority(
         The stated amount plus the CCNL amount of the increments matured
         since the fact date, never beyond the maximum count of the level.
     """
-    then = _resolve_seniority_count(
+    then, extra = earned_increment_span(
         increments,
         level_code,
-        None,
+        earned,
         months_then,
-        worker_category=worker_category,
-        months_at_change=months_at_change,
-    )
-    now = _resolve_seniority_count(
-        increments,
-        level_code,
-        None,
         months_now,
         worker_category=worker_category,
         months_at_change=months_at_change,
     )
-    room = seniority_maximum(increments, level_code, worker_category) - earned.count
-    extra = max(0, min(now - then, room))
     if not extra:
         return earned.monthly
 
@@ -120,6 +111,36 @@ def earned_seniority(
         )
 
     return money(earned.monthly + priced(then + extra) - priced(then))
+
+
+def earned_increment_span(
+    increments: SeniorityIncrements,
+    level_code: str,
+    earned: EarnedIncrements,
+    months_then: int,
+    months_now: int,
+    *,
+    worker_category: WorkerCategory | None,
+    months_at_change: int | None = None,
+) -> tuple[int, int]:
+    """Find the steps to price in addition to the stated award.
+
+    Returns:
+        The schedule count at the fact date and the extra payable count.
+    """
+    then, now = (
+        _resolve_seniority_count(
+            increments,
+            level_code,
+            None,
+            months,
+            worker_category=worker_category,
+            months_at_change=months_at_change,
+        )
+        for months in (months_then, months_now)
+    )
+    room = seniority_maximum(increments, level_code, worker_category) - earned.count
+    return then, max(0, min(now - then, room))
 
 
 def promoted_seniority(

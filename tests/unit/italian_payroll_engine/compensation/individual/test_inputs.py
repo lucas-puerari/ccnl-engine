@@ -19,6 +19,7 @@ def test_defaults_pay_every_month_and_enter_the_tfr() -> None:
     """A plain element: not absorbable, on the extra months, in the TFR."""
     element = IndividualElement("ad_personam", Decimal(50))
 
+    assert element.steps_only is False
     assert (element.absorbable, element.extra_months, element.tfr_relevant) == (
         False,
         True,
@@ -43,6 +44,14 @@ def test_defaults_pay_every_month_and_enter_the_tfr() -> None:
         (
             {"code": "s", "monthly": Decimal(1), "absorbable": True},
             "IndividualElement.as_of",
+        ),
+        (
+            {"code": "s", "monthly": Decimal(1), "steps_only": True},
+            "IndividualElement.as_of",
+        ),
+        (
+            {"code": "s", "monthly": Decimal(1), "steps_only": "yes"},
+            "IndividualElement.steps_only",
         ),
     ],
 )

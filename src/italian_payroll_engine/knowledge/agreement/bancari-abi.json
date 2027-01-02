@@ -497,7 +497,8 @@
         "QD3",
         "QD4"
       ],
-      "promotion_restart_hired_after": "1995-07-01"
+      "promotion_restart_hired_after": "1995-07-01",
+      "convert_steps_on_restart": true
     },
     "solidarity_fund": {
       "code": "FONDO_SOLIDARIETA_CREDITO",
@@ -19567,7 +19568,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "8228f2c32f0fb148214e5cfd8d3a274e4a417286ba71c5f3561013057f99888e",
+    "source_hash": "302638932509e95e98f8c4e75647173364748b9a982197a023c736e624b75735",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
