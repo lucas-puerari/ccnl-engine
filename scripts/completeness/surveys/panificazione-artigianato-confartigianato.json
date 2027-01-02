@@ -69,6 +69,50 @@
       ]
     },
     {
+      "id": "bilateral_funds",
+      "variant": "employer_contribution",
+      "clause": "Art. 14",
+      "text": 1,
+      "page": 42,
+      "quote": "cifra fissa pari ad euro 11,65 mensili per dodici mensilità",
+      "requirement_ids": [
+        "bilateral_funds_employer_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonmember_ear",
+      "clause": "Art. 14",
+      "text": 1,
+      "page": 43,
+      "quote": "pari a € 30,00 lordi mensili per 13 men-\nsilità",
+      "requirement_ids": [
+        "bilateral_funds_nonmember_ear"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "employer",
+      "clause": "Art. 15",
+      "text": 1,
+      "page": 44,
+      "quote": "Il contributo pari a € 10.42 mensili per 12 mensilità",
+      "requirement_ids": [
+        "health_fund_employer"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "nonmember_ear",
+      "clause": "Art. 15",
+      "text": 1,
+      "page": 44,
+      "quote": "pari a 25 € lordi mensili per 13\nmensilità",
+      "requirement_ids": [
+        "health_fund_nonmember_ear"
+      ]
+    },
+    {
       "id": "paid_leave",
       "variant": "abolished_holidays",
       "clause": "Art. 28",

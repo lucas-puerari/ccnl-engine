@@ -95,6 +95,84 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 58."
     },
     {
+      "id": "bilateral_funds_employer_contribution",
+      "institute": "bilateral_funds",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 14 (PDF p. 42)"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.health_funds[0]",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_funds_not_stated",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_what_the_firm_pays_the_funds"
+      ],
+      "remediation": "State EmployerProfile.contractual_funds: until then neither the quota nor the element is posted and the run asks for it."
+    },
+    {
+      "id": "bilateral_funds_nonmember_ear",
+      "institute": "bilateral_funds",
+      "variant": "nonmember_ear",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 14 (PDF p. 43)"
+      },
+      "discriminant": "nonmember_ear",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.health_funds[0].alternative",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[apprentice-at-70]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[half-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_element_on_the_thirteenth",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_funds_not_stated"
+      ],
+      "remediation": "Owed only by a firm that states it does not pay the quota."
+    },
+    {
+      "id": "health_fund_employer",
+      "institute": "health_fund",
+      "variant": "employer",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 15 (PDF p. 44)"
+      },
+      "discriminant": "employer",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.health_funds[1]",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_fixed_term_and_the_health_fund[twelve-months]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_what_the_firm_pays_the_funds"
+      ],
+      "remediation": "Permanent staff, apprentices included, and fixed terms of twelve months at least."
+    },
+    {
+      "id": "health_fund_nonmember_ear",
+      "institute": "health_fund",
+      "variant": "nonmember_ear",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 15 (PDF p. 44)"
+      },
+      "discriminant": "nonmember_ear",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.health_funds[1].alternative",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[apprentice-at-70]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_a_firm_that_pays_no_fund_owes_the_element[half-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_element_on_the_thirteenth",
+        "tests/knowledge/italian_payroll_engine/fund/test_panificazione_artigianato_funds_text.py::test_the_fixed_term_and_the_health_fund[twelve-months]"
+      ],
+      "remediation": "Owed only by a firm that states it does not pay SAN.ARTI."
+    },
+    {
       "id": "paid_leave_abolished_holidays",
       "institute": "paid_leave",
       "variant": "abolished_holidays",

@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 14 |
+| **Clausole con risposta** | 16 su 18 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -103,6 +103,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | Art. 46 | calcolata |
     | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
     | Malattia (5 clausole) | Art. 46 | calcolata |
+
+??? note "Fondi, previdenza e welfare: 4 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 14 (PDF p. 42) | calcolata |
+    | Enti bilaterali | Art. 14 (PDF p. 43) | calcolata |
+    | Fondo sanitario (2 clausole) | Art. 15 (PDF p. 44) | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

@@ -396,7 +396,115 @@
         "verification_status": "unverified"
       }
     },
-    "net_cap_after_training": true
+    "net_cap_after_training": true,
+    "health_funds": [
+      {
+        "code": "ebna",
+        "description": "Bilateralita artigiana EBNA, quota fissa (art. 14)",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "alternative_tfr": false,
+        "solidarity_rate": "0.031359",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "42-43",
+            "section": "Art. 14",
+            "quote": "€ 30,00 lordi mensili per 13 mensilità"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "sanarti",
+        "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato (art. 15)",
+        "permanent_only": false,
+        "minimum_fixed_term_months": 12,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "10.42"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "alternative_tfr": false,
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "43-44",
+            "section": "Art. 15",
+            "quote": "pari a 25 € lordi mensili per 13 mensilità"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2153,7 +2261,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "56fb6322a451eda586f3e92136ff349090a5ee6bb1fb995abb681ca4ec9d3201",
+    "source_hash": "7f5f841ff8641e33e6d126629ed66eb22c241864d5c4958fa751241c5ca13752",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2834,7 +2942,33 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "65, 71",
+            "section": "Art. 24 bis and art. 31",
+            "quote": "una maggiorazione del 30% sulla retribuzione globale di fatto"
+          },
+          "transformation": "The superminimo, the element owed in place of a fund (art. 14: it 'incide su tutti gli istituti retributivi') and the other elements of the worker are in the hour and in the maggiorazione: the retribuzione globale di fatto leaves nothing out.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
