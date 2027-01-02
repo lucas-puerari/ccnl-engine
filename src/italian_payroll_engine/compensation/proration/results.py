@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -11,6 +11,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
@@ -129,7 +130,35 @@ class RunProration:
             return chain.scaled(Decimal(0))
         if self.hourly is not None:
             return self.hourly.apply(chain)
-        if not self.partial or self.schedule_covered:
+        if self.span is None:
+            return chain
+        first, last = self.span
+        paid = self._partial_month(chain)
+        if not any(a.calendar_thirtieths for a, _ in chain.allowances):
+            return paid
+        days = Decimal((last - first).days + 1)
+        return replace(
+            paid,
+            allowances=tuple(
+                (
+                    allowance,
+                    money(monthly * days / 30)
+                    if allowance.calendar_thirtieths
+                    else value,
+                )
+                for (allowance, monthly), (_, value) in zip(
+                    chain.allowances, paid.allowances, strict=True
+                )
+            ),
+        )
+
+    def _partial_month(self, chain: MonthlyPayChain) -> MonthlyPayChain:
+        """Apply the ordinary partial-pay rule before allowance overrides.
+
+        Returns:
+            The ordinary partial-month salary and allowances.
+        """
+        if self.schedule_covered:
             return chain
         proration = self.proration
         if proration is None:

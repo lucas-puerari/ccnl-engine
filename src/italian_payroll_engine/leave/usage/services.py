@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.employment.full_time.rules import (
     hours_changes,
 )
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.hours.services import (
     day_ratio,
@@ -18,6 +19,8 @@ from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from italian_payroll_engine.leave.balance.models import LeaveAccount
     from italian_payroll_engine.leave.handlers import LeaveTerms
     from italian_payroll_engine.leave.models import LeaveRules
@@ -71,6 +74,34 @@ def _event_parts(
     )
 
 
+def _check_donation(events: Iterable[object], rules: LeaveRules | None) -> None:
+    """Reconcile all donated days taken in the run against the annual grant.
+
+    Raises:
+        InvalidInputError: When the agreement or annual statement does not
+            support the use of these donated days.
+    """
+    donated = tuple(
+        (event.donation, event.quantity)
+        for event in events
+        if isinstance(event, LeaveTakenEvent) and event.donation is not None
+    )
+    if not donated:
+        return
+    field = "LeaveTakenEvent.donation"
+    cap = None if rules is None else rules.donated_ferie_annual_cap
+    if cap is None:
+        msg = "the agreement has no donated ferie rule"
+        raise InvalidInputError(msg, field=field, feature="leave")
+    statement = donated[0][0]
+    if any(other != statement for other, _ in donated):
+        msg = "use the same annual donation statement for all spells in the run"
+        raise InvalidInputError(msg, field=field, feature="leave")
+    statement.check_usage(
+        sum((days for _, days in donated), Decimal(0)), annual_limit=cap
+    )
+
+
 def _taken(
     ctx: RunContext, account: LeaveAccount, terms: LeaveTerms
 ) -> tuple[LeaveAccount, LeaveSettlement | None]:
@@ -79,17 +110,20 @@ def _taken(
     Returns:
         The account after it, and the difference of days matured at other hours.
     """
+    events = ctx.request.events
+    _check_donation(events, terms.rules)
     after = [(account, Decimal(1))]
     in_days = False
-    for event in ctx.request.events:
-        if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
-            in_days = in_days or event.bucket.unit == "days"
-            year, month = _leave_period(terms.rules, event)
-            for quantity, ratio in _event_parts(ctx, terms.rules, event):
-                account = account.taken(
-                    event.bucket, year, quantity, accrual_month=month
-                )
-                after.append((account, ratio))
+    for event in events:
+        if not isinstance(event, LeaveTakenEvent) or event.donation is not None:
+            continue
+        if not terms.counts(event.bucket):
+            continue
+        in_days = in_days or event.bucket.unit == "days"
+        year, month = _leave_period(terms.rules, event)
+        for quantity, ratio in _event_parts(ctx, terms.rules, event):
+            account = account.taken(event.bucket, year, quantity, accrual_month=month)
+            after.append((account, ratio))
     if not in_days:
         return account, None
     now = _settlement_terms(ctx, terms)

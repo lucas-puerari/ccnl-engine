@@ -13,11 +13,13 @@ calendar by hand.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
@@ -105,6 +107,55 @@ def test_the_chain_restarts_after_61_days_of_work(start: date, chain: int) -> No
     """
     treatment = _treatment(_episode("next", start, start), _SPRING)
     assert treatment.chain[0] == chain
+
+
+def test_short_school_protection_and_pay_restart_on_september_first() -> None:
+    """Art. 35 c. 6: August 31 is day 31, September 1 starts a fresh bank."""
+    work = load_ccnl("istruzione-ricerca-aran").work_rules
+    assert work is not None
+    rules = work.sickness_rules_by_role["school_short_appointment"]
+    cumulation = rules.cumulation
+    assert cumulation is not None
+    past = _episode("past", date(2026, 8, 1), date(2026, 8, 30))
+    august, september = date(2026, 8, 31), date(2026, 9, 1)
+    current = _episode("current", august, september)
+    treatment = CumulativeTreatment(
+        rules, cumulation, current, (past,), SicknessWorker()
+    )
+    assert treatment.comporto_count(august) == 31
+    assert treatment.day(1, august).beyond_comporto
+    assert treatment.paid_rate(august) == Decimal(0)
+    assert treatment.comporto_count(september) == 1
+    assert not treatment.day(2, september).beyond_comporto
+    assert treatment.paid_rate(september) == Decimal("0.5")
+
+
+def test_certified_therapy_keeps_full_pay_and_uses_no_short_sickness_day() -> None:
+    """The 30th ordinary day followed by one therapy day still counts as 30."""
+    work = load_ccnl("istruzione-ricerca-aran").work_rules
+    assert work is not None
+    rules = work.sickness_rules_by_role["school_short_appointment"]
+    cumulation = rules.cumulation
+    assert cumulation is not None
+    march, april = date(2026, 3, 31), date(2026, 4, 1)
+    ordinary = _episode("ordinary", date(2026, 3, 1), date(2026, 3, 30))
+    therapy = replace(
+        _episode("therapy", march, march), excluded_comporto_days=(march,)
+    )
+    treatment = CumulativeTreatment(
+        rules, cumulation, therapy, (ordinary,), SicknessWorker()
+    )
+    assert treatment.comporto_count(march) == 30
+    assert treatment.day(1, march).rate == Decimal(1)
+    following = CumulativeTreatment(
+        rules,
+        cumulation,
+        _episode("following", april, april),
+        (ordinary, therapy),
+        SicknessWorker(),
+    )
+    assert following.comporto_count(april) == 31
+    assert following.day(1, april).beyond_comporto
 
 
 def test_the_window_is_the_three_years_ending_on_the_day() -> None:

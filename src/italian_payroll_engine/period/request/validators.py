@@ -28,7 +28,7 @@ from italian_payroll_engine.period.request.events.validators import (
 )
 from italian_payroll_engine.period.request.meal.validators import validate_meal_days
 from italian_payroll_engine.run.models import RunKind
-from italian_payroll_engine.validators import require_decimal
+from italian_payroll_engine.validators import require_date, require_decimal
 
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -127,12 +127,19 @@ def check_prior_extra_amount(amount: Decimal | None) -> None:
 
 
 def check_day_counts(request: PeriodCalculationRequest) -> None:
-    """Validate the presence and meal-voucher day counts of a request.
+    """Validate day counts and dates reported for the run.
 
-    A count that is not an integer in its range, site days above the
-    presence days or meal days above the days of the competence month are
-    rejected with ``InvalidInputError`` by the validators called.
+    Raises:
+        InvalidInputError: When an agile date falls outside the month, a
+            day count is out of range, or site days exceed presence days.
     """
+    for day in request.agile_work_days:
+        require_date(day, "PeriodFacts.agile_work_days", feature="agile_work")
+        if (day.year, day.month) != (request.period_id.year, request.period_id.month):
+            msg = "agile work dates must belong to the run month"
+            raise InvalidInputError(
+                msg, field="PeriodFacts.agile_work_days", feature="agile_work"
+            )
     validate_presence_days(
         request.presence_days,
         request.site_presence_days,

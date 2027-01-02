@@ -448,6 +448,16 @@
       "requirement_ids": [
         "travel_allowance_textile_and_ceramica"
       ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "saturday_chimica_ceramica",
+      "clause": "Arts. 49, 111, 115",
+      "page": 128,
+      "quote": "In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto",
+      "requirement_ids": [
+        "sunday_holiday_saturday_chimica_ceramica"
+      ]
     }
   ],
   "perimeter_verified": false,

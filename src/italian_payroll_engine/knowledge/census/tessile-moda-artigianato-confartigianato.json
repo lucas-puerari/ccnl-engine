@@ -758,6 +758,25 @@
       "remediation": "Compare with Art. 109 at the next renewal."
     },
     {
+      "id": "sunday_holiday_saturday_chimica_ceramica",
+      "institute": "sunday_holiday",
+      "variant": "saturday_chimica_ceramica",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 49, 111, 115"
+      },
+      "discriminant": "saturday_chimica_ceramica",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-74.99-62.37]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-76.28-63.44]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-76.28-63.44]"
+      ],
+      "remediation": "DECLARED READING, worker-favourable, by maintainer decision of 2026-12-07: a holiday on a Saturday is paid in the chimica, vetro, concia and ceramica too. Arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and art. 49 is silent on the Saturday for the Area Chimica/Ceramica (pp. 81-82): the stricter reading would give nothing. To review if the parties or a court say otherwise."
+    },
+    {
       "id": "thirteenth_month_fractions_by_sector",
       "institute": "thirteenth_month",
       "variant": "fractions_by_sector",

@@ -66,6 +66,23 @@ def test_death_pays_the_notice_to_survivors() -> None:
     assert decision(result, "notice_indemnity_due").amount == Decimal("6884.25")
 
 
+def test_dismissal_notice_by_years_of_service() -> None:
+    """2008 art. 43 c. 1 PDF p. 32: "fino a 5" two, to 10 three, then four.
+
+    Five whole years are still in the first band. Dismissed after two years,
+    the worker is owed two months of 2,132.25 and two twelfths of the
+    thirteenth, 1,949.99: 4,264.50 + 325.00 = 4,589.50.
+    """
+    assert [
+        length(_ID, _LEVEL, m, _CATEGORY, TerminationCause.DISMISSAL)
+        for m in (1, 60, 61, 120, 121)
+    ] == [(2, 0), (2, 0), (3, 0), (3, 0), (4, 0)]
+    result = terminate(
+        Leaver(_ID, _LEVEL, date(2024, 1, 1), _CATEGORY), date(2026, 3, 31)
+    )
+    assert decision(result, "notice_indemnity_due").amount == Decimal("4589.50")
+
+
 def test_resignation_halves_each_notice_band() -> None:
     """2008 art. 43 c. 2 p. 32: 2/2=1, 3/2=1.5, 4/2=2 months."""
     assert [

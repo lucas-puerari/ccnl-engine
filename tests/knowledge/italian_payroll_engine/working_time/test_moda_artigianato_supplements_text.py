@@ -110,3 +110,43 @@ def test_a_compensatory_rest_leaves_the_supplement_alone(
     """7 June, a Sunday: the rest on another day stands for the hours."""
     event = HolidayWorkEvent(date(2026, 6, 7), hours=_HOURS, kind=kind)
     assert _paid(subsector, event) == (paid,)
+
+
+@pytest.mark.parametrize(
+    ("subsector", "operaio", "impiegato"),
+    [
+        ("chimica", "76.28", "63.44"),  # 1,649.46 x 8 / 173, and / 26
+        ("vetro", "76.28", "63.44"),
+        ("ceramica", "74.99", "62.37"),  # 1,621.73
+    ],
+)
+def test_the_liberation_day_on_a_saturday(
+    subsector: str, operaio: str, impiegato: str
+) -> None:
+    """25 April 2026, a declared reading: the chimica and the ceramica have it too.
+
+    Arts. 111 and 115 (pp. 126-128, 131) are of the "Area Tessile/Moda"; art. 49
+    (pp. 81-82) says nothing of a Saturday for the others.
+    """
+    paid = {
+        category: run(
+            "regular",
+            4,
+            ccnl="tessile-moda-artigianato-confartigianato",
+            employment={
+                "level_code": "D" if subsector == "ceramica" else "3",
+                "category": category,
+                "roles": frozenset(),
+            },
+            employer={
+                "subsector": subsector,
+                "contractual_funds": frozenset({"ebna", "sanarti"}),
+            },
+        ).period_gross
+        for category in (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO)
+    }
+    month = Decimal("1621.73" if subsector == "ceramica" else "1649.46")
+    assert paid == {
+        WorkerCategory.OPERAIO: month + Decimal(operaio),
+        WorkerCategory.IMPIEGATO: month + Decimal(impiegato),
+    }

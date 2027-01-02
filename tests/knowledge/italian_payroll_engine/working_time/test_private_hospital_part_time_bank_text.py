@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import PeriodFacts
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     FlexibilityWeekEvent,
@@ -16,7 +17,12 @@ from italian_payroll_engine.events import (
     OvertimeKind,
     TrainingHoursEvent,
 )
-from italian_payroll_engine.inputs import LeaveBalance, WeeklyHours, WorkPattern
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    LeaveBalance,
+    WeeklyHours,
+    WorkPattern,
+)
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
@@ -44,6 +50,25 @@ def test_teleworker_requested_overtime_uses_the_ordinary_premium() -> None:
     event = OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.WEEKDAY)
     result = commercio_run(event, ccnl_id=_CCNL, level_code="A1")
     assert result.period_gross == Decimal("1529.62")
+
+
+def test_required_uniform_changing_counts_inside_the_normal_week() -> None:
+    """Art. 18(10), p. 21: six shifts of 5h46 + 14min count as 36 hours.
+
+    Those 84 minutes are not straordinario. A separately worked and approved
+    extra hour pays 1,506.44 / 156 x 1.20 = 11.59.
+    """
+    recognised = Decimal(6 * (5 * 60 + 46 + 14)) / Decimal(60)
+    facts = PeriodFacts(ordinary_hours_worked=ContributableHours(4 * recognised))
+    week = FlexibilityWeekEvent(date(2026, 3, 2), recognised)
+    extra = OvertimeEvent(_DAY, Decimal(1), kind=OvertimeKind.WEEKDAY)
+    normal = commercio_run(week, ccnl_id=_CCNL, level_code="A1", facts=facts)
+    with_extra = commercio_run(week, extra, ccnl_id=_CCNL, level_code="A1", facts=facts)
+    (decision,) = (d for d in normal.decisions if d.reason_code == "flexibility_week")
+    assert decision.inputs["hours_worked"] == recognised == Decimal(36)
+    assert decision.inputs["permit_hours"] == Decimal(0)
+    assert normal.paid_gross == Decimal("1506.44")
+    assert with_extra.paid_gross == Decimal("1518.03")
 
 
 def test_programmed_multiweek_hours_are_not_paid_as_overtime() -> None:

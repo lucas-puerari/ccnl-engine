@@ -224,7 +224,7 @@ class HourlyTerms:
     def base(
         self,
         day: date,
-        field: str,
+        field: str | None,
         feature: str,
         method: HourlyBaseMethod | None = None,
         *,
@@ -238,7 +238,8 @@ class HourlyTerms:
 
         Args:
             day: Day of the event; the divisor in force on it applies.
-            field: Caller field the base stands in for, named in the error.
+            field: Unstated caller field the base stands in for, or ``None``
+                when the event requires the agreement's own base.
             feature: Capability of the event, named in the error.
             method: Elements of a band with its own base; ``None`` for the
                 hourly base of the CCNL.  A band on the paga base, with or

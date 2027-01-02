@@ -65,7 +65,7 @@ class _Terms(HourlyTerms):
     def base(
         self,
         day: date,
-        field: str,
+        field: str | None,
         feature: str,
         method: HourlyBaseMethod | None = None,
         *,

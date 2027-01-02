@@ -8,7 +8,7 @@
 | **Codice CNEL** | V751 |
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 35 su 44 |
+| **Clausole con risposta** | 36 su 45 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -214,9 +214,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Orario di lavoro | Art. 48 | calcolata |
     | Orario flessibile | Art. 41 | non ancora calcolata |
 
-??? note "Domeniche e festività: 2 clausole, 2 calcolate"
+??? note "Domeniche e festività: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Domeniche e festività | Artt. 49, 111, 115 | calcolata |
     | Lavoro festivo | Artt. 43, 47, 111, 115 | calcolata |
     | Maggiorazione per festività | Art. 36 | calcolata |
 

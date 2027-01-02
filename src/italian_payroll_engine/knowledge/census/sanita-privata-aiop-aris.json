@@ -50,9 +50,11 @@
       "discriminant": "donated_days",
       "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No donor-to-recipient leave ledger shown; prove that a transfer debits the donor without paying or duplicating the days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_private_hospital_donation_text.py::test_a_free_transfer_and_unused_return_are_not_paid_twice"
+      ],
+      "remediation": "Art. 33 pp. 43–44: the employer posts the free transfer and proportional return to the donor's opening ferie. Approved donated days taken through LeaveTakenEvent are paid within the month, not added to or spent from personal accrual."
     },
     {
       "id": "annual_leave_donation_receiver_max_30",
@@ -63,11 +65,15 @@
         "section": "Art. 33"
       },
       "discriminant": "donation_receiver_max_30",
-      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.donated_ferie_annual_cap",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a recipient-year cap and return of unused shares; test that the thirty-first day is not transferred under the default rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_private_hospital_donation_text.py::test_annual_grant_is_capped_and_all_unused_days_return[day-30]",
+        "tests/knowledge/italian_payroll_engine/leave/test_private_hospital_donation_text.py::test_annual_grant_is_capped_and_all_unused_days_return[day-31]",
+        "tests/knowledge/italian_payroll_engine/leave/test_private_hospital_donation_text.py::test_annual_grant_is_capped_and_all_unused_days_return[unused-must-return]"
+      ],
+      "remediation": "Check the employer's annual statement against 30 gross days, before returns. On closure the total returned must equal receipts less prior and current use; the employer reconciles each donor's share."
     },
     {
       "id": "annual_leave_interrupted_expense_reimbursement",
@@ -333,6 +339,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[A-19076.87-1467.45]"
       ],
       "remediation": "Text 104 column D EUR 1467.45 matches bundle; test exercises both 2020 and 2026."
@@ -503,6 +510,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[C-23446.87-1803.61]"
       ],
       "remediation": "Text EUR 1803.61 matches bundle and test."
@@ -588,6 +596,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[D-25400.25-1953.87]"
       ],
       "remediation": "Text EUR 1953.87 matches bundle and test."
@@ -673,6 +682,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[DS-27314.09-2101.08]"
       ],
       "remediation": "Text EUR 2101.08 matches bundle and test."
@@ -792,6 +802,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E2]",
         "tests/unit/italian_payroll_engine/compensation/test_sanita_privata_tabellari.py::test_monthly_tabellare_from_july_2020_still_in_2026[E2-46207.05-3554.39]"
       ],
       "remediation": "Text EUR 3554.39 matches bundle and test."
@@ -2547,7 +2558,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
-        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_three_shift_rotation_pays_each_day_of_service[auxiliary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_three_shift_rotation_pays_each_day_of_service[health-technical]"
       ],
       "remediation": "4.50 x 20 days=90 for both eligible role groups. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
@@ -3772,9 +3785,11 @@
       "discriminant": "changing_time_uniform",
       "rule": "ccnl/sanita-privata-aiop-aris:working_hours",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need an eligible mandatory clothing-change fact and its 14 minutes inside recognised working time, not an automatic overtime premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_required_uniform_changing_counts_inside_the_normal_week"
+      ],
+      "remediation": "Report the 14 combined minutes for required on-site changing, walking and handover inside recognised ordinary working time from November 2020. Do not report them as a separate overtime event. Exclude a coat alone or a free choice of when and where to change."
     },
     {
       "id": "working_hours_level_groups",

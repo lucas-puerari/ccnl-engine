@@ -82,6 +82,7 @@ from italian_payroll_engine.variable_pay.project.rules import capped_project_eve
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
 )
+from italian_payroll_engine.working_time.agile.rules import check_agile_claims
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -109,6 +110,9 @@ def variable_events(
         The event totals, and the items and entries of the events.
     """
     request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
+    check_agile_claims(
+        ctx.contract.ccnl.work_rules, request.agile_work_days, request.events
+    )
     nurse, facts = nurse_regime(
         ctx.contract.ccnl.parameters,
         var_pay.nurse_overtime,

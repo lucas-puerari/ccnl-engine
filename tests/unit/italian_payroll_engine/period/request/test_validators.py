@@ -41,6 +41,15 @@ def _request(**kwargs: Any) -> PeriodCalculationRequest:  # noqa: ANN401
     return PeriodCalculationRequest(**fields)
 
 
+def test_formal_agile_dates_must_be_in_the_competence_month() -> None:
+    """The date boundaries are inclusive within March, not the next month."""
+    days = (date(_YEAR, 3, 1), date(_YEAR, 3, 31))
+    assert _request(agile_work_days=days).agile_work_days == days
+    for day in (date(_YEAR, 2, 28), date(_YEAR, 4, 1), date(_YEAR + 1, 3, 1)):
+        with pytest.raises(InvalidInputError, match="agile work dates must belong"):
+            _request(agile_work_days=(*days, day))
+
+
 @pytest.mark.parametrize(
     ("inputs", "field", "feature", "reason"),
     [
@@ -98,6 +107,27 @@ def _request(**kwargs: Any) -> PeriodCalculationRequest:  # noqa: ANN401
             id="cash-duty-exceeds-scheduled-hours",
         ),
         pytest.param(
+            {"qualifying_presence_days": {"MEAL": Decimal(32)}},
+            "PeriodCalculationRequest.qualifying_presence_days.MEAL",
+            "presence_allowances",
+            "PeriodCalculationRequest.qualifying_presence_days.MEAL must be",
+            id="qualifying-days-above-31",
+        ),
+        pytest.param(
+            {"agile_work_days": ("2026-03-10",)},
+            "PeriodFacts.agile_work_days",
+            "agile_work",
+            "PeriodFacts.agile_work_days must be a date",
+            id="agile-day-type",
+        ),
+        pytest.param(
+            {"agile_work_days": (date(_YEAR, 4, 1),)},
+            "PeriodFacts.agile_work_days",
+            "agile_work",
+            "agile work dates must belong to the run month",
+            id="agile-day-of-another-month",
+        ),
+        pytest.param(
             {
                 "period_id": PeriodId(year=_YEAR, month=2),
                 "payment_date": date(_YEAR, 2, 27),
@@ -125,6 +155,20 @@ def _request(**kwargs: Any) -> PeriodCalculationRequest:  # noqa: ANN401
             "employment_facts",
             "OvertimeEvent of 2026-03-09 is outside the employment",
             id="overtime-before-hire-in-competence-month",
+        ),
+        pytest.param(
+            {
+                "employment_period": EmploymentPeriod(date(_YEAR, 3, 10)),
+                "events": tuple(
+                    OvertimeEvent(date(_YEAR, 3, day), Decimal(1)) for day in (8, 9)
+                ),
+            },
+            "PeriodFacts.events",
+            "employment_facts",
+            "OvertimeEvent of 2026-03-08 is outside the employment "
+            "(2026-03-10 to None): no work is owed on that day; "
+            "OvertimeEvent of 2026-03-09 is outside the employment",
+            id="every-event-before-hire-is-listed",
         ),
     ],
 )
