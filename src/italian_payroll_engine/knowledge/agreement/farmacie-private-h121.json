@@ -968,6 +968,21 @@
           }
         },
         "extra_months": true,
+        "default_paid": true,
+        "alternative": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.0011"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -980,7 +995,7 @@
             },
             "section": "Art. 97",
             "page": "33",
-            "quote": "nella misura globale del 0,10 per cento di paga base e contingenza, per quattordici mensilità, di cui 0,05 per cento a carico del datore di lavoro e 0,05 per cento a carico del lavoratore [...] un elemento distinto della retribuzione non assorbibile di importo maggiorato del 10%, per 14 mensilità, e che rientra nella retribuzione contrattuale"
+            "quote": "nella misura globale del 0,10 per cento di paga base e contingenza, per quattordici mensilità, di cui 0,05 per cento a carico del datore di lavoro e 0,05 per cento a carico del lavoratore [...] il datore di lavoro che ometta il versamento delle suddette quote, è tenuto a corrispondere al lavoratore un elemento distinto della retribuzione non assorbibile di importo maggiorato del 10%, per 14 mensilità, e che rientra nella retribuzione contrattuale"
           },
           "extraction": {
             "method": "ai",
@@ -990,9 +1005,8 @@
             "verification_status": "unverified"
           },
           "transformation": "0.05% of paga base and contingenza from the employer and 0.05% from the worker, on 14 months, paid by default: the contribution is compulsory for everyone who applies the contract (art. 97).",
-          "note": "An employer that does not pay owes the worker 0.11% on 14 months instead (1.69 a month at level 4 of the urban table): not computed, the engine having no substitute element for a fund paid by default."
-        },
-        "default_paid": true
+          "note": "When the employer names its funds without this one, the worker is owed the element in its place, pay like any other ('rientra nella retribuzione contrattuale'). 0.10% and a tenth of it: 0.11% of paga base and contingenza on 14 months. DECLARED READING: 'suddette quote' are both halves, 0.10%, not the one of the employer alone."
+        }
       },
       {
         "code": "fasifar",
@@ -1011,6 +1025,22 @@
           }
         },
         "solidarity_rate": "0.1",
+        "default_paid": true,
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-11-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_scaled": false,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -1033,9 +1063,8 @@
             "verification_status": "unverified"
           },
           "transformation": "13.00 a month for 12 months from the employer, out of the TFR, for the permanent workers, full or part time, the apprentices included (D.Lgs. 81/2015 art. 41 c. 1), with the 10% INPS solidarity of a health fund; paid by default, the enrolment being compulsory (art. 49).",
-          "note": "An employer that does not pay owes the worker 25.00 a month on 14 months instead (350 a year): not computed, the engine having no substitute element for a fund paid by default."
-        },
-        "default_paid": true
+          "note": "When the employer names its funds without this one, the worker is owed the element in its place, pay like any other ('rientra nella retribuzione contrattuale'). 25.00 on 14 months, 350 a year, whole for a part-timer (DECLARED READING: the text prints one amount), and for the workers the fund is for."
+        }
       }
     ],
     "fourteenth_prior_extra_offset": {
@@ -1769,7 +1798,8 @@
       },
       "category": "impiegato",
       "transition_to": "Q3",
-      "transition_service_months": 24
+      "transition_service_months": 24,
+      "transition_hire_optional": true
     },
     {
       "code": "2",
@@ -2363,7 +2393,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "source_hash": "cfa73bf0b5a0a334c57bca2ce831bdaa83111985d0e8dffb2a5084e5193fc0e7",
+    "source_hash": "4c790b611c5d44157d7159db6e903aac1694d2ee1467ee467d9bd795afa11dea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3514,6 +3544,7 @@
                 "share": "1"
               }
             ],
+            "sector_seniority": true,
             "provenance": {
               "status": "derived",
               "location": {
@@ -3527,19 +3558,16 @@
                 },
                 "page": "16",
                 "section": "Art. 24 - assunti dal 1° novembre 2021",
-                "quote": "Per tutti i lavoratori assunti dal 1° novembre 2021 dai titolari di Farmacie fino a 40 dipendenti, fermo restando il godimento delle ore di permesso di cui al primo comma, le ulteriori ore di permesso di cui al quarto comma pari 40 ore, verranno riconosciute in misura pari al 50%, decorsi tre anni dall’assunzione e in misura pari al 100% decorsi sei anni dall’assunzione."
+                "quote": "Per tutti i lavoratori assunti dal 1° novembre 2021 dai titolari di Farmacie fino a 40 dipendenti, fermo restando il godimento delle ore di permesso di cui al primo comma, le ulteriori ore di permesso di cui al quarto comma pari 40 ore, verranno riconosciute in misura pari al 50%, decorsi tre anni dall’assunzione e in misura pari al 100% decorsi sei anni dall’assunzione. A tal fine per il calcolo degli anni di servizio si terrà conto anche del servizio prestato presso altre Farmacie che dovrà essere documentato per iscritto all’atto dell’assunzione a pena di decadenza."
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-31T00:00:00Z",
-                "effective_from": "2021-09-07",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-10-31T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-10-31-ai-leave-accrual"
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2021-11-01",
+                "verification_status": "unverified"
               },
-              "transformation": "Hires from 1 November 2021 (hired_after 31 October 2021) of an employer with up to 40 employees: share 0 for the first 36 months, 0.5 from 36, 1 from 72. The service at other pharmacies documented at the hire, which the clause counts, and the count from the first hire of a converted apprenticeship or fixed term (next paragraph of Art. 24) are not modelled: the employment start is the hire."
+              "transformation": "Hires from 1 November 2021 (hired_after 31 October 2021) of an employer with up to 40 employees: share 0 for the first 36 months, 0.5 from 36, 1 from 72. The months are the longer of those since the hire and the seniority the caller states (sector_seniority): state the service at other pharmacies documented at the hire, or from the first hire of a converted apprenticeship or fixed term, in SeniorityFact.months, and the same months with a minus in step_months_adjustment, the increments of art. 53 counting 'la stessa farmacia' only."
             }
           },
           "unpaid_days_unserved": true,
@@ -3943,6 +3971,9 @@
       },
       "maternity": {
         "extra_month_share": "0.20",
+        "unaccrued_extra_months": [
+          "fourteenth"
+        ],
         "provenance": {
           "status": "derived",
           "location": {
@@ -3953,9 +3984,9 @@
               "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
               "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
             },
-            "section": "Art. 62 u.c.",
-            "page": "25",
-            "quote": "la tredicesima mensilità limitatamente all'aliquota corrispondente al 20% (venti per cento) della retribuzione di fatto di cui all'art. 55"
+            "section": "Art. 62 u.c. and Art. 63 u.c.",
+            "page": "25-26",
+            "quote": "la tredicesima mensilità limitatamente all'aliquota corrispondente al 20% (venti per cento) della retribuzione di fatto di cui all'art. 55 [...] Nessun obbligo incombe al datore di lavoro per il caso previsto dall’ultimo comma del precedente art. 62"
           },
           "extraction": {
             "method": "ai",
@@ -3964,8 +3995,8 @@
             "effective_from": "2021-11-01",
             "verification_status": "unverified"
           },
-          "transformation": "The months of compulsory maternity leave give 20% of their ratei of the tredicesima, the INPS indemnity holding the rest (D.Lgs. 151/2001 art. 23).",
-          "note": "Art. 63, last paragraph, p. 26, owes no quattordicesima for the same months: 'Nessun obbligo incombe al datore di lavoro'. The engine has one share for every extra month, so the quattordicesima keeps 20% of their ratei too, 129.42 for five months at level 4 with one increment."
+          "transformation": "The months of compulsory maternity leave give 20% of their ratei of the tredicesima, the INPS indemnity holding the rest (D.Lgs. 151/2001 art. 23). The same months give nothing of the quattordicesima.",
+          "note": "The second sentence is the last paragraph of art. 63, on the quattordicesima (p. 26)."
         }
       }
     },
@@ -4243,6 +4274,15 @@
               "value": "0.12"
             }
           ]
+        },
+        "month": {
+          "periods": [
+            {
+              "valid_from": "2021-11-01",
+              "valid_until": null,
+              "value": "0.10"
+            }
+          ]
         }
       },
       "provenance": {
@@ -4255,9 +4295,9 @@
             "url": "https://uiltucs.it/wp-content/uploads/2023/07/CCNL-per-i-Dipendenti-da-Farmacia-Privata-7-settembre-2021.pdf",
             "sha256": "dfc1fc57234cb43fb5ab7a4a7e22d89c464b7784b344cedd288de560f170cea4"
           },
-          "section": "Art. 20 c. 2",
+          "section": "Art. 20",
           "page": "15",
-          "quote": "viene elevata al 12% se il servizio notturno con reperibilità fuori farmacia viene svolto nella giornata della domenica o in quella del riposo settimanale"
+          "quote": "globalmente un compenso pari al 10% della retribuzione di fatto mensile, oltre un diritto fisso per ogni chiamata pari all’importo stabilito dalla Tariffa Nazionale [...] viene elevata al 12% se il servizio notturno con reperibilità fuori farmacia viene svolto nella giornata della domenica o in quella del riposo settimanale"
         },
         "extraction": {
           "method": "ai",
@@ -4266,8 +4306,8 @@
           "effective_from": "2021-11-01",
           "verification_status": "unverified"
         },
-        "transformation": "Periods under a month only.",
-        "note": "The fee of each call (art. 20 c. 1, the amount of the national tariff) and the 10% of a whole month on call are not computed: the engine has no monthly share and no fee beside the hourly shares."
+        "transformation": "A whole month on call is 10% of the monthly pay; a shorter period is paid by the hour, 10%, or 12% on a Sunday or the weekly rest.",
+        "note": "The fee of each call, of the national tariff, is not computed: state it as a BonusEvent."
       }
     }
   }

@@ -100,7 +100,7 @@ def test_known_income_above_the_ceiling_rules_the_regime_out() -> None:
 
 def test_minimo_without_a_table_in_the_window_is_not_assessed() -> None:
     """Farmacie private: the last table of the minimo predates 2024."""
-    assert _renewal_decisions(_june("farmacie-private-h121", "4")) == []
+    assert _renewal_decisions(_june("farmacie-private-h121", "1")) == []
 
 
 def test_household_employer_is_not_assessed() -> None:

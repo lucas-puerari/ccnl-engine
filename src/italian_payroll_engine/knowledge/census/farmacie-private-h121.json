@@ -163,14 +163,17 @@
       "variant": "missing_contribution",
       "source": {
         "document_id": "farmacie-private-h121-ccnl-testo",
-        "section": "Art. 97"
+        "section": "Art. 97 (PDF p. 33)"
       },
       "discriminant": "missing_contribution",
-      "rule": "ccnl/farmacie-private-h121:bilateral_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.health_funds[0].alternative",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code. Art. 97 (p. 33): an employer that does not pay EBIFARM owes an element of 0.11% of paga base and contingenza for 14 months, EUR 1.69 a month at level 4 (1.64 in a rural pharmacy). A fund paid by default takes no alternative in the engine; until then state an IndividualElement. Both agreements cover 75,221 workers and the number concerned is not published."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_ebifarm_is_owed_to_the_worker[farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_elements_are_pay[farmacie-private-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "commissions_indemnity_average",
@@ -330,11 +333,13 @@
         "section": "Art. 63 last c. (PDF p. 26)"
       },
       "discriminant": "maternity",
-      "rule": "ccnl/farmacie-private-h121:fourteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.insured_absence.maternity.unaccrued_extra_months",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code. Art. 63, last paragraph (p. 26): no fourteenth for the months of compulsory maternity. The engine has one share for both extra months and pays the 20% of art. 62 on the fourteenth too: EUR 129.42 too much for a leave of five months at level 4 (1,035.38 paid, 905.96 due)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_months_of_maternity_give_no_fourteenth[farmacie-private-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fourteenth_month_preexisting_extra",
@@ -410,14 +415,20 @@
       "variant": "missing_contribution",
       "source": {
         "document_id": "farmacie-private-h121-ccnl-testo",
-        "section": "Art. 49"
+        "section": "Art. 49 (PDF p. 22)"
       },
       "discriminant": "missing_contribution",
-      "rule": "ccnl/farmacie-private-h121:healthcare_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#parameters.health_funds[1].alternative",
       "calculation": "healthcare_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code. Art. 49 (p. 22): an employer that does not pay the health fund owes an element of EUR 25.00 for 14 months, EUR 350 a year. A fund paid by default takes no alternative in the engine; until then state an IndividualElement. Both agreements cover 75,221 workers and the number concerned is not published."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[fourteenth-farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[regular-farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[thirteenth-farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_element_of_the_health_fund_is_for_who_has_the_fund[farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_elements_are_pay[farmacie-private-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "maternity_inps_advance",
@@ -435,6 +446,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_the_maternity_indemnity_is_advanced[farmacie-private-h121]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "night_availability_call_fee",
+      "institute": "night_availability",
+      "variant": "call_fee",
+      "source": {
+        "document_id": "farmacie-private-h121-ccnl-testo",
+        "section": "Art. 20 c. 1 (PDF p. 15)"
+      },
+      "discriminant": "call_fee",
+      "rule": "ccnl/farmacie-private-h121:night_availability",
+      "calculation": "night_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Needs engine code. Art. 20 c. 1 (p. 15): each call is worth, over the 10% of the month, a fixed fee \"pari all'importo stabilito dalla Tariffa Nazionale\" (D.M. Salute 22 September 2017, art. 9): EUR 7.50, 10.00 in a rural subsidised pharmacy. The engine has no fee beside the shares of the pay. Until then state a BonusEvent."
     },
     {
       "id": "night_availability_hours",
@@ -460,14 +486,17 @@
       "variant": "offsite",
       "source": {
         "document_id": "farmacie-private-h121-ccnl-testo",
-        "section": "Art. 20"
+        "section": "Art. 20 c. 1 (PDF p. 15)"
       },
       "discriminant": "offsite",
-      "rule": "ccnl/farmacie-private-h121:night_availability",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.standby_rules.hour_shares.month",
       "calculation": "night_availability",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code. Art. 20 c. 1 (p. 15): a whole month on call is worth 10% of the month, EUR 154.28 at level 4 (150.21 in a rural pharmacy), and each call the fee of the national tariff, 7.50 or 10.00 for the rural ones. The engine has shares by the hour only. Until then state a BonusEvent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_month_on_call_counts_the_personal_pay[farmacie-private-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_whole_month_on_call[farmacie-private-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_closed",
@@ -726,11 +755,13 @@
         "section": "Art. 24 (PDF p. 16)"
       },
       "discriminant": "service_elsewhere",
-      "rule": "ccnl/farmacie-private-h121:paid_permits",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-private-h121.json#work_rules.leave_rules.permits[*].ramp.sector_seniority",
       "calculation": "paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code. Art. 24 (p. 16): the service in other pharmacies documented at the hiring counts for the three and six years of the 40 hours, up to EUR 356.71 a year at level 4. The engine reads the service of this employer only."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_service_in_other_pharmacies_counts_for_the_permits[farmacie-private-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "paid_permits_unpaid_absence",

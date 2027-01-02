@@ -292,6 +292,17 @@
     },
     {
       "id": "night_availability",
+      "variant": "call_fee",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 15,
+      "quote": "oltre un diritto fisso per ogni chiamata pari all’importo stabilito dalla Tariffa Nazionale",
+      "requirement_ids": [
+        "night_availability_call_fee"
+      ]
+    },
+    {
+      "id": "night_availability",
       "variant": "offsite",
       "clause": "Art. 20",
       "text": 0,

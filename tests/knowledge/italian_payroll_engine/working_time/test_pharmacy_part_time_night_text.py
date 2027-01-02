@@ -23,7 +23,7 @@ from italian_payroll_engine.events import (
     StandbyEvent,
     StandbyKind,
 )
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import IndividualElement, WeeklyHours
 from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     BOTH,
     RURAL,
@@ -97,6 +97,24 @@ def test_twelve_hours_on_call_at_night(ccnl: str, amount: Decimal) -> None:
     event = StandbyEvent(_DAY, StandbyKind.HOURS, Decimal(12))
 
     assert total(pharmacy_run(pharmacist(ccnl), 3, event), "_evt0") == amount
+
+
+@both("154.28", "150.21")
+def test_a_whole_month_on_call(ccnl: str, amount: Decimal) -> None:
+    """Art. 20 c. 1 (p. 15): "10% della retribuzione di fatto mensile", 1,542.75."""
+    event = StandbyEvent(_DAY, StandbyKind.MONTH, Decimal(1))
+
+    assert total(pharmacy_run(pharmacist(ccnl), 3, event), "_evt0") == amount
+
+
+@both("164.28", "160.21")
+def test_a_month_on_call_counts_the_personal_pay(ccnl: str, amount: Decimal) -> None:
+    """Art. 55 (p. 24): with a superminimo of 100.00, 10% of 1,642.75."""
+    personal = (IndividualElement(code="superminimo", monthly=Decimal(100)),)
+    worker = replace(pharmacist(ccnl), individual_elements=personal)
+    event = StandbyEvent(_DAY, StandbyKind.MONTH, Decimal(1))
+
+    assert total(pharmacy_run(worker, 3, event), "_evt0") == amount
 
 
 @both("8.56", "8.34")

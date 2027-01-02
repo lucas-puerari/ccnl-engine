@@ -60,6 +60,10 @@ def test_the_months_of_maternity_give_a_fifth_of_the_thirteenth(
     Leave from 1 February to 30 June 2026: 1,563.40 x (7 + 5 x 0.20) / 12
     = 1,042.27, and 1,015.14 in a rural pharmacy, a cent more for the parts.
     """
+    assert _in_maternity(ccnl, "2026-12-thirteenth") == amount
+
+
+def _in_maternity(ccnl: str, run_id: str) -> Decimal:
     leave = MaternityLeaveEvent(date(2026, 2, 1), date(2026, 6, 30))
     year = PayrollEngine.bundled().calculate_competence_year(
         CompetenceYearPlan(
@@ -69,13 +73,21 @@ def test_the_months_of_maternity_give_a_fifth_of_the_thirteenth(
             periods={m: PeriodFacts(events=(leave,)) for m in range(2, 7)},
         )
     )
-    (thirteenth,) = (
-        r
-        for r in year.period_results
-        if r.run is not None and r.run.run_id == "2026-12-thirteenth"
+    (extra_month,) = (
+        r for r in year.period_results if r.run is not None and r.run.run_id == run_id
     )
+    return extra_month.period_gross
 
-    assert thirteenth.period_gross == amount
+
+@both("905.96", "882.23")
+def test_the_months_of_maternity_give_no_fourteenth(ccnl: str, amount: Decimal) -> None:
+    """Art. 63, last paragraph (p. 26): "Nessun obbligo" for the same months.
+
+    Leave from 1 February to 30 June 2026: 1,553.07 x 7 / 12 = 905.96, and
+    1,512.38 x 7 / 12 = 882.22 in a rural pharmacy, a cent more for the parts:
+    569.53 + 300.65 + 12.05.
+    """
+    assert _in_maternity(ccnl, "2026-06-fourteenth") == amount
 
 
 @both("1683.40", "1642.71")

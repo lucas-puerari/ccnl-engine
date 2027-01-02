@@ -41,7 +41,7 @@ def terms() -> PensionFundTerms:
     Returns:
         The terms before the fee of a run.
     """
-    ctx = run_context("farmacie-private-h121", "4", pension_fund=_ENROLMENT)
+    ctx = run_context("farmacie-private-h121", "1", pension_fund=_ENROLMENT)
     found = pension_terms(ctx, Decimal(0))
     assert found is not None
     return replace(found, fee=EnrolmentFeeDue(), service_unknown=False)
@@ -60,7 +60,7 @@ def _run(
         if kind is RunKind.THIRTEENTH
         else PayrollRun.regular(2026, 3)
     )
-    return run_context("farmacie-private-h121", "4", run=run, employment_period=period)
+    return run_context("farmacie-private-h121", "1", run=run, employment_period=period)
 
 
 def test_before_the_minimum_service_neither_side_pays_a_rate(

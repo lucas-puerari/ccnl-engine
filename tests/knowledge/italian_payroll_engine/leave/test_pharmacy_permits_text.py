@@ -15,8 +15,10 @@ import pytest
 
 from italian_payroll_engine import (
     CompetenceYearPlan,
+    Employment,
     Headcount,
     PayrollEngine,
+    PeriodResult,
 )
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -26,6 +28,8 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
     TerminationCause,
 )
 from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
@@ -46,10 +50,17 @@ _EACH = pytest.mark.parametrize(
 
 
 def _december(ccnl: str, *, carried: bool) -> Decimal:
+    worker = pharmacist(ccnl, hired=date(2018, 1, 1))
+    return total(
+        _last_month(worker, carried=carried), "leave_rol", "leave_ex_festivita"
+    )
+
+
+def _last_month(worker: Employment, *, carried: bool = False) -> PeriodResult:
     year = PayrollEngine.bundled().calculate_competence_year(
         CompetenceYearPlan(
             year=2026,
-            employment=pharmacist(ccnl, hired=date(2018, 1, 1)),
+            employment=worker,
             employer=replace(EMPLOYER, permit_carryover=carried),
             periods={},
         )
@@ -59,7 +70,31 @@ def _december(ccnl: str, *, carried: bool) -> Decimal:
         for r in year.period_results
         if r.run is not None and r.run.run_id == "2026-12-regular"
     )
-    return total(december, "leave_rol", "leave_ex_festivita")
+    return december
+
+
+@both("356.71", "347.30")
+def test_the_service_in_other_pharmacies_counts_for_the_permits(
+    ccnl: str, amount: Decimal
+) -> None:
+    """Art. 24 (p. 16): "il servizio prestato presso altre Farmacie" is counted.
+
+    Hired on 1 January 2026 by a firm of 10: the 40 hours start at half after three
+    years and are whole after six.  With six years elsewhere the unused hours of 2026
+    are 40 x 1,542.75 / 173 = 356.71; without them, none.  The increments of art. 53
+    (p. 23) count "la stessa farmacia" only, so none is paid in both cases.
+    """
+    hired = date(2026, 1, 1)
+    new = pharmacist(ccnl, hired=hired)
+    records = SenioritySource.EMPLOYER_RECORDS
+    known = replace(
+        new, seniority=SeniorityFact(72, hired, records, step_months_adjustment=-72)
+    )
+    first, later = _last_month(new), _last_month(known)
+
+    assert total(first, "leave_rol") == 0
+    assert total(later, "leave_rol") == amount
+    assert total(first, "seniority") == total(later, "seniority") == 0
 
 
 @both("676.44", "659.52")

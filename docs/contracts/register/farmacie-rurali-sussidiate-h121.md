@@ -10,7 +10,7 @@
 | **Lavoratori** | 75.221 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 90 su 102 |
+| **Clausole con risposta** | 95 su 103 |
 
 [← Scheda del contratto](../farmacie-rurali-sussidiate-h121.md)
 

@@ -23,10 +23,9 @@ from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
 from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
     both,
-    pharmacist,
-    pharmacy_run,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.support import regular_period
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     apprentice_until,
@@ -47,7 +46,7 @@ _INDEMNITY = "notice_indemnity_due"
 )
 def test_the_rural_paga_base_of_tabella_b(level: str, base: str) -> None:
     """The payslip of October 2026."""
-    result = pharmacy_run(pharmacist(_RURAL, level), 10)
+    result = regular_period(ccnl_id=_RURAL, level_code=level, month=10)
 
     assert amounts(result, "base_salary") == [Decimal(base)]
 

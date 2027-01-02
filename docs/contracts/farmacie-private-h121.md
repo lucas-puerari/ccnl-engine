@@ -8,7 +8,7 @@
 | **Codice CNEL** | H121 |
 | **Ultimo rinnovo** | 7 settembre 2021 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 87 su 99 |
+| **Clausole con risposta** | 92 su 100 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -105,22 +105,23 @@ La data di scadenza non è nei dati di questa pagina.
     | Categoria di inquadramento | Art. 11 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 3 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 10 clausole, 8 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio vaccinazioni COVID | Allegato III | calcolata |
     | Provvigioni | Art. 61 | non ancora calcolata |
     | Quattordicesima (3 clausole) | Art. 63 | calcolata |
-    | Quattordicesima | Art. 63, PDF p. 26 | non ancora calcolata |
+    | Quattordicesima | Art. 63, PDF p. 26 | calcolata |
     | Tredicesima (3 clausole) | Art. 62 | calcolata |
     | Tredicesima | Artt. 62-63 | calcolata |
 
-??? note "Orario, straordinari e turni: 10 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 11 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro notturno (4 clausole) | Art. 19 | calcolata |
     | Orario di lavoro | Art. 16 | calcolata |
-    | Reperibilità notturna | Art. 20 | non ancora calcolata |
+    | Reperibilità notturna | Art. 20 c. 1 (PDF p. 15) | calcolata |
+    | Reperibilità notturna | Art. 20 c. 1 (PDF p. 15) | non ancora calcolata |
     | Reperibilità notturna | Art. 20 c. 2 (PDF p. 15) | calcolata |
     | Straordinario (3 clausole) | Art. 18 | calcolata |
 
@@ -131,7 +132,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività (2 clausole) | Art. 23 | calcolata |
     | Domeniche e festività | Art. 23 (PDF p. 16) | calcolata |
 
-??? note "Ferie, permessi e congedi: 16 clausole, 15 calcolate"
+??? note "Ferie, permessi e congedi: 16 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 39 | calcolata |
@@ -140,7 +141,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Art. 29 | calcolata |
     | Ferie | Art. 30 (PDF p. 17) | calcolata |
     | Permessi retribuiti (5 clausole) | Art. 24 | calcolata |
-    | Permessi retribuiti | Art. 24 (PDF p. 16) | non ancora calcolata |
+    | Permessi retribuiti | Art. 24 (PDF p. 16) | calcolata |
     | Permessi retribuiti | Art. 34 | calcolata |
     | Permessi retribuiti | Art. 35 | calcolata |
     | Permessi retribuiti | Art. 36 | calcolata |
@@ -179,15 +180,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Part-time | Art. 14 | calcolata |
     | Part-time | Art. 15 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 6 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Contributi alla previdenza complementare | Allegato II, punto N | calcolata |
     | Contributi alla previdenza complementare | Art. 81 | calcolata |
     | Enti bilaterali | Art. 97 | calcolata |
-    | Enti bilaterali | Art. 97 | non ancora calcolata |
+    | Enti bilaterali | Art. 97 (PDF p. 33) | calcolata |
     | Fondo sanitario | Art. 49 | calcolata |
-    | Fondo sanitario | Art. 49 | non ancora calcolata |
+    | Fondo sanitario | Art. 49 (PDF p. 22) | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

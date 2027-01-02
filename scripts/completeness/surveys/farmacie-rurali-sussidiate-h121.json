@@ -413,6 +413,17 @@
     },
     {
       "id": "on_call",
+      "variant": "call_fee",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 15,
+      "quote": "oltre un diritto fisso per ogni chiamata pari all’importo stabilito dalla Tariffa Nazionale",
+      "requirement_ids": [
+        "on_call_call_fee"
+      ]
+    },
+    {
+      "id": "on_call",
       "variant": "night_monthly_and_call",
       "clause": "Art. 20",
       "text": 0,
