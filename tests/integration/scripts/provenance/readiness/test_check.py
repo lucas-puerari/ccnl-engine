@@ -119,7 +119,11 @@ def test_the_bundle_meets_its_baseline() -> None:
     The only gap is a pay entered by us, for the CCNLs no independent source
     prices (decision of the maintainer of 27 December 2026).
     """
-    typed = ("bancari-abi", "istituzioni-servizi-socio-assistenziali-anaste")
+    typed = (
+        "bancari-abi",
+        "istituzioni-servizi-socio-assistenziali-anaste",
+        "sanita-privata-aiop-aris",
+    )
     pay = frozenset({"base_salary", "gross", "employer_cost"})
     assert readiness_errors() == []
     assert load_baseline() == {

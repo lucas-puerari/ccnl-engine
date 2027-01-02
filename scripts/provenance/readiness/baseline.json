@@ -10,6 +10,11 @@
       "base_salary",
       "employer_cost",
       "gross"
+    ],
+    "sanita-privata-aiop-aris": [
+      "base_salary",
+      "employer_cost",
+      "gross"
     ]
   }
 }
