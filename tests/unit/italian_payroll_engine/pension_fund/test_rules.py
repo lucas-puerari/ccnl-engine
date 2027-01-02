@@ -20,6 +20,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pension_fund.inputs import (
     PENSION_FEATURE,
+    PaidAbsenceCashShares,
     PensionFundEnrolment,
 )
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
@@ -49,6 +50,21 @@ _PREVIAMBIENTE = PensionFundEnrolment(
 
 def _terms() -> PensionFundTerms:
     return resolve_terms(_TABACCO, _ENROLMENT, None, _DAY, _RULES, apprentice=False)
+
+
+def test_paid_absence_carry_preserves_distinct_shares_for_this_run_only() -> None:
+    """Carry EUR 10 and 20, but project ordinary 1% and 2% of EUR 2,000."""
+    carried = replace(
+        _terms(),
+        employer_rate=Decimal("0.01"),
+        employee_rate=Decimal("0.02"),
+        carried_shares=PaidAbsenceCashShares(Decimal(10), Decimal(20)),
+    )
+    result = contribute(carried, Decimal(500), Decimal(0), Decimal(3))
+    assert result.employer == Decimal(13)
+    assert result.employee == Decimal(20)
+    assert result.solidarity == Decimal("1.30")
+    assert upcoming_adjustment(carried, Decimal(2000), Decimal(0)) == Decimal(-40)
 
 
 class TestResolveTerms:

@@ -7452,6 +7452,50 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "paid_absence_carry": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2002-2005",
+              "title": "CCNL Scuola 24 luglio 2003, with March 2001 Espero agreement",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CONTRATTO-SCUOLA-2002-2005.pdf",
+              "sha256": "b1d1cf50c4535852f8b202061679d00e8283129935349e395c00dae06210c077"
+            },
+            "page": "481",
+            "section": "March 2001 Espero agreement Art. 11(3)",
+            "quote": "in tali casi la contribuzione sarà pari a quella versata al fondo nell’ultimo mese solare precedente gli eventi citati."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:10:53Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "For qualifying paid sickness, injury and paid maternity, carry the employer-confirmed ordinary employee and employer cash shares from the calendar month before the absence began. Exclude fees and unrelated compulsory contributions. Do not recalculate with current gross or change the notional TFR destination; borderline and split periods use confirmed fund treatment."
+        },
+        "cash_suspension": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-scuola-2002-2005",
+              "title": "CCNL Scuola 24 luglio 2003, with March 2001 Espero agreement",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CONTRATTO-SCUOLA-2002-2005.pdf",
+              "sha256": "b1d1cf50c4535852f8b202061679d00e8283129935349e395c00dae06210c077"
+            },
+            "page": "482",
+            "section": "March 2001 Espero agreement Arts. 13(3), 14(3)",
+            "quote": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:04:37Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Stop both voluntary cash shares without ending membership for a confirmed effective election or an unpaid suspension under Art. 13(3). Statute Art. 8(7), physical p. 6, preserves the TFR destination and allows resumption. The caller supplies the effective collection status and the unpaid dates where applicable; no filing deadline or split period is inferred."
         }
       }
     ],
@@ -7816,6 +7860,29 @@
         },
         "note": "Reading in favour of the worker: each reduced-pay day scales only its own share of the monthly rateo; days paid in full remain whole."
       }
+    },
+    "foreign_iis_deduction": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-scuola-2002-2005",
+          "title": "CCNL Scuola 24 luglio 2003",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CONTRATTO-SCUOLA-2002-2005.pdf",
+          "sha256": "b1d1cf50c4535852f8b202061679d00e8283129935349e395c00dae06210c077"
+        },
+        "page": "69",
+        "section": "Nota a verbale per l’art. 76",
+        "quote": "una ritenuta sullo stipendio metropolitano corrispondente alla misura dell’indennità integrativa speciale stessa percepita al 31.12.2001"
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T09:53:00Z",
+        "effective_from": "2003-01-01",
+        "verification_status": "unverified"
+      },
+      "transformation": "July 2026 Art. 5(3), physical p. 7, confirms the legacy effects of consolidation. For overseas staff in the legacy cohort not entitled to IIS, use only the confirmed personal amount from 31 December 2001. Do not infer it from current tables. The gross cash offset leaves contribution and severance bases intact. A partial-month adjustment is not inferred."
     }
   },
   "levels": [
@@ -13723,7 +13790,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "3df0503efc06ce2368cc42daec080929013b1b911ff62db6b1fec1a61e0ec237",
+    "source_hash": "4bee0237c3088942b88e3854e0f7fe168a294511ec1db71be2a07e27cc66807c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -15488,6 +15555,29 @@
           "review_id": "2026-10-12-ai-2022"
         }
       }
+    },
+    "agile_claim_exclusions": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+          "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+          "published_on": "2024-01-18",
+          "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+        },
+        "page": "25",
+        "section": "Art. 14(3)",
+        "quote": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T10:18:29Z",
+        "verification_status": "unverified"
+      },
+      "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."
     }
   },
   "verification": {

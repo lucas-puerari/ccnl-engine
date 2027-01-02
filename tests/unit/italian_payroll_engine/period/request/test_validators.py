@@ -41,6 +41,15 @@ def _request(**kwargs: Any) -> PeriodCalculationRequest:  # noqa: ANN401
     return PeriodCalculationRequest(**fields)
 
 
+def test_formal_agile_dates_must_be_in_the_competence_month() -> None:
+    """The date boundaries are inclusive within March, not the next month."""
+    days = (date(_YEAR, 3, 1), date(_YEAR, 3, 31))
+    assert _request(agile_work_days=days).agile_work_days == days
+    for day in (date(_YEAR, 2, 28), date(_YEAR, 4, 1), date(_YEAR + 1, 3, 1)):
+        with pytest.raises(InvalidInputError, match="agile work dates must belong"):
+            _request(agile_work_days=(*days, day))
+
+
 @pytest.mark.parametrize(
     ("inputs", "field", "feature", "reason"),
     [

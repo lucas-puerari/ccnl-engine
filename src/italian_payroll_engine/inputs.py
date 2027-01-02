@@ -116,6 +116,7 @@ from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 from italian_payroll_engine.leave.balance.models import LeaveBalance
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
+    PaidAbsenceCashShares,
     PensionFundEnrolment,
 )
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
@@ -219,6 +220,7 @@ __all__ = [
     "NaspiExclusion",
     "NoPensionFund",
     "OpeningBalances",
+    "PaidAbsenceCashShares",
     "PaidHolidayDays",
     "PaymentId",
     "PayrollRunId",

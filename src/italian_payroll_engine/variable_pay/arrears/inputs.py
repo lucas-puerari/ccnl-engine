@@ -34,7 +34,7 @@ class ArrearsEvent:
 
     Attributes:
         event_date: Date the arrears are attributed to.
-        amount: Gross arrears amount in EUR.  Must be >= 0.
+        amount: Gross arrears or recovery magnitude in EUR. Must be >= 0.
         separate_tax_rate: Rate of the separate taxation: the rate on half
             the income of the two years before the year of receipt (art. 21
             c. 1 TUIR; art. 23 c. 1 D.Lgs. 117/2026 from 2027), in [0, 1].
@@ -62,6 +62,10 @@ class ArrearsEvent:
             the arrears of an item the CCNL leaves out of it (overtime, a
             travel allowance, an una tantum); state two events for a sum of
             both.
+        recover_overpayment: Reverse ordinary gross pay from an earlier
+            month of the same tax year. State only the reconciled amount
+            already paid, not a deduction for current absences. This does
+            not amend the original payslip or settle prior-tax-year pay.
     """
 
     event_date: date
@@ -71,6 +75,7 @@ class ArrearsEvent:
     unused_deductions: Decimal | None = None
     on_termination: bool = False
     in_tfr_base: bool = True
+    recover_overpayment: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "ArrearsEvent", "arrears")
@@ -100,3 +105,8 @@ class ArrearsEvent:
             self.on_termination, "ArrearsEvent.on_termination", feature="arrears"
         )
         require_bool(self.in_tfr_base, "ArrearsEvent.in_tfr_base", feature="arrears")
+        require_bool(
+            self.recover_overpayment,
+            "ArrearsEvent.recover_overpayment",
+            feature="arrears",
+        )

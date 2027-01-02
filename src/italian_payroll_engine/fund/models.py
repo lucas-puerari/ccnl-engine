@@ -194,6 +194,10 @@ class EmployerFund(BaseModel):
     ``enrolment_fee`` is the fee the fund charges once at the enrolment
     (``PensionFundEnrolment.enrolled_on``); ``minimum_service_months`` the
     service with the employer before contributions and fee are due.
+    ``cash_suspension`` records a right to stop voluntary cash shares while
+    keeping membership; it does not stop compulsory shares or move TFR.
+    ``paid_absence_carry`` records when the previous regular shares apply
+    instead of recomputing contributions on the current month's pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -224,6 +228,8 @@ class EmployerFund(BaseModel):
     enrolment_fee: PensionEnrolmentFee | None = None
     minimum_service_months: int | None = Field(default=None, ge=1)
     universal_rate: TimeSeries | None = None
+    cash_suspension: RuleProvenance | None = None
+    paid_absence_carry: RuleProvenance | None = None
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:
         """Return the series of the fund a run may read, by key.

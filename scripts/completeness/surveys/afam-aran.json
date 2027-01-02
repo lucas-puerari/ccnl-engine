@@ -1228,6 +1228,39 @@
       "requirement_ids": [
         "role_allowance_teacher_director_isia"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "precautionary_suspension",
+      "clause": "Art. 26(1)",
+      "text": 2,
+      "page": 40,
+      "quote": "con conservazione della retribuzione.",
+      "requirement_ids": [
+        "base_salary_precautionary_suspension"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "recalled_from_leave",
+      "clause": "Art. 9(10)",
+      "text": 3,
+      "page": 9,
+      "quote": "il personale ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno nella località dalla quale è stato richiamato",
+      "requirement_ids": [
+        "travel_allowance_recalled_from_leave"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "paid_hold_same_month_sanction",
+      "clause": "Art. 26(2)",
+      "text": 2,
+      "page": 40,
+      "quote": "il periodo dell'allontanamento cautelativo deve essere computato nella sanzione",
+      "requirement_ids": [
+        "disciplinary_suspension_paid_hold_same_month_sanction"
+      ]
     }
   ],
   "exclusions": [
@@ -1353,5 +1386,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The second economic biennium of 4 August 2010 is available; its historical increases and awards are outside the current payroll years. A reprint of 11 April 2006 is available but Table E differs on the final effective date between local editions. The older school sources locate the fixed teacher-director amount, annual parameter and function differential. The 2005 harassment annex remains missing, and legacy clauses are not exhaustively audited."
+  "perimeter_reason": "The second economic biennium of 4 August 2010 is available; its historical increases and awards are outside the current payroll years. A reprint of 11 April 2006 is available but Table E differs on the final effective date between local editions. The older school sources locate the fixed teacher-director amount, annual parameter and function differential. The 2005 harassment annex remains missing, and legacy clauses are not exhaustively audited. The earlier audit identified a remaining applicability question for April 2006 Art. 7 and EQ pay: January 2024 Art. 159(6) retains underlying terms, while December 2025 Art. 33 and July 2026 Art. 18 update amounts. ARAN compilation pp. 86–87 reprint Tables C–E. The operative AFAM Espero affiliation text was not located."
 }

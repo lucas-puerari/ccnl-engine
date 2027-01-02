@@ -148,6 +148,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "renewal arrears, taxed by their year, not a sum paid once at the end"
     ),
     "ArrearsEvent.in_tfr_base": absence_is_fact("in the TFR base (art. 2120 c.c.)"),
+    "ArrearsEvent.recover_overpayment": absence_is_fact(
+        "ordinary positive arrears unless a prior gross overpayment is stated"
+    ),
     "ArrearsEvent.unused_deductions": requires_fact(
         "contract_renewal_arrears",
         "event.unused_deductions",

@@ -93,6 +93,7 @@ from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
+    PaidAbsenceCashShares,
     PensionFundEnrolment,
 )
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
@@ -226,6 +227,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             NaspiExclusion,
             NoPensionFund,
             OvertimeKind,
+            PaidAbsenceCashShares,
             PaidHolidayDays,
             PayrollRun,
             PensionFundEnrolment,
