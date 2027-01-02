@@ -42,7 +42,7 @@ Il piano crea un cedolino ordinario per ogni mese con almeno un giorno di rappor
 
 Per chi è pagato a mese, la mensilità è intera se il rapporto copre tutti i giorni di lavoro previsti. Vale sia per l'assunzione sia per la cessazione. Riposi, altri giorni liberi, giorni fuori dall'orario del part time verticale e festività (compreso il patrono, se previsto) non sono giorni di lavoro persi. Se non indichi la settimana, il motore usa cinque giorni. Se con sei giorni cambierebbe la paga, emette un avviso non bloccante: indica `Employment.full_time_week_days`.
 
-Se resta fuori anche un solo giorno di lavoro, il motore paga a quote, con le stesse quote che il CCNL usa per le assenze non retribuite. Con `Employment.rota` paga a quote anche se la settimana ordinaria sembra coperta. Guarda il calendario settimanale solo se indichi le ore di ogni giorno in `WorkPattern.weekday_hours`.
+Se resta fuori anche un solo giorno di lavoro, il motore paga a quote, con le stesse quote che il CCNL usa per le assenze non retribuite. Con `Employment.rota` paga a quote anche se la settimana ordinaria sembra coperta, salvo che tu indichi le ore di ogni giorno in `WorkPattern.weekday_hours`.
 
 Il metodo `by_30` conta sempre i trentesimi di calendario, all'assunzione e alla cessazione, compresi riposi e festività. Le clausole specifiche del CCNL restano valide, compresa la paga fino alla data prevista in caso di recesso in prova.
 
