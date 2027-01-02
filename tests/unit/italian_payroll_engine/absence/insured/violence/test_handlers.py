@@ -311,3 +311,21 @@ def test_hourly_worker_retains_normal_tfr_on_whole_and_hourly_leave() -> None:
     # A full day of 40 / 5 hours plus 3 separately reported hours, at 12 per hour.
     assert effect.tfr_delta == Decimal(132)
     assert all(item.kind != "absence_deduction" for item in effect.items)
+
+
+def test_underived_hours_add_nothing_to_the_employers_pay_of_whole_days() -> None:
+    """Without an hourly base the extension pays the whole day only: 70.11."""
+    ctx = replace(
+        context("commercio-confcommercio", "4", month=4), hourly=HourlyTerms()
+    )
+    leave = GenderViolenceLeaveEvent(
+        (_NEXT,), (LeaveHours(_FIRST, Decimal(2)),), days_taken_before=Decimal(90)
+    )
+    effect = _handle_gender_violence_leave(leave, ctx)
+    assert {item.item_id: item.amount for item in effect.items} == {
+        "evt0_abs": _DAILY,
+        "evt0_own": _DAILY,
+    }
+    assert [issue.code for issue in effect.issues] == [
+        "gender_violence_hours_underived"
+    ]

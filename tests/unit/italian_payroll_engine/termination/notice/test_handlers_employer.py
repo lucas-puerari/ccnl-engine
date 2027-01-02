@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import (
     DismissalGround,
@@ -283,3 +284,17 @@ def test_an_unknown_survivor_is_named_below_the_minimum_service(
     codes = [i.code for i in _died(hired, survivor).issues]
 
     assert ("death_survivor_eligibility_unknown" in codes) is asked
+
+
+def test_a_resignation_of_a_level_without_a_band_computes_no_debt() -> None:
+    """ANAS level C has no resignation band: the debt is left uncomputed."""
+    terms = notice_terms_of(rules=notice_of("anas"), level="C")
+
+    effect = _handle_notice_indemnity(
+        NoticeIndemnityEvent(date(2026, 3, 31)), handler_context(terms)
+    )
+
+    assert (effect.items, effect.decisions) == ([], [])
+    assert [(i.code, i.status) for i in effect.issues] == [
+        ("notice_band_missing", CalculationStatus.INCOMPLETE)
+    ]
