@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
+from italian_payroll_engine.absence.insured.maternity.models import (
+    MaternityRateChange,
+    MaternityRules,
+)
 from italian_payroll_engine.absence.insured.maternity.rules import (
     MATERNITY_CATEGORY_UNKNOWN,
     top_up_of_category,
@@ -140,6 +144,23 @@ def test_a_long_absence_after_the_birth_leaves_the_law_alone(
     assert rules == MaternityRules(
         net_basis=True, holiday=rules.holiday, provenance=rules.provenance
     )
+
+
+def test_a_rise_of_the_target_does_not_bring_the_top_up_back() -> None:
+    """Past the limit no day is topped up, before or after a change of the rate."""
+    change = date(2026, 3, 1)
+    source = _limited().maternity
+    assert source is not None
+    treatment = _limited(
+        integration_rate_changes=(
+            MaternityRateChange(
+                valid_from=change, rate=Decimal(1), provenance=source.provenance
+            ),
+        )
+    )
+    rules, _ = top_up_of_category(treatment, None, _LEAVE, _LEAVE, long_absence=True)
+    assert rules is not None
+    assert [rules.rate_on(day) for day in (_LEAVE, change)] == [None, None]
 
 
 @pytest.mark.parametrize("long_absence", [False, None])

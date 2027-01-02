@@ -92,6 +92,12 @@ def test_an_event_ending_before_it_starts_is_rejected(
     assert (info.value.field, info.value.feature) == (field, feature)
 
 
+def test_a_leave_ending_too_soon_names_the_day_it_is_measured_from() -> None:
+    """The caller reads which two days of the event are out of order."""
+    with pytest.raises(InvalidInputError, match="started_on"):
+        MaternityLeaveEvent(date(2026, 3, 2), date(2026, 3, 1))
+
+
 def test_a_single_maternity_day_has_inclusive_bounds() -> None:
     """The last day can coincide with the start, but pay needs a typed base."""
     first = _MARCH[0]
