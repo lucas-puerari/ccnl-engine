@@ -24,9 +24,9 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from tests.knowledge.italian_payroll_engine.autoferro_cases import CCNL, paid, run
+from tests.knowledge.italian_payroll_engine.autoferro_cases import paid, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("autoferrotranvieri-internavigatori")
 
 _CENT = Decimal("0.01")
 

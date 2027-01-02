@@ -25,9 +25,9 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.italian_payroll_engine.autoferro_cases import CCNL, paid, run
+from tests.knowledge.italian_payroll_engine.autoferro_cases import paid, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("autoferrotranvieri-internavigatori")
 
 
 @pytest.mark.parametrize(

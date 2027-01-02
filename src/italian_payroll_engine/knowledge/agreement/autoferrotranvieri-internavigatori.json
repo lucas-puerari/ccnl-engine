@@ -12501,7 +12501,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "80f1dbb99de9549f0e03dbf846b791d37947facb6f1fa08a1713677e6e95c59d",
+    "source_hash": "c75269e9e58b4af487c0f28949141c917314790aa3f1c4a9dceb12bd37eed029",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13699,6 +13699,8 @@
       }
     },
     "parental_hourly": {
+      "regulated": true,
+      "minimum_daily_hours": "2",
       "provenance": {
         "status": "derived",
         "location": {

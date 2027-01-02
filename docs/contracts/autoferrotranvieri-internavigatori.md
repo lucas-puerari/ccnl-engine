@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 20 su 168 |
+| **Clausole con risposta** | 129 su 171 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -17,8 +17,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2025 | Dal 1° agosto 2026 | Aumento dal 1° agosto 2026 | Errore? |
 |---|---:|---:|---:|---|
-| **250** | 2.514,23 € | 2.657,09 € | +142,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=250&shown=2514.23+from+2025-03-01%3B+2657.09+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
-| **230** | 2.339,54 € | 2.470,97 € | +131,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=230&shown=2339.54+from+2025-03-01%3B+2470.97+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **250** | 2.441,93 € | 2.584,79 € | +142,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=250&shown=2441.93+from+2025-03-01%3B+2584.79+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
+| **230** | 2.287,89 € | 2.419,32 € | +131,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=230&shown=2287.89+from+2025-03-01%3B+2419.32+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **210** | 2.134,23 € | 2.254,23 € | +120,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=210&shown=2134.23+from+2025-03-01%3B+2254.23+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **205** | 2.096,82 € | 2.213,96 € | +117,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=205&shown=2096.82+from+2025-03-01%3B+2213.96+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **202** | 2.074,38 € | 2.189,81 € | +115,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=202&shown=2074.38+from+2025-03-01%3B+2189.81+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
@@ -105,9 +105,16 @@ Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
-| All'inizio | 24 |
-| Dopo 10 anni | 25 |
+| All'inizio | 25 |
 | Dopo 20 anni | 26 |
+
+Alcuni gruppi hanno regole diverse:
+
+- Livello 202: 26 giorni.
+- Livello 205: 26 giorni.
+- Livello 210: 26 giorni.
+- Livello 230: 26 giorni.
+- Livello 250: 26 giorni.
 
 In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
@@ -133,207 +140,215 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 47 clausole, 8 calcolate"
+??? note "Paga base: 47 clausole, 30 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assegno ad personam | Accordo 1986 allegato 2 | non ancora calcolata |
-    | Assegno ad personam | CCNL 2000 art. 3 | non ancora calcolata |
-    | Compenso per formazione | Accordo 1996 punto 6 | non ancora calcolata |
-    | Compenso per formazione | Art. 22 comma 15 | non ancora calcolata |
-    | Compenso per formazione | Art. 35 comma 11 | non ancora calcolata |
+    | Assegno ad personam | Accordo 1986 allegato 2 | non cambia la busta paga |
+    | Assegno ad personam | CCNL 2000 art. 3 | non cambia la busta paga |
+    | Compenso per formazione | Accordo 1996 punto 6 | non cambia la busta paga |
+    | Compenso per formazione | Art. 22 comma 15 | calcolata |
+    | Compenso per formazione | Art. 35 comma 11 | non cambia la busta paga |
     | Divisore orario | Art. 15 | calcolata |
     | EDR 2024 | Punto 2 | calcolata |
     | EDR 2024 | Tabella n. 1 | calcolata |
-    | Elemento perequativo | Art. 3 comma 6 | non ancora calcolata |
-    | Elemento perequativo | CCNL 2004 art. 5 | non ancora calcolata |
-    | Minimo tabellare | Accordo 10 ottobre 2001 | non ancora calcolata |
-    | Minimo tabellare | Accordo 10 ottobre 2001 C.1/11 | non ancora calcolata |
-    | Minimo tabellare | Accordo 10 ottobre 2001 C.2/10 | non ancora calcolata |
-    | Minimo tabellare | Accordo 10 ottobre 2001 C.2/12 | non ancora calcolata |
-    | Minimo tabellare | Accordo 1986 allegato 2 | non ancora calcolata |
-    | Minimo tabellare | Accordo 4 aprile 2001 | non ancora calcolata |
-    | Minimo tabellare | Accordo 4 aprile 2001 C.2/7 | non ancora calcolata |
-    | Minimo tabellare | Accordo 4 aprile 2001 C.2/8 | non ancora calcolata |
-    | Minimo tabellare | Art. 20 comma 3 | non ancora calcolata |
-    | Minimo tabellare | Art. 22 commi 8-9 | non ancora calcolata |
-    | Minimo tabellare | Art. 27 comma 1 | non ancora calcolata |
-    | Minimo tabellare | Art. 39 | non ancora calcolata |
-    | Minimo tabellare (6 clausole) | CCNL 2000 art. 2 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.1/2 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.1/3-4 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.2/1 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.2/3 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.2/4 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 2 C.2/6 | non ancora calcolata |
-    | Minimo tabellare | CCNL 2000 art. 3 punto 1 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | CCNL 2004 art. 4 | non ancora calcolata |
-    | Minimo tabellare | Punto 1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Tabella n. 1 | calcolata, lettura da confermare |
+    | Elemento perequativo | Art. 3 comma 6 | non cambia la busta paga |
+    | Elemento perequativo | art. 5 | calcolata |
+    | Minimo tabellare | Accordo 10 ottobre 2001 | non cambia la busta paga |
+    | Minimo tabellare | Accordo 1986 allegato 2 | non cambia la busta paga |
+    | Minimo tabellare | Accordo 4 aprile 2001 | non cambia la busta paga |
+    | Minimo tabellare | Art. 20 comma 3 | calcolata |
+    | Minimo tabellare | Art. 22 commi 8-9 | non cambia la busta paga |
+    | Minimo tabellare | Art. 39 | calcolata |
+    | Minimo tabellare | C.1/11 | calcolata |
+    | Minimo tabellare | C.1/7 nota 1 e C.2/7 | calcolata |
+    | Minimo tabellare | C.2/10 | calcolata |
+    | Minimo tabellare | C.2/12 | calcolata |
+    | Minimo tabellare | C.2/8 | calcolata |
+    | Minimo tabellare (3 clausole) | CCNL 2000 art. 2 | non cambia la busta paga |
+    | Minimo tabellare | CCNL 2000 art. 3 punto 1 | calcolata |
+    | Minimo tabellare | Punto 1 | calcolata |
+    | Minimo tabellare | Tabella n. 1 | calcolata |
+    | Minimo tabellare | art. 2 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.1/2 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.1/3 e C.1/4 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.1/6 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.2/1 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.2/3 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.2/4 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.2/6 | calcolata |
+    | Minimo tabellare | art. 27 c. 1, p. 45 | calcolata |
+    | Minimo tabellare (3 clausole) | art. 4 | calcolata |
     | Retribuzione per sospensione aziendale | Allegato A art. 11 | non ancora calcolata |
     | Retribuzione per sospensione patente | Art. 35 comma 2 | non ancora calcolata |
-    | Superminimo aziendale | Art. 13 | non ancora calcolata |
-    | Superminimo aziendale | Art. 22 comma 9 | non ancora calcolata |
+    | Superminimo aziendale | Art. 13 | non cambia la busta paga |
+    | Superminimo aziendale | Art. 22 comma 9 | non cambia la busta paga |
     | Trattamento integrativo contrattuale (2 clausole) | Punto 3 | calcolata |
     | Trattamento integrativo contrattuale | Punto 3 | non ancora calcolata |
     | Trattamento integrativo contrattuale | Tabella n. 1 | calcolata |
 
-??? note "Scatti e premi di anzianità: 5 clausole, 1 calcolata"
+??? note "Scatti e premi di anzianità: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 19 comma 9 | non ancora calcolata |
-    | Scatti di anzianità | Art. 20 comma 3 | non ancora calcolata |
-    | Scatti di anzianità | Art. 22 comma 10 | calcolata |
-    | Scatti di anzianità | CCNL 1997 art. 3 | non ancora calcolata |
-    | Scatti di anzianità | CCNL 2004 art. 2 | non ancora calcolata |
+    | Scatti di anzianità | Art. 19 comma 9 | non cambia la busta paga |
+    | Scatti di anzianità | Art. 20 comma 3 | non cambia la busta paga |
+    | Scatti di anzianità | CCNL 2004 art. 2 | non cambia la busta paga |
+    | Scatti di anzianità | art. 22 cc. 9-10, pp. 38-39 | calcolata |
+    | Scatti di anzianità | art. 3 | calcolata |
 
-??? note "Inquadramento e apprendistato: 7 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 7 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento (5 clausole) | All. 3 tabella impiegati/operai | non ancora calcolata |
+    | Categoria di inquadramento (4 clausole) | All. 3 tabella impiegati/operai | non ancora calcolata |
+    | Categoria di inquadramento | All. 3, tabella del 19 settembre 2005, p. 76 | calcolata |
     | Categoria di inquadramento | CCNL 2000 art. 2 | non ancora calcolata |
-    | Differenza retributiva per reggenza | Allegato A, Art. 18, PDF p. 176 | calcolata, lettura da confermare |
+    | Differenza retributiva per reggenza | Allegato A, Art. 18, PDF p. 176 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 8 clausole, 1 calcolata"
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Incentivo vendita biglietti (2 clausole) | Art. 36 comma 5 | non ancora calcolata |
-    | Premio di risultato | Art. 19 comma 5 | non ancora calcolata |
-    | Premio di risultato | Art. 4 comma 2 | non ancora calcolata |
-    | Premio di risultato | CCNL 1997 art. 6 | non ancora calcolata |
-    | Premio per guida senza incidenti | Art. 13 | non ancora calcolata |
+    | Incentivo vendita biglietti | Art. 36 comma 5 | non ancora calcolata |
+    | Incentivo vendita biglietti | Art. 36 comma 5 | non cambia la busta paga |
+    | Premio di risultato | Art. 19 comma 5 | non cambia la busta paga |
+    | Premio di risultato | Art. 4 comma 2 | non cambia la busta paga |
+    | Premio di risultato | CCNL 1997 art. 6 | non cambia la busta paga |
+    | Premio per guida senza incidenti | Art. 13 | non cambia la busta paga |
     | Quattordicesima | Art. 19 | calcolata |
-    | Tredicesima | Art. 18 | non ancora calcolata |
+    | Tredicesima | Art. 18 | calcolata |
 
-??? note "Orario, straordinari e turni: 9 clausole, 2 calcolate"
+??? note "Orario, straordinari e turni: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Compenso per secondo autista | Art. 27 comma 7 | non ancora calcolata |
-    | Indennità di turno | CCNL 1981 punto 5 | non ancora calcolata |
+    | Compenso per secondo autista | Art. 27 comma 7 | non cambia la busta paga |
+    | Indennità di turno | CCNL 1981 punto 5 | calcolata |
     | Lavoro notturno | Testo unico, art. 17 (nota dal 1 gennaio 1984) | calcolata |
-    | Orario flessibile | Art. 20 comma 20 | non ancora calcolata |
-    | Reperibilità | CCNL 2000 art. 9 | non ancora calcolata |
-    | Straordinario | Art. 20 comma 7 | non ancora calcolata |
+    | Orario flessibile | art. 20 cc. 20-21, p. 36 | calcolata |
+    | Reperibilità | CCNL 2000 art. 9 | non cambia la busta paga |
     | Straordinario | Art. 20/B | non ancora calcolata |
-    | Straordinario | Art. 28 comma 1 | non ancora calcolata |
+    | Straordinario | Art. 28 comma 1 | calcolata |
     | Straordinario | CCNL 1980 art. 11 | calcolata |
+    | Straordinario | art. 20 cc. 6-7, pp. 34-35 | calcolata |
 
-??? note "Domeniche e festività: 6 clausole, 1 calcolata"
+??? note "Domeniche e festività: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 16 | non ancora calcolata |
+    | Domeniche e festività | Art. 16 | calcolata |
     | Domeniche e festività | CCNL 1980 art. 11 | calcolata |
-    | Domeniche e festività | CCNL 1981 punto 5 | non ancora calcolata |
-    | Festività soppresse retribuite | Art. 29 comma 1 | non ancora calcolata |
+    | Domeniche e festività | CCNL 1981 punto 5 | calcolata |
+    | Domeniche e festività | art. 15 | calcolata |
+    | Festività soppresse retribuite | art. 29 c. 1, p. 48 | calcolata |
     | Riposo settimanale | CCNL 1980 art. 11 | non ancora calcolata |
     | Riposo settimanale | CCNL 1997 art. 14 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 14 clausole, 0 calcolate"
+??? note "Ferie, permessi e congedi: 15 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assenze non retribuite | Art. 63 | non ancora calcolata |
-    | Ferie | Art. 29 comma 2 | non ancora calcolata |
-    | Ferie (3 clausole) | CCNL 1980 art. 10 | non ancora calcolata |
-    | Ferie | CCNL 2000 art. 5 | non ancora calcolata |
-    | Permessi per studio | Art. 53 | non ancora calcolata |
+    | Assenze non retribuite | Art. 63 | calcolata |
+    | Ferie | Art. 29 comma 2 | calcolata, lettura da confermare |
+    | Ferie | CCNL 1980 art. 10 | non ancora calcolata |
+    | Ferie | art. 4 c. 2, p. 2 | calcolata |
+    | Ferie (3 clausole) | art. 4 c. 3, p. 2 | calcolata |
+    | Permessi per studio | Art. 53 | calcolata |
     | Permessi retribuiti | CCNL 2004 art. 6 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 10 comma 2 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 30 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 8 comma 1 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 8 comma 6 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 8 comma 7 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 9 comma 4.4 | non ancora calcolata |
+    | Permessi sindacali retribuiti | Art. 10 comma 2 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 30 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 8 comma 1 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 8 comma 6 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 8 comma 7 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 9 comma 4.4 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 23 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 23 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | All. 3 art. 2 comma 3 | calcolata |
     | Infortunio sul lavoro | All. 3 art. 3 comma 3 | non ancora calcolata |
     | Infortunio sul lavoro (2 clausole) | All. 4 addendum art. 2 | calcolata |
     | Infortunio sul lavoro | All. 4 art. 2 comma 3 | calcolata |
-    | Infortunio sul lavoro | Allegato A art. 8 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 31 comma 2 | non ancora calcolata |
-    | Malattia | All. 3 art. 1 comma 4 | non ancora calcolata |
+    | Infortunio sul lavoro | All. 4, addendum art. 2, pp. 81-82 | calcolata |
+    | Infortunio sul lavoro | Allegato A art. 8 | calcolata |
+    | Malattia | All. 3 art. 1 c. 4, pp. 68-69 | calcolata |
+    | Malattia | All. 3 art. 1 cc. 5-6, pp. 68-69 | calcolata |
     | Malattia | All. 3 art. 1 comma 7 | non ancora calcolata |
-    | Malattia | All. 3 art. 1 commi 5-6 | non ancora calcolata |
+    | Malattia | All. 3 art. 3 cc. 9-10, p. 70 | calcolata |
     | Malattia | All. 3 art. 3 comma 3 | non ancora calcolata |
     | Malattia | All. 3 art. 4 comma 1 | non ancora calcolata |
-    | Malattia | All. 3 clausole di salvaguardia | non ancora calcolata |
-    | Malattia | All. 4 addendum art. 1 | non ancora calcolata |
-    | Malattia | All. 4 art. 1 comma 4 | non ancora calcolata |
+    | Malattia | All. 3 clausole di salvaguardia | non cambia la busta paga |
+    | Malattia | All. 4 art. 1 c. 4, pp. 77-78 | calcolata |
     | Malattia | All. 4 art. 1 comma 5 | non ancora calcolata |
-    | Malattia | All. 4 art. 3 comma 5 | non ancora calcolata |
+    | Malattia | All. 4 art. 3 c. 5, p. 79 | calcolata |
+    | Malattia | All. 4 art. 3 c. 9, p. 79 | calcolata |
     | Malattia | All. 4 art. 4 comma 2 | non ancora calcolata |
-    | Malattia (2 clausole) | Allegato A art. 7 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 22 comma 11 | non ancora calcolata |
-    | Malattia | Art. 31 comma 2 | non ancora calcolata |
+    | Malattia (2 clausole) | Allegato A art. 7 | calcolata |
+    | Malattia | Art. 22 comma 11 | non ancora calcolata |
+    | Malattia | art. 22 c. 11, p. 39 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 8 clausole, 1 calcolata"
+??? note "Maternità, paternità e famiglia: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità (2 clausole) | Allegato A art. 10 | non ancora calcolata |
     | Congedo di maternità | CCNL 2000 art. 8 | calcolata |
-    | Congedo matrimoniale | Art. 52 | non ancora calcolata |
-    | Congedo parentale | Allegato A art. 10 | non ancora calcolata |
-    | Congedo parentale | Art. 33 comma 3 | non ancora calcolata |
-    | Permessi per cura dei figli | Art. 33 comma 2 | non ancora calcolata |
-    | Riposi per allattamento | Allegato A art. 10 | non ancora calcolata |
+    | Congedo matrimoniale | Art. 52 | calcolata |
+    | Congedo parentale | Allegato A art. 10 | non cambia la busta paga |
+    | Congedo parentale | art. 33 c. 3, p. 52 | calcolata |
+    | Permessi per cura dei figli | art. 33 c. 2, p. 52 | calcolata |
+    | Riposi per allattamento | Allegato A art. 10 | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 21 clausole, 3 calcolate"
+??? note "Indennità, trasferte e rimborsi: 21 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di funzione | Accordo 1987 art. 5 | non ancora calcolata |
-    | Indennità di funzione | CCNL 1989 punto 6 | non ancora calcolata |
-    | Indennità di funzione | CCNL 2000 art. 2 punto 8 | non ancora calcolata |
-    | Indennità di presenza | CCNL 1981 punto 4 | non ancora calcolata |
+    | Indennità di funzione | Accordo 1987 art. 5 | calcolata |
+    | Indennità di funzione | CCNL 1989 punto 6 | calcolata |
+    | Indennità di funzione | CCNL 2000 art. 2 punto 8 | calcolata |
+    | Indennità di presenza | CCNL 1981 punto 4 | non cambia la busta paga |
     | Indennità di trasferta | Art. 20 comma 11 | non ancora calcolata |
-    | Indennità di trasferta | Art. 20 comma 3 | calcolata |
+    | Indennità di trasferta | Art. 20 comma 3 | calcolata, lettura da confermare |
     | Indennità di trasferta (2 clausole) | Art. 20/B | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 20/B | non ancora calcolata |
-    | Indennità di trasferta | Art. 30 lettera B | non ancora calcolata |
+    | Indennità di trasferta | Art. 30 lettera B | non cambia la busta paga |
     | Indennità giornaliera ridotta (2 clausole) | Art. 21 | non ancora calcolata |
     | Indennità sostitutiva di mensa | Art. 21/B | non ancora calcolata |
-    | Indennità sostitutiva di mensa | CCNL 1989 punto 8 | non ancora calcolata |
-    | Rimborso per trasferimento | Art. 22 | non ancora calcolata |
+    | Indennità sostitutiva di mensa | CCNL 1989 punto 8 | calcolata |
+    | Rimborso per trasferimento | Art. 22 | non cambia la busta paga |
     | Rimborso per trasferimento | Art. 22/B | non ancora calcolata |
     | Spese per la divisa (2 clausole) | Art. 50/A | non ancora calcolata |
     | Spese per la divisa | Art. 50/B | non ancora calcolata |
-    | Vitto e alloggio | Art. 23 | non ancora calcolata |
+    | Vitto e alloggio | Art. 23 | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro supplementare | Art. 20 comma 8 | non ancora calcolata |
     | Lavoro supplementare | Art. 27 comma 4 | non ancora calcolata |
+    | Lavoro supplementare | art. 20 c. 8, p. 35 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 7 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Fondo di solidarietà | All. 5 punto 2 | non ancora calcolata |
-    | Fondo sanitario | Art. 38 lettera b | non ancora calcolata |
-    | Previdenza complementare | Accordo Priamo punto 2 | non ancora calcolata |
-    | Previdenza complementare | Art. 38 lettera a | non ancora calcolata |
+    | Fondo di solidarietà | All. 5 punto 2 | non cambia la busta paga |
+    | Fondo sanitario | Fondo Tpl Salute, p. 2 | calcolata |
+    | Previdenza complementare | Accordo Priamo punto 2 | calcolata |
     | Previdenza complementare | Priamo punto 12 | non cambia la busta paga |
-    | Previdenza complementare | Priamo punto 3 | non ancora calcolata |
+    | Previdenza complementare | Priamo punto 3 | calcolata |
     | Previdenza complementare | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
+    | Previdenza complementare | art. 38 lett. A, p. 58 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Art. 11 comma 2 | non ancora calcolata |
-    | Trattenuta disciplinare | Allegato A art. 14 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 11 comma 2 | non cambia la busta paga |
+    | Trattenuta disciplinare | Allegato A art. 14 | calcolata |
     | Trattenuta disciplinare | Art. 66 | non ancora calcolata |
-    | Trattenuta per danni | Art. 34 lettera A | non ancora calcolata |
+    | Trattenuta per danni | art. 34 lett. A c. 1, p. 53 | calcolata |
     | Trattenute sindacali | Art. 6 comma 5 | calcolata, lettura da confermare |
 
-??? note "Fine del rapporto e TFR: 6 clausole, 0 calcolate"
+??? note "Fine del rapporto e TFR: 7 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Preavviso | Allegato A art. 13 | calcolata |
     | Preavviso | Allegato A art. 13 | non ancora calcolata |
-    | Preavviso | Allegato A, Art. 30, PDF p. 180 | non ancora calcolata |
+    | Preavviso | Allegato A, Art. 30, PDF p. 180 | non cambia la busta paga |
     | Preavviso | Art. 70 | non ancora calcolata |
     | Preavviso | Art. 70, PDF p. 77 | non ancora calcolata |
-    | Trattamento di fine rapporto | Priamo punto 12 | non ancora calcolata |
-    | Trattamento di fine rapporto | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
+    | Trattamento di fine rapporto | Priamo punto 12 | non cambia la busta paga |
+    | Trattamento di fine rapporto | Priamo verbale 18 dicembre 2000 | non cambia la busta paga |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "80f1dbb99de9549f0e03dbf846b791d37947facb6f1fa08a1713677e6e95c59d",
+      "source_hash": "c75269e9e58b4af487c0f28949141c917314790aa3f1c4a9dceb12bd37eed029",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
@@ -2658,7 +2658,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b266afd2aaeb36cc803c15609eafe822b8d2a1ab3036e9676a02fa4991468c31",
+      "source_hash": "39f45407e09fd63b38f67b7abf59049e373d319c4f5476ed6157a78f290ba8c0",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/autoferrotranvieri-internavigatori.json.gz",

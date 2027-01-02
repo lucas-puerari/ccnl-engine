@@ -22,10 +22,14 @@ from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
+    HourlyParentalLeaveEvent,
+    InpsSicknessBase,
     InsuredPermitKind,
+    LeaveHours,
     NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
+    ParentalLeaveTaken,
     StudyPermitEvent,
     StudyPermitKind,
 )
@@ -40,9 +44,9 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.italian_payroll_engine.autoferro_cases import CCNL, paid, run
+from tests.knowledge.italian_payroll_engine.autoferro_cases import paid, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("autoferrotranvieri-internavigatori")
 
 _DAY = date(2026, 9, 3)
 _END = date(2026, 9, 30)
@@ -303,3 +307,30 @@ def test_the_generic_jobs_are_operai(level: str) -> None:
 
     assert silent.period_net == stated.period_net
     assert "employer_rate_category_assumed" not in {i.code for i in silent.issues}
+
+
+@pytest.mark.parametrize(
+    "blocks", [("3.25", "3.25"), ("4.5", "2")], ids=["half-days", "by-the-hour"]
+)
+def test_parental_leave_by_the_hour(blocks: tuple[str, str]) -> None:
+    """Art. 33 c. 3 (p. 52): the daily pay over the hours of the day, 6.5.
+
+    Multiples of an hour, at least two.  Hours that make a day take off a
+    thirtieth of 2,046.12, 68.20; INPS pays 30% of 2,046.12 x 14 / 12 / 30,
+    23.87.
+    """
+    event = HourlyParentalLeaveEvent(
+        tuple(
+            LeaveHours(_DAY + timedelta(days=n), Decimal(hours))
+            for n, hours in enumerate(blocks)
+        ),
+        date(2022, 1, 1),
+        ParentalLeaveTaken(0, 0, 0),
+        Decimal("6.5"),
+        parental_base_pay=InpsSicknessBase(Decimal("2046.12"), Decimal(0)),
+        local_hourly_agreement=False,
+    )
+    result = run(event)
+
+    assert paid(result, "_evt0_abs") == [Decimal("68.20")]
+    assert paid(result, "_evt0_inps") == [Decimal("23.87")]

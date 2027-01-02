@@ -22,9 +22,9 @@ import pytest
 
 from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import Apprentice, FixedTerm, WorkerCategory
-from tests.knowledge.italian_payroll_engine.autoferro_cases import CCNL, paid, run
+from tests.knowledge.italian_payroll_engine.autoferro_cases import paid, run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("autoferrotranvieri-internavigatori")
 
 _PARTS = ("_abs", "_inps", "_crnz", "_intg")
 _END = date(2026, 9, 30)

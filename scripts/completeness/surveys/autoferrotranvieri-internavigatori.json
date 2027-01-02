@@ -42,6 +42,18 @@
       "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae",
       "version": "Testo unico 23 luglio 1976 aggiornato al 1989, deposito CNEL 735",
       "signed_on": "1976-07-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+      "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773",
+      "version": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+      "signed_on": "2022-05-10"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+      "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129",
+      "version": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+      "signed_on": "2000-11-27"
     }
   ],
   "institutes": [
@@ -98,6 +110,17 @@
       "quote": "Le assenza per altri motivi verificatesi nel corso dell’anno solare",
       "requirement_ids": [
         "annual_leave_absence_over_180_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "daily_allowance_8_euro",
+      "clause": "art. 4 c. 2",
+      "text": 7,
+      "page": 2,
+      "quote": "“indennità retribuzione ferie” del valore di euro 8,00 giornalieri",
+      "requirement_ids": [
+        "annual_leave_daily_allowance_8_euro"
       ]
     },
     {
@@ -1301,6 +1324,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "daily_quota_30",
+      "clause": "art. 15",
+      "text": 6,
+      "page": 1,
+      "quote": "dividendo per 30 i rispettivi importi mensili",
+      "requirement_ids": [
+        "sunday_holiday_daily_quota_30"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "general_20pct",
       "clause": "CCNL 1980 art. 11",
       "text": 1,
@@ -1440,6 +1474,28 @@
       "quote": "per i lavoratori appartenenti all’area professionale 4ª: 60 giorni di calendario.",
       "requirement_ids": [
         "termination_notice_auxiliary_area_four"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "auxiliary_area_three",
+      "clause": "Allegato A art. 13",
+      "text": 8,
+      "page": 1,
+      "quote": "per i lavoratori appartenenti all'area professionale 3: 45 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_auxiliary_area_three"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "statutory_resignation_acceptance",
+      "clause": "Annex A, Art. 30, PDF p. 180",
+      "text": 4,
+      "page": 180,
+      "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
+      "requirement_ids": [
+        "termination_notice_statutory_resignation_acceptance"
       ]
     },
     {
@@ -1880,17 +1936,6 @@
       "quote": "l'azienda provvederà ad integrare mensilmente la prestazione economica a carico dell’INAIL",
       "requirement_ids": [
         "workplace_injury_permanent_inail_topup"
-      ]
-    },
-    {
-      "id": "termination_notice",
-      "variant": "statutory_resignation_acceptance",
-      "clause": "Annex A, Art. 30, PDF p. 180",
-      "text": 4,
-      "page": 180,
-      "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
-      "requirement_ids": [
-        "termination_notice_statutory_resignation_acceptance"
       ]
     }
   ],
