@@ -185,9 +185,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "leave",
         "facts.prior_year_work_allowances",
         _PERIOD_REPORTED,
-        "unknown shift, external service and working conditions allowances of the "
-        "year before: under a CCNL that pays them on the ferie (Funzioni locali "
-        "2025-2027 art. 30 c. 1-bis, from 2027) a run with ferie pays none, with "
+        "unknown allowances of the year before that a CCNL pays on the ferie "
+        "(Funzioni locali 2025-2027 art. 30 c. 1-bis, Funzioni centrali 2025-2027 "
+        "art. 21 c. 1-bis, from 2027): a run with ferie pays none, with "
         "a provisional prior_year_work_allowances notice that does not block; zero "
         "states none; a CCNL without the clause rejects a total",
     ),

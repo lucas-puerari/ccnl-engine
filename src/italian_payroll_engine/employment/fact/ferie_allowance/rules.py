@@ -33,8 +33,8 @@ def ferie_allowance_issue(ctx: RunContext) -> CalculationIssue | None:
         code="prior_year_work_allowances_unknown",
         capability="leave",
         message=(
-            "the ferie are paid with a share of the shift, external service and "
-            "working conditions allowances of the year before: state "
+            "the ferie are paid with a share of the allowances of the year before "
+            "that the CCNL names (shift pay and the like): state "
             "PeriodFacts.prior_year_work_allowances, zero for none; this run "
             "pays no such share"
         ),

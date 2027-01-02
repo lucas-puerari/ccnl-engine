@@ -60,8 +60,8 @@ def test_ferie_without_the_total_are_reported() -> None:
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.blocks is False
     assert issue.message == (
-        "the ferie are paid with a share of the shift, external service and "
-        "working conditions allowances of the year before: state "
+        "the ferie are paid with a share of the allowances of the year before "
+        "that the CCNL names (shift pay and the like): state "
         "PeriodFacts.prior_year_work_allowances, zero for none; this run "
         "pays no such share"
     )
