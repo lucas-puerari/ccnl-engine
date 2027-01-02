@@ -14,7 +14,6 @@ from italian_payroll_engine.agreement.validity.rules import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual.promotion.rules import (
-    _overlap,
     _promotion,
     absorb_promotion,
 )
@@ -86,12 +85,12 @@ def test_grade_change_cannot_use_an_unpriced_destination() -> None:
     )
 
 
-@pytest.mark.parametrize("day", [date.min, date(2020, 7, 1), date(2020, 7, 2)])
-def test_a_single_tranche_has_no_renewal_overlap(day: date) -> None:
-    """Neither the first day of a table nor the next introduces a second rate."""
-    assert _overlap(
-        _CCNL.level_by_code("D"), _CCNL.level_by_code("D1"), day
-    ) == Decimal(0)
+@pytest.mark.parametrize("day", [date(2020, 7, 1), date(2020, 7, 2)])
+def test_the_first_priced_day_can_value_a_promotion(day: date) -> None:
+    """The opening tranche prices both the first and the following day's move."""
+    level = _CCNL.level_by_code("D1")
+    assert _promotion(_CCNL, level, _credit(day, "D"), day) == (day, Decimal("69.07"))
+    assert _promotion(_CCNL, level, _credit(date.min, "D"), day) is None
 
 
 def test_a_recorded_move_without_a_renewal_uses_the_whole_promotion_rise() -> None:
@@ -104,7 +103,6 @@ def test_a_recorded_move_without_a_renewal_uses_the_whole_promotion_rise() -> No
         {cash.code: cash.monthly},
         _DAY,
         _credit(_DAY, "D"),
-        ordinary_pricing=lambda *_: pytest.fail("there is no renewal to reprice"),
     ) == {cash.code: Decimal("30.93")}
 
 
@@ -124,7 +122,6 @@ def test_an_automatic_passage_prices_ordinary_pay_on_the_former_grade() -> None:
         {cash.code: cash.monthly},
         _DAY,
         _credit(_DAY, "C"),
-        ordinary_pricing=lambda *_: pytest.fail("ordinary pay used the former grade"),
     ) == {cash.code: Decimal("30.93")}
 
 

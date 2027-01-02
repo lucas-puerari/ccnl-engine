@@ -160,23 +160,7 @@ def price_individual_elements(
         ccnl, worker, elements, day, seniority, request, category
     )
     amounts = {code: amount for code, (amount, _) in priced.items()}
-
-    def ordinary_at(table: CCNL, grade: Level) -> dict[str, Decimal]:
-        """Measure ordinary pay without the contested part of a table rise.
-
-        Returns:
-            Monthly amounts for this comparison only.
-        """
-        return {
-            code: amount
-            for code, (amount, _) in _ordinary_amounts(
-                table, grade, elements, day, seniority, request, category
-            ).items()
-        }
-
-    settled = absorb_promotion(
-        ccnl, worker, elements, amounts, day, seniority, ordinary_pricing=ordinary_at
-    )
+    settled = absorb_promotion(ccnl, worker, elements, amounts, day, seniority)
     decisions = _settlement_decisions(ccnl, elements, priced, settled, day)
     whole = ccnl.parameters.individual_elements_whole_at_part_time
     levels = tuple(
