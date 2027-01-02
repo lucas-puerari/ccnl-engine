@@ -2220,6 +2220,33 @@
       "requirement_ids": [
         "worker_category_e1_deputy_administrative_director"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_effective_date",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 2,
+      "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula",
+      "requirement_ids": [
+        "overtime_holiday_night_50_percent",
+        "overtime_night_or_holiday_30_percent",
+        "overtime_ordinary_20_percent",
+        "supplementary_work_part_time",
+        "union_dues_one_percent_twelve_months"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "teacher_and_educator_start_month",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 78,
+      "quote": "- dal mese successivo alla data di",
+      "requirement_ids": [
+        "seniority_b4_educator_five_years",
+        "seniority_c_educator_15_years"
+      ]
     }
   ],
   "exclusions": [

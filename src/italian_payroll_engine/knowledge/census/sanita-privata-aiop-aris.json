@@ -1159,9 +1159,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "50% equals text."
+      "remediation": "50% equals text. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "overtime_night_or_holiday_30_percent",
@@ -1177,9 +1178,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "30% both variants equal text."
+      "remediation": "30% both variants equal text. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "overtime_ordinary_20_percent",
@@ -1194,9 +1196,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "20% equals art. 59."
+      "remediation": "20% equals art. 59. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "overtime_part_time_vertical",
@@ -1953,9 +1956,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-five]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-five]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-b4]"
       ],
-      "remediation": "Move eligible legacy educators and teachers to B4 on the first month after five years in the qualifying role."
+      "remediation": "Move eligible legacy educators and teachers to B4 on the first month after five years in the qualifying role. The teacher passage starts no earlier than 1 November 2020; educator B4 has no November deferral."
     },
     {
       "id": "seniority_c1_administrative_five_years",
@@ -1987,9 +1991,11 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-fifteen]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-fifteen]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-c]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[educator-to-c]"
       ],
-      "remediation": "Use fifteen years in the legacy educator or teacher profile and a documented secondary diploma, independent of when B4 began."
+      "remediation": "Use fifteen years in the legacy educator or teacher profile and a documented secondary diploma, independent of when B4 began. Both educator and teacher C passages start no earlier than 1 November 2020."
     },
     {
       "id": "seniority_d1_educator_post_2018",
@@ -2447,9 +2453,10 @@
       "calculation": "supplementary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice."
+      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "suspension_pay_cautionary_half_salary",
@@ -2760,9 +2767,10 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation."
+      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "unpaid_leave_unrecovered_hours_deduction",

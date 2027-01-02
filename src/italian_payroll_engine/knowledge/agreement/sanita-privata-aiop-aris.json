@@ -3296,7 +3296,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Same legacy educator or teacher profile, five years in the entity or group (teacher wording on p. 77); higher local rights remain separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+            "transformation": "This legacy combined role retains the educator B4 timetable. For a teacher use career_legacy_teacher or career_legacy_teacher_with_diploma, as applicable. Educator passage follows the month after earning five years of certified service in the same qualification and entity or group."
           }
         },
         {
@@ -3327,13 +3327,13 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Same legacy educator or teacher profile, five years in the entity or group (teacher wording on p. 77); higher local rights remain separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+            "transformation": "This legacy combined role retains the educator B4 timetable. For a teacher use career_legacy_teacher or career_legacy_teacher_with_diploma, as applicable. Educator passage follows the month after earning five years of certified service in the same qualification and entity or group."
           }
         },
         {
           "role": "career_legacy_educator_or_teacher_with_diploma",
           "to": "C",
-          "from_day": "2020-10-09",
+          "from_day": "2020-11-01",
           "after_months": 180,
           "credited_service": true,
           "provenance": {
@@ -3356,9 +3356,102 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T10:06:26Z",
               "verification_status": "unverified",
-              "effective_from": "2020-10-09"
+              "effective_from": "2020-11-01"
             },
-            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87). When service was already earned at signature, apply from 1 November 2020, not October."
+          }
+        },
+        {
+          "role": "career_legacy_teacher",
+          "to": "B4",
+          "from_day": "2020-11-01",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "Posizione B4:Educatore (senza titolo specifico, ad esaurimento), a far data dal mese successivo al compimento di cinque anni di anzianità in tale qualifica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-11-01"
+            },
+            "transformation": "For a legacy teacher, use the month after five years of certified qualifying service, but not before 1 November 2020, including service already earned at signature."
+          }
+        },
+        {
+          "role": "career_legacy_teacher_with_diploma",
+          "to": "B4",
+          "from_day": "2020-11-01",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "Posizione B4:Educatore (senza titolo specifico, ad esaurimento), a far data dal mese successivo al compimento di cinque anni di anzianità in tale qualifica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-11-01"
+            },
+            "transformation": "For a legacy teacher, use the month after five years of certified qualifying service, but not before 1 November 2020, including service already earned at signature."
+          }
+        },
+        {
+          "role": "career_legacy_teacher_with_diploma",
+          "to": "C",
+          "from_day": "2020-11-01",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Gruppo, purché in possesso del diploma di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-11-01"
+            },
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87). When service was already earned at signature, apply from 1 November 2020, not October."
           }
         }
       ]
@@ -3469,7 +3562,7 @@
         {
           "role": "career_legacy_educator_or_teacher_with_diploma",
           "to": "C",
-          "from_day": "2020-10-09",
+          "from_day": "2020-11-01",
           "after_months": 180,
           "credited_service": true,
           "provenance": {
@@ -3492,9 +3585,40 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T10:06:26Z",
               "verification_status": "unverified",
-              "effective_from": "2020-10-09"
+              "effective_from": "2020-11-01"
             },
-            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87). When service was already earned at signature, apply from 1 November 2020, not October."
+          }
+        },
+        {
+          "role": "career_legacy_teacher_with_diploma",
+          "to": "C",
+          "from_day": "2020-11-01",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Gruppo, purché in possesso del diploma di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-11-01"
+            },
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87). When service was already earned at signature, apply from 1 November 2020, not October."
           }
         }
       ]
@@ -8908,7 +9032,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "cb730c96a243bbf59cab3b7194ca3706cf024552e59263397bf7b3648a94751f",
+    "source_hash": "e6be3ebae354164f050e94bf1d18db243cf463112b434242cb5b3eb180ab18be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9022,7 +9146,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-10-08",
+                "valid_from": "2020-10-09",
                 "value": "0.20",
                 "provenance": null,
                 "valid_until": null
@@ -9052,7 +9176,7 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-15T09:07:44Z",
               "verification_status": "verified",
-              "effective_from": "2020-10-08",
+              "effective_from": "2020-10-09",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-15T09:07:44Z",
               "review_id": "2026-10-15-ai-overtime"
@@ -9066,7 +9190,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-10-08",
+                "valid_from": "2020-10-09",
                 "value": 0.3,
                 "provenance": null,
                 "valid_until": null
@@ -9096,7 +9220,7 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-15T09:07:44Z",
               "verification_status": "verified",
-              "effective_from": "2020-10-08",
+              "effective_from": "2020-10-09",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-15T09:07:44Z",
               "review_id": "2026-10-15-ai-overtime"
@@ -9110,7 +9234,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-10-08",
+                "valid_from": "2020-10-09",
                 "value": 0.3,
                 "provenance": null,
                 "valid_until": null
@@ -9140,7 +9264,7 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-15T09:07:44Z",
               "verification_status": "verified",
-              "effective_from": "2020-10-08",
+              "effective_from": "2020-10-09",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-15T09:07:44Z",
               "review_id": "2026-10-15-ai-overtime"
@@ -9154,7 +9278,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-10-08",
+                "valid_from": "2020-10-09",
                 "value": 0.5,
                 "provenance": null,
                 "valid_until": null
@@ -9184,7 +9308,7 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-15T09:07:44Z",
               "verification_status": "verified",
-              "effective_from": "2020-10-08",
+              "effective_from": "2020-10-09",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-15T09:07:44Z",
               "review_id": "2026-10-15-ai-overtime"
@@ -9198,7 +9322,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2020-10-08",
+                "valid_from": "2020-10-09",
                 "valid_until": null,
                 "value": "0.15",
                 "provenance": null
@@ -9229,7 +9353,7 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-01T23:40:32Z",
               "verification_status": "unverified",
-              "effective_from": "2020-10-08"
+              "effective_from": "2020-10-09"
             }
           }
         },
@@ -10947,7 +11071,7 @@
       "rate": {
         "periods": [
           {
-            "valid_from": "2020-10-08",
+            "valid_from": "2020-10-09",
             "valid_until": null,
             "value": "0.01",
             "provenance": {
@@ -10969,7 +11093,7 @@
                 "method": "ai",
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-18T00:00:00Z",
-                "effective_from": "2020-10-08",
+                "effective_from": "2020-10-09",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
