@@ -58,15 +58,38 @@ Il motore divide le voci mensili a tempo pieno per il divisore orario valido all
 
 Per una maggiorazione ricavata, moltiplica aliquota, ore e base oraria. Se la fascia indica una propria base, usa quella. Cerca `ccnl_hourly_rate_derived` o `ccnl_supplement_applied` tra le decisioni.
 
-`hourly_base_method` sceglie elementi della paga mensile a tempo pieno; l'apprendista usa la percentuale della propria progressione. Opzioni: `minimo_tabellare`; `minimo_e_anzianita` (chimica art. 15 punto 1); `minimo_anzianita_e_contingenza` (Terme art. 24); `gross_incl_allowances` (minimo, scatti e indennità fisse in denaro). Per `Employment.individual_elements` (superminimi, merito, assegni ad personam), `time_supplements.individual_elements` stabilisce `included` nell'ora e maggiorazione, `excluded` da entrambe, oppure `hour_only` (Commercio e Terziario art. 149: ora sulla retribuzione di fatto, maggiorazione sulla retribuzione normale; decisione con `multiplier_on_hour`). Se la fascia usa la sola paga base, eventualmente con contingenza, li esclude. La decisione indica `individual_elements`: `included`, `not_included` o `none`. Con elementi individuali e nessuna regola `verified` o `derived`, non ricava la tariffa.
+`hourly_base_method` sceglie quali elementi della paga mensile a tempo pieno entrano nella paga di un'ora:
 
-Se il CCNL ha `hourly_divisor_weekly_hours` (Turismo, Pubblici Esercizi, Terziario: 40) e l'orario a tempo pieno dichiarato è diverso, il divisore non è modellato. Per livelli con più settimane normali (`usual_levels` in `week_divisors`: FISM 32 ore docenti, 35 educatori), senza `full_time_weekly_hours` usa il divisore CCNL e avvisa `full_time_week_default`. Per `role_week` (Chimica affini PMI art. 16: `discontinuo` fino a 48 ore), dichiara ruolo e `full_time_weekly_hours`: minimo, scatti, divisore e `long_week_overtime_bands` seguono l'orario. La clausola `lower` del sottosettore anticipa la soglia (concerie fino a 45 ore, 10% dalla 46ª invece della 49ª). `role_overtime_bands` sostituisce le fasce generali dello stesso tipo; `weekly_count: overtime` conta solo le ore straordinarie settimanali.
+- `minimo_tabellare`;
+- `minimo_e_anzianita` (chimica art. 15 punto 1);
+- `minimo_anzianita_e_contingenza` (Terme art. 24);
+- `gross_incl_allowances` (minimo, scatti e indennità fisse in denaro).
 
-`SupplementBand` copre `night`, `holiday`, `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`, `night_shift`, talvolta solo livelli o ruoli di `Employment.roles` (Turismo `qualifica_notturna`: 12%; Terziario `impianto_carburante_autostradale`: 10% domenica). Per fasce di ruolo, indica i ruoli. Il motore registra soltanto la maggiorazione: se le ore vanno pagate a parte (`hours_paid_apart: true`, Turismo art. 220) o la clausola è incerta (`null`, chimica e metalmeccanici), segnala `provisional` `supplement_hours_not_posted`: non aggiunge la paga ordinaria di quelle ore. Se un ruolo non riceve straordinario, senza ruoli dichiarati paga come agli altri e avvisa `overtime_role_exclusion_unknown`.
+Per `Employment.individual_elements` (superminimi, merito, assegni ad personam), `time_supplements.individual_elements` stabilisce `included` nell'ora e maggiorazione, `excluded` da entrambe, oppure `hour_only` (Commercio e Terziario art. 149: ora sulla retribuzione di fatto, maggiorazione sulla retribuzione normale; decisione con `multiplier_on_hour`). Se la fascia usa la sola paga base, eventualmente con contingenza, li esclude.
 
-Notte o turno di domenica sono trattati come ordinaria notte. Con `sunday_apart` nella fascia, il problema `provisional` `sunday_night_paid_as_ordinary_night` indica quale `HolidayWorkEvent` inviare. Se notte e festivo coincidono, invia un solo evento `NIGHT_HOLIDAY` o `NIGHT_SUNDAY` (Federmeccanica art. 7, maggiorazione onnicomprensiva; Chimica affini PMI art. 17, la maggiore assorbe la minore). Due eventi pagano due maggiorazioni.
+La decisione indica `individual_elements`: `included`, `not_included` o `none`. Con elementi individuali e nessuna regola `verified` o `derived`, non ricava la tariffa.
 
-Se la categoria cambia la tariffa (Terme art. 24: domenica 50% operai, 65% impiegati), senza `Employment.category` il motore confronta le categorie del livello: paga la tariffa comune, ma se diversa o disponibile solo a una paga le ore senza maggiorazione. Segnala `incomplete` `premium_category_unknown` solo su quell'evento. Senza regola applicabile, `MissingRuleError` indica motivo e campo da fornire. Se manca un input (giorni lavorativi dell'assenza, ruoli, tipo di turno), `InvalidInputError` lo nomina. Un valore passato dall'utente viene usato come tale nella decisione `caller_supplied`, con i soli campi passati.
+Se il CCNL ha `hourly_divisor_weekly_hours` (Turismo, Pubblici Esercizi, Terziario: 40) e l'orario a tempo pieno dichiarato è diverso, il divisore non è modellato.
+
+Per livelli con più settimane normali (`usual_levels` in `week_divisors`: FISM 32 ore docenti, 35 educatori), senza `full_time_weekly_hours` usa il divisore CCNL e avvisa `full_time_week_default`.
+
+Per `role_week` (Chimica affini PMI art. 16: `discontinuo` fino a 48 ore), dichiara ruolo e `full_time_weekly_hours`: minimo, scatti, divisore e `long_week_overtime_bands` seguono l'orario.
+
+La clausola `lower` del sottosettore anticipa la soglia (concerie fino a 45 ore, 10% dalla 46ª invece della 49ª).
+
+`role_overtime_bands` sostituisce le fasce generali dello stesso tipo; `weekly_count: overtime` conta solo le ore straordinarie settimanali.
+
+`SupplementBand` copre `night`, `holiday`, `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`, `night_shift`, talvolta solo livelli o ruoli di `Employment.roles` (Turismo `qualifica_notturna`: 12%; Terziario `impianto_carburante_autostradale`: 10% domenica). Per fasce di ruolo, indica i ruoli.
+
+Il motore registra soltanto la maggiorazione: se le ore vanno pagate a parte (`hours_paid_apart: true`, Turismo art. 220) o la clausola è incerta (`null`, chimica e metalmeccanici), segnala `provisional` `supplement_hours_not_posted`: non aggiunge la paga ordinaria di quelle ore.
+
+Se un ruolo non riceve straordinario, senza ruoli dichiarati paga come agli altri e avvisa `overtime_role_exclusion_unknown`.
+
+Notte o turno di domenica sono trattati come ordinaria notte. Con `sunday_apart` nella fascia, il problema `provisional` `sunday_night_paid_as_ordinary_night` indica quale `HolidayWorkEvent` inviare. Se notte e festivo coincidono, invia un solo evento `NIGHT_HOLIDAY` o `NIGHT_SUNDAY` (Federmeccanica art. 7, maggiorazione onnicomprensiva, cioè che comprende tutto; Chimica affini PMI art. 17, la maggiore assorbe la minore). Due eventi pagano due maggiorazioni.
+
+Se la categoria cambia la tariffa (Terme art. 24: domenica 50% operai, 65% impiegati), senza `Employment.category` il motore confronta le categorie del livello: paga la tariffa comune, ma se diversa o disponibile solo a una paga le ore senza maggiorazione. Il motore segnala `incomplete` `premium_category_unknown` solo su quell'evento.
+
+Senza regola applicabile, `MissingRuleError` indica motivo e campo da fornire. Se manca un input (giorni lavorativi dell'assenza, ruoli, tipo di turno), `InvalidInputError` lo nomina. Un valore passato dall'utente viene usato come tale nella decisione `caller_supplied`, con i soli campi passati.
 
 ## Straordinari e maggiorazioni nella base TFR { #overtime-and-premiums-in-the-tfr-base }
 
