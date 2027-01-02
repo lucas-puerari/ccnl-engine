@@ -703,7 +703,7 @@
       "variant": "six_by_six_38_percent",
       "source": {
         "document_id": "ccnl-2024.pdf",
-        "section": "Art. 34"
+        "section": "Arts. 34 and 44"
       },
       "discriminant": "six by six 38 percent; Lavoro notturno nel regime 6 x 6         38%",
       "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_6X6].rate — Lavoro notturno nel regime 6 x 6         38%",
@@ -712,9 +712,10 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
         "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[night-6x6]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[night-6x6]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_six_by_six_role_uses_156_without_stated_weekly_hours"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+      "remediation": "Recheck the 38% rate and role-specific divisor of 156 against arts. 34 and 44."
     },
     {
       "id": "overtime_night_45_percent",

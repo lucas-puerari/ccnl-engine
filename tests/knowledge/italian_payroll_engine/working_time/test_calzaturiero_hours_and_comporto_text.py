@@ -52,10 +52,19 @@ _NIGHT_SHIFT = ShiftWorkEvent(_DAY, hours=_EIGHT, kind=ShiftKind.NIGHT)
 
 
 def _run(
-    event: WorkEvent, month: int = 3, roles: frozenset[str] = frozenset()
+    event: WorkEvent,
+    month: int = 3,
+    roles: frozenset[str] = frozenset(),
+    *,
+    state_week: bool = True,
 ) -> PeriodResult:
+    """Run the month with the given roles and event.
+
+    Returns:
+        The payslip, optionally without the 6x6 weekly hours fact.
+    """
     hired = date(2025, 1, 1)
-    week = WeeklyHours(Decimal(36)) if roles == _SIX_BY_SIX else None
+    week = WeeklyHours(Decimal(36)) if state_week and roles == _SIX_BY_SIX else None
     return ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -106,6 +115,15 @@ def test_the_premium_of_the_hours_at_level_4(
     ]
 
     assert sum(items, Decimal(0)) == Decimal(pay)
+
+
+def test_the_six_by_six_role_uses_156_without_stated_weekly_hours() -> None:
+    """Arts. 34 and 44: level 4, 1,930.50 / 156 x 8 x 38% = 37.62."""
+    result = _run(_NIGHT_SHIFT, roles=_SIX_BY_SIX, state_week=False)
+
+    assert [i.amount for i in result.pay_items if "_evt0" in i.item_id] == [
+        Decimal("37.62")
+    ]
 
 
 @pytest.mark.parametrize(
