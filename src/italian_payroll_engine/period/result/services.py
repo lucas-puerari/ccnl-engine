@@ -6,6 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.insured.public.rules import public_payer
 from italian_payroll_engine.assurance.limitation.services import run_limitations
 from italian_payroll_engine.assurance.rule_source.services import (
     missing_source_issues,
@@ -80,7 +81,10 @@ from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.services import _sum_ledger
 from italian_payroll_engine.pension_fund.decision.services import pension_fund_issue
 from italian_payroll_engine.period.payslip.services import run_facts
-from italian_payroll_engine.period.result.rules import employer_cost
+from italian_payroll_engine.period.result.rules import (
+    employer_cost,
+    recovered_advances,
+)
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.personal_withholding.foreign.services import (
     foreign_salary_issue,
@@ -286,6 +290,13 @@ def _result(
     fund = occupational_fund(ctx)
     payment_year = ctx.request.payment_date.year
     tax = amounts.tax_computation
+    recovered = recovered_advances(
+        entries,
+        ctx.resolver,
+        ctx.policy_context,
+        own_family_allowance=public_payer(ctx) is not None
+        or ctx.request.employer.cuaf_exemption is True,
+    )
     return PeriodResult(
         period_id=ctx.request.period_id,
         payment_date=ctx.request.payment_date,
@@ -293,8 +304,10 @@ def _result(
         period_net=run_net(entries),
         period_employer_cost=employer_cost(
             entries,
+            recovered=recovered,
             occupational_tfr=bool(fund and fund.tfr_employer),
         ),
+        recovered_advances=recovered,
         unpaid_absence_deduction=_sum_ledger(entries, AccountKind.EMPLOYEE_DEDUCTIONS),
         closing_state=closing,
         pay_items=posted.pay_items + events.items + somma.items + carried.items,

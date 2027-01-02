@@ -96,11 +96,18 @@ class NightHolidayShiftEarning(PayItemBase):
 
 
 class BonusEarning(PayItemBase):
-    """One-time bonus payment (una tantum, gratifica), or a sales commission."""
+    """One-time bonus payment (una tantum, gratifica), or a sales commission.
 
-    kind: Literal["bonus_earning", "commission_earning", "family_allowance_earning"] = (
-        "bonus_earning"
-    )
+    The family allowance and the income support of a bilateral fund are sums the
+    employer pays for a third party.
+    """
+
+    kind: Literal[
+        "bonus_earning",
+        "commission_earning",
+        "family_allowance_earning",
+        "bilateral_income_support_earning",
+    ] = "bonus_earning"
 
 
 class ProductivityBonusEarning(PayItemBase):
