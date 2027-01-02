@@ -1700,7 +1700,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "45706bcf1822dac43388cdd7845bec75cbeca1291b06e26cd32a70f73d839fea",
+      "source_hash": "9142f7712d0b99b6921eb25b705784ca85b37d944f086c51a46d92e85d9c13e7",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"

@@ -4591,7 +4591,8 @@
               "effective_from": "2024-06-06",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -4818,7 +4819,8 @@
               "effective_from": "2024-06-06",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "MANEGGIO_DENARO",
@@ -5292,7 +5294,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "45706bcf1822dac43388cdd7845bec75cbeca1291b06e26cd32a70f73d839fea",
+    "source_hash": "9142f7712d0b99b6921eb25b705784ca85b37d944f086c51a46d92e85d9c13e7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
