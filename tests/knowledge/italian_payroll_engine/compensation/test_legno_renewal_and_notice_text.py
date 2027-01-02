@@ -15,6 +15,7 @@ p. 139).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -32,7 +33,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import amounts
-from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
@@ -64,11 +65,16 @@ def _employment(
     ids=["first-period", "second-period", "midpoint", "qualified"],
 )
 def test_the_apprentice_of_ae4_by_period(months: int, gross: str) -> None:
-    """Base, contingenza and EDR of September 2026; seniority steps apart."""
+    """Base, contingenza and EDR of September 2026; seniority steps apart.
+
+    The firm has a second-level agreement: no guarantee element.
+    """
     year, month = divmod(2026 * 12 + 8 - months, 12)
     contract = Apprentice(months, hired_on_unemployment_benefit=False)
     result = regular_period(
-        month=9, employment=_employment("AE4", contract, date(year, month + 1, 1))
+        month=9,
+        employment=_employment("AE4", contract, date(year, month + 1, 1)),
+        employer=replace(EMPLOYER, second_level_premium=True),
     )
 
     tabular = amounts(result, "base_salary") + amounts(result, "allowance")

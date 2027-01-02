@@ -86,7 +86,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP under_classification (CCNL Legno, renewal 20/06/2023, CNEL F051 PDF): 1st period (0-12 months) two salary bands below destination; 2nd period (12-24) one band below; 3rd period (24-36) one band below with intermediate pay between current and destination level (midpoint_to_destination); then destination. The bands are AE1 | AE2 | AE3 | AE4-AS1 | AC1-AS2 | AS3 | AC2-AC3-AS4 | AC4 | AC5 | AD1 | AD2 | AD3; tracks group destinations sharing the same order offset. Modelled destinations: from AE3 to AC4; AE1/AE2 (no band two steps below), AC5 (quadri) and management area excluded.",
+        "text": "APPRENTICESHIP under_classification (CCNL Legno, renewal 20/06/2023, CNEL F051 PDF): 1st period (0-12 months) two salary bands below destination; 2nd period (12-24) one band below; 3rd period (24-36) one band below with intermediate pay between current and destination level (midpoint_to_destination); then destination. The bands are AE1 | AE2 | AE3 | AE4-AS1 | AC1-AS2 | AS3 | AC2-AC3-AS4 | AC4 | AC5 | AD1 | AD2 | AD3; tracks group destinations sharing the same order offset. Modelled destinations: every level but AE1, the only one the text of 13 December 2016 leaves out (PDF p. 34); AE2 lasts 24 months (10 at AE1, then AE2, p. 35).",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -1606,6 +1606,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -1897,6 +1942,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -2192,6 +2282,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": null,
@@ -2479,6 +2614,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2764,6 +2944,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -3058,6 +3283,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3350,6 +3620,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3634,6 +3949,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -3928,6 +4288,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4218,6 +4623,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -4512,6 +4962,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4804,6 +5299,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -5094,6 +5634,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -5390,6 +5975,51 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -5682,6 +6312,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -6007,6 +6682,51 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "EGR",
+          "description": "Elemento di garanzia retributiva (art. 39.2), 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "absorbed_by_individual_excess": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-federlegno-2020",
+                "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                "published_on": "2020-10-19",
+                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+              },
+              "page": "45",
+              "section": "Art. 39.2 Elemento di garanzia retributiva",
+              "quote": "A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25 [...] Hanno diritto al suddetto elemento i lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti retributivi individuali o collettivi, in aggiunta a quanto spettante per il CCNL, pari o superiori a detto elemento e fino a concorrenza dello stesso. [...] esclusi dagli"
+            },
+            "transformation": "25.00 a month for 12 months (the first lines of the article: 'mensili per 12 mensilità'), until the amounts change again: the 2023 and 2026 renewals do not. Not due with a second-level agreement (EmployerProfile.second_level_premium); individual pay above the minimum absorbs it up to its amount. All-inclusive of every other institute ('omnicomprensivi'): out of the hour, of the daily quotas, of the thirteenth and of the TFR. When the firm does not say whether it has a second-level agreement the element is paid, with a notice. Not modelled: it is not due during CIG beyond 20 weeks, CIGS or mobility.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2020-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -6378,6 +7098,156 @@
         },
         "note": "The cited clause verifies the midpoint and one-level-below rule only; track-specific destination grouping, offsets in earlier periods and period lengths are modeled separately. The clause does not address personal superminima."
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_7",
+      "destination_levels": [
+        "AE2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 1
+        },
+        {
+          "months_from": 10,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-industria-2016",
+            "title": "CCNL Legno industria, signed 13 December 2016",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+            "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+          },
+          "page": "35",
+          "section": "Parte settima, apprendistato professionalizzante, inquadramento e trattamento economico",
+          "quote": "Gli apprendisti con destinazione finale al livello AE2 secondo saranno inquadrati al livello di destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "Only AE1 is excluded (PDF p. 34: 'Il contratto di apprendistato professionalizzante può essere instaurato per i lavoratori operai, intermedi, impiegati e quadri, con esclusione della categoria AE1'). 24 months in periods of 10, 10 and 4 (table read on the page image): AE1, the only level below, for 10 months, then AE2. The pay bands are those of the tracks above: levels of equal pay are one step.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2016-12-13",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_8",
+      "destination_levels": [
+        "AC5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 4
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "levels_below": 1,
+          "midpoint_to_destination": true
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-industria-2016",
+            "title": "CCNL Legno industria, signed 13 December 2016",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+            "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+          },
+          "page": "35",
+          "section": "Parte settima, apprendistato professionalizzante, inquadramento e trattamento economico",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale [...] nel secondo periodo: un livello sotto quello di destinazione finale [...] nel terzo e ultimo periodo: un livello sotto quello di destinazione finale e retribuzione corrispondente al valore intermedio tra quello della categoria di appartenenza e quello della categoria di destinazione finale"
+        },
+        "transformation": "Only AE1 is excluded (PDF p. 34: 'Il contratto di apprendistato professionalizzante può essere instaurato per i lavoratori operai, intermedi, impiegati e quadri, con esclusione della categoria AE1'). 36 months in three periods of 12: the band of AC2, AC3 and AS4, then AC4, then the midpoint of AC4 and AC5. The pay bands are those of the tracks above: levels of equal pay are one step.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2016-12-13",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_9",
+      "destination_levels": [
+        "AD1",
+        "AD2",
+        "AD3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "levels_below": 1,
+          "midpoint_to_destination": true
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-industria-2016",
+            "title": "CCNL Legno industria, signed 13 December 2016",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+            "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+          },
+          "page": "35",
+          "section": "Parte settima, apprendistato professionalizzante, inquadramento e trattamento economico",
+          "quote": "nel primo periodo di apprendistato professionalizzante: due livelli sotto quello di destinazione finale [...] nel secondo periodo: un livello sotto quello di destinazione finale [...] nel terzo e ultimo periodo: un livello sotto quello di destinazione finale e retribuzione corrispondente al valore intermedio tra quello della categoria di appartenenza e quello della categoria di destinazione finale"
+        },
+        "transformation": "Only AE1 is excluded (PDF p. 34: 'Il contratto di apprendistato professionalizzante può essere instaurato per i lavoratori operai, intermedi, impiegati e quadri, con esclusione della categoria AE1'). 36 months in three periods of 12: two levels below, one below, then the midpoint. The pay bands are those of the tracks above: levels of equal pay are one step.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2016-12-13",
+          "verification_status": "unverified"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -6386,7 +7256,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "1dd89fad2efbbf67175390be5774ec8b4c0501d37c39ec3382eba9fc24252c51",
+    "source_hash": "5987a8587b6fd6ccd294479ccbddb7713f68081f1ffa4f4c3eb14036b407c24a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7544,7 +8414,10 @@
           "review_id": "2026-12-07-ai-legno-completeness"
         },
         "transformation": "The holidays of b) (25 April, 1 May, 2 June), c) (1 and 6 January, 15 August, 1 November, 8, 25 and 26 December, Easter Monday) and d) (the Santo Patrono of the place of the plant, EmployerProfile) on a Sunday: a 26th of the monthly pay; 'non è dovuto alcun compenso nel caso di coincidenza della festività col giorno di riposo compensativo'. The list is of the days 'considerati giorni festivi, salvo eventuali modifiche di legge': 4 October, a national holiday from 2026 (L. 151/2025), is in it (maintainer decision of 2026-11-17 on 4 October, read with the clause). 4 November is not paid on the Sunday: art. 21 (p. 66) pays its 1/26 'assorbito e ricompreso, nella retribuzione relativa al godimento della riduzione di orario'. The renewals of 2016, 2020, 2023 and 2026 do not change art. 23."
-      }
+      },
+      "excluded": [
+        "EGR"
+      ]
     },
     "notice": {
       "bands": [

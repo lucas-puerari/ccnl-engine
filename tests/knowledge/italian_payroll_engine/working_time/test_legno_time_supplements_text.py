@@ -166,7 +166,11 @@ def test_the_hour_holds_steps_and_merit_the_premium_does_not(
     elements = (IndividualElement("merito", Decimal(merit)),) if merit != "0.00" else ()
     event = OvertimeEvent(date(2026, 9, 9), _HOUR)
     result = month(
-        "AS1", _SEPTEMBER, event, hired=date(2014, 1, 1), individual_elements=elements
+        "AS1",
+        _SEPTEMBER,
+        event,
+        hired=date(2014, 1, 1),
+        employment={"individual_elements": elements},
     )
 
     assert events_paid(result) == [Decimal(amount)]
