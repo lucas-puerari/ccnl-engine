@@ -109,15 +109,13 @@ def test_rate_must_apply_on_the_day() -> None:
 def test_declared_fractions_do_not_fall_back_to_ordinary_attendance() -> None:
     """Unknown and zero declared days differ; fractional quantities are preserved."""
     rule = _rule(day_kind="declared")
-    assert _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None) is None
+    assert _paid_fraction(rule, _DAY, 3, Decimal(1), None) is None
     assert (
-        _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None, {"other": Decimal(1)})
-        is None
+        _paid_fraction(rule, _DAY, 3, Decimal(1), None, {"other": Decimal(1)}) is None
     )
     for days in (Decimal(0), Decimal("1.5")):
         assert (
-            _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None, {rule.code: days})
-            == days
+            _paid_fraction(rule, _DAY, 3, Decimal(1), None, {rule.code: days}) == days
         )
 
 

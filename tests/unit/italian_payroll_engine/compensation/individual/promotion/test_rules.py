@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual.promotion.rules import (
     _promotion,
@@ -73,3 +75,48 @@ def test_absorption_ignores_undated_and_other_current_elements() -> None:
     params = _CCNL.parameters.model_copy(update={"promotion_absorption": None})
     ordinary = _CCNL.model_copy(update={"parameters": params})
     assert absorb_promotion(ordinary, level, elements, amounts, _DAY, None) is amounts
+
+
+@pytest.mark.parametrize(
+    ("day_stated", "amounts"),
+    [
+        (_PRIME, ("0.00", "0.00", "0.01")),
+        (_DAY, ("0.00", "0.00", "20.08")),
+    ],
+)
+def test_shared_budget_preserves_deferred_pay_in_priority_order(
+    day_stated: date, amounts: tuple[str, ...]
+) -> None:
+    """Apply 69.07 once, to ordinary cash first and then non-TFR pay."""
+    extra = IndividualElement("superminimo", Decimal("20.08"), as_of=day_stated)
+    cash = IndividualElement(
+        "higher_duties_monthly", Decimal(30), as_of=_PRIME, extra_months=False
+    )
+    deferred = IndividualElement(
+        "tfr_exempt", Decimal(19), as_of=_PRIME, tfr_relevant=False
+    )
+    policy = _CCNL.parameters.promotion_absorption
+    assert policy is not None
+    ccnl = _CCNL.model_copy(
+        update={
+            "parameters": _CCNL.parameters.model_copy(
+                update={
+                    "promotion_absorption": policy.model_copy(
+                        update={"codes": policy.codes | {deferred.code}}
+                    )
+                }
+            )
+        }
+    )
+    elements = (extra, cash, deferred)
+    settled = absorb_promotion(
+        ccnl,
+        _CCNL.level_by_code("D1"),
+        elements,
+        {e.code: e.monthly for e in elements},
+        _DAY,
+        _credit(_DAY, "D"),
+    )
+    assert settled == dict(
+        zip((cash.code, deferred.code, extra.code), map(Decimal, amounts), strict=True)
+    )

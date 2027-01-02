@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     ParentalRateStep,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 
 _DAY = date(2026, 3, 10)
 _STD = Decimal("0.30")

@@ -82,3 +82,29 @@ def test_missing_beds_unknown_profiles_and_conflicting_categories_are_not_guesse
         with_entry_profile(request, _CCNL)
     with pytest.raises(InvalidInputError, match="licensed_beds"):
         _request("profile:general_auxiliary", 0)
+
+
+@pytest.mark.parametrize(
+    ("beds", "grade", "roles"),
+    [
+        (120, "D2", {"existing_role"}),
+        (121, "D4", {"existing_role", "specific_qualified_office"}),
+        (150, "D4", {"existing_role", "specific_qualified_office"}),
+        (151, "E1", {"existing_role", "qualifying_administrative_lead"}),
+        (200, "E1", {"existing_role", "qualifying_administrative_lead"}),
+        (201, "E1", {"existing_role", "qualifying_senior_office"}),
+    ],
+)
+def test_the_bed_band_selects_exactly_one_grade(
+    beds: int, grade: str, roles: set[str]
+) -> None:
+    """Test both endpoints of the middle band and the adjacent classifications."""
+    request = replace(
+        _request("profile:classified_administrative_office_head", beds),
+        roles=frozenset({"existing_role"}),
+        category=WorkerCategory.IMPIEGATO,
+    )
+    result = with_entry_profile(request, _CCNL)
+    assert result.level_code == grade
+    assert result.category is WorkerCategory.IMPIEGATO
+    assert result.roles == roles

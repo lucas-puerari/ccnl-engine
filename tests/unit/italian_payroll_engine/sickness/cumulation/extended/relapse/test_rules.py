@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
     relapse_protection,
@@ -65,3 +67,24 @@ def test_relapse_extends_job_protection_even_after_discharge() -> None:
         cumulation=treatment.cumulation.model_copy(update={"hospital_relapse": None}),
     )
     assert not relapse_protection(ordinary, _END, _LIMIT)
+
+
+@pytest.mark.parametrize(
+    ("offset", "limit", "extra"),
+    [
+        (-1, 540, 0),
+        (0, 539, 0),
+        (0, 540, 60),
+        (0, 541, 0),
+        (1, 541, 60),
+        (4, 543, 60),
+        (4, 544, 0),
+    ],
+)
+def test_switches_only_when_the_limit_is_reached_during_the_stay(
+    offset: int, limit: int, extra: int
+) -> None:
+    """Both admission and discharge count, but days outside the stay do not."""
+    assert (
+        relapse_protection(_treatment(), _DAY + timedelta(days=offset), limit) == extra
+    )

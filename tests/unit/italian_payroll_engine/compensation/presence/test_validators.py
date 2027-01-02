@@ -33,6 +33,9 @@ _SITE = DailyPresenceAllowance(
 _ELIGIBLE = DailyPresenceAllowance(
     code="eligible", description="Eligible", rate=_RATE, day_kind="eligible"
 )
+_DECLARED = DailyPresenceAllowance(
+    code="declared", description="Certified", rate=_RATE, day_kind="declared"
+)
 _DUTY = DailyPresenceAllowance(
     code="duty", description="Duty", rate=_RATE, duty_floor=Decimal("0.5")
 )
@@ -77,6 +80,14 @@ _DUTY = DailyPresenceAllowance(
             ("allowance_eligible_days",),
         ),
         ((_ELIGIBLE,), frozenset(), RunKind.REGULAR, "allowance_eligible_days", ()),
+        (
+            (_WORK, _DECLARED),
+            frozenset(),
+            RunKind.REGULAR,
+            None,
+            ("presence_days", "qualifying_presence_days"),
+        ),
+        ((_DECLARED,), frozenset(), RunKind.REGULAR, "qualifying_presence_days", ()),
         ((_DUTY,), frozenset(), RunKind.REGULAR, None, ("cash_duty_days",)),
         ((_WORK,), frozenset(), RunKind.REGULAR, None, ("presence_days",)),
         ((_WORK,), None, RunKind.REGULAR, None, ()),
@@ -151,6 +162,9 @@ def test_only_applicable_unknown_counts(
         cash_duty_days=() if stated == "cash_duty_days" else None,
         allowance_eligible_days=0 if stated == "allowance_eligible_days" else None,
         site_presence_days=0 if stated == "site_presence_days" else None,
+        qualifying_presence_days={"declared": Decimal(0)}
+        if stated == "qualifying_presence_days"
+        else None,
     )
     ctx = replace(
         ctx,

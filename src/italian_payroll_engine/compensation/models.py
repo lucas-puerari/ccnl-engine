@@ -32,7 +32,9 @@ from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonu
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
 from italian_payroll_engine.compensation.individual.award.models import IndividualAward
-from italian_payroll_engine.compensation.individual.promotion.rules import PromotionAbsorption
+from italian_payroll_engine.compensation.individual.promotion.rules import (
+    PromotionAbsorption,
+)
 from italian_payroll_engine.compensation.individual.step.models import (
     RelativeAbsorption,
 )

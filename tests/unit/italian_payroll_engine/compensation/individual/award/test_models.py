@@ -29,3 +29,17 @@ def test_a_valid_award_retains_its_amount_but_takes_contractual_flags() -> None:
         award.apply(element, frozenset(), day)
     with pytest.raises(InvalidInputError, match="monthly ceiling"):
         award.apply(IndividualElement(element.code, Decimal("129.12")), active, day)
+
+
+@pytest.mark.parametrize("amount", ["129.10", "129.11"])
+def test_award_is_already_in_force_on_its_start_date(amount: str) -> None:
+    """The award keeps the recorded amount on 9 October, including its ceiling."""
+    award = load_ccnl("sanita-privata-aiop-aris").parameters.individual_awards[
+        "coordination_variable"
+    ]
+    element = IndividualElement("coordination_variable", Decimal(amount))
+    result = award.apply(
+        element, frozenset({"healthcare_coordinator"}), date(2020, 10, 9)
+    )
+    assert result.monthly == Decimal(amount)
+    assert (result.extra_months, result.tfr_relevant) == (False, False)

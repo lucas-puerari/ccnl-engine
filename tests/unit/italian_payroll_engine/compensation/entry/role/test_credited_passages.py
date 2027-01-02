@@ -8,7 +8,10 @@ import pytest
 
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.entry.role.rules import _credited_level
+from italian_payroll_engine.compensation.entry.role.rules import (
+    _credited_level,
+    with_role_transitions,
+)
 from italian_payroll_engine.compensation.entry.transition.rules import (
     require_effective_salary,
 )
@@ -68,3 +71,15 @@ def test_distinguish_missing_service_and_conflicting_qualifications() -> None:
         _credited_level(_D, _worker(None), _DAY, _STEPS)
     with pytest.raises(InvalidInputError, match="multiple career passages"):
         _credited_level(_D, _worker(300), _DAY, list(_D.role_transitions))
+
+
+@pytest.mark.parametrize(
+    ("months", "destination"), [(179, None), (180, "D1"), (181, "D1"), (300, "D3")]
+)
+def test_credited_passages_use_the_service_threshold(
+    months: int, destination: str | None
+) -> None:
+    """The career passage starts at its threshold, without changing another grade."""
+    settled = with_role_transitions(_CCNL, _worker(months), _DAY)
+    assert settled.level_by_code("D").transition_to == destination
+    assert settled.level_by_code("D1") == _CCNL.level_by_code("D1")
