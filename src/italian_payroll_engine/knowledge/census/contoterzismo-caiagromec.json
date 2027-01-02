@@ -772,11 +772,13 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[5-16.00]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-28.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[6-16.00]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[16-28.00]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_contoterzismo_travel_text.py::test_two_days_of_travel_by_distance[15-32.00]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[31-38.00]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_contoterzismo_distance.py::test_the_band_of_the_distance[51-44.00]"
       ],
-      "remediation": "work_rules.travel_allowance: 16/28/38/44; collected band boundary tests."
+      "remediation": "Art. 25 (signed PDF p. 26, CAI copy p. 36) sets 16/28/38/44 at the 15/30/50 km boundaries; collected daily and two-day tests."
     },
     {
       "id": "travel_reimbursement_documented",
