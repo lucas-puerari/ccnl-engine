@@ -132,3 +132,44 @@ def test_therapy_and_service_cause_keep_the_whole_pay(
     )
     paid = _month(agreement, 3, date(2026, 12, 31), illness)
     assert paid == Decimal(ordinary if kind == "ordinary" else protected)
+
+
+@pytest.mark.parametrize(
+    "agreement",
+    [
+        pytest.param(name, marks=pytest.mark.census(name))
+        for name in (
+            "dirigenza-sanitaria-area-sanita-aran",
+            "dirigenza-sanitaria-medico-veterinaria-aran",
+        )
+    ],
+)
+@pytest.mark.parametrize("kind", ["therapy", "service"])
+def test_health_managers_keep_the_whole_pay_too(agreement: str, kind: str) -> None:
+    """2019-2021 art. 85 c. 1 b), pp. 120-121, with arts. 39 and 40, pp. 68-69.
+
+    The criteria of the permanent staff stand for a term: a therapy day and an
+    illness due to service leave the month as without the illness.
+    """
+    day = date(2026, 3, 10)
+    illness = SicknessEpisode(
+        "term",
+        day if kind == "therapy" else date(2025, 4, 1),
+        day,
+        prior_worked_days=365,
+        service_cause=kind == "service",
+        serious_illness=kind == "therapy",
+        excluded_comporto_days=(day,) if kind == "therapy" else (),
+    )
+    sick, well = (
+        commercio_run(
+            *events,
+            ccnl_id=agreement,
+            level_code="DIRIGENTE",
+            roles=frozenset({"incarico_professionale"}),
+            contract_type=FixedTerm(term_ends_on=date(2026, 12, 31)),
+            employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        ).paid_gross
+        for events in ((illness,), ())
+    )
+    assert sick == well

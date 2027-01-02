@@ -1543,7 +1543,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work: the paid months of a fixed-term dirigente follow the length of the contract and never pass its end, with whole pay in the short contracts (art. 85 c. 1 lett. b-c, PDF p. 121). The bands must be counted in months of the contract, without moving the dates of the permanent staff."
+      "remediation": "Engine work: art. 85 c. 1 lett. b-c, PDF pp. 120-121, puts the bands in proportion to the days paid under D.L. 463/1983 art. 5 or, if lower, to what is left of the contract, whole under two months and never past its end. The rule of the other agreements scales to the days paid or to the whole contract, not to the rest of it, and counts the days of three years, while these bands are counted in months. Today the bands of the permanent staff are used. A therapy and a cause of service are paid whole already."
     },
     {
       "id": "sickness_lifesaving",
