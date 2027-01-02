@@ -21,7 +21,7 @@ from italian_payroll_engine.events import (
     ShiftWorkEvent,
     WorkInjuryEvent,
 )
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import IndividualElement, WeeklyHours
 from italian_payroll_engine.working_time.types import (
     HolidayWorkKind,
     OvertimeKind,
@@ -163,3 +163,40 @@ def test_holiday_and_rest_day_premiums(
     assert _pay(
         HolidayWorkEvent(day, hours=Decimal(8), kind=kind, service=service)
     ) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("hours", "amount"),
+    [("1.25", "20.16"), ("1", "16.13"), ("3", "48.39")],
+    ids=["clothing", "between-offices", "driver"],
+)
+def test_working_time_beyond_the_week_is_overtime(hours: str, amount: str) -> None:
+    """Authorised time at 14.02535 x 1.15 = 16.12915 an hour.
+
+    2019-2021 Art. 105(1), p. 120: five times 15 minutes to change clothes;
+    Art. 29(10), p. 41: one hour between two offices; Art. 57(2), p. 69:
+    three hours of a driver. Inside the 36 hours they change no pay.
+    """
+    event = OvertimeEvent(_MARCH, hours=Decimal(hours), kind=OvertimeKind.WEEKDAY)
+    assert _pay(event) == Decimal(amount)
+
+
+def test_electoral_overtime_of_a_position_holder() -> None:
+    """2022-2024 Art. 17(1)(c), p. 27: ten hours beside the position pay.
+
+    The hour of 2019-2021 Art. 74(2)(b) leaves the position pay out:
+    2,192.02 x 13/12/156 = 15.2224, x 1.15 x 10 = 175.06.
+    """
+    result = commercio_run(
+        OvertimeEvent(
+            _MARCH,
+            hours=Decimal(10),
+            kind=OvertimeKind.WEEKDAY,
+            hourly_rate=Decimal("15.2224"),
+        ),
+        ccnl_id="funzioni-locali-aran",
+        level_code="FUNZIONARI_EQ",
+        individual_elements=(IndividualElement("posizione_eq", Decimal(1000)),),
+    )
+    paid = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
+    assert sum(paid) == Decimal("175.06")

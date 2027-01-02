@@ -198,3 +198,21 @@ def test_full_day_visit_loses_one_accessory_quota() -> None:
     assert _amounts(result, "absence_deduction") == [Decimal("78.91")]
     assert _amounts(result, "sickness_item") == [Decimal("77.68")]
     assert gross_before_public_tfr(result, paid=True) == Decimal("2050.46")
+
+
+def test_probation_keeps_the_ordinary_sickness_pay() -> None:
+    """2022-2024 Art. 21(5), p. 32: "stesso trattamento economico".
+
+    One day of sickness in probation: 78.91 off, 77.68 paid, 1.23 lost.
+    """
+    result = commercio_run(
+        SicknessEpisode("probation", _MARCH, _MARCH),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), probation_until=date(2026, 6, 30)
+        ),
+    )
+    assert _amounts(result, "absence_deduction") == [Decimal("78.91")]
+    assert _amounts(result, "sickness_item") == [Decimal("77.68")]

@@ -1847,7 +1847,7 @@
       },
       {
         "kind": "simplification",
-        "text": "RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Arrears for the months already paid are a caller event (ArrearsEvent).",
+        "text": "RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Every month from January 2025 is computed on the new tables, so a run of those months holds the increase already. Arrears are a caller event (ArrearsEvent) only for a month really paid on the old table, and net of the anticipation paid in it (art. 35 c. 3, p. 48: 'devono intendersi comprensivi dell’anticipazione'). Istruttore, one month of 2026 paid 1,928.23 with 17.83 of anticipation: 2,019.63 - 1,946.06 = 73.57. For 2024 take off the payment of December 2023 too (2022-2024 art. 56 c. 3, p. 79).",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -2232,7 +2232,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "f4ec42e54a63871419e5e1b2ec78076d4fa452e0ced178d22e21632ade9183bb",
+    "source_hash": "c3473d39f15925b8261030b2626a90a96c8a63a07eb39ff0b15b97af76828f3f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
