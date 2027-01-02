@@ -294,3 +294,17 @@ def test_only_the_share_of_the_month_enters_the_tfr_base() -> None:
 
     assert effect.tfr_delta == Decimal("750.00")
     assert effect.irpef_delta == effect.inps_delta == Decimal(900)
+
+
+def test_an_allowance_left_out_does_not_stop_the_next_one() -> None:
+    """The pay of a role not held comes first; the 100 after it is restored."""
+    other = _allowance(70, code="OTHER", role="head")
+    assert _month(other, _allowance()) == 1100
+
+
+def test_an_allowance_paid_more_times_to_a_role_is_restored_by_the_month() -> None:
+    """The payments a year of a role change neither the month nor its share."""
+    yearly = _allowance(months_per_year=12, role_months_per_year={"head": 13})
+    terms = _terms(yearly, roles=frozenset({"head"}))
+    assert _month(yearly, roles=frozenset({"head"})) == 1100
+    assert _tfr_share(terms, _JANUARY) == 1

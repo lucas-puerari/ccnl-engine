@@ -173,3 +173,45 @@ def test_no_amount_leaves_the_other_caps() -> None:
 
     assert handlers._amount_limit(event, hours) is None
     assert handlers._amount_limit(event, none) is None
+
+
+def _paid(ccnl_id: str, level: str) -> _EventHandlerCtx:
+    """Return the context of a worker of the level paid 1,560 a month.
+
+    Returns:
+        The context, without the hourly base the agreement does not give.
+    """
+    chain = MonthlyPayChain(base=Decimal(1560), seniority=Decimal(0), allowances=())
+    ccnl = load_ccnl(ccnl_id)
+    terms = HourlyTerms(ccnl=ccnl, level_code=level, chain=chain)
+    return cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
+
+
+def test_a_fine_over_the_hours_of_the_week_is_cut_to_the_cap_of_the_clause() -> None:
+    """Enti di ricerca: 1,560 / (36 x 52 / 12) = 10 an hour, four are 40."""
+    ccnl = load_ccnl("enti-ricerca-aran")
+    assert ccnl.work_rules is not None
+    clause = ccnl.work_rules.fine_caps[0]
+    effect = handlers._handle_disciplinary_fine(
+        DisciplinaryFineEvent(_DAY, Decimal(100)),
+        _paid("enti-ricerca-aran", clause.levels[0]),
+    )
+
+    (decision,) = effect.decisions
+    assert decision.amount == Decimal(40)
+    assert decision.source == clause.provenance.location
+    (above,) = (i for i in effect.issues if i.code == "disciplinary_fine_above_cap")
+    assert decision.source is not None
+    assert str(decision.source.section) in above.message
+
+
+def test_a_police_fine_over_the_cap_says_how_it_is_measured() -> None:
+    """Five thirtieths of 1,560 are 260: 300 are cut, and the notice says why."""
+    effect = handlers._handle_disciplinary_fine(
+        DisciplinaryFineEvent(_DAY, Decimal(300)),
+        _paid("forze-polizia-ordinamento-civile", "AGENTE"),
+    )
+
+    assert effect.decisions[0].amount == Decimal(260)
+    (above,) = effect.issues
+    assert "5 thirtieths" in above.message
