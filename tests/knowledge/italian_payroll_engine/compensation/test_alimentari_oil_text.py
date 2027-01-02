@@ -27,6 +27,7 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
+    TerminationCause,
     WorkerCategory,
 )
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
@@ -289,3 +290,94 @@ def test_the_cash_handling_of_a_clerk() -> None:
     assert [i.amount for i in result.pay_items if "MANEGGIO_DENARO" in i.item_id] == [
         Decimal("140.70")
     ]
+
+
+def _oil(headcount: int, **worker: object) -> PeriodResult:
+    return commercio_run(
+        ccnl_id=_ID,
+        level_code="OL7",
+        category=_O,
+        employer=EmployerProfile(
+            headcount=Headcount(headcount), subsector=_OIL, second_level_premium=True
+        ),
+        **worker,  # type: ignore[arg-type]
+    )
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("headcount", "gross"),
+    [(10, "731.77"), (11, "1045.41"), (40, "1045.41"), (41, "2090.80")],
+)
+def test_the_quattordicesima_follows_the_size_of_the_firm(
+    headcount: int, gross: str
+) -> None:
+    """Punto 19, p. 281: 35% "fino a 10 dipendenti", 50% "da 11 a 40", then 100%.
+
+    1492.72 + 517.21 + 80.87 = 2090.80.  35%, to the cent by element: 522.45 +
+    181.02 + 28.30 = 731.77; 50%: 746.36 + 258.61 + 40.44 = 1045.41.
+    """
+    result = _oil(
+        headcount,
+        run=PayrollRun.fourteenth(2026, 6),
+        payment_date=date(2026, 6, 27),
+        employment_period=EmploymentPeriod(date(2025, 7, 1)),
+    )
+    assert result.period_gross == Decimal(gross)
+    (notice,) = [i for i in result.issues if i.code == "fourteenth_by_headcount"]
+    assert not notice.blocks
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_twelfths_of_the_quattordicesima_follow_the_size() -> None:
+    """P. 281: January to March 2026 in a firm of 10, 3 / 12 of 35% of 2090.80.
+
+    2090.80 x 0.35 x 0.25 = 182.95; the tredicesima is whole, 3 / 12 of 2101.13
+    = 525.28.
+    """
+    result = _oil(
+        10,
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+    )
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("extra_month_")
+    ] == [Decimal("525.28"), Decimal("182.95")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("subsector", [None, "carni", _OIL])
+def test_the_oil_role_on_the_general_scale_is_refused(subsector: str | None) -> None:
+    """P. 249: "un'unica scala" of ten categories, which the message names."""
+    with pytest.raises(InvalidInputError, match=r"'OL1', 'OL2', .*'OL10'"):
+        commercio_run(
+            ccnl_id=_ID,
+            level_code="3",
+            category=_O,
+            roles=frozenset({"oil_industry"}),
+            employer=EmployerProfile(headcount=Headcount(50), subsector=subsector),
+        )
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_increases_are_those_of_the_general_table_on_138() -> None:
+    """Point 17, p. 277: the increases of the CCNL "sul parametro 138".
+
+    The general table (p. 116) raises the 230 points of level 1S by 100.73,
+    100.73 and 65.47: 60, 60 and 39 on 137 points.  The same sums on 138 points
+    give every scanned increase of p. 453, to the cent.
+    """
+    points = (217, 202, 182, 161, 147, 136, 124, 117, 110, 100)
+    cent = Decimal("0.01")
+    levels = {lv.code: lv.base_salary for lv in load_ccnl(_ID).levels}
+    general = [p.value for p in levels["1S"].periods][1:]
+    sums = (Decimal(60), Decimal(60), Decimal(39))
+    for before, after, euro in zip(general, general[1:], sums, strict=False):
+        assert before is not None
+        assert after is not None
+        assert abs(after - before - euro * 230 / 137) <= cent
+    for code, point in zip(_TABLE, points, strict=True):
+        minimi = [Decimal(v) for v in _TABLE[code].split()[:4]]
+        for before, after, euro in zip(minimi, minimi[1:], sums, strict=False):
+            assert abs(after - before - euro * point / 138) <= cent

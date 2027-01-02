@@ -17,7 +17,9 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
     ShiftKind,
@@ -25,10 +27,13 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    IndividualElement,
     SeniorityFact,
     SenioritySource,
+    TerminationCause,
     WorkerCategory,
 )
+from italian_payroll_engine.pay_item.facade import NoticeIndemnityItem
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
@@ -335,3 +340,112 @@ def test_the_ferie_and_the_paid_rests() -> None:
         ("ex_festivita", [Decimal(32)], []),
         ("rol", [Decimal(76)], [(Decimal(4), date(2027, 1, 1))]),
     ]
+
+
+_JUNE = PayrollRun.fourteenth(2026, 6)
+
+
+def _paid(result: PeriodResult, run: str) -> dict[str, Decimal]:
+    found = {
+        i.item_id.removesuffix(f"_{run}").removeprefix("allowance_"): i.amount
+        for i in result.pay_items
+        if i.item_id.endswith(f"_{run}")
+    }
+    return {
+        k: v for k, v in found.items() if not k.startswith(("inps", "irpef", "tfr"))
+    }
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_quattordicesima_is_226_hours_of_normal_pay() -> None:
+    """Punto 16, p. 215: "226 ore di retribuzione normale", an hour being 1/174.
+
+    1325.21 x 226 / 174 = 1721.25 and 517.65 x 226 / 174 = 672.35; the IAR is no
+    part of the normal pay (p. 212) and the fixed premium stays "nel limite
+    mensile di 174 ore": 72.27 and 33.90.  2499.77, 550.74 over one month.
+    """
+    result = _run(run=_JUNE)
+
+    assert _paid(result, "2026-06-fourteenth") == {
+        "base_salary": Decimal("1721.25"),
+        "CONTINGENZA": Decimal("672.35"),
+        "IAR": Decimal("72.27"),
+        "sugar_production_premium": Decimal("33.90"),
+    }
+    assert result.period_gross == Decimal("2499.77")
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_226_hours_hold_the_steps_and_the_merit_increases() -> None:
+    """P. 212: the pay "di fatto" is the minimo, the "aumenti di merito" and steps.
+
+    One step of level 5, 24.59 x 226 / 174 = 31.94; a merit increase of 100.00,
+    129.89.
+    """
+    hired = date(2023, 7, 1)
+    result = commercio_run(
+        run=_JUNE,
+        payment_date=date(2026, 6, 27),
+        ccnl_id=_ID,
+        level_code="5",
+        category=_O,
+        individual_elements=(IndividualElement("merit", Decimal(100)),),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector="saccarifero", second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(date(2025, 7, 1)),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+    )
+    paid = _paid(result, "2026-06-fourteenth")
+    assert paid["seniority"] == Decimal("31.94")
+    assert paid["merit"] == Decimal("129.89")
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_an_end_pays_the_twelfths_and_the_notice_on_the_226_hours() -> None:
+    """P. 215: twelfths "1° luglio - 30 giugno"; p. 226, 12 days of notice.
+
+    Hired on 1 July 2025 and dismissed on 31 March 2026: 9 / 12 of 2499.77 =
+    1874.83.  The notice is measured on the year (art. 2121 c.c.): the month is
+    1959.36 with the EDR, the year 13 x 1959.36 + 2499.77 = 27971.45.  The 12 days
+    of an operaio run "dal giorno della comunicazione", 31 March, the last day
+    worked: 11 are left, 11 / 360 of the year, 854.68.
+    """
+    hired, ended = date(2025, 7, 1), date(2026, 3, 31)
+    result = commercio_run(
+        NoticeIndemnityEvent(ended),
+        payment_date=ended,
+        ccnl_id=_ID,
+        level_code="5",
+        category=_O,
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector="saccarifero", second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(
+            hired, ended, TerminationCause.DISMISSAL, just_cause=False
+        ),
+    )
+    assert [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.startswith("extra_month_fourteenth")
+    ] == [Decimal("1874.83")]
+    assert [
+        i.amount for i in result.pay_items if isinstance(i, NoticeIndemnityItem)
+    ] == [Decimal("854.68")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("subsector", [None, "carni"])
+def test_the_sugar_role_outside_the_sugar_industry_is_refused(
+    subsector: str | None,
+) -> None:
+    """P. 192: the clause is of "gli addetti all'industria saccarifera" alone."""
+    with pytest.raises(InvalidInputError, match="is of the sub-sector 'saccarifero'"):
+        commercio_run(
+            ccnl_id=_ID,
+            level_code="5",
+            category=_O,
+            roles=frozenset({"sugar_industry"}),
+            employer=EmployerProfile(headcount=Headcount(50), subsector=subsector),
+        )

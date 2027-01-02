@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità (not paid to a fixed term of fewer than nine months, whom no fund covers, although art. 74 bis grants it to each worker), and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins."
+        "text": "HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità, owed to each worker (art. 74 bis), so also to a fixed term of fewer than nine months, whom no fund covers, and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins."
       },
       {
         "kind": "info",
@@ -97,11 +97,11 @@
       },
       {
         "kind": "info",
-        "text": "OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector. The operatori di vendita of the sector (levels OL4 and OL6) take the sickness of the sales protocol, which the oil rules do not replace, and the notice of the oil table; the 6.5% for their cash handling is not loaded."
+        "text": "OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. The quattordicesima is 35% in a firm of up to 10 employees, 50% from 11 to 40 and whole above, by EmployerProfile.headcount, with a notice: the clause counts the permanent staff on 1 January. The role oil_industry is refused without the sub-sector, and the higher duties without the role. Not modelled: the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector. The operatori di vendita of the sector (levels OL4 and OL6) take the sickness of the sales protocol, which the oil rules do not replace, and the notice of the oil table; the 6.5% for their cash handling is not loaded."
       },
       {
         "kind": "info",
-        "text": "SUGAR (sub-sector saccarifero, with the role sugar_industry for the steps, the award and the higher duties): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. Not modelled: the quattordicesima at 226 hours (the engine pays one month of 174 hours), the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers."
+        "text": "SUGAR (sub-sector saccarifero, with the role sugar_industry for the higher duties; each is refused without the other): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. The quattordicesima is 226 hours of normal pay (minimo, merit, steps and contingenza), the fixed premium and the IAR one month; the top-up of an absence an insurer pays counts it as one month. Not modelled: the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers."
       }
     ]
   },
@@ -526,7 +526,8 @@
         },
         "minimum_fixed_term_months": 9,
         "fixed_term_months_in_year": true,
-        "opt_in_from": "2029-06-01"
+        "opt_in_from": "2029-06-01",
+        "alternative_short_terms": true
       },
       {
         "code": "cassa_maternita",
@@ -5513,11 +5514,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 1 parametro 217 minimi dal 01/01/25: 2519,00"
+                "quote": "livello 1 parametro 217 minimi dal 01/01/25: 2519,00 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -5542,11 +5543,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 1 parametro 217 minimi dal 01/01/26: 2613,35"
+                "quote": "livello 1 parametro 217 minimi dal 01/01/26: 2613,35 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -5571,11 +5572,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 1 parametro 217 minimi dal 01/01/27: 2674,68"
+                "quote": "livello 1 parametro 217 minimi dal 01/01/27: 2674,68 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -5956,11 +5957,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 2 parametro 202 minimi dal 01/01/25: 2345,50"
+                "quote": "livello 2 parametro 202 minimi dal 01/01/25: 2345,50 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -5985,11 +5986,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 2 parametro 202 minimi dal 01/01/26: 2433,33"
+                "quote": "livello 2 parametro 202 minimi dal 01/01/26: 2433,33 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6014,11 +6015,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 2 parametro 202 minimi dal 01/01/27: 2490,42"
+                "quote": "livello 2 parametro 202 minimi dal 01/01/27: 2490,42 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6399,11 +6400,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 3 parametro 182 minimi dal 01/01/25: 2112,56"
+                "quote": "livello 3 parametro 182 minimi dal 01/01/25: 2112,56 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6428,11 +6429,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 3 parametro 182 minimi dal 01/01/26: 2191,69"
+                "quote": "livello 3 parametro 182 minimi dal 01/01/26: 2191,69 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6457,11 +6458,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 3 parametro 182 minimi dal 01/01/27: 2243,12"
+                "quote": "livello 3 parametro 182 minimi dal 01/01/27: 2243,12 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6800,11 +6801,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 4 parametro 161 minimi dal 01/01/25: 1865,84"
+                "quote": "livello 4 parametro 161 minimi dal 01/01/25: 1865,84 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6829,11 +6830,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 4 parametro 161 minimi dal 01/01/26: 1935,84"
+                "quote": "livello 4 parametro 161 minimi dal 01/01/26: 1935,84 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -6858,11 +6859,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 4 parametro 161 minimi dal 01/01/27: 1981,34"
+                "quote": "livello 4 parametro 161 minimi dal 01/01/27: 1981,34 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7201,11 +7202,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 5 parametro 147 minimi dal 01/01/25: 1706,45"
+                "quote": "livello 5 parametro 147 minimi dal 01/01/25: 1706,45 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7230,11 +7231,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 5 parametro 147 minimi dal 01/01/26: 1770,36"
+                "quote": "livello 5 parametro 147 minimi dal 01/01/26: 1770,36 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7259,11 +7260,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 5 parametro 147 minimi dal 01/01/27: 1811,90"
+                "quote": "livello 5 parametro 147 minimi dal 01/01/27: 1811,90 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7602,11 +7603,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 6 parametro 136 minimi dal 01/01/25: 1576,31"
+                "quote": "livello 6 parametro 136 minimi dal 01/01/25: 1576,31 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7631,11 +7632,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 6 parametro 136 minimi dal 01/01/26: 1635,44"
+                "quote": "livello 6 parametro 136 minimi dal 01/01/26: 1635,44 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -7660,11 +7661,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 6 parametro 136 minimi dal 01/01/27: 1673,87"
+                "quote": "livello 6 parametro 136 minimi dal 01/01/27: 1673,87 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8003,11 +8004,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 7 parametro 124 minimi dal 01/01/25: 1438,81"
+                "quote": "livello 7 parametro 124 minimi dal 01/01/25: 1438,81 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8032,11 +8033,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 7 parametro 124 minimi dal 01/01/26: 1492,72"
+                "quote": "livello 7 parametro 124 minimi dal 01/01/26: 1492,72 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8061,11 +8062,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 7 parametro 124 minimi dal 01/01/27: 1527,76"
+                "quote": "livello 7 parametro 124 minimi dal 01/01/27: 1527,76 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8404,11 +8405,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 8 parametro 117 minimi dal 01/01/25: 1358,23"
+                "quote": "livello 8 parametro 117 minimi dal 01/01/25: 1358,23 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8433,11 +8434,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 8 parametro 117 minimi dal 01/01/26: 1409,10"
+                "quote": "livello 8 parametro 117 minimi dal 01/01/26: 1409,10 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8462,11 +8463,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 8 parametro 117 minimi dal 01/01/27: 1442,16"
+                "quote": "livello 8 parametro 117 minimi dal 01/01/27: 1442,16 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent (EUR 33.07 by this sum, 33.06 and 1442.16 as printed).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8805,11 +8806,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 9 parametro 110 minimi dal 01/01/25: 1276,84"
+                "quote": "livello 9 parametro 110 minimi dal 01/01/25: 1276,84 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8834,11 +8835,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 9 parametro 110 minimi dal 01/01/26: 1324,67"
+                "quote": "livello 9 parametro 110 minimi dal 01/01/26: 1324,67 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -8863,11 +8864,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 9 parametro 110 minimi dal 01/01/27: 1355,76"
+                "quote": "livello 9 parametro 110 minimi dal 01/01/27: 1355,76 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9206,11 +9207,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 10 parametro 100 minimi dal 01/01/25: 1159,99"
+                "quote": "livello 10 parametro 100 minimi dal 01/01/25: 1159,99 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2025-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9235,11 +9236,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 10 parametro 100 minimi dal 01/01/26: 1203,47"
+                "quote": "livello 10 parametro 100 minimi dal 01/01/26: 1203,47 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2026-01-01 is EUR 60 on parameter 137 in the general table (p. 116) and the same EUR 60 on parameter 138 here (p. 277), so 60 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9264,11 +9265,11 @@
                   "published_on": "2024-03-01",
                   "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
                 },
-                "page": "453",
+                "page": "116, 277, 453",
                 "section": "Allegato 52, accordo 16 maggio 2024 industria olearia e margariniera, all. 1",
-                "quote": "livello 10 parametro 100 minimi dal 01/01/27: 1231,73"
+                "quote": "livello 10 parametro 100 minimi dal 01/01/27: 1231,73 [Punto 17, p. 277] è ottenuto desumendolo dall’aumento e dalle tranche di erogazione stabiliti nel CCNL Alimentare, calcolando gli aumenti sul parametro 138"
               },
-              "transformation": "Scanned table, read on the image.",
+              "transformation": "Scanned table, whose digits are confirmed by the readable text: the increase of 2027-01-01 is EUR 39 on parameter 137 in the general table (p. 116) and the same EUR 39 on parameter 138 here (p. 277), so 39 x parameter / 138 added to the minimo before, to the cent.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -10002,7 +10003,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "dfc8231bab1d980d0f2ecc59e835274017ffc0a0d967719819d91725d1f66a4a",
+    "source_hash": "241128f7764361737dac0a8a304d2a75a7270c76a7023443bf63760c146459b7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -28730,7 +28731,39 @@
               "verification_status": "unverified"
             }
           }
-        }
+        },
+        "fourteenth_hours": {
+          "hours": "226",
+          "month_hours": "174",
+          "allowances": [
+            "CONTINGENZA"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "212, 215",
+              "section": "Industria saccarifera, punti 1, 2 e 16; Protocollo aggiuntivo n. 2",
+              "quote": "A tutti i lavoratori verrà riconosciuta una gratifica speciale nella misura di 226 ore di retribuzione normale. [Punto 1] Per retribuzione normale si intende l’importo risultante dalla somma dei seguenti elementi: a) retribuzione di fatto come sopra definita; b) quote consolidate dell’indennità di contingenza. [Punto 2] Per la determinazione della quota oraria della retribuzione normale si divide la retribuzione normale mensile per 174."
+            },
+            "transformation": "The normal pay (minimo, merit increases, seniority steps and contingenza) times 226/174. The fixed monthly production premium is kept 'nel limite mensile di 174 ore' by the second additional protocol, and the IAR, which is no part of the normal pay, stays one month. DECLARED READING: every individual element the caller states counts as a merit increase, hence on 226 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "section_role": "sugar_industry"
       },
       "olio_margarina": {
         "notice": {
@@ -29314,7 +29347,117 @@
             "MANCATA_CONTRATTAZIONE",
             "IND_FUNZIONE_QUADRO"
           ]
-        }
+        },
+        "additional_months_by_headcount": [
+          {
+            "up_to": 10,
+            "months": {
+              "periods": [
+                {
+                  "valid_from": "2023-12-01",
+                  "valid_until": null,
+                  "value": "13.35",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-industria-alimentare-2024-03-01",
+                        "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                        "kind": "associazione",
+                        "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                        "published_on": "2024-03-01",
+                        "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                      },
+                      "page": "281",
+                      "section": "Industria olearia e margariniera, punto 19 (Art. 54)",
+                      "quote": "Le aziende aventi fino a 10 dipendenti erogheranno un importo corrispondente al 35% della 14a mensilità."
+                    },
+                    "transformation": "12 months, the tredicesima and 35% of the quattordicesima: 13.35. The clause counts the permanent staff on 1 January; the run reads the headcount of the employer and says so.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T14:00:00Z",
+                      "effective_from": "2023-12-01",
+                      "verification_status": "unverified"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "up_to": 40,
+            "months": {
+              "periods": [
+                {
+                  "valid_from": "2023-12-01",
+                  "valid_until": null,
+                  "value": "13.5",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-industria-alimentare-2024-03-01",
+                        "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                        "kind": "associazione",
+                        "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                        "published_on": "2024-03-01",
+                        "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                      },
+                      "page": "281",
+                      "section": "Industria olearia e margariniera, punto 19 (Art. 54)",
+                      "quote": "Le aziende con da 11 a 40 dipendenti erogheranno un importo pari al 50% della 14a mensilità con decorrenza dal 1° gennaio 2017."
+                    },
+                    "transformation": "12 months, the tredicesima and 50% of the quattordicesima: 13.5. The clause counts the permanent staff on 1 January; the run reads the headcount of the employer and says so.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T14:00:00Z",
+                      "effective_from": "2023-12-01",
+                      "verification_status": "unverified"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "months": {
+              "periods": [
+                {
+                  "valid_from": "2023-12-01",
+                  "valid_until": null,
+                  "value": "14",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-industria-alimentare-2024-03-01",
+                        "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                        "kind": "associazione",
+                        "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                        "published_on": "2024-03-01",
+                        "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                      },
+                      "page": "281",
+                      "section": "Industria olearia e margariniera, punto 19 (Art. 54)",
+                      "quote": "Le aziende con più di 40 dipendenti erogheranno un importo pari al 100% della 14a mensilità con decorrenza dal 1° gennaio 2017."
+                    },
+                    "transformation": "12 months, the tredicesima and the whole quattordicesima. The clause counts the permanent staff on 1 January; the run reads the headcount of the employer and says so.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T14:00:00Z",
+                      "effective_from": "2023-12-01",
+                      "verification_status": "unverified"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "section_role": "oil_industry"
       }
     },
     "higher_duties": {
@@ -29357,7 +29500,7 @@
           "section": "Art. 27; Art. 31; Art. 51 lett. D; Art. 51 bis",
           "quote": "dovrà essere corrisposto un compenso di importo pari alla differenza fra la retribuzione di fatto percepita e quella minima del predetto livello superiore. [Art. 31] la retribuzione mensile di fatto (e cioè minimo tabellare, ex indennità di contingenza, eventuali scatti di anzianità, eventuale superminimo, eventuale aumento individuale) [Art. 51 lett. D] incide esclusivamente su tredicesima, quattordicesima e T.F.R. [Art. 51 bis] Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali"
         },
-        "transformation": "Art. 27 is the general rule. The sugar and oil sections have their own rules, selected by the declared role sugar_industry or oil_industry. A replacement of a worker who keeps the post is paid from day 21; an assignment that does not say so is an ordinary one, paid from day one. The higher minimum is the tabular minimum, the contingency allowance and the EDR (Art. 51 A). A month and a half is one calendar month plus fifteen days; the run gives notice when the time at one level reaches the threshold, and the caller records the promotion. DECLARED READING: the IAR and the element of Art. 51 bis are left out of the actual pay compared, since the higher minimum does not hold them either, Art. 31 defines the retribuzione di fatto without them and Arts. 51 and 51 bis keep them off every other institute; counting them on one side alone would take the worker's own IAR off the compensation.",
+        "transformation": "Art. 27 is the general rule. The sugar and oil sections have their own rules, selected by the declared role sugar_industry or oil_industry. A replacement of a worker who keeps the post is paid from day 21; an assignment that does not say so is an ordinary one, paid from day one. The higher minimum is the tabular minimum, the contingency allowance and the EDR (Art. 51 A). A month and a half is one calendar month plus fifteen days; the run gives notice when the time at one level reaches the threshold, and the caller records the promotion. DECLARED READING: the IAR and the element of Art. 51 bis are left out of the actual pay compared, since the higher minimum does not hold them either, Art. 31 defines the retribuzione di fatto without them and Arts. 51 and 51 bis keep them off every other institute; counting them on one side alone would take the worker's own IAR off the compensation. Art. 2103 c. 7 of the civil code (as replaced by D.Lgs. 81/2015 art. 3) gives the same result: on higher duties 'il lavoratore ha diritto al trattamento corrispondente all'attività svolta', and the lower amount would leave the worker below a colleague of the higher level.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

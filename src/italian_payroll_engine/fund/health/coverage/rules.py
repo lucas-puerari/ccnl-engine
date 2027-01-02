@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.fund.health.models import ContractualFund
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["covers_worker", "excluded"]
+__all__ = ["covers_worker", "excluded", "owes_element_alone"]
 
 
 def covers_worker(
@@ -35,6 +35,27 @@ def covers_worker(
     if fund.levels is not None and level_code not in fund.levels:
         return False
     return not excluded(fund, request, day)
+
+
+def owes_element_alone(
+    fund: ContractualFund,
+    request: PeriodCalculationRequest,
+    category: WorkerCategory | None,
+    level_code: str,
+    day: date,
+) -> bool:
+    """Return whether the worker has the element of ``fund`` but not the fund.
+
+    Returns:
+        True for a fixed term only too short for a fund whose element is owed to
+        every worker (``alternative_short_terms``), unless the employer pays it.
+    """
+    if not fund.alternative_short_terms or not _too_short(fund, request, day):
+        return False
+    if fund.code in (request.employer.contractual_funds or ()):
+        return False
+    any_term = fund.model_copy(update={"minimum_fixed_term_months": None})
+    return covers_worker(any_term, request, category, level_code, day)
 
 
 def excluded(

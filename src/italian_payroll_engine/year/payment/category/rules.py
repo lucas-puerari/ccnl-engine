@@ -47,7 +47,8 @@ def year_ccnl(ccnl: CCNL, plan: CompetenceYearPlan) -> CCNL:
     employer, _ = employer_with_level_material(
         plan.employer, plan.employment.level_code, ccnl
     )
-    return _category_months(subsector_months(ccnl, employer.subsector), plan)
+    own = subsector_months(ccnl, employer.subsector, employer.headcount.value)
+    return _category_months(own, plan)
 
 
 def _category(ccnl: CCNL, employment: Employment) -> WorkerCategory | None:

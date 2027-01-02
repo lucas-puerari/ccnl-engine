@@ -182,7 +182,9 @@ def _ccnl(apprentice_amount: object = None) -> Any:  # noqa: ANN401
         excluded_from_extra_months=(ExtraMonthKind.FOURTEENTH,),
     )
     return SimpleNamespace(
-        parameters=SimpleNamespace(seniority_increments=increments),
+        parameters=SimpleNamespace(
+            seniority_increments=increments, fourteenth_hours="longer"
+        ),
         meta=SimpleNamespace(ccnl_id="x"),
     )
 
@@ -371,6 +373,7 @@ def test_the_chain_passes_the_worker_to_the_seniority_rule(
     assert chain.base == Decimal("2000.00")
     assert [a.code for a, _ in chain.allowances] == ["GATED"]
     assert chain.seniority_excluded_from == frozenset({14})
+    assert vars(chain)["fourteenth_hours"] == "longer"
     assert chain.limitations == ()
 
 

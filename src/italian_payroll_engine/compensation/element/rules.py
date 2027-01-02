@@ -236,4 +236,5 @@ def _level_chain(
         seniority_excluded_from=frozenset(
             _EXTRA_MONTH_THRESHOLD[kind.value] for kind in excluded
         ),
+        fourteenth_hours=ccnl.parameters.fourteenth_hours,
     )

@@ -131,15 +131,21 @@ def test_an_unknown_level_and_an_apprentice() -> None:
 
 
 @pytest.mark.parametrize(
-    ("role", "gap"), [("oil_industry", "0"), ("sugar_industry", "3.09")]
+    ("role", "subsector", "levels", "gap"),
+    [
+        ("oil_industry", "olio_margarina", ("OL8", "OL7"), "0"),
+        ("sugar_industry", "saccarifero", ("6", "5"), "3.09"),
+    ],
 )
 def test_cash_above_the_higher_minimum_leaves_only_the_section_premium(
-    role: str, gap: str
+    role: str, subsector: str, levels: tuple[str, str], gap: str
 ) -> None:
     """Excess actual pay cannot absorb a separate fixed production premium."""
     request = _request(
-        HigherDuties("5", date(2026, 3, 1), replaces_absent=False),
+        HigherDuties(levels[1], date(2026, 3, 1), replaces_absent=False),
         ccnl_id="alimentari-federalimentare",
+        level_code=levels[0],
+        employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
         roles=frozenset({role}),
         individual_elements=(IndividualElement("duty_cash", Decimal(1000)),),
     )

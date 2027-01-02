@@ -110,6 +110,8 @@ def test_the_difference_from_3a_to_level_2(premium: bool) -> None:
     The EDR is the same at both levels.  The element of Art. 51 bis (31.76),
     paid without a company agreement, has "riflesso alcuno sugli istituti
     contrattuali" (p. 119) and lowers the difference no more than the IAR.
+    Art. 2103 c. 7 of the civil code: "il trattamento corrispondente
+    all'attività svolta", so no less than a colleague of level 2.
     """
     result = commercio_run(
         ccnl_id="alimentari-federalimentare",

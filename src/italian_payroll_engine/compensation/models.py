@@ -27,6 +27,7 @@ from italian_payroll_engine.compensation.entry.models import (
 from italian_payroll_engine.compensation.entry.profile.rules import ProfileGrade
 from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
 from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
+from italian_payroll_engine.compensation.fourteenth.models import FourteenthHours
 from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
@@ -97,6 +98,7 @@ class CCNLParameters(BaseModel):
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
     pay days; ``fourteenth_accrual``: its twelve months, a run of another month refused;
+    ``fourteenth_hours``: one of more hours than a month (Alimentari, sugar: 226);
     ``additional_months_by_category``: the payments of a category;
     ``hourly_divisor_by_category``: its divisor (Grafica Parte terza art. 3: 170);
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
@@ -181,6 +183,7 @@ class CCNLParameters(BaseModel):
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
     fourteenth_accrual: AccrualYear | None = None
+    fourteenth_hours: FourteenthHours | None = None
     assistance_contribution: AssistanceContribution | None = None
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     contractual_fund_contribution: ContractualFundContribution | None = None

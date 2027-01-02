@@ -13,9 +13,10 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.agreement.metadata.models import CCNLMeta
 
-__all__ = ["check_subsector"]
+__all__ = ["check_section_role", "check_subsector", "own_levels_text"]
 
 
 def check_subsector(
@@ -44,3 +45,57 @@ def check_subsector(
     raise InvalidInputError(
         msg, field="EmployerProfile.subsector", feature="employer_facts"
     )
+
+
+def own_levels_text(ccnl: CCNL, subsector: str | None) -> str:
+    """Name the levels that exist only in ``subsector``, to end a message.
+
+    Returns:
+        ``", whose levels are ['OL1', ...]"``, empty for a sub-sector without
+        levels of its own.
+    """
+    own = [level.code for level in ccnl.levels if subsector in level.subsectors]
+    return f", whose levels are {own}" if own else ""
+
+
+def check_section_role(
+    ccnl: CCNL,
+    subsector: str | None,
+    roles: frozenset[str] | None,
+    *,
+    higher_duties: bool,
+) -> None:
+    """Refuse a role of a sub-sector and an employer that does not go with it.
+
+    Without the sub-sector the run would pay the general scale to a worker of
+    the section; without the role, the higher duties of the general clause.
+
+    Args:
+        ccnl: The CCNL of the run.
+        subsector: ``EmployerProfile.subsector``.
+        roles: ``Employment.roles``.
+        higher_duties: Whether the run has higher duties to price.
+
+    Raises:
+        InvalidInputError: When one of the two is stated without the other.
+    """
+    work = ccnl.work_rules
+    sections = {} if work is None else work.subsector_rules
+    for code, rules in sections.items():
+        role = rules.section_role
+        if role is None:
+            continue
+        held = role in (roles or ())
+        if held and subsector != code:
+            msg = f"the role {role!r} of {ccnl.meta.ccnl_id} is of the sub-sector "
+            msg += f"{code!r}{own_levels_text(ccnl, code)}: state "
+            msg += f"EmployerProfile.subsector {code!r}, not {subsector!r}"
+            raise InvalidInputError(
+                msg, field="EmployerProfile.subsector", feature="employer_facts"
+            )
+        if higher_duties and not held and subsector == code:
+            msg = f"the higher duties of the sub-sector {code!r} have a clause of "
+            msg += f"their own: state the role {role!r} in Employment.roles"
+            raise InvalidInputError(
+                msg, field="Employment.roles", feature="higher_duties"
+            )

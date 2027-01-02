@@ -21,6 +21,10 @@ from italian_payroll_engine.compensation.accrual_rule.models import (
 )
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.entry.models import EntryPay
+from italian_payroll_engine.compensation.fourteenth.models import (
+    FourteenthHours,
+    HeadcountMonths,
+)
 from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
@@ -82,6 +86,14 @@ class SubsectorRules(BaseModel):
         additional_months: The monthly payments of the sub-sector, in place
             of the CCNL's (Chimica, Lubrificanti e GPL art. 52: a
             quattordicesima at the end of June).
+        additional_months_by_headcount: The same by the employees of the
+            employer, from the smallest size (Alimentari, oil and margarine point
+            19: 35% and 50% of a quattordicesima up to 10 and 40); empty for
+            every size.
+        fourteenth_hours: The quattordicesima of more hours than a month
+            (Alimentari, sugar point 16: 226 hours).
+        section_role: The role (``Employment.roles``) that names the sub-sector
+            too (Alimentari: ``oil_industry``): refused without it.
         accrual_rule: When a fraction of a month is a rateo of its extra months,
             in place of the CCNL's (Chimica, Lubrificanti e GPL art. 17: "pari o
             superiori a 15 giorni").
@@ -159,6 +171,9 @@ class SubsectorRules(BaseModel):
     notice: NoticeRules | None = None
     probation_exit: ProbationExitPay | None = None
     additional_months: TimeSeries | None = None
+    additional_months_by_headcount: tuple[HeadcountMonths, ...] = ()
+    fourteenth_hours: FourteenthHours | None = None
+    section_role: str | None = None
     accrual_rule: ExtraMonthAccrualRule | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
