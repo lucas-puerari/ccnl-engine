@@ -2319,9 +2319,12 @@
       "calculation": "position_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_positions_text.py::test_ata_selected_positions[ASSISTENTE-ata_position_second-166.67]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[COLLABORATORE_SCOLASTICO-ATA_POSITION_COLLABORATOR-46.15-58.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[ASSISTENTE-ATA_POSITION_FIRST-92.31-108.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_legacy_positions_text.py::test_legacy_position_and_may_switch[ASSISTENTE-ATA_POSITION_SECOND-138.46-166.67]"
       ],
-      "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month."
+      "remediation": "Table E1.9 p. 259: \"2.000\", \"1.300\", \"800\", \"700\" yearly; the assigned roles receive one twelfth each month. Until 30 April 2024 only an awarded Area A/B position is modeled: Sequenza 25 July 2008 art. 2 pays 600/1,200/1,800 in thirteen months, second instead of first. The E1.9 twelve-month division after the switch is a declared reading. No historical operator predecessor award or individualized protection is inferred; state any employer-awarded personal difference separately."
     },
     {
       "id": "position_allowance_ata_personal_protection",

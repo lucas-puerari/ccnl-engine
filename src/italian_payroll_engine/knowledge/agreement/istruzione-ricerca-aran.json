@@ -8497,6 +8497,45 @@
             },
             "transformation": "Annual EUR 700 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
           }
+        },
+        {
+          "code": "ATA_POSITION_COLLABORATOR_LEGACY",
+          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": "46.15384615384615384615384615"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "ata_position_collaborator",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "sequenza-ata-2008-07-25",
+                "title": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
+                "kind": "associazione",
+                "url": "https://www.snals.it/notizie/25-07-2008-n-sequenze-contrattuali",
+                "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
+                "published_on": "2008-07-25"
+              },
+              "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
+              "quote": "da corrispondere in tredici mensilità"
+            },
+            "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
+          }
         }
       ],
       "provenance": {
@@ -9791,6 +9830,48 @@
           }
         },
         {
+          "code": "ATA_POSITION_FIRST_LEGACY",
+          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": "92.30769230769230769230769231"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "ata_position_first",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "sequenza-ata-2008-07-25",
+                "title": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
+                "kind": "associazione",
+                "url": "https://www.snals.it/notizie/25-07-2008-n-sequenze-contrattuali",
+                "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
+                "published_on": "2008-07-25"
+              },
+              "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
+              "quote": "da corrispondere in tredici mensilità"
+            },
+            "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
+          },
+          "excluded_roles": [
+            "ata_position_second"
+          ]
+        },
+        {
           "code": "ATA_POSITION_SECOND",
           "description": "ATA selected economic position, Table E1.9",
           "monthly": {
@@ -9828,6 +9909,45 @@
               "quote": "Assistenti (2° posizione economica) 2.000"
             },
             "transformation": "Annual EUR 2000 divided by 12 regular months; only the assigned role receives the position. Art. 79 c. 4 also revalues positions already held."
+          }
+        },
+        {
+          "code": "ATA_POSITION_SECOND_LEGACY",
+          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-05-01",
+                "value": "138.4615384615384615384615385"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "value": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "role": "ata_position_second",
+          "uncommon_role": true,
+          "permanent_only": true,
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "sequenza-ata-2008-07-25",
+                "title": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
+                "kind": "associazione",
+                "url": "https://www.snals.it/notizie/25-07-2008-n-sequenze-contrattuali",
+                "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
+                "published_on": "2008-07-25"
+              },
+              "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
+              "quote": "da corrispondere in tredici mensilità"
+            },
+            "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
           }
         }
       ],
@@ -13953,7 +14073,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "ba1c450131083d671c868f6774cc35d6de1501d4191d1f995b18fb949a1f34a6",
+    "source_hash": "388b6748fe03ffea75842cdae14bed6555e186dad146e0685c8166f79a7e2444",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

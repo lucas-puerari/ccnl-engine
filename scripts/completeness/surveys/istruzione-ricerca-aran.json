@@ -42,6 +42,12 @@
       "sha256": "2a11bf241c0f35d6b4e0190164d1c33e104ca1be3652f224fa5120f4d834c4d1",
       "version": "INPS messaggio n. 3224 del 30 agosto 2018",
       "signed_on": "2018-08-30"
+    },
+    {
+      "url": "https://www.snals.it/notizie/25-07-2008-n-sequenze-contrattuali",
+      "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
+      "version": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
+      "signed_on": "2008-07-25"
     }
   ],
   "institutes": [
@@ -2166,6 +2172,17 @@
       "quote": "non concorre alla determinazione della prestazione, né ai fini del TFS (Indennità di buonuscita e Indennità premio di servizio) né ai fini del TFR",
       "requirement_ids": [
         "termination_tfr_separate_perequativo"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "ata_legacy_award",
+      "clause": "Art. 2 cc. 2-4",
+      "text": 7,
+      "page": null,
+      "quote": "da corrispondere in tredici mensilità",
+      "requirement_ids": [
+        "position_allowance_ata_annual"
       ]
     }
   ],
