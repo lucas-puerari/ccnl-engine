@@ -79,9 +79,7 @@ class PaidPeriodProportion(BaseModel):
             return ordinary.model_copy(update={"full_pay_days": paid, "steps": ()})
 
         full = ceil(ordinary.full_pay_days * scale / self.reference_days)
-        if self.initial_full_pay_floor and (
-            self.full_pay_floor_from is None or started_on >= self.full_pay_floor_from
-        ):
+        if self._has_full_pay_floor(started_on):
             full = max(full, (cutoff - started_on).days)
         full = min(paid, full)
         steps = []
@@ -99,4 +97,9 @@ class PaidPeriodProportion(BaseModel):
             steps.append(step.model_copy(update={"day_from": first, "day_until": stop}))
         return ordinary.model_copy(
             update={"full_pay_days": full, "steps": tuple(steps)}
+        )
+
+    def _has_full_pay_floor(self, started_on: date) -> bool:
+        return self.initial_full_pay_floor and (
+            self.full_pay_floor_from is None or started_on >= self.full_pay_floor_from
         )
