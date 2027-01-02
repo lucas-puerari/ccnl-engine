@@ -127,6 +127,10 @@
       "text_evidence": "CCNL of 8 October 2020, art. 73 p. 99: the list of what enters does not name it."
     },
     {
+      "limit": "One cent of INAIL is not the one worked out by hand: 3884.70 x 5 per mille = 19.42, the engine has 19.43 because it takes the INPS base rounded to whole euros, 3885. Employer contributions and employer cost carry the cent.",
+      "text_evidence": "Law 153/1969 art. 12 gives INAIL and INPS the same taxable pay; no source read says that the INAIL base is rounded to the euro in each month."
+    },
+    {
       "limit": "The amounts are those of a worker with no role that carries an allowance. The inputs of a packet cannot state the roles, so the engine keeps its warning that they are missing.",
       "text_evidence": "CCNL of 8 October 2020, arts. 61-64, pp. 90-95: allowances by service, shift, function and qualification; art. 63 p. 93 adds 516.45 a year to some health qualifications of position C and 428.66 to a nurse in D."
     },
