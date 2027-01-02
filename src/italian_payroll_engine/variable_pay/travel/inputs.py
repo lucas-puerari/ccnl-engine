@@ -22,13 +22,12 @@ from italian_payroll_engine.variable_pay.travel.validators import (
     check_trips,
 )
 from italian_payroll_engine.working_time.travel.quota.models import FuelMileage
+from italian_payroll_engine.working_time.travel.relocation.models import (
+    RelocationScope,
+)
 
 if TYPE_CHECKING:
     from datetime import date
-
-    from italian_payroll_engine.working_time.travel.relocation.models import (
-        RelocationScope,
-    )
 
 __all__ = ["DocumentedRefund", "TravelAllowanceEvent"]
 
