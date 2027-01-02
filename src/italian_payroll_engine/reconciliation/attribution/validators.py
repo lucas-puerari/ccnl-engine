@@ -80,6 +80,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "night_holiday_shift_earning": _WORK_TIME,
     "bonus_earning": frozenset({"bonus"}),
     "family_allowance_earning": frozenset({"bonus"}),
+    "bilateral_income_support_earning": frozenset({"bonus"}),
     "commission_earning": frozenset({"absent_teammate", "bonus", "piecework"}),
     "productivity_bonus_earning": frozenset({"bonus"}),
     "contract_renewal_earning": frozenset({"bonus"}),

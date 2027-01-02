@@ -422,8 +422,10 @@ def test_the_result_carries_each_part_of_the_run(
     costs: list[object] = []
     reports: list[tuple[object, ...]] = []
 
-    def cost(_entries: object, *, occupational_tfr: bool = False) -> Decimal:
-        costs.append(occupational_tfr)
+    def cost(
+        _entries: object, *, recovered: Decimal, occupational_tfr: bool = False
+    ) -> Decimal:
+        costs.append((recovered, occupational_tfr))
         return Decimal(11)
 
     def report(*args: object) -> object:
@@ -432,6 +434,7 @@ def test_the_result_carries_each_part_of_the_run(
 
     monkeypatch.setattr(f"{_MODULE}.occupational_fund", lambda _ctx: fund)
     monkeypatch.setattr(f"{_MODULE}.employer_cost", cost)
+    monkeypatch.setattr(f"{_MODULE}.recovered_advances", lambda *_, **__: Decimal(3))
     monkeypatch.setattr(f"{_MODULE}.capability_report", report)
     monkeypatch.setattr(
         f"{_MODULE}.run_limitations",
@@ -439,7 +442,8 @@ def test_the_result_carries_each_part_of_the_run(
     )
     result = _result(ctx, events, run, recoveries, posted, (), "v1")
     sources = run_rule_sources(ctx, (), events.totals.executed_features)
-    assert costs == [occupational]
+    assert costs == [(3, occupational)]
+    assert result.recovered_advances == 3
     assert reports[0][4:] == (ctx.fiscal_year, weakest_by_capability(sources))
     assert result.payment_date == date(2027, 1, 15)
     assert result.run == ctx.request.run is not None
@@ -478,3 +482,34 @@ def test_the_result_is_checked_against_the_facts_of_the_run(
     assert facts.pdr_cap == ctx.var_pay_rules.pdr.max_amount
     assert facts.projected_taxable == 123
     assert facts.withholding_agent is True
+
+
+@pytest.mark.parametrize(
+    ("public", "exempt", "own"),
+    [
+        (False, None, False),
+        (False, False, False),
+        (False, True, True),
+        (True, None, True),
+    ],
+)
+def test_who_bears_the_family_allowance(
+    monkeypatch: pytest.MonkeyPatch, *, public: bool, exempt: bool | None, own: bool
+) -> None:
+    """A public body, or an employer out of the CUAF, pays its own treatment."""
+    ctx = _context(1, start_month=1)
+    employer = replace(ctx.request.employer, cuaf_exemption=exempt)
+    ctx = replace(ctx, request=replace(ctx.request, employer=employer))
+    events = RunEvents(*variable_events(ctx))
+    run, posted, recoveries = bare_run(events)
+    asked: list[tuple[object, ...]] = []
+
+    def recovered(*args: object, own_family_allowance: bool) -> Decimal:
+        asked.append((*args, own_family_allowance))
+        return Decimal(0)
+
+    payer = object() if public else None
+    monkeypatch.setattr(f"{_MODULE}.public_payer", lambda _ctx: payer)
+    monkeypatch.setattr(f"{_MODULE}.recovered_advances", recovered)
+    _result(ctx, events, run, recoveries, posted, (), None)
+    assert asked == [(posted.entries, ctx.resolver, ctx.policy_context, own)]
