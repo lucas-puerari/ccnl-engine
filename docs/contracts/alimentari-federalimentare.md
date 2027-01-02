@@ -100,14 +100,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare (2 clausole) | Zucchero Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Superminimo aziendale | Art. 6 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non cambia la busta paga |
 
-??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di anzianità | Zucchero norm 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Scatti di anzianità | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Scatti di anzianità | Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Scatti di anzianità | Oil Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
-    | Scatti di anzianità (2 clausole) | Zucchero Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Scatti di anzianità | Saccarifero 15 (sostituisce Art. 53) [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
+    | Scatti di anzianità | Zucchero Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
 
 ??? note "Inquadramento e apprendistato: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |

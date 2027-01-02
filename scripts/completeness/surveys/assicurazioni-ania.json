@@ -1184,7 +1184,7 @@
       "clause": "Art. 119",
       "text": 2,
       "page": 137,
-      "quote": "Il computo dell’anzianità, ai soli fini dello scatto, è effettuato con decorrenza dal 1° del mese immediatamente successivo a quello nel quale è avvenuta l’assunzione",
+      "quote": "Il computo dell’anzianità, ai soli fini dello scatto, è effettuato con decorrenza dal 1° del",
       "requirement_ids": [
         "seniority_cohort_step_date"
       ]

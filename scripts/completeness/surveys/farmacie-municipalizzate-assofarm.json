@@ -188,6 +188,17 @@
     },
     {
       "id": "seniority",
+      "variant": "january_biennia",
+      "clause": "Art. 23 cc. 2–3",
+      "text": 0,
+      "page": 22,
+      "quote": "1° gennaio 2014 e successivamente con cadenza biennale fissa",
+      "requirement_ids": [
+        "seniority_january_biennia"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "level_scatti",
       "clause": "Art. 23; Allegato E",
       "text": 0,

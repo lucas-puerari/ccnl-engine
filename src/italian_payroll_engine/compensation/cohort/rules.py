@@ -44,7 +44,12 @@ def with_hire_cohort(
     months = (
         None
         if seniority is None
-        else seniority.months_in_month(period_id.year, period_id.month)
+        else class_months(
+            seniority,
+            period_id,
+            hired_on,
+            ccnl.parameters.seniority_increments.hire_month_rounding_from,
+        )
     )
     levels = [_cohort_level(level, hired_on, months) for level in ccnl.levels]
     update: dict[str, object] = {"levels": tuple(levels)}
@@ -56,6 +61,27 @@ def with_hire_cohort(
             update={"seniority_increments": increments}
         )
     return ccnl.model_copy(update=update)
+
+
+def class_months(
+    fact: SeniorityFact,
+    period: PeriodId,
+    hired: date,
+    rounding_from: date | None,
+) -> int:
+    """Use the contractual hire month for a salary-class step only.
+
+    Ordinary completed months on the first already implement the later
+    half of the month (and a hire on the first). In the rest of the first
+    half, recognise the extra month without changing the service fact.
+
+    Returns:
+        The class clock, without counting service before the hire month.
+    """
+    if rounding_from is None or hired < rounding_from or not 1 < hired.day <= 15:
+        return fact.months_in_month(period.year, period.month)
+    months = fact.service_months_on(date(period.year, period.month, 1))
+    return 0 if months is None else months + 1
 
 
 def _with_in_service_cohort(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL:

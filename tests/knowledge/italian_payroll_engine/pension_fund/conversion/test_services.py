@@ -5,15 +5,14 @@ the employer pays the fund "l'importo mensile corrispondente all'aumento
 periodico [...] maggiorato del 10% e riproporzionato su 12 mensilità",
 Q 50,27 EUR (39.17 x 1.10 x 14 / 12 = 50.268 -> 50.27), outside the TFR.
 
-Q in March 2026, seniority since 1 March 2022: 48 months, one increment of
-36 months.  Without the option the pay holds 39.17 of increment and the
-employer pays 42.24 + 22 + 5 = 69.24; with it the pay holds none and the
-employer pays 69.24 + 50.27 = 119.51.  The worker pays 27.01 either way.
+Q in March 2026, service since 1 March 2022: the January 2024 award is
+22/36 of a step; the next boundary is January 2027. Cash: 23.94 (22/36
+of 39.17). Conversion: 30.72 (22/36 of 50.27). Employer: 42.24 + 22 + 5
+= 69.24, or 99.96 with conversion; employee: 27.01 either way.
 
-A worker in service since 1 March 2019 who asked on 1 March 2024 (c. 6):
-60 months, one increment, stays in the pay frozen; in March 2026, 84
-months, the second increment goes to the fund: 39.17 in the pay instead
-of 78.34, 119.51 employer.
+A worker hired in March 2019 who elected in March 2022 (c. 6) keeps the
+22/36 awarded in January 2021. The full January 2024 step goes to the
+fund, so in March 2026 the employer pays 119.51 instead of 69.24.
 """
 
 from __future__ import annotations
@@ -80,17 +79,17 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
 
 
 def test_increment_paid_to_the_fund_instead_of_the_pay() -> None:
-    """119.51 employer instead of 69.24; the gross loses the 39.17."""
+    """99.96 employer instead of 69.24; the gross loses 23.94."""
     kept, converted = _march(converted=False), _march(converted=True)
     assert _entry(kept, "pension_fund_employer") == Decimal("69.24")
-    assert _entry(converted, "pension_fund_employer") == Decimal("119.51")
+    assert _entry(converted, "pension_fund_employer") == Decimal("99.96")
     assert _entry(converted, "pension_fund_employee") == Decimal("27.01")
-    assert kept.period_gross - converted.period_gross == Decimal("39.17")
+    assert kept.period_gross - converted.period_gross == Decimal("23.94")
 
 
 def test_in_service_keeps_the_increments_already_matured() -> None:
-    """C. 6: one increment frozen in the pay, the second to the fund."""
-    since, asked = date(2019, 3, 1), date(2024, 3, 1)
+    """C. 6: the fractional award stays in the pay; the full one goes to the fund."""
+    since, asked = date(2019, 3, 1), date(2022, 3, 1)
     kept = _march(converted=False, since=since)
     converted = _march(converted=True, since=since, asked_on=asked)
     assert _entry(kept, "pension_fund_employer") == Decimal("69.24")

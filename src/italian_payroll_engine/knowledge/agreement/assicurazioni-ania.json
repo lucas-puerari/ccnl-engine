@@ -331,7 +331,8 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "hire_month_rounding_from": "1980-06-15"
     },
     "solidarity_fund": {
       "code": "FONDO_SOLIDARIETA_ASSICURATIVO",
@@ -19514,7 +19515,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "source_hash": "4ec3206ff2391355160bfbbf405845bfa93d13631dfdb654c6190ace2113889a",
+    "source_hash": "584980e5888932b5c6ae0622c1f3747654f4b9fedcbddbb54372273028e9af5d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

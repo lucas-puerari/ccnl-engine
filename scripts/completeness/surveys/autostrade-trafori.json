@@ -567,6 +567,17 @@
     },
     {
       "id": "seniority",
+      "variant": "remaining_days",
+      "clause": "Art. 36 cc. 2–3",
+      "text": 1,
+      "page": 57,
+      "quote": "oltre il termine di compimento del biennio stesso - siano superiori a 15",
+      "requirement_ids": [
+        "seniority_remaining_days"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "tenth_year_same_level_early",
       "clause": "Art. 76 c. 5",
       "text": 1,

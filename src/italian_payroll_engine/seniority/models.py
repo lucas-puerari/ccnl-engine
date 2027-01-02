@@ -23,6 +23,7 @@ from italian_payroll_engine.seniority.definitions.models import (
     SeniorityTier,
 )
 from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.maturation.models import JanuaryCycle
 from italian_payroll_engine.seniority.validators import (
     check_cadence_change,
     check_flat_constraints,
@@ -50,7 +51,8 @@ class MaxedBonus(BaseModel):
 
 
 type StepTiming = (
-    Literal["next_month", "same_month"] | Annotated[int, Field(ge=1, le=27)]
+    Literal["next_month", "same_month", "half_month", "maturation_day"]
+    | Annotated[int, Field(ge=1, le=27)]
 )
 
 
@@ -59,6 +61,8 @@ class StepStart(BaseModel):
 
     An integer requires strictly more than that many days left in the
     maturation month; otherwise the step pays from the next month.
+    ``half_month`` pays a step from the 16th if it matures by the 15th;
+    ``maturation_day`` starts on the anniversary itself.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -147,8 +151,14 @@ class SeniorityIncrements(BaseModel):
     with the unions matures them "a decorrere dal 4° anno di assunzione").
     ``step_start`` selects the start month of a matured step, not the clock
     of other service-based benefits.
+    ``hire_month_rounding_from`` starts the salary-class step clock on the
+    first of the hiring month for days 1 to 15, or the next month for later
+    hires. Hires before the stated date retain their original clock.
     ``effective_from='next_january'`` pays steps earned through 31 December
     only from the following January, after any caller-stated step adjustment.
+    A ``january_cycle`` instead credits months at a shared boundary every
+    ``cadence_months``, paying a fractional first award. ``legacy_cycle``
+    replaces that schedule for employers in the stated legacy section.
     ``requires_step_assessment`` requires a declared assessment for paid
     steps; silence keeps the eligible step with a non-blocking notice.
     ``priced_at_maturation`` prices each increment at the amount in force in
@@ -204,7 +214,10 @@ class SeniorityIncrements(BaseModel):
     apprenticeship_credit_excluded_months: int = Field(default=0, ge=0)
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     step_start: StepStart = Field(default_factory=StepStart)
+    hire_month_rounding_from: date | None = None
     effective_from: Literal["next_january"] | None = None
+    january_cycle: JanuaryCycle | None = None
+    legacy_cycle: JanuaryCycle | None = None
     requires_step_assessment: bool = False
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
@@ -235,6 +248,11 @@ class SeniorityIncrements(BaseModel):
         if self.cadence_change is not None:
             check_cadence_change(self)
         check_former_training(self)
+        if (self.january_cycle is not None or self.legacy_cycle is not None) and (
+            self.effective_from != "next_january" or self.cadence_months % 12
+        ):
+            msg = "january_cycle needs next_january and a cadence in whole years"
+            raise ValueError(msg)
         return self
 
     @model_validator(mode="after")

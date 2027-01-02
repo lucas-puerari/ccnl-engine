@@ -882,9 +882,11 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiaip_pays_the_permits_with_the_december_pay"
+        "tests/integration/italian_payroll_engine/leave/test_permit_deadline.py::test_fiaip_pays_the_permits_with_the_december_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permit_deadline_text.py::test_unused_ex_festivita_are_paid_unless_carry_is_agreed[2026-12-None-352-0-expected1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiaip_permit_deadline_text.py::test_unused_ex_festivita_are_paid_unless_carry_is_agreed[2027-6-True-384-120-expected4]"
       ],
-      "remediation": "Rivalutare il test al prossimo rinnovo."
+      "remediation": "Art. 105 pays unused permits in December even without an employer input. Carry to June only by mutual agreement (di comune accordo). Recheck at renewal."
     },
     {
       "id": "paid_leave_six_day_rol",

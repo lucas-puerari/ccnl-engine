@@ -373,7 +373,7 @@ def maternity_pay(
             first,
             last,
             pay,
-            rates.indemnity_rate * daily,
+            rates.indemnity_rate * daily * (_ONE - withheld),
             integration,
             covered,
             end,

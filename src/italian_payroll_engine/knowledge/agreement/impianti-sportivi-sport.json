@@ -2016,8 +2016,11 @@
             "kind": "altro",
             "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
           },
-          "section": "Intero testo CCNL: la parola 'scatti' e assente; nessuna disposizione su scatti di anzianita. Art. 116 norma transitoria: superminimo personale decrescente per lavoratori ante-22/12/2015."
+          "page": "88",
+          "section": "Art. 116(b) - Normale retribuzione",
+          "quote": "superminimo non assorbibile per i dipendenti assunti ante 22/12/2015"
         },
+        "note": "The scope clause replaces prior agreements for the same workers. The 2024 text does not renew the five biennial awards in the 2015 Annex 1. It preserves a personal non-absorbable balance for staff hired before 22 December 2015; the decreasing ex-14th transitional amount is separate.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-11T00:00:00",
@@ -2168,7 +2171,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "published_at": "2026-09-11",
-    "source_hash": "bccf97602c5643ae766157c21d2bb2b861cda5fdbfa61e63a678d7a1efed4fcb",
+    "source_hash": "d48edf434eb7bfc24de504e582bb26efcffc48c28a6f341fc30763087ff9ff83",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

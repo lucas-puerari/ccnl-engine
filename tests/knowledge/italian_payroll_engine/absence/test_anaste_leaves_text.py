@@ -103,6 +103,18 @@ def test_the_maternity_reaches_the_whole_pay_for_five_months(
     assert _accruals(result)[1] == _accruals(anaste_run())[1]
 
 
+def test_the_two_april_holidays_exclude_the_thirteenth_from_inps_offset() -> None:
+    """Art. 46 cc. 15, 23: 60.08 - 41.656 - 10.414 = 8.01 per holiday.
+
+    Easter Monday and 25 April add 16.02 to the ordinary 312.42.
+    """
+    result = anaste_run(
+        MaternityLeaveEvent(date(2026, 4, 1), date(2026, 4, 30)), month=4
+    )
+    assert amounts(result, "2026-04-regular_evt0_inps") == [Decimal("1353.82")]
+    assert amounts(result, "2026-04-regular_evt0_intg") == [Decimal("328.44")]
+
+
 @pytest.mark.parametrize(
     ("before", "inps"), [(90, "507.68"), (0, "1353.82")], ids=["30", "80"]
 )

@@ -101,10 +101,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione minima garantita | Art. 165 | non ancora calcolata |
     | Retribuzione minima garantita | Art. 165 dichiarazione | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 9 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 9 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 119 | non ancora calcolata |
+    | Scatti di anzianità | Art. 119 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 144 | non ancora calcolata |
     | Scatti di anzianità | Art. 157 | non ancora calcolata |
     | Scatti di anzianità | Art. 176 | non ancora calcolata |

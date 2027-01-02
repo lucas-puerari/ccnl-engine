@@ -44,7 +44,7 @@
         "kind": "altro",
         "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
         "pages": [],
-        "published_on": "2021-01-01"
+        "published_on": "2021-12-09"
       }
     ],
     "extraction": {
@@ -74,7 +74,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Apprendistato: livelli I1 e I2 esclusi da destination_levels (engine requires at least 2 levels below minimum; I2 at order=2 cannot go 2 below). Only I3, I4, I5, I6, I6Q supported.",
+        "text": "Apprendistato: Art. 7 (PDF pp. 31–33) gives I2 a 20-month track. Both 10-month periods use I1, the only level below I2. The table has no I1 destination.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -118,7 +118,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE INPS RATES: for an employer classified in the agricoltura (see the INPS CLASSIFICATION note), the CISOA of the 'imprese agricole' of INPS circ. 1/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf, sha256 722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201) p. 3: the CISOA covers 'i lavoratori agricoli operai, impiegati, quadri e apprendisti professionalizzanti dipendenti da imprese agricole con contratto di lavoro a tempo indeterminato' (circ. 77/2017) and, from 1 January 2022, the first- and third-level apprentices; the employer pays a contribution 'pari all’1,50% dell’imponibile contributivo' on their pay too (pp. 3 and 5). The operai OTI rate of the agricoltura holds it: 'CIS operai agricoli 1,5000' within the 'Totale a carico azienda 33,9530' of allegato 1 to INPS circ. 43/2026 (https://www.fiscoetasse.com/files/21591/circolare-n43-del-07-04-2026-allegato1.pdf, sha256 39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194, p. 1). An apprentice of such an employer owes the agricultural apprentice rates, employer 13.11%: 10% of L. 296/2006 art. 1 c. 773 (INPS circ. 108/2018 p. 11; 1.5% and 3% in the first two years up to nine employees), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978) and CISOA 1.50%; worker 5.84%. The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (circ. 116/2013 p. 2; maintainer decision of 2026-12-05). An employer classified in the edilizia owes the apprentice rates of that sector, without CISOA. The cooperatives of L. 240/1984 follow another regime (circ. 1/2023 p. 3) not used by this CCNL."
+        "text": "APPRENTICE INPS RATES: for an employer classified in the agricoltura (see the INPS CLASSIFICATION note), the CISOA of the 'imprese agricole' of INPS circ. 1/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf, sha256 722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201) p. 3: the CISOA covers 'i lavoratori agricoli operai, impiegati, quadri e apprendisti professionalizzanti dipendenti da imprese agricole con contratto di lavoro a tempo indeterminato' (circ. 77/2017) and, from 1 January 2022, the first- and third-level apprentices; the employer pays a contribution 'pari all’1,50% dell’imponibile contributivo' on their pay too (pp. 3 and 5). The operai OTI rate of the agricoltura holds it: 'CIS operai agricoli 1,5000' within the 'Totale a carico azienda 33,9530' of allegato 1 to INPS circ. 43/2026 (https://www.fiscoetasse.com/files/21591/circolare-n43-del-07-04-2026-allegato1.pdf, sha256 39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194, p. 1). An apprentice of such an employer owes the agricultural apprentice rates, employer 13.11%: 10% of L. 296/2006 art. 1 c. 773 (INPS circ. 108/2018 p. 11; 1.5% and 3% in the first two years up to nine employees), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978) and CISOA 1.50%; worker 5.84%. An employer classified in the edilizia owes the apprentice rates of that sector, without CISOA. The cooperatives of L. 240/1984 follow another regime (circ. 1/2023 p. 3) not used by this CCNL."
       },
       {
         "kind": "source",
@@ -905,7 +905,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2027-01-01",
-            "value": "1618.07",
+            "value": "1617.94",
             "provenance": {
               "status": "verified",
               "location": {
@@ -919,9 +919,9 @@
                 },
                 "page": "29",
                 "section": "Allegato B, IMPIEGATI FORESTALI, Tabella delle retribuzioni in vigore dall'1.01.2026, column TOTALE NAZIONALE CONGLOBATO",
-                "quote": "4° 1.618,07"
+                "quote": "4° 1.527,57 90,37 1.618,07"
               },
-              "transformation": "The TOTALE NAZIONALE CONGLOBATO of level 4°: 1618.07.",
+              "transformation": "Allegato B (PDF p. 29) misprints the level 4 total as 1,618.07. The row gives 1,527.57 + 90.37 = 1,617.94, which Allegato C (PDF p. 30) carries forward to 2027 and the coordinated text prints for 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -932,7 +932,7 @@
                 "verified_at": "2026-11-01T20:45:43Z",
                 "review_id": "2026-11-01-ai-renewal-tables"
               },
-              "note": "The signed tables disagree on level 4 in 2026: p. 29 prints 1.618,07, p. 30 carries 1.617,94 as the pay of 1 January 2027 before the 39,54 increase that reaches 1.657,48. The 2026 table of p. 29 is used for 2026; the 2027 and 2028 totals are those printed."
+              "note": "Level 3 remains 1,520.98: 1,435.80 + 85.18 in Allegato B, carried forward in Allegato C."
             }
           },
           {
@@ -1645,8 +1645,8 @@
             "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
             "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "page": "31",
-          "section": "Art. 7, table of the periods",
+          "page": "31–33",
+          "section": "Art. 7, table of the periods and classification",
           "quote": "nel primo periodo: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale. [p. 31, tabella: 2 20 10 10 -]"
         },
         "transformation": "Only level 1 is below level 2, so both periods of 10 months are paid at level 1. The table has no third period: after 20 months the pay is that of level 2. The operai of the same CCNL are read in the same way.",
@@ -1767,11 +1767,11 @@
             "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
             "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "page": "32",
+          "page": "31–33, 69",
           "section": "Art. 7; art. 36 a",
           "quote": "nel primo periodo: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo periodo: a livello di destinazione finale. [p. 31, tabella: 6 36 12 12 12] [p. 69] appartengono alla categoria quadri quei lavoratori che, nell’ambito del predetto livello degli impiegati, svolgono funzioni di coordinamento dell’attività aziendale"
         },
-        "transformation": "A quadro is a clerk of the 6th level with an allowance (art. 36) and the table of art. 7 ends at level 6: so level 4, then level 5, as to level 6. The other reading, the quadro a level above the 6th, pays 141.39 then 259.19 more a month (March 2026).",
+        "transformation": "A quadro is a clerk of the 6th level with an allowance (art. 36) and the table of art. 7 ends at level 6: so level 4, then level 5, as to level 6. The other reading, the quadro a level above the 6th, pays 141.52 then 259.19 more a month (March 2026).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1791,7 +1791,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "76b67992313b46c662d77bd407b0e2c3b9799d5a155f9f958ad847f2601e108f",
+    "source_hash": "0863f6e650cbed901e53b2e607823761a6533a44ccfc8b540948827313f772ee",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2296,7 +2296,7 @@
             "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
             "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "page": "71",
+          "page": "72",
           "section": "Art. 39",
           "quote": "Agli effetti del computo dei vari istituti economici contrattuali, la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26 e quella oraria per 169."
         },
@@ -2398,7 +2398,7 @@
             "published_on": "2021-12-09",
             "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "page": "74-75",
+          "page": "75-76",
           "section": "Art. 44 A (malattia ed infortunio, impiegati)",
           "quote": "Nei casi di infortunio o di malattia l'impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell'arco degli ultimi 24 mesi. [...] Anni di anzianità presso l'azienda / Corresponsione stipendio mensile fino a mesi / Corresponsione mezzo stipendio mensile fino a mesi: a) inferiore a 5 anni 3 3; b) da 5 a 10 anni 5 5; c) oltre i 10 anni 6 6. Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
         },

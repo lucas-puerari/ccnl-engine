@@ -16,7 +16,11 @@ import pytest
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.cohort.models import ClassTable, SalaryClass
-from italian_payroll_engine.compensation.cohort.rules import hire_date, with_hire_cohort
+from italian_payroll_engine.compensation.cohort.rules import (
+    class_months,
+    hire_date,
+    with_hire_cohort,
+)
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -122,6 +126,46 @@ def test_ania_without_the_seniority_keeps_the_level_table() -> None:
     salary, increments = _ania(date(2010, 1, 1), None)
     assert salary == Decimal("2906.31")
     assert increments == _ANIA.parameters.seniority_increments.maximum_count
+
+
+@pytest.mark.parametrize(
+    ("hire", "ordinary", "step"),
+    [
+        (date(2022, 3, 1), 48, 48),
+        (date(2022, 3, 2), 47, 48),
+        (date(2022, 3, 15), 47, 48),
+        (date(2022, 3, 16), 47, 47),
+        (date(2022, 3, 31), 47, 47),
+        (date(1980, 6, 14), 548, 548),
+        (date(1980, 6, 15), 548, 549),
+        (date(2026, 3, 15), 0, 0),
+    ],
+)
+def test_only_the_class_clock_rounds_the_hiring_month(
+    hire: date,
+    ordinary: int,
+    step: int,
+) -> None:
+    """Hires before the grandfathering cutoff keep their ordinary anchor."""
+    fact = SeniorityFact.since(hire, SenioritySource.EMPLOYER_RECORDS)
+    march = PeriodId(2026, 3)
+    minimum = date(1980, 6, 15)
+    assert fact.months_in_month(2026, 3) == ordinary
+    assert class_months(fact, march, hire, minimum) == step
+    assert class_months(fact, march, hire, None) == ordinary
+
+
+@pytest.mark.parametrize(("day", "salary"), [(15, "3001.64"), (16, "2906.31")])
+def test_ania_prices_the_class_from_the_rounded_hiring_month(
+    day: int, salary: str
+) -> None:
+    """The two sides of the cutoff lead to different class tables in March."""
+    hire = date(2022, 3, day)
+    fact = SeniorityFact.since(hire, SenioritySource.EMPLOYER_RECORDS)
+    chosen = with_hire_cohort(_ANIA, EmploymentPeriod(hire), fact, PeriodId(2026, 3))
+    assert chosen.level_by_code("L7").base_salary.value_at(date(2026, 3, 1)) == Decimal(
+        salary
+    )
 
 
 def test_a_class_table_starts_at_zero_and_rises() -> None:
