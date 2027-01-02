@@ -12,7 +12,6 @@ import pytest
 
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from italian_payroll_engine.sickness.pay.reference.minimum.rules import NetPayReference
 from italian_payroll_engine.sickness.pay.segment.rules import (
     _gross_target,
     _grossed,
@@ -68,19 +67,6 @@ def test_only_the_counted_part_of_the_share_is_grossed_up() -> None:
     net, gross = _rules(net_basis=True), _rules(net_basis=False)
     assert _grossed(share, net, terms, half) == Decimal("151.88")
     assert _grossed(share, gross, terms, half) == Decimal("137.06")
-
-
-def test_worked_minimum_only_changes_the_gross_equivalent_of_a_net_benefit() -> None:
-    """100 ordinary gross less 12 INPS leaves 88, or 87.99 after the benefit."""
-    ref = NetPayReference(Decimal(100), Decimal(120), False)
-    terms = SicknessTerms(employee_rate=Decimal("0.10"))
-    net, gross = _rules(net_basis=True), _rules(net_basis=False)
-    # With no benefit the actual month keeps the minimum; there is no offset.
-    assert _grossed(Decimal(0), net, terms, reference=ref) == 0
-    # 97.77 minus 9.78 INPS leaves 87.99; the offset is 100 - 97.77.
-    share, half = Decimal("0.02"), Decimal("0.50")
-    assert _grossed(share, net, terms, half, reference=ref) == Decimal("2.23")
-    assert _grossed(share, gross, terms, half, reference=ref) == Decimal("0.01")
 
 
 def _paid(

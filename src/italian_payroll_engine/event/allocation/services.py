@@ -16,7 +16,6 @@ from italian_payroll_engine.absence.month.room.rules import (
     deduction_order,
 )
 from italian_payroll_engine.absence.month.room.validators import check_days_held_once
-from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.employment.context.models import EffectiveDateContext
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation.rules import processing_order
@@ -158,7 +157,6 @@ def _run_handlers(
     mixed = any(isinstance(e, (*PAID_SUSPENSIONS, SicknessEpisode)) for e in events)
     room = changed_room(events, base_ctx) if mixed else None
     deductions = {} if mixed else changed_absences(events, base_ctx, None)
-    reference = terms.net_reference
     for i, event, part in by_stretch(order, base_ctx):
         absence = isinstance(event, AbsenceEvent)
         if absence and room is not None:
@@ -174,16 +172,7 @@ def _run_handlers(
             nurse_overtime_basis=replace(
                 base_ctx.nurse_overtime_basis, before=acc.nurse_overtime_gross
             ),
-            sickness=replace(
-                terms,
-                history=acc.sickness,
-                counted=acc.counted_units,
-                net_reference=reference
-                and reference.advance(
-                    acc.inps,
-                    insured=DayCover.INSURER in acc.covers,
-                ),
-            ),
+            sickness=replace(terms, history=acc.sickness, counted=acc.counted_units),
         )
         ctx = on_its_days(ctx, event, part, room=room, index=i)
         effect = _handler_of(event)(event, ctx)

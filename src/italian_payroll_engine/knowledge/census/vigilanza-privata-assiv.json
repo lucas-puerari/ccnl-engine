@@ -1713,10 +1713,9 @@
       "calculation": "sickness daily integration",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_assiv_net_text.py::test_level_four_sickness_preserves_the_worked_net_after_the_inps_minimum"
+        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
       ],
-      "remediation": "Art. 124 targets the ordinary worked net after contributions on the statutory minimum, when it applies. INPS Circular 6/2026 section 1 exempts the employer's top-up to the insurance benefit from the minimum on the actual sickness run. Recheck both the worked comparator and the 180-day cap if the sources change.",
+      "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],

@@ -6332,7 +6332,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "484c8dd490ad3a70a2b01be98fa94f3848aa61d9b2ab55bccc29f4ffe471a3c0",
+    "source_hash": "64b2271522ba6c8557ae28d6cfa82f3ea1aac10051f96e2790590bc3f6afd487",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7588,7 +7588,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
         },
-        "note": "Art. 124 pays the 'normale retribuzione netta mensile' with the INPS indemnity included: the INPS share, free of contributions, is grossed up by the worker's INPS rate and the employer tops it up to the gross daily quota, IRPEF left out (maintainer decision of 2026-12-05 on the net basis of sickness pay, sickness_net_basis). The 180 paid days are counted on the episode and the relapses it continues, the comporto of 240 days over the calendar year: the text does not say over which period the 180 days are summed, and the count per episode pays more, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). If the statutory minimum raises contributions on the normal worked month, its net (before income tax) is the comparator instead of the flat-rate gross-up alone (net_worked_month). Do not apply that minimum to the actual insured sickness top-up (INPS Circular 6/2026, section 1)."
+        "note": "Art. 124 pays the 'normale retribuzione netta mensile' with the INPS indemnity included: the INPS share, free of contributions, is grossed up by the worker's INPS rate and the employer tops it up to the gross daily quota, IRPEF left out (maintainer decision of 2026-12-05 on the net basis of sickness pay, sickness_net_basis). The 180 paid days are counted on the episode and the relapses it continues, the comporto of 240 days over the calendar year: the text does not say over which period the 180 days are summed, and the count per episode pays more, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
       },
       "comporto_calendar_year": true,
       "tiers": [
@@ -7598,7 +7598,6 @@
         }
       ],
       "net_basis": true,
-      "net_worked_month": true,
       "single_episode_comporto_days": 300,
       "single_episode_comporto_provenance": {
         "status": "verified",

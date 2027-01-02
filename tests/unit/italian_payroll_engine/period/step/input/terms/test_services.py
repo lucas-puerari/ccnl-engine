@@ -12,14 +12,9 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import (
-    OvertimeEvent,
-    SicknessEpisode,
-    TravelAllowanceEvent,
-)
+from italian_payroll_engine.events import OvertimeEvent, TravelAllowanceEvent
 from italian_payroll_engine.inputs import (
     ContributableHours,
-    EmploymentPeriod,
     IndividualElement,
     SeniorityFact,
     SenioritySource,
@@ -33,14 +28,12 @@ from italian_payroll_engine.period.services import bundled_policies, bundled_rep
 from italian_payroll_engine.period.step.input.terms.services import (
     availability_terms,
     event_hourly_terms,
-    event_sickness_terms,
     presence_terms,
     standby_terms,
     stretch_terms,
     travel_terms,
 )
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.sickness.pay.reference.minimum.rules import NetPayReference
 from italian_payroll_engine.working_time.inputs import OvertimeKind
 
 if TYPE_CHECKING:
@@ -72,45 +65,6 @@ class _AmendedRepository(BundledKnowledgeRepository):
         """
         assert ccnl_id == self._ccnl.meta.ccnl_id
         return self._ccnl
-
-
-@pytest.mark.parametrize(
-    ("top_up", "worked_month", "expected"),
-    [
-        ("91.61", True, NetPayReference(Decimal("1510.49"), Decimal("1511.38"), True)),
-        ("91.61", False, None),
-        ("91.62", True, None),
-        ("100", True, None),
-    ],
-)
-def test_sickness_comparator_uses_the_minimum_of_the_worked_month(
-    top_up: str,
-    *,
-    worked_month: bool,
-    expected: NetPayReference | None,
-) -> None:
-    """58.13 x 26 rounds to 1,511; gross 1,510.50 already rounds there."""
-    request = PeriodCalculationRequest(
-        period_id=PeriodId(2026, 3),
-        payment_date=date(2026, 3, 27),
-        ccnl_id="vigilanza-privata-assiv",
-        level_code="4",
-        employer=EmployerProfile(headcount=Headcount(60)),
-        category=WorkerCategory.OPERAIO,
-        employment_period=EmploymentPeriod(date(2025, 1, 1)),
-        events=(SicknessEpisode("march", date(2026, 3, 2), date(2026, 3, 13)),),
-        individual_elements=(IndividualElement("superminimo", Decimal(top_up)),),
-    )
-    agreement = bundled_repository().load_ccnl(request.ccnl_id)
-    work = agreement.work_rules
-    assert work is not None
-    assert work.sickness_rules is not None
-    sick = work.sickness_rules.model_copy(update={"net_worked_month": worked_month})
-    amended = agreement.model_copy(
-        update={"work_rules": work.model_copy(update={"sickness_rules": sick})}
-    )
-    ctx = build_context(request, _AmendedRepository(amended), bundled_policies())
-    assert event_sickness_terms(ctx).net_reference == expected
 
 
 @pytest.mark.parametrize("hourly_rate", [None, Decimal("7.45")])

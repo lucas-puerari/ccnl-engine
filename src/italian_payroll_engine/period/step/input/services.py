@@ -65,7 +65,6 @@ from italian_payroll_engine.period.step.input.projection.services import (
 from italian_payroll_engine.period.step.input.terms.services import (
     availability_terms,
     event_hourly_terms,
-    event_sickness_terms,
     presence_terms,
     standby_terms,
     stretch_terms,
@@ -76,6 +75,7 @@ from italian_payroll_engine.regime.requirement.rules import worker_facts_of
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.severance.extra.rules import extra_tfr_quota
 from italian_payroll_engine.severance.provision.services import tfr_treasury_fund
+from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.termination.notice.services import notice_terms
 from italian_payroll_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from italian_payroll_engine.variable_pay.project.rules import capped_project_events
@@ -142,7 +142,7 @@ def variable_events(
         nurse_overtime_basis=NurseOvertimeBasis(ctx.nurse_overtime_rate),
         overtime_bands=CCNLOvertimeBands.of_run(ctx),
         hourly=event_hourly_terms(ctx),
-        sickness=event_sickness_terms(ctx),
+        sickness=sickness_terms(ctx),
         insured=insured_terms(ctx),
         travel_allowance=var_pay.travel_allowance,
         standby=standby_terms(ctx),

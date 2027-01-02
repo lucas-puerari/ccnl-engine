@@ -23,9 +23,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cure.models import ThermalCure
     from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.notice.models import NoticeSickness
-    from italian_payroll_engine.sickness.pay.reference.minimum.rules import (
-        NetPayReference,
-    )
     from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 
 __all__ = ["DailyQuota", "SicknessTerms"]
@@ -123,8 +120,6 @@ class SicknessTerms:
         thermal_cure: The clause on the thermal cures, if the CCNL has one.
         notice_sickness: The clause on an illness of the notice, if any.
         notice_due: Whether the employment ends by an act that opens a notice.
-        net_reference: Contributory pay before the episode, when a minimum raises
-            the ordinary month's contribution base. Used only for net targets.
     """
 
     employed: tuple[date, date] | None = None
@@ -158,4 +153,3 @@ class SicknessTerms:
     notice_sickness: NoticeSickness | None = None
     notice_due: bool = False
     roles: frozenset[str] = frozenset()
-    net_reference: NetPayReference | None = None
