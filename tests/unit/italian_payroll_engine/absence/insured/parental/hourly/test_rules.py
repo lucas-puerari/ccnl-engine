@@ -275,3 +275,20 @@ def test_an_earlier_month_by_the_hour_uses_the_company_months() -> None:
     assert hourly_top_up(
         leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
     ) == (Decimal("24.00"), Decimal(1))
+
+
+def test_an_unpaid_day_past_the_cap_has_nothing_without_company_months() -> None:
+    """The one day at 80% of 100 is paid, the second is not."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.8",
+        "max_days": 1,
+        "provenance": {"status": "missing"},
+    })
+    days = HourlyDays({
+        date(2026, 3, 2): ((Fraction(1), Decimal(0)),),
+        date(2026, 3, 3): ((Fraction(1), Decimal(0)),),
+    })
+    leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(0))
+    assert hourly_top_up(
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
+    ) == (Decimal("80.00"), Decimal(1))
