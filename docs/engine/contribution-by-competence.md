@@ -44,6 +44,12 @@ Risultato:
 
 ## Imponibile INPS per competenza { #inps-base-by-competence }
 
-I contributi INPS seguono il mese di competenza, qualunque sia la data di pagamento. Il massimale IVS limita l'imponibile dell'anno solare (art. 2 c. 18 L. 335/1995; circolare INPS 237/2016 parr. 2.1 e 3.1). `accrual.inps_bases` conserva un `InpsBaseYtd(year, own, other_employers)` per anno e attraversa `close_tax_year`. Dicembre 2026 pagato il 13 gennaio 2027 è reddito IRPEF 2027 ma imponibile INPS 2026, con aliquote e massimale 2026. L'esecuzione usa regole INPS della competenza e IRPEF della cassa. Dicembre 2025 tardivo richiede tabelle INPS 2025 assenti dal bundle (`UnsupportedTaxYearError`).
+I contributi INPS seguono il mese di competenza, qualunque sia la data di pagamento. Il massimale IVS (il tetto ai contributi per la pensione) limita l'imponibile dell'anno solare (art. 2 c. 18 L. 335/1995; circolare INPS 237/2016 parr. 2.1 e 3.1). `accrual.inps_bases` conserva un `InpsBaseYtd(year, own, other_employers)` per anno, anche dopo `close_tax_year`.
 
-Il massimale è per lavoratore: conta anche l'imponibile di altri rapporti precedenti o simultanei nell'anno (circolare 237/2016 par. 3.1, Certificazione Unica (CU) del precedente datore o dichiarazione del lavoratore). Passalo in `CurrentYearTaxFacts.other_employment_inps_base` oppure importa `InpsBaseYtd.other_employers`; `None` è ignoto e blocca (vedi [stato iniziale](opening-state.md#inps-base-of-other-employments)). Limita imponibile IVS e addizionale dell'1% di questo rapporto, ma qui non genera contributi. Gli elementi variabili di dicembre liquidati in gennaio possono seguire aliquote e massimale di gennaio (DM 7.10.1993): il motore non gestisce questa opzione e attribuisce tutto al mese di competenza.
+Dicembre 2026 pagato il 13 gennaio 2027 è reddito IRPEF 2027 ma imponibile INPS 2026, con aliquote e massimale 2026. Dicembre 2025 tardivo richiede tabelle INPS 2025, assenti dal motore (`UnsupportedTaxYearError`).
+
+Il massimale è per lavoratore: conta anche l'imponibile di altri rapporti precedenti o simultanei nell'anno (circolare 237/2016 par. 3.1, Certificazione Unica (CU) del precedente datore o dichiarazione del lavoratore). Passalo in `CurrentYearTaxFacts.other_employment_inps_base` oppure importa `InpsBaseYtd.other_employers`. `None` è ignoto e blocca (vedi [stato iniziale](opening-state.md#inps-base-of-other-employments)).
+
+L'altro imponibile riduce lo spazio sotto il massimale per questo rapporto. Conta anche per l'addizionale dell'1%: il conguaglio la calcola su tutti i rapporti e toglie il già trattenuto.
+
+Gli elementi variabili di dicembre liquidati in gennaio possono seguire aliquote e massimale di gennaio (DM 7.10.1993). Il motore non gestisce questa opzione e attribuisce tutto al mese di competenza.
