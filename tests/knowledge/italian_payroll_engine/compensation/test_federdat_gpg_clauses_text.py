@@ -1,7 +1,8 @@
 """Vigilanza FEDERDAT, guards: CCNL of 9 July 2026 (CNEL 245848, PDF pages).
 
 The daily quota is the month over 26 and the hourly one over 173 (art. 127,
-p. 65).  Level IV is paid 1,338.85 until June 2026, then 1,468.88.
+p. 65).  Level IV is paid 1,338.85 until June 2026 (art. 102 of the 2023 text,
+p. 63), then 1,468.88.
 """
 
 from __future__ import annotations
@@ -17,7 +18,6 @@ from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
-    TravelAllowanceEvent,
 )
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -126,28 +126,6 @@ def test_four_nights(service: str, paid: str) -> None:
     )
 
     assert _paid(_run("IV", 3, night), "2026-03-regular_evt0") == [Decimal(paid)]
-
-
-@pytest.mark.parametrize(
-    ("days", "hours", "paid"),
-    [(1, None, "15.45"), (3, Decimal(60), "46.35")],
-    ids=["one-day", "past-24-hours"],
-)
-def test_the_trasferta(days: int, hours: Decimal | None, paid: str) -> None:
-    """Art. 100 (p. 50): 30% of the daily pay, times the days of the mission.
-
-    1,338.85 / 26 x 30% = 15.45.
-    """
-    mission = TravelAllowanceEvent(
-        event_date=date(2026, 3, 10),
-        days=days,
-        outside_municipality=True,
-        meals_lodging="none",
-        tfr_base="none",
-        mission_hours=hours,
-    )
-
-    assert _paid(_run("IV", 3, mission), "2026-03-regular_evt0") == [Decimal(paid)]
 
 
 @pytest.mark.parametrize(

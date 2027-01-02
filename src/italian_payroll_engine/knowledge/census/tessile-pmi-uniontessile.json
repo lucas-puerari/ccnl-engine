@@ -755,7 +755,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_a_company_agreement_closes_both_elements",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_a_company_agreement_closes_the_guarantee_element",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_individual_pay_closes_the_guarantee_element_alone",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[full-year]",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[hired-in-july]",
@@ -776,7 +776,6 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_a_company_agreement_closes_both_elements",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[full-year]",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_june_indemnity_counts_the_months_of_the_year",
         "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"

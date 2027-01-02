@@ -1,7 +1,7 @@
 """Vigilanza FEDERDAT, trust services: CCNL of 4 May 2023 and 9 July 2026.
 
-Level C is paid 1,534.00 from July 2026; the hourly divisor is 173.  PDF
-pages of the 2026 text unless stated.
+Level C is paid 1,534.00 from July 2026 (art. 156, p. 76); the hourly divisor
+is 173.  PDF pages of the 2026 text unless stated.
 """
 
 from __future__ import annotations
@@ -79,6 +79,9 @@ def test_level_f_before_july_2026() -> None:
 def test_six_hours_with_a_premium(kind: HolidayWorkKind, paid: str) -> None:
     """Art. 143 (p. 72): 40% by day, 50% at night, 10% on the sixth day.
 
+    The article names no base for the 10%: it is read on the hourly quota, the
+    declared reading of the agreement.
+
     1,534.00 / 173 x 6 = 53.20: 21.28, 26.60 and 5.32.
     """
     event = HolidayWorkEvent(date(2026, 9, 13), hours=Decimal(6), kind=kind)
@@ -111,7 +114,7 @@ def test_the_contributions_to_ebilav() -> None:
 
 
 def test_the_contribution_to_the_health_fund() -> None:
-    """Art. 64 (p. 34): 12.00 a month from the employer, 10% solidarity on it."""
+    """Art. 64 (p. 34): 12.00 a month from the employer; 10% solidarity by statute."""
     items = _fund_items(frozenset({"ebilav_sanitario"}))
 
     assert (

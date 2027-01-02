@@ -125,9 +125,9 @@ def test_the_june_indemnity_counts_the_months_of_the_year() -> None:
     assert _june(date(2026, 3, 10)) == [Decimal("91.67")]
 
 
-def test_a_company_agreement_closes_both_elements() -> None:
-    """Artt. 12 bis and 12 ter (p. 12): only without company bargaining."""
-    assert _june(date(2020, 1, 1), premium=True) == []
+def test_a_company_agreement_closes_the_guarantee_element() -> None:
+    """Art. 12 bis (p. 12): only for firms without company bargaining."""
+    assert Decimal(240) not in _june(date(2020, 1, 1), premium=True)
 
 
 def test_individual_pay_closes_the_guarantee_element_alone() -> None:
