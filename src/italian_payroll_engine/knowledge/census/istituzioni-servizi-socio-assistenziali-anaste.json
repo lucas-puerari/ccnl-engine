@@ -592,7 +592,8 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/extra_month/test_maternity_share.py::test_the_ratei_settled_at_the_end_weigh_the_share"
+        "tests/integration/italian_payroll_engine/extra_month/test_maternity_share.py::test_the_ratei_settled_at_the_end_weigh_the_share",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_maternity_thirteenth_text.py::test_the_months_on_leave_weigh_a_fifth"
       ],
       "remediation": "Recheck art. 46 c. 23 (PDF p. 51): the 13th at 20%, the holidays topped up to the day."
     },
