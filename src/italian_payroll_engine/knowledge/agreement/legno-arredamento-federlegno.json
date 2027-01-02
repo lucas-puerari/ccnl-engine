@@ -7256,7 +7256,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "5987a8587b6fd6ccd294479ccbddb7713f68081f1ffa4f4c3eb14036b407c24a",
+    "source_hash": "954467107c9108b60145482657ea46cd1a3c41ac7145263dd227e9156023fe70",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8230,7 +8230,113 @@
           "effective_from": "2026-09-03"
         },
         "note": "Not modelled: the 50% carenza of a worker with more than 3 events in the previous calendar year; the 45 days more of conservation for certified disability and serious illnesses (art. 76 C, 2026); the fixed-term comporto of a third of the contract (art. 32)."
-      }
+      },
+      "fixed_term_comporto_share": {
+        "divisor": 3,
+        "minimum_days": 30,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "28",
+            "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+            "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+          },
+          "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2016-12-13",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "changes": [
+        {
+          "valid_from": "2026-09-03",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "day_bands": [
+              {
+                "day_from": 181,
+                "integration_rate": "0.50"
+              }
+            ],
+            "max_duration_days": 395,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 30,
+                "window_days": 910,
+                "comporto_days": 395
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "44",
+                "section": "Art. 76 C, operai (art. 95 for intermedi)",
+                "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto per il cui trattamento economico si rimanda la disciplina già prevista alla precedente lettera B)"
+              },
+              "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The pay is that of letter B): 50% after day 180. The illness is certified to the firm before the ordinary period ends.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T16:00:00Z",
+                "effective_from": "2026-09-03",
+                "verification_status": "unverified"
+              }
+            },
+            "fixed_term_comporto_share": {
+              "divisor": 3,
+              "minimum_days": 30,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-ipotesi-2026-09-03",
+                    "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                    "published_on": "2026-09-03",
+                    "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                  },
+                  "page": "28",
+                  "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+                  "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+                },
+                "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T16:00:00Z",
+                  "effective_from": "2016-12-13",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            "disabled_comporto_days": 440,
+            "serious_comporto_days": 440
+          }
+        }
+      ]
     },
     "insured_absence": {
       "maternity": {
@@ -8799,7 +8905,35 @@
               "comporto_days": 395,
               "window_days": 910
             }
-          ]
+          ],
+          "fixed_term_comporto_share": {
+            "divisor": 3,
+            "minimum_days": 30,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "28",
+                "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+                "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+              },
+              "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T16:00:00Z",
+                "effective_from": "2016-12-13",
+                "verification_status": "unverified"
+              }
+            }
+          }
         },
         "provenance": {
           "status": "verified",
@@ -8828,7 +8962,91 @@
             "effective_from": "2026-09-03"
           },
           "note": "Not modelled: the 45 days more of conservation for certified disability and serious illnesses (art. 111, 2026); the fixed-term comporto of a third of the contract (art. 32)."
-        }
+        },
+        "changes": [
+          {
+            "valid_from": "2026-09-03",
+            "rules": {
+              "carenza_integration_rate": "1",
+              "full_pay_integration_rate": "1",
+              "cumulation": {
+                "window_years": 3,
+                "reduced_integration_rate": "0.50",
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "full_pay_days": 183,
+                    "comporto_days": 395,
+                    "window_days": 910,
+                    "serious_comporto_days": 440
+                  }
+                ],
+                "fixed_term_comporto_share": {
+                  "divisor": 3,
+                  "minimum_days": 30,
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "legno-ipotesi-2026-09-03",
+                        "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                        "kind": "associazione",
+                        "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                        "published_on": "2026-09-03",
+                        "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                      },
+                      "page": "28",
+                      "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+                      "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+                    },
+                    "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T16:00:00Z",
+                      "effective_from": "2016-12-13",
+                      "verification_status": "unverified"
+                    }
+                  }
+                },
+                "disability": {
+                  "valid_from": "2026-09-03",
+                  "bands": [
+                    {
+                      "seniority_months_from": 0,
+                      "extra_days": 45
+                    }
+                  ],
+                  "rate": "0.50"
+                }
+              },
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-ipotesi-2026-09-03",
+                    "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                    "published_on": "2026-09-03",
+                    "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                  },
+                  "page": "48",
+                  "section": "Art. 111, impiegati e quadri",
+                  "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto"
+                },
+                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T16:00:00Z",
+                  "effective_from": "2026-09-03",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          }
+        ]
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -8843,7 +9061,35 @@
               "comporto_days": 395,
               "window_days": 910
             }
-          ]
+          ],
+          "fixed_term_comporto_share": {
+            "divisor": 3,
+            "minimum_days": 30,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "28",
+                "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+                "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+              },
+              "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T16:00:00Z",
+                "effective_from": "2016-12-13",
+                "verification_status": "unverified"
+              }
+            }
+          }
         },
         "provenance": {
           "status": "verified",
@@ -8872,7 +9118,91 @@
             "effective_from": "2026-09-03"
           },
           "note": "Not modelled: the 45 days more of conservation for certified disability and serious illnesses (art. 111, 2026); the fixed-term comporto of a third of the contract (art. 32)."
-        }
+        },
+        "changes": [
+          {
+            "valid_from": "2026-09-03",
+            "rules": {
+              "carenza_integration_rate": "1",
+              "full_pay_integration_rate": "1",
+              "cumulation": {
+                "window_years": 3,
+                "reduced_integration_rate": "0.50",
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "full_pay_days": 183,
+                    "comporto_days": 395,
+                    "window_days": 910,
+                    "serious_comporto_days": 440
+                  }
+                ],
+                "fixed_term_comporto_share": {
+                  "divisor": 3,
+                  "minimum_days": 30,
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "legno-ipotesi-2026-09-03",
+                        "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                        "kind": "associazione",
+                        "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                        "published_on": "2026-09-03",
+                        "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                      },
+                      "page": "28",
+                      "section": "Art. 30, 2.2 Trattamento di malattia e infortunio non sul lavoro",
+                      "quote": "sono complessivamente pari a un terzo della durata del contratto a termine con un minimo di 30 giorni e con un massimo corrispondente a quello previsto per i lavoratori a tempo indeterminato"
+                    },
+                    "transformation": "Comporto and sick pay of a fixed-term worker: a third of the days of the contract, at least 30, at most those of a permanent worker; 'il trattamento economico di malattia a carico dell'azienda cessa alla scadenza del periodo di comporto'. The 2016 and 2020 texts have the same rule.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T16:00:00Z",
+                      "effective_from": "2016-12-13",
+                      "verification_status": "unverified"
+                    }
+                  }
+                },
+                "disability": {
+                  "valid_from": "2026-09-03",
+                  "bands": [
+                    {
+                      "seniority_months_from": 0,
+                      "extra_days": 45
+                    }
+                  ],
+                  "rate": "0.50"
+                }
+              },
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-ipotesi-2026-09-03",
+                    "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                    "published_on": "2026-09-03",
+                    "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                  },
+                  "page": "48",
+                  "section": "Art. 111, impiegati e quadri",
+                  "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto"
+                },
+                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T16:00:00Z",
+                  "effective_from": "2026-09-03",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "absence_rules_by_category": {

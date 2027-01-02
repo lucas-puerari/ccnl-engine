@@ -180,11 +180,24 @@
         "section": "Part VII"
       },
       "discriminant": "AE2 24 months (10+10+4); other destination levels 36 (12+12+12).",
-      "rule": "ccnl/legno-arredamento-federlegno:apprentice_professional_24_or_36_months",
-      "calculation": "apprentice_professional_24_or_36_months",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement AE2 24 months (10+10+4); other destination levels 36 (12+12+12). and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-11-2526.29]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-12-2717.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-24-2813.63]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-36-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD1-15-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD1-3-2717.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD2-27-3101.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD2-3-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD3-15-3165.80]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD3-3-3037.07]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AE2-10-2065.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AE2-9-1824.08]"
+      ],
+      "remediation": "Every destination but AE1, excluded by the text (2016, PDF p. 34). Not modelled: the shorter periods with a diploma or a degree, in the row of their own."
     },
     {
       "id": "apprentice_professional_midpoint_period_3_2016",
@@ -306,11 +319,24 @@
         "section": "Parte VII"
       },
       "discriminant": "professionalising_level_steps",
-      "rule": "ccnl/legno-arredamento-federlegno:apprenticeship",
-      "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprenticeship/professionalising_level_steps per Parte VII and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#apprenticeship",
+      "calculation": "src/italian_payroll_engine: apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-11-2526.29]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-12-2717.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-24-2813.63]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AC5-36-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD1-15-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD1-3-2717.90]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD2-27-3101.44]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD2-3-2909.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD3-15-3165.80]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AD3-3-3037.07]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AE2-10-2065.36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_legno_apprentice_text.py::test_the_apprentice_by_destination_and_month[AE2-9-1824.08]"
+      ],
+      "remediation": "Every destination but AE1, excluded by the text (2016, PDF p. 34). Not modelled: the shorter periods with a diploma or a degree, in the row of their own."
     },
     {
       "id": "apprenticeship_professionalising_qualification_shortening",
@@ -808,11 +834,11 @@
         "section": "Art. 39"
       },
       "discriminant": "no_company_agreement_8_eur",
-      "rule": "ccnl/legno-arredamento-federlegno:equalisation_element",
-      "calculation": "equalisation_element",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement equalisation_element/no_company_agreement_8_eur per Art. 39 and collect a variant-specific pytest node."
+      "remediation": "Superseded: 25.00 from 1 July 2020 (2020 text, art. 39.2, PDF p. 45: 'A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25'), the row guarantee_pay_25_monthly_2020."
     },
     {
       "id": "fixed_term_sick_one_third_2020",
@@ -823,11 +849,14 @@
         "section": "Art. 30"
       },
       "discriminant": "Fixed-term sick pay/retention capped at one third of contract length, min 30 days and permanent cap.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_fixed_term_sick_one",
-      "calculation": "2020_fixed_term_sick_one",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Fixed-term sick pay/retention capped at one third of contract length, min 30 days and permanent cap. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.fixed_term_comporto_share",
+      "calculation": "src/italian_payroll_engine: fixed_term_comporto_share",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[impiegato-538.47]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[operaio-173.65]"
+      ],
+      "remediation": "Art. 30, 2.2 of the 2026 text (PDF p. 28), the same rule in the older texts. The engine counts the months of the contract as 30 days: six months give 60 days, 184 calendar days would give 62."
     },
     {
       "id": "fixed_term_sickness_comporto_third_2016",
@@ -838,11 +867,14 @@
         "section": "Art. 30"
       },
       "discriminant": "Sickness entitlement for fixed-term worker is one-third contract duration, min 30 days, capped by permanent-worker limit.",
-      "rule": "ccnl/legno-arredamento-federlegno:fixed_term_sickness_comporto_third",
-      "calculation": "fixed_term_sickness_comporto_third",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sickness entitlement for fixed-term worker is one-third contract duration, min 30 days, capped by permanent-worker limit. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.fixed_term_comporto_share",
+      "calculation": "src/italian_payroll_engine: fixed_term_comporto_share",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[impiegato-538.47]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[operaio-173.65]"
+      ],
+      "remediation": "Art. 30, 2.2 of the 2026 text (PDF p. 28), the same rule in the older texts. The engine counts the months of the contract as 30 days: six months give 60 days, 184 calendar days would give 62."
     },
     {
       "id": "flex_hour_tiers_14_16_18_20_2020",
@@ -973,11 +1005,11 @@
         "section": "Art. 39.2"
       },
       "discriminant": "€18 per 12 months without second-level agreement or equal/higher other pay; excluded TFR and suspended during long CIG.",
-      "rule": "ccnl/legno-arredamento-federlegno:guarantee_element_18_monthly",
-      "calculation": "guarantee_element_18_monthly",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement €18 per 12 months without second-level agreement or equal/higher other pay; excluded TFR and suspended during long CIG. and collect specific test."
+      "remediation": "Superseded: 25.00 from 1 July 2020 (2020 text, art. 39.2, PDF p. 45: 'A valere dal 1° luglio 2020 l'elemento di garanzia retributivo sarà pari a € 25'), the row guarantee_pay_25_monthly_2020."
     },
     {
       "id": "guarantee_pay_25_monthly_2020",
@@ -988,11 +1020,18 @@
         "section": "Art. 39.2"
       },
       "discriminant": "€25 monthly for 12 pay periods if no second-level agreement or equal/higher additional compensation.",
-      "rule": "ccnl/legno-arredamento-federlegno:2020_guarantee_pay_25",
-      "calculation": "2020_guarantee_pay_25",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €25 monthly for 12 pay periods if no second-level agreement or equal/higher additional compensation. and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#levels[*].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_of_25_euro[absorbed]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_of_25_euro[agreement]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_of_25_euro[no-agreement]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_of_25_euro[part-absorbed]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_of_25_euro[unstated]",
+        "tests/knowledge/italian_payroll_engine/compensation/element/test_legno_guarantee_text.py::test_the_guarantee_stays_out_of_hour_and_tfr"
+      ],
+      "remediation": "State EmployerProfile.second_level_premium; unstated, the 25.00 are paid with the notice second_level_premium_unknown. Not modelled: no element during CIG beyond 20 weeks, CIGS or mobility."
     },
     {
       "id": "hazardous_work_eligible_tasks_revised",
@@ -2296,7 +2335,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/category_change per Art. 40 and collect a variant-specific pytest node."
+      "remediation": "Engine work needed. Art. 40 (2010 text, PDF p. 90: 'In caso di passaggio di categoria il lavoratore manterrà l'importo degli aumenti periodici già maturati'): the steps matured before a change of category keep their amount until the sixth two-year period. Missing: the repricing at 144 months, as in seniority_sixth_biennium_update; on_promotion.kept_fixed keeps them for good. Today they take the amounts of the new level at once: 0.57 euro a month too much for one step from AS2 to AS3 (10.22 and 9.66 until December 2026; table on the same page)."
     },
     {
       "id": "seniority_five_biennial",
@@ -2371,7 +2410,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/sixth_biennium_update per Art. 40 and collect a variant-specific pytest node."
+      "remediation": "Engine work needed. 2026 art. 40 (PDF pp. 35-36): steps matured by 31 December 2026 keep the old amount until the sixth two-year period of service (144 months) is over, then all take the new one. Missing in parameters.seniority_increments: priced_at_maturation with a full repricing at a number of months of service. Today every step takes the amounts of January 2027: AS1 with three steps 32.73 and not 27.27, 5.46 euro a month too much; AD3 with five up to 14.75. priced_at_maturation alone would underpay who is past 144 months."
     },
     {
       "id": "severe_illness_unpaid_leave_365days_2016",
@@ -2576,7 +2615,7 @@
       "calculation": "sickness_carenza_conditional",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
+      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
     },
     {
       "id": "sickness_disability_plus_45_days",
@@ -2587,11 +2626,16 @@
         "section": "Art. 76"
       },
       "discriminant": "disability_plus_45_days",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/disability_plus_45_days per Art. 76 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.changes",
+      "calculation": "src/italian_payroll_engine: changes",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_no_45_days_before_the_signature[operaio]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio-cancer]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio-disabled]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio]"
+      ],
+      "remediation": "From 3 September 2026. State the role certified_disability, or the serious illness of the episode; the worker certifies it before the 395 days end. The unpaid leave of 365 days after it has no pay."
     },
     {
       "id": "sickness_fixed_term_one_third",
@@ -2602,11 +2646,14 @@
         "section": "Art. 30"
       },
       "discriminant": "fixed_term_one_third",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/fixed_term_one_third per Art. 30 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.fixed_term_comporto_share",
+      "calculation": "src/italian_payroll_engine: fixed_term_comporto_share",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[impiegato-538.47]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[operaio-173.65]"
+      ],
+      "remediation": "Art. 30, 2.2 of the 2026 text (PDF p. 28), the same rule in the older texts. The engine counts the months of the contract as 30 days: six months give 60 days, 184 calendar days would give 62."
     },
     {
       "id": "sickness_fixed_term_one_third_2026",
@@ -2617,11 +2664,14 @@
         "section": "Art. 30.2.2"
       },
       "discriminant": "fixed_term_one_third_2026",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/fixed_term_one_third_2026 per Art. 30.2.2 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.fixed_term_comporto_share",
+      "calculation": "src/italian_payroll_engine: fixed_term_comporto_share",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[impiegato-538.47]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_a_third_of_a_six_month_contract[operaio-173.65]"
+      ],
+      "remediation": "Art. 30, 2.2 of the 2026 text (PDF p. 28), the same rule in the older texts. The engine counts the months of the contract as 30 days: six months give 60 days, 184 calendar days would give 62."
     },
     {
       "id": "sickness_forestry_fixed_term_50_80_100",
@@ -2665,11 +2715,16 @@
         "section": "Art. 111"
       },
       "discriminant": "impiegati_disability_plus_45_days",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/impiegati_disability_plus_45_days per Art. 111 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules_by_category.impiegato.changes",
+      "calculation": "src/italian_payroll_engine: changes",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_no_45_days_before_the_signature[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[clerk-cancer]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[clerk-disabled]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[clerk]"
+      ],
+      "remediation": "From 3 September 2026. DECLARED READING: art. 111 (PDF p. 48) sets no pay for the 45 days; they take the half pay of the months after the sixth."
     },
     {
       "id": "sickness_impiegati_first_six_months",
@@ -2790,11 +2845,16 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_disability_plus_45_days",
-      "rule": "ccnl/legno-arredamento-federlegno:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/intermedi_disability_plus_45_days per Art. 95 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.changes",
+      "calculation": "src/italian_payroll_engine: changes",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_no_45_days_before_the_signature[operaio]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio-cancer]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio-disabled]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_protection_text.py::test_the_45_days_after_the_395[operaio]"
+      ],
+      "remediation": "From 3 September 2026. State the role certified_disability, or the serious illness of the episode; the worker certifies it before the 395 days end. The unpaid leave of 365 days after it has no pay."
     },
     {
       "id": "sickness_intermedi_first_3_days_2026",
@@ -2809,7 +2869,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
+      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
     },
     {
       "id": "sickness_operai_13_months_in_30",
@@ -2914,7 +2974,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
+      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
     },
     {
       "id": "sickness_operai_first_3_days_2026",
@@ -2929,7 +2989,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The carenza is paid at 100% (worker-favourable reading, general criterion of 2026-12-06): art. 76 B pays 50% of the three waiting days only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count of the year before the engine does not hold. Remediation: an optional fact of the events of the previous calendar year (None: the 100% stays, with a notice), then the 50% rule."
+      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
     },
     {
       "id": "sickness_professionalising_apprentice",
@@ -3593,6 +3653,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement travel_reimbursement/operai per Art. 72 and collect a variant-specific pytest node."
+    },
+    {
+      "id": "una_tantum_2023_600_eur",
+      "institute": "una_tantum",
+      "variant": "2023_600_eur",
+      "source": {
+        "document_id": "federlegno-ipotesi-rinnovo-ccnl-2023-06-20",
+        "section": "Trattamento economico"
+      },
+      "discriminant": "600.00 at every level: 300.00 in July 2023 and 300.00 in March 2024, by months of service from January to June 2023, out of the TFR.",
+      "rule": "ccnl/legno-arredamento-federlegno:una_tantum",
+      "calculation": "una_tantum",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Past payslips alone: the engine has no contribution and tax tables of 2023 and 2024, so July 2023 and March 2024 cannot run and the amount cannot be proved. Add it to parameters.una_tantum with those tables."
     },
     {
       "id": "union_assembly_paid_hours_2020",
