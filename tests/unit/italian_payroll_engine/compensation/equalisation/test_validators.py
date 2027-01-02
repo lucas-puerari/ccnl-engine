@@ -256,3 +256,42 @@ def test_every_element_due_is_named_in_the_issues() -> None:
 
     assert len(messages) == 4
     assert all("(first, second)" in message for message in messages)
+
+
+def test_a_termination_reads_the_period_that_the_run_settles() -> None:
+    """Paid in June for the year from July: hired in July, leaving in September.
+
+    The termination run settles the new period, so the element is served
+    there and its settlement is asked; the completed period was not.
+    """
+    ctx = build_context(_req(9), bundled_repository(), bundled_policies())
+    element = EqualisationElement(
+        code="yearly",
+        yearly=Decimal(120),
+        paid_in_month=6,
+        reference_from_month=7,
+        employer_option=True,
+        deduct_individual=False,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING, note="test"),
+    )
+    ccnl = ctx.contract.ccnl
+    params = ccnl.parameters.model_copy(update={"equalisation_element": element})
+    ctx = replace(
+        ctx,
+        request=replace(
+            ctx.request,
+            employer=replace(ctx.request.employer, second_level_premium=False),
+            employment_period=EmploymentPeriod(date(2026, 7, 1), date(2026, 9, 30)),
+        ),
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": params})
+        ),
+        payment=replace(
+            ctx.payment,
+            run_id=replace(ctx.payment.run_id, kind=RunKind.TERMINATION),
+        ),
+    )
+
+    assert [issue.code for issue in equalisation_issues(ctx) if issue] == [
+        "guarantee_element_settlement_unstated"
+    ]

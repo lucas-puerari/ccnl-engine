@@ -107,14 +107,49 @@ def test_mutually_exclusive_shift_band_claims(exclusive: bool) -> None:
     b = ShiftWorkEvent(day, shifts=1, kind=ShiftKind.DAY, service="second")
     unspecified = ShiftWorkEvent(day, shifts=1)
     unmatched = ShiftWorkEvent(day, shifts=1, kind=ShiftKind.DAY, service="other")
+    later = ShiftWorkEvent(
+        date(2026, 3, 21), shifts=1, kind=ShiftKind.DAY, service="second"
+    )
+    # Without an exclusion no date is checked; with one, each claimed date is.
+    assert check_shift_exclusivity((a, later), terms) == (2 if exclusive else 0)
     check_shift_exclusivity((_sunday(), unspecified, unmatched, a), terms)
     if exclusive:
         with pytest.raises(
             InvalidInputError, match="first cannot be combined with second"
-        ):
-            check_shift_exclusivity((a, b), terms)
+        ) as caught:
+            check_shift_exclusivity((a, _sunday(), unspecified, b), terms)
+        assert (caught.value.field, caught.value.feature) == (
+            "ShiftWorkEvent.service",
+            "shift_work",
+        )
     else:
         check_shift_exclusivity((a, b), terms)
+
+
+def test_every_claim_excluded_by_a_band_is_named() -> None:
+    """The error lists each incompatible allowance of the day."""
+    prototype = _bands()[0].model_copy(
+        update={"work": SupplementWork.DAY_SHIFT, "levels": ()}
+    )
+    bands = tuple(
+        prototype.model_copy(
+            update={
+                "code": code,
+                "service": code,
+                "exclusive_with": frozenset(
+                    {"second", "third"} if code == "first" else ()
+                ),
+            }
+        )
+        for code in ("first", "second", "third")
+    )
+    events = tuple(
+        ShiftWorkEvent(_DAY, shifts=1, kind=ShiftKind.DAY, service=band.code)
+        for band in bands
+    )
+
+    with pytest.raises(InvalidInputError, match="with second, third on 2026-03-15"):
+        check_shift_exclusivity(events, _terms(_with_bands(bands)))
 
 
 def test_the_role_band_applies_to_its_role() -> None:
@@ -461,8 +496,10 @@ def test_a_band_paid_by_the_hour_asks_for_the_hours() -> None:
         resolve_supplement(event, _terms(_with_bands((band,))))
     error = raised.value
     assert (error.field, error.feature) == ("HolidayWorkEvent.hours", "holiday_work")
-    assert "2026-03-15" in str(error)
-    assert "the band pays the hour, not the turn" in str(error)
+    assert str(error) == (
+        "HolidayWorkEvent.supplement_amount on 2026-03-15 is not stated and "
+        "the band pays the hour, not the turn"
+    )
 
 
 def test_resolve_supplement_passes_hourly_error_context() -> None:
@@ -495,6 +532,10 @@ def test_max_hours(hours: int | None, limit: int | None) -> None:
             assert (error.field, error.feature) == (
                 "NightShiftEvent.hours",
                 "night_work",
+            )
+            assert str(error) == "9 ordinary hours exceed the band limit of 8"
+            assert error.remediation == (
+                "State eligible ordinary hours and excess hours as separate events."
             )
     else:
         _check_max_hours(event, band, "night_work")
