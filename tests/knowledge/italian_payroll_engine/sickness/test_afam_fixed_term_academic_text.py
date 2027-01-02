@@ -128,9 +128,9 @@ def test_short_appointment_pays_only_through_contract_end() -> None:
 def test_ordinary_sickness_does_not_restore_professional_pay(
     role: str, restored: str
 ) -> None:
-    """2005 arts. 11(8)(a) and 13(1,4) pp. 11–13; 2010 art. 7 p. 6.
+    """2005 arts. 11(8)(a) and 13(1,4) pp. 11-13; 2010 art. 7 p. 6.
 
-    €2,523.41 × 12/30 = €1,009.364 before rounding (half is €504.682).
+    €2,523.41 * 12/30 = €1,009.364 before rounding (half is €504.682).
     The engine rounds the waiting and integration segments separately.
     No part of the €231.28 RPD is restored on either side of day 10.
     """

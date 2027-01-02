@@ -18,7 +18,7 @@ pytestmark = pytest.mark.census("universita-aran")
 def test_reduced_university_thirteenth_amount() -> None:
     """2008 art. 93(1)(g), p. 65; retained D.Lgs.C.P.S. 263/1946 art. 7(3).
 
-    At half pay for one monthly rateo, €1,949.99 / 12 × 0.5 = €81.25 lost.
+    At half pay for one monthly rateo, €1,949.99 / 12 * 0.5 = €81.25 lost.
     """
     full, half = [
         run(

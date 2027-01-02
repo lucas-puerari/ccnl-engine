@@ -57,11 +57,11 @@ def test_ordinary_and_certified_therapy_days() -> None:
 
 
 def test_assigned_ep_ordinary_illness_restores_ateneo_after_ten_days() -> None:
-    """2008 art. 35(15) p. 29; 2000 art. 34(8)(a) pp. 51–52.
+    """2008 art. 35(15) p. 29; 2000 art. 34(8)(a) pp. 51-52.
 
     €2,502.56 tabellare and €298.10 Ateneo, subject to the statutory cut.
     The €238.38 position stays outside the ordinary sickness base.
-    The virtual base €3,039.04 × .80 × .025 gives €60.78 in TFR reduction.
+    The virtual base €3,039.04 * .80 * .025 gives €60.78 in TFR reduction.
     The segment settlement is €252.60 waiting and €2,456.49 integration.
     """
     result = commercio_run(

@@ -1,4 +1,4 @@
-"""The selective research allowance is distinct from the I–III allowance."""
+"""The selective research allowance is distinct from the I-III allowance."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ pytestmark = pytest.mark.census("enti-ricerca-aran")
 
 
 def test_awarded_cter_allowance_pays_twelve_instalments() -> None:
-    """CCNL 13 May 2009, art. 5(1), PDF p. 3: €150 × 12 = €1,800 annually.
+    """CCNL 13 May 2009, art. 5(1), PDF p. 3: €150 * 12 = €1,800 annually.
 
     C3 p. 27: IV €31,148.85 / 12 = €2,595.74 with no IVP in the thirteenth.
     """

@@ -87,7 +87,7 @@ def test_research_salary_at_the_2024_2025_boundary() -> None:
     """Art. 25 C3 PDF p. 58: €29,592.57 / 12 = €2,466.05 through 2024.
 
     Art. 12 C3 PDF p. 27: €30,370.65 / 12 = €2,530.89 from January 2025.
-    Art. 26(2) pp. 36–37 uses the increases matured as of termination.
+    Art. 26(2) pp. 36-37 uses the increases matured as of termination.
     """
     base = load_ccnl(_ID).level_by_code("IV").base_salary
     assert base.value_at(date(2024, 12, 31)) == Decimal("2466.05")

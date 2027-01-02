@@ -18,7 +18,7 @@ pytestmark = pytest.mark.census("universita-aran")
 
 
 def test_daytime_collaboratore_overtime_before_the_flat_table() -> None:
-    """2008 art. 86(3) PDF p. 61; 2022–24 B1 p. 53; 2025–27 B1 p. 21.
+    """2008 art. 86(3) PDF p. 61; 2022-24 B1 p. 53; 2025-27 B1 p. 21.
 
     C4 €22,831.08 / 12 plus €117.12 from January 2024, then another
     €43.41 from January 2025. Multiply those monthly bases by 13/12 for

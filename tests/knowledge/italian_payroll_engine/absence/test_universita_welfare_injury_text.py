@@ -39,11 +39,11 @@ def test_locally_funded_welfare_benefit() -> None:
 
 
 def test_workplace_injury_preserves_tabellare_and_ateneo() -> None:
-    """2008 arts. 39(1), 35(15) pp. 29–30; 2000 art. 34(8)(a) pp. 51–52.
+    """2008 arts. 39(1), 35(15) pp. 29-30; 2000 art. 34(8)(a) pp. 51-52.
 
     The pensionable fixed Ateneo is kept: €1,949.99 + €182.26 = €2,132.25.
     The 18 days after the injury retain their €109.36 Ateneo share.
-    €2,132.25 × .80 × .025 = €42.65 in both runs, leaving €2,089.60.
+    €2,132.25 * .80 * .025 = €42.65 in both runs, leaving €2,089.60.
     No separate INAIL advance is payable for this state employee.
     """
     ordinary = _run()

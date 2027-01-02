@@ -81,7 +81,7 @@ def test_fine_and_disciplinary_suspension_are_caller_imposed() -> None:
     ("stated", "withheld"), [("54.67", "54.67"), ("54.68", "54.67")]
 )
 def test_fine_stops_at_four_hours_of_pay(stated: str, withheld: str) -> None:
-    """2024 art. 24(1)(c), p. 32: €2,132.25 / 156 × 4 = €54.67."""
+    """2024 art. 24(1)(c), p. 32: €2,132.25 / 156 * 4 = €54.67."""
     result = _run(DisciplinaryFineEvent(date(2026, 3, 10), Decimal(stated)))
     assert _item(result, "disciplinary_fine_2026-03-regular") == Decimal(withheld)
     assert any(i.code == "disciplinary_fine_above_cap" for i in result.issues) is (

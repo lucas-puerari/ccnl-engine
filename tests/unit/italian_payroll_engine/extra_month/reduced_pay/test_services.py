@@ -56,7 +56,10 @@ def test_reduced_pay_rule_can_preserve_parental_ratei(*, preserve: bool) -> None
     ccnl = _SCHOOL.model_copy(update={"parameters": parameters})
     july = date(2026, 7, 1)
     suspension = AbsenceEvent(
-        july, hours=Decimal(6), reason="criminal_case_suspension", suspends_accrual=False
+        july,
+        hours=Decimal(6),
+        reason="criminal_case_suspension",
+        suspends_accrual=False,
     )
     assert reduced_shares(ccnl, (_leave(before=None), suspension)) == (
         ({} if preserve else _june("0.8")) | {july: Decimal("0.5")}
