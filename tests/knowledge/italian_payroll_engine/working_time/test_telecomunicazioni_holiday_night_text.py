@@ -54,7 +54,7 @@ _SUNDAY = date(2026, 4, 12)
         (_K.REST_DAY, _SUNDAY, ["45.06", "91.96"]),
         (_K.HOLIDAY_COMPENSATORY_REST, _EASTER_MONDAY, ["13.52"]),
         (_K.NIGHT_HOLIDAY_COMPENSATORY_REST, _EASTER_MONDAY, ["49.56"]),
-        (_K.SUNDAY, _SUNDAY, ["0.00"]),
+        (_K.SUNDAY, _SUNDAY, ["13.52"]),
     ],
     ids=[
         "holiday",
@@ -74,29 +74,27 @@ def test_eight_holiday_hours(kind: HolidayWorkKind, day: date, paid: list[str]) 
 
 
 @pytest.mark.parametrize(
-    ("level", "subsector", "night", "festive_night"),
+    ("level", "subsector", "day_pay", "night"),
     [("C1", None, "13.52", "45.06"), ("CRM-C1", "crm_bpo", "13.17", "43.90")],
 )
 def test_rotating_sundays_and_named_holidays(
-    level: str, subsector: str | None, night: str, festive_night: str
+    level: str, subsector: str | None, day_pay: str, night: str
 ) -> None:
-    """Art. 29 c. 2 p. 80: 'questa ultima è considerata giorno lavorativo'.
+    """Art. 30 c. 12 p. 83: worker-favourable compensatory-rest rows.
 
-    Art. 30 c. 12 p. 83: eight hours at 0% on an ordinary Sunday by day,
-    15% for ordinary night on shifts, 50% for a festive night with rest.
+    Eight hours at 15% by day or 50% by night on rotating shifts.
     January general TEM 1948.73 and April CRM TEM 1898.73, each / 173.
     Art. 28 cc. 3-5 p. 78 preserves the named holiday rules on 1 November.
     """
     employer = {} if subsector is None else {"subsector": subsector}
     for month, day, kind, expected in (
-        (4, _SUNDAY, _K.SUNDAY, "0.00"),
-        (4, _SUNDAY, _K.NIGHT_SUNDAY, night),
+        (4, _SUNDAY, _K.SUNDAY, day_pay),
         (4, _SUNDAY, _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST, night),
         (
             11,
             date(2026, 11, 1),
             _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST,
-            festive_night,
+            night,
         ),
     ):
         event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)

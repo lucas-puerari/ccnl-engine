@@ -102,14 +102,14 @@ def _hours(
         ),
         ((_hours(_K.HOLIDAY),), ["73.17"]),
         ((_hours(_K.REST_DAY),), ["73.17"]),
-        ((_hours(_K.SUNDAY, shifts=True),), ["60.36"]),
+        ((_hours(_K.SUNDAY, shifts=True),), ["63.86"]),
         ((_hours(_K.HOLIDAY_COMPENSATORY_REST),), ["63.86"]),
         ((_hours(_K.NIGHT),), ["70.84"]),
         ((_hours(_K.NIGHT, shifts=True),), ["67.35"]),
         ((_hours(_K.NIGHT_HOLIDAY),), ["82.49"]),
         ((_hours(_K.NIGHT_HOLIDAY, shifts=True),), ["77.83"]),
-        ((_hours(_K.NIGHT_SUNDAY),), ["70.84"]),
-        ((_hours(_K.NIGHT_SUNDAY, shifts=True),), ["67.35"]),
+        ((_hours(_K.NIGHT_SUNDAY),), ["73.17"]),
+        ((_hours(_K.NIGHT_SUNDAY, shifts=True),), ["70.84"]),
         ((_hours(_K.NIGHT_HOLIDAY_COMPENSATORY_REST),), ["73.17"]),
         ((_hours(_K.NIGHT_HOLIDAY_COMPENSATORY_REST, shifts=True),), ["70.84"]),
     ],
@@ -136,20 +136,19 @@ def test_four_overtime_hours(
 ) -> None:
     """Art. 30 c. 11 p. 82, by the kind of the hours and the shifts.
 
-    Art. 29 c. 2 p. 80: 'questa ultima è considerata giorno lavorativo';
-    Sunday with weekly rest elsewhere uses the ordinary overtime column.
+    Sunday with weekly rest elsewhere uses the compensatory-rest row.
     """
     assert _paid(*events) == [Decimal(p) for p in paid]
 
 
 @pytest.mark.parametrize(
-    ("kind", "paid"), [(_K.SUNDAY, "56.90"), (_K.NIGHT_SUNDAY, "63.48")]
+    ("kind", "paid"), [(_K.SUNDAY, "60.19"), (_K.NIGHT_SUNDAY, "66.78")]
 )
 def test_crm_ordinary_sunday_overtime(kind: OvertimeKind, paid: str) -> None:
-    """Art. 29 c. 2 p. 80 declares Sunday a workday; art. 30 c. 11 p. 82.
+    """Art. 30 c. 11 p. 82: take the compensatory-rest premiums.
 
     Four April CRM C1 hours: 4 x 1938.73 / 173 plus 1898.73 / 173 times
-    (2 x 0.25 + 2 x 0.30) for day, (2 x 0.40 + 2 x 0.45) for night.
+    4 x 0.35 by day or 4 x 0.50 by night.
     """
     event = OvertimeEvent(
         date(2026, 4, 12), Decimal(4), kind=kind, in_periodic_shift=True

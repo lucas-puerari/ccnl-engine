@@ -121,7 +121,6 @@ class HourlyTerms:
         schedule_covered: A short employment span earns the full monthly pay.
         turn_hours_share: Hours share of a worked day for prorated turn allowances.
         patron_saint_day: Local holiday of the employer as ``MM-DD``, when stated.
-        sunday_is_rest_day: Whether Sunday is the weekly rest day.
     """
 
     ccnl: CCNL | None = None
@@ -152,7 +151,6 @@ class HourlyTerms:
     schedule_covered: bool = False
     turn_hours_share: Decimal = Decimal(1)
     patron_saint_day: str | None = None
-    sunday_is_rest_day: bool = True
 
     @property
     def supplements(self) -> TimeSupplements | None:

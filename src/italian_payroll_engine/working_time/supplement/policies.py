@@ -198,9 +198,9 @@ def _is_holiday(day: dt.date, patron: str | None) -> bool:
 
 
 def _day_rate(
-    band: SupplementBand, rate: Decimal, day: dt.date, terms: HourlyTerms
+    band: SupplementBand, rate: Decimal, day: dt.date, patron: str | None
 ) -> Decimal:
-    """Return the rate of ``band`` on the worker's calendar day.
+    """Return the rate of ``band`` on ``day``, the patron saint day being ``patron``.
 
     Returns:
         Zero on a day without premium, the rate of a Sunday, of a holiday on
@@ -209,14 +209,6 @@ def _day_rate(
     """
     if f"{day:%m-%d}" in band.no_premium_days:
         return Decimal(0)
-    patron = terms.patron_saint_day
-    if (
-        band.ordinary_sunday_rate is not None
-        and day.weekday() == _SUNDAY
-        and not terms.sunday_is_rest_day
-        and not _is_holiday(day, patron)
-    ):
-        return band.ordinary_sunday_rate
     if day.weekday() == _SUNDAY and band.sunday_rate is not None:
         return band.sunday_rate
     if (
@@ -254,7 +246,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     found = band_for(terms, work, day, getattr(event, "service", None))
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
-    band, rate = found[0], _day_rate(*found, day, terms)
+    band, rate = found[0], _day_rate(*found, day, terms.patron_saint_day)
     _check_max_hours(event, band, feature)
     rate = _periodic_rate(event, band, rate, field, feature)
     if band.per_shift:

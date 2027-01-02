@@ -1587,9 +1587,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
       ],
-      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_night_holiday",
@@ -1607,9 +1608,11 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]"
       ],
-      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_night_other",
@@ -1658,13 +1661,13 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[night_sunday-63.48]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[sunday-56.90]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[night_sunday-66.78]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime[sunday-60.19]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
       ],
-      "remediation": "Day overtime takes 25% then 30%; rotating night 40% then 45% (Art. 30 c. 11, p. 82). Named holidays take festive rates."
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "overtime_over_40",
@@ -2876,9 +2879,10 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[sunday-with-rest]"
       ],
-      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "sunday_holiday_festivo_worked",
@@ -2930,7 +2934,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[C1-None-13.52-45.06]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[CRM-C1-crm_bpo-13.17-43.90]"
       ],
-      "remediation": "No daytime premium; rotating ordinary night 15% (Art. 30 c. 12, p. 83). The festive night with rest kind also takes 15% when the weekly rest is elsewhere and the Sunday is not a named holiday."
+      "remediation": "DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights."
     },
     {
       "id": "sunday_holiday_substitute_rest_day",

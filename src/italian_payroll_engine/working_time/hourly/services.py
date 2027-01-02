@@ -94,7 +94,6 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         employed=_employed(ctx),
         schedule_covered=ctx.proration.schedule_covered,
         patron_saint_day=request.employer.patron_saint_day,
-        sunday_is_rest_day=request.weekly_rest_day.value == "sunday",
         turn_hours_share=presence_shares(
             ccnl.parameters.presence_part_time_proration, request
         )[1],

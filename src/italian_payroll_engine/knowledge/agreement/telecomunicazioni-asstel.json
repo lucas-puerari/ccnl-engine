@@ -5670,7 +5670,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "80a000befa3e94d3656bcd30acd70d9de0d44aff1d77b2ffe97ab57010ef825e",
+    "source_hash": "9e87f9cd056c9cc29c428c5d1c8e4aa79fbbd23a1fbf92079ba77c899a56d9c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5807,7 +5807,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo 55% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays without compensatory rest, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5840,6 +5840,7 @@
             ]
           },
           "applies_to_kinds": [
+            "sunday",
             "holiday_compensatory_rest"
           ],
           "provenance": {
@@ -5856,7 +5857,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
-            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6056,7 +6057,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo 65% 75%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays without compensatory rest, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6140,6 +6141,7 @@
             ]
           },
           "applies_to_kinds": [
+            "night_sunday",
             "night_holiday_compensatory_rest"
           ],
           "provenance": {
@@ -6156,7 +6158,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6190,6 +6192,7 @@
             ]
           },
           "applies_to_kinds": [
+            "night_sunday",
             "night_holiday_compensatory_rest"
           ],
           "provenance": {
@@ -6206,7 +6209,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6787,7 +6790,7 @@
               {
                 "valid_from": "2020-11-12",
                 "valid_until": null,
-                "value": "0"
+                "value": "0.15"
               }
             ]
           },
@@ -6796,18 +6799,24 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-tlc-2025-11-11",
-                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
+                "title": "ccnl tlc testo definitivo finale 26042021 1",
                 "kind": "associazione",
-                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
-                "published_on": "2025-11-11"
+                "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
+                "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
               },
-              "page": "80",
-              "section": "Art. 29 c. 2",
-              "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale."
+              "page": "83",
+              "section": "Art. 30 c. 12",
+              "quote": "Lavoro festivo con riposo 15% 15% compensativo"
             },
-            "transformation": "Ordinary Sunday with weekly rest elsewhere: no holiday premium. Use a festive kind on a named holiday."
+            "transformation": "Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2020-11-12",
+              "verification_status": "unverified"
+            }
           },
           "base": "minimo_anzianita_e_contingenza"
         },
@@ -6919,7 +6928,7 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
             },
-            "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. On a Sunday with weekly rest elsewhere and no named holiday, Art. 29 c. 2 (p. 80) makes it ordinary rotating night work, 15% (Art. 30 c. 12, p. 83).",
+            "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6928,8 +6937,7 @@
               "verification_status": "unverified"
             }
           },
-          "base": "minimo_anzianita_e_contingenza",
-          "ordinary_sunday_rate": "0.15"
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_9",
@@ -6959,7 +6967,7 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
             },
-            "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7051,39 +7059,6 @@
               "verification_status": "unverified"
             }
           }
-        },
-        {
-          "code": "U_NIGHT_SUNDAY",
-          "description": "Lavoro notturno ordinario domenicale dei turnisti con riposo settimanale in altro giorno",
-          "work": "night_sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2020-11-12",
-                "valid_until": null,
-                "value": "0.15"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-tlc-2025-11-11",
-                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
-                "kind": "associazione",
-                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
-                "published_on": "2025-11-11"
-              },
-              "page": "83",
-              "section": "Art. 30 c. 12",
-              "quote": "Lavoro notturno                                      15%                                 32%"
-            },
-            "transformation": "For a rotating worker, ordinary Sunday night takes the 15% night-shift rate; art. 29 c. 2, p. 80. Use the festive night-shift kind on a named holiday."
-          },
-          "base": "minimo_anzianita_e_contingenza"
         }
       ],
       "overtime_bank_share": "0.50",
@@ -8797,7 +8772,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo 55% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays without compensatory rest, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8830,6 +8805,7 @@
                 ]
               },
               "applies_to_kinds": [
+                "sunday",
                 "holiday_compensatory_rest"
               ],
               "provenance": {
@@ -8846,7 +8822,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
                 },
-                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9046,7 +9022,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo 65% 75%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays without compensatory rest, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9130,6 +9106,7 @@
                 ]
               },
               "applies_to_kinds": [
+                "night_sunday",
                 "night_holiday_compensatory_rest"
               ],
               "provenance": {
@@ -9146,7 +9123,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9180,6 +9157,7 @@
                 ]
               },
               "applies_to_kinds": [
+                "night_sunday",
                 "night_holiday_compensatory_rest"
               ],
               "provenance": {
@@ -9196,7 +9174,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9730,7 +9708,7 @@
                   {
                     "valid_from": "2020-11-12",
                     "valid_until": null,
-                    "value": "0"
+                    "value": "0.15"
                   }
                 ]
               },
@@ -9746,11 +9724,18 @@
                     "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
                     "published_on": "2025-11-11"
                   },
-                  "page": "80",
-                  "section": "Art. 29 c. 2",
-                  "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale."
+                  "page": "83",
+                  "section": "Art. 30 c. 12",
+                  "quote": "Lavoro festivo con riposo 15% 15% compensativo"
                 },
-                "transformation": "Ordinary Sunday with weekly rest elsewhere: no holiday premium. Use a festive kind on a named holiday."
+                "transformation": "Sector ERS is excluded; EDR is retained as a declared reading. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2026-01-01",
+                  "verification_status": "unverified"
+                }
               },
               "base": "minimo_anzianita_e_contingenza"
             },
@@ -9865,7 +9850,7 @@
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno festivo con 50% 55%"
                 },
-                "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'. On a Sunday with weekly rest elsewhere and no named holiday, Art. 29 c. 2 (p. 80) makes it ordinary rotating night work, 15% (Art. 30 c. 12, p. 83).",
+                "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9874,8 +9859,7 @@
                   "verification_status": "unverified"
                 }
               },
-              "base": "minimo_anzianita_e_contingenza",
-              "ordinary_sunday_rate": "0.15"
+              "base": "minimo_anzianita_e_contingenza"
             },
             {
               "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_9",
@@ -9906,7 +9890,7 @@
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro notturno festivo con 50% 55%"
                 },
-                "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'. DECLARED READING: use the worker-favourable Art. 30 cc. 11-12 (pp. 82-83) rows \"con riposo compensativo\" in both the general and CRM/BPO parts: 15% by day, 50%/55% by night, 35% for day overtime and 50%/55% for night overtime (rotating/other). Art. 30 c. 8 (p. 81) says \"nelle domeniche\"; Art. 28 c. 5 (p. 78), in the named-holiday context, adds \"per coloro che lavorano di domenica, i compensi previsti dall'art. 30\"; both tables have a rate for rotating shifts. Conversely Art. 29 c. 2 (p. 80) says \"questa ultima è considerata giorno lavorativo\" and Art. 30 c. 8 says \"o per i lavoratori in turno nel giorno di riposo settimanale\". For eight C1 hours the premium is EUR 13.52 rather than EUR 0.00 by day and EUR 45.06 rather than EUR 13.52 on rotating nights.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9998,39 +9982,6 @@
                   "verification_status": "unverified"
                 }
               }
-            },
-            {
-              "code": "U_NIGHT_SUNDAY",
-              "description": "Lavoro notturno ordinario domenicale dei turnisti con riposo settimanale in altro giorno",
-              "work": "night_sunday",
-              "rate": {
-                "periods": [
-                  {
-                    "valid_from": "2020-11-12",
-                    "valid_until": null,
-                    "value": "0.15"
-                  }
-                ]
-              },
-              "hours_paid_apart": false,
-              "provenance": {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "ccnl-tlc-2025-11-11",
-                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
-                    "kind": "associazione",
-                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
-                    "published_on": "2025-11-11"
-                  },
-                  "page": "83",
-                  "section": "Art. 30 c. 12",
-                  "quote": "Lavoro notturno                                      15%                                 32%"
-                },
-                "transformation": "For a rotating worker, ordinary Sunday night takes the 15% night-shift rate; art. 29 c. 2, p. 80. Use the festive night-shift kind on a named holiday."
-              },
-              "base": "minimo_anzianita_e_contingenza"
             }
           ],
           "overtime_bank_share": "0.50",

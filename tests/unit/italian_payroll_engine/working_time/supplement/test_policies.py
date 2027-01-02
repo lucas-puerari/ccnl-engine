@@ -81,45 +81,6 @@ def _terms(ccnl: CCNL = _COMMERCIO, **changes: object) -> HourlyTerms:
     return HourlyTerms(**values)  # type: ignore[arg-type]
 
 
-@pytest.mark.parametrize(
-    ("day", "weekly_rest", "patron", "expected"),
-    [
-        (_DAY, False, None, "12.00"),
-        (_DAY, True, None, "40.00"),
-        (_DAY, False, "03-15", "40.00"),
-        (date(2026, 11, 1), False, None, "40.00"),
-        (date(2026, 3, 16), False, None, "40.00"),
-    ],
-    ids=["ordinary", "weekly-rest", "patron", "named-national", "weekday"],
-)
-def test_ordinary_sunday_override_keeps_the_festive_rate_elsewhere(
-    day: date, weekly_rest: bool, patron: str | None, expected: str
-) -> None:
-    """EUR 10 hourly x eight hours at 15% only on an ordinary Sunday."""
-    kind = HolidayWorkKind.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST
-    original = next(b for b in _role_bands() if b.work is SupplementWork.SUNDAY)
-    band = original.model_copy(
-        update={
-            "work": SupplementWork(kind.value),
-            "role": None,
-            "ordinary_sunday_rate": Decimal("0.15"),
-            "rate": original.rate.model_copy(
-                update={
-                    "periods": tuple(
-                        p.model_copy(update={"value": Decimal("0.50")})
-                        for p in original.rate.periods
-                    )
-                }
-            ),
-        }
-    )
-    terms = _terms(
-        _with_bands((band,)), sunday_is_rest_day=weekly_rest, patron_saint_day=patron
-    )
-    event = HolidayWorkEvent(day, hours=_HOURS, kind=kind)
-    assert resolve_supplement(event, terms).amount == Decimal(expected)
-
-
 def _sunday() -> HolidayWorkEvent:
     return HolidayWorkEvent(_DAY, hours=_HOURS, kind=HolidayWorkKind.SUNDAY)
 
