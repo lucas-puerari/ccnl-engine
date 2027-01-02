@@ -22,22 +22,28 @@ _AGREEMENT = load_ccnl("universita-aran")
 @pytest.mark.parametrize(
     ("level", "kind", "old", "new"),
     [
-        ("OPERATORE", OvertimeKind.WEEKDAY, "13.85", "14.74"),
-        ("OPERATORE", OvertimeKind.NIGHT, "15.66", "16.67"),
-        ("OPERATORE", OvertimeKind.NIGHT_HOLIDAY, "18.07", "19.23"),
-        ("COLLABORATORE", OvertimeKind.WEEKDAY, "15.19", "16.13"),
-        ("COLLABORATORE", OvertimeKind.HOLIDAY, "17.18", "18.23"),
-        ("COLLABORATORE", OvertimeKind.NIGHT_HOLIDAY, "19.82", "21.04"),
-        ("FUNZIONARIO", OvertimeKind.WEEKDAY, "17.18", "18.25"),
-        ("FUNZIONARIO", OvertimeKind.NIGHT, "19.42", "20.62"),
-        ("FUNZIONARIO", OvertimeKind.NIGHT_HOLIDAY, "22.41", "23.80"),
+        ("OPERATORE", OvertimeKind.WEEKDAY, "15.07", "14.74"),
+        ("OPERATORE", OvertimeKind.NIGHT, "17.04", "16.67"),
+        ("OPERATORE", OvertimeKind.NIGHT_HOLIDAY, "19.66", "19.23"),
+        ("COLLABORATORE", OvertimeKind.WEEKDAY, "16.48", "16.13"),
+        ("COLLABORATORE", OvertimeKind.HOLIDAY, "18.63", "18.23"),
+        ("COLLABORATORE", OvertimeKind.NIGHT_HOLIDAY, "21.49", "21.04"),
+        ("FUNZIONARIO", OvertimeKind.WEEKDAY, "18.64", "18.25"),
+        ("FUNZIONARIO", OvertimeKind.NIGHT, "21.07", "20.62"),
+        ("FUNZIONARIO", OvertimeKind.NIGHT_HOLIDAY, "24.31", "23.80"),
     ],
 )
 def test_overtime_cutover(level: str, kind: OvertimeKind, old: str, new: str) -> None:
-    """Keep the old rate until the day after signature."""
-    bands = CCNLOvertimeBands.of(_AGREEMENT, 2025, level)
-    for day, expected in ((23, old), (24, new)):
-        event = OvertimeEvent(date(2025, 12, day), Decimal(10), kind=kind)
+    """Use uprated Art. 86 until 23 December, then the signed flat table."""
+    for day, expected in (
+        (date(2024, 1, 1), new),
+        (date(2024, 12, 31), new),
+        (date(2025, 1, 1), old),
+        (date(2025, 12, 23), old),
+        (date(2025, 12, 24), new),
+    ):
+        bands = CCNLOvertimeBands.of(_AGREEMENT, day.year, level)
+        event = OvertimeEvent(day, Decimal(10), kind=kind)
         rate = resolve_overtime_rate(event, bands)
         assert rate.hourly_amount == Decimal(expected)
 

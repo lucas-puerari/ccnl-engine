@@ -941,10 +941,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-17.18-18.25]",
-        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year"
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-18.64-18.25]",
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_overtime_uprating_text.py::test_daytime_collaboratore_overtime_before_the_flat_table"
       ],
-      "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026."
+      "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026. Earlier work is priced under art. 86(3) with the January 2024 and 2025 tabellare increases under art. 19(1) and art. 9(1). The latter is a declared historical reconstruction, not the December table."
     },
     {
       "id": "overtime_drivers",
