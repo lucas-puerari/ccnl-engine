@@ -91,7 +91,7 @@ Il datore domestico non è sostituto d’imposta: il motore non gli chiede quest
 
 ## Regole di pagabilità { #payability-rules }
 
-Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11126<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
+Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11098<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
 
 ### Cosa offre il bundle { #what-the-bundle-gives }
 

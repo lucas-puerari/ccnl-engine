@@ -13,10 +13,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.paid.models import AbsenceReason, paid_share
+from italian_payroll_engine.absence.paid.models import (
+    AbsenceReason,
+    PaidShare,
+    paid_share,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
 def _paid() -> tuple[AbsenceReason, ...]:
@@ -112,6 +117,18 @@ def test_a_reason_of_the_hourly_base_alone_is_valid() -> None:
     data = {**_paid()[0].model_dump(), "shares": [], "hourly_base": True}
 
     assert AbsenceReason.model_validate(data).hourly_base
+
+
+def test_the_service_is_asked_of_an_absence_paid_whole() -> None:
+    """Sanità privata art. 34 n. 8: the other elements are paid, all of them."""
+    day, tabellare = date(2026, 1, 1), HourlyBaseMethod.MINIMO_TABELLARE
+    assert not PaidShare(valid_from=day, share=Decimal(1)).service_needed
+    assert PaidShare(valid_from=day, share=Decimal(1), service_needed=True).share == 1
+    for share, base in (("0.5", None), ("1", tabellare)):
+        with pytest.raises(ValidationError, match="an absence otherwise paid whole"):
+            PaidShare(
+                valid_from=day, share=Decimal(share), base=base, service_needed=True
+            )
 
 
 def test_the_individual_codes_are_those_of_the_hourly_base() -> None:

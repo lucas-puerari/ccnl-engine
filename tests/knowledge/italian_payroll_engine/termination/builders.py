@@ -24,6 +24,7 @@ from italian_payroll_engine.employment.period.inputs import (
 from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (
     Apprentice,
+    CommissionFacts,
     ContributableHours,
     EmploymentPeriod,
     NoPensionFund,
@@ -89,6 +90,7 @@ def terminate(
     training_hours: Decimal | None = None,
     naspi_case: NaspiCase | None = None,
     early_end: bool | None = None,
+    commission: CommissionFacts | None = None,
 ) -> PeriodResult:
     """Return the run of the month the employment ends in, without a notice given.
 
@@ -133,6 +135,7 @@ def terminate(
                 options=dict(worker.options),
             ),
             facts=PeriodFacts(
+                commission=commission,
                 work_province=worker.province,
                 ordinary_hours_worked=(
                     None if worker.province is None else ContributableHours(Decimal(80))
