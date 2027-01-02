@@ -8,7 +8,7 @@
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 180 su 185 |
+| **Clausole con risposta** | 186 su 191 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -105,7 +105,7 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Scatti di anzianità (13 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Scatti di anzianità | Art. 56 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Inquadramento e apprendistato: 24 clausole, 24 calcolate"
+??? note "Inquadramento e apprendistato: 30 clausole, 30 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 23 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
@@ -113,7 +113,7 @@ Il contratto indica come scadenza il 31 dicembre 2018. All'ultimo controllo dei 
     | Categoria di inquadramento | Allegato 6 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Art. 46 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Categoria di inquadramento | Art. 48 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Categoria di inquadramento (14 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Categoria di inquadramento (20 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Formazione retribuita | Art. 37 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Formazione retribuita | Art. 45 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Mansioni superiori | Art. 15 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |

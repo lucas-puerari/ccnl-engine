@@ -44,6 +44,48 @@ def test_entry_profile_prices_the_correct_grade(profile: str, gross: str) -> Non
 
 
 @pytest.mark.parametrize(
+    ("profile", "gross"),
+    [
+        ("assistant_cook", "1544.35"),
+        ("specialised_auxiliary", "1544.35"),
+        ("occasional_ambulance_driver", "1669.36"),
+        ("activity_organiser", "1669.36"),
+        ("aquatic_activity_technician", "1669.36"),
+        ("plant_worker", "1669.36"),
+        ("qualified_technical_assistant", "1857.14"),
+        ("service_head", "1857.14"),
+        ("chaplain", "1953.87"),
+        ("administrative_associate", "1953.87"),
+        ("technical_professional_associate", "1953.87"),
+        ("electronic_systems_analyst", "2217.30"),
+        ("head_nurse", "2136.80"),
+        ("head_midwife", "2136.80"),
+        ("course_director", "2101.08"),
+        ("scientific_assistant", "2410.22"),
+        ("classified_scientific_assistant", "2745.06"),
+        ("scientific_coadjutor", "3389.52"),
+        ("classified_scientific_coadjutor", "3535.85"),
+        ("classified_deputy_administrative_director", "3426.10"),
+    ],
+)
+def test_other_initial_qualifications_use_their_own_table_position(
+    profile: str, gross: str
+) -> None:
+    """Table 1 plus the relevant Art. 63 or 64 annual allowance divided by 12.
+
+    Art. 63 adds 87.79/12 for the analyst and 428.66/12 for the clinical
+    heads. Art. 64 adds 4,018.03/12 for classified assistants, 5,438.29/12
+    or 7,194.24/12 for coadjutors, and 5,877.28/12 for the deputy director.
+    """
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code=f"profile:{profile}",
+        employment_period=EmploymentPeriod(date(2025, 3, 1)),
+    )
+    assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(
     ("profile", "beds", "gross"),
     [
         ("ordinary_administrative_office_head", 250, "2084.77"),

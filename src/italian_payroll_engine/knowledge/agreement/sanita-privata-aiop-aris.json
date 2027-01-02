@@ -1498,6 +1498,647 @@
             "full_service_rehab_director"
           ]
         }
+      ],
+      "assistant_cook": [
+        {
+          "level": "A2",
+          "category": "operaio",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "73",
+              "section": "Art. 52",
+              "quote": "Posizione A2:Aiuto cuoco, Ausiliario"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial assistant cook or specialised auxiliary, distinct from the pre-1999 A3 cohort. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "specialised_auxiliary": [
+        {
+          "level": "A2",
+          "category": "operaio",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "73",
+              "section": "Art. 52",
+              "quote": "Posizione A2:Aiuto cuoco, Ausiliario"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial assistant cook or specialised auxiliary, distinct from the pre-1999 A3 cohort. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "occasional_ambulance_driver": [
+        {
+          "level": "B2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "motoria in acqua, Operaio impiantista."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "activity_organiser": [
+        {
+          "level": "B2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "motoria in acqua, Operaio impiantista."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "aquatic_activity_technician": [
+        {
+          "level": "B2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "motoria in acqua, Operaio impiantista."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "plant_worker": [
+        {
+          "level": "B2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "motoria in acqua, Operaio impiantista."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "qualified_technical_assistant": [
+        {
+          "level": "C1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Assistente tecnico dotato di titolo specifico"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial holder of the specific technical title or service head; not the experienced concept clerk progression. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "service_head": [
+        {
+          "level": "C1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Assistente tecnico dotato di titolo specifico"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial holder of the specific technical title or service head; not the experienced concept clerk progression. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "chaplain": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "79",
+              "section": "Art. 52",
+              "quote": "socio-sanitario); assistente sociale, cappellano."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "The chaplain is a distinct D entry profile. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "administrative_associate": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "80",
+              "section": "Art. 52",
+              "quote": "Collaboratore amministrativo (già"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Administrative associate is a D entry profile. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "technical_professional_associate": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "80",
+              "section": "Art. 52",
+              "quote": "Collaboratore tecnico-professionale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Technical-professional associate is a D entry profile. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "electronic_systems_analyst": [
+        {
+          "level": "D4",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "p.l.; Analista di sistemi elettronici."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Electronic systems analyst enters at D4 and takes the Art. 63 annual allowance. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "specific_qualified_office"
+          ]
+        }
+      ],
+      "head_nurse": [
+        {
+          "level": "DS",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "Capo-ostetrica e di Direttore dei Corsi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial head nurse, head midwife or course director. Only the two clinical heads take the Art. 63 allowance. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "specific_ds_care_lead"
+          ]
+        }
+      ],
+      "head_midwife": [
+        {
+          "level": "DS",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "Capo-ostetrica e di Direttore dei Corsi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial head nurse, head midwife or course director. Only the two clinical heads take the Art. 63 allowance. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "specific_ds_care_lead"
+          ]
+        }
+      ],
+      "course_director": [
+        {
+          "level": "DS",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "Capo-ostetrica e di Direttore dei Corsi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial head nurse, head midwife or course director. Only the two clinical heads take the Art. 63 allowance. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "scientific_assistant": [
+        {
+          "level": "E",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Assistente: biologo, chimico, fisico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio. Art. 46 determines legal category by initial qualification."
+          }
+        }
+      ],
+      "classified_scientific_assistant": [
+        {
+          "level": "E",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Assistente: biologo, chimico, fisico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "scientific_assistant"
+          ]
+        }
+      ],
+      "scientific_coadjutor": [
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Coadiutore: biologo, chimico, fisico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Coadjutor biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist. Select the classified-facility profile for the higher Art. 64 amount. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "scientific_coadjutor"
+          ]
+        }
+      ],
+      "classified_scientific_coadjutor": [
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Coadiutore: biologo, chimico, fisico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Coadjutor biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist. Select the classified-facility profile for the higher Art. 64 amount. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "classified_hospital_coadjutor"
+          ]
+        }
+      ],
+      "classified_deputy_administrative_director": [
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "letto, Vicedirettore amministrativo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Deputy administrative director of a classified hospital, IRCCS or presidio, with the Art. 64 allowance. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "qualifying_senior_office"
+          ]
+        }
       ]
     },
     "individual_awards": {
@@ -8267,7 +8908,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "ba61d44807332196154e93f34b5e774f3b3cdc394495db7ae58f2880dc30501c",
+    "source_hash": "cb730c96a243bbf59cab3b7194ca3706cf024552e59263397bf7b3648a94751f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

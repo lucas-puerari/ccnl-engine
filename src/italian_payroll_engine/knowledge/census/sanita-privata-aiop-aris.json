@@ -2862,9 +2862,31 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[A]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[assistant_cook-1544.35]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[specialised_auxiliary-1544.35]"
       ],
-      "remediation": "Price a certified initial cleaning, manual or auxiliary profile at A, without assuming later seniority."
+      "remediation": "Price a certified initial cleaning, manual or auxiliary profile at A, without assuming later seniority. Initial assistant cook or specialised auxiliary, distinct from the pre-1999 A3 cohort."
+    },
+    {
+      "id": "worker_category_category_b2_other_profiles",
+      "institute": "worker_category",
+      "variant": "category_b2_other_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_b2_other_profiles",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[occasional_ambulance_driver-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[activity_organiser-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[aquatic_activity_technician-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[plant_worker-1669.36]"
+      ],
+      "remediation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker."
     },
     {
       "id": "worker_category_category_b3_profiles",
@@ -2913,9 +2935,11 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[C]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[qualified_technical_assistant-1857.14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[service_head-1857.14]"
       ],
-      "remediation": "Start the certified concept administrative or technical profile at C; treat the separate C care allowance by its own qualification."
+      "remediation": "Start the certified concept administrative or technical profile at C; treat the separate C care allowance by its own qualification. Initial holder of the specific technical title or service head; not the experienced concept clerk progression."
     },
     {
       "id": "worker_category_category_d_educator_l19",
@@ -2947,9 +2971,12 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[D]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[chaplain-1953.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[administrative_associate-1953.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[technical_professional_associate-1953.87]"
       ],
-      "remediation": "Use the verified D clinical, technical or rehabilitation profile to select base pay; the specialised cash duties are separate."
+      "remediation": "Use the verified D clinical, technical or rehabilitation profile to select base pay; the specialised cash duties are separate. The chaplain is a distinct D entry profile. Administrative associate is a D entry profile. Technical-professional associate is a D entry profile."
     },
     {
       "id": "worker_category_d2_coordinator_admin",
@@ -2992,6 +3019,23 @@
       "remediation": "Choose D4 above 250 in ordinary facilities or 121-150 in classified ones, with actual licensed beds, not headcount."
     },
     {
+      "id": "worker_category_d4_electronic_systems_analyst",
+      "institute": "worker_category",
+      "variant": "d4_electronic_systems_analyst",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d4_electronic_systems_analyst",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[electronic_systems_analyst-2217.30]"
+      ],
+      "remediation": "Electronic systems analyst enters at D4 and takes the Art. 63 annual allowance."
+    },
+    {
       "id": "worker_category_ds4_directors",
       "institute": "worker_category",
       "variant": "ds4_directors",
@@ -3024,6 +3068,60 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[coordination]"
       ],
       "remediation": "Select DS through DS3 from the starting D grade after two years of certified coordination, not just receipt of a coordination allowance."
+    },
+    {
+      "id": "worker_category_ds_initial_profiles",
+      "institute": "worker_category",
+      "variant": "ds_initial_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds_initial_profiles",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[head_nurse-2136.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[head_midwife-2136.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[course_director-2101.08]"
+      ],
+      "remediation": "Initial head nurse, head midwife or course director. Only the two clinical heads take the Art. 63 allowance."
+    },
+    {
+      "id": "worker_category_e1_deputy_administrative_director",
+      "institute": "worker_category",
+      "variant": "e1_deputy_administrative_director",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e1_deputy_administrative_director",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_deputy_administrative_director-3426.10]"
+      ],
+      "remediation": "Deputy administrative director of a classified hospital, IRCCS or presidio, with the Art. 64 allowance."
+    },
+    {
+      "id": "worker_category_e1_scientific_coadjutors",
+      "institute": "worker_category",
+      "variant": "e1_scientific_coadjutors",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e1_scientific_coadjutors",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_coadjutor-3389.52]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_coadjutor-3535.85]"
+      ],
+      "remediation": "Coadjutor biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist. Select the classified-facility profile for the higher Art. 64 amount."
     },
     {
       "id": "worker_category_e2_directors",
@@ -3062,6 +3160,24 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-251]"
       ],
       "remediation": "Choose E up to 150 beds, E1 from 151 to 250, and E2 above 250 for an ordinary facility administrative director."
+    },
+    {
+      "id": "worker_category_e_scientific_assistants",
+      "institute": "worker_category",
+      "variant": "e_scientific_assistants",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e_scientific_assistants",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_assistant-2410.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_assistant-2745.06]"
+      ],
+      "remediation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio."
     },
     {
       "id": "worker_category_operai_impiegati",

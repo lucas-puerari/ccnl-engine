@@ -2099,6 +2099,127 @@
       "requirement_ids": [
         "sickness_certified_therapy_days"
       ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "assistant_cook",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "Posizione A2:Aiuto cuoco, Ausiliario",
+      "requirement_ids": [
+        "worker_category_category_a_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "occasional_ambulance_driver",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 76,
+      "quote": "motoria in acqua, Operaio impiantista.",
+      "requirement_ids": [
+        "worker_category_category_b2_other_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "qualified_technical_assistant",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 78,
+      "quote": "Assistente tecnico dotato di titolo specifico",
+      "requirement_ids": [
+        "worker_category_category_c_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "chaplain",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 79,
+      "quote": "socio-sanitario); assistente sociale, cappellano.",
+      "requirement_ids": [
+        "worker_category_category_d_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "administrative_associate",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 80,
+      "quote": "Collaboratore amministrativo (già",
+      "requirement_ids": [
+        "worker_category_category_d_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "technical_professional_associate",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 80,
+      "quote": "Collaboratore tecnico-professionale",
+      "requirement_ids": [
+        "worker_category_category_d_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "electronic_systems_analyst",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 84,
+      "quote": "p.l.; Analista di sistemi elettronici.",
+      "requirement_ids": [
+        "worker_category_d4_electronic_systems_analyst"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "head_nurse",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 84,
+      "quote": "Capo-ostetrica e di Direttore dei Corsi.",
+      "requirement_ids": [
+        "worker_category_ds_initial_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "scientific_assistant",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "Assistente: biologo, chimico, fisico,",
+      "requirement_ids": [
+        "worker_category_e_scientific_assistants"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "scientific_coadjutor",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "Coadiutore: biologo, chimico, fisico,",
+      "requirement_ids": [
+        "worker_category_e1_scientific_coadjutors"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "classified_deputy_administrative_director",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "letto, Vicedirettore amministrativo di",
+      "requirement_ids": [
+        "worker_category_e1_deputy_administrative_director"
+      ]
     }
   ],
   "exclusions": [
