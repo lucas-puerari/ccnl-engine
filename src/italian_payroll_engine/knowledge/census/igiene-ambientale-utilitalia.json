@@ -5756,7 +5756,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_asso_short_absence_deduction asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Appendix B, art. 46 lett. C c. 2, p. 200: in a firm of the CCNL of 6 December 2016 each event of one to six days, past 13 days or six events in the year, loses 45.00 for the first four and 40.00 after. The engine applies the 35.00 and 45.00 of art. 43 G to every firm that states the deductions. Needs bands chosen by the earlier agreement of the employer."
     },
     {
       "id": "sickness_asso_short_absence_redistribution",
@@ -5801,7 +5801,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sickness_assoambiente_short_events asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Appendix B, art. 46 lett. C c. 2, p. 200: in a firm of the CCNL of 6 December 2016 each event of one to six days, past 13 days or six events in the year, loses 45.00 for the first four and 40.00 after. The engine applies the 35.00 and 45.00 of art. 43 G to every firm that states the deductions. Needs bands chosen by the earlier agreement of the employer."
     },
     {
       "id": "sickness_brief_fifth_or_sixth_35_euro",
@@ -5826,7 +5826,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
     },
     {
       "id": "sickness_brief_ninth_plus_45_euro",
@@ -5844,7 +5844,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
     },
     {
       "id": "sickness_double_comporto_after_twelve",
@@ -6079,7 +6079,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
     },
     {
       "id": "sickness_short_event_deduction",
@@ -6104,7 +6104,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
     },
     {
       "id": "sickness_short_event_exemptions",

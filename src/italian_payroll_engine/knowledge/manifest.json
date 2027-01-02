@@ -3738,7 +3738,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e7937a6ddefa9c766068207edaeb8d28e5cae66f7d32c87328d760bf780c8902",
+      "source_hash": "e04f7b30c173832e91eece14f1edb5acf4ba4d47714982949684b693d15a011a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/igiene-ambientale-utilitalia.json.gz",
