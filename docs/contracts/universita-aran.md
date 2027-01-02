@@ -185,7 +185,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 105 c. 1 b | calcolata |
     | Malattia | Art. 35 c. 14 | calcolata |
     | Malattia | Art. 35 c. 2 | calcolata |
-    | Malattia | Art. 35 cc. 1, 8 | calcolata |
+    | Malattia | Art. 35 cc. 1, 8, 15; art. 39 c. 2 | calcolata |
     | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"

@@ -1800,16 +1800,17 @@
       "variant": "full_reduced_bands",
       "source": {
         "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 35 cc. 1, 8"
+        "section": "Art. 35 cc. 1, 8, 15; art. 39 c. 2"
       },
       "discriminant": "full_reduced_bands",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83; Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_service_cause_keeps_pay_in_the_fifty_percent_band"
       ],
-      "remediation": "2008 pp. 28, 60 Arts. 35 c. 8, 83: 270 days full, 90 at 90%, 180 at 50% of fundamental tabular; Ateneo excluded."
+      "remediation": "CCNL 2008 art. 35(15) preserves 2000 art. 34(8)(a), fixed pensionable allowances. Ateneo is retained from day 11 and proportionately in reduced bands. 2008 art. 39(2) pays whole during protected service-cause illness. Locally assigned EP position pay on longer illness remains a declared residual; confirm whether it is covered by the fixed non-performance accessory clause."
     },
     {
       "id": "sickness_probation",
@@ -2466,13 +2467,13 @@
         "section": "Art. 39 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "CCNL Università 2008 art. 39 c. 1 PDF p. 30: full fundamental pay of art. 35 c. 8(a) PDF p. 28; art. 83 PDF p. 60 excludes Ateneo and EP position accessory pay on injury days. State employees receive no separate INAIL advance; the injury day itself retains ordinary pay.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_fundamental_not_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_tabellare_and_ateneo"
       ],
-      "remediation": "2008 art. 39(1) p. 30, \"intera retribuzione\": full waiting pay, advanced INAIL indemnity and employer top-up preserve monthly pay."
+      "remediation": "2008 art. 39(1), art. 35(15) and art. 31(2) read with 2000 art. 34(8)(a): keep fixed pensionable Ateneo in work injury (declared). No nationally inferred local EP position restoration or separate INAIL advance."
     }
   ]
 }

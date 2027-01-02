@@ -1707,7 +1707,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "f707aaee1d5abc3d9623eb22f5fbc4b070f50e6ffd55dbd88edb64d68937867d",
+    "source_hash": "ccad3a41d06db0e1ca6920c0cb53d90d963058da140fb8ba14c6af60b6991e5c",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2574,12 +2574,11 @@
           "section": "Art. 35 c. 8; Art. 83 c. 1",
           "quote": "Il trattamento economico fondamentale spettante al dipendente assente per malattia è il seguente:"
         },
-        "note": "CCNL 2008 art. 35 c. 8(a) PDF p. 28 grants fundamental pay, and art. 83 PDF p. 60 calls Ateneo and EP position accessory; 2024 art. 112 c. 1 PDF pp. 136-137 also calls EP position accessory. Both are excluded from ordinary illness, including after the ten-day statutory cut.",
-        "transformation": "30-day months: 270 full, 90 at 90%, 180 at 50% of fundamental pay; owed.excluded leaves IND_ATENEO and POSIZIONE_EP out of ordinary sick pay."
+        "note": "Art. 35(15) retains CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52 (https://www.uniroma1.it/sites/default/files/CCNL_univ_1998_2001.pdf). Declared reading: the fixed pensionable Ateneo is included after the statutory first ten days. The case-dependent EP position treatment is not inferred.",
+        "transformation": "Thirty-day months: 270 at full pay, 90 at 90%, 180 at 50%. The statutory first-ten-day cut applies only to unprotected days. The Ateneo follows the ordinary pay fractions from day eleven."
       },
       "owed": {
         "excluded": [
-          "IND_ATENEO",
           "POSIZIONE_EP"
         ]
       },
@@ -2600,6 +2599,24 @@
           "quote": "Ai dipendenti sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
         "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+      },
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-ccnl-universita-2006-2009-rev",
+            "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "30",
+          "section": "Art. 39 c. 2",
+          "quote": "al lavoratore spetta l’intera retribuzione di cui all’art. 35, comma 8, lett. a), per tutti i periodi di conservazione del posto"
+        },
+        "transformation": "Recognized service cause retains whole pay during the protected period, including the fixed Ateneo under the reading of art. 35(15) and 2000 art. 34(8)(a). The caller states whether the illness is recognized."
       }
     },
     "notice": {
@@ -2880,10 +2897,9 @@
             "section": "Art. 39 c. 1",
             "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
           },
-          "transformation": "2008 art. 39 c. 1 PDF p. 30 references art. 35 c. 8(a) PDF p. 28: full fundamental pay only. Art. 83 PDF p. 60 and 2024 art. 112 PDF pp. 136-137 classify Ateneo and EP position as accessory. The insured injury top-up leaves those allowances out on injury days. Public university employees are covered through the INAIL gestione per conto dello Stato, so no separate INAIL indemnity is advanced on the payslip (as with school and AFAM staff)."
+          "transformation": "Declared reading: art. 39(1) refers to art. 35(8)(a) read with art. 35(15) and art. 31(2), which recognize fixed pensionable accessory pay. CCNL 9 August 2000 art. 34(8)(a), PDF pp. 51–52, includes the fixed pensionable Ateneo. No national rule is inferred for locally assigned EP position pay. No separate INAIL indemnity is advanced."
         },
         "excluded": [
-          "IND_ATENEO",
           "POSIZIONE_EP"
         ],
         "inail_indemnity": false
