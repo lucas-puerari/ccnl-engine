@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.equalisation.ratei.rules import (
     bargained_in,
+    open_to_contract,
     ratei_elements,
     ratei_share,
 )
@@ -317,7 +318,8 @@ def owed_elements(
     Returns:
         The elements of the run's month, the employer stating no
         second-level bargaining in their year; none a seasonal business
-        owes only by an agreement it does not state.
+        owes only by an agreement it does not state, nor a fixed-term worker
+        one of the permanent staff alone.
     """
     return tuple(
         element
@@ -325,6 +327,7 @@ def owed_elements(
         if (
             element.second_level_difference or not request.employer.second_level_premium
         )
+        and open_to_contract(element, request)
         and _pays(element, request, kind)
         and not _left_to_agreements(element, request, ccnl)
         and (

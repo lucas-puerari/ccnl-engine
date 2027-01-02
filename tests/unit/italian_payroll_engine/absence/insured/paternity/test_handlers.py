@@ -125,6 +125,22 @@ def test_paternity_tops_up_only_the_stated_local_holiday(
     assert integrations == ({} if top_up is None else {"evt0_intg": top_up})
 
 
+def test_paternity_adds_what_inps_leaves_out_of_the_whole_pay() -> None:
+    """Telecom art. 38: 1988.73 / 26 = 76.49, less INPS 1988.73 * 13 / 12 / 30."""
+    leave = PaternityLeaveEvent(
+        (date(2026, 3, 2),), InpsSicknessBase(Decimal("1988.73"), Decimal(0))
+    )
+    request = _req(3, leave, slug="telecomunicazioni-asstel", level="C1")
+
+    effect = _handle_paternity_leave(leave, event_context(request))
+
+    assert {item.item_id: (item.kind, item.amount) for item in effect.items} == {
+        "evt0_abs": ("absence_deduction", Decimal("76.49")),
+        "evt0_inps": ("maternity_item", Decimal("71.82")),
+        "evt0_intg": ("absence_integration_item", Decimal("4.67")),
+    }
+
+
 def test_paternity_records_a_final_decision_for_modelled_leave() -> None:
     """Compulsory paternity is modelled even without a contract top-up."""
     leave = PaternityLeaveEvent(

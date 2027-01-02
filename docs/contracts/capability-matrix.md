@@ -64,7 +64,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 
 | Funzione | Descrizione | Ambito | Livello | Attuazione | Quando si applica | Gestore | Dati | Varianti | Etichetta | Regole (v / d / a / m) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7757 / 2522 / 0 / 0 |
+| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7748 / 2665 / 0 / 0 |
 | `seniority` | Scatti di anzianità | core | gross | native | decided | decision | `employment.seniority` | nessuna | attuato | 64 / 73 / 0 / 0 |
 | `worker_category` | Categoria lavoratore (dichiarata o fissata dal livello) | core | gross | native | decided | decision | `employment.category` | nessuna | attuato | nessuna regola inclusa |
 | `inps_employee` | Contributi INPS a carico dipendente | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 57 / 30 / 62 / 0 |
@@ -92,7 +92,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `termination_notice` | Preavviso: indennità sostitutiva del preavviso non lavorato (art. 2118 c.c.), dovuta dal datore, sulla tabella CCNL; tassazione separata con l'aliquota del TFR (art. 19 c. 2 TUIR) | scenario | work_rules | native | event | event | nessuno | notice_indemnity | attuato | nessuna regola inclusa |
 | `extraordinary_leave` | Congedo straordinario art. 42 c. 5 D.Lgs. 151/2001: indennità INPS sull'ultima retribuzione entro il massimale annuo, anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `workplace_injury` | Infortunio sul lavoro: giorno dell'evento, carenza, indennità INAIL e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | injury_day_and_carenza, inail_indemnity, ccnl_top_up | verificato | 1 / 0 / 0 / 0 |
-| `termination_residual_leave` | Indennità sostitutiva di ferie e permessi residui alla cessazione, sulla base del CCNL | scenario | gross | native | termination_run | decision | `employment.employment_period`, `opening_balances.leave_balances` | nessuna | attuato | 49 / 15 / 0 / 0 |
+| `termination_residual_leave` | Indennità sostitutiva di ferie e permessi residui alla cessazione, sulla base del CCNL | scenario | gross | native | termination_run | decision | `employment.employment_period`, `opening_balances.leave_balances` | nessuna | attuato | 49 / 21 / 0 / 0 |
 | `naspi_dismissal` | Contributo NASpI per le interruzioni dei rapporti a tempo indeterminato e di apprendistato (L. 92/2012 art. 2 cc. 31-32): 41% del massimale mensile NASpI per ogni dodici mesi di anzianità negli ultimi tre anni | scenario | net | native | termination_run | decision | `employment.employment_period` | nessuna | verificato | 2 / 0 / 0 / 0 |
 | `termination_tfr` | Liquidazione TFR a tassazione separata (artt. 17 e 19 TUIR): fondo, quote dell'anno e aliquota media calcolati, importo e aliquota del chiamante come override; anticipazioni pagate in corso di rapporto da un datore che non è sostituto d'imposta, tolte dal fondo e dalla liquidazione dell'anno | scenario | net | native | event | event | nessuno | nessuna | attuato | 2 / 4 / 0 / 0 |
 | `contract_renewal_arrears` | Arretrati rinnovo contratto: tassazione separata se di anni precedenti (aliquota dal chiamante), ordinaria se dell'anno | scenario | gross | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
@@ -119,14 +119,14 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `addizionale_comunale` | Addizionale comunale IRPEF | core | net | native | decided | decision | `facts.comune_belfiore` | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `family_deductions` | Detrazioni familiari a carico (Art. 12 TUIR) | core | net | native | decided | decision | `facts.family_composition`, `current_year` | children, other_dependants, sole_parent_first_child, spouse, spouse_increase_bands | semplificato | 4 / 0 / 4 / 0 |
 | `art15_deductions` | Detrazioni art. 15 TUIR al conguaglio per gli oneri trattenuti o erogati dal datore (art. 23 c. 3 DPR 600/1973): spese sanitarie e premi assicurativi | core | net | native | decided | decision | `current_year.art15_expenses` | nessuna | attuato | nessuna regola inclusa |
-| `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1142 / 165 / 0 / 0 |
-| `night_work` | Lavoro notturno | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 381 / 5 / 0 / 0 |
-| `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 846 / 40 / 0 / 0 |
-| `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 410 / 34 / 0 / 0 |
+| `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1136 / 191 / 0 / 0 |
+| `night_work` | Lavoro notturno | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 381 / 10 / 0 / 0 |
+| `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 837 / 65 / 0 / 0 |
+| `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 410 / 40 / 0 / 0 |
 | `standby` | Reperibilità (importi del CCNL per livello) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
-| `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 137 / 0 / 0 / 0 |
-| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 135 / 33 / 0 / 0 |
-| `sickness` | Malattia: episodi su più periodi, carenza, fasce INPS e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | multi_period_episode, inps_bands_and_carenza, ccnl_tiers | attuato | 181 / 110 / 0 / 0 |
+| `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 138 / 0 / 0 / 0 |
+| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 135 / 51 / 0 / 0 |
+| `sickness` | Malattia: episodi su più periodi, carenza, fasce INPS e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | multi_period_episode, inps_bands_and_carenza, ccnl_tiers | attuato | 180 / 111 / 0 / 0 |
 | `fringe_benefit` | Fringe benefit (informativo) | scenario | work_rules | native | event | event | nessuno | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `travel_allowance` | Indennità di trasferta (importo giornaliero dal chiamante, quota esente art. 51 c. 5 TUIR) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
 | `welfare` | Welfare aziendale (informativo) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
@@ -136,7 +136,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `nurse_overtime_substitute_tax` | Imposta sostitutiva straordinari infermieri L. 207/2024 art. 1 c. 354 e L. 199/2025 art. 1 cc. 944-945 | core | net | native | decided | decision | `employment.private_nurse_overtime` | nessuna | attuato | nessuna regola inclusa |
 | `bilateral_funds` | Fondi bilaterali (importi dal chiamante) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
 | `contractual_funds` | Fondi sanitari e bilaterali del CCNL, o l'elemento distinto dovuto al lavoratore in loro vece | core | net | native | decided | decision | `employer.contractual_funds` | nessuna | verificato | 175 / 0 / 0 / 0 |
-| `pension_fund_contribution` | Previdenza complementare CCNL su adesione e contributo contrattuale | core | net | native | decided | decision | `employment.pension_fund` | ccnl_fund_on_enrolment, ccnl_contractual_contribution | semplificato | 293 / 120 / 10 / 0 |
+| `pension_fund_contribution` | Previdenza complementare CCNL su adesione e contributo contrattuale | core | net | native | decided | decision | `employment.pension_fund` | ccnl_fund_on_enrolment, ccnl_contractual_contribution | semplificato | 293 / 122 / 10 / 0 |
 | `assistance_contribution` | Contributi di assistenza contrattuale per ora retribuita (Cas.Sa.Colf, lavoro domestico) | core | net | native | decided | decision | `facts.contributable_hours` | nessuna | verificato | 3 / 0 / 0 / 0 |
 
 Per le righe di ogni contratto, vedi l'[indice dei contratti](register/index.md#tabella).
