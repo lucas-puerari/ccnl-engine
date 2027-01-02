@@ -5,47 +5,92 @@
     {
       "level_code": "A1",
       "as_of": "2028-12-01",
-      "expected_monthly": "1518.96"
+      "expected_monthly": "1494.68"
     },
     {
       "level_code": "A2",
       "as_of": "2028-12-01",
-      "expected_monthly": "1701.25"
+      "expected_monthly": "1672.59"
     },
     {
       "level_code": "B1",
       "as_of": "2028-12-01",
-      "expected_monthly": "1862.81"
+      "expected_monthly": "1830.33"
     },
     {
       "level_code": "B2",
       "as_of": "2028-12-01",
-      "expected_monthly": "2020.45"
+      "expected_monthly": "1984.40"
     },
     {
       "level_code": "C1",
       "as_of": "2028-12-01",
-      "expected_monthly": "2186.73"
+      "expected_monthly": "2146.73"
     },
     {
       "level_code": "C2",
       "as_of": "2028-12-01",
-      "expected_monthly": "2263.82"
+      "expected_monthly": "2221.96"
     },
     {
       "level_code": "C3",
       "as_of": "2028-12-01",
-      "expected_monthly": "2559.28"
+      "expected_monthly": "2510.34"
     },
     {
       "level_code": "C4",
       "as_of": "2028-12-01",
-      "expected_monthly": "2814.86"
+      "expected_monthly": "2759.87"
     },
     {
       "level_code": "D1",
       "as_of": "2028-12-01",
-      "expected_monthly": "2814.86"
+      "expected_monthly": "2759.87"
+    },
+    {
+      "level_code": "CRM-A1",
+      "as_of": "2028-12-01",
+      "expected_monthly": "1488.65"
+    },
+    {
+      "level_code": "CRM-B1",
+      "as_of": "2028-12-01",
+      "expected_monthly": "1665.49"
+    },
+    {
+      "level_code": "CRM-B2",
+      "as_of": "2028-12-01",
+      "expected_monthly": "1822.25"
+    },
+    {
+      "level_code": "CRM-B3",
+      "as_of": "2028-12-01",
+      "expected_monthly": "1975.39"
+    },
+    {
+      "level_code": "CRM-C1",
+      "as_of": "2028-12-01",
+      "expected_monthly": "2136.73"
+    },
+    {
+      "level_code": "CRM-C2",
+      "as_of": "2028-12-01",
+      "expected_monthly": "2211.50"
+    },
+    {
+      "level_code": "CRM-C3",
+      "as_of": "2028-12-01",
+      "expected_monthly": "2498.13"
+    },
+    {
+      "level_code": "CRM-C4",
+      "as_of": "2028-12-01",
+      "expected_monthly": "2746.13"
+    },
+    {
+      "level_code": "CRM-D1",
+      "as_of": "2028-12-01",
+      "expected_monthly": "2746.13"
     }
   ],
   "seniority_checks": [
@@ -97,20 +142,38 @@
   ],
   "apprenticeship_uc_checks": [
     {
-      "level_code": "B1",
+      "level_code": "C1",
       "track_name": "professionalizzante",
       "months_elapsed": 1,
       "expected_levels_below": 2
     },
     {
-      "level_code": "B1",
+      "level_code": "C1",
       "track_name": "professionalizzante",
       "months_elapsed": 19,
       "expected_levels_below": 1
     },
     {
-      "level_code": "B1",
+      "level_code": "C1",
       "track_name": "professionalizzante",
+      "months_elapsed": 37,
+      "expected_levels_below": 0
+    },
+    {
+      "level_code": "B1",
+      "track_name": "professionalizzante_terzo_livello",
+      "months_elapsed": 1,
+      "expected_levels_below": 1
+    },
+    {
+      "level_code": "B1",
+      "track_name": "professionalizzante_terzo_livello",
+      "months_elapsed": 19,
+      "expected_levels_below": 1
+    },
+    {
+      "level_code": "B1",
+      "track_name": "professionalizzante_terzo_livello",
       "months_elapsed": 37,
       "expected_levels_below": 0
     }

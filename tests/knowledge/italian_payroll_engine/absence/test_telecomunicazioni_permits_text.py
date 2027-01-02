@@ -26,7 +26,11 @@ from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     DisciplinaryFineEvent,
+    HourlyParentalLeaveEvent,
+    InpsSicknessBase,
     InsuredPermitKind,
+    LeaveHours,
+    ParentalLeaveTaken,
     StudyPermitEvent,
     StudyPermitKind,
 )
@@ -113,3 +117,20 @@ def test_a_fine_takes_three_hours_at_most(fine: str, taken: str) -> None:
     assert cents(run_tlc(events=(event,)), "disciplinary_fine") == {
         "disciplinary_fine": taken
     }
+
+
+def test_parental_leave_by_the_hour() -> None:
+    """Art. 38 c. 8, p. 100, half of the day twice: 91.96 taken off, 30% from INPS.
+
+    INPS day: 3,000.00 / 30 x 13 / 12 = 108.33, 30% of it 32.50.
+    """
+    event = HourlyParentalLeaveEvent(
+        tuple(LeaveHours(date(2026, 3, d), Decimal(4)) for d in (3, 4)),
+        date(2020, 1, 1),
+        ParentalLeaveTaken(0, 0, 0),
+        Decimal(8),
+        parental_base_pay=InpsSicknessBase(Decimal(3000), Decimal(0)),
+        local_hourly_agreement=False,
+    )
+
+    assert events_pay(run_tlc(events=(event,))) == ["91.96", "32.50"]

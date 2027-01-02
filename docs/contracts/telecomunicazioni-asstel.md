@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 161 su 182 |
+| **Clausole con risposta** | 170 su 182 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -33,7 +33,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **C1** | 1.998,73 € | 2.048,73 € | 2.048,73 € | 2.048,73 € | 2.146,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=1998.73+from+2026-12-01%3B+2048.73+from+2027-07-01%3B+2048.73+from+2027-12-01%3B+2048.73+from+2028-07-01%3B+2146.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **B2** | 1.850,97 € | 1.896,05 € | 1.896,05 € | 1.896,05 € | 1.984,40 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1850.97+from+2026-12-01%3B+1896.05+from+2027-07-01%3B+1896.05+from+2027-12-01%3B+1896.05+from+2028-07-01%3B+1984.40+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **B1** | 1.710,86 € | 1.751,22 € | 1.751,22 € | 1.751,22 € | 1.830,33 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1710.86+from+2026-12-01%3B+1751.22+from+2027-07-01%3B+1751.22+from+2027-12-01%3B+1751.22+from+2028-07-01%3B+1830.33+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **A2** | 1.567,39 € | 1.602,93 € | 1.602,93 € | 1.602,93 € | 1.672,60 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1567.39+from+2026-12-01%3B+1602.93+from+2027-07-01%3B+1602.93+from+2027-12-01%3B+1602.93+from+2028-07-01%3B+1672.60+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.567,39 € | 1.602,93 € | 1.602,93 € | 1.602,93 € | 1.672,59 € | +69,66 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1567.39+from+2026-12-01%3B+1602.93+from+2027-07-01%3B+1602.93+from+2027-12-01%3B+1602.93+from+2028-07-01%3B+1672.59+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.405,52 € | 1.435,64 € | 1.435,64 € | 1.435,64 € | 1.494,68 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1405.52+from+2026-12-01%3B+1435.64+from+2027-07-01%3B+1435.64+from+2027-12-01%3B+1435.64+from+2028-07-01%3B+1494.68+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
@@ -102,7 +102,7 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 39 clausole, 33 calcolate"
+??? note "Paga base: 39 clausole, 34 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo (2 clausole) | Art. 56 | calcolata |
@@ -111,9 +111,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Elemento retributivo di settore (2 clausole) | Allegato 1 | calcolata |
     | Minimi dei vecchi livelli | Allegato 1 | calcolata |
     | Minimi dei vecchi livelli (2 clausole) | Allegato 1 | non cambia la busta paga |
-    | Minimo tabellare (3 clausole) | Allegato 1 | calcolata |
-    | Minimo tabellare | Allegato 1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
+    | Minimo tabellare (4 clausole) | Allegato 1 | calcolata |
+    | Minimo tabellare | Art. 15 comma 4 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 20 comma 12 | calcolata |
     | Minimo tabellare | Art. 23 area A | calcolata |
     | Minimo tabellare | Art. 23 area B | calcolata |
@@ -156,7 +155,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Premio una tantum pregresso | Allegato 7 | non cambia la busta paga |
     | Tredicesima (2 clausole) | Art. 43 | calcolata |
 
-??? note "Orario, straordinari e turni: 27 clausole, 17 calcolate"
+??? note "Orario, straordinari e turni: 27 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 30 | calcolata |
@@ -165,7 +164,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro notturno (3 clausole) | Art. 30 | calcolata |
     | Lavoro notturno | Art. 30 | non cambia la busta paga |
     | Lavoro notturno | Art. 30 c. 12 | non ancora calcolata |
-    | Orario di lavoro | Art. 26 comma 1 | non ancora calcolata |
+    | Orario di lavoro | Art. 26 comma 1 | calcolata |
     | Pausa retribuita | Art. 26 comma 7 | non cambia la busta paga |
     | Reperibilità (2 clausole) | Art. 27 comma 4 | non cambia la busta paga |
     | Straordinario | Art. 26 comma 2 | non ancora calcolata |
@@ -210,8 +209,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 37 | calcolata |
     | Malattia | Art. 16 c. 8 | non ancora calcolata |
-    | Malattia (5 clausole) | Art. 36 | calcolata |
-    | Malattia | Art. 36 | calcolata, lettura da confermare |
+    | Malattia (6 clausole) | Art. 36 | calcolata |
     | Malattia | Art. 36 | non cambia la busta paga |
     | Malattia | Art. 36 c. 10 | calcolata |
 
@@ -220,13 +218,13 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Congedo di maternità | Art. 38 | calcolata |
     | Congedo di paternità (2 clausole) | Art. 38 | non ancora calcolata |
-    | Congedo parentale | Art. 38 | calcolata, lettura da confermare |
+    | Congedo parentale | Art. 38 | calcolata |
     | Permessi retribuiti legge 104 | Art. 39 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 8 clausole, 6 calcolate"
+??? note "Indennità, trasferte e rimborsi: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di trasferta | Art. 44 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Art. 44 | non cambia la busta paga |
     | Indennità fissa contrattuale (2 clausole) | Allegato 1 | calcolata |
     | Indennità fissa contrattuale | Art. 23 C comma 5 | calcolata |
     | Indennità fissa contrattuale | Art. 23 area D | calcolata |
@@ -243,7 +241,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Part-time | Art. 2 Parte speciale CRM/BPO | calcolata |
     | Part-time | Art. 2 Parte speciale CRM/BPO | non ancora calcolata |
 
-??? note "Fondi, previdenza e welfare: 21 clausole, 5 calcolate"
+??? note "Fondi, previdenza e welfare: 21 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Contributi al fondo Telemaco | Allegato 4 | non cambia la busta paga |
@@ -252,10 +250,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Contributi alla previdenza complementare | Allegato 10 | calcolata |
     | Contributi alla previdenza complementare | Allegato 10 | non cambia la busta paga |
     | Fondo di solidarietà (4 clausole) | Allegato 5 | non cambia la busta paga |
-    | Fondo di solidarietà (2 clausole) | Allegato 6 | non ancora calcolata |
+    | Fondo di solidarietà (2 clausole) | Allegato 6 | calcolata |
     | Fondo di solidarietà (3 clausole) | Allegato 6 | non cambia la busta paga |
-    | Fondo sanitario (2 clausole) | Art. 55 | calcolata |
-    | Fondo sanitario | Art. 55 | non ancora calcolata |
+    | Fondo sanitario (3 clausole) | Art. 55 | calcolata |
     | Fondo sanitario | Art. 55 | non cambia la busta paga |
 
 ??? note "Trattenute, sindacato e sanzioni: 5 clausole, 2 calcolate"

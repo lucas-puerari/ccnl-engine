@@ -1441,7 +1441,7 @@
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "1672.60",
+            "value": "1672.59",
             "provenance": {
               "status": "derived",
               "location": {
@@ -1524,7 +1524,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "The minimum of December 2028 is the one printed, 1,672.59 = 1,602.93 + 69.66. The total printed beside it, 1,701.25, is one cent more than 1,672.59 + 28.65."
       },
       "absent_subsectors": [
         "crm_bpo"
@@ -5530,7 +5531,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "ac23b093f6d831bf105097be43c00215c8d22b0611536c86f433890cc389cb99",
+    "source_hash": "c17bffe69fe7f06f2d66e0f7c5eddc9c6b33783f8dc3732c46a68d0206611c4e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

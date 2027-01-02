@@ -173,8 +173,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-1405.52]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-1567.39]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -191,7 +191,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-1710.86]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -208,7 +208,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-1850.97]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -225,7 +225,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -242,7 +242,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -259,7 +259,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-2067.07]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -276,7 +276,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-2329.57]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -293,7 +293,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -541,11 +541,21 @@
         "section": "Allegato 1"
       },
       "discriminant": "general_increments_2026_2027",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#levels",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The steps of December 2026, July 2027 and December 2028 are in the data, as printed; the run of December 2026 is proved (row base_salary_general_table). To prove: a run of July 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
+      ],
+      "remediation": "To recheck with a run of December 2028, when the tax tables of that year are there"
     },
     {
       "id": "base_salary_general_table",
@@ -560,15 +570,15 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-1405.52]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-1567.39]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-1710.86]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-1850.97]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-2067.07]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-2329.57]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -633,11 +643,13 @@
         "section": "Art. 15 comma 4"
       },
       "discriminant": "probation_worked_only",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 15 c. 4, p. 24: pay to the last day. To prove: a run of who leaves during the probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_who_leaves_in_the_probation_is_paid_the_days_of_service"
+      ],
+      "remediation": "Recheck art. 15 c. 4 at the next renewal"
     },
     {
       "id": "bonus_pdr_company",
@@ -843,7 +855,7 @@
       "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -894,7 +906,7 @@
       "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -911,7 +923,7 @@
       "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -924,11 +936,13 @@
         "section": "Art. 55"
       },
       "discriminant": "covered_leave",
-      "rule": "ccnl/telecomunicazioni-asstel:health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 55 c. 3 e), p. 123: the yearly amount is due in the protected absences too. To prove: a July run of a worker on leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_is_due_in_a_month_of_leave"
+      ],
+      "remediation": "The twelve months of cover after a collective dismissal are outside a payslip"
     },
     {
       "id": "health_fund_employer_120_annual",
@@ -1808,9 +1822,11 @@
       "discriminant": "hourly_half_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.parental_hourly",
       "calculation": "src/italian_payroll_engine: parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 38 c. 8, p. 100: parental leave by the hour, up to half of the day; in the data (work_rules.parental_hourly). To prove with a payslip."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_parental_leave_by_the_hour"
+      ],
+      "remediation": "Recheck art. 38 c. 8 at the next renewal"
     },
     {
       "id": "part_time_crm_bpo_supplement_15",
@@ -2049,15 +2065,15 @@
       "calculation": "sector_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-1405.52]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-1567.39]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-1710.86]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-1850.97]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-2067.07]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-2329.57]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -2289,11 +2305,14 @@
         "section": "Art. 36"
       },
       "discriminant": "rolling_three_years",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.window_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "In the data (work_rules.sickness_rules.cumulation.window_years). To prove: a payslip with episodes more than three years before."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_the_days_of_the_last_three_years_count[in-the-window]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sickness_scope_text.py::test_the_days_of_the_last_three_years_count[out-of-the-window]"
+      ],
+      "remediation": "The caller states the earlier episodes"
     },
     {
       "id": "solidarity_fund_earnings_80_percent",
@@ -2379,11 +2398,14 @@
         "section": "Allegato 6"
       },
       "discriminant": "ordinary_0_75",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.solidarity_funds",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The data has 0.50% and 0.25% from February 2027, the fourth pay month after the publication of the D.I. of 1 September 2026: the day of publication is still to be found."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_inside_the_cigo[2026-industria-2.98-5.97]",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_inside_the_cigo[2027-industria-5.16-10.32]"
+      ],
+      "remediation": "From February 2027, the fourth pay month after the gazette of 6 October 2026"
     },
     {
       "id": "solidarity_fund_outside_title_i_0_80",
@@ -2394,11 +2416,14 @@
         "section": "Allegato 6"
       },
       "discriminant": "outside_title_i_0_80",
-      "rule": "ccnl/telecomunicazioni-asstel:solidarity_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.solidarity_funds",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "In the data by sector and date (parameters.solidarity_funds); to prove with a payslip of an employer outside the CIGO."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_outside_the_cigo[2026-8.29]",
+        "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_solidarity_fund_outside_the_cigo[2027-10.67]"
+      ],
+      "remediation": "The sector of the employer is stated by the caller (EmployerProfile.inps_sector)"
     },
     {
       "id": "solidarity_fund_termination_integration",
@@ -2836,11 +2861,11 @@
         "section": "Art. 44"
       },
       "discriminant": "company_daily",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.capability_basis.travel_allowance",
+      "rule": "«secondo le prassi in atto a livello aziendale»",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 43 c. 2, p. 107: set by the company practice, the caller states it."
+      "remediation": "Art. 43 c. 2, p. 107: delegated, in the data."
     },
     {
       "id": "travel_reimbursement_expenses",
@@ -3039,15 +3064,15 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-1405.52]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-1567.39]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-1710.86]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-1850.97]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-2067.07]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-2329.57]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -3064,15 +3089,15 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-1405.52]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-1567.39]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-1710.86]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-1850.97]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-2067.07]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-2329.57]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-2556.60]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A1-january0-later0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[A2-january1-later1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B1-january2-later2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[B2-january3-later3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C2-january5-later5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C3-january6-later6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C4-january7-later7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "Recheck the table of Allegato 1 at the next step of pay"
     },
@@ -3089,8 +3114,8 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-1998.73]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-2556.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[C1-january4-later4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_the_general_table[D1-january8-later8]"
       ],
       "remediation": "The caller states the category"
     },
@@ -3103,11 +3128,13 @@
         "section": "Art. 26 comma 1"
       },
       "discriminant": "weekly_40",
-      "rule": "ccnl/telecomunicazioni-asstel:working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.hourly_divisor",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 26 c. 1, p. 73: the week of the full-time worker, read by the part-time share (part_time_prorated). To prove alone."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_the_pay_follows_the_hours"
+      ],
+      "remediation": "The caller states the week of a part-time worker"
     },
     {
       "id": "workplace_injury_sick_pay_schedule",

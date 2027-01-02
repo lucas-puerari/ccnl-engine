@@ -9,6 +9,11 @@ Art. 55 c. 3, p. 123: "un contributo complessivo pro capite pari a 120€ annui 
 carico azienda", 60.00 for the half year from 1 July 2026 (fund circular
 1/2026), for fixed-term staff of 12 months or more.
 
+Solidarity fund of the sector (D.I. of 4 August 2023, art. 7): 0.45% of every
+enterprise, two thirds on the employer; 0.75% from February 2027 (D.I. of 1
+September 2026).  Who is outside the CIGO pays "un contributo ordinario mensile
+dello 0,80%" too, Allegato 6, p. 177.
+
 Art. 13 c. 2, p. 22: dues of 1% of minimo and ex contingenza, 1,948.73 less the
 EDR of 10.33: 19.38.
 """
@@ -21,10 +26,12 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import InvalidInputError, PeriodResult
+from italian_payroll_engine.events import InpsSicknessBase, MaternityLeaveEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     PensionFundEnrolment,
+    TaxSector,
 )
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     cents,
@@ -83,3 +90,41 @@ def test_the_health_fund_of_fixed_term_staff(last: date, paid: str) -> None:
     )
 
     assert cents(result, "sanita_tlc") == {"sanita_tlc": paid}
+
+
+def test_the_health_fund_is_due_in_a_month_of_leave() -> None:
+    """Art. 55 c. 3 e): "periodi di sospensione" paid by INPS, here the maternity."""
+    leave = MaternityLeaveEvent(
+        date(2026, 7, 1),
+        date(2026, 7, 31),
+        maternity_base_pay=InpsSicknessBase(Decimal(1989), Decimal(0)),
+    )
+
+    assert cents(run_tlc(7, events=(leave,)), "sanita_tlc") == {"sanita_tlc": "60.00"}
+
+
+@pytest.mark.parametrize(
+    ("year", "sector", "worker", "employer"),
+    [
+        (2026, TaxSector.INDUSTRIA, "2.98", "5.97"),
+        (2027, TaxSector.INDUSTRIA, "5.16", "10.32"),
+    ],
+)
+def test_the_solidarity_fund_inside_the_cigo(
+    year: int, sector: TaxSector, worker: str, employer: str
+) -> None:
+    """0.15% and 0.30% of 1,989, then 0.25% and 0.50% of 2,064."""
+    result = run_tlc(year=year, employer={"inps_sector": sector})
+    paid = {c.name: str(c.amount) for c in result.contribution_breakdown.components}
+
+    assert paid["solidarity_fund_employee"] == worker
+    assert paid["solidarity_fund_employer"] == employer
+
+
+@pytest.mark.parametrize(("year", "worker"), [(2026, "8.29"), (2027, "10.67")])
+def test_the_solidarity_fund_outside_the_cigo(year: int, worker: str) -> None:
+    """A third of 1.25% of 1,989, then a third of 1.55% of 2,064."""
+    result = run_tlc(year=year, employer={"inps_sector": TaxSector.TERZIARIO})
+    paid = {c.name: str(c.amount) for c in result.contribution_breakdown.components}
+
+    assert paid["non_ivs_employee"] == worker

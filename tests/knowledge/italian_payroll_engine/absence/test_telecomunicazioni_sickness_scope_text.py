@@ -12,13 +12,18 @@ whole month past the 180th day the half is due, 994.37, and 994.36 is lost.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     run_tlc,
 )
@@ -58,7 +63,32 @@ def test_whole_pay_after_probation() -> None:
 
 
 def test_half_pay_after_180_days() -> None:
-    """Sick from 1 January: September is past the 180th day, 29 June."""
+    """From 1 January: September is past 240 days, 180 and the 60 of c. 22."""
     period = EmploymentPeriod(date(2025, 1, 1))
 
     assert _lost(9, date(2026, 1, 1), date(2026, 9, 30), period) == Decimal("994.36")
+
+
+@pytest.mark.parametrize(
+    ("first", "rate"),
+    [(date(2022, 3, 1), 100), (date(2024, 3, 1), 50)],
+    ids=["out-of-the-window", "in-the-window"],
+)
+def test_the_days_of_the_last_three_years_count(first: date, rate: int) -> None:
+    """Art. 36 c. 11, p. 96: 250 days, more or less than three years before.
+
+    Of a long illness 60 days are left out (c. 22): 190 are past the 180 at 100%.
+    """
+    work = bundled_repository().load_ccnl("telecomunicazioni-asstel").work_rules
+    assert work is not None
+    rules = work.sickness_rules
+    assert rules is not None
+    assert rules.cumulation is not None
+    day = date(2026, 3, 2)
+    earlier = SicknessEpisode("old", first, first + timedelta(days=249))
+    episode = SicknessEpisode("new", day, day)
+    treatment = CumulativeTreatment(
+        rules, rules.cumulation, episode, (earlier,), SicknessWorker()
+    )
+
+    assert treatment.paid_rate(day) * 100 == Decimal(rate)

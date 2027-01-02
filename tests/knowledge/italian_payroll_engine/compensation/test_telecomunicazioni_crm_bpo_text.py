@@ -157,3 +157,10 @@ def test_the_notice_on_a_change_of_contractor(
     asked = [str(i) for i in result.issues if i.code == "notice_owed_by_worker"]
     assert events_pay(result) == paid
     assert [o in a for o, a in zip(owed, asked, strict=True)] == [True] * len(owed)
+
+
+def test_the_step_of_december_2027() -> None:
+    """P. 156: 1,983.73 at the 5th level."""
+    result = run_tlc(12, year=2027, level="CRM-C1", employer=_CRM)
+
+    assert cents(result, "base_salary") == {"base_salary": "1983.73"}

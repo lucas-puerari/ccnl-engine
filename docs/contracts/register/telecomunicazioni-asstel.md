@@ -10,7 +10,7 @@
 | **Lavoratori** | 132.714 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 161 su 182 |
+| **Clausole con risposta** | 170 su 182 |
 
 [← Scheda del contratto](../telecomunicazioni-asstel.md)
 
@@ -198,7 +198,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 | `C1` | C1 — Grade 5, advanced professional and managerial capabilities with high-level knowledge | € 2,146.73 | 2028-12-01 |
 | `B2` | B2 — Grade 4, qualified specialist knowledge | € 1,984.40 | 2028-12-01 |
 | `B1` | B1 — Grade 3, theoretical and practical knowledge of medium complexity | € 1,830.33 | 2028-12-01 |
-| `A2` | A2 — Grade 2, basic professional knowledge | € 1,672.60 | 2028-12-01 |
+| `A2` | A2 — Grade 2, basic professional knowledge | € 1,672.59 | 2028-12-01 |
 | `A1` | A1 — Grade 1, predominantly manual tasks requiring no professional knowledge | € 1,494.68 | 2028-12-01 |
 
 ## Semplificazioni note

@@ -8,6 +8,7 @@ The premiums of art. 30 are on 1,948.73 over 173, 11.2644 an hour.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
@@ -51,8 +52,9 @@ def run_tlc(
     employment: dict[str, Any] | None = None,
     employer: dict[str, Any] | None = None,
     opening: PeriodState | None = None,
+    year: int = 2026,
 ) -> PeriodResult:
-    """Calculate a 2026 run of a full-time impiegato, a quadro at level D1.
+    """Calculate a run of a full-time impiegato, a quadro at level D1.
 
     Returns:
         The payroll result for the specified month and events.
@@ -78,8 +80,8 @@ def run_tlc(
     }
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun(run_kind=kind, month=month, year=2026),
-            payment_date=date(2026, month, 27),
+            run=PayrollRun(run_kind=kind, month=month, year=year),
+            payment_date=date(year, month, 27),
             employment=Employment(**worker),
             employer=EmployerProfile(**{
                 "headcount": Headcount(20),
@@ -107,7 +109,7 @@ def cents(result: PeriodResult, *items: str) -> dict[str, str]:
         The amounts by the name asked for, without the period of the item id.
     """
     found = {
-        i.item_id.split("_2026-")[0]: str(i.amount)
+        re.split(r"_20\d\d-", i.item_id)[0]: str(i.amount)
         for i in result.pay_items
         if "_evt" not in i.item_id
     }

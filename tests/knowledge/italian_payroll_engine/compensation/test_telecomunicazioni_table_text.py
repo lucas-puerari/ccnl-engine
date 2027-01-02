@@ -2,18 +2,20 @@
 
 Coordinated text of the CCNL of 11 November 2025, Allegato 1, PDF p. 154,
 "Tabella b) Riepilogo Retribuzione Contrattuale Parte Generale": the minimum
-with ex contingenza and EDR from 1 January and from 1 December 2026, and the
-sector element (ERS).  The 7th level has 59.39 and the quadri 98.13 on top.
-January: 1,948.73 + 40.00 = 1,988.73 at the 5th level (C1), 2,487.93 + 54.99 +
-59.39 = 2,602.31 at the 7th (C4).  Codes from Allegato 9, p. 203.
+with ex contingenza and EDR from 1 January and 1 December 2026 and from 1 July
+2027, and the sector element (ERS).  The 7th level has 59.39 and the quadri
+98.13 on top.  January: 1,948.73 + 40.00 = 1,988.73 at the 5th level (C1),
+2,487.93 + 54.99 + 59.39 = 2,602.31 at the 7th (C4).  Codes from Allegato 9, p.
+203.
 
 Art. 42, p. 106: a thirteenth of the month's pay, "la frazione di mese superiore
 a quindici giorni" being a whole month.  Art. 41, p. 104: a step every two years,
 25.56 at C1, paid from the month after; the steps of before 28 June 2000 "negli
 importi a suo tempo riconosciuti".  Art. 28 cc. 4, 5 and 7, pp. 78-79: 1/26 for a
 holiday on a Sunday, 4 November being kept on the first Sunday of the month, and
-nothing for one on the substitute rest day.  Art. 51, p. 117: overtime is out of
-the TFR.
+nothing for one on the substitute rest day.  Art. 15 c. 4, p. 24: who leaves in
+the probation is paid "per il solo periodo di servizio prestato".  Art. 51, p.
+117: overtime is out of the TFR.
 """
 
 from __future__ import annotations
@@ -26,9 +28,11 @@ import pytest
 from italian_payroll_engine.events import OvertimeEvent
 from italian_payroll_engine.inputs import (
     EarnedIncrements,
+    EmploymentPeriod,
     RunKind,
     SeniorityFact,
     SenioritySource,
+    TerminationCause,
     Weekday,
 )
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
@@ -40,27 +44,29 @@ pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 
 @pytest.mark.parametrize(
-    ("level", "january", "december"),
+    ("level", "january", "later"),
     [
-        ("A1", ["1375.40", "24.28", "0.00", "0.00"], "1405.52"),
-        ("A2", ["1531.85", "28.65", "0.00", "0.00"], "1567.39"),
-        ("B1", ["1670.50", "32.48", "0.00", "0.00"], "1710.86"),
-        ("B2", ["1805.89", "36.05", "0.00", "0.00"], "1850.97"),
-        ("C1", ["1948.73", "40.00", "0.00", "0.00"], "1998.73"),
-        ("C2", ["2014.74", "41.86", "0.00", "0.00"], "2067.07"),
-        ("C3", ["2268.50", "48.94", "0.00", "0.00"], "2329.57"),
-        ("C4", ["2487.93", "54.99", "59.39", "0.00"], "2556.60"),
-        ("D1", ["2487.93", "54.99", "0.00", "98.13"], "2556.60"),
+        ("A1", ["1375.40", "24.28", "0.00", "0.00"], ("1405.52", "1435.64")),
+        ("A2", ["1531.85", "28.65", "0.00", "0.00"], ("1567.39", "1602.93")),
+        ("B1", ["1670.50", "32.48", "0.00", "0.00"], ("1710.86", "1751.22")),
+        ("B2", ["1805.89", "36.05", "0.00", "0.00"], ("1850.97", "1896.05")),
+        ("C1", ["1948.73", "40.00", "0.00", "0.00"], ("1998.73", "2048.73")),
+        ("C2", ["2014.74", "41.86", "0.00", "0.00"], ("2067.07", "2119.40")),
+        ("C3", ["2268.50", "48.94", "0.00", "0.00"], ("2329.57", "2390.64")),
+        ("C4", ["2487.93", "54.99", "59.39", "0.00"], ("2556.60", "2625.27")),
+        ("D1", ["2487.93", "54.99", "0.00", "98.13"], ("2556.60", "2625.27")),
     ],
 )
-def test_the_general_table(level: str, january: list[str], december: str) -> None:
+def test_the_general_table(
+    level: str, january: list[str], later: tuple[str, str]
+) -> None:
     """Minimum, sector element, element of the 7th level, quadri allowance."""
     names = ("base_salary", "allowance_ERS_SETTORE", "allowance_ERS")
     paid = cents(run_tlc(1, level=level), *names, "allowance_IND_FUN")
-    later = cents(run_tlc(12, level=level), "base_salary")
+    steps = [run_tlc(12, level=level), run_tlc(7, level=level, year=2027)]
 
     assert [Decimal(a) for a in paid.values()] == [Decimal(a) for a in january]
-    assert later == {"base_salary": december}
+    assert tuple(cents(s, "base_salary")["base_salary"] for s in steps) == later
 
 
 @pytest.mark.parametrize(
@@ -135,3 +141,17 @@ def test_the_tfr_leaves_overtime_out() -> None:
     assert cents(plain, "tfr") == {"tfr": "137.36"}
     # 58.37 of overtime adds 0.29 of contribution and no accrual.
     assert Decimal(cents(extra, "tfr")["tfr"]) == Decimal("137.07")
+
+
+def test_who_leaves_in_the_probation_is_paid_the_days_of_service() -> None:
+    """2 to 12 March, ten working days of 26: 749.51 and 15.38."""
+    period = EmploymentPeriod(
+        date(2026, 3, 2),
+        date(2026, 3, 12),
+        TerminationCause.DISMISSAL,
+        just_cause=False,
+        probation_until=date(2026, 6, 1),
+    )
+    paid = cents(run_tlc(period=period), "base_salary", "allowance_ERS_SETTORE")
+
+    assert list(paid.values()) == ["749.51", "15.38"]
