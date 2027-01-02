@@ -13,11 +13,13 @@ giornaliera" for a mission over 24 hours, "20%" after the first month.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.legno_cases import events_paid, month
@@ -141,3 +143,25 @@ def test_the_guarantee_element_stays_out(relocation: bool, amount: str) -> None:
     result = month("AS2", (2026, 9), event, category=clerk, second_level=False)
 
     assert events_paid(result) == [Decimal(amount)]
+
+
+def test_a_trasferta_needs_no_category_and_a_transfer_does() -> None:
+    """AS2 holds operai and impiegati: 80.76 for both, as worked out above.
+
+    The transfer is 17/30 of the base pay for the one and half a month for the
+    other: without the category the run asks for it.
+    """
+    days = TravelAllowanceEvent(
+        date(2026, 9, 9),
+        days=3,
+        outside_municipality=True,
+        meals_lodging="none",
+        mission_hours=Decimal(72),
+    )
+    transfer = replace(days, days=1, mission_hours=None, relocation=True)
+
+    assert events_paid(month("AS2", (2026, 9), days, category=None)) == [
+        Decimal("80.76")
+    ]
+    with pytest.raises(MissingRuleError, match="state the category"):
+        month("AS2", (2026, 9), transfer, category=None)

@@ -15,11 +15,12 @@
       "calculation": "src/italian_payroll_engine: health_funds",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_an_enrolment_not_stated_leaves_the_payslip_payable",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2026]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2027]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[not-enrolled]"
       ],
-      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker, an empty set for the others. The share of the family is a withholding the caller states."
+      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker: not stated, the worker counts as not enrolled, with a notice. The share of the family is a withholding the caller states."
     },
     {
       "id": "altea_employer_15_monthly_2018",
@@ -34,11 +35,12 @@
       "calculation": "src/italian_payroll_engine: health_funds",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_an_enrolment_not_stated_leaves_the_payslip_payable",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2026]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2027]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[not-enrolled]"
       ],
-      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker, an empty set for the others. The share of the family is a withholding the caller states."
+      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker: not stated, the worker counts as not enrolled, with a notice. The share of the family is a withholding the caller states."
     },
     {
       "id": "annual_leave_accrual_and_payout",
@@ -168,11 +170,15 @@
         "section": "Apprendistato, norma generale, PDF p. 32"
       },
       "discriminant": "Notice on termination uses apprentice category at termination.",
-      "rule": "ccnl/legno-arredamento-federlegno:apprentice_notice_at_current_level",
-      "calculation": "apprentice_notice_at_current_level",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2016 text, PDF p. 32: 'il periodo di preavviso e la relativa indennità sostitutiva della categoria di appartenenza al momento della risoluzione'. The engine takes the days of the destination: 21 in place of 14 for AS1 in the second year, 1,639.12 euro in place of 1,092.75. Missing: a switch that reads the notice table at the level of the period."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.apprentice_current_level",
+      "calculation": "src/italian_payroll_engine: apprentice_current_level",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_legno_apprentice_notice_text.py::test_the_notice_follows_the_level_of_the_period[clerk]",
+        "tests/knowledge/italian_payroll_engine/termination/test_legno_apprentice_notice_text.py::test_the_notice_follows_the_level_of_the_period[first-year]",
+        "tests/knowledge/italian_payroll_engine/termination/test_legno_apprentice_notice_text.py::test_the_notice_follows_the_level_of_the_period[second-year]"
+      ],
+      "remediation": "The level the apprentice is paid at on the day; AS3 and AE1 have no notice of the impiegati in the table: a clerk there has that of the destination, which is in the same column."
     },
     {
       "id": "apprentice_prior_service_seniority_2016",
@@ -1387,11 +1393,12 @@
       "calculation": "src/italian_payroll_engine: health_funds",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_an_enrolment_not_stated_leaves_the_payslip_payable",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2026]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[2027]",
         "tests/knowledge/italian_payroll_engine/fund/test_legno_altea_text.py::test_the_contribution_of_the_firm[not-enrolled]"
       ],
-      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker, an empty set for the others. The share of the family is a withholding the caller states."
+      "remediation": "State the fund 'altea' in fund_opt_ins for an enrolled worker: not stated, the worker counts as not enrolled, with a notice. The share of the family is a withholding the caller states."
     },
     {
       "id": "health_fund_eligibility",
@@ -3589,14 +3596,15 @@
         "section": "Art. 103"
       },
       "discriminant": "impiegati_previous_operaio_half",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice",
-      "calculation": "src/italian_payroll_engine: notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.prior_operaio_shares",
+      "calculation": "src/italian_payroll_engine: prior_operaio_shares",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[always-impiegato]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[not-stated]"
       ],
-      "remediation": "State SeniorityFact.operaio_months, zero for none: without it the notice of an impiegato stops. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole, the articles do not name them."
+      "remediation": "State SeniorityFact.operaio_months when the worker was an operaio before: not stated, the whole service counts, with a notice. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole."
     },
     {
       "id": "termination_notice_impiegati_seniority_levels",
@@ -3657,14 +3665,15 @@
         "section": "Art. 85"
       },
       "discriminant": "intermediate_prior_operaio_half",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice",
-      "calculation": "src/italian_payroll_engine: notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice.prior_operaio_shares",
+      "calculation": "src/italian_payroll_engine: prior_operaio_shares",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[always-impiegato]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[not-stated]"
       ],
-      "remediation": "State SeniorityFact.operaio_months, zero for none: without it the notice of an impiegato stops. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole, the articles do not name them."
+      "remediation": "State SeniorityFact.operaio_months when the worker was an operaio before: not stated, the whole service counts, with a notice. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole."
     },
     {
       "id": "termination_notice_operai_7_14_21_calendar_days",
@@ -3998,6 +4007,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_trasferta_needs_no_category_and_a_transfer_does",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_no_trasferta_up_to_24_hours",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
@@ -4005,7 +4015,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio]"
       ],
-      "remediation": "State the hours of the mission and the category."
+      "remediation": "State the hours of the mission, and mission_over_month after the first month. No category is needed: the allowance is the same for all."
     },
     {
       "id": "travel_allowance_impiegati_30pct",
@@ -4020,11 +4030,12 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_trasferta_needs_no_category_and_a_transfer_does",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
-      "remediation": "The same allowance for every category; state the category, which the transfers need."
+      "remediation": "State the hours of the mission, and mission_over_month after the first month. No category is needed: the allowance is the same for all."
     },
     {
       "id": "travel_allowance_impiegati_over_month_20pct",
@@ -4039,11 +4050,12 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_trasferta_needs_no_category_and_a_transfer_does",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
-      "remediation": "The same allowance for every category; state the category, which the transfers need."
+      "remediation": "State the hours of the mission, and mission_over_month after the first month. No category is needed: the allowance is the same for all."
     },
     {
       "id": "travel_allowance_intermedi_30_20_pct",
@@ -4058,11 +4070,12 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_trasferta_needs_no_category_and_a_transfer_does",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
-      "remediation": "The same allowance for every category; state the category, which the transfers need."
+      "remediation": "State the hours of the mission, and mission_over_month after the first month. No category is needed: the allowance is the same for all."
     },
     {
       "id": "travel_allowance_operai_30_20_pct",
@@ -4082,7 +4095,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio]"
       ],
-      "remediation": "State the hours of the mission, and mission_over_month after the first month."
+      "remediation": "State the hours of the mission, and mission_over_month after the first month. No category is needed: the allowance is the same for all."
     },
     {
       "id": "travel_reimbursement_all_categories",

@@ -32,3 +32,18 @@ def test_the_contribution_of_the_firm(
 
     found = [i.amount for i in result.pay_items if i.item_id.startswith("altea_")]
     assert sorted(found) == [Decimal(i) for i in paid]
+
+
+def test_an_enrolment_not_stated_leaves_the_payslip_payable() -> None:
+    """The fund "potrà raccogliere le adesioni dei lavoratori": by request.
+
+    The next renewal will weigh "l'adesione obbligatoria" (p. 39), so a worker
+    who states nothing is not enrolled: nothing is paid, a notice says so.
+    """
+    unstated = month("AS1", (2026, 12), employment={"fund_opt_ins": None})
+    outside = month("AS1", (2026, 12))
+
+    assert not [i for i in unstated.pay_items if i.item_id.startswith("altea_")]
+    assert unstated.period_net == outside.period_net
+    assert "fund_opt_ins_unstated" in [n.code for n in unstated.notices]
+    assert [b.detail for b in unstated.blockers] == [b.detail for b in outside.blockers]

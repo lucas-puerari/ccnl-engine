@@ -39,7 +39,7 @@ def _terms(
     return cast(
         "TravelTerms",
         SimpleNamespace(
-            resolved=lambda _day: rules,
+            resolved=lambda _day, **_: rules,
             hourly=SimpleNamespace(level_code=level) if hourly else None,
         ),
     )

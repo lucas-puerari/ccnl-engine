@@ -124,7 +124,7 @@ def test_the_sunday_holiday_is_a_twenty_sixth(month: int) -> None:
 
 
 def _resigns(
-    level: str, category: WorkerCategory | None, hired: int, former: int = 0
+    level: str, category: WorkerCategory | None, hired: int, former: int | None = 0
 ) -> Leaver:
     return Leaver(_LEGNO, level, date(hired, 3, 1), category, operaio_months=former)
 
@@ -193,14 +193,18 @@ def test_the_months_of_the_intermedi(level: str, hired: int, months: str) -> Non
     ("former", "months", "amount"),
     [
         pytest.param(0, "2.5", "6450.41", id="always-impiegato"),
+        pytest.param(None, "2.5", "6450.41", id="not-stated"),
         pytest.param(48, "2", "5160.33", id="four-years-operaio"),
     ],
 )
-def test_half_of_the_service_as_operaio(former: int, months: str, amount: str) -> None:
+def test_half_of_the_service_as_operaio(
+    former: int | None, months: str, amount: str
+) -> None:
     """Art. 103, AS2 hired in March 2015, 139 months.
 
     With 48 as operaio 139 - 24 = 115, under ten years.  (2,333.39 + 5 x 9.66)
-    x 13 / 12 = 2,580.16 a month: x 2.5 = 6,450.41, x 2 = 5,160.33.
+    x 13 / 12 = 2,580.16 a month: x 2.5 = 6,450.41, x 2 = 5,160.33.  Months not
+    stated count as none.
     """
     paid, _, length = _withheld(_resigns("AS2", _IMPIEGATO, 2015, former))
 

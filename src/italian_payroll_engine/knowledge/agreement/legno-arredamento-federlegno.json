@@ -1375,6 +1375,7 @@
         "code": "altea",
         "description": "Fondo ALTEA (art. 57 bis), iscritti",
         "opt_in_from": "2018-01-01",
+        "default_opt_out": true,
         "employer": {
           "monthly": {
             "periods": [
@@ -1407,7 +1408,7 @@
             "section": "Art. 57 bis Assistenza sanitaria integrativa",
             "quote": "A decorrere dal primo gennaio 2018 la contribuzione sarà pari a 15 euro per 12 mensilità. A decorrere dal primo gennaio 2027 la contribuzione sarà pari a 18 euro per 12 mensilità."
           },
-          "transformation": "Paid by the firm for the workers who chose the fund (fund_opt_ins 'altea'), 12 months a year; with the 10% solidarity contribution of the law.",
+          "transformation": "Paid by the firm for the workers who chose the fund (fund_opt_ins 'altea'), 12 months a year; with the 10% solidarity contribution of the law. Joining is the worker's choice ('potrà raccogliere le adesioni dei lavoratori'; the compulsory enrolment is left to the next renewal): with no choice stated the worker counts as not enrolled, with a notice.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8211,7 +8212,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "6c9deb3e52266e4864463e863cdecd6d9bd8631bdef28ed48cf61c3977b95b78",
+    "source_hash": "8829ebe9bd04f98edbfdd4f1b23f86eef98634d503c4954d1e1eef980b74c434",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11122,6 +11123,12 @@
         }
       ],
       "starts": "first_or_sixteenth",
+      "prior_operaio_shares": {
+        "intermedio": "0.5",
+        "impiegato": "0.5"
+      },
+      "former_service_assumed_none": true,
+      "apprentice_current_level": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -11136,7 +11143,7 @@
           "section": "Parte II Tabella 1; art. 82 (operai), art. 99 (intermedi), art. 116 (impiegati); arts. 85 and 103 (passage from operaio)",
           "quote": "CATEGORIE PERIODO DI PREAVVISO AE1 7 gg. di calendario AE2 – AE3 14 gg. di calendario AS1 – AS2 – AS3 21 gg. di calendario [...] Categorie AD1 – AD2 – AD3 – AC5 Categorie AC4 – AC3 – AS4 – AS2 Categorie AE4 – AE3 – AE2 Fino a 5 anni 2 mesi 1 mese e 1/2 1 mese oltre i 5 e fino a 10 anni 3 mesi 2 mesi 1 mese e 1/2 Oltre i 10 anni 4 mesi 2 mesi e 1/2 2 mesi [...] l'anzianità di servizio maturata come operaio sarà computata, agli effetti del preavviso, per il 50%"
         },
-        "transformation": "Art. 82: operai 7, 14 or 21 calendar days by level, from any day. Art. 99: intermedi AC2 and AC1 by service (up to 2, 5, 15 years and beyond), from the middle or the end of the month. Art. 116: impiegati by level group and service (up to 5, 10 years and beyond), from the middle or the end of the month. The same for either cause. Tabella 1 (p. 47) puts operai and impiegati in AE2, AE3 and AS2 and only impiegati in AE4: AE2 and AE3 name no category, AE4 is impiegato, and the worker's category selects the ladder. The renewals of 20 June 2023 and 3 September 2026 do not amend arts. 82, 99 and 116. 'Il periodo di preavviso non può coincidere con il periodo delle ferie' (art. 82) restates art. 2109 c.c. Art. 103 (p. 132) for the impiegati and art. 85 (p. 121) for the intermedi, 'agli effetti del preavviso verrà computata per il 50%': half of SeniorityFact.operaio_months. DECLARED READING: the articles name intermedi and impiegati, so the service of a quadro counts whole.",
+        "transformation": "Art. 82: operai 7, 14 or 21 calendar days by level, from any day. Art. 99: intermedi AC2 and AC1 by service (up to 2, 5, 15 years and beyond), from the middle or the end of the month. Art. 116: impiegati by level group and service (up to 5, 10 years and beyond), from the middle or the end of the month. The same for either cause. Tabella 1 (p. 47) puts operai and impiegati in AE2, AE3 and AS2 and only impiegati in AE4: AE2 and AE3 name no category, AE4 is impiegato, and the worker's category selects the ladder. The renewals of 20 June 2023 and 3 September 2026 do not amend arts. 82, 99 and 116. 'Il periodo di preavviso non può coincidere con il periodo delle ferie' (art. 82) restates art. 2109 c.c. Art. 103 (p. 132) for the impiegati and art. 85 (p. 121) for the intermedi, 'agli effetti del preavviso verrà computata per il 50%': half of SeniorityFact.operaio_months. DECLARED READING: the articles name intermedi and impiegati, so the service of a quadro counts whole. Months as an operaio not stated count as none, with a notice. An apprentice (text of 2016, PDF p. 32: 'categoria di appartenenza al momento della risoluzione') has the notice of the level of the training period.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -11144,10 +11151,6 @@
           "verification_status": "unverified",
           "effective_from": "2010-05-12"
         }
-      },
-      "prior_operaio_shares": {
-        "intermedio": "0.5",
-        "impiegato": "0.5"
       }
     },
     "sickness_rules_by_category": {

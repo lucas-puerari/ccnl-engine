@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.variable_pay.travel.agreed.rules import at_level
 from italian_payroll_engine.working_time.travel.night.rules import night_amount
@@ -13,7 +14,6 @@ from italian_payroll_engine.working_time.travel.night.rules import night_amount
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
@@ -22,6 +22,30 @@ if TYPE_CHECKING:
 __all__ = ["TravelTerms"]
 
 _ZERO = Decimal(0)
+#: The categories of a worker a CCNL of non-executives covers.
+_STAFF = frozenset({
+    WorkerCategory.OPERAIO,
+    WorkerCategory.IMPIEGATO,
+    WorkerCategory.QUADRO,
+})
+_TRANSFER: dict[str, object] = {"relocation_months": None, "provenance": None}
+
+
+def _same_trasferta(rules: CcnlTravelAllowance) -> CcnlTravelAllowance | None:
+    """Return the allowance every category has, when only the transfers differ.
+
+    Legno arredamento 2026 (PDF p. 51): "30% della normale retribuzione
+    giornaliera" for all, the transfers of operai and impiegati apart.
+
+    Returns:
+        The one of a category; ``None`` when the trasferta of two categories
+        differs or a category has no entry of its own.
+    """
+    apart = tuple(rules.by_category.values())
+    trips = [clause.model_copy(update=_TRANSFER) for clause in apart]
+    if not rules.by_category.keys() >= _STAFF or any(t != trips[0] for t in trips):
+        return None
+    return apart[0]
 
 
 @dataclass(frozen=True)
@@ -108,8 +132,14 @@ class TravelTerms:
         field = "TravelAllowanceEvent.daily_amount"
         return self.hourly.base(day, field, "travel_allowance", supplement=True).rate
 
-    def resolved(self, day: date) -> CcnlTravelAllowance | None:
+    def resolved(
+        self, day: date, *, transfer: bool = False
+    ) -> CcnlTravelAllowance | None:
         """Return the CCNL allowance of the employer's section and the category.
+
+        ``transfer`` asks for the pay of a transfer: the months of pay of
+        :attr:`CcnlTravelAllowance.relocation_months` may differ by category
+        where the trasferta does not.
 
         Returns:
             The legacy-section allowance for an employer of that section,
@@ -142,6 +172,9 @@ class TravelTerms:
         if not rules.by_category:
             return rules
         if self.category is None:
+            common = None if transfer else _same_trasferta(rules)
+            if common is not None:
+                return common
             msg = "the CCNL pays the trasferta by category: state the category"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         return rules.by_category.get(self.category, rules)

@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.apprenticeship.completion.rules import training_end
+from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
 from italian_payroll_engine.compensation.board.live_in.rules import free_board_value
 from italian_payroll_engine.compensation.element.indemnity.rules import (
     extra_months_unpaid,
@@ -249,12 +250,21 @@ def _notice_level(ctx: RunContext, rules: NoticeRules | None) -> str:
     """Return the level whose notice band the worker is in.
 
     Returns:
-        The first level of a resigning apprentice, when the CCNL asks for it,
-        the hire is within its date and the level is stated; else the level of
-        the run.
+        The level of the training period of an apprentice, when the CCNL reads
+        the notice on it and has one there for the category; the first level of
+        a resigning apprentice, when the CCNL asks for it, the hire is within
+        its date and the level is stated; else the level of the run.
     """
     contract, period = ctx.request.contract_type, ctx.request.employment_period
     level = ctx.contract.level.code
+    if (
+        rules is not None
+        and rules.apprentice_current_level
+        and isinstance(contract, Apprentice)
+    ):
+        category = ctx.worker_category
+        now = apprentice_pay_level(ctx.contract.ccnl, level, contract, category)
+        return now if rules.names(now, category) else level
     if rules is None or not rules.apprentice_resignation_initial_level:
         return level
     if period is None or period.ended_by is not TerminationCause.RESIGNATION:
