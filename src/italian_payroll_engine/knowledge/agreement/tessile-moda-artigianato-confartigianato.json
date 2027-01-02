@@ -12274,7 +12274,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "424fdad266796d0c7252d6d706225860f0565bf08b5a68a361dddcd8da2fb11c",
+    "source_hash": "88f95ad4527e6a1aa62f4272fd488cf215a18dd72a1e635cbbfb70e74c8abf6e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13918,7 +13918,7 @@
               "section": "Art. 46 Lavoro a squadre per l'Area Tessile/Moda",
               "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto. Tale maggiorazione verrà computata agli effetti del trattamento di ferie, gratifica natalizia e TFR in ragione di tanti dodicesimi quanti sono stati i mesi nei quali vi è stata la corresponsione della percentuale del lavoro a squadre, nell'anno solare."
             },
-            "transformation": "1.05% of the hourly retribuzione di fatto on every team hour, the half hour of rest included, by a shift event of the day or of the night. It adds to the night 33% of art. 43, an event of its own, whose base leaves the 1.05% out (EUR 0.03 an hour at level 3).",
+            "transformation": "1.05% of the hourly retribuzione di fatto on every team hour of the day, the half hour of rest included.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -13931,14 +13931,14 @@
         },
         {
           "code": "U_SQUADRE_NIGHT",
-          "description": "Lavoro a squadre, Area Tessile/Moda, turni notturni",
+          "description": "Lavoro a squadre, Area Tessile/Moda, turni notturni: 1,05% e 33%",
           "work": "night_shift",
           "rate": {
             "periods": [
               {
                 "valid_from": "2017-12-14",
                 "valid_until": null,
-                "value": "0.0105"
+                "value": "0.343965"
               }
             ]
           },
@@ -13963,11 +13963,11 @@
                 "published_on": "2024-07-16",
                 "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
               },
-              "page": "80",
-              "section": "Art. 46 Lavoro a squadre per l'Area Tessile/Moda",
-              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto. Tale maggiorazione verrà computata agli effetti del trattamento di ferie, gratifica natalizia e TFR in ragione di tanti dodicesimi quanti sono stati i mesi nei quali vi è stata la corresponsione della percentuale del lavoro a squadre, nell'anno solare."
+              "page": "77, 80",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno (Area Tessile/Moda); Art. 46 Lavoro a squadre per l'Area Tessile/Moda",
+              "quote": "lavoro notturno 33% [...] Le percentuali di cui sopra si applicano sulla retribuzione di fatto comprensiva, per gli addetti a lavoro a squadre, dell'1,05%. [...] Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto. Tale maggiorazione verrà computata agli effetti del trattamento di ferie, gratifica natalizia e TFR in ragione di tanti dodicesimi quanti sono stati i mesi nei quali vi è stata la corresponsione della percentuale del lavoro a squadre, nell'anno solare."
             },
-            "transformation": "1.05% of the hourly retribuzione di fatto on every team hour, the half hour of rest included, by a shift event of the day or of the night. It adds to the night 33% of art. 43, an event of its own, whose base leaves the 1.05% out (EUR 0.03 an hour at level 3).",
+            "transformation": "The whole supplement of a team hour of the night, 22 to 6: 1.05% (art. 46) and 33% of the pay with it (art. 43), 0.0105 + 0.33 x 1.0105 = 0.343965. A shift event of the night pays both, so the same hours are not also stated as ordinary night hours. The TFR takes it whole: art. 46 names the 1.05%, and the 33% of a rotation is not occasional (art. 2120 of the civil code).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",

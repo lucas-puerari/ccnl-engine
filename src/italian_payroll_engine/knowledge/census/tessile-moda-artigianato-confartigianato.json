@@ -580,10 +580,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_a_holiday_on_a_saturday_holds_the_team_percentage",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-15.06-day]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-15.06-night]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-15.27-day]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-15.27-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-day-15.06]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-night-493.41]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-day-15.27]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-night-500.11]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_other_area_has_its_own_turns",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_sickness_holds_the_team_percentage",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[None-0-1606.03]",
@@ -591,7 +591,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[None-6-1614.46]",
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[chimica-12-1716.46]"
       ],
-      "remediation": "The rule is derived: another model still has to read arts. 33, 46 and 111, pp. 73, 80 and 128. Declared reading: the ferie hold the 1.05% whole while the worker is in teams, not by twelfths."
+      "remediation": "The rule is derived: another model still has to read arts. 33, 43, 46 and 111, pp. 73, 77, 80 and 128. A night shift event pays the 1.05% and the 33% of art. 43 together: do not state the same hours as ordinary night hours too. Declared reading: the ferie hold the 1.05% whole while the worker is in teams, not by twelfths."
     },
     {
       "id": "sickness_certified_disability_comporto",

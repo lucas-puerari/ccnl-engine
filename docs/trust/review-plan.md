@@ -10,7 +10,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 570 | 423 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 280 694 | 0 | 180 | 820 | 1 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 280 694 | 0 | 218 | 820 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 54 | 529 | 0 | `bancari-abi` |
@@ -152,7 +152,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`metalmeccanico-artigianato`](../contracts/metalmeccanico-artigianato.md) (riferimento) | 513 858 | 🤖 AI | 0 | 41 | 177 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 178 173 | 🤖 AI | 0 | 17 | 117 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 62 | 87 | aggregatore | nessuno | nessuno |
+| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 100 | 87 | aggregatore | nessuno | nessuno |
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | 🤖 AI | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | 📝 Bozza | 0 | 51 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | 🤖 AI | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |

@@ -53,7 +53,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#prove) | ai_verified | 155/155 | 0 | 0 | 3 |
 | [tessile-smi](../contracts/register/tessile-smi.md#prove) | ai_verified | 232/232 | 0 | 0 | 3 |
 | [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 211/214 | 3 requisiti, 3 esame | 1 | 3 |
-| [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 31/44 | 13 requisiti, 14 esame | 0 | 3 |
+| [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 35/44 | 9 requisiti, 10 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 19/67 | 48 requisiti, 49 esame, 1 funzioni | 0 | 3 |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/register/dirigenza-sanitaria-area-sanita-aran.md#prove) | draft | 63/101 | 38 requisiti, 40 esame | 0 | 3 |

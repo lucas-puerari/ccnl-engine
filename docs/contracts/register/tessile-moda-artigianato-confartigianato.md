@@ -10,7 +10,7 @@
 | **Lavoratori** | 143.396 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 31 su 44 |
+| **Clausole con risposta** | 35 su 44 |
 
 [← Scheda del contratto](../tessile-moda-artigianato-confartigianato.md)
 
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 87 verified / 62 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 87 verified / 100 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -234,9 +234,10 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 | `7` | Livello 7 (chimica, concia, gomma, plastica, vetro only) | € 2,282.09 | 2026-10-01 |
 | `6S` | Level 6S — senior manager / technical director (incl. function allowance EUR 20.66) | € 2,133.07 | 2026-10-01 |
 | `6` | Level 6 — skilled technician / senior clerical employee | € 1,978.15 | 2026-10-01 |
-| `5s` | Livello 5s (chimica, concia, gomma, plastica, vetro only) | € 2,012.99 | 2026-10-01 |
+| `5s` | Livello 5s (chimica, gomma, plastica, vetro only) | € 2,012.99 | 2026-10-01 |
 | `5` | Level 5 — specialist operator / clerical employee | € 1,813.56 | 2026-10-01 |
 | `4` | Level 4 — highly qualified operator | € 1,675.42 | 2026-10-01 |
+| `3s` | Livello 3 super (concia only) | € 1,768.42 | 2026-10-01 |
 | `3` | Level 3 — specialist operator | € 1,606.03 | 2026-10-01 |
 | `2` | Level 2 — qualified operator | € 1,538.39 | 2026-10-01 |
 | `1` | Level 1 — basic operator | € 1,454.41 | 2026-10-01 |
@@ -254,7 +255,7 @@ Nessun limite ancora valido registrato per questo contratto.
 Solo per memoria, non sono più limiti.
 
 !!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · effetto sugli importi: yes · chiuso con una fonte"
-    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Occhialeria, chimica, vetro and ceramica take their own increments, chimica, vetro and ceramica their own apprenticeship groups; the other sectors keep the tessile ones. The level 3 super of the concia (1,606.85, 1,699.03 from October 2025, 1,768.42 from October 2026, increment 13.68: p. 71 and art. 67 p. 90) is not a level of the file.
+    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, gomma and plastica: levels 1-7 and 5s), concia (the same table without the 5s, which its classification does not have, and with a level 3s of its own), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, concia, vetro, ceramica and occhialeria, no 1-6 for ceramica). Occhialeria, chimica, concia, vetro and ceramica take their own increments, all but occhialeria their own apprenticeship groups; the other sectors keep the tessile ones. Art. 1 (p. 8) gives the concia the provisions of the chimica. The better terms a tannery applied before 16 July 2024 stay due (p. 8) and are the caller's.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 

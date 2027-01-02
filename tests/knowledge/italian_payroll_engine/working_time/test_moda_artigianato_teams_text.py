@@ -76,16 +76,21 @@ def _tfr(result: PeriodResult) -> Decimal:
     )
 
 
-@pytest.mark.parametrize("kind", list(ShiftKind))
 @pytest.mark.parametrize(
-    ("subsector", "paid"),
+    ("subsector", "kind", "paid"),
     [
-        (None, "15.06"),  # 1,551.03 / 173 x 160 x 1.05%
-        ("occhialeria", "15.27"),  # 1,572.09
+        (None, ShiftKind.DAY, "15.06"),  # 1,551.03 / 173 x 160 x 1.05%
+        ("occhialeria", ShiftKind.DAY, "15.27"),  # 1,572.09
+        (None, ShiftKind.NIGHT, "493.41"),  # and 33% of the 1,449.54 with it
+        ("occhialeria", ShiftKind.NIGHT, "500.11"),
     ],
 )
-def test_the_hours_in_teams(subsector: str | None, paid: str, kind: ShiftKind) -> None:
-    """A hundred and sixty hours of March, by day or by night, in the TFR too."""
+def test_the_hours_in_teams(subsector: str | None, kind: ShiftKind, paid: str) -> None:
+    """A hundred and sixty hours of March, in the TFR too.
+
+    By night art. 43 (p. 77) adds 33% "sulla retribuzione di fatto comprensiva, per
+    gli addetti a lavoro a squadre, dell'1,05%": 1.05% + 33% x 1.0105 = 34.3965%.
+    """
     shifts = ShiftWorkEvent(date(2026, 3, 2), hours=Decimal(160), kind=kind)
     worked, plain = _pay(subsector, shifts), _pay(subsector)
     assert worked.period_gross - plain.period_gross == Decimal(paid)
