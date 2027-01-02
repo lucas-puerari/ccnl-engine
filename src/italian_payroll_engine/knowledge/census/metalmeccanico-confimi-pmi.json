@@ -390,8 +390,8 @@
       "institute": "base_salary",
       "variant": "hourly_divisor_173",
       "source": {
-        "document_id": "metalmeccanico-confimi-pmi-src-535d20c7",
-        "section": "Allegato 9 - Art. 10"
+        "document_id": "ccnl-confimi-meccanica-2021",
+        "section": "Art. 34 - Mensilizzazione"
       },
       "discriminant": "hourly_divisor_173",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
@@ -399,9 +399,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadMetalmeccanicoConfimiPmi::test_metalmeccanico_confimi_pmi_hourly_divisor",
-        "tests/knowledge/italian_payroll_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[metalmeccanico-confimi-pmi-shift-night]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_daily_overtime_tiers_text.py::test_the_hours_of_a_day_take_their_tier[metalmeccanico-confimi-pmi-shift-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_confimi_hourly_divisor_text.py::test_four_daytime_hours_on_the_art_34_divisor"
       ],
-      "remediation": "173 equals the quoted divisor; exact CCNL-specific pytest node collected (not executed)."
+      "remediation": "Keep the 173 divisor from CCNL 7 June 2021 art. 34 (PDF p. 149); recheck on renewal."
     },
     {
       "id": "base_salary_late_arrival_quarter_rounding",

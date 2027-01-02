@@ -1,4 +1,4 @@
-"""Turismo Confesercenti art. 395, travel agencies (PDF p. 258).
+"""Turismo Confesercenti arts. 394(2) and 395, travel agencies (PDF pp. 257-258).
 
 "Al personale che presta la propria opera nelle festività di cui all'art. 134
 è dovuta oltre alla normale retribuzione anche quella per le ore di servizio
@@ -35,5 +35,6 @@ def test_eight_holiday_hours_in_a_travel_agency() -> None:
         employer=EmployerProfile(headcount=Headcount(5), subsector="agenzie_viaggio"),
     )
 
-    paid = sum(i.amount for i in result.pay_items if "_evt0" in i.item_id)
-    assert paid == Decimal("106.83")
+    items = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
+    assert sorted(items) == [Decimal("30.52"), Decimal("76.31")]
+    assert sum(items) == Decimal("106.83")
