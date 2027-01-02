@@ -8594,7 +8594,7 @@
         },
         {
           "code": "ATA_POSITION_COLLABORATOR_LEGACY",
-          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "description": "ATA selected economic position, sequence of 25 July 2008 (fino al 30 aprile 2024)",
           "monthly": {
             "periods": [
               {
@@ -8626,7 +8626,7 @@
                 "published_on": "2008-07-25"
               },
               "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
-              "quote": "da corrispondere in tredici mensilità"
+              "quote": "La prima posizione economica è determinata in € 600 annui da corrispondere in tredici mensilità al personale dell'Area A"
             },
             "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
           }
@@ -11185,7 +11185,7 @@
         },
         {
           "code": "ATA_POSITION_FIRST_LEGACY",
-          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "description": "ATA selected economic position, sequence of 25 July 2008 (fino al 30 aprile 2024)",
           "monthly": {
             "periods": [
               {
@@ -11217,7 +11217,7 @@
                 "published_on": "2008-07-25"
               },
               "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
-              "quote": "da corrispondere in tredici mensilità"
+              "quote": "in € 1.200 annui"
             },
             "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
           },
@@ -11267,7 +11267,7 @@
         },
         {
           "code": "ATA_POSITION_SECOND_LEGACY",
-          "description": "ATA selected economic position, Table E1.9 (fino al 30 aprile 2024)",
+          "description": "ATA selected economic position, sequence of 25 July 2008 (fino al 30 aprile 2024)",
           "monthly": {
             "periods": [
               {
@@ -11299,7 +11299,7 @@
                 "published_on": "2008-07-25"
               },
               "section": "Art. 2 cc. 2-4 (testo web senza paginazione)",
-              "quote": "da corrispondere in tredici mensilità"
+              "quote": "La seconda posizione economica è determinata in € 1.800 annui da corrispondere in tredici mensilità al personale dell'Area B"
             },
             "transformation": "Use the awarded 2008 position until 30 April 2024, when replaced by the new 2019-2021 classification (arts. 59 c. 1 and 79 c. 4)."
           }
@@ -19256,7 +19256,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "34d4debd9673e7a81528a24d3da554b16be665949022dabc602c592446511f03",
+    "source_hash": "e33912949f7fb646cc03e2182441b7451dd7f5c3b32aa1d8c2974f161622ea32",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -20307,7 +20307,8 @@
         ],
         "serious_illness": {
           "outside_comporto": true
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -20352,7 +20353,7 @@
             "published_on": "2007-11-29",
             "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
           },
-          "page": "31",
+          "page": "32",
           "section": "Art. 20 c. 2",
           "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
         },
@@ -20360,6 +20361,7 @@
       },
       "first_days_without_accessory_pay": 10,
       "medical_visit_hours_limit": "18",
+      "medical_visit_hourly_divisor": "156",
       "medical_visit_provenance": {
         "status": "derived",
         "location": {
@@ -20370,11 +20372,11 @@
             "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "85",
-          "section": "Art. 69 cc. 1, 3(b), 6",
+          "page": "87",
+          "section": "Art. 69 cc. 1, 3(b), 4, 6-7",
           "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
         },
-        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run. The bank follows part-time hours (c. 7) and six hourly hours count as one day (c. 4). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12)."
       },
       "medical_visit_level_codes": [
         "COLLABORATORE_SCOLASTICO",
@@ -20825,7 +20827,7 @@
               "published_on": "2007-11-29",
               "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
             },
-            "page": "31",
+            "page": "32",
             "section": "Art. 20 c. 2",
             "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
           },
@@ -20849,7 +20851,7 @@
               "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
               "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "85",
+            "page": "87",
             "section": "Art. 69 cc. 1, 3-7; Art. 35 c. 1",
             "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
           },
@@ -20930,7 +20932,7 @@
               "published_on": "2007-11-29",
               "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
             },
-            "page": "31",
+            "page": "32",
             "section": "Art. 20 c. 2",
             "quote": "se l’assenza è dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l’intera retribuzione per tutto il periodo di conservazione del posto di cui all’art. 17, commi 1, 2 e 3."
           },
@@ -20954,7 +20956,7 @@
               "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
               "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "85",
+            "page": "87",
             "section": "Art. 69 cc. 1, 3-7; Art. 35 c. 1",
             "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
           },
@@ -21077,7 +21079,7 @@
         "FUNZIONARIO_ED_ESPERTO"
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-ir-2019-2021",
@@ -21087,20 +21089,11 @@
             "published_on": "2024-01-18",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "40",
+          "page": "42",
           "section": "Art. 27 c. 7",
           "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T18:31:24Z",
-          "effective_from": "2022-01-01",
-          "verification_status": "verified",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T18:31:24Z",
-          "review_id": "2026-10-12-ai-2022"
-        }
+        "transformation": "Half of the whole tabellare of the level, seniority step included; individual seniority pay (RIA) and the family allowance are kept whole and stated by the caller. Art. 22 c. 1 (PDF p. 32) names the school ATA staff; teachers have their own disciplinary rules."
       }
     },
     "agile_claim_exclusions": {

@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "34d4debd9673e7a81528a24d3da554b16be665949022dabc602c592446511f03",
+      "source_hash": "e33912949f7fb646cc03e2182441b7451dd7f5c3b32aa1d8c2974f161622ea32",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"

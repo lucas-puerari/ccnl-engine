@@ -148,6 +148,11 @@ def test_fixed_term_bank_follows_the_agreed_term(
     ("ccnl", "level"),
     [
         pytest.param(
+            "istruzione-ricerca-aran",
+            "ASSISTENTE",
+            marks=pytest.mark.census("istruzione-ricerca-aran"),
+        ),
+        pytest.param(
             "universita-aran",
             "COLLABORATORE",
             marks=pytest.mark.census("universita-aran"),
@@ -164,7 +169,10 @@ def test_fixed_term_bank_follows_the_agreed_term(
     ],
 )
 def test_part_time_scales_the_bank(ccnl: str, level: str) -> None:
-    """2024 arts. 101(7) p. 120, 130(7) p. 156, 170(7) p. 201: 18 x 18/36 = 9."""
+    """Half time halves the 18 yearly hours: 18 x 18/36 = 9.
+
+    2024 arts. 69(7) PDF p. 87, 101(7) p. 120, 130(7) p. 156, 170(7) p. 201.
+    """
 
     def visit(used: str) -> PeriodResult:
         """Ask two more hours of visits on half time.
