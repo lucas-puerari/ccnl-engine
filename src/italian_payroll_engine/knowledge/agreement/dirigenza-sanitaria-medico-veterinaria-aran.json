@@ -390,6 +390,10 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "excluded_roles": [
+            "ex_secondo_livello"
+          ],
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -415,10 +419,7 @@
               "model": "gpt-6-sol"
             },
             "transformation": "8,476.34 a year with the tredicesima over 13 months = 652.03 from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109, https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf, sha256 32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9: 'A decorrere dal 31/12/2018 ed a valere dall’anno successivo, l’indennità di specificità medico – veterinaria [...] è rideterminata in € 8.476,34 annui lordi comprensivi della tredicesima mensilità'); 9,162.22 / 13 = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026 art. 15 c. 1, PDF p. 23). In the TFR base: see the coverage note TFR BASE."
-          },
-          "excluded_roles": [
-            "ex_secondo_livello"
-          ]
+          }
         },
         {
           "code": "IND_DIREZIONE_STRUTTURA_COMPLESSA",
@@ -523,6 +524,8 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -549,8 +552,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-dirigenza-sanitaria-medico-veterinaria-aran-complex-structure"
             }
-          },
-          "accessory_pay": true
+          }
         },
         {
           "code": "ANTICIPAZIONE_2022_2023",
@@ -580,8 +582,9 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2022",
@@ -661,6 +664,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -768,6 +772,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -875,6 +880,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -982,6 +988,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1089,6 +1096,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1196,6 +1204,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1303,6 +1312,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1410,6 +1420,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1517,6 +1528,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1624,6 +1636,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1731,6 +1744,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1815,6 +1829,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1899,6 +1914,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1983,6 +1999,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2067,6 +2084,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2151,6 +2169,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2235,6 +2254,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2319,6 +2339,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2403,6 +2424,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2487,6 +2509,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2571,6 +2594,7 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2668,6 +2692,8 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2693,8 +2719,7 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
-          },
-          "part_time_proportionable": false
+          }
         },
         {
           "code": "ESCLUSIVITA_FINO_5_ANNI",
@@ -2771,6 +2796,8 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2796,8 +2823,7 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
-          },
-          "part_time_proportionable": false
+          }
         },
         {
           "code": "ESCLUSIVITA_5_15_ANNI",
@@ -2875,6 +2901,8 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2900,8 +2928,7 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
-          },
-          "part_time_proportionable": false
+          }
         },
         {
           "code": "ESCLUSIVITA_OLTRE_15_ANNI",
@@ -2978,6 +3005,8 @@
           "months_per_year": 13,
           "tfr_relevant": true,
           "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3004,8 +3033,7 @@
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE.",
             "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 360.45."
-          },
-          "part_time_proportionable": false
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_15_20_ANNI",
@@ -3072,6 +3100,9 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "service_months_until": 240,
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3097,9 +3128,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "service_months_until": 240,
-          "accessory_pay": true
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_OLTRE_20_ANNI",
@@ -3166,6 +3195,8 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3191,8 +3222,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "accessory_pay": true
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_ALTA_SPECIALIZZAZIONE_OLTRE_20_ANNI",
@@ -3259,6 +3289,8 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3284,8 +3316,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "accessory_pay": true
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_5_15_ANNI",
@@ -3352,6 +3383,9 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "service_months_until": 180,
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3377,9 +3411,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "service_months_until": 180,
-          "accessory_pay": true
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_15_20_ANNI",
@@ -3446,6 +3478,9 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "service_months_until": 240,
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3471,9 +3506,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "service_months_until": 240,
-          "accessory_pay": true
+          }
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_OLTRE_20_ANNI",
@@ -3540,6 +3573,8 @@
             "posizione_variabile",
             "posizione_variabile_garantita"
           ],
+          "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3565,8 +3600,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
             }
-          },
-          "accessory_pay": true
+          }
         },
         {
           "code": "ANTICIPAZIONE_2025_2027",
@@ -3591,8 +3625,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -3691,6 +3726,8 @@
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
+          "indemnity_relevant": false,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3713,8 +3750,7 @@
               "effective_from": "2024-02-01"
             },
             "transformation": "Divide by twelve. Keep the inspector role through the last month of eligible duties; omit starting the following month."
-          },
-          "indemnity_relevant": false
+          }
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO_SPECIALISTA",
@@ -3788,6 +3824,7 @@
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3887,6 +3924,7 @@
           "excluded_roles": [
             "specialista_radiologico"
           ],
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3940,6 +3978,7 @@
           "contribution_relevant": true,
           "part_time_proportionable": true,
           "role": "specializzando",
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3993,6 +4032,7 @@
           "contribution_relevant": true,
           "part_time_proportionable": true,
           "role": "specializzando",
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4045,6 +4085,7 @@
           "contribution_relevant": true,
           "part_time_proportionable": true,
           "role": "specializzando",
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4143,6 +4184,8 @@
           "part_time_proportionable": false,
           "role": "esclusivita_trattenuta_fino_5",
           "uncommon_role": true,
+          "service_months_threshold": 60,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4165,8 +4208,7 @@
               "effective_from": "2019-12-19"
             },
             "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_fino_5 only for the months of that delay: the lower band is paid and the higher one left out."
-          },
-          "service_months_threshold": 60
+          }
         },
         {
           "code": "ESCLUSIVITA_TRATTENUTA_5_15",
@@ -4243,6 +4285,8 @@
           "part_time_proportionable": false,
           "role": "esclusivita_trattenuta_5_15",
           "uncommon_role": true,
+          "service_months_threshold": 180,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4265,8 +4309,7 @@
               "effective_from": "2019-12-19"
             },
             "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_5_15 only for the months of that delay: the lower band is paid and the higher one left out."
-          },
-          "service_months_threshold": 180
+          }
         },
         {
           "code": "SOSTITUZIONE_SC_CHIRURGICA",
@@ -4639,6 +4682,7 @@
           "part_time_proportionable": false,
           "role": "esclusivita_ex_direttore_sc",
           "uncommon_role": true,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5403,7 +5447,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "dc74f58490aa9925c9eca1c0397591c194cf9f21aeae8e6a19be180b65f3defd",
+    "source_hash": "3149d6ab4d08693e88dc566b01c1d696c01e2f002ce70c3aa529a0a28094cb26",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -8334,5 +8378,29 @@
         ]
       }
     ]
-  }
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "aran-area-sanita-2019-2021",
+        "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+        "kind": "amministrazione",
+        "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+        "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+      },
+      "page": "88",
+      "section": "Art. 52 c. 5",
+      "quote": "Dalla data di riammissione di cui al comma 4, il dirigente ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento, compresi gli aumenti contrattuali nel frattempo intervenuti, tenendo conto anche dell’eventuale periodo di sospensione antecedente, nonché della retribuzione di posizione in godimento all’atto del licenziamento."
+    },
+    "extraction": {
+      "method": "ai",
+      "model": "claude-opus-5-6",
+      "extraction_timestamp": "2027-01-02T12:45:00Z",
+      "verification_status": "unverified",
+      "effective_from": "2024-01-24"
+    },
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held at the dismissal, the individual elements stated (the variable position pay among them) and the years of service of that month, less what was already paid (already_paid: the alimentary allowance). DECLARED READING: the clause leaves no allowance out, so the risk and judicial police allowances are restored; the pay for replacing a director, due for work really done, is not. The thirteenth of the restored months is not priced: state it as arrears."
+  },
+  "reinstatement_individual_pay": true
 }

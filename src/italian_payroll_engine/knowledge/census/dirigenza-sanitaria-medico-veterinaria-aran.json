@@ -164,11 +164,11 @@
         "section": "Art. 52 c. 5"
       },
       "discriminant": "acquitted_reinstated",
-      "rule": "No executable bundle field for Art. 52 c. 5 (backpay_acquitted_reinstated); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#reinstatement_backpay",
       "calculation": "src/italian_payroll_engine: backpay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work: after an acquittal the whole pay of the suspended months, the variable position included, less the alimentary allowance already paid (art. 52 c. 5, PDF p. 88). Today the caller states the difference."
+      "remediation": "State ReinstatementBackpayEvent: the monthly pay of the whole period is restored, the variable position included, less the alimentary allowance already paid (art. 52 c. 5, PDF p. 88). Still open: the thirteenth of the restored months, which the caller states as arrears."
     },
     {
       "id": "base_salary_exhaustion_comprehensive",

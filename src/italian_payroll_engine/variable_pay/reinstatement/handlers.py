@@ -8,6 +8,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.compensation.element.rules import _allowance_active
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -25,18 +26,38 @@ from italian_payroll_engine.variable_pay.reinstatement.inputs import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.models import CCNL
-    from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.compensation.models import Allowance, Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 _ZERO = Decimal(0)
 
 
 @dataclass(frozen=True)
 class ReinstatementTerms:
-    """The contract and level whose monthly fixed minimum is to be restored."""
+    """The contract and level whose monthly fixed pay is to be restored.
+
+    Attributes:
+        ccnl: The CCNL of the run.
+        level: The level of the worker, its individual elements among the
+            allowances.
+        part_time_ratio: Share of the full time the worker is paid at.
+        roles: Roles of the worker, those held before the dismissal.
+        seniority: Service of the worker, for the allowances gated by months.
+        level_started_on: Start of the service in the level, for the same.
+        category: Category of the worker.
+        priced_on: Day the individual elements were set off against the
+            allowances they absorb; ``None`` without such a day.
+    """
 
     ccnl: CCNL
     level: Level
     part_time_ratio: Decimal = Decimal(1)
+    roles: frozenset[str] = frozenset()
+    seniority: SeniorityFact | None = None
+    level_started_on: date | None = None
+    category: WorkerCategory | None = None
+    priced_on: date | None = None
 
 
 def _months(first: date, last: date) -> list[tuple[date, int]]:
@@ -77,6 +98,56 @@ def _notice(ctx: _EventHandlerCtx, code: str, message: str) -> CalculationIssue:
     )
 
 
+def _restored(allowance: Allowance, terms: ReinstatementTerms, first: date) -> bool:
+    """Return whether the worker would have been paid the allowance in a month.
+
+    Returns:
+        ``True`` for an individual element when the CCNL restores them, and for
+        an allowance the clause restores, in force in the month for the roles
+        and the service of the worker.
+    """
+    if allowance.individual:
+        return terms.ccnl.reinstatement_individual_pay
+    service = terms.seniority
+    return allowance.reinstatement_relevant and _allowance_active(
+        allowance,
+        terms.roles,
+        None if service is None else service.service_months_on(first),
+        first,
+        None if service is None else service.career_months_at(first),
+        terms.level_started_on,
+        terms.category,
+    )
+
+
+def _month_amount(
+    allowance: Allowance, terms: ReinstatementTerms, first: date
+) -> Decimal | None:
+    """Return the full-time amount of an allowance in a past month.
+
+    The run sets the individual elements off against the tranche in force on
+    its own day only: an earlier tranche is set off here.
+
+    Returns:
+        The amount, net of the elements that absorb it; ``None`` without a table.
+    """
+    period = allowance.monthly.period_at(first)
+    if period is None or period.value is None:
+        return None
+    day = terms.priced_on
+    if day is None or period == allowance.monthly.period_at(day):
+        return period.value
+    absorbed = sum(
+        (
+            other.monthly.value_at(first)
+            for other in terms.level.fixed_allowances
+            if other.individual and other.code in allowance.absorbing_codes
+        ),
+        _ZERO,
+    )
+    return max(_ZERO, period.value - absorbed)
+
+
 def _priced_parts(
     event: ReinstatementBackpayEvent, ctx: _EventHandlerCtx, terms: ReinstatementTerms
 ) -> tuple[list[tuple[date, Decimal]], list[CalculationIssue]]:
@@ -99,22 +170,24 @@ def _priced_parts(
                 )
             )
             continue
-        fixed = period.value
+        fixed = period.value * terms.part_time_ratio
         for allowance in terms.level.fixed_allowances:
-            if allowance.reinstatement_relevant and allowance.role is None:
-                allowance_period = allowance.monthly.period_at(first)
-                if allowance_period is None or allowance_period.value is None:
-                    issues.append(
-                        _notice(
-                            ctx,
-                            "reinstatement_table_unknown",
-                            f"no fixed allowance table for {first:%Y-%m}",
-                        )
+            if not _restored(allowance, terms, first):
+                continue
+            value = _month_amount(allowance, terms, first)
+            if value is None:
+                issues.append(
+                    _notice(
+                        ctx,
+                        "reinstatement_table_unknown",
+                        f"no fixed allowance table for {first:%Y-%m}",
                     )
-                    continue
-                fixed += allowance_period.value
+                )
+                continue
+            scaled = allowance.part_time_proportionable
+            fixed += value * (terms.part_time_ratio if scaled else 1)
         days = monthrange(first.year, first.month)[1]
-        amount = fixed * terms.part_time_ratio * Decimal(covered) / Decimal(days)
+        amount = fixed * Decimal(covered) / Decimal(days)
         rounded = money(cumulative + amount) - money(cumulative)
         cumulative += amount
         parts.append((first, rounded))
