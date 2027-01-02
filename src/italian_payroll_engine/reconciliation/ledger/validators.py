@@ -194,7 +194,7 @@ def check_employer_cost_identity(
 ) -> list[ReconciliationViolation]:
     """Check the employer cost identity.
 
-    CASH_EARNINGS - EMPLOYEE_DEDUCTIONS + NON_CASH_BENEFITS
+    CASH_EARNINGS - EMPLOYEE_DEDUCTIONS - recovered_advances + NON_CASH_BENEFITS
     + EMPLOYER_CONTRIBUTIONS + BILATERAL_FUND_EMPLOYER
     + TFR_ACCRUAL + PENSION_FUND_EMPLOYER + PENSION_FUND_TFR
     + TFR_TREASURY_FUND = period_employer_cost.
@@ -218,7 +218,9 @@ def check_employer_cost_identity(
         c.name == "occupational_tfr_employer" and c.rate > 0
         for c in result.contribution_breakdown.components
     )
-    derived = cash - deductions + ncb + employer + bilateral_er
+    derived = (
+        cash - deductions - result.recovered_advances + ncb + employer + bilateral_er
+    )
     if not enpaia_tfr:
         derived += tfr + pension
     else:
