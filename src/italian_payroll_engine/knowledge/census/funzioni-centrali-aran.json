@@ -243,11 +243,11 @@
       "discriminant": "fixed_term",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules",
       "calculation": "annual_leave",
-      "state": "implemented",
+      "state": "absent",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_fixed_term_leave_follows_the_service"
       ],
-      "remediation": "c246097 art. 30(1)(a), p. 44: in proportion to the service, within the yearly days of the working week; a first hire has 26 days until the end of 2026."
+      "remediation": "Open: the generic tiers cannot select FixedTerm. DECLARED READING from 7 August 2026: 28 days on five days, 32 on six, including first hires; art. 30(1)(a) names art. 21(2)-(3), not its first-hire reduction. Before then, art. 55(1)(a) requires more than three years of qualifying public service for 28/32. Four full months at the old first-hire rate leave 2/3 of a day unpriced, EUR 40 at EUR 60/day if cash-out is due."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -897,10 +897,11 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[after-indemnity]",
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[personal]",
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[whole]"
       ],
-      "remediation": "State ReinstatementBackpayEvent: each month is restored with the administration, entity or bilingual allowance of the roles held and the individual elements, without shifts and overtime. The thirteenth of the restored months is not priced: state it as ArrearsEvent."
+      "remediation": "Restore each month with eligible fixed allowances and stated individual elements, without shifts or overtime. Also restore the thirteenth (art. 72(5), p. 87); include any prior settlement in already_paid."
     },
     {
       "id": "disciplinary_deduction_suspension_six_months",
@@ -1068,7 +1069,7 @@
       "calculation": "hour_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Open. c84769 art. 27(3), p. 33: the premium of banked hours is paid in the month after the work. The engine pays it in the month of the work: same amount, one month earlier."
+      "remediation": "Open. Art. 27(3), p. 33: premium due one month after work. DECLARED TIMING: the engine posts the same amount in the work month."
     },
     {
       "id": "hourly_divisor_reduced_151",
@@ -1267,15 +1268,15 @@
       "institute": "medical_leave",
       "variant": "over_60",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
-        "section": "Art. 23(1-bis)"
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 22(1-bis)"
       },
       "discriminant": "over_60",
       "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Open. c246097 art. 23(1-bis), p. 32: two more hours a year from the 60th birthday, paid like the others. The engine counts eighteen for every worker and refuses the nineteenth hour; until it reads the age, the caller states the hours already used less those two."
+      "remediation": "Open. From 28 January 2025, two more hours per year from the 60th birthday, prorated for part time. The 18-hour engine limit does not read age. Track and settle the extra approved hours separately; at EUR 11.76 an hour the full-time difference is EUR 23.52."
     },
     {
       "id": "medical_leave_part_time",
@@ -1765,7 +1766,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_supplementary_hours[past-a-quarter]"
       ],
-      "remediation": "c246097 art. 29(6), p. 41: the hours past a quarter of the agreed monthly hours; the caller states those hours and the supplementary hours already worked in the month."
+      "remediation": "25% strictly after the agreed quarter, within full-time hours; the threshold hour still gets 15%. State the global hourly rate including variable pay received in the year (2022-2024 art. 29(2)(c), p. 46)."
     },
     {
       "id": "pay_date_monthly_20_last",
@@ -1971,9 +1972,9 @@
       "discriminant": "annual_global",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
       "calculation": "salary_base",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Open. c209278 art. 29(2)(c), p. 46: the global pay adds the variable pay received in the year. The hour of supplementary work holds the fixed part only; it needs an input for the variable pay of the year."
+      "remediation": "Open: no automatic annual variable-pay base. State the global hourly rate including the variable pay and contractual allowances received in the year, excluding reimbursements."
     },
     {
       "id": "salary_base_monthly_definition",
@@ -2330,11 +2331,13 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[half]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[past-the-days-worked]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[whole]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_full_pay_floor_changes_in_august[new]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_full_pay_floor_changes_in_august[old]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[ordinary-ministries]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[service-ministries]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[therapy-ministries]"
       ],
-      "remediation": "State the days worked in the twelve months before the illness: they set the paid period, never above eighteen months. The bands are in proportion to it, the first two months are whole and nothing is paid after the term. Therapies (c246097 art. 27, p. 38) and causes of service (c84769 art. 39, p. 45) are paid whole."
+      "remediation": "State days worked in the prior twelve months. Proportion the tiers to the paid period; nothing after the term. First two months always full for episodes starting from 7 August 2026; before then full-pay exception only for absences shorter than two months. Therapy and recognised service-cause rules still apply."
     },
     {
       "id": "sickness_life_saving",
@@ -2491,10 +2494,12 @@
       "calculation": "study_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_part_time_study_ceiling[earlier]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_part_time_study_ceiling[express]",
         "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_study_hours_of_a_fixed_term",
         "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_study_hours_stop_at_150_a_year"
       ],
-      "remediation": "c209278 art. 26(1)-(2), p. 41: 150 hours a calendar year, in proportion for fixed terms of six months or more. The employer checks the quota of 3% of the staff."
+      "remediation": "150 hours per calendar year, prorated for a fixed term of at least six months and by the part-time hours ratio (CCNL 2025-2027 art. 29(9)(b) and (10)(b), p. 42). DECLARED READING: the earlier general proration of other absences covers hourly study permits. The employer checks the 3% quota."
     },
     {
       "id": "study_leave_part_time_student",
@@ -2665,9 +2670,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[six-years]",
-        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[ten-years]"
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[ten-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_notice_start_changes_on_28_january[new]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_notice_start_changes_on_28_january[old]"
       ],
-      "remediation": "At six years and the exact tenth anniversary, pay three months, starting the day after notice."
+      "remediation": "Three months through ten years of service. Notice received through 27 January 2025 starts on the first or sixteenth (2016-2018 art. 67(3), p. 83); from 28 January, it starts the next day (2022-2024 art. 28(3), p. 44)."
     },
     {
       "id": "termination_notice_up_to_5_years",

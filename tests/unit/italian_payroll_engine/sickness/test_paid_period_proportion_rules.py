@@ -137,6 +137,37 @@ def test_calendar_full_pay_floor_respects_ceiling_and_higher_tier(
     assert result.comporto_days == 540
 
 
+@pytest.mark.parametrize(
+    ("enabled", "effective", "full"),
+    [(True, None, 61), (True, 7, 61), (True, 8, 45), (False, 7, 45)],
+)
+def test_dated_full_pay_floor(enabled: bool, effective: int | None, full: int) -> None:
+    """The dated floor begins inclusively and does not change the rest of the band."""
+    rule = _rule().model_copy(
+        update={
+            "initial_full_pay_floor": enabled,
+            "full_pay_floor_from": None
+            if effective is None
+            else date(2026, 8, effective),
+        }
+    )
+    ordinary = _band()
+    expected = ordinary.model_copy(
+        update={
+            "full_pay_days": full,
+            "steps": (
+                SicknessDayBand(
+                    day_from=46, day_until=61, integration_rate=Decimal(".9")
+                ),
+                SicknessDayBand(
+                    day_from=61, day_until=91, integration_rate=Decimal(".5")
+                ),
+            ),
+        }
+    )
+    assert rule.band(ordinary, 90, date(2026, 8, 7), date(2026, 11, 1)) == expected
+
+
 def test_contract_length_caps_an_open_reduced_tier() -> None:
     """An open tier must stop when the payable days end."""
     rule = _rule().model_copy(update={"scale_by_contract": True})

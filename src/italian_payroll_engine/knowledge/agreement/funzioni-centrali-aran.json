@@ -13520,7 +13520,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "140dffbf7f177c80d5d066a5f2e208d46c933699a2fbea8d6aa2a80d769168ff",
+    "source_hash": "fb0adefa4897217fd99d762007265c6f30a6b822d91f38aac7951a0ad7207128",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -14651,13 +14651,31 @@
             "section": "Art. 29(5)-(6)",
             "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla\nretribuzione oraria globale di fatto"
           },
-          "transformation": "15% on the global hour; 25% on the hours past a quarter of the agreed monthly hours, or yearly hours where the caller states them. Same text in c84769 art. 59(5)-(6), p. 68. The global hour holds the thirteenth share and the monthly allowances; the variable pay received in the year (art. 29(2)(c) of c209278) is not in it: the caller states the hourly rate when it matters.",
+          "transformation": "15% on the global hour; 25% strictly after a quarter (the threshold hour still gets 15%) of the agreed monthly hours, or yearly hours where the caller states them. Same text in c84769 art. 59(5)-(6), p. 68. The global hour holds the thirteenth share and the monthly allowances; the variable pay received in the year (art. 29(2)(c) of c209278) is not in it: the caller states the hourly rate when it matters.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
             "verification_status": "unverified"
-          }
+          },
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-c84769",
+                  "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                  "kind": "amministrazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                  "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                  "published_on": "2018-02-12"
+                },
+                "page": "68",
+                "section": "Art. 59(6)",
+                "quote": "Qualora le ore di lavoro supplementari siano eccedenti rispetto a quelle fissate\ncome limite massimo dal comma 2"
+              }
+            }
+          ]
         }
       },
       "overtime_bank_share": "1",
@@ -14673,10 +14691,10 @@
             "published_on": "2018-02-12"
           },
           "page": "33",
-          "section": "Art. 27(2)-(3)",
-          "quote": "da utilizzarsi entro l’anno successivo a quello di\nmaturazione"
+          "section": "Art. 27(3)",
+          "quote": "le maggiorazioni per le prestazioni di lavoro straordinario o supplementare sono\npagate il mese successivo alla prestazione lavorativa."
         },
-        "transformation": "The hours go to the account and their premium is paid in cash. DECLARED READING: the text does not say what becomes of hours not used by the end of the next year; they are hours worked, so they are paid with the pay of that December, the reading more favourable to the worker and the one of the healthcare agreement.",
+        "transformation": "The hours go to the account and the premium is due in cash the month after the work. DECLARED TIMING: the engine posts it in the work month without changing the amount. DECLARED READING: the text does not say what becomes of hours not used by the end of the next year; they are hours worked, so they are paid with the pay of that December, the reading more favourable to the worker and the one of the healthcare agreement.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -15216,10 +15234,29 @@
               "verification_status": "unverified",
               "effective_from": "2026-08-07"
             },
-            "transformation": "The paid days are those worked in the twelve months before the illness, thirty at least (D.L. 463/1983 art. 5), within the eighteen months of art. 24(1) of the CCNL of 27 January 2025 and not the 180 days of the law. Bands of 9, 3 and 6 months in proportion to the paid days (b3); the first two months whole; the job is kept for the length of the contract, within the same eighteen months (b1), and nothing is paid after it (b4). Same wording as the local authorities agreement."
+            "transformation": "The paid days are those worked in the twelve months before the illness, thirty at least (D.L. 463/1983 art. 5), within the eighteen months of art. 24(1) of the CCNL of 27 January 2025 and not the 180 days of the law. Bands of 9, 3 and 6 months in proportion to the paid days (b3); for episodes starting from 7 August 2026 the first two months are whole; before then only an absence shorter than two months has the full-pay exception (2016-2018 art. 55(1)(b)); the job is kept for the length of the contract, within the same eighteen months (b1), and nothing is paid after it (b4). Same wording as the local authorities agreement.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "62",
+                  "section": "Art. 55(1)(b)",
+                  "quote": "salvo che non si tratti di periodo di assenza\ninferiore a due mesi, caso nel quale il trattamento economico è corrisposto comunque\nin misura intera"
+                }
+              }
+            ]
           },
           "initial_full_pay_floor": true,
-          "term_caps_protection": true
+          "term_caps_protection": true,
+          "full_pay_floor_from": "2026-08-07"
         }
       },
       "provenance": {
@@ -15293,13 +15330,38 @@
           "section": "Art. 23(1)-(7)",
           "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio\ndel lavoratore è sottoposto alla medesima decurtazione prevista dalla vigente\nlegislazione per i primi dieci giorni di ogni periodo di assenza per malattia."
         },
-        "transformation": "Same clause since c84769 art. 35, pp. 38-39. Eighteen hours a year, travel included (c. 1, p. 32), in proportion for part time (c. 7). A whole day is a first sickness day: it loses the accessory pay (c. 6) and takes the scheduled hours from the eighteen (c. 5). Hours keep the accessory pay (c. 3 lett. b); they are paid at the rate of the next sickness day (c. 2) and six of them count as one day of sickness (c. 4). The eighteen hours are those of every worker: from the 60th birthday there are two more (c. 1-bis, from 7 August 2026), and the caller states the hours already used less those two. A visit that leaves the worker unfit for work is a sickness episode (cc. 11-12).",
+        "transformation": "Same clause since c84769 art. 35, pp. 38-39. Eighteen hours a year, travel included (c. 1, p. 32), in proportion for part time (c. 7). A whole day is a first sickness day: it loses the accessory pay (c. 6) and takes the scheduled hours from the eighteen (c. 5). Hours keep the accessory pay (c. 3 lett. b); they are paid at the rate of the next sickness day (c. 2) and six of them count as one day of sickness (c. 4). The engine prices an 18-hour bank. Since 28 January 2025, two extra annual hours apply from the 60th birthday (2022-2024 art. 22(1-bis), PDF p. 34; renewed in art. 23(1-bis)). The caller must track and settle the extra approved hours separately; no birthday check is made. A visit that leaves the worker unfit for work is a sickness episode (cc. 11-12).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2027-01-02T13:26:57.607129+00:00",
           "verification_status": "unverified"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "published_on": "2025-01-27",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+              },
+              "page": "34",
+              "section": "Art. 22(1-bis)",
+              "quote": "A decorrere dal compimento del 60° anno di età, in aggiunta a quanto previsto\nal comma 1, ai dipendenti sono riconosciute ulteriori 2 ore annuali."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2027-01-03T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-01-28"
+            }
+          }
+        ]
       },
       "medical_visit_fixed_term_bank": {
         "minimum_months": 6,
@@ -15465,9 +15527,9 @@
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/209278",
             "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
           },
-          "page": "44-45",
-          "section": "Art. 28(1-4,9)",
-          "quote": "In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla\nmetà."
+          "page": "44",
+          "section": "Art. 28(3)",
+          "quote": "I termini di preavviso decorrono dal giorno successivo a quello di comunicazione\ndella risoluzione del rapporto di lavoro."
         },
         "extraction": {
           "method": "ai",
@@ -15475,7 +15537,41 @@
           "extraction_timestamp": "2026-12-31T03:36:55.294367+00:00",
           "verification_status": "unverified"
         },
-        "transformation": "Halve two, three or four months as one month, one month plus fifteen days, or two months. Notice starts the day after communication. Article 28(9) does not expressly name thirteenth accrual. Use the more worker-favorable reading: include the thirteenth share for employer debt, exclude it for worker debt. DECLARED READING for ENAC, ANSFISA and ANSV professionals and specialist inspectors: article 28 applies \"in tutti i casi\" and names no excluded level; the earlier ENAC section on diploma professionals kept by article 90(4) of the 2016-2018 agreement was not found with a different notice."
+        "transformation": "Halve two, three or four months as one month, one month plus fifteen days, or two months. Notice received up to 27 January 2025 starts on the first or sixteenth; from 28 January it starts the day after communication. Article 28(9) does not expressly name thirteenth accrual. Use the more worker-favorable reading: include the thirteenth share for employer debt, exclude it for worker debt. DECLARED READING for ENAC, ANSFISA and ANSV professionals and specialist inspectors: article 28 applies \"in tutti i casi\" and names no excluded level; the earlier ENAC section on diploma professionals kept by article 90(4) of the 2016-2018 agreement was not found with a different notice.",
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c84769",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                "published_on": "2018-02-12"
+              },
+              "page": "83",
+              "section": "Art. 67(3)",
+              "quote": "I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun\nmese."
+            }
+          },
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "published_on": "2025-01-27",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+              },
+              "page": "8",
+              "section": "Art. 2(2)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+            }
+          }
+        ]
       },
       "fixed_term_contract_notice": {
         "contract_days": 15,
@@ -15553,7 +15649,9 @@
             "verification_status": "unverified"
           }
         }
-      }
+      },
+      "starts_from": "2025-01-28",
+      "starts_before": "first_or_sixteenth"
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -16057,7 +16155,7 @@
       "right_to_study": {
         "hours": "150",
         "years": 1,
-        "part_time_proportional": false,
+        "part_time_proportional": true,
         "fixed_term_bank": {
           "minimum_months": 6,
           "provenance": {
@@ -16099,13 +16197,86 @@
             "section": "Art. 26(1)",
             "quote": "permessi retribuiti, nella misura massima individuale di 150 ore\nper ciascun anno solare"
           },
-          "transformation": "Paid hours of each calendar year; the employer checks the quota of 3% of the staff and the enrolment. The hours of a horizontal part-timer follow art. 29(9)(b) of c246097, which the caller applies.",
+          "transformation": "Paid hours per calendar year. Use the part-time hours ratio; for irregular vertical or mixed schedules the caller must supply a ratio representative of annual theoretical hours. DECLARED READING before 7 August 2026: the earlier clauses on other absences include hourly study permits. The employer checks the 3% quota and enrolment.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
             "verification_status": "unverified"
-          }
+          },
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-c84769",
+                  "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                  "kind": "amministrazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                  "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                  "published_on": "2018-02-12"
+                },
+                "page": "68",
+                "section": "Art. 59(9)",
+                "quote": "Analogo criterio di\nproporzionalità si applica anche per le altre assenze dal servizio previste dalla legge e"
+              }
+            },
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2019-2021",
+                  "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+                  "published_on": "2022-05-09",
+                  "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+                },
+                "page": "44",
+                "section": "Art. 33(9)",
+                "quote": "Analogo criterio di\nproporzionalità si applica anche per le altre assenze dal servizio previste dalla legge e"
+              }
+            },
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2025-2027",
+                  "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                  "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                  "published_on": "2026-08-06"
+                },
+                "page": "42",
+                "section": "Art. 29(9)(b)",
+                "quote": "le assenze orarie dal servizio - previste dalla legge e/o dal CCNL - comunque\n      denominate - sono riproporzionate in ragione della percentuale di lavoro a tempo\n      parziale;"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2026-08-07"
+              }
+            },
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2025-2027",
+                  "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                  "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                  "published_on": "2026-08-06"
+                },
+                "page": "42",
+                "section": "Art. 29(10)(b)",
+                "quote": "denominate sono riproporzionate in ragione del rapporto tra il numero di ore\n      lavorative annuali previste per il lavoratore a tempo parziale rispetto al numero\n      di ore lavorative annuali previste per il lavoratore con rapporto di lavoro a tempo\n      pieno;"
+              }
+            }
+          ]
         }
       }
     },
@@ -16646,7 +16817,72 @@
       "verification_status": "unverified",
       "effective_from": "2018-02-13"
     },
-    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the administration or entity allowance and the bilingual allowance of the roles held, and the individual elements stated, less what was already paid (already_paid). None of them is measured on the presence: they are monthly and fixed. Art. 64(8) (PDF p. 79) settles a suspension ended by an acquittal in the same way, less the indemnity of c. 7. The thirteenth of the restored months is not priced: state it as arrears."
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the administration or entity allowance and the bilingual allowance of the roles held, and the individual elements stated, less what was already paid (already_paid). None of them is measured on the presence: they are monthly and fixed. Art. 64(8) (PDF p. 79) settles a suspension ended by an acquittal in the same way, less the indemnity of c. 7. The restored months also accrue thirteenth pay. Include any thirteenth paid separately in already_paid."
   },
-  "reinstatement_individual_pay": true
+  "reinstatement_individual_pay": true,
+  "reinstatement_thirteenth": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "cnel-c84769",
+        "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+        "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+        "published_on": "2018-02-12"
+      },
+      "page": "87",
+      "section": "Art. 72(5)",
+      "quote": "la tredicesima è dovuta in ragione di un\ndodicesimo per ogni mese di servizio prestato e, per le frazioni di mese, in ragione di\nun trecentosessantacinquesimo per i giorni prestati nel mese"
+    },
+    "transformation": "Restore the thirteenth in addition to the monthly pay: 1/12 per whole month and 1/365 per day in a fraction. The last priced month of each year supplies the eligible base. Include any earlier thirteenth settlement in already_paid.",
+    "extraction": {
+      "method": "ai",
+      "model": "gpt-6.2-sol",
+      "extraction_timestamp": "2027-01-03T00:00:00Z",
+      "verification_status": "unverified",
+      "effective_from": "2018-02-13"
+    },
+    "corroboration": [
+      {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-c84769",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+            "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+            "published_on": "2018-02-12"
+          },
+          "page": "79",
+          "section": "Art. 64(8)",
+          "quote": "conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio"
+        }
+      },
+      {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-c84769",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+            "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+            "published_on": "2018-02-12"
+          },
+          "page": "80",
+          "section": "Art. 65(4)",
+          "quote": "Il\ndipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel\nperiodo di licenziamento, tenendo conto anche dell’eventuale periodo di sospensione\nantecedente escluse le indennità comunque legate alla presenza in servizio ovvero\nalla prestazione di lavoro straordinario."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-02-13"
+        }
+      }
+    ]
+  }
 }

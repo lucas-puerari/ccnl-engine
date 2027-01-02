@@ -162,10 +162,10 @@
     {
       "id": "annual_leave",
       "variant": "fixed_term",
-      "clause": "Art. 30(1)(a)",
-      "text": 0,
-      "page": 44,
-      "quote": "le ferie maturano in proporzione alla durata del servizio prestato",
+      "clause": "Art. 55(1)(a)",
+      "text": 3,
+      "page": 61,
+      "quote": "abbia comunque prestato servizio per più di tre anni",
       "requirement_ids": [
         "annual_leave_fixed_term"
       ]
@@ -481,10 +481,10 @@
     {
       "id": "disciplinary_deduction",
       "variant": "reinstatement_backpay",
-      "clause": "Art. 65(4)",
+      "clause": "Art. 72(5)",
       "text": 3,
-      "page": 80,
-      "quote": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel\nperiodo di licenziamento",
+      "page": 87,
+      "quote": "la tredicesima è dovuta in ragione di un\ndodicesimo per ogni mese di servizio prestato e, per le frazioni di mese, in ragione di\nun trecentosessantacinquesimo per i giorni prestati nel mese",
       "requirement_ids": [
         "disciplinary_deduction_reinstatement_backpay"
       ]
@@ -594,7 +594,7 @@
       "clause": "Art. 27(3)",
       "text": 3,
       "page": 33,
-      "quote": "le maggiorazioni per le prestazioni di lavoro straordinario o supplementare sono\npagate il mese successivo",
+      "quote": "le maggiorazioni per le prestazioni di lavoro straordinario o supplementare sono\npagate il mese successivo alla prestazione lavorativa.",
       "requirement_ids": [
         "hour_bank_supplement_next_month"
       ]
@@ -734,10 +734,10 @@
     {
       "id": "medical_leave",
       "variant": "over_60",
-      "clause": "Art. 23(1-bis)",
-      "text": 0,
-      "page": 32,
-      "quote": "ulteriori 2 ore annuali.",
+      "clause": "Art. 22(1-bis)",
+      "text": 1,
+      "page": 34,
+      "quote": "A decorrere dal compimento del 60° anno di età, in aggiunta a quanto previsto\nal comma 1, ai dipendenti sono riconosciute ulteriori 2 ore annuali.",
       "requirement_ids": [
         "medical_leave_over_60"
       ]
@@ -1042,10 +1042,10 @@
     {
       "id": "part_time",
       "variant": "supplementary_excess_25",
-      "clause": "Art. 29(6)",
-      "text": 0,
-      "page": 41,
-      "quote": "la percentuale di maggiorazione di cui al precedente comma 5 è elevata al 25%.",
+      "clause": "Art. 59(6)",
+      "text": 3,
+      "page": 68,
+      "quote": "Qualora le ore di lavoro supplementari siano eccedenti rispetto a quelle fissate\ncome limite massimo dal comma 2",
       "requirement_ids": [
         "part_time_supplementary_excess_25"
       ]
@@ -1188,7 +1188,7 @@
       "clause": "Art. 29(2)(c)",
       "text": 1,
       "page": 46,
-      "quote": "retribuzione globale di fatto, annuale: è costituita dall'importo della retribuzione\nindividuale mensile per 12 mensilità, cui si aggiunge il rateo della tredicesima mensilità",
+      "quote": "l’importo annuo della retribuzione variabile e delle indennità contrattuali\npercepite nell’anno di riferimento",
       "requirement_ids": [
         "salary_base_annual_global"
       ]
@@ -1394,7 +1394,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term",
-      "clause": "Art. 30(1)(b)",
+      "clause": "Art. 30(1)(b3)",
       "text": 0,
       "page": 44,
       "quote": "In ogni caso, nei primi due mesi di\n    assenza è corrisposto il trattamento economico in misura intera;",
@@ -1493,10 +1493,10 @@
     {
       "id": "study_leave",
       "variant": "hours_150",
-      "clause": "Art. 26(1)",
-      "text": 1,
-      "page": 41,
-      "quote": "permessi retribuiti, nella misura massima individuale di 150 ore\nper ciascun anno solare",
+      "clause": "Art. 29(9)(b)",
+      "text": 0,
+      "page": 42,
+      "quote": "le assenze orarie dal servizio - previste dalla legge e/o dal CCNL - comunque\n      denominate - sono riproporzionate in ragione della percentuale di lavoro a tempo\n      parziale;",
       "requirement_ids": [
         "study_leave_hours_150"
       ]
@@ -1603,10 +1603,10 @@
     {
       "id": "termination_notice",
       "variant": "up_to_10_years",
-      "clause": "Art. 28(1)(b)",
+      "clause": "Art. 28(3)",
       "text": 1,
       "page": 44,
-      "quote": "3 mesi per dipendenti con anzianità di servizio fino a 10 anni;",
+      "quote": "I termini di preavviso decorrono dal giorno successivo a quello di comunicazione\ndella risoluzione del rapporto di lavoro.",
       "requirement_ids": [
         "termination_notice_up_to_10_years"
       ]

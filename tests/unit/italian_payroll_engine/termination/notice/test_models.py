@@ -479,8 +479,11 @@ def test_the_start_applies_from_its_day() -> None:
     assert rules.band("D4", _D, 30) is None
 
 
-def test_a_band_start_prevails_from_the_day_only() -> None:
-    """A band start applies from :attr:`NoticeRules.starts_from`, not before."""
+@pytest.mark.parametrize(
+    "prior_start", [NoticeStart.DAY_AFTER, NoticeStart.FIRST_OR_FIFTEENTH]
+)
+def test_a_band_start_prevails_from_the_day_only(prior_start: NoticeStart) -> None:
+    """The dated band start replaces the configured prior start, or the default."""
     band = NoticeBand(levels=("1",), causes=(_D,), days=10, starts=NoticeStart.MONDAY)
     assert _WORK is not None
     assert _WORK.notice is not None
@@ -490,10 +493,14 @@ def test_a_band_start_prevails_from_the_day_only() -> None:
         starts_from=date(2026, 6, 1),
         provenance=_WORK.notice.provenance,
     )
-    assert rules.start_of(band, date(2026, 5, 31)) is NoticeStart.DAY_AFTER
-    assert rules.start_of(band, date(2026, 6, 1)) is NoticeStart.MONDAY
+    if prior_start is not NoticeStart.DAY_AFTER:
+        rules = rules.model_copy(update={"starts_before": prior_start})
     plain = rules.model_copy(update={"starts_from": None})
-    assert plain.start_of(band, date(2020, 1, 1)) is NoticeStart.MONDAY
+    assert (
+        rules.start_of(band, date(2026, 5, 31)),
+        rules.start_of(band, date(2026, 6, 1)),
+        plain.start_of(band, date(2020, 1, 1)),
+    ) == (prior_start, NoticeStart.MONDAY, NoticeStart.MONDAY)
 
 
 _QS = frozenset({"qualifica_speciale"})

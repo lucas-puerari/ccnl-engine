@@ -193,6 +193,7 @@ class NoticeRules(BaseModel):
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
     starts_from: date | None = None
+    starts_before: NoticeStart = NoticeStart.DAY_AFTER
     suspended_by: tuple[NoticeAbsence, ...] = ()
     suspended_on: tuple[TerminationCause, ...] = (
         TerminationCause.DISMISSAL,
@@ -321,11 +322,11 @@ class NoticeRules(BaseModel):
         """Return the day the notice of ``band`` starts from, for an act.
 
         Returns:
-            The start of the band or of the CCNL; the day after for an act
-            received before :attr:`starts_from`.
+            The start of the band or of the CCNL; :attr:`starts_before` for an
+            act received before :attr:`starts_from`.
         """
         if self.starts_from is not None and received_on < self.starts_from:
-            return NoticeStart.DAY_AFTER
+            return self.starts_before
         return band.starts or self.starts
 
     def in_tfr_base(self, band: NoticeBand) -> bool:

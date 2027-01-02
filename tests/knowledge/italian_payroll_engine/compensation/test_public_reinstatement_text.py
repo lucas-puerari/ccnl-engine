@@ -124,18 +124,21 @@ def test_public_health_restores_the_thirteenth(paid: str, due: str) -> None:
 @pytest.mark.parametrize(
     ("elements", "paid", "due"),
     [
-        pytest.param({}, "0", "2696.60", id="whole"),
-        pytest.param({}, "1114.00", "1582.60", id="after-indemnity"),
+        pytest.param({}, "0", "2882.27", id="whole"),
+        pytest.param({}, "1114.00", "1768.27", id="after-indemnity"),
+        pytest.param({}, "185.67", "2696.60", id="thirteenth-already-settled"),
         pytest.param(
-            {"differenziale_stipendiale": "173.08"}, "1200.54", "1669.14", id="personal"
+            {"differenziale_stipendiale": "173.08"}, "1200.54", "1869.23", id="personal"
         ),
     ],
 )
 def test_ministries(elements: dict[str, str], paid: str, due: str) -> None:
-    """A Funzionario of the Revenue Agency: 2,227.99 + 468.61 = 2,696.60.
+    """2016-2018 arts. 64(8), 65(4), 72(5), PDF pp. 79, 80 and 87.
 
-    Less half of the table, 1,114.00: 1,582.60. With a differential the
-    indemnity was (2,227.99 + 173.08) / 2 = 1,200.54: 2,869.68 - 1,200.54.
+    Restore 2,227.99 + 468.61 = 2,696.60, and 2,227.99/12 = 185.67: total
+    2,882.27, or 1,768.27 less the indemnity of 1,114.00. The 12-payment
+    agency allowance is not in the thirteenth. With a 173.08 differential,
+    restore 2,869.68 + 2,401.07/12 (200.09) - 1,200.54 = 1,869.23.
     """
     roles = {"administration_revenue_agency"}
     assert _january(
