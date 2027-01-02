@@ -1748,6 +1748,17 @@
       ]
     },
     {
+      "id": "una_tantum",
+      "variant": "reparatory_2020",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 87,
+      "quote": "la prima, di valore pari al 55%, con la retribuzione di competenza del mese di luglio 2020;",
+      "requirement_ids": [
+        "una_tantum_2020_reparatory"
+      ]
+    },
+    {
       "id": "union_dues",
       "variant": "one_percent_twelve_months",
       "clause": "Art. 80",

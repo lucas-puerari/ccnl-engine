@@ -2697,6 +2697,21 @@
       "remediation": "Pay €16.42 per meal and €32.84 per night on a declared eligible rehabilitation-centre mission."
     },
     {
+      "id": "una_tantum_2020_reparatory",
+      "institute": "una_tantum",
+      "variant": "reparatory_2020",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 54"
+      },
+      "discriminant": "july_october_2020",
+      "rule": "ccnl/sanita-privata-aiop-aris:una_tantum",
+      "calculation": "una_tantum",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Outside the supported payroll years: EUR 550 with July 2020 and EUR 450 with October 2020, for staff hired before 1 January 2020 and still in service on 8 October 2020. Art. 54 excludes both tranches from other institutes, TFR and the contribution base."
+    },
+    {
       "id": "union_dues_one_percent_twelve_months",
       "institute": "union_dues",
       "variant": "one_percent_twelve_months",
