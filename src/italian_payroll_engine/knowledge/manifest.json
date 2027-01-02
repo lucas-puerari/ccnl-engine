@@ -4658,7 +4658,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "eb9987af858bb1ebe7391ae148537052e632089caf6459c5ba9de69998fd4bf8",
+      "source_hash": "4776c7d3e8a3de60a265dfcbc73e9bd3c7bb0daa32fc34a90b849a548b91b3ec",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/sanita-privata-aiop-aris.json.gz",

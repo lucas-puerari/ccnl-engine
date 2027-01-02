@@ -133,23 +133,23 @@
     {
       "id": "apprenticeship",
       "variant": "category_a_duration",
-      "clause": "Art. 23(14)",
+      "clause": "Art. 23(9)",
       "text": 0,
       "page": 29,
       "quote": "12 mesi per le qualifiche inquadrate nella categoria A;",
       "requirement_ids": [
-        "apprenticeship_second_stage_90_percent"
+        "apprenticeship_category_a_duration"
       ]
     },
     {
       "id": "apprenticeship",
       "variant": "category_a_declared_extension",
-      "clause": "Art. 23(14)",
+      "clause": "Art. 23(13)",
       "text": 0,
       "page": 30,
       "quote": "Il periodo di apprendistato potrà essere prolungato in caso di malattia, infortunio o altra causa di sospensione involontaria del rapporto superiore a trenta giorni.",
       "requirement_ids": [
-        "apprenticeship_second_stage_90_percent"
+        "apprenticeship_category_a_declared_extension"
       ]
     },
     {
@@ -644,8 +644,7 @@
       "page": 85,
       "quote": "funzioni di coordinamento ai sensi del successivo art. 62",
       "requirement_ids": [
-        "coordination_allowance_fixed_129_11_thirteen",
-        "coordination_allowance_variable_up_to_129_11"
+        "coordination_allowance_assignment_at_ds_through_ds3"
       ]
     },
     {
@@ -678,7 +677,7 @@
       "page": 55,
       "quote": "sospensione dal lavoro e dalla retribuzione per un periodo non superiore a dieci giorni.",
       "requirement_ids": [
-        "disciplinary_deduction_fine_suspension"
+        "disciplinary_deduction_disciplinary_suspension_ten_days"
       ]
     },
     {
@@ -1217,8 +1216,7 @@
       "page": 94,
       "quote": "Posizione E - euro 4.018,03",
       "requirement_ids": [
-        "professional_allowance_e_assistant_4018_03",
-        "worker_category_e_scientific_assistants"
+        "professional_allowance_e_assistant_4018_03"
       ]
     },
     {
@@ -1229,8 +1227,7 @@
       "page": 94,
       "quote": "Posizione E - euro 4.901,17",
       "requirement_ids": [
-        "professional_allowance_e_assistant_senior_4901_17",
-        "worker_category_e_scientific_assistants"
+        "professional_allowance_e_assistant_senior_4901_17"
       ]
     },
     {
@@ -1316,7 +1313,7 @@
       "clause": "Art. 52",
       "text": 0,
       "page": 73,
-      "quote": "una anzianità di tre anni di servizio nello stesso Ente o Gruppo e con la stessa qualifica.",
+      "quote": "una anzianità di tre anni di servizio nello",
       "requirement_ids": [
         "seniority_a2_three_years"
       ]
@@ -1439,7 +1436,7 @@
       "page": 84,
       "quote": "un'anzianità pari a 20 anni in tale funzione e nello stesso Ente o Gruppo;",
       "requirement_ids": [
-        "seniority_ds1_20_years"
+        "seniority_ds1_coordinator_letter_b"
       ]
     },
     {
@@ -1461,7 +1458,7 @@
       "page": 85,
       "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;",
       "requirement_ids": [
-        "seniority_ds2_25_years"
+        "seniority_ds2_coordinator_letter_b"
       ]
     },
     {
@@ -1483,7 +1480,7 @@
       "page": 85,
       "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;",
       "requirement_ids": [
-        "seniority_ds3_30_years"
+        "seniority_ds3_coordinator_letter_b"
       ]
     },
     {
@@ -2187,12 +2184,12 @@
       "page": 73,
       "quote": "Posizione A2:Aiuto cuoco, Ausiliario",
       "requirement_ids": [
-        "worker_category_category_a_profiles"
+        "worker_category_assistant_cook"
       ]
     },
     {
       "id": "worker_category",
-      "variant": "occasional_ambulance_driver",
+      "variant": "category_b2_other_profiles",
       "clause": "Art. 52",
       "text": 0,
       "page": 76,
@@ -2209,7 +2206,7 @@
       "page": 78,
       "quote": "Assistente tecnico dotato di titolo specifico",
       "requirement_ids": [
-        "worker_category_category_c_profiles"
+        "worker_category_qualified_technical_assistant"
       ]
     },
     {
@@ -2220,7 +2217,7 @@
       "page": 79,
       "quote": "socio-sanitario); assistente sociale, cappellano.",
       "requirement_ids": [
-        "worker_category_category_d_profiles"
+        "worker_category_chaplain"
       ]
     },
     {
@@ -2231,7 +2228,7 @@
       "page": 80,
       "quote": "Collaboratore amministrativo (già",
       "requirement_ids": [
-        "worker_category_category_d_profiles"
+        "worker_category_administrative_associate"
       ]
     },
     {
@@ -2242,12 +2239,12 @@
       "page": 80,
       "quote": "Collaboratore tecnico-professionale",
       "requirement_ids": [
-        "worker_category_category_d_profiles"
+        "worker_category_technical_professional_associate"
       ]
     },
     {
       "id": "worker_category",
-      "variant": "electronic_systems_analyst",
+      "variant": "d4_electronic_systems_analyst",
       "clause": "Art. 52",
       "text": 0,
       "page": 84,
@@ -2258,7 +2255,7 @@
     },
     {
       "id": "worker_category",
-      "variant": "head_nurse",
+      "variant": "ds_initial_profiles",
       "clause": "Art. 52",
       "text": 0,
       "page": 84,
@@ -2269,7 +2266,7 @@
     },
     {
       "id": "worker_category",
-      "variant": "scientific_assistant",
+      "variant": "e_scientific_assistants",
       "clause": "Art. 52",
       "text": 0,
       "page": 86,
@@ -2280,7 +2277,7 @@
     },
     {
       "id": "worker_category",
-      "variant": "scientific_coadjutor",
+      "variant": "e1_scientific_coadjutors",
       "clause": "Art. 52",
       "text": 0,
       "page": 86,
@@ -2291,7 +2288,7 @@
     },
     {
       "id": "worker_category",
-      "variant": "classified_deputy_administrative_director",
+      "variant": "e1_deputy_administrative_director",
       "clause": "Art. 52",
       "text": 0,
       "page": 86,
@@ -2308,11 +2305,7 @@
       "page": 2,
       "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula",
       "requirement_ids": [
-        "overtime_holiday_night_50_percent",
-        "overtime_night_or_holiday_30_percent",
-        "overtime_ordinary_20_percent",
-        "supplementary_work_part_time",
-        "union_dues_one_percent_twelve_months"
+        "overtime_ordinary_effective_date"
       ]
     },
     {
@@ -2323,8 +2316,7 @@
       "page": 78,
       "quote": "- dal mese successivo alla data di",
       "requirement_ids": [
-        "seniority_b4_educator_five_years",
-        "seniority_c_educator_15_years"
+        "seniority_teacher_and_educator_start_month"
       ]
     },
     {
@@ -2335,8 +2327,7 @@
       "page": 27,
       "quote": "L'apprendistato professionalizzante è ammesso per tutte le qualifiche e mansioni comprese nelle",
       "requirement_ids": [
-        "apprenticeship_first_stage_85_percent",
-        "apprenticeship_second_stage_90_percent"
+        "apprenticeship_initial_qualifications"
       ]
     },
     {
@@ -2347,7 +2338,7 @@
       "page": 105,
       "quote": "C4            D3              39,77",
       "requirement_ids": [
-        "personal_allowance_legacy_c_to_d_transitions"
+        "personal_allowance_legacy_personal_award_unlisted_grade"
       ]
     },
     {
@@ -2358,8 +2349,7 @@
       "page": 24,
       "quote": "Il trattamento economico, ivi compresi i trattamenti accessori, gli automatismi di carriera ed ogni indennità a qualsiasi titolo erogata, viene determinato riproporzionando la retribuzione complessiva",
       "requirement_ids": [
-        "bonus_pdr_annual_presence_450",
-        "bonus_pdr_presence_adjustment_15_day"
+        "bonus_pdr_part_time_presence_award"
       ]
     },
     {
@@ -2370,13 +2360,7 @@
       "page": 24,
       "quote": "In caso di tempo parziale verticale con prestazione piena, tutte le indennità di turno e di presenza vengono corrisposte in misura integrale per l'intera giornata di lavoro.",
       "requirement_ids": [
-        "home_care_allowance_a_b_initial_2_58",
-        "home_care_allowance_b2_to_ds_5_16",
-        "shift_allowance_three_shift_4_50",
-        "shift_allowance_two_shift_2_06",
-        "ward_allowance_infectious_health_5_16",
-        "ward_allowance_infectious_support_1_03",
-        "ward_allowance_intensive_operating_dialysis_4_13"
+        "shift_allowance_part_time_daily_allowances"
       ]
     }
   ],
