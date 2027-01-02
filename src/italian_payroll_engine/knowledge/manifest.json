@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "bccf97602c5643ae766157c21d2bb2b861cda5fdbfa61e63a678d7a1efed4fcb",
+      "source_hash": "d48edf434eb7bfc24de504e582bb26efcffc48c28a6f341fc30763087ff9ff83",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -3758,7 +3758,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "62415bc66b7d815aec281461b2e82053d7a07efb2667d0f3775eea25253d5644",
+      "source_hash": "2f8df83db8065e78efb3a7d67eb2e560082252f4db70c8024d27b7db44a59f6e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/impianti-sportivi-sport.json.gz",

@@ -812,6 +812,23 @@
       "remediation": "Add the Art. 98 clause-specific values/eligibility and an engine reader for relocation_return_expenses; collect a matching CCNL pytest node."
     },
     {
+      "id": "seniority_legacy_steps_not_renewed",
+      "institute": "seniority",
+      "variant": "legacy_steps_not_renewed",
+      "source": {
+        "document_id": "cusi-ccnl-sport-2024-2026",
+        "section": "Sfera di applicazione; Art. 116(b)"
+      },
+      "discriminant": "legacy_steps_not_renewed",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/impianti-sportivi-sport.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_sport_has_no_new_step_on_either_side_of_grandfathering[21]"
+      ],
+      "remediation": "No current step ladder. Annex 1 of CNEL H077-83236 provides five biennial steps for the then-eligible cohort; the 2024 scope clause replaces prior agreements. Obtain the actual non-absorbable balance from the pre-22-Dec-2015 worker’s payroll; do not reconstruct it from the historical table. Check renewal or disdetta after 2026."
+    },
+    {
       "id": "sickness_apprentice_hospital",
       "institute": "sickness",
       "variant": "apprentice_hospital",

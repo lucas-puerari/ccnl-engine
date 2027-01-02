@@ -599,6 +599,17 @@
       ]
     },
     {
+      "id": "seniority",
+      "variant": "legacy_steps_not_renewed",
+      "clause": "Sfera di applicazione; Art. 116(b)",
+      "text": 0,
+      "page": 88,
+      "quote": "superminimo non assorbibile per i dipendenti assunti ante 22/12/2015",
+      "requirement_ids": [
+        "seniority_legacy_steps_not_renewed"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "apprentice_hospital",
       "clause": "Art. 31 lett. b",

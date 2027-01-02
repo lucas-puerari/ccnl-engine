@@ -205,3 +205,11 @@ def test_only_sugar_uses_annex_decorrenza(
     assert _line(slug, "4", hired, 2026, 3, category=category) == Decimal(
         "26.83" if day == 1 else "0"
     )
+
+
+@pytest.mark.parametrize("day", [21, 22])
+@pytest.mark.census("impianti-sportivi-sport")
+def test_sport_has_no_new_step_on_either_side_of_grandfathering(day: int) -> None:
+    """The 2024 text preserves personal balances, not the 2015 biennial ladder."""
+    hired = date(2015, 12, day)
+    assert _scatti("impianti-sportivi-sport", "IV", hired, 2026, 3) == Decimal(0)

@@ -10,7 +10,7 @@
 | **Lavoratori** | 5.401 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 2 su 36 |
+| **Clausole con risposta** | 2 su 37 |
 
 [← Scheda del contratto](../farmacie-municipalizzate-assofarm.md)
 

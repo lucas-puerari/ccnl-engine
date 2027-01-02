@@ -8,7 +8,7 @@
 | **Codice CNEL** | A141 |
 | **Ultimo rinnovo** | 12 dicembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 5 su 121 |
+| **Clausole con risposta** | 5 su 122 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -108,10 +108,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Allegato B, 6° livello | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 33 c. 7 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 10 clausole, 10 calcolate"
+??? note "Scatti e premi di anzianità: 11 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di anzianità | Art. 43 cc. 1–2 | calcolata, lettura da confermare |
+    | Scatti di anzianità | Art. 34 | calcolata, lettura da confermare |
     | Scatti di anzianità (2 clausole) | Art. 34; Allegato C, 1° livello | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 34; Allegato C, 2° livello | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 34; Allegato C, 3° livello | calcolata, lettura da confermare |

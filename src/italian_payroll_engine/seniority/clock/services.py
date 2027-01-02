@@ -168,7 +168,7 @@ def service_clocks(
             rules, level_code, fact, worker_category, service_on, request
         )
         return months, clock, award
-    step_months = months
+    step_months: int | None = months
     if timing in {"half_month", "maturation_day"}:
         step_months = seniority_months_at(
             fact, service_on, timing, ended_on=getattr(period, "ended_on", None)
