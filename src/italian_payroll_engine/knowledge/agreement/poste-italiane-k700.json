@@ -137,6 +137,10 @@
       {
         "kind": "info",
         "text": "Later agreements: taken in are the public, signed ones that change a pay amount of the national text. Left out are the yearly commercial plans (art. 70, confidential) and the agreements on the delivery network of 16 July 2024, 3 December 2024 and 20 March 2025, which add allowances of their own and a 39-hour week for couriers."
+      },
+      {
+        "kind": "info",
+        "text": "Pension fund, limits: the agreement also covers companies of the group (p. 8), and some of their workers are in the ordinary INPS fund, not in the ex IPOST one (INPS msg. 3635/2019, note 2). The rates of this file are those of Poste Italiane S.p.A.: for a worker in the ordinary fund they can be wrong. The 0.40% of assistance counts the contingenza in the fixed pay: INPS circ. 35/2011 par. 3 does not name it, so at level C it may be 1.53 euro a month too much."
       }
     ]
   },
@@ -3459,7 +3463,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "663ac794ec57ad4652005d47db1e07bed365c8cca77093ea74ef83c7d205575a",
+    "source_hash": "1166df23d5302c954559d7bfbd1d436d023f94c1d10a63b4d29f6f0747f82f59",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

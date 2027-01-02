@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "663ac794ec57ad4652005d47db1e07bed365c8cca77093ea74ef83c7d205575a",
+      "source_hash": "1166df23d5302c954559d7bfbd1d436d023f94c1d10a63b4d29f6f0747f82f59",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
