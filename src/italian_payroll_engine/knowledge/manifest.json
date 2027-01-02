@@ -1921,7 +1921,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "e1985125dd82c686ae9625f02c9bc128c918a8b44ea137c44138f2a6eab5db02",
+      "source_hash": "662e4b1c6320238a1a589e6162f1a27acd4a8ef2034df7801fe3dea8942a60a4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -4658,7 +4658,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c9b69a3cbdfcab5d9acc226b06810b243661330df92a92a262413d842de2f4ee",
+      "source_hash": "445353d2b80f65536d2e142ce9f6564c289299d172170aa5a3008e4f257592ed",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/sanita-privata-aiop-aris.json.gz",

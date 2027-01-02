@@ -26,6 +26,7 @@ from italian_payroll_engine.inputs import (
     ContributableHours,
     IndividualElement,
     LevelHours,
+    WeeklyHours,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -112,3 +113,65 @@ def test_named_items_enter() -> None:
     assert _base(duties) == duties.period_gross
     specific = _run(roles=frozenset({"specific_d_care"}))
     assert _base(specific) == specific.period_gross == Decimal("1989.59")
+
+
+def _half_time(*events: WorkEvent) -> PeriodResult:
+    """Run March 2026 at level C and half time, EUR 901.81 (1,803.61 / 2).
+
+    Returns:
+        The result of the run.
+    """
+    return commercio_run(
+        *events,
+        ccnl_id="sanita-privata-aiop-aris",
+        level_code="C",
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "paid", "named"),
+    [
+        (
+            OvertimeEvent(_DAY, Decimal(6), kind=OvertimeKind.SUPPLEMENTARY),
+            "79.78",
+            "69.37",
+        ),
+        (
+            OvertimeEvent(_DAY, Decimal(6), kind=OvertimeKind.ELASTIC_INCREASE),
+            "79.78",
+            "69.37",
+        ),
+        (
+            OvertimeEvent(_DAY, Decimal(6), kind=OvertimeKind.ELASTIC_PLACEMENT),
+            "10.41",
+            "0.00",
+        ),
+        (
+            OvertimeEvent(
+                _DAY, Decimal(6), kind=OvertimeKind.SUPPLEMENTARY, banked=True
+            ),
+            "10.41",
+            "0.00",
+        ),
+        (HolidayWorkEvent(_DAY, unrested_hours=Decimal(6)), "69.37", "69.37"),
+    ],
+    ids=[
+        "supplementary",
+        "elastic-increase",
+        "elastic-placement",
+        "banked",
+        "unrested-holiday",
+    ],
+)
+def test_the_ordinary_hour_enters_without_its_surcharge(
+    event: WorkEvent, paid: str, named: str
+) -> None:
+    """Arts. 22 and 31: the hour of Art. 58, 1,803.61 / 156, whose items are named.
+
+    Six hours are 69.37, with 15% 79.78; the surcharge alone is 10.41.
+    """
+    plain, result = _half_time(), _half_time(event)
+    assert result.period_gross - plain.period_gross == Decimal(paid)
+    assert Decimal(str(_base(result))) - Decimal(str(_base(plain))) == Decimal(named)

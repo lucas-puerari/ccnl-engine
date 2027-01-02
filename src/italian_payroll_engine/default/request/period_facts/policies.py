@@ -129,8 +129,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REPORTED,
         "the indemnity in place of the notice of a worker paid by "
         "commission pays the fixed part only, with a missing_fact "
-        "notice_average blocker; zero is none; a CCNL "
-        "without the clause rejects it",
+        "notice_average blocker; where the notice alone holds an average (Sanità "
+        "privata art. 72) the notice is notice_variable_average_unstated and does "
+        "not block; zero is none; a CCNL without either clause rejects it",
     ),
     "CommissionFacts.half_year_average": requires_fact(
         "overtime",

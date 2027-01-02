@@ -13,6 +13,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.commission.rules import (
+    _notice_average,
     _of_event,
     _tfr_issue,
     _windows,
@@ -200,3 +201,51 @@ def test_termination_also_checks_leave_for_an_ordinary_worker() -> None:
 
     assert tuple(_windows(ctx))[-2:] == (Window.LEAVE, Window.OTHER)
     assert commission_issues(ctx) == ()
+
+
+def _dismissed(facts: CommissionFacts | None) -> RunContext:
+    """Return a private hospital run with a notice indemnity and nothing else.
+
+    Returns:
+        The context the windows are read from.
+    """
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            run_kind=text._MARCH.run_kind,
+            settlements=(),
+            closes_employment=True,
+            contract=SimpleNamespace(ccnl=load_ccnl("sanita-privata-aiop-aris")),
+            request=SimpleNamespace(
+                level_code="C",
+                events=(NoticeIndemnityEvent(_NIGHT),),
+                commission=facts,
+                roles=None,
+            ),
+        ),
+    )
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_the_average_of_the_notice_is_asked_without_blocking() -> None:
+    """Art. 72: one notice, none once an amount or zero is stated."""
+    (issue,) = commission_issues(_dismissed(None))
+    assert issue.code == "notice_variable_average_unstated"
+    assert issue.capability == "termination_notice"
+    assert issue.fact == "notice_average"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert not issue.blocks
+    assert issue.message == (
+        "the indemnity in place of the notice holds no average of the yearly award "
+        "and of the continuous daily allowances (a yearly award of 450.00 is 37.50 "
+        "a month): state their monthly average of the last three years, or of the "
+        "shorter service, in CommissionFacts.notice_average, zero for none"
+    )
+    for amount in ("0", "37.50"):
+        stated = CommissionFacts(notice_average=Decimal(amount))
+        assert commission_issues(_dismissed(stated)) == ()
+
+
+def test_the_notice_names_no_amount_without_an_award() -> None:
+    """Commercio has no yearly award of attendance."""
+    assert "allowances: state their" in _notice_average(_CCNL).message

@@ -11,7 +11,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import named, named_suspension_quota
-from italian_payroll_engine.absence.named.rules import tfr_goes_on
+from italian_payroll_engine.absence.named.rules import service_lost, tfr_goes_on
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -72,7 +72,8 @@ def _never_in_tfr(
 
     Returns:
         The deduction times the share of the elements out of the TFR in the
-        base of the quota; 0 at the rate of the caller, of unknown elements.
+        base of the quota, or in the allowances the absence alone does not earn;
+        0 at the rate of the caller, of unknown elements.
     """
     codes = {
         a.code
@@ -82,6 +83,9 @@ def _never_in_tfr(
     if event.hourly_rate is not None or not codes:
         return Decimal(0)
     base = resolve_absence(event, terms).base
+    lost = service_lost(event, terms)
+    if lost:
+        base = base.without({code for code, _ in base.components} - set(lost))
     outside = sum((v for code, v in base.components if code in codes), Decimal(0))
     if not outside:
         return outside

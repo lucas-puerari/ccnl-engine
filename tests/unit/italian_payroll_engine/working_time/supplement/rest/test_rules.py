@@ -24,7 +24,7 @@ _RULE = "ccnl:work_rules.time_supplements.holiday_rest_settlement"
 
 
 def test_the_decision_shows_the_hours_the_base_and_the_clause() -> None:
-    """4 hours at 1560 / 156 = 10 an hour are 40.00, out of the TFR (Art. 73)."""
+    """4 hours at 1560 / 156 = 10 an hour are 40.00, all in the TFR (Art. 73)."""
     ccnl = load_ccnl("sanita-privata-aiop-aris")
     chain = MonthlyPayChain(Decimal(1560), Decimal(0), ())
     terms = HourlyTerms(ccnl=ccnl, chain=chain)
@@ -54,7 +54,7 @@ def test_the_decision_shows_the_hours_the_base_and_the_clause() -> None:
         ),
     )
     assert result.event.hours == Decimal(4)
-    assert (result.tfr.included, result.tfr.not_read) == (Decimal(0), Decimal(0))
+    assert (result.tfr.included, result.tfr.not_read) == (Decimal(40), Decimal(0))
     assert result.ordinary_tax
 
 

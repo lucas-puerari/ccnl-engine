@@ -18,12 +18,14 @@ from italian_payroll_engine.event.facade import (
     OvertimeEvent,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
 from italian_payroll_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
     field_of,
+    notice_only_average,
     suspension_average,
     window_amount,
 )
@@ -31,6 +33,7 @@ from italian_payroll_engine.variable_pay.commission.window.rules import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.context.services import RunContext
 
 __all__ = ["commission_issues"]
@@ -97,18 +100,51 @@ def commission_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
 
     Returns:
         One blocker per field the institutes of the run read and the caller
-        does not state, naming them; empty for a worker without commissions.
+        does not state, naming them; a notice for the average that only the
+        notice indemnity holds; empty for a worker without either.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     missing: dict[str, list[Window]] = {}
+    notices: tuple[CalculationIssue, ...] = ()
     for window in dict.fromkeys(_windows(ctx)):
+        if window is Window.NOTICE and notice_only_average(ccnl, request) is None:
+            notices = (_notice_average(ccnl),)
+            continue
         name = field_of(ccnl, request, window)
         if name is not None and window_amount(ccnl, request, window) is None:
             missing.setdefault(name, []).append(window)
-    issues = tuple(starmap(_issue, missing.items()))
+    issues = (*starmap(_issue, missing.items()), *notices)
     if Window.OTHER.value not in missing and _tfr_unknown(ctx):
         return (*issues, _tfr_issue())
     return issues
+
+
+def _notice_average(ccnl: CCNL) -> CalculationIssue:
+    """Return the notice of the average the notice indemnity leaves out.
+
+    Returns:
+        An issue that does not block, with the twelfth of the yearly award.
+    """
+    award = ccnl.parameters.attendance_award
+    size = (
+        ""
+        if award is None
+        else f" (a yearly award of {award.target_amount} is "
+        f"{money(award.target_amount / 12)} a month)"
+    )
+    return CalculationIssue(
+        code="notice_variable_average_unstated",
+        capability="termination_notice",
+        message=(
+            "the indemnity in place of the notice holds no average of the yearly "
+            f"award and of the continuous daily allowances{size}: state their "
+            "monthly average of the last three years, or of the shorter service, in "
+            f"CommissionFacts.{Window.NOTICE.value}, zero for none"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=Window.NOTICE.value,
+        blocks=False,
+    )
 
 
 def _tfr_unknown(ctx: RunContext) -> bool:
