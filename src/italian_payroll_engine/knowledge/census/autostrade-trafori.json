@@ -1029,7 +1029,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autostrade-trafori-B-2-15-2026-03-16-2026-05-30]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autostrade-trafori-B-2-15-2026-03-16-2026-05-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_autostrade_notice_text.py::test_dismissal_of_a_b_level_over_ten_years"
       ],
       "remediation": "Recheck age and level groups independently."
     },
@@ -1091,7 +1092,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[over-12h]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[over-12h]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_autostrade_travel_text.py::test_a_day_of_fourteen_hours[over-12h]"
       ],
       "remediation": "Recheck the over-12h band on renewal."
     },
@@ -1108,7 +1110,8 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[overnight]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autostrade_overnight.py::test_the_overnight_stay_absorbs_the_band[overnight]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_autostrade_travel_text.py::test_a_day_of_fourteen_hours[overnight]"
       ],
       "remediation": "Recheck 30 euro on renewal."
     },

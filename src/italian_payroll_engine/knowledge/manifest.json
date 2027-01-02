@@ -2718,7 +2718,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4f8732b9fa5e7dc5da7d328ee06024e871ac4e76e515ef804fc01b5f9191c94a",
+      "source_hash": "e93c3ff86a1e7b6439ed09486085c14ef5a41a62afc6e0f7faba8d346ccbf02f",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/autostrade-trafori.json.gz",
