@@ -24,6 +24,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "MarriageLeaveHours",
     "MarriageLeaveRates",
     "MarriageLeaveRules",
     "MedicalPermitRates",
@@ -92,6 +93,24 @@ class MarriageLeaveRates(BaseModel):
     provenance: RuleProvenance
 
 
+class MarriageLeaveHours(BaseModel):
+    """The hours a marriage leave is paid in place of the month.
+
+    Attributes:
+        hours: Hours owed at full time, for the whole leave.
+        categories: Categories the clause is of; every apprentice has it too.
+        excluded_subsectors: Sub-sectors with a clause that pays the month.
+        provenance: The clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    hours: Decimal = Field(gt=0)
+    categories: tuple[WorkerCategory, ...] = Field(min_length=1)
+    excluded_subsectors: tuple[str, ...] = ()
+    provenance: RuleProvenance
+
+
 class MarriageLeaveRules(BaseModel):
     """How a CCNL of industry or craft pays the marriage leave.
 
@@ -109,6 +128,13 @@ class MarriageLeaveRules(BaseModel):
             hour are among his ordinary hours (Edilizia cooperative Art. 68:
             "equiparate alle ore di lavoro normale contrattuale"): the allowance
             takes the place of a part of their pay.
+        month_hours: The hours of the leave a worker paid by the month is owed
+            (Tessile-moda artigianato art. 64, 80); ``None`` when the month runs on.
+        after_probation: Categories whose leave the CCNL pays only after the
+            probation (Telecomunicazioni art. 32 c. 5): in it, what INPS owes alone.
+        after_probation_subsectors: Sub-sectors where the condition applies to
+            all covered workers (Tessile/Moda art. 64); ``None`` selects the
+            default sub-sector when none is stated.
         provenance: The clause.
     """
 
@@ -117,6 +143,9 @@ class MarriageLeaveRules(BaseModel):
     net_basis: bool
     paid_hours: Decimal | None = Field(default=None, gt=0)
     hours_in_month: bool = False
+    month_hours: MarriageLeaveHours | None = None
+    after_probation: tuple[WorkerCategory, ...] = ()
+    after_probation_subsectors: tuple[str | None, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

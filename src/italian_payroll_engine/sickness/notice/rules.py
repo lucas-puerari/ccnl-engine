@@ -42,6 +42,7 @@ _NO_LIMITS: dict[str, object] = {
     "comporto_bands": (),
     "integration_year_days": None,
     "carenza_by_event": None,
+    "short_absences": None,
     "carenza_min_days": None,
     "carenza_first_day_min_days": None,
 }

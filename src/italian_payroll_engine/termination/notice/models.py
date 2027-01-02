@@ -173,6 +173,12 @@ class NoticeRules(BaseModel):
             current role or category code. The first matching role in data
             order takes precedence over the category. Requires
             ``SeniorityFact.operaio_months`` (zero for none).
+        former_service_assumed_none: Whether months not stated count as none,
+            with a notice, instead of stopping the indemnity.
+        apprentice_current_level: Whether the notice of an apprentice is that
+            of the level of the training period (Legno 2016, PDF p. 32:
+            "categoria di appartenenza al momento della risoluzione"), that of
+            the destination when no band of it is for the category.
         hourly_elements: Whether the pay of the indemnity counts the elements
             paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
             di carattere continuativo").
@@ -227,6 +233,8 @@ class NoticeRules(BaseModel):
     prior_operaio_shares: dict[str, Annotated[Decimal, Field(gt=0, le=1)]] = Field(
         default_factory=dict
     )
+    former_service_assumed_none: bool = False
+    apprentice_current_level: bool = False
     hourly_elements: bool = False
     ownership_change: OwnershipChange | None = None
     just_cause_resignation: JustCauseResignation | None = None
@@ -252,6 +260,13 @@ class NoticeRules(BaseModel):
     def _band_only_start(self) -> Self:
         if self.starts is NoticeStart.NEXT_WORKING_WEEK:
             msg = "set the next working week start on the scheduled-hour band"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _one_apprentice_level(self) -> Self:
+        if self.apprentice_current_level and self.apprentice_resignation_initial_level:
+            msg = "the notice of an apprentice is of the first or the current level"
             raise ValueError(msg)
         return self
 
@@ -288,6 +303,19 @@ class NoticeRules(BaseModel):
                 )
                 raise ValueError(msg)
         return self
+
+    def names(self, level: str, category: WorkerCategory | None) -> bool:
+        """Return whether some band is of ``level`` for a worker of ``category``.
+
+        Returns:
+            ``True`` for a band of the level that names the category or none,
+            and for any band of the level when the category is not known.
+        """
+        return any(
+            level in b.levels
+            and (not b.categories or category is None or category in b.categories)
+            for b in self.bands
+        )
 
     def start_of(self, band: NoticeBand, received_on: date) -> NoticeStart:
         """Return the day the notice of ``band`` starts from, for an act.

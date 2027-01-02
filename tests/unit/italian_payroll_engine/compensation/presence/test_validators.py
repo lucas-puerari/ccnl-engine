@@ -33,6 +33,13 @@ _SITE = DailyPresenceAllowance(
 _ELIGIBLE = DailyPresenceAllowance(
     code="eligible", description="Eligible", rate=_RATE, day_kind="eligible"
 )
+_FERIE = DailyPresenceAllowance(
+    code="ferie",
+    description="Leave",
+    rate=_RATE,
+    day_kind="ferie",
+    ferie_from=date(2026, 1, 1),
+)
 _DECLARED = DailyPresenceAllowance(
     code="declared", description="Certified", rate=_RATE, day_kind="declared"
 )
@@ -80,6 +87,7 @@ _DUTY = DailyPresenceAllowance(
             ("allowance_eligible_days",),
         ),
         ((_ELIGIBLE,), frozenset(), RunKind.REGULAR, "allowance_eligible_days", ()),
+        ((_FERIE,), frozenset(), RunKind.REGULAR, None, ()),
         (
             (_WORK, _DECLARED),
             frozenset(),

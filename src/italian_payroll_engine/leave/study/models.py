@@ -49,6 +49,10 @@ class StudyPermitAllowance(BaseModel):
         years: Years the hours are granted for.
         part_time_proportional: Whether a part-time worker's hours are in
             the proportion of the reduced to the full weekly hours.
+        vertical_whole: Whether a vertical or mixed part-timer keeps the hours
+            whole, the clause granting days of work and not reducing their number
+            (Telecomunicazioni art. 34 c. 3: "i due giorni lavorativi, precedenti
+            la sessione di esami", each of the hours of the full-time day).
         annual_days: Whole paid days per calendar year, instead of an hourly bank.
         four_day_week_divisor: Reference week for the compressed four-day bank.
         fixed_term_bank: Separate eligibility and proration for a fixed term.
@@ -60,6 +64,7 @@ class StudyPermitAllowance(BaseModel):
     hours: Decimal | None = Field(default=None, gt=0)
     years: int = Field(ge=1)
     part_time_proportional: bool
+    vertical_whole: bool = False
     per_event_hours: Decimal | None = Field(default=None, gt=0)
     required_role: str | None = None
     annual_days: int | None = Field(default=None, ge=1)
@@ -75,16 +80,24 @@ class StudyPermitAllowance(BaseModel):
             raise ValueError(msg)
         return self
 
-    def hours_for(self, part_time_ratio: Decimal | None) -> Decimal:
+    def hours_for(
+        self, part_time_ratio: Decimal | None, *, vertical: bool = False
+    ) -> Decimal:
         """Return the hours of a worker of ``part_time_ratio``.
+
+        Args:
+            part_time_ratio: The reduced over the full hours, ``None`` full time.
+            vertical: Whether the part time is vertical or mixed.
 
         Returns:
             The hours, in proportion for a part-time worker when the CCNL
-            says so; ``None`` is a full-time worker.
+            says so.
         """
         limit = self.hours if self.hours is not None else self.per_event_hours
         assert limit is not None
         if part_time_ratio is None or not self.part_time_proportional:
+            return limit
+        if vertical and self.vertical_whole:
             return limit
         return limit * part_time_ratio
 

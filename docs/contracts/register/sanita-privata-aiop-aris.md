@@ -9,8 +9,8 @@
 | **Ultimo rinnovo** | 2020-10-08 |
 | **Lavoratori** | 146.397 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 216 su 216 |
+| **Verifica** | 🤖 AI |
+| **Clausole con risposta** | 217 su 217 |
 
 [← Scheda del contratto](../sanita-privata-aiop-aris.md)
 
@@ -44,14 +44,14 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 45 verified / 88 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2020-10-08 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2027-01-02 |
 | **Ultimo aumento noto** | 2020-07-01 |
 
 ## Storia dei controlli
@@ -65,9 +65,6 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-10-15 | claude-opus-5-5 (ai) | corrected |
 | 2026-10-15 | claude-opus-5-5 (ai) | confirmed |
 | 2026-10-17 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
-| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
 | 2026-11-10 | claude-opus-5-5 (ai) | confirmed |
 | 2026-11-16 | claude-opus-5-5 (ai) | corrected |
 | 2026-11-28 | claude-opus-5-5 (ai) | corrected |
@@ -79,6 +76,8 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2027-01-02 | gpt-6.2-sol (ai) | corrected |
+| 2027-01-02 | gpt-6.2-sol (ai) | corrected |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** P1 audit: Tabella 1 of the CCNL of 8 October 2020 for the 28 positions, the number of monthly payments and the term.
@@ -124,23 +123,6 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
     - The 28 minimi of the file are printed in the CCNL of 8 October 2020. Match.
     - No renewal of the CCNL 2016-2018 was signed by 2026-10-17: the unions report a contract in ultrattività and a dispute open in January 2026 (FP CGIL, letter to the Ministry of Health and the Conferenza delle Regioni); the 2020 tables stay in force.
     - Not promoted to reviewed: verification.confidence is unverified, the level records are derived from a CCNL text of 2020 with an aggregator as second source, and shift_on_call_allowances and part_time_supplementary_rate are open. The derived rule stays derived.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Frozen RIA, pay base, thirteenth and TFR, Arts. 56, 58, 66, 73.
-
-    Nessuna osservazione.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Arts. 60-61 night hourly allowance and on-call turn pay in the cached signed contract.
-
-    - PDF p. 90 confirms EUR 2.74 per night hour and EUR 21.69 per 12-hour on-call turn; shorter turns of at least four hours pay pro rata plus 10%. Holiday and radiation allowances remain outside the derived calculation.
-
-??? note "Controllo 2026-11-09: claude-opus-5-5"
-    **Ambito:** Art. 4 effective start, Art. 73 TFR elements and Arts. 60-61 eligibility limitations for new event rates.
-
-    - The signing date is 8 October 2020; Art. 4 makes the night and on-call event rates effective 9 October 2020.
-    - Art. 73 lists TFR elements but does not name pronta disponibilità; non-TFR treatment remains an unverified modelling choice.
-    - Art. 61(c) daily rotating shift allowances remain unmodelled; Art. 60 enterprise adoption and covered profiles are asserted by callers submitting events.
 
 ??? note "Controllo 2026-11-10: claude-opus-5-5"
     **Ambito:** Art. 61(c)(1) and (4), cached PDF page 91, cover page 1 and Art. 4; daily shift rotation allowances.
@@ -204,6 +186,22 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.
     - The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels.
+
+??? note "Controllo 2027-01-02: gpt-6.2-sol"
+    **Ambito:** The whole agreement file, without its review records, against the text layer of the CCNL of 8 October 2020, in 79 rows by clause; the list of 61 statements was fixed before the text was opened. Checked holds only what was compared in full. The other rules were compared in part: their amounts agree with the text, but some conditions rest on the law, which was not given, or on a declared reading. The overtime regime of the nurses (parameters.nurse_overtime, parameters.nurse_overtime_levels) comes from the law alone and was not compared.
+
+    - Corrected: the apprenticeship of 24 months opened category D and the one of 36 months opened categories B and C; art. 23 n. 9 gives 24 months to B and C and 36 to D.
+    - Disagreement kept as it is: the reader counts the 365th day of a work injury as unpaid, because the band at zero starts from day 365. The days of the band count from the day after the injury, so that band starts with the 366th day of absence.
+    - Declared readings the text neither states nor excludes: the attendance award paid at the exit (art. 65), the home care allowance in the TFR base (arts. 61 and 73), the average of the variable pay in the notice (arts. 50 and 72).
+
+??? note "Controllo 2027-01-02: gpt-6.2-sol"
+    **Ambito:** The rules the reading of the whole text of the same day had compared in part: allowances by day of presence, notice, work injury, working week and divisors, pay base, frozen seniority, thirteenth, night, holiday and Sunday bands, on-call turns and what enters the TFR. Read against the CCNL of 8 October 2020 (arts. 4, 18, 23, 30, 31, 43, 56, 58, 60, 61, 66, 72, 73), D.P.R. 1124/1965 arts. 68 and 73 and arts. 2118, 2120 and 2121 c.c. as published by Normattiva, with the meaning of each field given by the docstrings of the engine. 767 values listed before the texts were opened: every value of the rules was compared, save the gap the allowances by day of presence record before 9 October 2020; the records about the sources (document, address, hash, model, status and dates of the extraction) were not. It replaces three entries of 9 November 2026 (ai-personal-aiop, ai-shift-standby, ai-sanita-effective-eligibility), which did not say which values they had read, removed by decision of the maintainer of 2 January 2027.
+
+    - Corrected: the holiday and Sunday bands quote art. 4 and did not name its page, 2.
+    - Disagreement kept as it is: the reader measures the advance of a work injury (art. 43, 60% of the pay) on the retribuzione globale, the file on the INAIL base (the whole indemnity to the 90th day, 0.80 of it after). Who advances a part of the sum can change, what the worker receives does not: declared in the rule.
+    - Disagreement kept as it is: the working week and the divisors start on 1 July 2020 in the file and on 9 October 2020 in art. 4; the terms of the agreement before were not read, and no amount was shown to change.
+    - The individual elements of the hourly base are those the caller states: one that art. 58 does not name must not be entered there, as the rule says.
+    - Declared readings: 47 values the text neither states nor excludes, each marked in the rule it belongs to.
 
 ## Minimi con descrizione
 

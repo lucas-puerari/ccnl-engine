@@ -49,6 +49,8 @@ class StandbyKind(StrEnum):
             reside in the facility, paid a flat amount
             (``StandbyRules.residential_month_rate``; RSA AIOP art. 60:
             "un'indennità fissa mensile lorda di euro 79,47").
+        MONTH: Whole month of standby, paid a share of the monthly pay
+            (``StandbyHourShares.month``; Farmacie art. 20: 10%).
     """
 
     HOURS = "hours"
@@ -62,6 +64,7 @@ class StandbyKind(StrEnum):
     NIGHT = "night"
     RESIDENTIAL_DAY = "residential_day"
     RESIDENTIAL_MONTH = "residential_month"
+    MONTH = "month"
 
 
 @dataclass(frozen=True)

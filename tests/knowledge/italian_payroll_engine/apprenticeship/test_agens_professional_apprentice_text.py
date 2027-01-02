@@ -15,15 +15,19 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 @pytest.mark.parametrize(
     ("level", "track", "months", "gross"),
     [
-        ("B1", "standard_b1", 23, "2107.30"),
-        ("B1", "standard_b1", 24, "2156.31"),
-        ("B1", "certificate_b1", 0, "2156.31"),
-        ("B1", "technical_administrative_degree_b1", 23, "2188.97"),
-        ("D1", "standard_d1", 0, "1911.26"),
+        ("B1", "standard_b1", 23, "2171.30"),
+        ("B1", "standard_b1", 24, "2260.33"),
+        ("B1", "certificate_b1", 0, "2260.33"),
+        ("B1", "technical_administrative_degree_b1", 23, "2292.99"),
+        ("D1", "standard_d1", 0, "1933.26"),
     ],
 )
 def test_art_21_positions(level: str, track: str, months: int, gross: str) -> None:
-    """Use the June 2026 minimum of the applicable contractual position."""
+    """Minimum of June 2026 of the position, and its lowest professional pay.
+
+    Art. 21 points 7 and 8 (p. 31), art. 72 (pp. 121-122): C 64.00, B 104.02, E
+    22.00, for an apprentice whose figure is not stated.
+    """
     year, month = divmod(2026 * 12 + 6 - months, 12)
     result = commercio_run(
         ccnl_id="trasporto-ferroviario-agens",

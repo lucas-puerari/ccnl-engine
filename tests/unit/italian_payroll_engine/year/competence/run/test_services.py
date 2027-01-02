@@ -238,6 +238,17 @@ def test_maternity_share_is_carried_to_year_plan() -> None:
     assert result.leave_share.share == Decimal("0.2")
 
 
+def test_year_takes_the_maternity_days_from_the_extra_months_of_the_clause() -> None:
+    """Farmacie art. 63: the two days are out of the 14th only."""
+    event = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 2))
+    plan = year(commercio_l4(), periods={3: replace(RESIDENT_ALGHERO, events=(event,))})
+    ccnl = load_ccnl("farmacie-private-h121")
+    result = services.plan_year(plan, _CALENDAR, ccnl=ccnl)
+    lost = frozenset({date(2026, 3, 1), date(2026, 3, 2)})
+    assert result.without(ExtraMonthKind.FOURTEENTH) == lost
+    assert result.without(ExtraMonthKind.THIRTEENTH) == frozenset()
+
+
 @pytest.mark.parametrize(("resumed", "scale"), [(True, "0.8"), (False, "1")])
 def test_run_uses_recorded_weights_only_for_a_resumed_plan(
     *, resumed: bool, scale: str

@@ -63,7 +63,8 @@ def test_bands_of_art_11_are_verified_on_the_cnel_deposit() -> None:
     """Overtime and supplement bands on art. 17 of the Testo unico, CNEL 735.
 
     RIPOSO stays derived: paying the rest-day hours apart comes from the AN
-    25 luglio 1997 art. 14, read only in a compilation.
+    25 luglio 1997 art. 14, read only in a compilation.  The two bands of part
+    time are of art. 20 of 2015 and wait for a second reading.
     """
     supplements = load_ccnl(_SLUG).work_rules.time_supplements  # type: ignore[union-attr]
     assert supplements is not None
@@ -71,7 +72,8 @@ def test_bands_of_art_11_are_verified_on_the_cnel_deposit() -> None:
     status = {b.code: b.provenance.status for b in bands}
     source = {b.code: b.provenance.location.source_document.document_id for b in bands}
 
-    assert status.pop("RIPOSO") is ProvenanceStatus.DERIVED
+    for code in ("RIPOSO", "OT_SUPPLEMENTARE", "OT_ELASTICA"):
+        assert status.pop(code) is ProvenanceStatus.DERIVED
     assert set(status.values()) == {ProvenanceStatus.VERIFIED}
     assert {source[code] for code in status} == {_CNEL_735}
 

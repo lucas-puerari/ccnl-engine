@@ -228,7 +228,8 @@ def with_opt_ins(
     dall'iscrizione e cessa automaticamente la contribuzione da parte
     dell'impresa."  A worker who left a fund the employer pays has neither
     its shares nor its element; an unstated choice posts nothing for the
-    fund, with a missing-fact issue.
+    fund, with a missing-fact issue, a notice when the fund is joined by a
+    request (``ContractualFund.default_opt_out``).
 
     Returns:
         The outcome of ``post`` on the funds the worker stays in.
@@ -236,10 +237,46 @@ def with_opt_ins(
     choice = {f.code: _opted_in(f, ctx) for f in funds if f.code in paid}
     kept = tuple(f for f in funds if choice.get(f.code, True))
     outcome = post(ctx, kept, paid)
-    unknown = sorted(code for code, chosen in choice.items() if chosen is None)
-    if not unknown:
-        return outcome
-    issue = CalculationIssue(
+    unstated = [f for f in funds if choice.get(f.code, True) is None]
+    unknown = sorted(f.code for f in unstated if not f.default_opt_out)
+    outside = sorted(f.code for f in unstated if f.default_opt_out)
+    issues = [
+        *([_unknown_choice(unknown)] if unknown else []),
+        *([_not_enrolled(outside)] if outside else []),
+    ]
+    return replace(outcome, issues=(*outcome.issues, *issues)) if issues else outcome
+
+
+def _not_enrolled(codes: list[str]) -> CalculationIssue:
+    """Return the notice of the funds the worker is read as not having joined.
+
+    Legno arredamento art. 57 bis: the fund "potrà raccogliere le adesioni
+    dei lavoratori" and the firm pays "per gli iscritti" alone.
+
+    Returns:
+        A notice: the payslip stays payable.
+    """
+    return CalculationIssue(
+        code="fund_opt_ins_unstated",
+        message=(
+            f"the worker joins the funds {', '.join(codes)} by a request and none "
+            "is stated: paid as a worker not enrolled, nothing is posted for them; "
+            "state Employment.fund_opt_ins when enrolled"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=_FACT,
+        capability="contractual_funds",
+        blocks=False,
+    )
+
+
+def _unknown_choice(unknown: list[str]) -> CalculationIssue:
+    """Return the issue of the funds whose choice the run cannot read.
+
+    Returns:
+        An incomplete, blocking issue of the missing fact.
+    """
+    return CalculationIssue(
         code="fund_opt_ins_unknown",
         message=(
             f"the worker of the funds {', '.join(unknown)} chooses whether to "
@@ -250,4 +287,3 @@ def with_opt_ins(
         fact=_FACT,
         capability="contractual_funds",
     )
-    return replace(outcome, issues=(*outcome.issues, issue))

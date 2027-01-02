@@ -10,7 +10,7 @@
 | **Lavoratori** | 71.518 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 13 su 152 |
+| **Clausole con risposta** | 140 su 152 |
 
 [← Scheda del contratto](../trasporto-ferroviario-agens.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 59 verified / 28 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 58 verified / 286 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -227,17 +227,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | Una tantum for Jan 2024-May 2025 gap explicitly stated as non-reflective on any contractual institute. Three salary tranches Jun 2025 / Nov 2025 / Jun 2026 confirmed. Additional months 14 cross-confirmed. | altro | 2025-05-22 | [↗](https://www.redigo.info/2025/05/ccnl-ferrovie-rinnovo-2025) |
 
 ??? note "Note di copertura"
-    SALARY MODEL: conglobated. ilccnl.it salary table shows contingenza=0.00 and terzo elemento=0.00 for all 16 levels. kitech.it confirms additive structure: Q1 base tabellare=2826.07 + IND_FUN=250.00 total, Q2 base=2483.02 + IND_FUN=130.00 total. Two aggregator sources (ilccnl.it, kitech.it) agree on the decomposition, establishing the function allowances are additive to the conglobated base. Primary CCNL text (AGENS/FILT-CGIL) was not directly retrieved; all parameters derive from aggregator tables.
+    SALARY MODEL: conglobated. Art. 68 point 3 of the signed text of 22 May 2025 (ORSA copy, PDF p. 117) prints the monthly minimums, with the former contingenza and the E.D.R. inside. The function allowance of the Quadri (art. 71) and the professional pay (art. 72) are apart.
     
-    SIGNATORIES: AGENS (employer association, Conftrasporto affiliate) + FILT-CGIL/FIT-CISL/Uiltrasporti/FAST-Confsal/UGL Ferrovieri/ORSA Ferrovie (workers). CNEL code I320. The operating companies (FS Italiane, Trenitalia, RFI) are AGENS members; AGENS is the formal signatory.
+    SIGNATORIES: Agens with Filt-Cgil, Fit-Cisl, Uiltrasporti, Ugl Ferrovieri, Fast-Confsal and Orsa Ferrovie, CNEL code I320. The same text binds the operating companies that apply it.
     
-    HOURLY DIVISOR: 160, verbatim from ilccnl.it salary table. Standard for 40h/week contractual regime (160 = 40 × 4).
+    HOURLY DIVISOR: 160, and 26 for the day, art. 68 point 6 (PDF p. 118), for a week of 38 hours (art. 27, PDF p. 50).
     
-    ADDITIONAL MONTHS: 14 — tredicesima + quattordicesima, confirmed from lavoro-economia.it and redigo.info (rinnovo May 2025).
+    ADDITIONAL MONTHS: 14, art. 70 (PDF p. 119). The fourteenth is due on the pay of 30 June; the run takes the pay of its own month, July, so an increment that starts on 1 July enters one year early.
     
     SENIORITY: biennial (cadence 24 months), maximum 7 scatti. Amounts of art. 69 of the CCNL of 22 May 2025 (FIT-CISL copy, PDF p. 118, https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Mobilita-Attivita-Ferroviarie.pdf, sha256 270d82eb62f1e00c4bb8521e6ca06ae7fb4221fca2d985b6237426216e1e571f): every level as in the file, E2 22.66 and E3 22.26 ('E2 22,66 ... E3 22,26'); the aggregators' 22.66 for E3 was wrong.
     
-    FUNCTION ALLOWANCES (IND_FUN): Q1 receives +250.00/month, Q2 receives +130.00/month. Modelled as fixed_allowances with code IND_FUN effective from first salary tranche (01/06/2025). Two aggregator sources (ilccnl.it, kitech.it) agree the allowances are additive to the base tabellare.
+    FUNCTION ALLOWANCES (IND_FUN): Q1 250.00 and Q2 130.00 a month, art. 71 (PDF p. 120), 14 times a year, out of the hourly and the daily base.
     
     APPRENTICESHIP: Art. 21 maps groups B, C and D to signed pay positions; select the standard, appropriate certificate or required masters degree track explicitly. The training plan does not set the contractual minima. State a shorter actual end and recognized prior service where applicable. Role additions or company agreement treatments need their own facts.
     

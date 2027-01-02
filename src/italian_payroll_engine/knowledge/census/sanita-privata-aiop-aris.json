@@ -181,6 +181,29 @@
       "remediation": "Pay the full category A minimum after 12 months of ordinary training."
     },
     {
+      "id": "apprenticeship_category_bc_d_duration",
+      "institute": "apprenticeship",
+      "variant": "category_bc_d_duration",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(9)"
+      },
+      "discriminant": "category_bc_d_duration",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_category_track_pay[C-24-11-1533.07]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_category_track_pay[C-24-12-1623.25]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_category_track_pay[D-36-12-1660.79]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_category_track_pay[D-36-18-1758.48]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_wrong_destination_is_refused[B-36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_wrong_destination_is_refused[C-36]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_wrong_destination_is_refused[D-24]"
+      ],
+      "remediation": "Use 24 months for categories B and C and 36 months for category D."
+    },
+    {
       "id": "apprenticeship_first_stage_85_percent",
       "institute": "apprenticeship",
       "variant": "first_stage_85_percent",
@@ -203,7 +226,7 @@
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
       ],
-      "remediation": "85% for initial 9, 12, 18 months respectively. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
+      "remediation": "85% for initial 9, 12, 18 months respectively: B and C use 24 months, D uses 36. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
     },
     {
       "id": "apprenticeship_initial_qualifications",
@@ -271,7 +294,7 @@
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A-1320.71-1467.45]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A2-1389.92-1544.35]"
       ],
-      "remediation": "90% after initial period, matches text. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2). For A and A2, apply 90% only until the 12-month training end or the later end declared by the employer."
+      "remediation": "90% after initial period: B and C use 24 months, D uses 36. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2). For A and A2, apply 90% only until the 12-month training end or the later end declared by the employer."
     },
     {
       "id": "base_salary_components",

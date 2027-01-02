@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 181 su 185 |
+| **Clausole con risposta** | 184 su 188 |
 | **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
@@ -100,11 +100,12 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 39 clausole, 35 calcolate"
+??? note "Paga base: 40 clausole, 36 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo (2 clausole) | Art. 56 | calcolata |
     | Elemento perequativo | Art. 56 | non cambia la busta paga |
+    | Elemento perequativo | Art. 56 c. 3 | calcolata |
     | Elemento perequativo | Art. 56 cc. 1-2 | calcolata |
     | Elemento retributivo di settore (2 clausole) | Allegato 1 | calcolata |
     | Minimi dei vecchi livelli | Allegato 1 | calcolata |
@@ -184,7 +185,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 29 comma 2 | calcolata |
     | Domeniche e festività (2 clausole) | Art. 30 | calcolata |
 
-??? note "Ferie, permessi e congedi: 23 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 25 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 32 | calcolata |
@@ -198,6 +199,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 28 comma 6 | calcolata |
     | Permessi retribuiti (3 clausole) | Art. 32 | calcolata |
     | Permessi retribuiti | Art. 32 | non cambia la busta paga |
+    | Permessi retribuiti (2 clausole) | Art. 32 c. 5 | calcolata |
     | Permessi retribuiti per studio | Art. 33 | calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
 

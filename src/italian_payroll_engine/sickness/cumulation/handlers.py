@@ -30,6 +30,9 @@ from italian_payroll_engine.sickness.cumulation.contract.rules import (
     FIXED_TERM,
     fixed_term_issues,
 )
+from italian_payroll_engine.sickness.cumulation.dependants.rules import (
+    dependants_notice,
+)
 from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
@@ -37,6 +40,9 @@ from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
 )
 from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
 from italian_payroll_engine.sickness.cumulation.year.count.rules import unsummed
+from italian_payroll_engine.sickness.cumulation.year.previous.rules import (
+    previous_year_issues,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport
@@ -209,6 +215,10 @@ def cumulation_issues(
     hospital = stays_issue(episode, report, terms)
     if hospital is not None:
         issues.append(hospital)
+    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
+    dependants = dependants_notice(episode, report, cumulation)
+    if dependants is not None:
+        issues.append(dependants)
     issues.extend(fixed_term_issues(episode, report, terms))
     return tuple(issues)
 
@@ -282,8 +292,9 @@ def year_issues(
             None,
         ),
     )
-    return tuple(
+    issues = [
         CalculationIssue(code, message, _PROVISIONAL, None, fact, "sickness", _RULE)
         for holds, code, message, fact in conditions
         if holds
-    )
+    ]
+    return (*issues, *previous_year_issues(year))

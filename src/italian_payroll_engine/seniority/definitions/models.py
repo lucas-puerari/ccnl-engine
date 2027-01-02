@@ -96,6 +96,27 @@ class RaisedMaximum(BaseModel):
     raised_on: date
 
 
+class HeldSteps(BaseModel):
+    """Increments that keep the old table until a length of service.
+
+    Legno arredamento art. 40 (renewal of 2026, PDF pp. 35-36): "Gli aumenti
+    periodici maturati fino alla data del 31/12/2026 verranno aggiornati ai nuovi
+    valori allo scadere del 6° biennio di anzianità di servizio".
+
+    Attributes:
+        matured_until: Last day an increment that keeps its amount matured.
+        until_months: Months of service from which the table of the run prices
+            every increment.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    matured_until: date
+    until_months: int = Field(gt=0)
+    provenance: RuleProvenance
+
+
 class SeniorityTier(BaseModel):
     """One cadence tier in a multi-tier seniority ladder (*scatti di anzianità*).
 

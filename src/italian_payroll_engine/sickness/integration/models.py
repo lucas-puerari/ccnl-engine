@@ -31,7 +31,10 @@ from italian_payroll_engine.sickness.integration.band.models import (
     IndemnityAdditions,
     SicknessDayBand,
 )
-from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent
+from italian_payroll_engine.sickness.integration.condition.models import (
+    CarenzaByEvent,
+    ShortAbsenceReduction,
+)
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
 )
@@ -80,6 +83,8 @@ class SicknessRules(BaseModel):
             worker should receive during INPS-covered days.  The company
             pays the difference above the INPS indemnity.  The flat rate
             without ``tiers`` or the cumulated history.
+        inps_only_below_headcount: Employer size below which the flat
+            post-waiting-day top-up is not due, if the clause sets a threshold.
         tiers: Optional list of month-gated integration tiers for CCNLs
             that reduce the rate after months of sickness.
         day_bands: Day-gated integration bands, for CCNLs that set the rate
@@ -119,6 +124,8 @@ class SicknessRules(BaseModel):
         last_period_minimum: Statutory pay the last illness keeps past the
             comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
+        short_absences: Lower pay of the waiting days of a short illness after
+            many absences in the year before, under a comporto window.
         event_pay: The whole pay by the event, or by the sick day, of the year.
         full_pay_certified_events: Pay the full target for a certified hospital
             or serious illness event despite the ordinary waiting and pay bands.
@@ -127,7 +134,9 @@ class SicknessRules(BaseModel):
         full_from_first_day_until: Last day the retroactive full pay covers.
         disabled_comporto_days: Comporto of a certified disabled worker.
         disability_extension: Episode-specific certified disability protection
-            and employer-paid limit; absent for contracts without the clause.
+            and employer-paid limit, or without ``protected_days`` the days added
+            to each comporto of a certified disabled worker, in place of
+            ``disabled_comporto_days``; absent for contracts without the clause.
         carenza_min_days: The carenza is paid only when the sickness lasts more
             than this many calendar days (FIPE art. 190), ``None`` always.
         carenza_first_day_min_days: The first waiting day is paid only when
@@ -233,6 +242,7 @@ class SicknessRules(BaseModel):
     carenza_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     first_training_year_waiting_rate: Decimal | None = Field(default=None, ge=0, le=1)
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    inps_only_below_headcount: int | None = Field(default=None, gt=0)
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     entitlement: SicknessEntitlement | None = None
@@ -277,6 +287,7 @@ class SicknessRules(BaseModel):
     window_alternative: tuple[ComportoWindow, ...] = ()
     last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
+    short_absences: ShortAbsenceReduction | None = None
     event_pay: EventPay | YearBandPay | None = None
     full_pay_certified_events: bool = False
     full_from_first_day_over: int | None = Field(default=None, ge=1)
@@ -343,6 +354,23 @@ class SicknessRules(BaseModel):
             or self.carenza_by_event is not None
             or self.event_pay is not None
         )
+
+    @model_validator(mode="after")
+    def _one_waiting_count(self) -> Self:
+        if self.short_absences is None:
+            return self
+        other = self.cumulation or self.carenza_by_event or self.event_pay
+        if (
+            self.short_absences.counted_year != "previous"
+            or other is not None
+            or not self.comporto_windows
+        ):
+            msg = (
+                "short_absences outside a cumulation count the previous year, "
+                "with comporto_windows and no other count of the waiting days"
+            )
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def _one_model(self) -> Self:

@@ -12,6 +12,7 @@ from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,
     ApprenticeshipUnderClassification,
+    SectorDestinations,
 )
 
 _ta: TypeAdapter[ApprenticeshipTrack] = TypeAdapter(ApprenticeshipTrack)
@@ -186,6 +187,22 @@ class TestDestinationLevels:
         track["destination_levels"] = ["3", "4"]
         parsed = _ta.validate_python(track)
         assert parsed.destination_levels == ("3", "4")
+
+
+@pytest.mark.parametrize(
+    ("levels", "message"),
+    [
+        ([], "destination_levels must not be empty"),
+        (["3", "3"], "destination_levels must be unique"),
+    ],
+)
+def test_the_levels_of_a_sector_hang_together_too(
+    levels: list[str], message: str
+) -> None:
+    """A sub-sector opens some levels, each once."""
+    provenance = {"status": "missing", "note": "test"}
+    with pytest.raises(ValidationError, match=message):
+        SectorDestinations.model_validate({"levels": levels, "provenance": provenance})
 
 
 def _period(start: int, until: int | None) -> dict[str, object]:

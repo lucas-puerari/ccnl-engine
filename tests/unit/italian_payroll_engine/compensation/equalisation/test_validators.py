@@ -295,3 +295,74 @@ def test_a_termination_reads_the_period_that_the_run_settles() -> None:
     assert [issue.code for issue in equalisation_issues(ctx) if issue] == [
         "guarantee_element_settlement_unstated"
     ]
+
+
+@pytest.mark.parametrize(
+    ("month", "only", "lost", "asked"),
+    [
+        (4, True, None, True),
+        (4, True, 0, False),
+        (4, False, None, False),
+        (3, True, None, False),
+    ],
+    ids=["asked", "stated", "no-such-clause", "another-month"],
+)
+@pytest.mark.parametrize("bargaining", [False, None])
+def test_the_months_lost_are_a_notice(
+    month: int, *, only: bool, lost: int | None, asked: bool, bargaining: bool | None
+) -> None:
+    """Telecomunicazioni art. 56 c. 3: every month counts until the fact is stated."""
+    base = _req(month)
+    ctx = build_context(
+        replace(
+            base,
+            ccnl_id="telecomunicazioni-asstel",
+            level_code="C1",
+            employer=replace(base.employer, second_level_premium=bargaining),
+            employment_period=EmploymentPeriod(_OLD),
+            prior_year=PriorYearTaxFacts(
+                pay_above_ccnl=Decimal(0), unprotected_absence_months=lost
+            ),
+        ),
+        bundled_repository(),
+        bundled_policies(),
+    )
+    ccnl = ctx.contract.ccnl
+    element = ccnl.parameters.equalisation_element
+    assert element is not None
+    params = ccnl.parameters.model_copy(
+        update={
+            "equalisation_element": element.model_copy(
+                update={"protected_months_only": only}
+            )
+        }
+    )
+    ctx = replace(
+        ctx,
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": params})
+        ),
+    )
+
+    issues = [issue for issue in equalisation_issues(ctx) if issue]
+
+    assert issues == (
+        [
+            CalculationIssue(
+                code="unprotected_absence_months_unknown",
+                capability="base_salary",
+                message=(
+                    "the element (EGR) has a twelfth for each month worked in the "
+                    "year before, and a month with at most 15 days of work for an "
+                    "absence the clause does not protect is not one: the run takes "
+                    "every month as worked; state "
+                    "PriorYearTaxFacts.unprotected_absence_months"
+                ),
+                fact="unprotected_absence_months",
+                status=CalculationStatus.PROVISIONAL,
+                blocks=False,
+            )
+        ]
+        if asked
+        else []
+    )

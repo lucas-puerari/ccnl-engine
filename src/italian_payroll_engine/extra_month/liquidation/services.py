@@ -52,6 +52,7 @@ from italian_payroll_engine.extra_month.liquidation.weight.rules import (
 from italian_payroll_engine.extra_month.monthly.services import run_ratei
 from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
+    with_maternity,
     with_recorded,
 )
 from italian_payroll_engine.extra_month.qualification.services import (
@@ -126,7 +127,8 @@ def run_settlements(
     stated, unstated = window_days(windows)
     non_accruing = run_non_accruing_days(request, ccnl) | stated
     clause = ccnl.parameters.parental_leave_accrual
-    own = with_recorded(kind_non_accruing(clause, request.events), windows)
+    lost = kind_non_accruing(clause, request.events)
+    own = with_recorded(with_maternity(lost, ccnl, request.events), windows)
     rule = worker_accrual_rule(
         ccnl,
         request.level_code,

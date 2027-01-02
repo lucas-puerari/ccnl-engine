@@ -168,7 +168,9 @@ def test_flat_pay(
     assert error.detail == f"the CCNL pays no flat amount for {label} with no calls"
 
 
-@pytest.mark.parametrize("scenario", ["hour", "holiday_hour", "no_divisor", "fee_gap"])
+@pytest.mark.parametrize(
+    "scenario", ["hour", "holiday_hour", "month", "no_divisor", "fee_gap"]
+)
 def test_band_pay(scenario: str) -> None:
     """Hourly pay divides the day rate, not the call fee; gaps identify the rule."""
     band = _band()
@@ -191,9 +193,10 @@ def test_band_pay(scenario: str) -> None:
         in_tfr_base=False,
         hourly_divisor=None if scenario == "no_divisor" else Decimal(5),
     )
-    kind = (
-        StandbyKind.HOLIDAY_HOURS if scenario == "holiday_hour" else StandbyKind.HOURS
-    )
+    kind = {
+        "holiday_hour": StandbyKind.HOLIDAY_HOURS,
+        "month": StandbyKind.MONTH,
+    }.get(scenario, StandbyKind.HOURS)
     event = StandbyEvent(_DAY, kind, Decimal(5))
     if scenario == "hour":
         assert _band_pay(event, rules, band, "sample") == (
@@ -212,6 +215,7 @@ def test_band_pay(scenario: str) -> None:
             "holiday_hour": (
                 "the CCNL sets no pay for an hour of standby on a holiday: state days"
             ),
+            "month": "the CCNL sets no pay for a month of standby: state days",
             "no_divisor": (
                 "the CCNL pays standby by the day only: state days, not hours"
             ),

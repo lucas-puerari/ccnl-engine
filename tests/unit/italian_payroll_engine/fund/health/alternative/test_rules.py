@@ -4,8 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.fund.health.alternative.rules import element_holder
+from italian_payroll_engine.fund.health.alternative.rules import (
+    element_holder,
+    paid_codes,
+    unstated,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.fund.health.models import ContractualFund
@@ -62,3 +68,27 @@ def test_a_paid_fund_without_an_element_holds_nothing() -> None:
     bare = _ENFEA.model_copy(update={"alternative": None})
 
     assert element_holder(_SALUTE, (bare, _SALUTE), frozenset({"enfea"})) is _SALUTE
+
+
+#: ENFEA as a fund paid by default, and the plain fund with nothing in its place.
+_DEFAULT = _ENFEA.model_copy(update={"default_paid": True})
+_PLAIN = _SALUTE.model_copy(update={"alternative_in": None, "code": "plain"})
+
+
+@pytest.mark.parametrize(
+    ("stated", "paid", "open_codes"),
+    [
+        (None, {"enfea", "plain"}, ["enfea_rls"]),
+        (frozenset(), {"plain"}, []),
+        (frozenset({"enfea_rls"}), {"enfea_rls", "plain"}, []),
+    ],
+    ids=["nothing-stated", "none-paid", "one-paid"],
+)
+def test_a_fund_paid_by_default_is_a_choice_once_the_funds_are_stated(
+    stated: frozenset[str] | None, paid: set[str], open_codes: list[str]
+) -> None:
+    """Unstated, it is paid; stated without it, it is not."""
+    funds = (_DEFAULT, _RLS, _PLAIN)
+
+    assert paid_codes(funds, stated) == paid
+    assert [f.code for f in unstated(funds, stated)] == open_codes

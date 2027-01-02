@@ -215,3 +215,79 @@ def test_the_limits_are_the_weeks_or_the_share() -> None:
     for weeks, share in ((None, None), (rule.weeks, Decimal("0.8"))):
         with pytest.raises(ValidationError, match="the weeks or the share of the year"):
             VerticalLimits(weeks=weeks, year_share=share, provenance=rule.provenance)
+    for taken in ({"weeks": rule.weeks}, {"year_share": Decimal("0.8")}):
+        with pytest.raises(ValidationError, match="or the days worked"):
+            VerticalLimits.model_validate({
+                **taken,
+                "days_worked": True,
+                "provenance": rule.provenance,
+            })
+
+
+def _by_days() -> SicknessCumulation:
+    """Return bands of 502 days paid of 609, of 730 each for a grave illness.
+
+    Returns:
+        The cumulation with the limits in proportion to the days worked.
+    """
+    rule = _CUMULATION.vertical
+    assert rule is not None
+    band = _CUMULATION.bands[0].model_copy(
+        update={
+            "full_pay_days": 502,
+            "comporto_days": 609,
+            "serious_full_pay_days": 730,
+            "serious_comporto_days": 730,
+            "steps": (),
+        }
+    )
+    plain = band.model_copy(
+        update={"serious_full_pay_days": None, "serious_comporto_days": None}
+    )
+    limits = VerticalLimits(days_worked=True, provenance=rule.provenance)
+    return _CUMULATION.model_copy(update={"bands": (band, plain), "vertical": limits})
+
+
+@pytest.mark.parametrize(
+    ("worker", "expected"),
+    [
+        (_worker(3, share="0.3"), (301, 365, 438, 438)),
+        (_worker(3, week=6), (251, 304, 365, 365)),
+        (_worker(3, week=None), (301, 365, 438, 438)),
+        (_worker(5, months=frozenset(range(1, 5))), (167, 203, 243, 243)),
+        (_worker(7, months=frozenset(range(1, 7))), (251, 304, 365, 365)),
+        (_worker(3, months=frozenset(range(1, 7))), (150, 182, 219, 219)),
+    ],
+    ids=["mixed", "six-days", "no-week", "four-months", "every-day", "days-and-months"],
+)
+def test_the_days_worked_cut_every_limit(
+    worker: SicknessWorker, expected: tuple[int, int, int, int]
+) -> None:
+    """Three days of five are 60% whatever their hours: 301 of 502 days.
+
+    Four months of twelve are a third: 609 / 3 = 203 exactly.
+    """
+    cumulation = _by_days()
+    first, second = with_vertical_limits(cumulation, worker).bands
+
+    assert (
+        first.full_pay_days,
+        first.comporto_days,
+        first.serious_full_pay_days,
+        first.serious_comporto_days,
+    ) == expected
+    assert (second.full_pay_days, second.comporto_days) == expected[:2]
+    assert second.serious_full_pay_days is None
+    assert second.serious_comporto_days is None
+    assert not counts_agreed_days(cumulation, worker)
+
+
+def test_the_months_alone_and_a_horizontal_part_time() -> None:
+    """Six months without days halve the limits; five days of five keep them."""
+    cumulation = _by_days()
+    half = SicknessWorker(
+        week_days=5, work_pattern=WorkPattern(months=frozenset(range(1, 7)))
+    )
+
+    assert with_vertical_limits(cumulation, half).bands[0].comporto_days == 304
+    assert with_vertical_limits(cumulation, _worker(5)) is cumulation

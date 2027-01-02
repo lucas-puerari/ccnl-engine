@@ -8,7 +8,7 @@
 | **Codice CNEL** | I320 |
 | **Ultimo rinnovo** | 22 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 13 su 152 |
+| **Clausole con risposta** | 140 su 152 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -67,9 +67,16 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi pi
 
 ## Ferie
 
-30 giorni di ferie all'anno, a tempo pieno.
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 8 anni | 25 |
+
+- Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 8 anni 29 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -93,178 +100,183 @@ Il contratto indica come scadenza il 31 dicembre 2026.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 26 clausole, 4 calcolate"
+??? note "Paga base: 26 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Elemento perequativo | Art. 3, punto 7 | non ancora calcolata |
-    | Minimo tabellare | Art. 16, punto 2 | non ancora calcolata |
-    | Minimo tabellare | Art. 20 | non ancora calcolata |
-    | Minimo tabellare | Art. 20, punto 20 | non ancora calcolata |
-    | Minimo tabellare | Art. 21 | non ancora calcolata |
-    | Minimo tabellare | Art. 21, punto 21 | non ancora calcolata |
-    | Minimo tabellare | Art. 21, punto 7 | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello B | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello C | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello D | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello E | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello F | non ancora calcolata |
-    | Minimo tabellare | Art. 26, livello Q | non ancora calcolata |
-    | Minimo tabellare | Art. 26, punto 1.1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 26, punto 1.3 | non ancora calcolata |
-    | Minimo tabellare | Art. 27 | non ancora calcolata |
-    | Minimo tabellare | Art. 27, punto 2.7 | non ancora calcolata |
-    | Minimo tabellare | Art. 65 | non ancora calcolata |
-    | Minimo tabellare | Art. 68, punto 3 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 68, punto 3.1 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 68, punto 6 | calcolata, lettura da confermare |
-    | Minimo tabellare | art. 68 | non ancora calcolata |
-    | Minimo tabellare | artt. 21-23 | non ancora calcolata |
-    | Retribuzione professionale (3 clausole) | Art. 72 | non ancora calcolata |
+    | Elemento perequativo | Art. 3 punto 7 | non ancora calcolata |
+    | Minimo tabellare | Art. 16 punto 2 | non cambia la busta paga |
+    | Minimo tabellare | Art. 20 | calcolata |
+    | Minimo tabellare | Art. 20 punti 17 e 20 | calcolata |
+    | Minimo tabellare | Art. 21 punto 21 | non cambia la busta paga |
+    | Minimo tabellare | Art. 21 punto 7 | calcolata |
+    | Minimo tabellare | Art. 21 punto 8 | calcolata |
+    | Minimo tabellare | Art. 23 punto 1 | non cambia la busta paga |
+    | Minimo tabellare (5 clausole) | Art. 26 | calcolata |
+    | Minimo tabellare | Art. 26 punto 1.3 | calcolata |
+    | Minimo tabellare | Art. 26, livello Quadri | non cambia la busta paga |
+    | Minimo tabellare | Art. 27 punto 1.1 | non cambia la busta paga |
+    | Minimo tabellare | Art. 27 punto 2.7 | non cambia la busta paga |
+    | Minimo tabellare | Art. 65 punto 1 | calcolata |
+    | Minimo tabellare (3 clausole) | Art. 68 punto 3 | calcolata |
+    | Minimo tabellare | Art. 68 punto 6 | calcolata |
+    | Minimo tabellare | Art. 69 punto 5 | non cambia la busta paga |
+    | Retribuzione professionale (3 clausole) | Art. 72 | calcolata |
 
-??? note "Scatti e premi di anzianità: 10 clausole, 6 calcolate"
+??? note "Scatti e premi di anzianità: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 21, punto 9 | non ancora calcolata |
-    | Scatti di anzianità | Art. 69 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Art. 69, punto 5 | non ancora calcolata |
-    | Scatti di anzianità | art. 19 | non ancora calcolata |
-    | Scatti di anzianità (5 clausole) | art. 26 | calcolata, lettura da confermare |
-    | Scatti di anzianità | artt. 19-20 | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 19 punto 9 | calcolata |
+    | Scatti di anzianità | Art. 21 punto 9 | calcolata |
+    | Scatti di anzianità (5 clausole) | Art. 26 | calcolata |
+    | Scatti di anzianità | Art. 69 punti 1-3 | calcolata |
+    | Scatti di anzianità | Art. 69 punto 5 | non cambia la busta paga |
 
-??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato (3 clausole) | art. 21 | non ancora calcolata |
+    | Apprendistato (3 clausole) | Art. 21 punto 7 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 8 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Art. 4 | non ancora calcolata |
-    | Premio una tantum | art. 16 | non ancora calcolata |
-    | Quattordicesima | Art. 33, punto 3.5 | non ancora calcolata |
-    | Quattordicesima | Art. 68 | non ancora calcolata |
-    | Quattordicesima | Art. 70 | calcolata, lettura da confermare |
-    | Tredicesima | Art. 33, punto 3.5 | non ancora calcolata |
-    | Tredicesima | Art. 68 | non ancora calcolata |
-    | Tredicesima | Art. 70 | calcolata, lettura da confermare |
+    | Premio di risultato | Art. 73 | non ancora calcolata |
+    | Premio una tantum | Allegato A punto 2 | non cambia la busta paga |
+    | Quattordicesima | Art. 33 punto 3.5 | calcolata |
+    | Quattordicesima | Art. 68 punto 2 | calcolata |
+    | Quattordicesima | Art. 70 punti 1-3 | calcolata |
+    | Tredicesima | Art. 33 punto 3.5 | calcolata |
+    | Tredicesima | Art. 68 punto 2 | calcolata |
+    | Tredicesima | Art. 70 punti 1-3 | calcolata |
 
-??? note "Orario, straordinari e turni: 26 clausole, 8 calcolate"
+??? note "Orario, straordinari e turni: 26 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Flessibilità oraria (4 clausole) | Art. 83 | non ancora calcolata |
-    | Indennità di turno | artt. 79-81 | calcolata, lettura da confermare |
+    | Flessibilità oraria | Art. 83 punto 1 | calcolata |
+    | Flessibilità oraria | Art. 83 punto 2 | calcolata |
+    | Flessibilità oraria | Art. 83 punto 3 | calcolata |
+    | Flessibilità oraria | Art. 83 punto 4.3 | calcolata |
+    | Indennità di turno | Art. 81 punto 1 b | calcolata |
     | Lavoro a turni (2 clausole) | Art. 81 | calcolata |
-    | Lavoro notturno | Art. 27, punto 1.9 | calcolata, lettura da confermare |
     | Lavoro notturno | Art. 75 | calcolata |
-    | Lavoro notturno | Art. 75 | non ancora calcolata |
-    | Reperibilità (5 clausole) | Art. 79 | non ancora calcolata |
-    | Reperibilità | art. 79 | non ancora calcolata |
-    | Straordinario | Art. 20, punti 5-8 | non ancora calcolata |
-    | Straordinario | Art. 28 | non ancora calcolata |
-    | Straordinario | Art. 28, punto 3.2 | non ancora calcolata |
-    | Straordinario | Art. 28, punto 4 | non ancora calcolata |
+    | Lavoro notturno | Art. 75 punto 1 | calcolata |
+    | Lavoro notturno | Art. 75 punto 3 | calcolata |
+    | Reperibilità (4 clausole) | Art. 79 punto 5 | calcolata |
+    | Reperibilità | Art. 79 punto 5.2 | calcolata |
+    | Reperibilità | Art. 79 punto 6 | calcolata |
+    | Straordinario | Art. 20 punti 17 e 20 | calcolata |
+    | Straordinario | Art. 20 punti 7 e 8 | calcolata |
+    | Straordinario | Art. 20 punto 6 | calcolata |
+    | Straordinario | Art. 28 punto 3 | non ancora calcolata |
+    | Straordinario | Art. 28 punto 3.1 | calcolata |
+    | Straordinario | Art. 28 punto 3.2 | calcolata |
+    | Straordinario | Art. 28 punto 4 | calcolata |
     | Straordinario (2 clausole) | Art. 74 | calcolata |
-    | Straordinario (2 clausole) | art. 20 | non ancora calcolata |
-    | Straordinario | art. 28 | non ancora calcolata |
     | Straordinario | artt. 73-75 | calcolata |
 
-??? note "Domeniche e festività: 5 clausole, 2 calcolate"
+??? note "Domeniche e festività: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 29, punto 2.2 | non ancora calcolata |
-    | Domeniche e festività | Art. 29, punto 2.4 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 29 punti 2.2 e 2.3 | calcolata |
+    | Domeniche e festività | Art. 29 punto 2.4 | calcolata |
     | Domeniche e festività | Art. 76 | calcolata |
-    | Domeniche e festività (2 clausole) | Art. 76 | non ancora calcolata |
+    | Domeniche e festività | Art. 76 punti 1 e 3 | calcolata |
+    | Domeniche e festività | Art. 76 punti 2 e 3 | calcolata |
 
-??? note "Ferie, permessi e congedi: 20 clausole, 0 calcolate"
+??? note "Ferie, permessi e congedi: 20 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Ferie (2 clausole) | Art. 30, punto 1 | non ancora calcolata |
-    | Ferie | Art. 30, punto 7 | non ancora calcolata |
-    | Ferie | art. 30 | non ancora calcolata |
-    | Permessi retribuiti | Art. 10 | non ancora calcolata |
-    | Permessi retribuiti | Art. 11 | non ancora calcolata |
-    | Permessi retribuiti | Art. 29, punto 4 | non ancora calcolata |
-    | Permessi retribuiti | Art. 33, punto 5 | non ancora calcolata |
-    | Permessi retribuiti | Art. 33, punto 7 | non ancora calcolata |
-    | Permessi retribuiti | Art. 38 | non ancora calcolata |
-    | Permessi retribuiti | Art. 39 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 42 | non ancora calcolata |
-    | Permessi retribuiti | Art. 43 | non ancora calcolata |
-    | Permessi retribuiti | Art. 45 | non ancora calcolata |
-    | Permessi retribuiti | Art. 78 | non ancora calcolata |
-    | Permessi retribuiti | Art. 8 | non ancora calcolata |
-    | Permessi retribuiti | artt. 42-43 | non ancora calcolata |
-    | Permessi retribuiti | artt. 43-44 | non ancora calcolata |
-    | Permessi retribuiti | artt. 45-46 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 30 punto 1 | calcolata |
+    | Ferie | Art. 30 punto 6 | non ancora calcolata |
+    | Ferie | Art. 30 punto 7 | calcolata |
+    | Permessi retribuiti | Art. 10 punto 2 | calcolata |
+    | Permessi retribuiti | Art. 11 punto 2 | calcolata |
+    | Permessi retribuiti | Art. 29 punto 4 | calcolata |
+    | Permessi retribuiti | Art. 33 punto 5 | calcolata |
+    | Permessi retribuiti | Art. 33 punto 7.3 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 38 punti 2 e 3 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 39 punto 2 | calcolata |
+    | Permessi retribuiti | Art. 42 punto 2 a | calcolata |
+    | Permessi retribuiti | Art. 42 punto 2 b | calcolata |
+    | Permessi retribuiti | Art. 42 punto 2 c | calcolata |
+    | Permessi retribuiti | Art. 43 punto 1 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 43 punto 3 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 45 punti 3 e 4 | calcolata |
+    | Permessi retribuiti | Art. 46 | calcolata |
+    | Permessi retribuiti | Art. 78 punti 3-5 | calcolata |
+    | Permessi retribuiti | Art. 8 punto 1 | calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 punto 3 | calcolata, lettura da confermare |
-    | Malattia | Art. 31 punto 6 | calcolata |
-    | Malattia | Art. 31 punto 6 | non ancora calcolata |
-    | Malattia | Art. 31 punto 8 | non ancora calcolata |
-    | Malattia | Art. 31 punto 9 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 31, punto 6 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 32 punto 3 | calcolata |
+    | Malattia (4 clausole) | Art. 31 punto 6 | calcolata |
+    | Malattia | Art. 31 punto 8 | calcolata |
+    | Malattia | Art. 31 punto 9 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
+??? note "Maternità, paternità e famiglia: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | Art. 33, punto 3.1 | non ancora calcolata |
-    | Congedo di maternità | Art. 46 | non ancora calcolata |
+    | Congedo di maternità | Art. 33 punto 3.1 | calcolata |
+    | Congedo di maternità | Art. 46 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 27 clausole, 3 calcolate"
+??? note "Indennità, trasferte e rimborsi: 27 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di cassa | Art. 80 | non ancora calcolata |
-    | Indennità di flessibilità | art. 83 | non ancora calcolata |
-    | Indennità di funzione | Art. 71 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 78 | non ancora calcolata |
-    | Indennità di trasferimento (2 clausole) | art. 78 | non ancora calcolata |
-    | Indennità di trasferimento (2 clausole) | artt. 50-52 | non ancora calcolata |
+    | Indennità di cassa | Art. 80 punto 1 | calcolata |
+    | Indennità di flessibilità | Art. 83 punti 4.1 e 4.2 | calcolata |
+    | Indennità di funzione | Art. 71 | calcolata |
+    | Indennità di trasferimento (2 clausole) | Art. 51 punto 4 | calcolata |
+    | Indennità di trasferimento | Art. 78 punti 1 b, 1 c e 2 | calcolata |
+    | Indennità di trasferimento | Art. 78 punti 1 c e 2 | calcolata |
+    | Indennità di trasferimento | Art. 78 punto 7 | calcolata |
+    | Indennità di trasferta | Art. 75 punto 3 | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 77 | calcolata |
-    | Indennità di trasferta (2 clausole) | Art. 77 | non ancora calcolata |
-    | Indennità di trasferta | art. 77 | calcolata, lettura da confermare |
-    | Indennità di trasferta (5 clausole) | art. 77 | non ancora calcolata |
-    | Indennità di trasferta | artt. 77-78 | non ancora calcolata |
-    | Indennità per lavori disagiati (3 clausole) | Art. 82 | non ancora calcolata |
-    | Vitto e alloggio | Art. 16, punto 6 | non ancora calcolata |
+    | Indennità di trasferta | Art. 77 punto 1.1 c | non cambia la busta paga |
+    | Indennità di trasferta | Art. 77 punto 1.1 d | calcolata |
+    | Indennità di trasferta | Art. 77 punto 1.1 d | non ancora calcolata |
+    | Indennità di trasferta | Art. 77 punto 1.4 | calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.1 | calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.1 c | calcolata |
+    | Indennità di trasferta | Art. 77 punto 2.2 | calcolata |
+    | Indennità di trasferta | Art. 77 punto 3 | calcolata |
+    | Indennità per lavori disagiati | Art. 82 punto 1.1 | calcolata |
+    | Indennità per lavori disagiati | Art. 82 punto 1.2 | calcolata |
+    | Indennità per lavori disagiati | Art. 82 punto 2 | calcolata |
+    | Vitto e alloggio | Art. 16 punto 6 | non ancora calcolata |
     | Vitto e alloggio (2 clausole) | Art. 48 | non ancora calcolata |
     | Vitto e alloggio | art. 48 | non ancora calcolata |
     | Vitto e alloggio | artt. 46-48 | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
+??? note "Part-time e contratti a termine: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | artt. 19-20 | non ancora calcolata |
+    | Part-time | Art. 20 | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi alla previdenza complementare | art. 37 | non ancora calcolata |
-    | Fondo pensione | Art. 37 | non ancora calcolata |
+    | Contributi alla previdenza complementare | Art. 37 punto 2 | non ancora calcolata |
+    | Fondo pensione | Art. 37 punto 2 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Sospensione disciplinare | artt. 57-59 | non ancora calcolata |
-    | Sospensione disciplinare | artt. 59-62 | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 57 | non ancora calcolata |
-    | Trattenuta disciplinare | Artt. 60-62 | non ancora calcolata |
-    | Trattenuta per assenza | Art. 68 punto 6 | non ancora calcolata |
-    | Trattenute sindacali | Art. 6 | non ancora calcolata |
+    | Sospensione disciplinare (2 clausole) | Art. 57 punto 1 d | calcolata |
+    | Trattenuta disciplinare | Art. 57 punto 1 c | calcolata |
+    | Trattenuta disciplinare | Art. 57 punto 1 d | calcolata |
+    | Trattenuta per assenza | Art. 68 punto 6 | calcolata |
+    | Trattenute sindacali | Art. 6 punto 4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 9 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 31 | non ancora calcolata |
-    | Preavviso | Art. 33 | non ancora calcolata |
+    | Preavviso | Art. 18 punto 4 | non cambia la busta paga |
+    | Preavviso | Art. 31 punto 11 | calcolata |
+    | Preavviso | Art. 33 punto 7.6 | calcolata |
     | Preavviso (3 clausole) | Art. 54 | calcolata |
-    | Preavviso | Art. 54 | non ancora calcolata |
-    | Preavviso | artt. 18-19 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 84 | non ancora calcolata |
-    | Trattamento di fine rapporto | art. 84 | non ancora calcolata |
+    | Preavviso | Art. 54 punto 6 | non cambia la busta paga |
+    | Trattamento di fine rapporto | Art. 84 punto 2 | calcolata |
+    | Trattamento di fine rapporto | Art. 84 punto 4 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

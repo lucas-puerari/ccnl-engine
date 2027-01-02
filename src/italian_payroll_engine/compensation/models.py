@@ -310,6 +310,8 @@ class Level(BaseModel):
             effective service from the hire date, pushed later by the days
             not of effective service
             (:mod:`~italian_payroll_engine.compensation.entry.service.rules`).
+        transition_hire_optional: Whether a run without the hire date pays this
+            level with a notice, instead of being rejected.
         passages: Passages to a higher level the run notices and does not apply.
         role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional
@@ -348,6 +350,7 @@ class Level(BaseModel):
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
+    transition_hire_optional: bool = False
     transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
     transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
     passages: tuple[LevelPassage, ...] = ()

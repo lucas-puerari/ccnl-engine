@@ -41,7 +41,8 @@ def served(
     """Return the share of the reference year served, nought when not owed.
 
     Returns:
-        The months with more than 15 days of service over twelve or, for an
+        The months with more than 15 days of service over twelve, less those
+        lost to an unprotected absence where the clause leaves them out, or, for an
         element paid on the days worked, the days of employment less the
         unpaid absence days over the days of the year; ``0`` when the worker
         is not owed it or the employment period is not stated.  Elements
@@ -68,7 +69,10 @@ def served(
     if last < first:
         return _ZERO
     if not element.worked_days:
-        return Decimal(len(_months(first, last, element.month_min_days))) / _MONTHS
+        months = len(_months(first, last, element.month_min_days))
+        if element.protected_months_only:
+            months -= request.prior_year.unprotected_absence_months or 0
+        return Decimal(max(0, months)) / _MONTHS
     unpaid = request.prior_year.unpaid_absence_days or 0
     days = max(0, (last - first).days + 1 - unpaid)
     return Decimal(days) / Decimal(

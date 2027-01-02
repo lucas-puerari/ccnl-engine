@@ -1,4 +1,4 @@
-"""The hours of travel a CCNL pays whole before a share of the pay."""
+"""The hours of travel a CCNL pays whole, and the hours away it pays an amount."""
 
 from __future__ import annotations
 
@@ -6,7 +6,31 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ["TravelHoursTiers"]
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+
+__all__ = ["TravelHourlyService", "TravelHoursTiers"]
+
+
+class TravelHourlyService(BaseModel):
+    """An amount for each hour away in a kind of service.
+
+    Mobilità Area AF art. 77.2.1: "un compenso per assenza dalla residenza di
+    lavoro, nelle misure orarie di seguito indicate [...] per servizi senza
+    riposo fuori residenza: € 1,60"; art. 77.2.3: "soggetta allo stesso regime
+    fiscale del trattamento di trasferta".
+
+    Attributes:
+        italy: Amount of an hour in Italy.
+        abroad: Amount of an hour abroad; ``None`` when the CCNL sets none.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    italy: TimeSeries
+    abroad: TimeSeries | None = None
+    provenance: RuleProvenance
 
 
 class TravelHoursTiers(BaseModel):

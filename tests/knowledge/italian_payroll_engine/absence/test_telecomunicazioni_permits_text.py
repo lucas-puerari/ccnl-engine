@@ -22,6 +22,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import InvalidInputError
+from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
@@ -33,6 +34,12 @@ from italian_payroll_engine.events import (
     ParentalLeaveTaken,
     StudyPermitEvent,
     StudyPermitKind,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    WeeklyHours,
+    WorkerCategory,
+    WorkPattern,
 )
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     cents,
@@ -71,12 +78,110 @@ def test_hours_past_the_limit_are_refused(kind: StudyPermitKind, taken: int) -> 
         run_tlc(events=(event,))
 
 
+_HALF = {
+    "weekly_hours": WeeklyHours(Decimal(20)),
+    "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+}
+_TWO_AND_A_HALF_DAYS = WorkPattern(
+    tuple(Decimal(hours) for hours in (8, 8, 4, 0, 0, 0, 0))
+)
+
+
+@pytest.mark.parametrize(
+    ("pattern", "granted"),
+    [
+        (None, 8),  # two days of four hours
+        (_TWO_AND_A_HALF_DAYS, 16),  # two days of eight hours
+    ],
+    ids=["horizontal", "vertical"],
+)
+def test_the_exam_days_of_a_part_timer(
+    pattern: WorkPattern | None, granted: int
+) -> None:
+    """Art. 34 c. 3, 20 hours of 40: "i due giorni lavorativi" are the worker's own."""
+    facts = _HALF if pattern is None else {**_HALF, "work_pattern": pattern}
+    kind = StudyPermitKind.EXAM_PREPARATION
+
+    within = StudyPermitEvent(_DAY, kind, Decimal(granted))
+    assert events_pay(run_tlc(events=(within,), employment=facts)) == []
+    past = StudyPermitEvent(_DAY, kind, Decimal(granted + 1))
+    with pytest.raises(InvalidInputError, match=f"{granted + 1} hours"):
+        run_tlc(events=(past,), employment=facts)
+
+
 def test_the_marriage_leave_is_paid_whole() -> None:
     """Fifteen days from 2 March."""
     days = tuple(date(2026, 3, 2) + timedelta(n) for n in range(15))
     event = DisabilityPermitEvent(days=days, kind=InsuredPermitKind.MARRIAGE)
 
     assert events_pay(run_tlc(events=(event,))) == []
+
+
+def _marriage(
+    first: date, until: date | None, category: WorkerCategory
+) -> dict[str, str]:
+    """Return the items of fifteen days of leave of a worker hired in January.
+
+    Returns:
+        The amounts by the suffix of the item, in March 2026.
+    """
+    days = tuple(first + timedelta(n) for n in range(15))
+    period = EmploymentPeriod(date(2026, 1, 1), probation_until=until)
+    result = run_tlc(
+        events=(DisabilityPermitEvent(days=days, kind=InsuredPermitKind.MARRIAGE),),
+        period=period,
+        employment={"category": category},
+        employer={"inps_sector": TaxSector.INDUSTRIA},
+    )
+    return {
+        i.item_id.rsplit("_", 1)[-1]: str(i.amount)
+        for i in result.pay_items
+        if "_evt" in i.item_id
+    }
+
+
+@pytest.mark.parametrize(
+    ("first", "until", "found"),
+    [
+        # 13 of 26 payable days of 1,988.73; INPS owes seven.
+        (date(2026, 3, 2), date(2026, 3, 2), {"unpaid": "994.37", "inps": "535.43"}),
+        (date(2026, 3, 2), date(2026, 3, 1), {"abs": "535.43", "inps": "535.43"}),
+        # From 23 March, eight of them in the month.
+        (date(2026, 3, 23), date(2026, 3, 31), {"unpaid": "611.92", "inps": "535.43"}),
+    ],
+    ids=["last-day-of-probation", "day-after", "into-april"],
+)
+def test_an_operaio_in_probation_keeps_what_inps_owes(
+    first: date, until: date, found: dict[str, str]
+) -> None:
+    """Art. 32 c. 5 (p. 88): "al lavoratore non in prova"; INPS msg. 2951/2023."""
+    assert _marriage(first, until, WorkerCategory.OPERAIO) == found
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO])
+def test_a_clerk_or_quadro_in_probation_has_no_contract_pay(
+    category: WorkerCategory,
+) -> None:
+    """Art. 32 c. 5 (p. 88), 'non in prova': 1,988.73 x 13 / 26 = 994.37 lost."""
+    first = date(2026, 3, 2)
+
+    assert _marriage(first, first, category) == {"unpaid": "994.37"}
+    assert _marriage(first, first - timedelta(1), category) == {}
+
+
+def test_a_probation_not_stated_is_asked() -> None:
+    """Art. 32 c. 5 (p. 88): hired on 1 January 2026, on leave from 2 March."""
+    days = tuple(date(2026, 3, 2) + timedelta(n) for n in range(15))
+    result = run_tlc(
+        events=(DisabilityPermitEvent(days=days, kind=InsuredPermitKind.MARRIAGE),),
+        hired=date(2026, 1, 1),
+        employment={"category": WorkerCategory.OPERAIO},
+    )
+    (issue,) = [
+        i for i in result.issues if i.code == "marriage_leave_probation_unknown"
+    ]
+    assert not issue.blocks
+    assert events_pay(result) == ["535.43", "535.43"]
 
 
 def test_three_days_of_law_104() -> None:

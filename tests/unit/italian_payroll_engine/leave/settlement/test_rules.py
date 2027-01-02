@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.bank.models import OvertimeBank
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
@@ -15,6 +16,7 @@ from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.settlement.rules import faults_of, quota_of
+from italian_payroll_engine.leave.settlement.services import settle_leave
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
@@ -23,6 +25,8 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.working_time.types import OvertimeKind
 
 #: A permit bucket the banked hours accrue to.
@@ -136,3 +140,36 @@ def test_a_permit_in_days_with_its_own_divisor() -> None:
         Decimal(1730 + 2 * 22),
     )
     assert quota_of(_BANK, rules, terms) == (Decimal(173), Decimal(1730))
+
+
+def test_a_bank_with_its_own_hour_needs_no_termination_basis() -> None:
+    """EUR 1800 over 150, not 1730 over 173; the ferie stay without a basis."""
+    hour = HourlyBase(
+        Decimal(12),
+        Decimal(1800),
+        Decimal(150),
+        HourlyBaseMethod.MINIMO_TABELLARE,
+        (),
+    )
+    rules = _rules(OvertimeBank(bucket=_BANK)).model_copy(update={"termination": None})
+    terms = replace(_terms(rules), hour_bases={_BANK: hour})
+    left = {
+        LeaveBucket.FERIE: Decimal(24),
+        _BANK: Decimal(120),
+        LeaveBucket.EX_FESTIVITA: Decimal(0),
+    }
+
+    assert faults_of(rules, left, terms) == {
+        LeaveBucket.FERIE: "termination_basis_not_sourced"
+    }
+    assert quota_of(_BANK, rules, terms) == (Decimal(150), Decimal(1800))
+
+    balances = tuple(
+        LeaveBalance(bucket, 2026, twelfths, Decimal(0))
+        for bucket, twelfths in left.items()
+    )
+    settled = settle_leave(
+        LeaveAccount(balances), replace(terms, premiums={_BANK: Decimal("0.15")})
+    )
+    assert [i.amount for i in settled.items] == [Decimal("138.00")]
+    assert [b.bucket for b in settled.account.unsettled()] == [LeaveBucket.FERIE]

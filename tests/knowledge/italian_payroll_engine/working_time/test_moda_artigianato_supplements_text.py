@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -113,40 +114,98 @@ def test_a_compensatory_rest_leaves_the_supplement_alone(
 
 
 @pytest.mark.parametrize(
-    ("subsector", "operaio", "impiegato"),
+    ("on_shifts", "paid"),
+    [(False, "26.25"), (True, "7.50")],  # 9.3742 x 8 x 35%, 10%
+)
+def test_a_ceramic_sunday_depends_on_the_shifts(on_shifts: bool, paid: str) -> None:
+    """Art. 43 (p. 78), points 6 and 7: 35%, 10% "per gli addetti a turni avvicendati".
+
+    Art. 49 (p. 82) counts "le domeniche" among the festività, so the Sunday of a
+    worker who is not on shifts is the "lavoro festivo" at 35%.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 6, 7),
+        hours=_HOURS,
+        kind=HolidayWorkKind.SUNDAY,
+        in_periodic_shift=on_shifts,
+    )
+    assert _paid("ceramica", event) == (paid,)
+
+
+def test_a_ceramic_sunday_asks_whether_the_worker_is_on_shifts() -> None:
+    """Neither rate is taken by itself when the shifts are not stated."""
+    event = HolidayWorkEvent(
+        date(2026, 6, 7), hours=_HOURS, kind=HolidayWorkKind.SUNDAY
+    )
+    with pytest.raises(InvalidInputError, match="turnista is not stated"):
+        _paid("ceramica", event)
+
+
+def _gross(subsector: str | None, category: WorkerCategory, month: int) -> Decimal:
+    return run(
+        "regular",
+        month,
+        ccnl="tessile-moda-artigianato-confartigianato",
+        employment={
+            "level_code": "D" if subsector == "ceramica" else "3",
+            "category": category,
+            "roles": frozenset(),
+        },
+        employer={
+            "subsector": subsector,
+            "contractual_funds": frozenset({"ebna", "sanarti"}),
+        },
+    ).period_gross
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+@pytest.mark.parametrize(
+    ("subsector", "month"),
     [
-        ("chimica", "76.28", "63.44"),  # 1,649.46 x 8 / 173, and / 26
-        ("vetro", "76.28", "63.44"),
-        ("ceramica", "74.99", "62.37"),  # 1,621.73
+        ("chimica", "1649.46"),
+        ("vetro", "1649.46"),
+        ("concia", "1649.46"),
+        ("ceramica", "1621.73"),
     ],
 )
 def test_the_liberation_day_on_a_saturday(
-    subsector: str, operaio: str, impiegato: str
+    subsector: str, month: str, category: WorkerCategory
 ) -> None:
-    """25 April 2026, a declared reading: the chimica and the ceramica have it too.
+    """25 April 2026: the month alone outside the Area Tessile/Moda.
 
-    Arts. 111 and 115 (pp. 126-128, 131) are of the "Area Tessile/Moda"; art. 49
-    (pp. 81-82) says nothing of a Saturday for the others.
+    Arts. 111 and 115 (pp. 126-128, 131) stand under the headings of the "Area
+    Tessile/Moda"; art. 49 (pp. 81-82) says nothing of a Saturday for the others.
     """
-    paid = {
-        category: run(
-            "regular",
-            4,
-            ccnl="tessile-moda-artigianato-confartigianato",
-            employment={
-                "level_code": "D" if subsector == "ceramica" else "3",
-                "category": category,
-                "roles": frozenset(),
-            },
-            employer={
-                "subsector": subsector,
-                "contractual_funds": frozenset({"ebna", "sanarti"}),
-            },
-        ).period_gross
-        for category in (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO)
-    }
-    month = Decimal("1621.73" if subsector == "ceramica" else "1649.46")
-    assert paid == {
-        WorkerCategory.OPERAIO: month + Decimal(operaio),
-        WorkerCategory.IMPIEGATO: month + Decimal(impiegato),
-    }
+    assert _gross(subsector, category, 4) == Decimal(month)
+
+
+@pytest.mark.parametrize(
+    ("category", "day"),
+    [
+        (WorkerCategory.OPERAIO, "71.72"),  # 1,551.03 x 8 / 173
+        (WorkerCategory.IMPIEGATO, "59.66"),  # 1,551.03 / 26
+    ],
+)
+def test_the_textile_area_keeps_the_saturday(
+    category: WorkerCategory, day: str
+) -> None:
+    """25 April 2026, arts. 111 and 115: "con la domenica o con il sabato"."""
+    assert _gross(None, category, 4) == Decimal("1551.03") + Decimal(day)
+
+
+@pytest.mark.parametrize(
+    ("subsector", "month", "days"),
+    [
+        ("chimica", "1716.46", "158.75"),  # 1,716.46 x 16 / 173
+        ("ceramica", "1680.80", "155.45"),  # 1,680.80 x 16 / 173
+    ],
+)
+def test_a_sunday_holiday_is_still_paid_in_every_sector(
+    subsector: str, month: str, days: str
+) -> None:
+    """November 2026: All Saints on a Sunday, 4 November on the same one.
+
+    Art. 49 (p. 83) pays 4 November "come festività coincidente con la domenica".
+    """
+    paid = _gross(subsector, WorkerCategory.OPERAIO, 11)
+    assert paid == Decimal(month) + Decimal(days)

@@ -51,7 +51,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.balance.models import PeriodState
     from italian_payroll_engine.run.models import PayrollRunId
 
-__all__ = ["FACT", "opening_gap", "opening_state_issue"]
+__all__ = ["FACT", "carries_nothing", "opening_gap", "opening_state_issue"]
 
 #: Public fact the issue names.
 FACT = "opening_state"
@@ -115,7 +115,7 @@ def opening_gap(
     missing = [month for month in range(first, run_id.month) if month not in closed]
     if missing:
         return f"the regular runs of {year} in months {missing} are not closed in it"
-    if earlier and _carries_nothing(opening):
+    if earlier and carries_nothing(opening):
         start = "is not stated" if started_on is None else f"is {started_on}"
         return (
             f"the start of the employment {start}, before {year}, and it "
@@ -172,7 +172,7 @@ def _order(run_id: PayrollRunId) -> tuple[int, int, int, int]:
     return run_id.order_key
 
 
-def _carries_nothing(opening: PeriodState) -> bool:
+def carries_nothing(opening: PeriodState) -> bool:
     """Check for prior runs or cash history, ignoring a standalone debt.
 
     Returns:

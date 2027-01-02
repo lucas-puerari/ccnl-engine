@@ -84,6 +84,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "thirteenth_presence_average": "PeriodFacts.thirteenth_presence_average",
     "thirteenth_shift_months": "PeriodFacts.thirteenth_shift_months",
     "fourteenth_shift_months": "PeriodFacts.fourteenth_shift_months",
+    "ferie_shift_share": "PeriodFacts.ferie_shift_share",
     "piecework_hourly_average": "PeriodFacts.piecework_hourly_average",
     "unjustified_absence": "DisciplinaryFineEvent.unjustified_absence",
     "absence_days": "DisciplinaryFineEvent.absence_days",
@@ -161,6 +162,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "agricultural_days": "SicknessEpisode.agricultural_days",
     "hospital_stays": "SicknessEpisode.hospital_stays",
     "has_dependants": "SicknessEpisode.has_dependants",
+    "dependants": "SicknessEpisode.dependants",
     "convalescence": "SicknessEpisode.convalescence",
     "serious_illness": "SicknessEpisode.serious_illness",
     "intensive_support_disability_illness": (
@@ -191,6 +193,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "tfr_treasury_fund": "Employment.tfr_treasury_fund",
     "pay_above_ccnl": "PriorYearTaxFacts.pay_above_ccnl",
     "unpaid_absence_days": "PriorYearTaxFacts.unpaid_absence_days",
+    "unprotected_absence_months": "PriorYearTaxFacts.unprotected_absence_months",
     "extra_deduction": "PensionFundEnrolment.extra_deduction",
     "in_periodic_shift": "OvertimeEvent.in_periodic_shift",
     "third_shift_week": "OvertimeEvent.third_shift_week",

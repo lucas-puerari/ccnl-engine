@@ -143,3 +143,14 @@ def test_a_maternity_share_counts_without_the_parental_days() -> None:
         "thirteenth": Decimal("2.2"),
         "fourteenth": Decimal("1.2"),
     }
+
+
+def test_a_compulsory_leave_may_give_a_share_of_the_thirteenth_alone() -> None:
+    """Farmacie arts. 62 and 63: March at a fifth in the 13th, at none in the 14th."""
+    ccnl = load_ccnl("farmacie-private-h121")
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31))
+
+    assert _ratei((leave,), date(2026, 3, 31), ccnl) == {
+        "thirteenth": Decimal("2.2"),
+        "fourteenth": Decimal(2),
+    }

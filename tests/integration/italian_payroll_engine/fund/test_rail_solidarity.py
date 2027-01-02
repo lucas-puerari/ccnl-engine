@@ -55,14 +55,14 @@ def _fund(result: PeriodResult) -> dict[str, ContributionComponent]:
 
 
 def test_covered_permanent_month() -> None:
-    """On EUR 1994 INPS pay: before EUR 0; after EUR 2.66 employer, EUR 1.33 worker."""
+    """On EUR 2049 INPS pay (1993.51 + 55.00): EUR 2.73 employer, EUR 1.37 worker."""
     result = _run(True)
     parts = _fund(result)
     base = parts["solidarity_fund_employer"].base
-    assert base == Decimal("1994.00")
+    assert base == Decimal("2049.00")
     assert parts["solidarity_fund_employee"].base == base
-    assert parts["solidarity_fund_employer"].amount == Decimal("2.66")
-    assert parts["solidarity_fund_employee"].amount == Decimal("1.33")
+    assert parts["solidarity_fund_employer"].amount == Decimal("2.73")
+    assert parts["solidarity_fund_employee"].amount == Decimal("1.37")
     assert parts["solidarity_fund_employer"].amount == (
         base * Decimal(2) / Decimal(1500)
     ).quantize(Decimal("0.01"))

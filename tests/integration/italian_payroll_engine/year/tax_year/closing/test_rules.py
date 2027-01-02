@@ -281,7 +281,7 @@ class TestYearRequestOpeningState:
 class TestCurrentYearRecovery:
     """A recovery of the current tax year still runs through the conguaglio."""
 
-    def test_last_installment_in_december_carries_nothing(self) -> None:
+    def test_last_installment_in_decembercarries_nothing(self) -> None:
         """A plan that ends in December leaves no obligation for 2027."""
         opening = PeriodState(
             cash=TaxCashState(

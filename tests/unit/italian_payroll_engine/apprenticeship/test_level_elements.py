@@ -56,7 +56,7 @@ _SEPTEMBER = date(2026, 9, 1)
 
 
 def test_the_midpoint_pays_a_flat_element_whole() -> None:
-    """Federlegno AE4, month 30: (AE3 + AE4) / 2 = 2209.26, + 40.00 whole."""
+    """Federlegno AE4, month 30: (AE3 + AE4) / 2 = 2234.26, + 40.00 whole."""
     flat = SecondLevelElement(
         "premio", Decimal(40), SecondLevelAgreement.COMPANY, _HIRED
     )
@@ -72,12 +72,15 @@ def test_the_midpoint_pays_a_flat_element_whole() -> None:
         as_of=_SEPTEMBER,
     )
     assert pay_level == "AE3"
-    assert chain.base + chain.allowances_total == Decimal("2249.26")
+    assert chain.base + chain.allowances_total == Decimal("2274.26")
     assert {a.code: v for a, v in chain.allowances}["premio"] == Decimal(40)
 
 
 def test_the_midpoint_averages_an_individual_element_whole() -> None:
-    """The worker's own 60.00 on both levels: paid whole, 2209.26 + 60.00."""
+    """The worker's own 60.00 on both levels: paid whole, 2209.26 + 60.00.
+
+    It absorbs the guarantee element of 25.00 (2020 art. 39.2).
+    """
     ccnl = with_individual_elements(
         load_ccnl("legno-arredamento-federlegno"),
         "AE4",

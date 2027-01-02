@@ -6,6 +6,12 @@
       "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437",
       "version": "CCNL 23 luglio 2024 (2024-2027)",
       "signed_on": "2024-07-23"
+    },
+    {
+      "url": "https://www.slp-cisl.it/wp-content/allegati/Verbale%20di%20Accordo%203%20dicembre%202024_Indennit%C3%A0%20di%20Relazione.pdf",
+      "sha256": "8dc912f483d8c6380f83251f1333748d46fee070ebd24d7a14e0385166040559",
+      "version": "Agreement on the indennità di relazione of art. 77, 3 December 2024",
+      "signed_on": "2024-12-03"
     }
   ],
   "institutes": [
@@ -1723,6 +1729,17 @@
       "quote": "raggiungimento del 100% della retribuzione giornaliera normalmente spettante",
       "requirement_ids": [
         "workplace_injury_inail_top_up"
+      ]
+    },
+    {
+      "id": "fixed_allowances",
+      "variant": "relation",
+      "clause": "Art. 77",
+      "text": 1,
+      "page": 1,
+      "quote": "una indennità giornaliera lorda pari a 5,50 € per il personale OFE, a 6,00 € per il personale SCF e SCB",
+      "requirement_ids": [
+        "fixed_allowances_relation"
       ]
     }
   ],

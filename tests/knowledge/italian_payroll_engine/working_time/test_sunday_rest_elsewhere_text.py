@@ -29,7 +29,9 @@ Overtime, that Sunday not being a festive day:
   C: 2,381.95 / 173 = 13.768497: 162.47, 206.53; 190.01, 217.54;
 - legno art. 27 (PDF p. 18): "Non si considera festivo il lavoro prestato nei
   giorni di domenica dai lavoratori che godono del riposo compensativo": 30%,
-  at night 50%.  AC2: 2,515.96 / 174 = 14.459540: 187.97, 216.89.
+  at night 50%, on minimum and contingenza, the hour on the whole pay (2010
+  art. 112, PDF p. 137).  AC2: 2,526.29 / 174 = 14.518908 and 2,515.96 / 174 =
+  14.459540: 188.57, 217.49.
 
 Ordinary hours, the premium alone on the monthly pay: Confapi, Confimi 10%
 (row d), 10.43 and 11.98; pelli 45%, 41.62; lapidei 12%, 12.28 and 12.64;
@@ -105,7 +107,7 @@ def _paid(result: PeriodResult) -> Decimal:
             ("lapidei-industria", "197.49", "197.49", "197.49"),
             ("materiali-costruzione-lapidei-confapi", "166.24", "191.82", "191.82"),
             ("vetro-meccanizzato-assovetro", "162.47", "206.53", "217.54"),
-            ("legno-arredamento-federlegno", "187.97", "216.89", "216.89"),
+            ("legno-arredamento-federlegno", "188.57", "217.49", "217.49"),
         )
     ],
 )

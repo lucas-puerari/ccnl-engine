@@ -11,11 +11,13 @@
         "section": "Art. 33"
       },
       "discriminant": "unjustified_absence",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A derived rule cannot auto-post the full day at 1/26 of actual monthly pay (EUR 57.77 at level 4 in March 2026). Do not equate any disciplinary fine with the wage deduction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_two_days_of_unjustified_absence[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "State the whole days as an AbsenceEvent with reason unjustified_absence; the fine is a DisciplinaryFineEvent. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "annual_leave_all_levels",
@@ -28,9 +30,32 @@
       "discriminant": "all_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.leave_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Artt. 26, 28-29."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_ferie_have_the_pay_of_work[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[hired-before-november-2021-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[over-40-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-after-3-years-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "annual_leave_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "recall_expenses",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 30 (PDF p. 17)"
+      },
+      "discriminant": "recall_expenses",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_a_recall_from_the_ferie_refunds_the_journey[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "State the documented cost as TravelAllowanceEvent.mileage_reimbursement. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_level_1",
@@ -59,11 +84,13 @@
         "section": "Tabella B, 2°"
       },
       "discriminant": "rural_level_2",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 2°."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-2]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_level_3",
@@ -74,11 +101,13 @@
         "section": "Tabella B, 3°"
       },
       "discriminant": "rural_level_3",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 3°."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-3]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_level_4",
@@ -89,11 +118,13 @@
         "section": "Tabella B, 4°"
       },
       "discriminant": "rural_level_4",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 4°."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-4]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_level_5",
@@ -104,11 +135,13 @@
         "section": "Tabella B, 5°"
       },
       "discriminant": "rural_level_5",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, 5°."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-5]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_level_6",
@@ -155,11 +188,13 @@
         "section": "Tabella B, Area Q2"
       },
       "discriminant": "rural_q2",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, Area Q2."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q2]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "base_salary_rural_q3",
@@ -170,11 +205,13 @@
         "section": "Tabella B, Area Q3"
       },
       "discriminant": "rural_q3",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.base_salary contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella B, Area Q3."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q3]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "bereavement_leave_four_days",
@@ -185,11 +222,13 @@
         "section": "Art. 35"
       },
       "discriminant": "four_days",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for bereavement_leave_four_days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[bereavement_leave-5-32-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The caller checks the four working days: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "bilateral_funds_employer_employee",
@@ -200,11 +239,14 @@
         "section": "Art. 97"
       },
       "discriminant": "employer_employee",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.employer_funds",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement bilateral_funds/employer_employee with facts, calculation and collected scenario; text: Art. 97."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_employer_that_names_no_fund_pays_none[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_ebifarm_takes_half_from_each_side[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "bilateral_funds_noncompliant_employer",
@@ -212,14 +254,66 @@
       "variant": "noncompliant_employer",
       "source": {
         "document_id": "uiltucs-ccnl-farmacie-private-2021",
-        "section": "Art. 97"
+        "section": "Art. 97 (PDF p. 33)"
       },
       "discriminant": "noncompliant_employer",
-      "rule": "no payable bundle rule",
-      "calculation": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.health_funds[0].alternative",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_ebifarm_is_owed_to_the_worker[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_elements_are_pay[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "commissions_indemnity_average",
+      "institute": "commissions",
+      "variant": "indemnity_average",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 62 c. 3 (PDF p. 25)"
+      },
+      "discriminant": "indemnity_average",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:commissions",
+      "calculation": "commissions",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bilateral_funds/noncompliant_employer with facts, calculation and collected scenario; text: Art. 97."
+      "remediation": "Needs engine code. Art. 61 (p. 25): the average of the commissions of the last year is in the notice indemnity, EUR 210 for an average of 120.00 a month at level 4 with three increments (3,016.93 due, 2,806.93 paid). The 13th and the 14th have it already."
+    },
+    {
+      "id": "disciplinary_deduction_lateness",
+      "institute": "disciplinary_deduction",
+      "variant": "lateness",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 84 (PDF p. 30)"
+      },
+      "discriminant": "lateness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_an_hour_late_costs_its_pay_and_an_equal_fine[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The engine takes off the pay of the delay; the caller states the equal fine as a DisciplinaryFineEvent. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "disciplinary_deduction_sanctions",
+      "institute": "disciplinary_deduction",
+      "variant": "sanctions",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 86 n. 3 (PDF p. 30)"
+      },
+      "discriminant": "sanctions",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.fine_caps",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_fine_has_four_hours_at_most[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fixed_allowances_contingency_edr",
@@ -230,11 +324,22 @@
         "section": "Art. 54; Tabella B"
       },
       "discriminant": "contingency_edr",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.fixed_allowances contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 54; Tabella B."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q3]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_fourteenth_is_a_month_of_june[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fixed_allowances_quadro_isq",
@@ -245,11 +350,15 @@
         "section": "Tabella C"
       },
       "discriminant": "quadro_isq",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
       "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels.*.fixed_allowances contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Tabella C."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_month_is_the_total_of_the_table[farmacie-rurali-sussidiate-h121-Q3]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fixed_allowances_regional_indemnities",
@@ -260,11 +369,11 @@
         "section": "Art. 100 lett. b"
       },
       "discriminant": "regional_indemnities",
-      "rule": "no payable bundle rule",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:fixed_allowances",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for fixed_allowances_regional_indemnities."
+      "remediation": "Needs a source. Art. 100 b (p. 34) leaves the allowances for gowns, stock and call-out to regional agreements; the national text states no amount and no regional agreement in force was found. A known amount is an IndividualElement."
     },
     {
       "id": "fixed_allowances_temporary_director",
@@ -275,11 +384,13 @@
         "section": "Art. 3"
       },
       "discriminant": "temporary_director",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.higher_duties",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/temporary_director with facts, calculation and collected scenario; text: Art. 3."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_a_pharmacist_stands_in_for_the_director[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fourteenth_month_all_levels",
@@ -292,9 +403,11 @@
       "discriminant": "all_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.additional_months contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 63."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_fourteenth_is_a_month_of_june[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "fourteenth_month_already_extra_month",
@@ -305,11 +418,47 @@
         "section": "Art. 63"
       },
       "discriminant": "already_extra_month",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.fourteenth_prior_extra_offset",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/already_extra_month with facts, calculation and collected scenario; text: Art. 63."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_an_older_extra_month_is_taken_off_the_fourteenth[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "fourteenth_month_commission",
+      "institute": "fourteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 62 c. 3 (PDF p. 25)"
+      },
+      "discriminant": "commission",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.commission_levels",
+      "calculation": "fourteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_commissions_are_in_the_fourteenth[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "fourteenth_month_maternity",
+      "institute": "fourteenth_month",
+      "variant": "maternity",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 63 last c. (PDF p. 26)"
+      },
+      "discriminant": "maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.insured_absence.maternity.unaccrued_extra_months",
+      "calculation": "fourteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_months_of_maternity_give_no_fourteenth[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "health_fund_indefinite_employer",
@@ -320,11 +469,13 @@
         "section": "Art. 49"
       },
       "discriminant": "indefinite_employer",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.health_funds",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/indefinite_employer with facts, calculation and collected scenario; text: Art. 49."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_health_fund_costs_the_employer_thirteen_euro[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "health_fund_noncompliant_employer",
@@ -332,14 +483,20 @@
       "variant": "noncompliant_employer",
       "source": {
         "document_id": "uiltucs-ccnl-farmacie-private-2021",
-        "section": "Art. 49"
+        "section": "Art. 49 (PDF p. 22)"
       },
       "discriminant": "noncompliant_employer",
-      "rule": "no payable bundle rule",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/noncompliant_employer with facts, calculation and collected scenario; text: Art. 49."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.health_funds[1].alternative",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[fourteenth-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[regular-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_an_unpaid_health_fund_is_owed_to_the_worker[thirteenth-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_element_of_the_health_fund_is_for_who_has_the_fund[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/fund/test_pharmacy_funds_text.py::test_the_elements_are_pay[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "marriage_leave_all_levels",
@@ -350,11 +507,30 @@
         "section": "Art. 34"
       },
       "discriminant": "all_levels",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement marriage_leave/all_levels with facts, calculation and collected scenario; text: Art. 34."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[marriage_leave-16-88-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "maternity_inps_advance",
+      "institute": "maternity",
+      "variant": "inps_advance",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 50 (PDF p. 22)"
+      },
+      "discriminant": "inps_advance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_the_maternity_indemnity_is_advanced[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_closed_after_eight",
@@ -367,9 +543,11 @@
       "discriminant": "closed_after_eight",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. b."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_night_service_by_the_doors[farmacie-rurali-sussidiate-h121-closed-beyond]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_closed_first_eight",
@@ -382,9 +560,11 @@
       "discriminant": "closed_first_eight",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. b."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_night_service_by_the_doors[farmacie-rurali-sussidiate-h121-closed]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_holiday_service",
@@ -397,9 +577,28 @@
       "discriminant": "holiday_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_six_hours_of_night_service_on_a_holiday[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "night_work_mixed",
+      "institute": "night_work",
+      "variant": "mixed",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 19 c (PDF p. 14)"
+      },
+      "discriminant": "mixed",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_night_service_by_the_doors[farmacie-rurali-sussidiate-h121-mixed]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_open_after_eight",
@@ -412,9 +611,11 @@
       "discriminant": "open_after_eight",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. a."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_night_service_by_the_doors[farmacie-rurali-sussidiate-h121-open-beyond]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "night_work_open_first_eight",
@@ -427,9 +628,26 @@
       "discriminant": "open_first_eight",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_night_service_by_the_doors[farmacie-rurali-sussidiate-h121-open]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "on_call_call_fee",
+      "institute": "on_call",
+      "variant": "call_fee",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 20 c. 1 (PDF p. 15)"
+      },
+      "discriminant": "call_fee",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:on_call",
+      "calculation": "on_call",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Bundle work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 19 lett. a."
+      "remediation": "Needs engine code. Art. 20 c. 1 (p. 15): each call is worth, over the 10% of the month, a fixed fee \"pari all'importo stabilito dalla Tariffa Nazionale\" (D.M. Salute 22 September 2017, art. 9): EUR 7.50, 10.00 in a rural subsidised pharmacy. The engine has no fee beside the shares of the pay. Until then state a BonusEvent."
     },
     {
       "id": "on_call_night_monthly_and_call",
@@ -437,14 +655,17 @@
       "variant": "night_monthly_and_call",
       "source": {
         "document_id": "uiltucs-ccnl-farmacie-private-2021",
-        "section": "Art. 20"
+        "section": "Art. 20 c. 1 (PDF p. 15)"
       },
       "discriminant": "night_monthly_and_call",
-      "rule": "no payable bundle rule",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement on_call/night_monthly_and_call with facts, calculation and collected scenario; text: Art. 20."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.standby_rules.hour_shares.month",
+      "calculation": "on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_month_on_call_counts_the_personal_pay[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_whole_month_on_call[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "on_call_sunday_partial_month",
@@ -455,11 +676,14 @@
         "section": "Art. 20"
       },
       "discriminant": "sunday_partial_month",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.standby_rules",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement on_call/sunday_partial_month with facts, calculation and collected scenario; text: Art. 20."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_eight_hours_on_call_on_a_sunday[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_twelve_hours_on_call_at_night[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "overtime_holiday_30",
@@ -542,9 +766,14 @@
       "discriminant": "ex_holidays_32",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.leave_rules.permits contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 24."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[hired-before-november-2021-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[over-40-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-after-3-years-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "paid_leave_permits_parental_leave",
@@ -574,9 +803,14 @@
       "discriminant": "rol_40_post_2021_small_employer",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.leave_rules.permits contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 24."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[hired-before-november-2021-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[over-40-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-after-3-years-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_forty_hours_of_a_small_pharmacy[small-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "paid_leave_unpaid_absence",
@@ -604,11 +838,30 @@
         "section": "Art. 24"
       },
       "discriminant": "unused_paid_or_carried",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.termination.permits_hourly",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permit_deadline",
       "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle's termination.permits_hourly is read by leave/settlement/services.py, but Art. 24's annual expiry/payment or carryover lacks work_rules.leave_rules.permit_deadline; model that deadline and collect an exact rural unused-permits payment/carryover test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_permits_of_the_year_are_paid_in_december[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "paid_permits_service_elsewhere",
+      "institute": "paid_permits",
+      "variant": "service_elsewhere",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 24 (PDF p. 16)"
+      },
+      "discriminant": "service_elsewhere",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.leave_rules.permits[*].ramp.sector_seniority",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_service_in_other_pharmacies_counts_for_the_permits[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "part_time_elastic_10_first_four_months",
@@ -619,11 +872,14 @@
         "section": "Art. 15 c. 8"
       },
       "discriminant": "elastic_10_first_four_months",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_10_first_four_months with facts, calculation and collected scenario; text: Art. 15 c. 8."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_ten_hours_added_by_an_elastic_clause[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_ten_hours_moved_by_an_elastic_clause[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The caller checks the four months after each change, past which the 10% is not due: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "part_time_proportional_pay",
@@ -634,11 +890,13 @@
         "section": "Art. 14"
       },
       "discriminant": "proportional_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels.*.base_salary; levels.*.fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.hourly_divisor",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "compensation/element/services.py scales the rural bundle pay by weekly_hours/full_time_weekly_hours; collect an exact rural Art. 14 part-time proportional monthly-pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_half_the_hours_give_half_the_pay[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "part_time_supplemental_25",
@@ -649,11 +907,13 @@
         "section": "Art. 15 c. 4"
       },
       "discriminant": "supplemental_25",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/supplemental_25 with facts, calculation and collected scenario; text: Art. 15 c. 4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_ten_supplementary_hours[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "part_time_supplemental_holiday_night",
@@ -664,11 +924,11 @@
         "section": "Art. 15 c. 5"
       },
       "discriminant": "supplemental_holiday_night",
-      "rule": "no payable bundle rule",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:part_time",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement part_time/supplemental_holiday_night with facts, calculation and collected scenario; text: Art. 15 c. 5."
+      "remediation": "Needs engine code. Art. 15 c. 5 (p. 12): supplementary hours on a holiday or a Sunday are paid with 30% in place of 25%, EUR 115.93 for ten hours at level 4. OvertimeKind has no supplementary hour on a holiday."
     },
     {
       "id": "part_time_supplemental_over_limit_30",
@@ -679,11 +939,43 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "supplemental_over_limit_30",
-      "rule": "no payable bundle rule",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:part_time",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement part_time/supplemental_over_limit_30 with facts, calculation and collected scenario; text: Art. 15 c. 3."
+      "remediation": "Needs engine code. Art. 15 c. 3 (p. 12): the hours past the limit of supplementary work have 30% and an equal rest, EUR 26.75 and ten hours of rest for ten hours at level 4. OvertimeKind has no such hour."
+    },
+    {
+      "id": "pay_basis_nonabsorption",
+      "institute": "pay_basis",
+      "variant": "nonabsorption",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 59 (PDF p. 24)"
+      },
+      "discriminant": "nonabsorption",
+      "rule": "Art. 59 p. 24: «In caso di aumenti di tabelle gli aumenti di merito concessi dalle aziende, nonché gli aumenti derivanti da scatti di anzianità, non possono essere assorbiti.»; a ban on the employer; a merit increase is an IndividualElement, which the engine adds to the new tables whole.",
+      "calculation": "pay_basis",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 59 (PDF p. 24): a ban on the employer; a merit increase is an IndividualElement, which the engine adds to the new tables whole."
+    },
+    {
+      "id": "pay_basis_normal_actual",
+      "institute": "pay_basis",
+      "variant": "normal_actual",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 55 (PDF p. 24)"
+      },
+      "discriminant": "normal_actual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters",
+      "calculation": "pay_basis",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_a_merit_pay_is_in_the_hour_and_not_in_the_premium[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "pay_divisor_hourly_173_daily_26",
@@ -694,11 +986,14 @@
         "section": "Art. 57"
       },
       "discriminant": "hourly_173_daily_26",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.hourly_divisor; work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.hourly_divisor",
       "calculation": "pay_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.hourly_divisor; work_rules.absence_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 57."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_two_holidays_of_november_fall_on_the_same_sunday[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_hour_past_the_fortieth_is_overtime[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "pension_contributions_fonte_after_six_months",
@@ -728,9 +1023,19 @@
       "discriminant": "biennial_fifteen",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.seniority_increments contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 53; Tabella D."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[1-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[2-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[3-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[4-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[5-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[6-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[Q1-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[Q2-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifteen_increments_at_most[Q3-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "seniority_historic_scatti_nonrecalculation",
@@ -741,11 +1046,62 @@
         "section": "Art. 53"
       },
       "discriminant": "historic_scatti_nonrecalculation",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.seniority_increments",
       "calculation": "",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_the_increments_of_before_1996_keep_their_amount[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "State the steps of before 1 February 1996 with EarnedIncrements; without them the engine reprices them by Tabella D. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 11 f (PDF p. 11)"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_an_apprentice_has_the_same_treatment[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "sickness_apprentice_extension",
+      "institute": "sickness",
+      "variant": "apprentice_extension",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato II J (PDF p. 39)"
+      },
+      "discriminant": "apprentice_extension",
+      "rule": "Allegato II J p. 39: «comportano la proroga dei termini di scadenza del contratto di apprendistato»; an absence of more than 30 days moves the end of the apprenticeship, a date the caller states; the pay of the months does not change.",
+      "calculation": "sickness",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement seniority/historic_scatti_nonrecalculation with facts, calculation and collected scenario; text: Art. 53."
+      "remediation": "Allegato II J (PDF p. 39): an absence of more than 30 days moves the end of the apprenticeship, a date the caller states; the pay of the months does not change."
+    },
+    {
+      "id": "sickness_extended_comporto",
+      "institute": "sickness",
+      "variant": "extended_comporto",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 45 (PDF p. 21)"
+      },
+      "discriminant": "extended_comporto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_the_leave_after_the_180_days_is_unpaid[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sickness_ordinary_100_80_100",
@@ -758,9 +1114,14 @@
       "discriminant": "ordinary_100_80_100",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 44."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_four_weeks_of_sickness[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_inps_refuses_the_indemnity[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_the_hundred_and_eighty_days_roll_over_the_new_year[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_the_probation_leaves_the_indemnity_of_inps_alone[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -771,11 +1132,28 @@
         "section": "Art. 15 c. 10"
       },
       "discriminant": "part_time_vertical_comporto",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
       "calculation": "",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_a_vertical_part_time_has_its_days_in_proportion[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The engine takes the share of the hours, not of the days worked that art. 15 c. 10 names: equal for whole days (3 of 8 hours: 108 days), short for shorter ones (3 of 6 hours: 81 days in place of 108, about EUR 211 of top-up at level 4). The share of the days needs engine code. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "sickness_tuberculosis",
+      "institute": "sickness",
+      "variant": "tuberculosis",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 46 (PDF p. 21)"
+      },
+      "discriminant": "tuberculosis",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:sickness",
+      "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/part_time_vertical_comporto with facts, calculation and collected scenario; text: Art. 15 c. 10."
+      "remediation": "Needs engine code. Art. 46 (p. 21): the post is kept for 18 months and the seniority counts up to 180 days of the absence. The engine has no tuberculosis event; very rare, no amount is paid by the employer in the absence."
     },
     {
       "id": "study_leave_exam_preparation",
@@ -786,11 +1164,13 @@
         "section": "Art. 36"
       },
       "discriminant": "exam_preparation",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.study_permits",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for study_leave_exam_preparation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_forty_hours_a_year_to_prepare_the_exams[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sunday_holiday_holiday_on_sunday_extra_day",
@@ -801,11 +1181,14 @@
         "section": "Art. 23"
       },
       "discriminant": "holiday_on_sunday_extra_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 23."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_fourth_of_october_is_not_in_the_list[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_two_holidays_of_november_fall_on_the_same_sunday[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sunday_holiday_paid_public_holidays",
@@ -816,11 +1199,14 @@
         "section": "Art. 23"
       },
       "discriminant": "paid_public_holidays",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays.holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific rural-bundle payroll test for sunday_holiday_paid_public_holidays and confirm complete clause values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_fourth_of_october_is_not_in_the_list[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_two_holidays_of_november_fall_on_the_same_sunday[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sunday_holiday_rest_day_13",
@@ -831,11 +1217,49 @@
         "section": "Art. 22"
       },
       "discriminant": "rest_day_13",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sunday_holidays; work_rules.time_supplements.supplement_bands contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 22."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_turn_on_a_sunday_has_eight_hours_at_most[rest_day-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_a_turn_on_a_sunday_has_eight_hours_at_most[sunday-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "sunday_holiday_suspension",
+      "institute": "sunday_holiday",
+      "variant": "suspension",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 23 (PDF p. 16)"
+      },
+      "discriminant": "suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_a_holiday_in_a_suspension_is_not_paid[disciplinary_suspension-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_a_holiday_in_a_suspension_is_not_paid[unjustified_absence-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "State the suspension as an AbsenceEvent in the month of the holiday. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "supplementary_work_night_service",
+      "institute": "supplementary_work",
+      "variant": "night_service",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 15 c. 5 (PDF p. 12)"
+      },
+      "discriminant": "night_service",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "supplementary_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_four_supplementary_hours_in_the_night_service[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "suspension_pay_employer_cause",
@@ -846,11 +1270,13 @@
         "section": "Art. 38"
       },
       "discriminant": "employer_cause",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for suspension_pay_employer_cause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[employer_suspension-6-40-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "termination_notice_apprentice_45",
@@ -861,11 +1287,30 @@
         "section": "Allegato II, parte generale E"
       },
       "discriminant": "apprentice_45",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/apprentice_45 with facts, calculation and collected scenario; text: Allegato II, parte generale E."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_a_pharmacist_is_not_kept_after_the_apprenticeship[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_notice_early_end",
+      "institute": "termination_notice",
+      "variant": "early_end",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 75 (PDF p. 28)"
+      },
+      "discriminant": "early_end",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_firm_ends_the_notice_of_a_resignation_early[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "termination_notice_indemnity_extra_months",
@@ -896,9 +1341,36 @@
       "discriminant": "levels_and_public_competition",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.notice contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 73."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[1-90-5738.40]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[2-60-3398.48]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[3-45-2421.45]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[4-45-2253.09]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[5-15-692.71]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[6-15-647.47]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[Q1-90-6835.83]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[Q2-90-6240.00]",
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_rural_days_of_a_resignation[Q3-90-6038.40]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 7 (PDF p. 10)"
+      },
+      "discriminant": "probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_pharmacy_end_text.py::test_a_dismissal_in_probation_owes_the_rest[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "termination_notice_public_competition_resignation",
@@ -909,11 +1381,45 @@
         "section": "Art. 73"
       },
       "discriminant": "public_competition_resignation",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
       "calculation": "",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_the_winner_of_a_competition_owes_thirty_days[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_notice_sickness_suspension",
+      "institute": "termination_notice",
+      "variant": "sickness_suspension",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 78 (PDF p. 28)"
+      },
+      "discriminant": "sickness_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_farmacie_private_notice_text.py::test_a_sickness_stops_the_notice[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_notice_war_seniority",
+      "institute": "termination_notice",
+      "variant": "war_seniority",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 52 (PDF p. 23)"
+      },
+      "discriminant": "war_seniority",
+      "rule": "Art. 52 p. 23: «verrà riconosciuta, agli effetti del preavviso o della relativa indennità sostitutiva, una maggiore anzianità convenzionale»; art. 73 gives the days of notice by level only, so a longer conventional seniority changes no amount; nobody at work in 2026 has it.",
+      "calculation": "termination_notice",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement specific termination_notice_public_competition_resignation calculation, selection facts and collected scenario."
+      "remediation": "Art. 52 (PDF p. 23): art. 73 gives the days of notice by level only, so a longer conventional seniority changes no amount; nobody at work in 2026 has it."
     },
     {
       "id": "termination_tfr_advance_priorities",
@@ -924,11 +1430,60 @@
         "section": "Allegato I, punti 1-4"
       },
       "discriminant": "advance_priorities",
-      "rule": "no payable bundle rule",
-      "calculation": "",
+      "rule": "Allegato I p. 36: «verrà osservato il seguente ordine di priorità»; the order between the requests of an advance, not an amount; an advance granted is a TfrAdvanceEvent.",
+      "calculation": "termination_tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato I (PDF p. 36): the order between the requests of an advance, not an amount; an advance granted is a TfrAdvanceEvent."
+    },
+    {
+      "id": "termination_tfr_advance_recovery",
+      "institute": "termination_tfr",
+      "variant": "advance_recovery",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato I point 8 (PDF p. 37)"
+      },
+      "discriminant": "advance_recovery",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:termination_tfr",
+      "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for termination_tfr_advance_priorities."
+      "remediation": "Needs engine code. Allegato I, point 8 (p. 37): an advance without the documents goes back with the official rate and 1.5 points, by at most a fifth of each pay. Very rare; the instalment can be stated as a deduction."
+    },
+    {
+      "id": "termination_tfr_death_bankruptcy",
+      "institute": "termination_tfr",
+      "variant": "death_bankruptcy",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 72 (PDF p. 27)"
+      },
+      "discriminant": "death_bankruptcy",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_pharmacy_end_text.py::test_the_heirs_have_the_notice_indemnity[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "A dismissal by the receiver (art. 71) has the same indemnity: state the cause dismissal. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 80 (PDF p. 29)"
+      },
+      "discriminant": "late_interest",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.late_tfr_interest",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_pharmacy_end_text.py::test_a_tfr_paid_late_has_the_legal_interest[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "termination_tfr_ordinary_basis_exclusions",
@@ -939,11 +1494,46 @@
         "section": "Art. 79"
       },
       "discriminant": "ordinary_basis_exclusions",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.supplement_tfr",
       "calculation": "",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_pharmacy_permits_text.py::test_the_leave_paid_at_the_end_is_out_of_the_tfr[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/termination/test_pharmacy_end_text.py::test_overtime_and_some_nights_are_out_of_the_tfr[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 79 (PDF p. 28)"
+      },
+      "discriminant": "pre_1982",
+      "rule": "Art. 79 p. 28: «Per i periodi di servizio prestato sino al 31 maggio 1982 il trattamento di fine rapporto è calcolato nella misura di una mensilità della retribuzione di fatto per ogni anno di servizio prestato»; periods to 31 May 1982 are in the TFR balance that the caller states; the engine computes the accruals of 2026 and after.",
+      "calculation": "termination_tfr",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement actual TFR accrual, valuation and Art. 79 included/excluded components; collect an exact rural test."
+      "remediation": "Art. 79 (PDF p. 28): periods to 31 May 1982 are in the TFR balance that the caller states; the engine computes the accruals of 2026 and after."
+    },
+    {
+      "id": "thirteenth_month_commission",
+      "institute": "thirteenth_month",
+      "variant": "commission",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 62 c. 3 (PDF p. 25)"
+      },
+      "discriminant": "commission",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.commission_levels",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_commissions_are_in_the_thirteenth[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "thirteenth_month_maternity_20_percent",
@@ -954,11 +1544,13 @@
         "section": "Art. 62 ultimo comma"
       },
       "discriminant": "maternity_20_percent",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.insured_absence.maternity",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific thirteenth_month_maternity_20_percent calculation, selection facts and collected scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_months_of_maternity_give_a_fifth_of_the_thirteenth[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "thirteenth_month_ordinary",
@@ -971,9 +1563,11 @@
       "discriminant": "ordinary_and_maternity",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.additional_months contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 62."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_pharmacy_extra_months_text.py::test_the_thirteenth_is_a_month_of_pay[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "thirteenth_month_unpaid_periods",
@@ -1001,11 +1595,13 @@
         "section": "Art. 94"
       },
       "discriminant": "authorized_withholding",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.union_dues",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for union_dues_authorized_withholding."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_the_dues_of_the_delegation_are_withheld[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "union_paid_leave_company_delegate",
@@ -1016,11 +1612,13 @@
         "section": "Art. 90"
       },
       "discriminant": "company_delegate",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for union_paid_leave_company_delegate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[union_leave-2-8-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The caller checks the limit of an hour and a half a year for each employee: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "union_paid_leave_provincial_national_delegate",
@@ -1031,11 +1629,79 @@
         "section": "Art. 93"
       },
       "discriminant": "provincial_national_delegate",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
       "calculation": "",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[union_leave-2-8-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "The caller checks the limit of 50 paid hours a year and states the eight further days as an unpaid absence: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "unpaid_leave_discretionary",
+      "institute": "unpaid_leave",
+      "variant": "discretionary",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 39 (PDF p. 19)"
+      },
+      "discriminant": "discretionary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_an_unpaid_leave_takes_the_month[personal_leave-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "unpaid_suspension_criminal_proceeding",
+      "institute": "unpaid_suspension",
+      "variant": "criminal_proceeding",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 88 (PDF p. 31)"
+      },
+      "discriminant": "criminal_proceeding",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules.reasons",
+      "calculation": "unpaid_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_an_unpaid_leave_takes_the_month[criminal_proceeding-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "vaccination_bonus_covid_per_dose_or_annual",
+      "institute": "vaccination_bonus",
+      "variant": "covid_per_dose_or_annual",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Allegato III (PDF p. 45)"
+      },
+      "discriminant": "covid_per_dose_or_annual",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules",
+      "calculation": "vaccination_bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifty_covid_vaccinations_are_paid_two_euro_each[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Whether the amount is still due in 2026 and 2027 is not verified: the clause is experimental and tied to the national vaccination plan. State the amount agreed (at least 2.00 a dose, or 200 a year) as a BonusEvent: the engine does not count the doses. Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 11 b (PDF p. 11)"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/farmacie-rurali-sussidiate-h121:worker_category",
+      "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement rule, selecting facts and exact scenario for union_paid_leave_provincial_national_delegate."
+      "remediation": "Needs a source. Art. 11 b (p. 11) allows apprentices for levels II and III, but the table of Allegato II C (p. 38) gives the levels of pay for the pharmacist and the fourth level only, which are computed. For levels 2 and 3 the engine refuses the run; by law the pay is at most two levels below."
     },
     {
       "id": "worker_category_apprentice_levels",
@@ -1048,9 +1714,51 @@
       "discriminant": "apprentice_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle apprenticeship contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Allegato II, Parte generale C."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_pharmacy_apprentices_text.py::test_the_apprentice_has_the_total_of_a_lower_level[farmacie-rurali-sussidiate-h121-first-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_pharmacy_apprentices_text.py::test_the_apprentice_has_the_total_of_a_lower_level[farmacie-rurali-sussidiate-h121-pharmacist]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_pharmacy_apprentices_text.py::test_the_apprentice_has_the_total_of_a_lower_level[farmacie-rurali-sussidiate-h121-second-year]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "worker_category_impiegati_levels",
+      "institute": "worker_category",
+      "variant": "impiegati_levels",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 58 (PDF p. 24)"
+      },
+      "discriminant": "impiegati_levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_a_pharmacy_has_no_operai[1-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_a_pharmacy_has_no_operai[6-farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_a_pharmacy_has_no_operai[Q3-farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "uiltucs-ccnl-farmacie-private-2021",
+        "section": "Art. 3, Area Q3 (PDF p. 8)"
+      },
+      "discriminant": "quadri",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#levels",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_q3_passage_text.py::test_the_pharmacist_passes_after_24_months[farmacie-rurali-sussidiate-h121-12-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_q3_passage_text.py::test_the_pharmacist_passes_after_24_months[farmacie-rurali-sussidiate-h121-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_q3_passage_text.py::test_the_pharmacist_passes_after_24_months[farmacie-rurali-sussidiate-h121-before]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "working_hours_standard_forty",
@@ -1061,11 +1769,13 @@
         "section": "Art. 16"
       },
       "discriminant": "standard_forty",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.time_supplements",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 40-hour standard and 46-hour flexible ceiling from Art. 16; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_the_hour_past_the_fortieth_is_overtime[farmacie-rurali-sussidiate-h121]"
+      ],
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "workplace_injury_inail_100",
@@ -1078,11 +1788,16 @@
       "discriminant": "inail_100",
       "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[13-173.31-40.52-27.01]"
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_injury_text.py::test_a_higher_indemnity_stays_with_the_worker[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_injury_text.py::test_four_weeks_of_injury_keep_the_normal_pay[farmacie-rurali-sussidiate-h121]",
+        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[10-50.06-0.00-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[12-150.20-0.00-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[13-150.20-40.52-9.56]",
+        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[9-0.00-0.00-0.00]"
       ],
-      "remediation": "Model separate 180-day injury retention, up to 120 more unpaid days on certified request, and accept actual insurer daily earnings and indemnity to test the greater-INAIL exception and reconcile the advance. At a EUR 67.53 target and EUR 80 actual indemnity, retain the full EUR 80 (EUR 12.47 above target)."
+      "remediation": "Recheck the linked tests against the cited clause when the text changes."
     }
   ]
 }

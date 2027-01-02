@@ -34,8 +34,11 @@ from italian_payroll_engine.absence.insured.parental.parent.rules import (
 )
 from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+    company_integration,
+    rule_for_child,
     sixth_month_days,
     sixth_month_integration,
+    stated_rule,
     top_up_integration,
 )
 from italian_payroll_engine.absence.insured.parental.unpaid.handlers import (
@@ -104,6 +107,29 @@ def _stated(terms: InsuredTerms, *found: object) -> bool:
     return terms.rules is not None and terms.rules.parental_none is not None
 
 
+def _covered_days(
+    event: ParentalLeaveEvent,
+    days: ParentalDays,
+    last: date,
+    rules: ParentalTopUp | None,
+    standard_rate: Decimal,
+) -> list[tuple[date, Decimal | None]]:
+    """Select the days of this event the clause covers, earlier months included.
+
+    Returns:
+        The days up to ``last`` and their INPS rate, whatever the caps.
+    """
+    if rules is None or event.prolonged or not rules.takes(event):
+        return []
+    if rules.requires_history and event.topped_up_days_before is None:
+        return []
+    return [
+        (day, rate)
+        for day, rate in days.rates.items()
+        if day <= last and rules.covers(day, rate, standard_rate)
+    ]
+
+
 def _top_up_days(
     event: ParentalLeaveEvent,
     days: ParentalDays,
@@ -116,21 +142,13 @@ def _top_up_days(
     Returns:
         Days within the run's span that remain under the cap.
     """
-    if rules is None or event.prolonged:
+    if rules is None:
         return []
-    if rules.requires_history and event.topped_up_days_before is None:
-        return []
-    if rules.only_standard_rate and event.single_parent:
-        return []
-    eligible = [
-        day
-        for day, rate in days.rates.items()
-        if day <= span[1] and rules.covers(day, rate, standard_rate)
-    ]
-    counted = enumerate(eligible, start=event.topped_up_days_before or 0)
+    covered = _covered_days(event, days, span[1], rules, standard_rate)
+    counted = enumerate(covered, start=event.topped_up_days_before or 0)
     return [
         day
-        for used, day in counted
+        for used, (day, _) in counted
         if day >= span[0]
         and ((limit := rules.max_days_on(day)) is None or used < limit)
     ]
@@ -180,7 +198,7 @@ def _handle_parental_leave(
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
     units, deduction = _deducted(terms.pay, span, in_span)
-    rules = top_up_of_parent(terms.rules, event.taken_by_father)
+    rules = rule_for_child(top_up_of_parent(terms.rules, event.taken_by_father), event)
     maternity = None if terms.rules is None else terms.rules.maternity
     sixth = (
         maternity if maternity is not None and maternity.parental_sixth_month else None
@@ -190,6 +208,14 @@ def _handle_parental_leave(
     missing_counter = rules is not None and rules.requires_history and not counted
     eligible = _top_up_days(event, days, span, rules, rates.indemnity_rate)
     integration = top_up_integration(eligible, days.rates, daily, rules, terms.pay)
+    company, company_pay = company_integration(
+        _covered_days(event, days, span[1], rules, rates.indemnity_rate),
+        event.topped_up_days_before,
+        span[0],
+        rules,
+        terms.pay,
+    )
+    integration += company_pay
     integration += sixth_month_integration(
         sixth_days,
         days.rates,
@@ -200,7 +226,7 @@ def _handle_parental_leave(
         base.rmgg,
     )
     holiday = parental_target(maternity)
-    has_rule = _stated(terms, rules, sixth, holiday)
+    has_rule = _stated(terms, stated_rule(rules, span[0]), sixth, holiday)
     holiday_days = covered_parental_holidays(
         holiday,
         *span,
@@ -232,6 +258,7 @@ def _handle_parental_leave(
                 "absence_integration_item",
                 Decimal(
                     len(eligible)
+                    + company
                     + len(sixth_days)
                     + parental_holiday_units(holiday_days, in_span, days.rates, holiday)
                 ),

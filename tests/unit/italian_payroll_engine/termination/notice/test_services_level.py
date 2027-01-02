@@ -8,8 +8,14 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import TerminationCause
-from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    Permanent,
+    WorkerCategory,
+)
 from italian_payroll_engine.termination.notice.services import (
     _notice_level,
     notice_table,
@@ -20,6 +26,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 _GOMMA = "gomma-plastica-federazione-gomma-plastica"
+_LEGNO = "legno-arredamento-federlegno"
 
 
 @pytest.mark.parametrize(
@@ -47,6 +54,47 @@ def test_only_a_resigning_apprentice_is_read_at_the_first_level(
     )
 
     assert _notice_level(cast("RunContext", ctx), notice_of(_GOMMA)) == level
+
+
+@pytest.mark.parametrize(
+    ("destination", "category", "months", "level"),
+    [
+        # Two levels below AS1 in the first year, one below in the second.
+        ("AS1", WorkerCategory.OPERAIO, 2, "AE2"),
+        ("AS1", WorkerCategory.OPERAIO, 18, "AE3"),
+        ("AS1", None, 18, "AE3"),
+        # AS3 has a notice of the operai alone: a clerk keeps that of AS4.
+        ("AS4", WorkerCategory.OPERAIO, 18, "AS3"),
+        ("AS4", WorkerCategory.IMPIEGATO, 18, "AS4"),
+    ],
+)
+def test_an_apprentice_has_the_notice_of_the_present_level(
+    destination: str, category: WorkerCategory | None, months: int, level: str
+) -> None:
+    """Legno 2016, PDF p. 32: the category "al momento della risoluzione"."""
+    ccnl = load_ccnl(_LEGNO)
+    ctx = SimpleNamespace(
+        request=SimpleNamespace(
+            contract_type=Apprentice(months), employment_period=None
+        ),
+        contract=SimpleNamespace(ccnl=ccnl, level=SimpleNamespace(code=destination)),
+        worker_category=category,
+    )
+    rules = notice_of(_LEGNO)
+    plain = rules.model_copy(update={"apprentice_current_level": False})
+
+    assert _notice_level(cast("RunContext", ctx), rules) == level
+    assert _notice_level(cast("RunContext", ctx), plain) == destination
+
+
+def test_the_present_level_is_read_for_an_apprentice_alone() -> None:
+    """A permanent worker has the notice of the level of the run."""
+    ctx = SimpleNamespace(
+        request=SimpleNamespace(contract_type=Permanent(), employment_period=None),
+        contract=SimpleNamespace(level=SimpleNamespace(code="AS1")),
+    )
+
+    assert _notice_level(cast("RunContext", ctx), notice_of(_LEGNO)) == "AS1"
 
 
 @pytest.mark.parametrize(

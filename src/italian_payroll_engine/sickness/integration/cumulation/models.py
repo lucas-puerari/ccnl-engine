@@ -21,6 +21,9 @@ from italian_payroll_engine.sickness.comporto.prolonged.models import ProlongedC
 from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
     CalendarFullPay,
 )
+from italian_payroll_engine.sickness.cumulation.dependants.models import (
+    DependantsRate,
+)
 from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
@@ -77,9 +80,14 @@ class SicknessCumulation(BaseModel):
             over the window.
         reduced_integration_rate: Rate of the days of the chain past the
             full-pay days of the band.
+        reduced_monthly_exclusion: Full-time monthly amount included in
+            conglobated pay but excluded from the reduced sickness target
+            for indefinite-term staff, not from ordinary pay or INPS.
+        dependants_rate: The higher reduced rate of a worker with several
+            dependants, if any.
         bands: Seniority bands, in increasing seniority; the first starts
             at ``0`` months.
-        short_absences: Reduction of repeated short absences, if any.
+        short_absences: Reduction of repeated short absences of the year, if any.
         hospital_stay: Hospital stays paid in full within the reduced days,
             if the CCNL says so.
         serious_illness: Treatment of a particularly serious illness, if
@@ -164,6 +172,12 @@ class SicknessCumulation(BaseModel):
             può sommarsi all'indennità INPS e pertanto opererà esclusivamente
             per i periodi [...] non coperti dall'intervento economico
             dell'INPS"); ``False`` tops the INPS share up to the rate.
+        continuous_extension_event_days: Days the illness in course at the end
+            of the comporto must pass for ``continuous_extension_days``,
+            whatever the earlier ones (Mobilità Area AF art. 31.6: "Qualora
+            l'ultimo evento morboso in atto al termine del periodo di comporto
+            risulti di durata superiore a 40 giorni"); ``None`` asks that the
+            illness reach the comporto alone, in a permanent contract.
         extra_months_within_comporto: Whether the extra months accrue only
             for the sick days within the comporto (Lavoro domestico art. 39
             c. 3: "nei limiti del periodo di conservazione del posto";
@@ -179,6 +193,8 @@ class SicknessCumulation(BaseModel):
     share_with_injury: bool = False
     reset_after_days: int | None = Field(default=None, ge=1)
     reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    dependants_rate: DependantsRate | None = None
+    reduced_monthly_exclusion: Decimal = Field(default=Decimal(0), ge=0)
     bands: tuple[SicknessSeniorityBand, ...] = Field(min_length=1)
     short_absences: ShortAbsenceReduction | None = None
     hospital_stay: HospitalStayRule | None = None
@@ -201,6 +217,7 @@ class SicknessCumulation(BaseModel):
     continuous_extension_days: int = Field(default=0, ge=0)
     hospital_relapse: HospitalRelapseProtection | None = None
     continuous_extension_gap_months: int = Field(default=0, ge=0)
+    continuous_extension_event_days: int | None = Field(default=None, ge=1)
     certified_extension_days: int = Field(default=0, ge=0)
     extension_provenance: RuleProvenance | None = None
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
@@ -226,6 +243,19 @@ class SicknessCumulation(BaseModel):
     reduced_uncovered_only: bool = False
     extra_months_within_comporto: bool = False
     leave_past_comporto: LeavePastComporto | None = None
+
+    def reduced_rate(self, dependants: int | None) -> Decimal:
+        """Return the rate of a reduced day for a worker with ``dependants``.
+
+        Returns:
+            The rate of :attr:`dependants_rate` past its number of
+            dependants; :attr:`reduced_integration_rate` otherwise, and when
+            they are not stated.
+        """
+        rule = self.dependants_rate
+        if rule is None or dependants is None or dependants <= rule.more_than:
+            return self.reduced_integration_rate
+        return rule.rate
 
     @property
     def scales_term(self) -> bool:
@@ -338,6 +368,14 @@ class SicknessCumulation(BaseModel):
         )
         if read is not None and any(rules):
             msg = "no_hospital_clause goes with no rule on hospital stays"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _short_absences_of_the_year(self) -> Self:
+        short = self.short_absences
+        if short is not None and short.counted_year != "same":
+            msg = "a cumulation counts the short absences of the same year"
             raise ValueError(msg)
         return self
 

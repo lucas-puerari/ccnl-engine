@@ -31,6 +31,12 @@ class ShiftAverage(BaseModel):
             of the tredicesima alone.
         thirteenth_rates: The same in the tredicesima; empty when the premium is not
             in it.
+        ferie_rates: The same in the ferie taken or left, in place of ``rates``, where
+            the clause counts them "in ragione di tanti dodicesimi" of the year they
+            mature in (Tessile-moda artigianato arts. 43 and 46): the part of
+            ``PeriodFacts.ferie_shift_share``.  Empty for a clause that pays them as
+            the other days not worked.  The premium is then a continuous one of the
+            notice indemnity too (art. 2121 c.c.).
         monthly_allowances: Codes of the shift indemnities paid each month, whose
             part of the tredicesima and of the quattordicesima is a twelfth for
             each month on shifts (Chimica, Lubrificanti e GPL artt. 9/10: "in
@@ -47,6 +53,7 @@ class ShiftAverage(BaseModel):
 
     rates: _Rates = Field(default_factory=dict)
     thirteenth_rates: _Rates = Field(default_factory=dict)
+    ferie_rates: _Rates = Field(default_factory=dict)
     monthly_allowances: frozenset[str] = frozenset()
     excluded: frozenset[str] = frozenset()
     minimum_roles: frozenset[str] = frozenset()
