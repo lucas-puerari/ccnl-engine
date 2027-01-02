@@ -1,6 +1,8 @@
 name: Mutation Testing
 
-# A pull request mutates the modules it changes.  The full campaign mutates
+# A pull request mutates the modules it changes.  It runs on every one, also
+# without a changed module: main requires its checks, and a required check that
+# never starts blocks the merge for ever.  The full campaign mutates
 # them all: the release calls it on the tagged commit and publishes only when
 # it passes, and it can be started by hand at any time (workflow_dispatch).
 # mutmut kills the mutants with the tests of tests/unit/
@@ -13,10 +15,6 @@ on:
   workflow_call:
   pull_request:
     branches: [main]
-    paths:
-      - "src/italian_payroll_engine/**"
-      - "tests/unit/**"
-      - "pyproject.toml"
 
 concurrency:
   group: mutation-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
