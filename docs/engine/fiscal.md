@@ -54,7 +54,7 @@ Il motore somma imponibile già pagato, quello corrente e la paga ricorrente dei
 
 Nel pagamento ordinario, le detrazioni da lavoro e l’ulteriore detrazione si ripartiscono secondo i giorni retribuiti del mese su quelli dell’anno. Per i familiari aventi diritto nel mese vale un dodicesimo. La detrazione che supera l’imposta del mese non passa al mese dopo: si regola al conguaglio.
 
-Bonus, premi ordinari e la quota di premio di risultato oltre il limite si tassano a parte nello stesso cedolino della mensilità, al netto dell’INPS del lavoratore all’aliquota del periodo (AdE circ. 15/E/2007 par. 2.4). Straordinari, turni, festivi, arretrati dell’anno, aumenti da rinnovo e fringe benefit seguono la paga ordinaria per la parte non esente o non tassata a parte.
+Bonus, premi ordinari e la quota di premio di risultato oltre il limite si tassano come una mensilità aggiuntiva, a parte nello stesso cedolino, al netto dell’INPS del lavoratore all’aliquota del periodo (AdE circ. 15/E/2007 par. 2.4). Straordinari, turni, festivi, arretrati dell’anno, aumenti da rinnovo e fringe benefit seguono la paga ordinaria per la parte non esente o non tassata a parte.
 
 ## Giorni di detrazione e rapporti brevi
 
