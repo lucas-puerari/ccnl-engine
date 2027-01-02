@@ -217,6 +217,13 @@ def test_quotas_without_meals_and_lodging_are_missing_facts(
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")
 
 
+def test_quotas_apply_when_board_is_not_in_kind() -> None:
+    """A meal and lodging paid in money use the ordinary quotas, not the band."""
+    event = _event(board_in_kind=False, meals=1, overnight=True)
+
+    assert quota_amount(event, _in_kind_quotas(), _RULESET) == Decimal("52.00")
+
+
 def test_abroad_without_quotas_abroad_is_not_priced() -> None:
     """No quotas abroad: the caller states the daily amount."""
     event = _event(abroad=True, meals=1, overnight=False)
