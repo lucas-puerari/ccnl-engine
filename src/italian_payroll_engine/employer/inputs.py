@@ -18,6 +18,7 @@ from italian_payroll_engine.employer.validators import normalised_fields
 from italian_payroll_engine.fund.health.stated.inputs import FundRate
 from italian_payroll_engine.regime.models import EmployerActivity
 from italian_payroll_engine.types import FrozenDict
+from italian_payroll_engine.validators import require_int
 from italian_payroll_engine.working_time.supplement.employer.inputs import (
     SecondLevelRate,
 )
@@ -46,6 +47,8 @@ class EmployerProfile:
     Attributes:
         headcount: Employer headcount, used to select the INPS contribution
             tier.  Required: no size is assumed.
+        licensed_beds: Beds of the worker's licensed establishment, when its
+            contractual entry profile is priced by bed band. None is unknown.
         activity: Activity of the employer, for the regimes that exclude
             some activities.  ``None`` means not known: the night, holiday
             and shift substitute tax (L. 199/2025 art. 1 c. 11) excludes the
@@ -281,6 +284,15 @@ class EmployerProfile:
         default_factory=FrozenDict[str, Decimal]
     )
 
+    licensed_beds: int | None = None
+
     def __post_init__(self) -> None:  # noqa: D105
+        require_int(
+            self.licensed_beds,
+            "EmployerProfile.licensed_beds",
+            minimum=1,
+            optional=True,
+            feature=_FEATURE,
+        )
         for name, value in normalised_fields(self).items():
             object.__setattr__(self, name, value)

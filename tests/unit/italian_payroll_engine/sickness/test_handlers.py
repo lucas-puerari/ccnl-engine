@@ -43,6 +43,7 @@ def test_a_per_episode_fallback_explains_which_episodes_are_not_counted(
     march = SicknessEpisode("m", date(2026, 3, 2), date(2026, 3, 3), relapse_of=relapse)
     ccnl = SimpleNamespace(
         comporto_calendar_year=False,
+        post_inps_max_episodes=None,
         comporto_windows=windows,
         comporto_by_equity=False,
         comporto_per_illness=False,

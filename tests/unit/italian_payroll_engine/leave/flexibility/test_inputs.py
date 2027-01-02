@@ -16,6 +16,8 @@ from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
         ({"hours_worked": Decimal(0)}, "hours_worked"),
         ({"hours_worked": Decimal(-1)}, "hours_worked"),
         ({"programme_hours": Decimal(0)}, "programme_hours"),
+        ({"programme_high_months": 0}, "programme_high_months"),
+        ({"programme_high_months": 13}, "programme_high_months"),
     ],
 )
 def test_invalid_week_fields_report_their_path_and_feature(
@@ -31,3 +33,12 @@ def test_invalid_week_fields_report_their_path_and_feature(
         FlexibilityWeekEvent(**values)  # type: ignore[arg-type]
     assert error.value.field == f"FlexibilityWeekEvent.{field}"
     assert error.value.feature == "leave"
+
+
+@pytest.mark.parametrize("months", [1, 12])
+def test_the_high_months_run_from_one_to_twelve(months: int) -> None:
+    """A year has twelve months; both ends are accepted."""
+    week = FlexibilityWeekEvent(
+        date(2026, 3, 9), Decimal(40), programme_high_months=months
+    )
+    assert week.programme_high_months == months

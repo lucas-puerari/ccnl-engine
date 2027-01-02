@@ -96,6 +96,7 @@ def _band() -> StandbyBand:
         (StandbyKind.REST_DAY, 2, "travel", "5.005", "2.003", "36.03"),
         (StandbyKind.NIGHT, 0, "flat", "7.25", "0", "21.75"),
         (StandbyKind.HOURS, 0, "turn", "5", "0", "15.00"),
+        (StandbyKind.HOURS, 0, "short_day_turn", "5", "0", "7.50"),
         (StandbyKind.HOURS, 0, "manager", "5", "0", "0"),
         (StandbyKind.NIGHT, 0, "flat_gap", "0", "0", "0"),
         (StandbyKind.HOURS, 0, "turn_gap", "0", "0", "0"),
@@ -111,7 +112,14 @@ def test_standby_handler_record(
     gross: str,
 ) -> None:
     """Cash, tax bases, TFR, decision and issues agree with the paid event."""
-    tfr = scenario in {"flat", "flat_gap", "turn", "turn_gap", "manager"}
+    tfr = scenario in {
+        "flat",
+        "flat_gap",
+        "turn",
+        "short_day_turn",
+        "turn_gap",
+        "manager",
+    }
     rules = StandbyRules(
         bands=(_band(),),
         call_fee=_constant("2.003"),
@@ -126,6 +134,9 @@ def test_standby_handler_record(
     )
     hourly = Mock(spec=HourlyTerms, level_code="A", ruleset="sample")
     hourly.roles = frozenset({"manager"} if scenario == "manager" else ())
+    hourly.turn_hours_share = (
+        Decimal("0.5") if scenario == "short_day_turn" else Decimal(1)
+    )
     hourly.base.return_value = Mock(rate=Decimal(10))
     payment = date(2026, 8, 4)
     period = CompetencePeriod(year=2026, month=7)

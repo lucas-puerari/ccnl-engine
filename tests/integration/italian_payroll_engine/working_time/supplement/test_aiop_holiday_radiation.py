@@ -100,14 +100,14 @@ def _turn(kind: HolidayWorkKind, service: str | None, day: int = 25) -> PeriodRe
             "over_half_shift",
             25,
             "17.82",
-            CalculationStatus.PROVISIONAL,
+            CalculationStatus.FINAL,
         ),
         (
             HolidayWorkKind.HOLIDAY,
             "half_shift_or_less",
             25,
             "8.91",
-            CalculationStatus.PROVISIONAL,
+            CalculationStatus.FINAL,
         ),
     ],
 )
@@ -118,13 +118,13 @@ def test_one_holiday_turn_pays_its_indemnity(
     amount: str,
     status: CalculationStatus,
 ) -> None:
-    """17.82 or 8.91 per turn; final unless the hours are due apart."""
+    """17.82 or 8.91 per turn; principal must be declared at settlement."""
     result = _turn(kind, service, day)
 
     decisions = [d for d in result.decisions if d.capability == "holiday_work"]
     assert [(d.amount, d.status) for d in decisions] == [(Decimal(amount), status)]
-    not_posted = [i for i in result.issues if i.code == "supplement_hours_not_posted"]
-    assert bool(not_posted) is (kind is HolidayWorkKind.HOLIDAY)
+    assert not [i for i in result.issues if i.code == "supplement_hours_not_posted"]
+    assert result.period_gross - _run(12).period_gross == Decimal(amount)
 
 
 def test_a_turn_without_its_share_of_the_shift_is_rejected() -> None:

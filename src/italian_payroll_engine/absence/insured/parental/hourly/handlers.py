@@ -127,7 +127,11 @@ def _handle_hourly_parental(
         issues.append(deduction)
         hours, deduction = _ZERO, _ZERO
     indemnity = hours_indemnity(days, *span, daily)
-    missing_counter = rule is not None and event.topped_up_days_before is None
+    missing_counter = (
+        rule is not None
+        and rule.requires_history
+        and event.topped_up_days_before is None
+    )
     integration, topped_up = hourly_top_up(
         event, days, span, daily, rule, rates.indemnity_rate, terms.pay
     )

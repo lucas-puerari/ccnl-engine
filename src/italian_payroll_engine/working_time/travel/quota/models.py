@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Self
 
@@ -15,7 +16,42 @@ from italian_payroll_engine.working_time.travel.band.models import TravelAllowan
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
-__all__ = ["TravelQuotas"]
+__all__ = ["FuelMileage", "FuelMileageRule", "TravelQuotas"]
+
+
+class FuelMileage(BaseModel):
+    """Certified inputs for an approved private vehicle journey.
+
+    ``exempt_limit`` is the maximum total documented refund exempt from tax
+    and contributions under the circumstances, not a limit to the CCNL pay.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    fuel_price: Decimal = Field(gt=0)
+    tolls: Decimal = Field(ge=0)
+    exempt_limit: Decimal = Field(ge=0)
+
+
+class FuelMileageRule(BaseModel):
+    """Reimburse a fraction of a litre per kilometre plus documented tolls."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    from_day: date
+    litre_share: Decimal = Field(gt=0, le=1)
+    provenance: RuleProvenance
+
+    def refund(
+        self, kilometres: Decimal, facts: FuelMileage
+    ) -> tuple[Decimal, Decimal]:
+        """Price authorised travel from the distance, current fuel price and tolls.
+
+        Returns:
+            The gross reimbursement and its exempt part.
+        """
+        gross = money(kilometres * facts.fuel_price * self.litre_share + facts.tolls)
+        return gross, min(gross, money(facts.exempt_limit))
 
 
 class TravelQuotas(BaseModel):
@@ -30,6 +66,7 @@ class TravelQuotas(BaseModel):
         whole: Amount of a day with both meals and the overnight stay;
             ``None`` when the CCNL sets none, and the day is its quotas.
         meal: Amount of each meal.
+        breakfast: Separate domestic breakfast charge, when the CCNL sets one.
         overnight: Amount of the overnight stay.
         abroad_meal: Amount of each meal abroad; ``None`` when the CCNL
             sets none, and a trasferta abroad is not priced.
@@ -51,6 +88,7 @@ class TravelQuotas(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     whole: TimeSeries | None = None
+    breakfast: TimeSeries | None = None
     meal: TimeSeries
     overnight: TimeSeries
     abroad_meal: TimeSeries | None = None

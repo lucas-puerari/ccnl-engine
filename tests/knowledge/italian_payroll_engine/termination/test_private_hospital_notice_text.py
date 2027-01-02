@@ -22,18 +22,21 @@ def test_notice_at_withdrawal_from_completed_apprenticeship() -> None:
     """Fifteen days of A at 90%: 1,467.45 x 0.90 x 13/12 x 15/30 = 715.38."""
     ended = date(2026, 3, 31)
     contract = Apprentice(
-        months_elapsed=35,
-        track="Apprendistato professionalizzante 36 mesi",
+        months_elapsed=11,
+        track="Apprendistato professionalizzante 18 mesi",
         training_ends_on=ended,
         hired_on_unemployment_benefit=False,
     )
-    worker = Leaver(_CCNL, "A", date(2023, 4, 1), contract=contract)
+    worker = Leaver(_CCNL, "A", date(2025, 4, 1), contract=contract)
     result = terminate(worker, date(2026, 3, 10), ended=ended)
     due = decision(result, "notice_indemnity_due")
     assert due.inputs["notice_first_day"] == "2026-04-01"
     assert due.inputs["notice_last_day"] == "2026-04-15"
     assert due.inputs["unworked_days"] == "15"
     assert due.amount == Decimal("715.38")
+    (tfr,) = (d for d in result.decisions if d.capability == "tfr")
+    # Art. 73: March 1,320.71, three thirteenth accruals 330.18, notice 715.38.
+    assert tfr.inputs["base"] == Decimal("2366.27")
 
 
 @pytest.mark.parametrize(

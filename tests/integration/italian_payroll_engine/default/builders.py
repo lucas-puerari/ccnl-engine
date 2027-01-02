@@ -43,6 +43,7 @@ from italian_payroll_engine.events import (
     TerminationTFREvent,
 )
 from italian_payroll_engine.inputs import (
+    AnnualAttendance,
     Apprentice,
     ContributableHours,
     CurrentYearTaxFacts,
@@ -986,6 +987,51 @@ def _period_fact_pair(
     )
 
 
+def _hospital_attendance_cases() -> dict[str, tuple[DefaultCase, ...]]:
+    """State the two different attendance ledgers, including a known zero.
+
+    Returns:
+        The July award pair and the qualified ward attendance pair.
+    """
+    worker = replace(
+        CONCIA_D2, ccnl_id="sanita-privata-aiop-aris", level_code="D", roles=frozenset()
+    )
+    award = regular_run(7, employment=worker)
+    ward = regular_run(
+        1, employment=replace(worker, roles=frozenset({"home_care_upper_band"}))
+    )
+    return {
+        "PeriodFacts.annual_attendance": (
+            DefaultCase(
+                replace(
+                    award,
+                    facts=replace(
+                        award.facts,
+                        annual_attendance=AnnualAttendance(
+                            worked_days=0, protected_days=0
+                        ),
+                    ),
+                ),
+                award,
+                "annual_attendance",
+            ),
+        ),
+        "PeriodFacts.qualifying_presence_days": (
+            DefaultCase(
+                replace(
+                    ward,
+                    facts=replace(
+                        ward.facts,
+                        qualifying_presence_days={"HOME_CARE_UPPER_DAY": Decimal(0)},
+                    ),
+                ),
+                ward,
+                "qualifying_presence_days",
+            ),
+        ),
+    }
+
+
 DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     "PeriodFacts.annual_cap_salary": (
         _period_fact_pair(
@@ -1002,6 +1048,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             category=WorkerCategory.DIRIGENTE,
         ),
     ),
+    **_hospital_attendance_cases(),
     "PeriodFacts.thirteenth_reduced_ratei": (
         DefaultCase(_reduced_thirteenth(Decimal(0)), _reduced_thirteenth(None)),
     ),

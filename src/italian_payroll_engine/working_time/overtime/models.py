@@ -7,7 +7,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.seasonal.rules import seasonal_worker
-from italian_payroll_engine.employment.full_time.rules import is_vertical
+from italian_payroll_engine.employment.full_time.rules import (
+    is_vertical,
+    part_time_ratio,
+)
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -35,6 +38,22 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.overtime.supplementary.rules import (
         SupplementaryExcess,
     )
+
+
+def _vertical_workdays(request: PeriodCalculationRequest) -> frozenset[int] | None:
+    """Select the stated working days of a vertical part-time pattern.
+
+    Returns:
+        The weekday indices, or none for full-time or unstated assignments.
+    """
+    pattern = request.work_pattern
+    if pattern is None or pattern.weekday_hours is None:
+        return None
+    if not is_vertical(pattern, request.full_time_week_days):
+        return None
+    if pattern.months is None and part_time_ratio(request) is None:
+        return None
+    return frozenset(i for i, hours in enumerate(pattern.weekday_hours) if hours)
 
 
 @dataclass(frozen=True)
@@ -93,6 +112,7 @@ class CCNLOvertimeBands:
     bank_fixed_premium: Decimal | None = None
     flex_hours: Decimal | None = None
     cash_after_hours: Decimal | None = None
+    vertical_workdays: frozenset[int] | None = None
 
     @classmethod
     def of(
@@ -174,7 +194,9 @@ class CCNLOvertimeBands:
         )
         request = ctx.request
         vertical = is_vertical(request.work_pattern, request.full_time_week_days)
-        bands = replace(bands, patterned=vertical)
+        bands = replace(
+            bands, patterned=vertical, vertical_workdays=_vertical_workdays(request)
+        )
         rules = ctx.contract.ccnl.work_rules
         supplements = None if rules is None else rules.time_supplements
         if supplements is None:

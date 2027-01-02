@@ -33,7 +33,8 @@ SENIORITY_DEFAULTS: Mapping[str, FieldDefault] = {
         "seniority.career_months",
         _PENDING,
         "the service months stand for the career of a career-gated allowance "
-        "or loyalty award",
+        "or loyalty award; a declared mandatory career passage instead requires "
+        "its certified qualifying months",
     ),
     "SeniorityFact.operaio_months": absence_is_fact(
         "no service as an operaio before the passage to impiegato; a CCNL whose "

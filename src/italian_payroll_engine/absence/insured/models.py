@@ -271,6 +271,7 @@ class InsuredAbsenceRules(BaseModel):
     seasonal_advanced: bool | None = None
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
+    violence_maternity_floor: RuleProvenance | None = None
     military_recall: MilitaryRecallRules | None = None
     medical_permit: MedicalPermitRules | None = None
     marriage_leave: MarriageLeaveRules | None = None
@@ -284,6 +285,11 @@ class InsuredAbsenceRules(BaseModel):
         tops_up = self.maternity or self.paternity or self.gender_violence
         if self.inps_pays_directly is not None and tops_up is not None:
             msg = "no top-up is modelled on an indemnity INPS pays directly"
+            raise ValueError(msg)
+        if self.violence_maternity_floor is not None and (
+            self.maternity is None or self.gender_violence is not None
+        ):
+            msg = "violence maternity floor needs maternity terms and statutory days"
             raise ValueError(msg)
         if len({c.leave for c in self.employer_paid}) < len(self.employer_paid):
             msg = "employer_paid holds one clause for each leave"

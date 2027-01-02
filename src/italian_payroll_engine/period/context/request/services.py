@@ -17,9 +17,11 @@ from italian_payroll_engine.apprenticeship.completion.rules import (
 from italian_payroll_engine.calendar.services import advance_schedules
 from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.compensation.duties.rules import split_month
+from italian_payroll_engine.compensation.entry.profile.rules import with_entry_profile
 from italian_payroll_engine.compensation.entry.term.rules import on_term_level
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.compensation.hourly.services import upcoming_percentages
+from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
 from italian_payroll_engine.compensation.presence.rules import (
     add_daily_presence,
     rates_of,
@@ -208,7 +210,21 @@ def build_context(
     Returns:
         The run context.
     """
-    request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
+    return with_outcomes(build_pay_context(request, repo, resolver))
+
+
+def build_pay_context(
+    request: PeriodCalculationRequest,
+    repo: KnowledgeRepository,
+    resolver: PolicyResolver,
+) -> RunContext:
+    """Prepare monthly pay without assessing the downstream run outcomes.
+
+    Returns:
+        The pay context used by the regular run and counterfactual wage quotes.
+    """
+    ccnl = resolve_ccnl(repo, request.ccnl_id)
+    request = on_term_level(with_entry_profile(request, ccnl), ccnl)
     request, defaulted_subsector = with_level_material(request, repo)
     contract = with_premiums(load_contract(request, repo), request, repo)
     request, public_regime_notice = with_public_regime(request, contract.ccnl.meta)
@@ -254,8 +270,9 @@ def build_context(
         worker_category,
         repo,
     )
-    basis = proration.hourly
-    regular_chain = chain if basis is None else basis.recurring(chain)
+    regular_chain = (
+        chain if proration.hourly is None else proration.hourly.recurring(chain)
+    )
     upcoming_gross = upcoming_recurring_gross(
         regular_chain,
         withholding.upcoming,
@@ -270,7 +287,7 @@ def build_context(
         ),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
-    if basis is not None:
+    if proration.hourly is not None:
         upcoming_gross += upcoming_percentages(
             contract.ccnl,
             chain,
@@ -312,44 +329,46 @@ def build_context(
             week_days=request.full_time_week_days,
             duty_days=request.cash_duty_days,
             level=contract.level.code,
+            qualifying_days=request.qualifying_presence_days,
+            day_fraction=presence_shares(
+                contract.ccnl.parameters.presence_part_time_proration, request
+            )[1],
         )
-    return with_outcomes(
-        _remember_completion(
-            RunContext(
-                request=request,
-                defaulted_subsector=defaulted_subsector,
-                public_regime_notice=public_regime_notice,
-                tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
-                repo=repo,
-                resolver=resolver,
-                contract=contract,
-                withholding_schedule=schedule,
-                withholding=withholding,
-                worker_category=worker_category,
-                chain=chain,
-                apprenticeship=apprenticeship,
-                payment=payment,
-                upcoming_gross=upcoming_gross,
-                accrual=accrual,
-                var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
-                policy_context=PolicyContext(
-                    year=fiscal_year,
-                    as_of=competence,
-                    ccnl_id=contract.ccnl.meta.ccnl_id,
-                    sector=contract.ccnl.meta.tax_sector,
-                    gross_ytd=opening.cash.earnings.gross,
-                ),
-                cp=CompetencePeriod(
-                    year=request.period_id.year, month=request.period_id.month
-                ),
-                regular_chain=regular_chain,
-                ratei_chain=ratei,
-                proration=proration,
-                settlements=settlements,
-                full_time_chain=full_time,
-                month_chains=month,
-                qualified_chain=qualified_chain(request, contract, worker_category),
+    return _remember_completion(
+        RunContext(
+            request=request,
+            defaulted_subsector=defaulted_subsector,
+            public_regime_notice=public_regime_notice,
+            tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
+            repo=repo,
+            resolver=resolver,
+            contract=contract,
+            withholding_schedule=schedule,
+            withholding=withholding,
+            worker_category=worker_category,
+            chain=chain,
+            apprenticeship=apprenticeship,
+            payment=payment,
+            upcoming_gross=upcoming_gross,
+            accrual=accrual,
+            var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
+            policy_context=PolicyContext(
+                year=fiscal_year,
+                as_of=competence,
+                ccnl_id=contract.ccnl.meta.ccnl_id,
+                sector=contract.ccnl.meta.tax_sector,
+                gross_ytd=opening.cash.earnings.gross,
             ),
-            completed,
-        )
+            cp=CompetencePeriod(
+                year=request.period_id.year, month=request.period_id.month
+            ),
+            regular_chain=regular_chain,
+            ratei_chain=ratei,
+            proration=proration,
+            settlements=settlements,
+            full_time_chain=full_time,
+            month_chains=month,
+            qualified_chain=qualified_chain(request, contract, worker_category),
+        ),
+        completed,
     )

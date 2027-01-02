@@ -114,7 +114,10 @@ class RoleTransition(BaseModel):
 
     ``after_months`` counts complete months in the old level; zero means
     immediate promotion from ``from_day``. The caller states the role and,
-    when months matter, the date the old level started.
+    when months matter, the date the old level started. A passage with
+    ``credited_service`` instead reads the certified career months through
+    the last day of the preceding month. The agreement identifies the
+    qualifying service for that count.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -124,6 +127,7 @@ class RoleTransition(BaseModel):
     from_day: date
     until_day: date | None = None
     after_months: int = Field(default=0, ge=0)
+    credited_service: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

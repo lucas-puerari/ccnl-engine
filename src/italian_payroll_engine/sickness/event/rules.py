@@ -18,6 +18,10 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.sickness.base.normal.rules import normal_share
 from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
 from italian_payroll_engine.sickness.event.year.rules import band_rate
+from italian_payroll_engine.sickness.history.models import (
+    INJURY_RECORD_PREFIX,
+    relapse_chain,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -76,6 +80,46 @@ def _numbers(treatment: YearTreatment) -> tuple[int, int]:
         if e.relapse_of is None and date(start.year, 1, 1) <= e.started_on < start
     ]
     return 1 + same.count(False), 1 + len(same) - same.count(True)
+
+
+def _counted_spell(
+    episode: SicknessEpisode, first: date, day: date, *, therapy_only_exempt: bool
+) -> bool:
+    """Select a spell that counts towards the calendar-year illness limit.
+
+    Returns:
+        Whether the spell has relevant days so far this year. Under the
+        favourable reading at least one of those days must be ordinary.
+    """
+    span = episode.within(first, day)
+    if span is None or episode.episode_id.startswith(INJURY_RECORD_PREFIX):
+        return False
+    if not therapy_only_exempt:
+        return True
+    start, end = span
+    certified = sum(start <= d <= end for d in (episode.excluded_comporto_days or ()))
+    return certified < (end - start).days + 1
+
+
+def illnesses_in_year(
+    episode: SicknessEpisode,
+    earlier: tuple[SicknessEpisode, ...],
+    day: date,
+    *,
+    therapy_only_exempt: bool,
+) -> int:
+    """Count the illnesses that have touched the calendar year through ``day``.
+
+    Returns:
+        The number of distinct recorded sickness chains with a counted spell,
+        including the current one and excluding job-protection injury records.
+    """
+    first = date(day.year, 1, 1)
+    return len({
+        relapse_chain(e, earlier)[-1].episode_id
+        for e in (*earlier, episode)
+        if _counted_spell(e, first, day, therapy_only_exempt=therapy_only_exempt)
+    })
 
 
 def _year_days(treatment: YearTreatment, day: date) -> int:

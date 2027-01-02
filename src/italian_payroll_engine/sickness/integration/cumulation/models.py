@@ -25,6 +25,9 @@ from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
 from italian_payroll_engine.sickness.cumulation.exclusions.rules import CountExclusions
+from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
+    HospitalRelapseProtection,
+)
 from italian_payroll_engine.sickness.cumulation.pay_count.rules import PayCountRules
 from italian_payroll_engine.sickness.cumulation.vertical.models import VerticalLimits
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
@@ -196,6 +199,7 @@ class SicknessCumulation(BaseModel):
     restart_after_well_months: int | None = Field(default=None, ge=1)
     restart_provenance: RuleProvenance | None = None
     continuous_extension_days: int = Field(default=0, ge=0)
+    hospital_relapse: HospitalRelapseProtection | None = None
     continuous_extension_gap_months: int = Field(default=0, ge=0)
     certified_extension_days: int = Field(default=0, ge=0)
     extension_provenance: RuleProvenance | None = None

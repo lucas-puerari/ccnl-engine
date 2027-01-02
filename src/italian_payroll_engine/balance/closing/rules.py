@@ -48,7 +48,7 @@ def settled(
 
     Returns:
         ``state`` with ``run_id`` as the run that settled the TFR or paid the
-        notice indemnity when it posted an amount of either.
+        notice indemnity or survivor balance when it posted one.
     """
 
     def posted(kind: str) -> bool:
@@ -61,4 +61,5 @@ def settled(
         or posted(FIXED_TERM_INDEMNITY)
         or posted(OWNERSHIP_CHANGE_INDEMNITY)
         or posted("resignation_indemnity_item"),
+        pays_death_month_balance=posted("death_month_balance_item"),
     )

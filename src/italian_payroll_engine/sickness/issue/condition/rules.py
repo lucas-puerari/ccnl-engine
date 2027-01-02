@@ -22,6 +22,7 @@ from italian_payroll_engine.sickness.issue.probation.rules import (
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.owed.models import OwedSickPay
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
@@ -32,6 +33,7 @@ __all__ = [
     "SERVICE_UNKNOWN",
     "WAGE_GUARANTEE",
     "condition_issues",
+    "therapy_date_notice",
 ]
 
 CAPABILITY = "sickness"
@@ -104,6 +106,37 @@ def condition_issues(
         issues.extend(_probation(episode, terms, rules.worker, name))
     issues.extend(_wage_guarantee(episode, rules.ccnl.owed, name))
     return tuple(issues)
+
+
+def therapy_date_notice(
+    episode: SicknessEpisode, rules: SicknessRules | None
+) -> tuple[CalculationIssue, ...]:
+    """Ask for dated certification rather than using a general illness flag.
+
+    Returns:
+        A non-blocking notice if the post-INPS clause needs certified dates
+        and a serious illness was flagged without any; otherwise nothing.
+    """
+    if (
+        episode.serious_illness is not True
+        or rules is None
+        or not rules.post_inps_certified_days_only
+        or episode.excluded_comporto_days
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            "sickness_therapy_dates_unstated",
+            f"sickness episode '{episode.episode_id}': state certified life-saving "
+            "therapy, related hospital and side-effect absence dates in "
+            "SicknessEpisode.excluded_comporto_days; ordinary post-INPS limits "
+            "apply without those dates",
+            CalculationStatus.PROVISIONAL,
+            capability=CAPABILITY,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        ),
+    )
 
 
 def _wage_guarantee(

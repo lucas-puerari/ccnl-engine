@@ -21,7 +21,7 @@ from italian_payroll_engine.compensation.elastic_allowance.rules import (
 )
 from italian_payroll_engine.compensation.hourly.rate.role.rules import with_role_minimum
 from italian_payroll_engine.compensation.individual.rules import (
-    with_individual_elements,
+    price_individual_elements,
 )
 from italian_payroll_engine.compensation.option_element.rules import (
     with_option_elements,
@@ -53,6 +53,7 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
     from italian_payroll_engine.territorial.models import TerritorialTable
@@ -75,6 +76,7 @@ class PayElements:
             level left to an employer choice not stated.
         territorial_gap: Why the provincial table is not applied.
         territorial_unpriced: Codes of the provincial elements left out.
+        individual_decisions: Decisions from the award or promotion settlement.
     """
 
     ccnl: CCNL
@@ -83,6 +85,7 @@ class PayElements:
     option_unstated: tuple[tuple[str, str], ...] = ()
     territorial_gap: TerritorialGap | None = None
     territorial_unpriced: tuple[str, ...] = ()
+    individual_decisions: tuple[CalculationDecision, ...] | None = None
 
 
 def with_pay_elements(
@@ -142,7 +145,7 @@ def with_pay_elements(
         employer.territorial_shares,
     )
     ccnl = with_role_minimum(territorial.ccnl, request, category)
-    ccnl = with_individual_elements(
+    ccnl, individual_decisions = price_individual_elements(
         ccnl,
         level_code,
         request.individual_elements,
@@ -168,6 +171,7 @@ def with_pay_elements(
         option_unstated,
         territorial.gap,
         territorial.unpriced,
+        individual_decisions,
     )
 
 

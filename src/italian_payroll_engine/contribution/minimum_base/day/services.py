@@ -6,6 +6,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.compensation.entry.absences.rules import daily_hours
 from italian_payroll_engine.contribution.minimum_base.day.models import NO_ABSENCE
 from italian_payroll_engine.contribution.minimum_base.day.rules import (
@@ -16,6 +17,7 @@ from italian_payroll_engine.contribution.minimum_base.day.rules import (
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.absence.paid.models import AbsenceReason
     from italian_payroll_engine.contribution.minimum_base.day.models import AbsentTime
     from italian_payroll_engine.period.context.services import RunContext
 
@@ -44,6 +46,16 @@ def _worked_week(ctx: RunContext, on: date) -> WorkedWeek:
     )
 
 
+def _fully_paid(event: AbsenceEvent, reasons: tuple[AbsenceReason, ...]) -> bool:
+    """Check whether a named leave preserves the entire contributable wage.
+
+    Returns:
+        Whether the current share is one and applies to the whole wage.
+    """
+    share = paid_share(reasons, event.reason, event.event_date)
+    return share is not None and share.share == 1 and share.base is None
+
+
 def run_absent_time(
     ctx: RunContext, span: tuple[date, date], *, exact_days: bool = False
 ) -> AbsentTime:
@@ -58,11 +70,16 @@ def run_absent_time(
         The days and the hours, not known for an absence of a reason the
         CCNL pays in part.
     """
-    absences = [e for e in ctx.request.events if isinstance(e, AbsenceEvent)]
-    if not absences:
-        return NO_ABSENCE
     work = ctx.contract.ccnl.work_rules
     rules = None if work is None else work.absence_rules
-    paid = () if rules is None else (r.reason for r in rules.reasons if r.shares)
+    reasons = () if rules is None else rules.reasons
+    absences = [
+        event
+        for event in ctx.request.events
+        if isinstance(event, AbsenceEvent) and not _fully_paid(event, reasons)
+    ]
+    if not absences:
+        return NO_ABSENCE
+    paid = frozenset(r.reason for r in reasons if r.shares)
     week = replace(_worked_week(ctx, span[0]), exact_days=exact_days)
-    return absent_time(absences, span, week, frozenset(paid))
+    return absent_time(absences, span, week, paid)

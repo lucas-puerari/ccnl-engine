@@ -37,7 +37,10 @@ class FlexibilityWeekEvent:
         programme_weeks: Weeks a year the programme may reach, for a CCNL
             whose programmes of the same limit owe different permits
             (Commercio arts. 140-142: 48 hours for 16 or for 24 weeks).
-            ``None`` when not stated.
+            ``None`` when not stated. For a schedule with a separate upper
+            period it can instead certify whole weeks in that period.
+        programme_high_months: Certified total calendar months of above-normal
+            scheduling in the year (AIOP/ARIS Art. 18); ``None`` if not stated.
 
     Raises:
         InvalidInputError: When a field is not of its type or not above 0.
@@ -47,6 +50,7 @@ class FlexibilityWeekEvent:
     hours_worked: Decimal
     programme_hours: Decimal | None = None
     programme_weeks: int | None = None
+    programme_high_months: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -70,5 +74,13 @@ class FlexibilityWeekEvent:
             "FlexibilityWeekEvent.programme_weeks",
             feature=_FEATURE,
             minimum=1,
+            optional=True,
+        )
+        require_int(
+            self.programme_high_months,
+            "FlexibilityWeekEvent.programme_high_months",
+            feature=_FEATURE,
+            minimum=1,
+            maximum=12,
             optional=True,
         )

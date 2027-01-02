@@ -64,6 +64,10 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "the least permit of the programmes the week can be of, with a notice "
         "where the weeks a year of the programme change it"
     ),
+    "FlexibilityWeekEvent.programme_high_months": absence_is_fact(
+        "the stated count of whole high weeks, when available; otherwise flag "
+        "an unchecked yearly duration for a week above the normal hours"
+    ),
     "GenderViolenceLeaveEvent.days": absence_is_fact("no day taken whole"),
     "GenderViolenceLeaveEvent.hours": absence_is_fact("no day taken by the hour"),
     "GenderViolenceLeaveEvent.days_taken_before": absence_is_fact(

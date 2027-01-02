@@ -59,7 +59,7 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
             else None
         ),
     )
-    return tuple(
+    regular = tuple(
         CalculationIssue(
             code=f"{name}_unknown",
             capability="base_salary",
@@ -76,4 +76,23 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         if item is not None
         for name, kind in (item,)
         if any(_matches(r, kind) for r in active)
+    )
+    declared = request.qualifying_presence_days or {}
+    unknown = [
+        r.code for r in active if _matches(r, "declared") and r.code not in declared
+    ]
+    if not unknown:
+        return regular
+    return (
+        *regular,
+        CalculationIssue(
+            code="qualifying_presence_days_unknown",
+            capability="base_salary",
+            message=(
+                f"Daily presence allowances ({', '.join(unknown)}) need days by code "
+                "in PeriodFacts.qualifying_presence_days; state zero for none"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            fact="qualifying_presence_days",
+        ),
     )

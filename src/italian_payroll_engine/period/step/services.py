@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.compensation.attendance.services import attendance_award
 from italian_payroll_engine.compensation.holiday_bonus.services import holiday_bonus
 from italian_payroll_engine.compensation.hourly.services import (
     percentage_decisions,
@@ -79,6 +80,9 @@ from italian_payroll_engine.period.decision.override.services import (
 )
 from italian_payroll_engine.period.decision.services import base_stage_decisions
 from italian_payroll_engine.period.payslip.services import check_absences_within_pay
+from italian_payroll_engine.period.step.input.death.services import (
+    run_death_month_balance,
+)
 from italian_payroll_engine.period.step.input.services import (
     amounts_input,
     variable_events,
@@ -179,7 +183,9 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        attendance_award(ctx),
         end_sum(ctx),
+        run_death_month_balance(ctx),
         overrun_surcharge(ctx),
         ratei,
         ferie,

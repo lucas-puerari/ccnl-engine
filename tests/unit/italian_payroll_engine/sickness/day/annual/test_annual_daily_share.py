@@ -19,6 +19,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.day.annual.rules import InpsDays, daily_share
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, classify_days
 from italian_payroll_engine.sickness.indemnity.models import (
@@ -332,3 +333,58 @@ def test_a_share_that_starts_on_day_31_assumes_the_days_of_work() -> None:
     assert _share_issues(hired=None) == []
     assert _share_issues(hired=_START - timedelta(days=34), fixed_term=False) == []
     assert _share_issues(hired=_START - timedelta(days=34), share=False) == []
+
+
+def _share_on(day: date, worked: int) -> Decimal:
+    """Price a day of an OTD hired on 1 June who needs 30 days of work.
+
+    Returns:
+        The daily share of the day.
+    """
+    rules = replace(
+        _rules(fixed_term=True), worker=SicknessWorker(hired_on=date(2026, 6, 1))
+    )
+    fixed = rules.ccnl.fixed_term_daily_share
+    assert fixed is not None
+    streak = fixed.model_copy(update={"continuous_work_days": 30})
+    rules = replace(
+        rules,
+        ccnl=rules.ccnl.model_copy(update={"fixed_term_daily_share": streak}),
+    )
+    episode = replace(
+        _episode("otd", date(2026, 6, 28), 5), continuous_work_days_before=worked
+    )
+    return daily_share(
+        episode, day, rules, InpsDays(), beyond_comporto=False, chain_days=5
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "worked", "share"),
+    [
+        (date(2026, 6, 30), 30, Decimal(0)),
+        (date(2026, 7, 1), 30, Decimal("0.25")),
+        (date(2026, 7, 1), 29, Decimal(0)),
+    ],
+    ids=["day-30", "day-31", "streak-too-short"],
+)
+def test_the_share_starts_on_day_31_after_the_days_of_work(
+    day: date, worked: int, share: Decimal
+) -> None:
+    """The hiring day is day 1, so 1 July is the 31st."""
+    assert _share_on(day, worked) == share
+
+
+@pytest.mark.parametrize(("used", "prior", "total"), [(None, 0, 0), (100, 50, 100)])
+def test_the_certified_days_before_never_lower_the_count(
+    used: int | None, prior: int, total: int
+) -> None:
+    """AIOP/ARIS: the certified total is taken, unless more days are counted."""
+    contract = load_ccnl("sanita-privata-aiop-aris").work_rules
+    assert contract is not None
+    assert contract.sickness_rules is not None
+    rules = SickPayRules(_INPS, True, contract.sickness_rules)
+    days = InpsDays() if used is None else InpsDays({2026: used})
+    episode = replace(_episode("prior", _START, 5), prior_inps_days_in_year=prior)
+    days.seed_prior(episode, _START, rules)
+    assert days.used == {2026: total}

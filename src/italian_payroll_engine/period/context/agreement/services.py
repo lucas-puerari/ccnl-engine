@@ -71,6 +71,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL, TaxSector
     from italian_payroll_engine.capability.registry.models import CapabilityCatalog
     from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.ports import KnowledgeRepository
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -125,6 +126,7 @@ class RunContract:
     territorial_unpriced: tuple[str, ...] = ()
     option_unstated: tuple[tuple[str, str], ...] = ()
     by_category: tuple[tuple[WorkerCategory, CCNL], ...] = ()
+    individual_decisions: tuple[CalculationDecision, ...] | None = None
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -314,6 +316,7 @@ def load_contract(
         elements.territorial_gap,
         elements.territorial_unpriced,
         elements.option_unstated,
+        individual_decisions=elements.individual_decisions,
     )
 
 

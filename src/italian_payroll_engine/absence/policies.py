@@ -246,11 +246,18 @@ def pay_divided(
 
     Returns:
         The elements ``AbsenceRules.base_excluded`` leaves, those of the
-        hourly base without it; never the allowances paid in kind.
+        hourly base without it, plus any service-prorated allowances;
+        never the allowances paid in kind.
     """
     day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
     base = terms.base(day, FIELD, FEATURE, method, excluded=excluded)
+    prorated = rules.service_prorated_allowances
+    if prorated:
+        base = base.without(prorated)
+        for allowance, value in present(terms.chain).allowances:
+            if allowance.code in prorated:
+                base = base.plus(allowance.code, value)
     return base.without(in_kind(terms.chain))
 
 

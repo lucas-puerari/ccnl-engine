@@ -51,6 +51,8 @@ class CountExclusions(BaseModel):
             illness alongside the stated treatment dates.
         therapy_in_full: Whether each of them is paid in full, whatever the
             count of the other days has reached.
+        therapy_on_hourly_basis: Use the components of the contractual hourly
+            quota for the full-pay target on certified treatment days.
         therapy_comporto_only: Keep the stated days in the ordinary pay
             count even though they are excluded from job protection.
         serious_after_days: Days an episode of a serious illness must last
@@ -69,6 +71,7 @@ class CountExclusions(BaseModel):
     therapy_days: bool = False
     certified_hospital: bool = False
     therapy_in_full: bool = False
+    therapy_on_hourly_basis: bool = False
     therapy_comporto_only: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
     any_illness: bool = False
