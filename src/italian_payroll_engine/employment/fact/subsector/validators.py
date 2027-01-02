@@ -9,6 +9,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.employer.option.models import SHORT_APPLIED, SHORT_SICKNESS
 from italian_payroll_engine.employment.fact.roles.validators import ROLES_FACT
 from italian_payroll_engine.event.facade import OvertimeEvent
 from italian_payroll_engine.sickness.models import SicknessEpisode
@@ -130,8 +131,9 @@ def sickness_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         A provisional notice that does not block the payment when the run pays
-        a sickness, the CCNL pays the sickness of some sub-sectors apart and
-        the employer states none; else ``None``.
+        a sickness, the CCNL pays the sickness of some sub-sectors apart, or
+        deducts their short events apart and the employer applies it, and the
+        employer states none; else ``None``.
     """
     work = ctx.contract.ccnl.work_rules
     if work is None or ctx.request.employer.subsector is not None:
@@ -140,6 +142,10 @@ def sickness_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
         name
         for name, rules in work.subsector_rules.items()
         if rules.sickness_rules is not None
+        or (
+            rules.short_absence_deductions is not None
+            and ctx.request.employer.options.get(SHORT_SICKNESS) == SHORT_APPLIED
+        )
     )
     sick = any(isinstance(e, SicknessEpisode) for e in ctx.request.events)
     if not apart or not sick:

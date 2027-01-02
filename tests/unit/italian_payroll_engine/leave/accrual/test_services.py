@@ -786,3 +786,19 @@ def test_the_scheduled_day_of_an_abi_run(facts: _RequestFacts, day: str) -> None
     """The agreement states a 7.4-hour day, used only when no hours are stated."""
     ctx = _context(_request(_APRIL, "bancari-abi", "3A4", **facts))
     assert _scheduled_hours(ctx) == (_D(day),) * 5 + (_D(0),) * 2
+
+
+@pytest.mark.parametrize(
+    ("month", "served"),
+    [(3, 0), (5, 1), (6, 1), (11, 1)],
+    ids=["19-march", "ascension", "29-june", "4-november"],
+)
+def test_the_dates_of_the_agreement_are_the_ones_served(
+    month: int, served: int
+) -> None:
+    """Servizi ambientali art. 21 c. 3: not 19 March, and 4 November too."""
+    ccnl = "igiene-ambientale-utilitalia"
+    rules = present(present(load_ccnl(ccnl).work_rules).leave_rules)
+    request = _request(date(2026, month, 1), ccnl=ccnl, level="C1")
+    facts = _facts(request, rules)
+    assert facts.festivities == served

@@ -65,7 +65,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317.554 | 2026 | ✅ | — | 60 / 35 / 0 / 0 | 151 su 151 | 🤖 |
 | 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291.295 | 2023 | ⏳ | base_salary (dal 01/01/2027) | 422 / 36 / 0 / 0 | 296 su 296 | 🤖 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
-| 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 11 / 0 / 0 | 65 su 330 | 📝 |
+| 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 274 / 237 / 0 / 0 | 154 su 330 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 45 / 139 / 0 / 0 | 150 su 170 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ✅ | — | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
@@ -79,7 +79,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 42 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | 133.021 | 2026 | ✅ | — | 6 / 85 / 0 / 0 | 105 su 117 | 📝 |
 | 43 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | 132.714 | 2025 | ✅ | — | 4 / 179 / 0 / 0 | 181 su 185 | 📝 |
 | 44 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | 129.883 | 2024 | ✅ | — | 50 / 2 / 0 / 0 | 88 su 88 | 🤖 |
-| 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123.298 | 2025 | ✅ | — | 125 / 56 / 0 / 0 | 50 su 526 | 📝 |
+| 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123.298 | 2025 | ✅ | — | 124 / 130 / 0 / 0 | 261 su 526 | 📝 |
 | 46 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | 116.360 | 2024 | ✅ | — | 11 / 51 / 0 / 0 | 7 su 9 | 📝 |
 | 47 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | 112.376 | 2026 | ⏳ | base_salary (dal 01/01/2027) | 26 / 156 / 0 / 0 | 244 su 269 | 📝 |
 | 48 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | 111.699 | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 20 su 168 | 📝 |

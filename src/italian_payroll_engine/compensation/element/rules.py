@@ -13,6 +13,10 @@ from italian_payroll_engine.seniority.rules import (
     APPRENTICE_SENIORITY_VARIANT,
     _seniority_amount,
 )
+from italian_payroll_engine.severance.base.rules import (
+    extra_months_outside_tfr,
+    seniority_outside_tfr,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -235,5 +239,11 @@ def _level_chain(
         ),
         seniority_excluded_from=frozenset(
             _EXTRA_MONTH_THRESHOLD[kind.value] for kind in excluded
+        ),
+        fourteenth_hours=ccnl.parameters.fourteenth_hours,
+        seniority_outside_tfr=seniority_outside_tfr(ccnl, level.code, seniority, as_of),
+        extra_months_outside_tfr=frozenset(
+            _EXTRA_MONTH_THRESHOLD[kind.value]
+            for kind in extra_months_outside_tfr(ccnl)
         ),
     )

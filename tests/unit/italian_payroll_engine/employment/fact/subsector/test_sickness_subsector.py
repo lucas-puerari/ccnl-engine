@@ -20,7 +20,8 @@ if TYPE_CHECKING:
 
 _SICK = SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 6))
 _APART = SimpleNamespace(sickness_rules=object())
-_SAME = SimpleNamespace(sickness_rules=None)
+_SAME = SimpleNamespace(sickness_rules=None, short_absence_deductions=None)
+_SHORT = SimpleNamespace(sickness_rules=None, short_absence_deductions=object())
 _SECTIONS = {"spas": _APART, "bars": _SAME, "agencies": _APART}
 
 
@@ -28,6 +29,7 @@ def _ctx(
     events: tuple[object, ...] = (object(), _SICK),
     subsector: str | None = None,
     sections: dict[str, SimpleNamespace] | None = _SECTIONS,
+    options: dict[str, str] | None = None,
 ) -> RunContext:
     work = (
         None
@@ -41,7 +43,9 @@ def _ctx(
         "RunContext",
         SimpleNamespace(
             request=SimpleNamespace(
-                employer=SimpleNamespace(subsector=subsector, inps_sector=None),
+                employer=SimpleNamespace(
+                    subsector=subsector, inps_sector=None, options=options or {}
+                ),
                 events=events,
             ),
             contract=SimpleNamespace(ccnl=ccnl, subsector_unknown=False),
@@ -72,6 +76,20 @@ def test_the_run_collects_the_notice() -> None:
     """The one issue of a run with a sickness and no other event."""
     issues = [i for i in subsector_issues(_ctx()) if i is not None]
     assert [i.code for i in issues] == ["sickness_subsector_default"]
+
+
+@pytest.mark.parametrize(
+    ("options", "notice"),
+    [
+        ({}, False),
+        ({"short_sickness_deductions": "not_applied"}, False),
+        ({"short_sickness_deductions": "applied"}, True),
+    ],
+)
+def test_the_short_events_apart(options: dict[str, str], notice: bool) -> None:
+    """Servizi ambientali, Appendix B: only an employer that deducts."""
+    issue = sickness_subsector_issue(_ctx(sections={"old": _SHORT}, options=options))
+    assert (issue is not None and "(old)" in issue.message) is notice
 
 
 @pytest.mark.parametrize(

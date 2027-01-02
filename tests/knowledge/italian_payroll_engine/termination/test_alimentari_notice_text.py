@@ -230,3 +230,44 @@ def test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship(
         for item in result.pay_items
         if isinstance(item, NoticeIndemnityItem)
     ] == [Decimal("1122.75")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("category", "first_day"),
+    [(WorkerCategory.OPERAIO, "2026-03-04"), (WorkerCategory.IMPIEGATO, "2026-03-16")],
+    ids=["operaio", "impiegato"],
+)
+def test_the_first_day_of_a_poultry_notice(
+    category: WorkerCategory, first_day: str
+) -> None:
+    """Arts. 72 I and III, p. 150; the poultry note, p. 151, sets the length alone.
+
+    Received on 3 March 2026: an operaio's notice runs "in qualunque giorno
+    della settimana", from the 4th; an impiegato's "dalla metà o dalla fine di
+    ciascun mese", from the 16th.
+    """
+    received = date(2026, 3, 3)
+    hired = date(2024, 1, 1)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 31),
+            employment=Employment(
+                ccnl_id="alimentari-federalimentare",
+                level_code="4",
+                category=category,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, received, _D, False),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), subsector="avicoli"),
+            facts=PeriodFacts(events=(NoticeIndemnityEvent(received),)),
+        )
+    )
+    (decision,) = [
+        row for row in result.decisions if row.reason_code == "notice_indemnity_due"
+    ]
+    assert decision.inputs["notice_first_day"] == first_day

@@ -19,6 +19,7 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
+    HigherDuties,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -229,6 +230,59 @@ def test_the_agreement_rejects_an_inapplicable_level_or_employer_choice(
     with pytest.raises(InvalidInputError, match=message) as refused:
         _contract(ccnl_id, level, employer=employer)
     assert (refused.value.field, refused.value.feature) == (field, feature)
+
+
+_FOOD = "alimentari-federalimentare"
+_OIL_LEVELS = "['OL1', 'OL2', 'OL3', 'OL4', 'OL5', 'OL6', 'OL7', 'OL8', 'OL9', 'OL10']"
+
+
+def _food(
+    level: str, subsector: str | None, role: str | None, duty: str | None = None
+) -> RunContract:
+    return _contract(
+        _FOOD,
+        level,
+        employer=EmployerProfile(headcount=Headcount(10), subsector=subsector),
+        roles=None if role is None else frozenset({role}),
+        higher_duties=()
+        if duty is None
+        else (HigherDuties(duty, date(2026, 3, 1), replaces_absent=False),),
+    )
+
+
+@pytest.mark.parametrize(
+    ("level", "subsector", "role", "duty", "message"),
+    [
+        ("3", None, "oil_industry", None, "state EmployerProfile.subsector 'olio_mar"),
+        ("3", "carni", "oil_industry", None, _OIL_LEVELS),
+        ("3", "olio_margarina", "oil_industry", None, _OIL_LEVELS),
+        ("3", "olio_margarina", None, None, _OIL_LEVELS),
+        ("OL8", "olio_margarina", "oil_industry", "1S", "level '1S' of alimentari"),
+        ("3", "carni", None, "OL1", "level 'OL1' of alimentari"),
+        ("OL8", "olio_margarina", None, "OL7", "state the role 'oil_industry'"),
+        ("5", None, "sugar_industry", None, "state EmployerProfile.subsector 'sacc"),
+        ("6", "saccarifero", None, "5", "state the role 'sugar_industry'"),
+    ],
+)
+def test_the_sections_of_the_food_industry_never_take_another_scale(
+    level: str, subsector: str | None, role: str | None, duty: str | None, message: str
+) -> None:
+    """Role, sub-sector, level and higher level of one section go together."""
+    with pytest.raises(InvalidInputError) as refused:
+        _food(level, subsector, role, duty)
+    assert message in str(refused.value)
+
+
+def test_a_section_stated_whole_is_priced_with_its_rules() -> None:
+    """An oil firm of 10 pays 13.35 months, a sugar one 226 hours in June."""
+    oil = _food("OL8", "olio_margarina", "oil_industry", "OL7").ccnl.parameters
+    sugar = _food("6", "saccarifero", "sugar_industry", "5").ccnl.parameters
+
+    assert oil.additional_months.value_at(date(2026, 3, 1)) == Decimal("13.35")
+    assert oil.fourteenth_hours is None
+    assert sugar.additional_months.value_at(date(2026, 3, 1)) == Decimal(14)
+    assert sugar.fourteenth_hours is not None
+    assert sugar.fourteenth_hours.hours == Decimal(226)
 
 
 def _reinsertion(level: str) -> RunContract:

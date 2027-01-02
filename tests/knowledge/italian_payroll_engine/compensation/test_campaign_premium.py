@@ -23,6 +23,7 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodFacts,
     PeriodInput,
+    PeriodResult,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WorkerCategory
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
@@ -30,8 +31,8 @@ from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 _ENGINE = PayrollEngine.bundled()
 
 
-def _premium(level: str, roles: frozenset[str]) -> list[Decimal]:
-    result = _ENGINE.calculate_period(
+def _july(level: str, roles: frozenset[str]) -> PeriodResult:
+    return _ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=2026, month=7),
             payment_date=date(2026, 7, 31),
@@ -48,6 +49,10 @@ def _premium(level: str, roles: frozenset[str]) -> list[Decimal]:
             facts=PeriodFacts(regione="IT-72", comune_belfiore="F839"),
         )
     )
+
+
+def _premium(level: str, roles: frozenset[str]) -> list[Decimal]:
+    result = _july(level, roles)
     assert not [b for b in result.blockers if "roles" in b.detail]
     return [i.amount for i in result.pay_items if "PREMIO_CAMPAGNA" in i.item_id]
 
@@ -62,3 +67,16 @@ def test_the_seasonal_campaign_worker_takes_the_premium(
     """The amount of the level to the role, nothing without it."""
     assert _premium(level, frozenset({"stagionale_campagna"})) == [Decimal(amount)]
     assert _premium(level, frozenset()) == []
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_premium_is_out_of_the_tfr_base() -> None:
+    """Art. 73, p. 152: the closed list of the TFR base does not name it.
+
+    Level 3A: (1746.84 + 525.83 + 10.33 + 95.26) / 13.5 = 176.17, less the
+    0.50% of the 2468 of INPS pay, which holds the 89.88: 12.34, 163.83.
+    """
+    result = _july("3A", frozenset({"stagionale_campagna"}))
+    assert [i.amount for i in result.pay_items if i.item_id.startswith("tfr_")] == [
+        Decimal("163.83")
+    ]

@@ -134,7 +134,8 @@ def extra_months_unpaid(chain: MonthlyPayChain, payments: Decimal) -> Decimal:
         For each element of the indemnity base, its month times the payments
         of the year that do not pay it: those beyond the allowance's own
         ``months_per_year``, and the extra months the seniority does not
-        enter.
+        enter; less what a quattordicesima of more hours than a month adds,
+        so below zero for it.
     """
     unpaid = (
         v * (payments - min(Decimal(a.months_per_year), payments))
@@ -145,4 +146,4 @@ def extra_months_unpaid(chain: MonthlyPayChain, payments: Decimal) -> Decimal:
         chain.seniority * min(max(payments - (month - 1), Decimal(0)), Decimal(1))
         for month in chain.seniority_excluded_from
     )
-    return sum(unpaid, sum(seniority, Decimal(0)))
+    return sum(unpaid, sum(seniority, -chain.fourteenth_beyond_month()))

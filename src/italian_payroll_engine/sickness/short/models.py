@@ -9,6 +9,13 @@ giorni [...])", 45 EUR "dal 9º evento morboso in poi", and "a partire dal
 12º evento morboso [...] le giornate di assenza verranno computate in via
 definitiva in misura doppia ai fini del raggiungimento dei limiti del
 periodo di comporto", "fatto comunque salvo quanto indennizzato dall'INPS".
+C. 3 leaves out the serious illnesses, the pregnancy and the hospital.
+
+Appendix B, art. 46 lett. C c. 2 of the CCNL of 6 December 2016: "al
+superamento di 13 giorni calendariali di assenza, anche non continuativi,
+oppure dopo 6 eventi morbosi [...], in caso di ulteriori eventi morbosi di
+durata da uno a sei giorni", 45 EUR "per ognuno dei primi 4 eventi" and 40
+EUR for each later one.
 """
 
 from __future__ import annotations
@@ -21,7 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["ShortDeductionBand", "ShortSicknessDeductions"]
+__all__ = ["ShortDeductionBand", "ShortSicknessAllowance", "ShortSicknessDeductions"]
 
 
 class ShortDeductionBand(BaseModel):
@@ -38,16 +45,36 @@ class ShortDeductionBand(BaseModel):
     amount: Decimal = Field(gt=0)
 
 
+class ShortSicknessAllowance(BaseModel):
+    """The sickness of a year that passes before any deduction.
+
+    Attributes:
+        events: Events of the year, of any length, after which each further
+            short one is deducted.
+        days: Days of absence of the year past which it is too.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    events: int = Field(ge=0)
+    days: int = Field(ge=0)
+
+
 class ShortSicknessDeductions(BaseModel):
     """Deductions and double counting of the short events of a year.
 
     The events are the episodes of at most ``max_days`` calendar days that
     start in the calendar year, a relapse continuing its event; the earlier
-    ones are those of the recorded history.
+    ones are those of the recorded history.  An event the CCNL exempts is
+    neither deducted nor counted: a stated ``short_absence_exempt``, a hospital
+    stay or a serious illness.
 
     Attributes:
         max_days: Calendar days of an episode that is a short event.
         bands: Deductions by rank, in increasing rank.
+        allowance: The sickness of the year that is free; the rank of an event
+            then counts the deducted ones alone.  ``None`` counts every short
+            event.
         early_from_event: Rank from which the first band holds when the
             earlier short events already exceed ``early_after_days``.
         early_after_days: Sick days of the earlier short events of the year
@@ -63,6 +90,7 @@ class ShortSicknessDeductions(BaseModel):
 
     max_days: int = Field(ge=1)
     bands: tuple[ShortDeductionBand, ...] = Field(min_length=1)
+    allowance: ShortSicknessAllowance | None = None
     early_from_event: int | None = Field(default=None, ge=1)
     early_after_days: int | None = Field(default=None, ge=0)
     double_from_event: int | None = Field(default=None, ge=1)
