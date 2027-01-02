@@ -95,3 +95,44 @@ def test_a_day_without_premium_comes_before_the_holiday() -> None:
     assert (
         _rate(date(2026, 4, 6), no_premium_days=("04-06",), holiday_rate=_HOLIDAY) == 0
     )
+
+
+@pytest.mark.parametrize(
+    ("day", "patron", "festive"),
+    [
+        (date(2026, 3, 7), None, True),
+        (date(2026, 4, 5), None, True),
+        (date(2026, 4, 30), None, True),
+        (date(2026, 12, 31), None, True),
+        (_MONDAY, "03-10", True),
+        (_MONDAY, "03-09", False),
+        (date(2026, 3, 8), None, False),
+        (date(2026, 5, 1), None, False),
+        (date(2026, 3, 6), None, False),
+    ],
+    ids=[
+        "saturday",
+        "sunday-before-a-holiday",
+        "before-a-holiday",
+        "new-year-eve",
+        "before-the-patron-saint",
+        "patron-saint-itself",
+        "sunday-itself",
+        "holiday-itself",
+        "friday",
+    ],
+)
+def test_the_eve_has_the_rate_of_the_night_it_opens(
+    day: date, patron: str | None, *, festive: bool
+) -> None:
+    """Art. 25 c. 3 e: from 22:00 of the day before a Sunday or a holiday."""
+    eve = Decimal("0.99")
+    expected = eve if festive else _rate(_MONDAY)
+    assert _rate(day, patron, eve_rate=eve) == expected
+
+
+def test_the_day_itself_comes_before_the_eve_of_the_next() -> None:
+    """Easter Sunday opens a holiday, 25 April 2026 a Sunday: each keeps its own."""
+    eve = Decimal("0.99")
+    assert _rate(date(2026, 4, 5), sunday_rate=_SUNDAY, eve_rate=eve) == _SUNDAY
+    assert _rate(date(2026, 4, 25), holiday_rate=_HOLIDAY, eve_rate=eve) == _HOLIDAY

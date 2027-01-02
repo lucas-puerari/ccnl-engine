@@ -160,6 +160,38 @@ def test_the_patron_saint_day_is_a_midweek_holiday() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("day", "amount"),
+    [
+        (date(2026, 3, 6), "31.07"),
+        (date(2026, 3, 7), "51.79"),
+        (date(2026, 3, 8), "51.79"),
+        (date(2026, 4, 30), "51.79"),
+        (date(2026, 5, 1), "51.79"),
+        (date(2026, 3, 9), "51.79"),
+    ],
+    ids=["friday", "saturday", "sunday", "holiday-eve", "holiday", "patron-saint-eve"],
+)
+def test_the_night_shift_of_a_sunday_or_a_holiday(day: date, amount: str) -> None:
+    """Art. 25(3)(e) and (5)(c), p. 36: the "festivo-notturno" earns 50%.
+
+    It runs "tra le ore 22 del giorno prefestivo e le ore 6 del giorno
+    festivo" and from 22:00 of the holiday to 6:00 of the day after. Eight
+    hours at 12.94635 are 103.57: 51.79 festive, 31.07 on another night. The
+    local patron saint day is here Tuesday 10 March.
+    """
+    result = commercio_run(
+        ShiftWorkEvent(day, hours=Decimal(8), kind=ShiftKind.NIGHT),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        month=day.month,
+        employer=EmployerProfile(Headcount(20), patron_saint_day="03-10"),
+    )
+    assert [i.amount for i in result.pay_items if "_evt0" in i.item_id] == [
+        Decimal(amount)
+    ]
+
+
 def test_rotating_night_shift() -> None:
     """Eight rostered night hours: 30% x 8 x 12.94635 = 31.07."""
     assert _pay(

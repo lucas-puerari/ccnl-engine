@@ -122,7 +122,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `overtime` | Lavoro straordinario e supplementare | scenario | work_rules | caller_supplied | event | event | nessuno | ccnl_band_multiplier, caller_multiplier | fornito dal chiamante | 1142 / 165 / 0 / 0 |
 | `night_work` | Lavoro notturno | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 381 / 5 / 0 / 0 |
 | `holiday_work` | Lavoro festivo | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 846 / 40 / 0 / 0 |
-| `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 409 / 35 / 0 / 0 |
+| `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 408 / 36 / 0 / 0 |
 | `standby` | Reperibilità (importi del CCNL per livello) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
 | `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 137 / 0 / 0 / 0 |
 | `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 135 / 34 / 0 / 0 |

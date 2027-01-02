@@ -2232,7 +2232,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "1dbab32ca6814217bb5999c93d2a1c1965d7c7cb2b08640df49812c296d6055d",
+    "source_hash": "bd74b20773562ca816216cb314ffa7902e1874ec9a6956984b2cc6c96cf419af",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2781,7 +2781,7 @@
         },
         {
           "code": "U_NIGHT_SHIFT_5",
-          "description": "Turno notturno (22:00–06:00) o festivo.",
+          "description": "Turno notturno, 22:00–06:00; festivo-notturno se inizia di domenica, in un giorno festivo o nel giorno che li precede.",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -2794,31 +2794,33 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "w-aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "document_id": "ccnl-funzioni-locali-2022-2024",
                 "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
                 "kind": "amministrazione",
                 "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
                 "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
               },
               "page": "36",
-              "section": "Art. 25 c. 5 lett. b",
-              "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui all’art. 74, comma 2, lett. c) del CCNL 16.11.2022;"
+              "section": "Art. 25 c. 3 lett. e; c. 5 lett. b, c",
+              "quote": "per turno notturno-festivo si intende quello che cade nel periodo\ncompreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22\ndel giorno festivo alle ore 6 del giorno successivo."
             },
-            "transformation": "Turno notturno (22:00–06:00) o festivo. Before the CCNL of 23 February 2026 the same rates were in art. 23 c. 5 of the CCNL Funzioni Locali 2019-2021 of 16 November 2022 (https://www.funzionepubblica.gov.it/media/h0vjkvvb/ccnl_comparto_funzioni_locali_2019-2021.pdf, sha256 28153c7ff296f9f4d9b22d0dd56e0f7e051af9848b2f3a8d7d0eac5ba35b89ee): 'a) turno diurno [...] maggiorazione oraria del 10% [...] b) turno notturno o festivo: maggiorazione oraria del 30% [...] c) turno festivo-notturno: maggiorazione oraria del 50%'.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2022-11-16",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-locali-aran-time-supplements"
-            }
-          }
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-16"
+            },
+            "transformation": "Letter b, 30%: 'turno notturno o festivo'. Letter c, 50%: 'turno festivo-notturno', as c. 3(e) defines it, for a night of a Sunday or a holiday and for that of the day before. The same rates are in 2019-2021 Art. 30 c. 5, PDF p. 42.",
+            "note": "Date the shift by the day it starts. Eight hours of an Istruttore in March 2026: 31.07 on a weekday, 51.79 on a festive night. The hours of a night that fall in the day of a weekday holiday are also within c. 5-bis, 100%: state them with the service midweek_holiday_shift."
+          },
+          "sunday_rate": "0.50",
+          "holiday_rate": "0.50",
+          "eve_rate": "0.50"
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_6",

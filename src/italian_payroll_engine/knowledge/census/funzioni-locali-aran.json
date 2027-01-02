@@ -216,13 +216,13 @@
       "discriminant": "suppressed_holidays",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/permits: bucket ex_festivita of 28.8 hours, four days of 7.2. Art. 28(6), PDF p. 39; 2025-2027 Art. 30(4), p. 39. Not used, a day is paid as one of ferie (Art. 28(19), PDF p. 41)",
       "calculation": "leave_permits",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_a_day_of_a_half_timer_is_half_as_long",
         "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_four_days_of_the_year_are_paid_as_ferie[four]",
         "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_four_days_of_the_year_are_paid_as_ferie[three]"
       ],
-      "remediation": "Take a day as a LeaveTakenEvent EX_FESTIVITA of 7.2 hours, on horizontal part time of 7.2 hours times the share of the full time (3.6 at half time, where the year is 14.4 hours). The engine keeps the days of an earlier year and would pay them at the exit (316.28 for the four of 2026 in January 2027): leave them out of the opening state unless they are still owed."
+      "remediation": "Take a day as a LeaveTakenEvent EX_FESTIVITA of 7.2 hours, on horizontal part time of 7.2 hours times the share of the full time (3.6 at half time, where the year is 14.4 hours). The engine keeps the days of an earlier year and would pay them at the exit (316.28 for the four of 2026 in January 2027): leave them out of the opening state unless they are still owed. Open: a way for the agreement data to end the balance with its calendar year; the deadline rule of the engine pays it instead."
     },
     {
       "id": "annual_leave_termination_proration",
@@ -1961,7 +1961,7 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands: 10/30/50% shift bands; U_DAY_SHIFT_4 has 30% on a Sunday and 100% on a holiday of another weekday (Art. 25(5)(b), (d) and (5-bis)), read by working_time/supplement/policies.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands: 10/30/50% shift bands; U_DAY_SHIFT_4 has 30% on a Sunday and 100% on a holiday of another weekday (Art. 25(5)(b), (d) and (5-bis)), U_NIGHT_SHIFT_5 50% on those days and on the day before (Art. 25(3)(e) and (5)(c)), read by working_time/supplement/policies.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
@@ -1972,9 +1972,15 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[midweek-holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[saturday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[friday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[holiday-eve]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[patron-saint-eve]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_night_shift_of_a_sunday_or_a_holiday[sunday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_patron_saint_day_is_a_midweek_holiday"
       ],
-      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. The engine reads Sundays and holidays by itself for a DAY shift, the patron saint day from EmployerProfile.patron_saint_day. A festive night is a HolidayWorkEvent NIGHT_HOLIDAY_SHIFT at 50% (letter c): stated as ShiftWorkEvent NIGHT it is paid 30%. An unstated patron saint day is an ordinary day, 10%."
+      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. The engine reads Sundays and holidays by itself, the patron saint day from EmployerProfile.patron_saint_day. Date a NIGHT shift by the day it starts. An unstated patron saint day is an ordinary day, 10%."
     },
     {
       "id": "sickness_final_six_months",

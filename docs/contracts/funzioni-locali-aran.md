@@ -8,7 +8,7 @@
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 158 su 169 |
+| **Clausole con risposta** | 157 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -171,7 +171,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata, lettura da confermare |
     | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
     | Ferie | Art. 39(2) | non cambia la busta paga |
