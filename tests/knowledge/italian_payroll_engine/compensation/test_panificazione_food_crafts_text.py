@@ -181,3 +181,47 @@ def test_a_food_level_needs_the_sub_sector() -> None:
     """A run that states no sub-sector is a bakery, which has no level 4."""
     with pytest.raises(InvalidInputError, match="alimentazione"):
         _may("4", subsector=None)
+
+
+@pytest.mark.parametrize(
+    ("level", "element"),
+    [
+        pytest.param("1S", "144.30", id="1S"),
+        pytest.param("1", "115.44", id="1"),
+        pytest.param("2", "94.35", id="2"),
+        pytest.param("3A", "81.03", id="3A"),
+        pytest.param("3", "68.82", id="3"),
+        pytest.param("4", "61.05", id="4"),
+        pytest.param("5", "53.28", id="5"),
+        pytest.param("6", "42.18", id="6"),
+    ],
+)
+def test_the_regional_element_of_veneto(level: str, element: str) -> None:
+    """CCRL Veneto of 26 January 2026, art. 24 A (p. 16), and 0.44 of E.R.R."""
+    verona = _veneto("IT-VR", level)
+
+    assert amounts(verona, "allowance_ert_veneto") == [Decimal(element)]
+    assert amounts(verona, "allowance_err_veneto") == [Decimal("0.44")]
+    assert amounts(_veneto("IT-MI", level), "allowance_er") == []
+
+
+def test_an_unstated_province_gives_a_notice_that_does_not_block() -> None:
+    """The element is left out and the run names the place of work it needs."""
+    result = _veneto(None, "4")
+    (issue,) = [i for i in result.issues if i.code == "work_province_unknown"]
+
+    assert amounts(result, "allowance_er") == []
+    assert not issue.blocks
+    assert "ert_veneto" in issue.message
+
+
+def _veneto(province: str | None, level: str) -> PeriodResult:
+    return run(
+        "regular",
+        5,
+        ccnl="panificazione-artigianato-confartigianato",
+        hired=date(2026, 1, 1),
+        employment={"level_code": level, "category": WorkerCategory.OPERAIO},
+        employer={"subsector": "alimentazione"},
+        facts={"work_province": province},
+    )

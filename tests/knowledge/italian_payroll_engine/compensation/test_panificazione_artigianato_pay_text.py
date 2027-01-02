@@ -156,13 +156,37 @@ def test_travel_hours_stop_at_eight() -> None:
     assert sum(amounts(_may("B2", travel), "2026-05-regular_evt0")) == Decimal("82.29")
 
 
-def test_the_supplementary_pension() -> None:
-    """Food level 4, with no indennità speciale: 1% of 1,741.84 for each side."""
+@pytest.mark.parametrize(
+    ("level", "worker", "share"),
+    [
+        pytest.param("4", {}, "17.42", id="food"),
+        pytest.param("A2", {}, "18.44", id="bakery"),
+        pytest.param(
+            "B2",
+            {
+                "weekly_hours": WeeklyHours(Decimal(30)),
+                "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+            },
+            "12.77",
+            id="part-time",
+        ),
+        pytest.param(
+            "A3",
+            {"contract_type": Apprentice(2, programme_months=48)},
+            "11.82",
+            id="apprentice",
+        ),
+    ],
+)
+def test_the_supplementary_pension(
+    level: str, worker: dict[str, Any], share: str
+) -> None:
+    """1% of 1,741.84, of 1,843.54, of 75% of 1,703.08, of 70% of 1,688.09."""
     enrolled = PensionFundEnrolment("FONTE", Decimal("0.01"), tfr_to_fund=True)
-    result = _may("4", pension_fund=enrolled)
+    result = _may(level, pension_fund=enrolled, **worker)
 
-    assert amounts(result, "pension_fund_employee") == [Decimal("17.42")]
-    assert amounts(result, "pension_fund_employer") == [Decimal("17.42")]
+    assert amounts(result, "pension_fund_employee") == [Decimal(share)]
+    assert amounts(result, "pension_fund_employer") == [Decimal(share)]
 
 
 def test_the_availability_of_an_intermittent_worker() -> None:

@@ -213,3 +213,17 @@ def test_fopen_prorates_the_fixed_amount_due_for_the_membership(
 
     assert terms is not None
     assert terms.enrolled_monthly == Decimal(expected)
+
+
+def test_fonte_of_the_bakeries_is_on_the_tabellare() -> None:
+    """March 2026, A2: 1,883.17 less the indennità speciale of 82.63."""
+    ctx = run_context(
+        "panificazione-artigianato-confartigianato",
+        "A2",
+        pension_fund=PensionFundEnrolment("FONTE", Decimal("0.01"), True),
+    )
+
+    terms = pension_terms(ctx, Decimal(0))
+
+    assert terms is not None
+    assert round(terms.minimum_base, 10) == Decimal("1800.54")

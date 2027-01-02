@@ -117,7 +117,7 @@
       },
       {
         "kind": "source",
-        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the CCRL Veneto panificazione and the E.R.R. of 0.44 a month are the bundled table territorial/panificazione-artigianato/veneto.json, paid to a worker whose PeriodFacts.work_province is a Veneto province (IT-BL, IT-PD, IT-RO, IT-TV, IT-VE, IT-VI, IT-VR); a province of another region owes neither and raises no issue, an unstated province leaves the run provisional with the non-blocking notice work_province_unknown, paid without them (meta.territorial_coverage listed_provinces). ERT: CCRL 25/7/2022 art. 29 p. 19 from 1/7/2022, extended to 31/12/2025 at the same amounts by the verbale of 17/12/2024 point 2 (p. 2), consolidated from January 2026 by the CCRL 26/1/2026 art. 32 A p. 22 with the same amounts and an open end (the CCRL keeps its effects until the renewal, art. 2); the level names of the CCRL tables are the level codes of this file. Omnicomprensivo: out of the TFR base and paid on no extra month (it includes the incidence on ferie and tredicesima). Professionalizzante apprentices get the ERT at their percentage in every period: the 2022 text excludes the apprentices in its first sentence and grants them the ERT at their percentage progression in the next; the specific grant prevails, as in the 2026 text (maintainer decision of 2026-12-06). E.R.R.: interconfederal agreement of 23/8/1989, CCRL 2022 art. 36 p. 22 from 1/1/2021 and CCRL 2026 art. 32 B p. 23; every employee, apprentices at a fixed 100%; out of the TFR base and on no extra month like the ERT (maintainer decision of 2026-12-06). This replaces the reading of 2026-12-05 that the ERT is a second-level element the caller states (maintainer decision of 2026-12-05: provincial and regional elements are modelled in the bundle). Paid 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19, CCRL 2026 art. 32 A p. 22): by the maintainer decision of 2026-12-06 the monthly ERT loses 1/26 for each day (Monday to Saturday) of absence of the month the clause does not count as worked, floored at zero, before the part-time proration: ferie (the days of the event), sickness, an unpaid absence, a parental, paternity or extraordinary leave and any other absence; a permit in hours (ROL, ex festività, an unpaid absence of hours, hourly parental leave, nursing rest) counts its share of the worker's day, hours / (weekly hours / 6) with the stated part time or full time, else hours / (hourly divisor 173 / 26), at most one day per date. Each date counts once across all the events, and a permit on a date absent in full adds nothing (maintainer decision of 2026-12-06). Not deducted: an INAIL injury, the first 5 months of a maternity leave (from the start the event carries) and the L. 104/1992 permits; the assemblee, cariche sindacali and terapie salvavita have no input and are never deducted. The festività are not absences. The ERT is left out of the daily quota of an absence, which would deduct it again. The E.R.R. is paid flat: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices."
+        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the CCRL Veneto panificazione and the E.R.R. of 0.44 a month are the bundled table territorial/panificazione-artigianato/veneto.json, paid to a worker whose PeriodFacts.work_province is a Veneto province (IT-BL, IT-PD, IT-RO, IT-TV, IT-VE, IT-VI, IT-VR); a province of another region owes neither and raises no issue, an unstated province leaves the run provisional with the non-blocking notice work_province_unknown, paid without them (meta.territorial_coverage listed_provinces). ERT: CCRL 25/7/2022 art. 29 p. 19 from 1/7/2022, extended to 31/12/2025 at the same amounts by the verbale of 17/12/2024 point 2 (p. 2), consolidated from January 2026 by the CCRL 26/1/2026 art. 32 A p. 22 with the same amounts and an open end (the CCRL keeps its effects until the renewal, art. 2); the level names of the CCRL tables are the level codes of this file. Omnicomprensivo: out of the TFR base and paid on no extra month (it includes the incidence on ferie and tredicesima). Professionalizzante apprentices get the ERT at their percentage in every period: the 2022 text excludes the apprentices in its first sentence and grants them the ERT at their percentage progression in the next; the specific grant prevails, as in the 2026 text (maintainer decision of 2026-12-06). E.R.R.: interconfederal agreement of 23/8/1989, CCRL 2022 art. 36 p. 22 from 1/1/2021 and CCRL 2026 art. 32 B p. 23; every employee, apprentices at a fixed 100%; out of the TFR base and on no extra month like the ERT (maintainer decision of 2026-12-06). This replaces the reading of 2026-12-05 that the ERT is a second-level element the caller states (maintainer decision of 2026-12-05: provincial and regional elements are modelled in the bundle). Paid 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19, CCRL 2026 art. 32 A p. 22): by the maintainer decision of 2026-12-06 the monthly ERT loses 1/26 for each day (Monday to Saturday) of absence of the month the clause does not count as worked, floored at zero, before the part-time proration: ferie (the days of the event), sickness, an unpaid absence, a parental, paternity or extraordinary leave and any other absence; a permit in hours (ROL, ex festività, an unpaid absence of hours, hourly parental leave, nursing rest) counts its share of the worker's day, hours / (weekly hours / 6) with the stated part time or full time, else hours / (hourly divisor 173 / 26), at most one day per date. Each date counts once across all the events, and a permit on a date absent in full adds nothing (maintainer decision of 2026-12-06). Not deducted: an INAIL injury, the first 5 months of a maternity leave (from the start the event carries) and the L. 104/1992 permits; the assemblee, cariche sindacali and terapie salvavita have no input and are never deducted. The festività are not absences. The ERT is left out of the daily quota of an absence, which would deduct it again. The E.R.R. is paid flat: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices. The table holds the bakeries (levels A1S to B4) and the food crafts (levels 1S to 6: 61.05 a month at level 4)."
       },
       {
         "kind": "info",
@@ -154,7 +154,15 @@
       },
       {
         "kind": "info",
-        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. The hourly base of the food crafts waits for a second reading: until then a run with worked or missed hours asks for the hourly rate."
+        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. The hourly base of the food crafts waits for a second reading: until then a run with worked or missed hours asks for the hourly rate. In Veneto they are paid the ERT of the CCRL (art. 24 of 26 January 2026)."
+      },
+      {
+        "kind": "info",
+        "text": "RELIEF BAKERS (art. 21 quinquies, p. 61): the role 'turnista_panettiere' on levels A1 to A4 (the operai bakers) is paid the hours worked at the retribuzione tabellare plus 37%, which stands for the thirteenth, the indennità speciale, the holidays, the leave and the TFR. DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is among the sums it stands for."
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS IN THE PROBATION (art. 20, p. 49): the integrazione is not due; the INPS allowance of the operai stays. DECLARED READING: a clerk keeps the whole pay, because INPS insures no impiegato of an artisan firm and art. 6 of R.D.L. 1825/1924 puts the sickness pay on the employer; the clause takes away an integrazione, not that pay."
       }
     ]
   },
@@ -895,6 +903,328 @@
             "effective_from": "2024-06-06",
             "verification_status": "unverified"
           }
+        },
+        "minimum_leaves_out": {
+          "A1S": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "94.77",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "A1S   € 94,77"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "A1": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "88.06",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "A1   € 88,06"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "A2": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "82.63",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "A2   € 82,63"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "A3": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "75.92",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "A3   € 75,92"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "A4": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "72.05",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "A4   € 72,05"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "B1": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "92.19",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "B1   € 92,19"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "B2": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "76.44",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "B2   € 76,44"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "B3S": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "74.87",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "B3S   € 74,87"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "B3": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "72.56",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "B3   € 72,56"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          },
+          "B4": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "68.69",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "79",
+                    "section": "Art. 33",
+                    "quote": "B4   € 68,69"
+                  },
+                  "transformation": "Inside base_salary, not part of the retribuzione tabellare of art. 32.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
         }
       }
     ],
@@ -1051,7 +1381,515 @@
           }
         }
       }
-    ]
+    ],
+    "hourly_pay": {
+      "rates": [
+        {
+          "role": "turnista_panettiere",
+          "level": "A1",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": "2025-01-01",
+                "value": "14.421269",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2025-11-01",
+                "value": "14.759493",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": "2026-04-01",
+                "value": "15.224580",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-04-01",
+                "valid_until": null,
+                "value": "15.588145",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "turnista_panettiere",
+          "level": "A2",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": "2025-01-01",
+                "value": "13.506299",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2025-11-01",
+                "value": "13.823062",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": "2026-04-01",
+                "value": "14.258612",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-04-01",
+                "valid_until": null,
+                "value": "14.599132",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "turnista_panettiere",
+          "level": "A3",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": "2025-01-01",
+                "value": "12.367457",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2025-11-01",
+                "value": "12.657533",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": "2026-04-01",
+                "value": "13.056338",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-04-01",
+                "valid_until": null,
+                "value": "13.368112",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "turnista_panettiere",
+          "level": "A4",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": "2025-01-01",
+                "value": "11.717460",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2025-11-01",
+                "value": "11.992251",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": "2026-04-01",
+                "value": "12.370150",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-04-01",
+                "valid_until": null,
+                "value": "12.665531",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "panificazione-artigianato-src-5c0aa439",
+                      "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                      "kind": "associazione",
+                      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                    },
+                    "page": "61",
+                    "section": "Art. 21 quinquies",
+                    "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+                  },
+                  "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T00:00:00Z",
+                    "effective_from": "2024-06-06",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "rates_price_supplements": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "61",
+          "section": "Art. 21 quinquies",
+          "quote": "comportano un compenso aggiuntivo alle spettanze dovute per la pre-\nstazione di lavoro pari, in valori globali, al 37% delle spettanze mede-\nsime"
+        },
+        "transformation": "The retribuzione tabellare of art. 32 over 173 (art. 31) raised by 37%. DECLARED READING: the hour leaves out the indennità speciale, one of the sums the 37% stands for.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -5294,7 +6132,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "9142f7712d0b99b6921eb25b705784ca85b37d944f086c51a46d92e85d9c13e7",
+    "source_hash": "e57d563a157931c3e4ce5b9a7d85bb89907886219013ed0b0d6d36ac78866f97",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5660,7 +6498,7 @@
         },
         {
           "code": "OT_SUPPLEMENTARE",
-          "description": "Part time: lavoro supplementare fino all'85% del tempo pieno (il 20% oltre quel limite non è calcolato)",
+          "description": "Part time: lavoro supplementare fino all'85% del tempo pieno, 34 ore nella settimana",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -6265,6 +7103,64 @@
             "quote": "una maggiorazione del 30% sulla retribuzione globale di fatto"
           },
           "transformation": "The superminimo, the element owed in place of a fund (art. 14: it 'incide su tutti gli istituti retributivi') and the other elements of the worker are in the hour and in the maggiorazione: the retribuzione globale di fatto leaves nothing out.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.85",
+        "full_time_week": "40",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": null,
+              "value": "0.20",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "85",
+                  "section": "Art. 37",
+                  "quote": "Nel caso di superamento del limite di cui al comma precedente e fino al\nraggiungimento dell’orario pieno settimanale, il lavoro supplementare\nsarà retribuito con una maggiorazione pari al 20%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "84-85",
+            "section": "Art. 37",
+            "quote": "Il lavoro supplementare è ammesso fino al raggiungimento del 85%\ndell’orario a tempo pieno settimanale di cui all’articolo 22"
+          },
+          "transformation": "85% of 40 hours: 34 hours in the week.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7505,7 +8401,7 @@
             },
             {
               "code": "OT_SUPPLEMENTARE",
-              "description": "Part time: lavoro supplementare fino all'85% del tempo pieno (il 20% oltre quel limite non è calcolato)",
+              "description": "Part time: lavoro supplementare fino all'85% del tempo pieno, 34 ore nella settimana",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -7980,6 +8876,64 @@
                 "quote": "sono corrisposte le seguenti maggiorazioni, in aggiunta alla nor-\nmale retribuzione, da calcolarsi sulla retribuzione globale di fatto"
               },
               "transformation": "The retribuzione globale di fatto leaves nothing out: the superminimo and the other elements of the worker are in the hour and in the maggiorazione.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-06-06",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "supplementary_excess": {
+            "share": "0.85",
+            "full_time_week": "40",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2024-04-01",
+                  "valid_until": null,
+                  "value": "0.20",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "panificazione-artigianato-src-5c0aa439",
+                        "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                        "kind": "associazione",
+                        "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                        "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                      },
+                      "page": "85",
+                      "section": "Art. 37",
+                      "quote": "Nel caso di superamento del limite di cui al comma precedente e fino al\nraggiungimento dell’orario pieno settimanale, il lavoro supplementare\nsarà retribuito con una maggiorazione pari al 20%"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T00:00:00Z",
+                      "effective_from": "2024-06-06",
+                      "verification_status": "unverified"
+                    }
+                  }
+                }
+              ]
+            },
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "panificazione-artigianato-src-5c0aa439",
+                  "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                  "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                },
+                "page": "84-85",
+                "section": "Art. 37",
+                "quote": "Il lavoro supplementare è ammesso fino al raggiungimento del 85%\ndell’orario a tempo pieno settimanale di cui all’articolo 22"
+              },
+              "transformation": "85% of 40 hours: 34 hours in the week.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",

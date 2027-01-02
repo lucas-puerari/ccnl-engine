@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 45 su 63 |
+| **Clausole con risposta** | 48 su 63 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -94,7 +94,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Paga base: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Minimo tabellare | Art. 21 quinquies (PDF p. 61) | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 21 quinquies (PDF p. 61) | calcolata |
     | Minimo tabellare | Art. 32 (PDF p. 73-75) | calcolata |
     | Minimo tabellare | Parte II, art. 43 (PDF p. 267-273) | non ancora calcolata |
     | Minimo tabellare | Parte II, tabelle retributive (PDF p. 244-248) | non ancora calcolata |
@@ -177,7 +177,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Indennità di disponibilità | Art. 59 bis (PDF p. 123) | calcolata, lettura da confermare |
     | Part-time | Art. 37 (PDF p. 84) | calcolata |
-    | Part-time | Art. 37 (PDF p. 85) | calcolata, lettura da confermare |
+    | Part-time | Art. 37 (PDF p. 85) | calcolata |
     | Part-time | Art. 37 (PDF p. 86) | calcolata |
     | Part-time | Art. 37 (PDF p. 87) | calcolata, lettura da confermare |
 
@@ -186,7 +186,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Enti bilaterali | Art. 14 (PDF p. 42) | calcolata |
     | Enti bilaterali | Art. 14 (PDF p. 43) | calcolata |
-    | Fondo pensione | Art. 66 (PDF p. 131) | calcolata, lettura da confermare |
+    | Fondo pensione | Art. 66 (PDF p. 131) | calcolata |
     | Fondo sanitario (2 clausole) | Art. 15 (PDF p. 44) | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 5 clausole, 5 calcolate"

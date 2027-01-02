@@ -653,11 +653,15 @@
         "section": "Art. 37 (PDF p. 85)"
       },
       "discriminant": "supplementary_past_85_percent",
-      "rule": "retribuito con una maggiorazione pari al 20%",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work: a second rate by the hours of the week (OvertimeEvent.weekly_hours_before exists). B2, four hours after the 36th: 45.26 paid at 10%, 49.37 due at 20%, 4.11 short."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[across-34]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[past-34]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[within-34]"
+      ],
+      "remediation": "Past 34 hours in the week, with OvertimeEvent.weekly_hours_before; without that fact the run pays the 10% and names it. In the food crafts the run asks for the hourly rate until overtime_food_crafts is read a second time."
     },
     {
       "id": "part_time_supplementary_ten_percent",
@@ -702,11 +706,14 @@
       "discriminant": "fonte",
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension"
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[apprentice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[bakery]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[food]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_supplementary_pension[part-time]"
       ],
-      "remediation": "The engine takes 1% of a minimo that holds the indennità speciale; the clause says retribuzione tabellare. The food crafts are exact. Bakeries: A2 19.26 for each side in place of 18.44. Needs a field that leaves an amount out of CONTRACTUAL_MINIMUM."
+      "remediation": "1% of the retribuzione tabellare for each side; the indennità speciale inside the pay of the bakeries is left out (minimum_leaves_out)."
     },
     {
       "id": "relief_bakers_37_percent",
@@ -717,11 +724,17 @@
         "section": "Art. 21 quinquies (PDF p. 61)"
       },
       "discriminant": "relief_bakers_37_percent",
-      "rule": "pari, in valori globali, al 37% delle spettanze mede-\nsime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.hourly_pay",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work: 37% on the pay of the hours worked in place of thirteenth, indennità speciale, holidays, leave and TFR, with the worker stated as a relief baker. A2, 40 hours: 610.14 on the whole pay, 583.96 on the tabellare; the text does not say which."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_forty_hours_with_the_37_percent[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_forty_hours_with_the_37_percent[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_forty_hours_with_the_37_percent[A3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_forty_hours_with_the_37_percent[A4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_relief_bakers_text.py::test_the_37_percent_is_on_the_nights_and_the_overtime_too"
+      ],
+      "remediation": "DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is one of the sums it stands for; on the whole pay A2 would take 610.14 for 40 hours, not 583.97. The role turnista_panettiere on levels A1 to A4 and the hours worked in PeriodFacts.ordinary_hours_worked. The TFR stays inside the 37%, as the clause says: confirm with a lawyer a TFR paid by the month (art. 2120 c.c.)."
     },
     {
       "id": "rest_day_moved_without_notice",
@@ -842,7 +855,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_an_illness_in_the_probation[operaio-after-it]",
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_an_illness_in_the_probation[operaio-in-probation]"
       ],
-      "remediation": "The INPS allowance of the operai stays due. Confirm with a lawyer the pay of an impiegato ill in the probation: no INPS allowance, the contract integrates nothing, R.D.L. 1825/1924 art. 6 may owe the first month whole and two at half; the whole pay is kept meanwhile."
+      "remediation": "DECLARED READING: an impiegato ill in the probation keeps the whole pay. Art. 20 (p. 49) takes away an integrazione; INPS insures no impiegato of an artisan firm, and art. 6 of R.D.L. 1825/1924 puts the sickness pay on the employer. Confirm with a lawyer: that law may owe the first month whole and two at half. The INPS allowance of the operai stays due."
     },
     {
       "id": "sickness_retention",
@@ -928,8 +941,18 @@
       "rule": "La contrattazione collettiva regionale si colloca a metà del quadriennio",
       "calculation": "territorial_allowance",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bakeries of Veneto are in territorial/panificazione-artigianato. Missing there: the element of the food crafts of Veneto (CCRL of 26 January 2026, art. 24), a month: 1S 144.30, 1 115.44, 2 94.35, 3A 81.03, 3 68.82, 4 61.05, 5 53.28, 6 42.18. The agreements of the other regions are not on hand."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_an_unstated_province_gives_a_notice_that_does_not_block",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[1S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[3A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_regional_element_of_veneto[6]"
+      ],
+      "remediation": "Veneto is computed, bakeries and food crafts (territorial/panificazione-artigianato). The agreements of the other regions are not on hand: with a work province outside Veneto the run adds no element; without a province it gives a notice that does not block."
     },
     {
       "id": "tfr_advance_parental_leave",

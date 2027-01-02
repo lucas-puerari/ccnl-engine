@@ -49,8 +49,9 @@ def _paid(
     kind: OvertimeKind | HolidayWorkKind,
     roles: frozenset[str] | None,
     weekly_hours: int = 40,
+    worked: int | None = None,
 ) -> Decimal:
-    before = None if weekly_hours == 40 else Decimal(weekly_hours)
+    before = Decimal(worked or weekly_hours)
     event = (
         OvertimeEvent(_DAY, Decimal(4), kind=kind, weekly_hours_before=before)
         if isinstance(kind, OvertimeKind)
@@ -172,3 +173,21 @@ def test_the_hours_of_a_part_timer(kind: OvertimeKind, pay: str) -> None:
     take 10%; an hour moved takes the premium alone, an hour added is paid too.
     """
     assert _paid(kind, _NONE, weekly_hours=30) == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("worked", "pay"),
+    [
+        pytest.param(30, "47.90", id="within-34"),
+        pytest.param(32, "50.07", id="across-34"),
+        pytest.param(36, "52.25", id="past-34"),
+    ],
+)
+def test_supplementary_hours_past_85_percent_of_the_week(worked: int, pay: str) -> None:
+    """Art. 37, FLAI print p. 85: "una maggiorazione pari al 20%" past 34 hours.
+
+    Four hours at 10.8854: all at 10%; two at 10% and two at 20%; all at 20%.
+    """
+    paid = _paid(_K.SUPPLEMENTARY, _NONE, weekly_hours=30, worked=worked)
+
+    assert paid == Decimal(pay)
