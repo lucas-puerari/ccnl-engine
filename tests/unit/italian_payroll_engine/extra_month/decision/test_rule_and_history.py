@@ -10,12 +10,17 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.decision.services import (
     _history_issue,
     _origin,
+    accrual_rules,
 )
 from italian_payroll_engine.extra_month.models import MonthAccrualRule
-from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.extra_month.schedule.models import (
+    AccrualWindow,
+    ExtraMonthKind,
+)
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
@@ -23,7 +28,6 @@ from italian_payroll_engine.provenance.source.rule.models import (
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.period.context.services import RunContext
 
 
@@ -85,3 +89,29 @@ def test_months_before_the_record_are_named() -> None:
     )
     assert "the ratei of thirteenth" in issue.message
     assert "before 2026-03-01" in issue.message
+
+
+def test_only_a_threshold_that_counted_a_partial_month_is_reported() -> None:
+    """Of two sourced rules, only the one that weighed a part month is listed."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    provenance = present(ccnl.parameters.accrual_rule).provenance
+    assert provenance is not None
+    window = AccrualWindow(date(2026, 1, 1), date(2026, 3, 16), date(2026, 12, 31))
+    partial = ExtraMonthAccrual(
+        _13TH,
+        window,
+        10,
+        rule=MonthAccrualRule(rule="partial-month", provenance=provenance),
+        partial_months=1,
+    )
+    whole = ExtraMonthAccrual(
+        ExtraMonthKind.FOURTEENTH,
+        window,
+        10,
+        rule=MonthAccrualRule(rule="whole-months", provenance=provenance),
+    )
+    ctx = SimpleNamespace(
+        accrual=partial, settlements=(whole,), contract=SimpleNamespace(ccnl=ccnl)
+    )
+
+    assert accrual_rules(cast("RunContext", ctx)) == (("partial-month", provenance),)

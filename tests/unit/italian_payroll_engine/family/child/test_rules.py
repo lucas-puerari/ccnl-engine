@@ -197,3 +197,10 @@ def test_a_child_outside_the_year_does_not_hide_the_next_one() -> None:
     child = _child(date(2015, 5, 1))
 
     assert children_within_income_limit([gone, child], _RULES.children, 2026) is True
+
+
+def test_a_child_one_cent_over_its_income_limit_is_not_within_it() -> None:
+    """Aged 24 with 4,000.01 of own income: known, and over: False, not None."""
+    child = _child(date(2002, 12, 31), own_income=_D("4000.01"))
+
+    assert children_within_income_limit([child], _RULES.children, 2026) is False

@@ -169,3 +169,16 @@ def test_visit_decision_records_the_adjusted_bank(
     assert effect.issues == []
     (decision,) = effect.decisions
     assert decision.inputs["hours_limit"] == expected
+
+
+def test_an_empty_bank_blocks_even_with_the_hours_used_unstated() -> None:
+    """A term too short for a bank: 2 hours exceed it, nothing else to ask."""
+    event = MedicalVisitEvent(_DAY, hours=Decimal(2))
+
+    (issue,) = _limit_issues(event, Decimal(0), "art. 1")
+
+    assert (issue.code, issue.status, issue.blocks) == (
+        "medical_visit_hours_exceeded",
+        CalculationStatus.INCOMPLETE,
+        True,
+    )

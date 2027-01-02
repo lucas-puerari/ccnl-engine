@@ -248,3 +248,19 @@ def test_net_annual_reconciliation_deducts_foreign_credit_once() -> None:
         ),
     )
     assert net_annual_irpef(with_family_deduction) == 700 - 130 - 60 - 45
+
+
+def test_net_annual_reconciliation_ignores_a_component_that_is_not_irpef() -> None:
+    """A substitute tax of 80 changes neither the gross nor the deductions."""
+    computation = TaxComputation(
+        Decimal(0),
+        Decimal(0),
+        Decimal(0),
+        (
+            TaxLineItem("irpef_gross", Decimal(700), "gross", "art. 11 TUIR"),
+            TaxLineItem("substitute_tax", Decimal(80), "substitute", "art. 1"),
+            TaxLineItem("work_deduction", Decimal(130), "deduction", "art. 13 TUIR"),
+        ),
+    )
+
+    assert net_annual_irpef(computation) == Decimal(570)

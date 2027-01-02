@@ -206,3 +206,40 @@ def test_stretch_caps_use_the_workers_category() -> None:
         request, contract, WorkerCategory.OPERAIO, (chain, chain), scaling
     )
     assert (before.base, after.base) == (expected, expected)
+
+
+@pytest.mark.parametrize(
+    ("after_training", "scaled", "lowered"),
+    [(True, False, (False, True)), (False, True, (True, False))],
+    ids=["lower_level_training", "clause_ends_with_training"],
+)
+def test_each_stretch_is_capped_only_where_the_clause_reaches_it(
+    *, after_training: bool, scaled: bool, lowered: tuple[bool, bool]
+) -> None:
+    """The other stretch keeps 2,000 although it is above the ceiling too."""
+    request, contract, apprentice, chain, scaling = _category_case()
+    request = replace(request, contract_type=apprentice)
+    parameters = contract.ccnl.parameters.model_copy(
+        update={"net_cap_after_training": after_training}
+    )
+    contract = replace(
+        contract, ccnl=contract.ccnl.model_copy(update={"parameters": parameters})
+    )
+    ceiling = (
+        (Decimal("1409.19") + Decimal("10.33") + Decimal("44.94"))
+        * Decimal("0.9024333")
+        / Decimal("0.9359333")
+    )
+    capped = Decimal(2000) - (Decimal(2000) - ceiling).quantize(Decimal("0.01"))
+
+    stretches = stretch_capped(
+        request,
+        contract,
+        WorkerCategory.OPERAIO,
+        (chain, chain),
+        scaling if scaled else None,
+    )
+
+    assert [stretch.base for stretch in stretches] == [
+        capped if cut else Decimal(2000) for cut in lowered
+    ]

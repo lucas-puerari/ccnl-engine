@@ -18,6 +18,7 @@ from italian_payroll_engine.severance.revaluation.models import (
 from italian_payroll_engine.severance.revaluation.rules import (
     TERMINATION,
     YEAR_END,
+    _advanced_parts,
     _index_inputs,
     not_computed,
     revalue,
@@ -148,3 +149,14 @@ def test_revalue_computes_zero_when_the_index_drop_offsets_the_fixed_rate() -> N
 
     assert result.status == CalculationStatus.FINAL
     assert result.amount == Decimal("0.00")
+
+
+def test_an_advance_after_the_fund_is_spent_takes_no_part_of_it() -> None:
+    """The first advance of 1,000 empties the fund; the 200 after take nothing."""
+    first = TfrAdvancePaid(date(2026, 2, 15), Decimal(1000))
+    second = TfrAdvancePaid(date(2026, 3, 15), Decimal(200))
+
+    assert _advanced_parts(Decimal(1000), (first, second)) == (
+        ((first, Decimal(1000)),),
+        Decimal(0),
+    )

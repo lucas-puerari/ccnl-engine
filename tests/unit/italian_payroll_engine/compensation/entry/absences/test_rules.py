@@ -98,3 +98,23 @@ def test_extraordinary_leave_counts_both_ends_of_a_multiday_span() -> None:
         date(2026, 3, 1),
         last,
     }
+
+
+def test_a_whole_day_off_is_not_also_counted_in_hours() -> None:
+    """Two hours on the 17th and an unpaid whole 18th: one day, two hours."""
+    hours, whole = date(2026, 8, 17), date(2026, 8, 18)
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(1)),
+        period_id=PeriodId(2026, 8),
+        payment_date=date(2026, 8, 27),
+        ccnl_id="portieri-fabbricati-confedilizia",
+        level_code="C4_PRIMO_IMPIEGO",
+        employment_period=EmploymentPeriod(date(2025, 9, 1)),
+        events=(
+            AbsenceEvent(hours, Decimal(2), hourly_rate=Decimal(8)),
+            AbsenceEvent(whole, Decimal(8), hourly_rate=Decimal(8), no_pay_due=True),
+        ),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    assert entry_absences(ctx) == ((whole,), ((hours, Decimal(2)),))

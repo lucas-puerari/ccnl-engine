@@ -180,3 +180,16 @@ def test_unrelated_capability_does_not_require_surtax_data() -> None:
     assert identity is not None
     source = RuleSource("irpef", f"{identity.id}:bracket", ProvenanceStatus.VERIFIED)
     assert identity.id in {r.id for r in run_rulesets(ctx, [source])}
+
+
+def test_agreement_without_identity_lists_only_the_other_rulesets() -> None:
+    """A CCNL with no ruleset identity leaves the tax one alone."""
+    ctx = _context()
+    ccnl = ctx.contract.ccnl.model_copy(update={"ruleset": None})
+    ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    identity = ctx.contract.year_rules.ruleset
+    assert identity is not None
+    source = RuleSource("irpef", f"{identity.id}:bracket", ProvenanceStatus.VERIFIED)
+    assert [(r.id, r.kind) for r in run_rulesets(ctx, [source])] == [
+        (identity.id, RulesetKind.TAX)
+    ]

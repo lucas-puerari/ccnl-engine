@@ -182,3 +182,9 @@ def test_night_supplement_reports_base_and_band() -> None:
     assert len(rules) == 2
     assert "supplement_bands[" in rules[0][0]
     assert rules[1][0].endswith("hourly_base_method")
+
+
+def test_stated_supplement_amount_reads_no_band_nor_hourly_base() -> None:
+    """A night shift paid at the caller's 5 euro used no CCNL rule."""
+    event = NightShiftEvent(WEEKDAY, hours=Decimal(1), supplement_amount=Decimal(5))
+    assert _supplement_rules(context(_CCNL, "4", event), NightShiftEvent) == ()
