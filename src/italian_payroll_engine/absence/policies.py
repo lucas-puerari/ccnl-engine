@@ -239,6 +239,19 @@ def _own_base(event: AbsenceEvent, rules: AbsenceRules) -> tuple[str, ...] | Non
     return None if named else rules.base_excluded
 
 
+def _individual_codes(
+    event: AbsenceEvent, rules: AbsenceRules
+) -> tuple[str, ...] | None:
+    """Return the individual elements the clause of a reason names.
+
+    Returns:
+        Their codes; ``None`` for the general rule.
+    """
+    return next(
+        (r.individual_codes for r in rules.reasons if r.reason == event.reason), None
+    )
+
+
 def pay_divided(
     event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
 ) -> HourlyBase:
@@ -251,7 +264,14 @@ def pay_divided(
     """
     day, excluded = event.event_date, _own_base(event, rules)
     method = None if excluded is None else HourlyBaseMethod.GROSS_INCL_ALLOWANCES
-    base = terms.base(day, FIELD, FEATURE, method, excluded=excluded)
+    base = terms.base(
+        day,
+        FIELD,
+        FEATURE,
+        method,
+        excluded=excluded,
+        individual_codes=_individual_codes(event, rules),
+    )
     prorated = rules.service_prorated_allowances
     if prorated:
         base = base.without(prorated)

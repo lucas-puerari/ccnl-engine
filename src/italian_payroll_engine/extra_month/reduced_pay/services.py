@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import calendar
-from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -16,10 +14,18 @@ from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import parental_shares
 from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.extra_month.days.rules import absence_days
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.history.models import (
+    SicknessHistory,
+    relapse_chain,
+)
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from datetime import date
 
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.event.facade import WorkEvent
@@ -28,9 +34,21 @@ _ONE = Decimal(1)
 
 
 def reduced_shares(
-    ccnl: CCNL, events: Iterable[WorkEvent], level_code: str | None = None
+    ccnl: CCNL,
+    events: Iterable[WorkEvent],
+    level_code: str | None = None,
+    *,
+    worker: SicknessWorker | None = None,
+    recorded: tuple[SicknessEpisode, ...] = (),
 ) -> dict[date, Decimal]:
     """Return the lowest stated pay share for each reduced-pay absence day.
+
+    Args:
+        ccnl: The contract, with its clause on the reduced ratei.
+        events: The absences whose days lose a part of the rateo.
+        level_code: The level of the worker.
+        worker: The facts the sick pay is counted with.
+        recorded: Illnesses of earlier runs, counted in the bands only.
 
     Returns:
         Calendar days at their contractual share; empty without the clause.
@@ -44,7 +62,11 @@ def reduced_shares(
     for event in listed:
         if clause.preserve_parental and isinstance(event, ParentalLeaveEvent):
             continue
-        shares = _event_shares(ccnl, event, listed, level_code)
+        shares = (
+            _sickness_shares(ccnl, event, listed, worker, recorded)
+            if isinstance(event, SicknessEpisode)
+            else _event_shares(ccnl, event, level_code)
+        )
         for day, share in shares.items():
             result[day] = min(result.get(day, _ONE), share)
     return result
@@ -53,7 +75,6 @@ def reduced_shares(
 def _event_shares(
     ccnl: CCNL,
     event: WorkEvent,
-    events: tuple[WorkEvent, ...],
     level_code: str | None = None,
 ) -> dict[date, Decimal]:
     """Use the agreement's absence rates.
@@ -68,8 +89,6 @@ def _event_shares(
         return _absence_shares(ccnl, event, level_code)
     if isinstance(event, ParentalLeaveEvent):
         return _parental_shares(ccnl, event)
-    if isinstance(event, SicknessEpisode):
-        return _sickness_shares(ccnl, event, events)
     return {}
 
 
@@ -121,40 +140,53 @@ def _parental_shares(ccnl: CCNL, event: ParentalLeaveEvent) -> dict[date, Decima
 
 
 def _sickness_shares(
-    ccnl: CCNL, episode: SicknessEpisode, events: tuple[WorkEvent, ...]
+    ccnl: CCNL,
+    episode: SicknessEpisode,
+    events: tuple[WorkEvent, ...],
+    worker: SicknessWorker | None = None,
+    recorded: tuple[SicknessEpisode, ...] = (),
 ) -> dict[date, Decimal]:
-    """Count the illness days in the agreement's rolling pay bands.
+    """Pay each illness day of the ratei at the rate of its sick pay.
+
+    The certified therapy, the service cause, the bands of a fixed term and
+    the months of a CCNL without a cumulation are those of the sick pay.
 
     Returns:
         Days paid below the full contractual rate.
     """
     work = ccnl.work_rules
     rules = None if work is None else work.sickness_rules
-    cumulation = None if rules is None else rules.cumulation
-    if rules is None or cumulation is None or not cumulation.bands:
+    if rules is None or (episode.serious_illness and rules.serious_day_bands):
         return {}
-    band = cumulation.bands[0]
-    episodes = tuple(e for e in events if isinstance(e, SicknessEpisode))
-    days = frozenset(
-        day for item in episodes for day in absence_days(item.started_on, item.ended_on)
-    )
+    facts = SicknessWorker() if worker is None else worker
+    others = (*recorded, *(e for e in events if isinstance(e, SicknessEpisode)))
+    history = SicknessHistory(_other_episodes(episode, others))
+    treatment = SickPayRules(
+        inps=load_sick_pay_rates(),
+        inps_cover=None,
+        ccnl=rules,
+        worker=facts,
+        fixed_term=facts.fixed_term,
+    ).treatment(episode, history)
+    before = sum(e.days for e in relapse_chain(episode, history.episodes)[1:])
     shares: dict[date, Decimal] = {}
-    for day in absence_days(episode.started_on, episode.ended_on):
-        if episode.service_cause is True or episode.serious_illness is True:
-            continue
-        year = day.year - cumulation.window_years
-        start = date(
-            year, day.month, min(day.day, calendar.monthrange(year, day.month)[1])
-        )
-        count = sum(start < past <= day for past in days)
-        if count <= band.full_pay_days:
-            continue
-        step = next((s for s in band.steps if s.holds(count)), None)
-        share = (
-            cumulation.reduced_integration_rate
-            if step is None
-            else step.integration_rate
-        )
+    days = sorted(absence_days(episode.started_on, episode.ended_on))
+    for index, day in enumerate(days, before + 1):
+        paid = treatment(index, day)
+        share = Decimal(0) if paid.beyond_comporto else paid.rate
         if share < _ONE:
             shares[day] = share
     return shares
+
+
+def _other_episodes(
+    episode: SicknessEpisode, others: Iterable[SicknessEpisode]
+) -> tuple[SicknessEpisode, ...]:
+    """Return each other illness once, as far as it is known.
+
+    Returns:
+        The entry of each identifier that ends last, in start order.
+    """
+    known = {e.episode_id: e for e in sorted(others, key=lambda e: e.ended_on)}
+    known.pop(episode.episode_id, None)
+    return tuple(sorted(known.values(), key=lambda e: e.started_on))
