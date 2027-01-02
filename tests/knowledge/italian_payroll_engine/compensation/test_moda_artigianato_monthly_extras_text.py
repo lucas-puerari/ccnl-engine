@@ -123,7 +123,11 @@ def test_who_handles_money(
     subsector: str | None, level: str, category: WorkerCategory, paid: str
 ) -> None:
     """Six per cent of the minimo with the role maneggio_denaro."""
-    facts: dict[str, Any] = {"subsector": subsector, "level_code": level, "category": category}
+    facts: dict[str, Any] = {
+        "subsector": subsector,
+        "level_code": level,
+        "category": category,
+    }
     role = frozenset({"maneggio_denaro"})
     extra = _pay(roles=role, **facts).period_gross - _pay(**facts).period_gross
     assert extra == Decimal(paid)
