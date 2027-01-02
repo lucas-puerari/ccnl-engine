@@ -6,9 +6,36 @@
       "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e",
       "version": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, testo firmato (UILA UIL)",
       "signed_on": "2024-06-06"
+    },
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+      "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2",
+      "version": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, stampa FLAI",
+      "signed_on": "2024-06-06"
     }
   ],
   "institutes": [
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Art. 31",
+      "page": 42,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "bakery_percentages",
+      "clause": "Art. 58",
+      "text": 1,
+      "page": 113,
+      "quote": "3°   70% 70% 75%   95% 95%   95% 100% 100%",
+      "requirement_ids": [
+        "apprenticeship_bakery_percentages"
+      ]
+    },
     {
       "id": "apprenticeship",
       "variant": "confirmed_net_cap",
@@ -20,13 +47,13 @@
       ]
     },
     {
-      "id": "absence_deduction",
-      "variant": "daily_quota",
-      "clause": "Art. 31",
-      "page": 42,
-      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.",
+      "id": "sickness",
+      "variant": "certified_disability",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "per i lavoratori con disabilità certificata",
       "requirement_ids": [
-        "absence_deduction_daily_quota"
+        "sickness_certified_disability"
       ]
     },
     {
@@ -61,16 +88,6 @@
     },
     {
       "id": "sickness",
-      "variant": "certified_disability",
-      "clause": "Art. 46",
-      "page": 60,
-      "quote": "per i lavoratori con disabilità certificata",
-      "requirement_ids": [
-        "sickness_certified_disability"
-      ]
-    },
-    {
-      "id": "sickness",
       "variant": "serious_illness_unpaid_leave",
       "clause": "Art. 46",
       "page": 60,
@@ -81,22 +98,22 @@
     },
     {
       "id": "workplace_injury",
-      "variant": "net_topup",
-      "clause": "Art. 46",
-      "page": 60,
-      "quote": "complessivamente un importo pari al 100%",
-      "requirement_ids": [
-        "workplace_injury_net_topup"
-      ]
-    },
-    {
-      "id": "workplace_injury",
       "variant": "clinical_retention",
       "clause": "Art. 46",
       "page": 60,
       "quote": "conservazione del posto fino a guarigione clinica",
       "requirement_ids": [
         "workplace_injury_clinical_retention"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "net_topup",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "complessivamente un importo pari al 100%",
+      "requirement_ids": [
+        "workplace_injury_net_topup"
       ]
     }
   ],

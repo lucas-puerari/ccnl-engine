@@ -66,7 +66,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173, derived from 40-hour work week. Formula: 40 h/week x 52/12 = 173.33, rounded to 173 per contract practice. Verified: A2 Apr 2024 = 1788.61 / 173 = 10.34 EUR/h; A1 Apr 2024 = 1909.58 / 173 = 11.04 EUR/h; B1 Apr 2024 = 2010.49 / 173 = 11.62 EUR/h — consistent divisor 173 across 3 levels, confirming TOTALE model."
+        "text": "HOURLY DIVISOR: 173, derived from 40-hour work week. Formula: 40 h/week x 52/12 = 173.33, rounded to 173 per contract practice. Verified: A2 Apr 2024 = 1788.17 / 173 = 10.34 EUR/h; A1 Apr 2024 = 1909.58 / 173 = 11.04 EUR/h; B1 Apr 2024 = 2010.49 / 173 = 11.62 EUR/h — consistent divisor 173 across 3 levels, confirming TOTALE model."
       },
       {
         "kind": "info",
@@ -74,7 +74,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: 1° Gruppo (Panificazione Gruppo A livelli A1s, A1 → destination A1, duration 5 anni/10 semestri). Percentages confirmed from Art. 58 table in UILA CCNL PDF (p. 69, Settore Panificazione Gruppo A 1° Gruppo): sem 1-2=70%, sem 3-4=75%, sem 5-6=84%, sem 7-8=90%, sem 9-10=100%. Converted to 12-month periods: 0-12mo=70%, 12-24mo=75%, 24-36mo=84%, 36-48mo=90%, 48-60mo=100%. Source: Art. 58, UILA CCNL PDF. The other gruppi (A2, A3, B1, B2, B3S, B4) are separate tracks, see the APPRENTICESHIP gruppi note. (review of 2026-10-30)"
+        "text": "APPRENTICESHIP (art. 58, PDF p. 113 of the FLAI print, settore Panificazione): shares of the pay of the destination level by semester. Gruppo A: 1° (A1S and A1) 70 70 75 75 84 84 90 90 100 100; 2° (A2) 70 70 75 75 88 88 93 100 100; 3° (A3) 70 70 75 95 95 95 100 100. Gruppo B: 1° (B1) 70 70 75 75 84 84; 2° (B2) 70 70 75 75 88 88; 3° (B3S) 70 70 75 75 88 88 93 95 100; 4° (B3) 70 70 75 95 95 100. Each track is named after its destination; the one that ends in B3 was called gruppo_b4_addetti. Corrected on 2 January 2027: A2, A3, B3S and B3 had steps the table does not print, and A1S had no track. The pay is held at the net of a worker of the same level (p. 112)."
       },
       {
         "kind": "info",
@@ -100,10 +100,6 @@
         "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector, existing file)."
       },
       {
-        "kind": "info",
-        "text": "APPRENTICESHIP gruppi A2, A3, B1, B2, B3S, B4 added from formazione-apprendistato.com panificazione table (medium-high confidence: secondary aggregator + IPSOA 2024 news confirm 2024 rinnovo structure). Semiannual progressions as per Art. 58 + Allegato apprendistato. Gruppo 1° (dest=A1, primary source UILA PDF) unchanged."
-      },
-      {
         "kind": "source",
         "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
@@ -113,7 +109,7 @@
       },
       {
         "kind": "source",
-        "text": "SICKNESS (Art. 46): the CCNL integrates up to 100% of the normal pay net of the worker's deductions without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
+        "text": "SICKNESS (Art. 46): the CCNL integrates up to 100% of the normal pay net of the worker's deductions without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto are modelled; the apprentices have the same treatment (art. 58, PDF p. 116 of the FLAI print). The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -1930,6 +1926,7 @@
       "type": "percentage",
       "name": "gruppo_1_panificatori",
       "destination_levels": [
+        "A1S",
         "A1"
       ],
       "periods": [
@@ -1980,20 +1977,15 @@
         {
           "months_from": 24,
           "months_until": 36,
-          "percentage": "0.85"
+          "percentage": "0.88"
         },
         {
           "months_from": 36,
           "months_until": 42,
-          "percentage": "0.90"
+          "percentage": "0.93"
         },
         {
           "months_from": 42,
-          "months_until": 54,
-          "percentage": "0.95"
-        },
-        {
-          "months_from": 54,
           "months_until": null,
           "percentage": "1.00"
         }
@@ -2018,26 +2010,11 @@
         },
         {
           "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.80"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.85"
-        },
-        {
-          "months_from": 30,
           "months_until": 36,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 36,
-          "months_until": 48,
           "percentage": "0.95"
         },
         {
-          "months_from": 48,
+          "months_from": 36,
           "months_until": null,
           "percentage": "1.00"
         }
@@ -2130,11 +2107,11 @@
         },
         {
           "months_from": 42,
-          "months_until": 54,
+          "months_until": 48,
           "percentage": "0.95"
         },
         {
-          "months_from": 54,
+          "months_from": 48,
           "months_until": null,
           "percentage": "1.00"
         }
@@ -2142,7 +2119,7 @@
     },
     {
       "type": "percentage",
-      "name": "gruppo_b4_addetti",
+      "name": "gruppo_b3_addetti",
       "destination_levels": [
         "B3"
       ],
@@ -2159,11 +2136,11 @@
         },
         {
           "months_from": 18,
-          "months_until": 36,
+          "months_until": 30,
           "percentage": "0.95"
         },
         {
-          "months_from": 36,
+          "months_from": 30,
           "months_until": null,
           "percentage": "1.00"
         }
@@ -2176,7 +2153,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "a24ddf2758045f031c535354273cd773ad994887f43b026016d58db4335917aa",
+    "source_hash": "253a89021802c972b049993b7040d724af1f096ff3ecf84688d605356320f18c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

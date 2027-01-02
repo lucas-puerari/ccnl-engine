@@ -18,6 +18,28 @@
       "remediation": "Read Art. 31 independently before posting the derived missed-hours rule; Part II is inapplicable. The B4 hand sum is EUR 1,589.36 times 8 over 173 = EUR 73.50, versus EUR 61.13 at 1/26."
     },
     {
+      "id": "apprenticeship_bakery_percentages",
+      "institute": "apprenticeship",
+      "variant": "bakery_percentages",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 58 (PDF p. 113)"
+      },
+      "discriminant": "bakery_percentages",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_share_of_the_semester[a1s-fifth-semester-84]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_share_of_the_semester[a2-fifth-semester-88]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_share_of_the_semester[a3-fourth-semester-95]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_share_of_the_semester[b3-fourth-semester-95]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_share_of_the_semester[b3s-ninth-semester-capped]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_panificazione_artigianato_text.py::test_the_track_is_named_after_the_level_it_ends_in"
+      ],
+      "remediation": "Recheck the two printed tables of the settore Panificazione (Gruppo A, Gruppo B) semester by semester."
+    },
+    {
       "id": "apprenticeship_confirmed_net_cap",
       "institute": "apprenticeship",
       "variant": "confirmed_net_cap",

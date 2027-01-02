@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 7 su 9 |
+| **Clausole con risposta** | 8 su 10 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -81,10 +81,11 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
+??? note "Inquadramento e apprendistato: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 58 | calcolata |
+    | Apprendistato | Art. 58 (PDF p. 113) | calcolata |
 
 ??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -101,7 +102,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per il livello A1: gruppo 1 panificatori"
+    ??? note "Per i livelli A1S, A1: gruppo 1 panificatori"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
@@ -115,21 +116,17 @@ La data di scadenza non è nei dati di questa pagina.
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 24 | 75% del livello finale |
-        | 24 | 36 | 85% del livello finale |
-        | 36 | 42 | 90% del livello finale |
-        | 42 | 54 | 95% del livello finale |
-        | 54 | fine | 100% del livello finale |
+        | 24 | 36 | 88% del livello finale |
+        | 36 | 42 | 93% del livello finale |
+        | 42 | fine | 100% del livello finale |
 
     ??? note "Per il livello A3: panificatori"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 18 | 75% del livello finale |
-        | 18 | 24 | 80% del livello finale |
-        | 24 | 30 | 85% del livello finale |
-        | 30 | 36 | 90% del livello finale |
-        | 36 | 48 | 95% del livello finale |
-        | 48 | fine | 100% del livello finale |
+        | 18 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
     ??? note "Per il livello B1: addetti"
         | Dal mese | Al mese | Paga |
@@ -154,16 +151,16 @@ La data di scadenza non è nei dati di questa pagina.
         | 12 | 24 | 75% del livello finale |
         | 24 | 36 | 88% del livello finale |
         | 36 | 42 | 93% del livello finale |
-        | 42 | 54 | 95% del livello finale |
-        | 54 | fine | 100% del livello finale |
+        | 42 | 48 | 95% del livello finale |
+        | 48 | fine | 100% del livello finale |
 
     ??? note "Per il livello B3: addetti"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 70% del livello finale |
         | 12 | 18 | 75% del livello finale |
-        | 18 | 36 | 95% del livello finale |
-        | 36 | fine | 100% del livello finale |
+        | 18 | 30 | 95% del livello finale |
+        | 30 | fine | 100% del livello finale |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 173.
