@@ -28,7 +28,12 @@ Se il rinnovo è in corso ma non modellato, lascia aperto `effective_until` dell
 
 ### Responsabili e prossime revisioni { #owners-and-next-reviews }
 
-Ogni CCNL verificato indica `verification.owner`, responsabile di rinnovi, regole INPS e fiscali del settore nei tempi indicati, e `verification.review_due`, dopo l'ultima revisione. Il controllo prove di `scripts/provenance/check.py` li richiede. Fissa la data alla prossima tranche o verifica prevista dall'accordo; per rinnovo scaduto o atteso, alla prossima verifica dello stato. Il [piano revisioni](review-plan.md) elenca responsabile e data per CCNL.
+Ogni CCNL verificato indica due campi, richiesti dal controllo prove di `scripts/provenance/check.py`:
+
+- `verification.owner`: chi aggiorna rinnovi, regole INPS e fiscali del settore nei tempi indicati;
+- `verification.review_due`: la data della prossima revisione, successiva all'ultima.
+
+Fissa la data alla prossima tranche o verifica prevista dall'accordo. Se il rinnovo è scaduto o atteso, usa la prossima verifica dello stato. Il [piano revisioni](review-plan.md) elenca responsabile e data per CCNL.
 
 ## Aggiornare la tabella delle addizionali comunali { #refreshing-the-municipal-surtax-table }
 
@@ -77,7 +82,9 @@ Scaglioni IRPEF, trattamento integrativo, ulteriore detrazione, sterilizzazione 
 
 ## Calendario dei dati annuali { #calendar-of-yearly-data }
 
-Il bundle contiene gli anni restituiti da `italian_payroll_engine.catalog.supported_tax_years()`. Per altri anni fiscali il pagamento solleva `UnsupportedTaxYearError` e li elenca. Non applica come definitive le regole di un altro anno. Se le fonti non sono ancora pubblicate, include una copia provvisoria dell'anno prima: `provisional: true`, `source_type: estimated` e schede `assumed`. Ogni esecuzione che le legge attraversa il limite `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS, in attesa di pubblicazione; non è pagabile. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
+Il bundle contiene gli anni restituiti da `italian_payroll_engine.catalog.supported_tax_years()`. Un pagamento in un altro anno fiscale solleva `UnsupportedTaxYearError`, che elenca gli anni disponibili. Il motore non applica come definitive le regole di un altro anno.
+
+Se le fonti non sono ancora pubblicate, il bundle include una copia provvisoria dell'anno prima (`provisional: true`, `source_type: estimated`, record `assumed`). Un'esecuzione che la legge non è pagabile: porta il limite `provisional_ruleset` per le imposte o `provisional_inps_ruleset` per l'INPS, in attesa di pubblicazione. Le tabelle 2027 sono provvisorie (ottobre 2026); la rivalutazione TFR 2027 manca perché cambia la norma sull'imposta sostitutiva.
 
 | Quando | Cosa fai |
 |---|---|
